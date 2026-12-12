@@ -1,0 +1,50 @@
+{
+  "tag": "miz3-migration-47610-hol88-transcendence-and-metric-automatic-origins-and-flyspeck",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47610,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47366,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47610,
+    "exporter_recorded": 8536,
+    "archived_automatic": 31512,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 7339,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "49a4f64d6ae1eb50d760241e748752ef9c8ec0ca",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Examples/hol88.ml": 81,
+    "Library/transc.ml": 312,
+    "Multivariate/metric.ml": 2464,
+    "Multivariate/flyspeck.ml": 286
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75104143,
+      "sha256": "ffc4fc521757e785b69fd74a2278f1acd7b458b5e095a5af3b2bb882754e0bdf"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 254626209,
+      "sha256": "df9e6bc125c797ff939afef433b7e68753606a24b05fe0b87c60e7f5eb084ad0"
+    },
+    "hol-light-miz3-original-file-coverage-47610.csv": {
+      "bytes": 79427,
+      "sha256": "ed6179235d547cec63e70924255bd1b3101fadab2a8fc57d7d97c2640291df69"
+    },
+    "hol-light-miz3-file-evidence-47610.jsonl.gz": {
+      "bytes": 3335021,
+      "sha256": "5748282cb98cdc9623e30f2d338b1964c9a7bf5621bd333982bb66baecba9595"
+    }
+  }
+}

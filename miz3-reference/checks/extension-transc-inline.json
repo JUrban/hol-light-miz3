@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Library/transc.ml": "8b0ecbef4562776e45287ce557d67f8386dfc7a541eb7cb90dcf799d97d8a229"
+  },
+  "loads": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Library/calc_real.ml",
+    "Examples/machin.ml",
+    "Examples/polylog.ml",
+    "Library/poly.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "57d2682d32be0c38848efac7230c96b0d7018b51b19c9ed97aede1cc1e8092e8",
+  "shared_needs_in_order": []
+}

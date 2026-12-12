@@ -1,6 +1,6 @@
 file	proofs	typed_symbols	distinct_symbols
 Multivariate/measure.ml	767	348008	296
-Multivariate/metric.ml	2464	346433	407
+Multivariate/metric.ml	2464	330885	406
 Library/ringtheory.ml	2062	237278	323
 Multivariate/integration.ml	892	225419	271
 Autoformalization/carleson.ml	1800	185795	481
@@ -10,7 +10,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
 Multivariate/topology.ml	2448	91021	290
 IEEE/float_thms.hl	78	89892	120
 Multivariate/realanalysis.ml	1351	89504	247
-Library/transc.ml	312	86615	122
 Jordan/jordan_curve_theorem.ml	1028	82990	187
 100/piseries.ml	85	80415	89
 Library/grouptheory.ml	1207	79794	205
@@ -166,7 +165,7 @@ Probability/characteristic_functions.ml	389	2782	109
 Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
-Multivariate/flyspeck.ml	285	2603	64
+Multivariate/flyspeck.ml	286	2604	64
 calc_rat.ml	32	2544	31
 Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61
@@ -252,7 +251,6 @@ Library/analysis.ml	483	642	66
 Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
 100/cantor.ml	10	609	25
-Examples/hol88.ml	81	608	32
 100/platonic.ml	70	604	42
 Permutation/permutation.ml	15	604	27
 Examples/bitblast_generic.ml	43	601	33
@@ -331,6 +329,7 @@ Tutorial/Changing_proof_style.ml	1	121	4
 Library/rstc.ml	119	119	4
 UnitTests/basic_tests.ml	9	114	12
 Library/rabin_test.ml	17	110	13
+Examples/hol88.ml	81	108	14
 Tutorial/Propositional_logic.ml	2	97	35
 IsabelleLight/meta_rules.ml	17	93	8
 100/morley.ml	18	92	6
@@ -341,6 +340,7 @@ Minisat/sat_script.ml	12	72	6
 IsabelleLight/make.ml	6	69	5
 Formal_ineqs/list/list_conversions.hl	30	67	9
 Multivariate/wlog.ml	19	61	10
+Library/transc.ml	312	58	18
 100/combinations.ml	2	56	21
 Complex/complex_grobner.ml	3	54	11
 Library/pocklington.ml	201	54	15

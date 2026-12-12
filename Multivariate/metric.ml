@@ -67,7 +67,7 @@ let istopology = new_definition
 
 let topology_tybij_th = Miz3_inline.prove
  (`?t:(A->bool)->bool. istopology t`,
-  ("@binding:Multivariate/metric.ml:68:4:topology_tybij_th:0", {miz|exists (t :(A->bool)->bool). istopology (t :(A->bool)->bool)
+  ("@binding:Multivariate/metric.ml:68:4:topology_tybij_th:0", {miz|(?(t :(A->bool)->bool). istopology t)
 proof
   take (:A->bool);
 qed by REWRITE_TAC [istopology; IN_UNIV];
@@ -420,18 +420,16 @@ let OPEN_IN_CLOSED_IN_EQ = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:194:4:OPEN_IN_CLOSED_IN_EQ:0", {miz|!(top:(?211898)topology) s. (open_in top s <=>
 s SUBSET topspace top /\ closed_in top (topspace top DIFF s))
 proof
-  forall (top :(?211898)topology) s.
-      open_in (top :(?211898)topology) s <=>
-      s SUBSET topspace (top :(?211898)topology) /\
-      open_in (top :(?211898)topology)
-      (topspace (top :(?211898)topology) INTER s) [sufficient2] by MESON_TAC
+  (!(top :(?211898)topology).
+   forall s.
+       open_in top s <=>
+       s SUBSET topspace top /\ open_in top (topspace top INTER s)) [sufficient2] by MESON_TAC
     [OPEN_IN_SUBSET; SET_RULE `s SUBSET t ==> t INTER s = s`];
-  forall (top :(?211898)topology) s.
-      open_in (top :(?211898)topology) s <=>
-      s SUBSET topspace (top :(?211898)topology) /\
-      open_in (top :(?211898)topology)
-      (topspace (top :(?211898)topology) DIFF
-       (topspace (top :(?211898)topology) DIFF s)) [sufficient] by REWRITE_TAC [SET_RULE `u DIFF (u DIFF s) = u INTER s`], sufficient2;
+  (!(top :(?211898)topology).
+   forall s.
+       open_in top s <=>
+       s SUBSET topspace top /\
+       open_in top (topspace top DIFF (topspace top DIFF s))) [sufficient] by REWRITE_TAC [SET_RULE `u DIFF (u DIFF s) = u INTER s`], sufficient2;
 qed by REWRITE_TAC [closed_in; SET_RULE `(u DIFF s) SUBSET u`], sufficient;
 |miz}));;
 
@@ -902,24 +900,19 @@ let ISTOPOLOGY_SUBTOPOLOGY = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:435:4:ISTOPOLOGY_SUBTOPOLOGY:0", {miz|!(top:(A)topology) u. (istopology {s INTER u | open_in top s})
 proof
   forall top u.
-      (exists (x :A->bool).
-           {} = (x :A->bool) INTER u /\ open_in top (x :A->bool)) /\
-      (forall (x :A->bool).
-           open_in top (x :A->bool)
-           ==> (forall x'.
-                    open_in top x'
-                    ==> (exists x''.
-                             ((x :A->bool) INTER u) INTER x' INTER u =
-                             x'' INTER u /\
-                             open_in top x''))) /\
+      (?(x :A->bool). {} = x INTER u /\ open_in top x) /\
+      (!(x :A->bool).
+       open_in top x
+       ==> (forall x'.
+                open_in top x'
+                ==> (exists x''.
+                         (x INTER u) INTER x' INTER u = x'' INTER u /\
+                         open_in top x''))) /\
       (forall k.
            (exists u'.
-                (forall (x :A->bool).
-                     (x :A->bool) IN u' ==> open_in top (x :A->bool)) /\
+                (!(x :A->bool). x IN u' ==> open_in top x) /\
                 k = IMAGE (\s. s INTER u) u')
-           ==> (exists (x :A->bool).
-                    UNIONS k = (x :A->bool) INTER u /\
-                    open_in top (x :A->bool))) [sufficient3]
+           ==> (?(x :A->bool). UNIONS k = x INTER u /\ open_in top x)) [sufficient3]
   proof
     let top be (A)topology;
     let u be A->bool;
@@ -959,42 +952,38 @@ proof
   qed by REPEAT CONJ_TAC, branch, branch2, branch3;
   forall top u.
       {} IN
-      IMAGE (\(s :A->bool). (s :A->bool) INTER u)
+      IMAGE (\(s :A->bool). s INTER u)
       {(s :A->bool) | open_in top (s :A->bool)} /\
       (forall x.
            x IN {(s :A->bool) | open_in top (s :A->bool)}
            ==> (forall x'.
                     x' IN {(s :A->bool) | open_in top (s :A->bool)}
                     ==> (x INTER u) INTER x' INTER u IN
-                        IMAGE (\(s :A->bool). (s :A->bool) INTER u)
+                        IMAGE (\(s :A->bool). s INTER u)
                         {(s :A->bool) | open_in top (s :A->bool)})) /\
       (forall k.
            k SUBSET
-           IMAGE (\(s :A->bool). (s :A->bool) INTER u)
+           IMAGE (\(s :A->bool). s INTER u)
            {(s :A->bool) | open_in top (s :A->bool)}
            ==> UNIONS k IN
-               IMAGE (\(s :A->bool). (s :A->bool) INTER u)
+               IMAGE (\(s :A->bool). s INTER u)
                {(s :A->bool) | open_in top (s :A->bool)}) [sufficient2] by REWRITE_TAC [SUBSET_IMAGE; IN_IMAGE; IN_ELIM_THM; SUBSET], sufficient3;
   forall top u.
       {} IN
-      IMAGE (\(s :A->bool). (s :A->bool) INTER u)
+      IMAGE (\(s :A->bool). s INTER u)
       {(s :A->bool) | open_in top (s :A->bool)} /\
-      (forall (s :A->bool) t.
-           (s :A->bool) IN
-           IMAGE (\(s :A->bool). (s :A->bool) INTER u)
-           {(s :A->bool) | open_in top (s :A->bool)} /\
-           t IN
-           IMAGE (\(s :A->bool). (s :A->bool) INTER u)
-           {(s :A->bool) | open_in top (s :A->bool)}
-           ==> (s :A->bool) INTER t IN
-               IMAGE (\(s :A->bool). (s :A->bool) INTER u)
-               {(s :A->bool) | open_in top (s :A->bool)}) /\
+      (!(s :A->bool).
+       forall t.
+           s IN IMAGE (\(s :A->bool). s INTER u) {s | open_in top s} /\
+           t IN IMAGE (\(s :A->bool). s INTER u) {s | open_in top s}
+           ==> s INTER t IN
+               IMAGE (\(s :A->bool). s INTER u) {s | open_in top s}) /\
       (forall k.
            k SUBSET
-           IMAGE (\(s :A->bool). (s :A->bool) INTER u)
+           IMAGE (\(s :A->bool). s INTER u)
            {(s :A->bool) | open_in top (s :A->bool)}
            ==> UNIONS k IN
-               IMAGE (\(s :A->bool). (s :A->bool) INTER u)
+               IMAGE (\(s :A->bool). s INTER u)
                {(s :A->bool) | open_in top (s :A->bool)}) [sufficient] by REWRITE_TAC [IMP_CONJ; FORALL_IN_IMAGE; RIGHT_FORALL_IMP_THM], sufficient2;
 qed by REWRITE_TAC
   [istopology;
@@ -1008,17 +997,15 @@ let ISTOPOLOGY_RELATIVE_TO = Miz3_inline.prove
         istopology top ==> istopology(top relative_to u)`,
   ("@binding:Multivariate/metric.ml:451:4:ISTOPOLOGY_RELATIVE_TO:0", {miz|!(top:(A->bool)->bool) u. (istopology top ==> istopology (top relative_to u))
 proof
-  forall (top :(A->bool)->bool) u.
-      istopology (top :(A->bool)->bool)
-      ==> istopology {s INTER u | (top :(A->bool)->bool) s} [sufficient2]
+  (!(top :(A->bool)->bool).
+   forall u. istopology top ==> istopology {s INTER u | top s}) [sufficient2]
   proof
     let top be (A->bool)->bool;
     let u be A->bool;
     open_in (topology top) = top ==> istopology {s INTER u | top s} [sufficient3] by (DISCH_THEN ((o) SUBST1_TAC SYM) THEN REWRITE_TAC [ISTOPOLOGY_SUBTOPOLOGY]);
   qed by GEN_REWRITE_TAC LAND_CONV [topology_tybij], sufficient3;
-  forall (top :(A->bool)->bool) u.
-      istopology (top :(A->bool)->bool)
-      ==> istopology {u INTER s | (top :(A->bool)->bool) s} [sufficient] by ONCE_REWRITE_TAC [INTER_COMM], sufficient2;
+  (!(top :(A->bool)->bool).
+   forall u. istopology top ==> istopology {u INTER s | top s}) [sufficient] by ONCE_REWRITE_TAC [INTER_COMM], sufficient2;
 qed by REWRITE_TAC [RELATIVE_TO], sufficient;
 |miz}));;
 
@@ -1028,10 +1015,10 @@ let OPEN_IN_SUBTOPOLOGY = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:458:4:OPEN_IN_SUBTOPOLOGY:0", {miz|!(top:(?213148)topology) u s. (open_in (subtopology top u) s <=>
 (exists t. open_in top t /\ s = t INTER u))
 proof
-  forall (top :(?213148)topology) u s.
-      open_in (topology {s INTER u | open_in (top :(?213148)topology) s})
-      s <=>
-      (exists t. open_in (top :(?213148)topology) t /\ s = t INTER u) [sufficient] by (SIMP_TAC [REWRITE_RULE [CONJUNCT2 topology_tybij] ISTOPOLOGY_SUBTOPOLOGY] THEN REWRITE_TAC [EXTENSION; IN_ELIM_THM]);
+  (!(top :(?213148)topology).
+   forall u s.
+       open_in (topology {s INTER u | open_in top s}) s <=>
+       (exists t. open_in top t /\ s = t INTER u)) [sufficient] by (SIMP_TAC [REWRITE_RULE [CONJUNCT2 topology_tybij] ISTOPOLOGY_SUBTOPOLOGY] THEN REWRITE_TAC [EXTENSION; IN_ELIM_THM]);
 qed by REWRITE_TAC [subtopology], sufficient;
 |miz}));;
 
@@ -1092,16 +1079,18 @@ let OPEN_IN_OPEN_SUBTOPOLOGY = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:506:4:OPEN_IN_OPEN_SUBTOPOLOGY:0", {miz|!(top:(A)topology) s t. (open_in top s
 ==> (open_in (subtopology top s) t <=> open_in top t /\ t SUBSET s))
 proof
-  forall (top :(A)topology) s t.
-      open_in (top :(A)topology) s
-      ==> open_in (subtopology (top :(A)topology) s) t
-      ==> open_in (top :(A)topology) t /\ t SUBSET s [sufficient2] by (REWRITE_TAC [RIGHT_FORALL_IMP_THM; OPEN_IN_SUBTOPOLOGY_ALT] THEN SIMP_TAC [FORALL_IN_GSPEC; OPEN_IN_INTER; INTER_SUBSET]);
-  forall (top :(A)topology) s t.
-      open_in (top :(A)topology) s
-      ==> (open_in (subtopology (top :(A)topology) s) t
-           ==> open_in (top :(A)topology) t /\ t SUBSET s) /\
-          (open_in (top :(A)topology) t /\ t SUBSET s
-           ==> open_in (subtopology (top :(A)topology) s) t) [sufficient] by REWRITE_TAC [OPEN_IN_SUBSET_TOPSPACE], sufficient2;
+  (!(top :(A)topology).
+   forall s t.
+       open_in top s
+       ==> open_in (subtopology top s) t
+       ==> open_in top t /\ t SUBSET s) [sufficient2] by (REWRITE_TAC [RIGHT_FORALL_IMP_THM; OPEN_IN_SUBTOPOLOGY_ALT] THEN SIMP_TAC [FORALL_IN_GSPEC; OPEN_IN_INTER; INTER_SUBSET]);
+  (!(top :(A)topology).
+   forall s t.
+       open_in top s
+       ==> (open_in (subtopology top s) t
+            ==> open_in top t /\ t SUBSET s) /\
+           (open_in top t /\ t SUBSET s
+            ==> open_in (subtopology top s) t)) [sufficient] by REWRITE_TAC [OPEN_IN_SUBSET_TOPSPACE], sufficient2;
 qed by REWRITE_TAC [TAUT `(p <=> q) <=> (p ==> q) /\ (q ==> p)`], sufficient;
 |miz}));;
 
@@ -1144,12 +1133,10 @@ proof
     assume open_in top t [hyp3];
     thus exists t'. open_in top t' /\ s INTER t = t' INTER u by ASM_MESON_TAC [OPEN_IN_INTER; INTER_ACI], hyp, hyp2, hyp3;
   end;
-  forall (top :(?213519)topology) s t u.
-      (exists t. open_in (top :(?213519)topology) t /\ s = t INTER u) /\
-      open_in (top :(?213519)topology) t
-      ==> (exists t'.
-               open_in (top :(?213519)topology) t' /\
-               s INTER t = t' INTER u) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+  (!(top :(?213519)topology).
+   forall s t u.
+       (exists t. open_in top t /\ s = t INTER u) /\ open_in top t
+       ==> (exists t'. open_in top t' /\ s INTER t = t' INTER u)) [sufficient] by REPEAT STRIP_TAC, sufficient2;
 qed by REWRITE_TAC [OPEN_IN_SUBTOPOLOGY], sufficient;
 |miz}));;
 
@@ -1157,10 +1144,10 @@ let TOPSPACE_SUBTOPOLOGY = Miz3_inline.prove
  (`!top u. topspace(subtopology top u) = topspace top INTER u`,
   ("@binding:Multivariate/metric.ml:530:4:TOPSPACE_SUBTOPOLOGY:0", {miz|!(top:(?213541)topology) u. (topspace (subtopology top u) = topspace top INTER u)
 proof
-  forall (top :(?213541)topology) u.
-      UNIONS
-      {s | exists t. open_in (top :(?213541)topology) t /\ s = t INTER u} =
-      UNIONS {x INTER u | x IN {s | open_in (top :(?213541)topology) s}} [sufficient]
+  (!(top :(?213541)topology).
+   forall u.
+       UNIONS {s | exists t. open_in top t /\ s = t INTER u} =
+       UNIONS {x INTER u | x IN {s | open_in top s}}) [sufficient]
   proof
     let top be (?213541)topology;
     let u be ?213541->bool;
@@ -1197,10 +1184,11 @@ proof
     assume t = t'' INTER u [hyp4];
     thus exists t. open_in top t /\ s = t INTER u by (ASM_REWRITE_TAC [] THEN ASM_MESON_TAC [OPEN_IN_INTER; INTER_ACI]), hyp, hyp2, hyp3, hyp4;
   end;
-  forall (top :(A)topology) s t u.
-      (exists t'. open_in (top :(A)topology) t' /\ s = t' INTER t) /\
-      (exists t'. open_in (top :(A)topology) t' /\ t = t' INTER u)
-      ==> (exists t. open_in (top :(A)topology) t /\ s = t INTER u) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+  (!(top :(A)topology).
+   forall s t u.
+       (exists t'. open_in top t' /\ s = t' INTER t) /\
+       (exists t'. open_in top t' /\ t = t' INTER u)
+       ==> (exists t. open_in top t /\ s = t INTER u)) [sufficient] by REPEAT STRIP_TAC, sufficient2;
 qed by REWRITE_TAC [OPEN_IN_SUBTOPOLOGY], sufficient;
 |miz}));;
 
@@ -1325,16 +1313,18 @@ let CLOSED_IN_CLOSED_SUBTOPOLOGY = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:598:4:CLOSED_IN_CLOSED_SUBTOPOLOGY:0", {miz|!(top:(A)topology) s t. (closed_in top s
 ==> (closed_in (subtopology top s) t <=> closed_in top t /\ t SUBSET s))
 proof
-  forall (top :(A)topology) s t.
-      closed_in (top :(A)topology) s
-      ==> closed_in (subtopology (top :(A)topology) s) t
-      ==> closed_in (top :(A)topology) t /\ t SUBSET s [sufficient2] by (REWRITE_TAC [RIGHT_FORALL_IMP_THM; CLOSED_IN_SUBTOPOLOGY_ALT] THEN SIMP_TAC [FORALL_IN_GSPEC; CLOSED_IN_INTER; INTER_SUBSET]);
-  forall (top :(A)topology) s t.
-      closed_in (top :(A)topology) s
-      ==> (closed_in (subtopology (top :(A)topology) s) t
-           ==> closed_in (top :(A)topology) t /\ t SUBSET s) /\
-          (closed_in (top :(A)topology) t /\ t SUBSET s
-           ==> closed_in (subtopology (top :(A)topology) s) t) [sufficient] by REWRITE_TAC [CLOSED_IN_SUBSET_TOPSPACE], sufficient2;
+  (!(top :(A)topology).
+   forall s t.
+       closed_in top s
+       ==> closed_in (subtopology top s) t
+       ==> closed_in top t /\ t SUBSET s) [sufficient2] by (REWRITE_TAC [RIGHT_FORALL_IMP_THM; CLOSED_IN_SUBTOPOLOGY_ALT] THEN SIMP_TAC [FORALL_IN_GSPEC; CLOSED_IN_INTER; INTER_SUBSET]);
+  (!(top :(A)topology).
+   forall s t.
+       closed_in top s
+       ==> (closed_in (subtopology top s) t
+            ==> closed_in top t /\ t SUBSET s) /\
+           (closed_in top t /\ t SUBSET s
+            ==> closed_in (subtopology top s) t)) [sufficient] by REWRITE_TAC [CLOSED_IN_SUBSET_TOPSPACE], sufficient2;
 qed by REWRITE_TAC [TAUT `(p <=> q) <=> (p ==> q) /\ (q ==> p)`], sufficient;
 |miz}));;
 
@@ -1370,12 +1360,10 @@ proof
     assume closed_in top t [hyp3];
     thus exists t'. closed_in top t' /\ s INTER t = t' INTER u by ASM_MESON_TAC [CLOSED_IN_INTER; INTER_ACI], hyp, hyp2, hyp3;
   end;
-  forall (top :(?213990)topology) s t u.
-      (exists t. closed_in (top :(?213990)topology) t /\ s = t INTER u) /\
-      closed_in (top :(?213990)topology) t
-      ==> (exists t'.
-               closed_in (top :(?213990)topology) t' /\
-               s INTER t = t' INTER u) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+  (!(top :(?213990)topology).
+   forall s t u.
+       (exists t. closed_in top t /\ s = t INTER u) /\ closed_in top t
+       ==> (exists t'. closed_in top t' /\ s INTER t = t' INTER u)) [sufficient] by REPEAT STRIP_TAC, sufficient2;
 qed by REWRITE_TAC [CLOSED_IN_SUBTOPOLOGY], sufficient;
 |miz}));;
 
@@ -1410,10 +1398,11 @@ proof
     assume t = t'' INTER u [hyp4];
     thus exists t. closed_in top t /\ s = t INTER u by (ASM_REWRITE_TAC [] THEN ASM_MESON_TAC [CLOSED_IN_INTER; INTER_ACI]), hyp, hyp2, hyp3, hyp4;
   end;
-  forall (top :(A)topology) s t u.
-      (exists t'. closed_in (top :(A)topology) t' /\ s = t' INTER t) /\
-      (exists t'. closed_in (top :(A)topology) t' /\ t = t' INTER u)
-      ==> (exists t. closed_in (top :(A)topology) t /\ s = t INTER u) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+  (!(top :(A)topology).
+   forall s t u.
+       (exists t'. closed_in top t' /\ s = t' INTER t) /\
+       (exists t'. closed_in top t' /\ t = t' INTER u)
+       ==> (exists t. closed_in top t /\ s = t INTER u)) [sufficient] by REPEAT STRIP_TAC, sufficient2;
 qed by REWRITE_TAC [CLOSED_IN_SUBTOPOLOGY], sufficient;
 |miz}));;
 
@@ -2035,17 +2024,16 @@ proof
       {s | (ARBITRARY UNION_OF (FINITE INTERSECTION_OF B relative_to u)) s} [sufficient5] by REWRITE_TAC [UNION_OF; ARBITRARY; IN_ELIM_THM], sufficient6;
     qed by MATCH_MP_TAC (SET_RULE `x IN s ==> x SUBSET UNIONS s`), sufficient5;
   end;
-  forall (B :(A->bool)->bool) u.
-      UNIONS
-      {s | (ARBITRARY UNION_OF
-            (FINITE INTERSECTION_OF (B :(A->bool)->bool) relative_to u))
-           s} SUBSET
-      u /\
-      u SUBSET
-      UNIONS
-      {s | (ARBITRARY UNION_OF
-            (FINITE INTERSECTION_OF (B :(A->bool)->bool) relative_to u))
-           s} [sufficient] by REPEAT STRIP_TAC, first, second;
+  (!(B :(A->bool)->bool).
+   forall u.
+       UNIONS
+       {s | (ARBITRARY UNION_OF (FINITE INTERSECTION_OF B relative_to u))
+            s} SUBSET
+       u /\
+       u SUBSET
+       UNIONS
+       {s | (ARBITRARY UNION_OF (FINITE INTERSECTION_OF B relative_to u))
+            s}) [sufficient] by REPEAT STRIP_TAC, first, second;
 qed by REWRITE_TAC [OPEN_IN_SUBBASE; topspace; GSYM SUBSET_ANTISYM_EQ], sufficient;
 |miz}));;
 
@@ -2706,10 +2694,11 @@ let OPEN_IN_INTER_DERIVED_SET_OF_EQ = Miz3_inline.prove
 ==> s INTER top derived_set_of t =
     s INTER top derived_set_of (s INTER t))
 proof
-  forall (top :(A)topology) s t.
-      open_in (top :(A)topology) s
-      ==> s INTER (top :(A)topology) derived_set_of (s INTER t) SUBSET
-          (top :(A)topology) derived_set_of t [sufficient2]
+  (!(top :(A)topology).
+   forall s t.
+       open_in top s
+       ==> s INTER top derived_set_of (s INTER t) SUBSET
+           top derived_set_of t) [sufficient2]
   proof
     let top be (A)topology;
     let s t be A->bool;
@@ -2717,12 +2706,13 @@ proof
     s INTER t SUBSET t [sufficient4] by SET_TAC [], hyp;
     top derived_set_of (s INTER t) SUBSET top derived_set_of t [sufficient3] by MATCH_MP_TAC DERIVED_SET_OF_MONO, sufficient4;
   qed by MATCH_MP_TAC (SET_RULE `s SUBSET t ==> u INTER s SUBSET t`), sufficient3;
-  forall (top :(A)topology) s t.
-      open_in (top :(A)topology) s
-      ==> s INTER (top :(A)topology) derived_set_of t SUBSET
-          (top :(A)topology) derived_set_of (s INTER t) /\
-          s INTER (top :(A)topology) derived_set_of (s INTER t) SUBSET
-          (top :(A)topology) derived_set_of t [sufficient] by SIMP_TAC [OPEN_IN_INTER_DERIVED_SET_OF_SUBSET], sufficient2;
+  (!(top :(A)topology).
+   forall s t.
+       open_in top s
+       ==> s INTER top derived_set_of t SUBSET
+           top derived_set_of (s INTER t) /\
+           s INTER top derived_set_of (s INTER t) SUBSET
+           top derived_set_of t) [sufficient] by SIMP_TAC [OPEN_IN_INTER_DERIVED_SET_OF_SUBSET], sufficient2;
 qed by SIMP_TAC [GSYM SUBSET_ANTISYM_EQ; INTER_SUBSET; SUBSET_INTER], sufficient;
 |miz}));;
 
@@ -2989,11 +2979,11 @@ let DERIVED_SET_SUBSET_GEN = Miz3_inline.prove
         closed_in top (topspace top INTER s)`,
   ("@binding:Multivariate/metric.ml:1220:4:DERIVED_SET_SUBSET_GEN:0", {miz|!(top:(A)topology) s. (top derived_set_of s SUBSET s <=> closed_in top (topspace top INTER s))
 proof
-  forall (top :(A)topology) s.
-      (top :(A)topology) derived_set_of s SUBSET s <=>
-      (top :(A)topology) derived_set_of
-      (topspace (top :(A)topology) INTER s) SUBSET
-      topspace (top :(A)topology) INTER s [sufficient] by REWRITE_TAC [GSYM DERIVED_SET_OF_RESTRICT; SUBSET_INTER; DERIVED_SET_OF_SUBSET_TOPSPACE];
+  (!(top :(A)topology).
+   forall s.
+       top derived_set_of s SUBSET s <=>
+       top derived_set_of (topspace top INTER s) SUBSET
+       topspace top INTER s) [sufficient] by REWRITE_TAC [GSYM DERIVED_SET_OF_RESTRICT; SUBSET_INTER; DERIVED_SET_OF_SUBSET_TOPSPACE];
 qed by REWRITE_TAC [CLOSED_IN_CONTAINS_DERIVED_SET; INTER_SUBSET], sufficient;
 |miz}));;
 
@@ -3312,10 +3302,10 @@ let OPEN_IN_INTER_CLOSURE_OF_EQ = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:1374:4:OPEN_IN_INTER_CLOSURE_OF_EQ:0", {miz|!(top:(A)topology) s t. (open_in top s
 ==> s INTER top closure_of t = s INTER top closure_of (s INTER t))
 proof
-  forall (top :(A)topology) s t.
-      open_in (top :(A)topology) s
-      ==> s INTER (top :(A)topology) closure_of (s INTER t) SUBSET
-          (top :(A)topology) closure_of t [sufficient2]
+  (!(top :(A)topology).
+   forall s t.
+       open_in top s
+       ==> s INTER top closure_of (s INTER t) SUBSET top closure_of t) [sufficient2]
   proof
     let top be (A)topology;
     let s t be A->bool;
@@ -3323,12 +3313,11 @@ proof
     s INTER t SUBSET t [sufficient4] by SET_TAC [], hyp;
     top closure_of (s INTER t) SUBSET top closure_of t [sufficient3] by MATCH_MP_TAC CLOSURE_OF_MONO, sufficient4;
   qed by MATCH_MP_TAC (SET_RULE `s SUBSET t ==> u INTER s SUBSET t`), sufficient3;
-  forall (top :(A)topology) s t.
-      open_in (top :(A)topology) s
-      ==> s INTER (top :(A)topology) closure_of t SUBSET
-          (top :(A)topology) closure_of (s INTER t) /\
-          s INTER (top :(A)topology) closure_of (s INTER t) SUBSET
-          (top :(A)topology) closure_of t [sufficient] by SIMP_TAC [OPEN_IN_INTER_CLOSURE_OF_SUBSET], sufficient2;
+  (!(top :(A)topology).
+   forall s t.
+       open_in top s
+       ==> s INTER top closure_of t SUBSET top closure_of (s INTER t) /\
+           s INTER top closure_of (s INTER t) SUBSET top closure_of t) [sufficient] by SIMP_TAC [OPEN_IN_INTER_CLOSURE_OF_SUBSET], sufficient2;
 qed by SIMP_TAC [GSYM SUBSET_ANTISYM_EQ; INTER_SUBSET; SUBSET_INTER], sufficient;
 |miz}));;
 
@@ -3462,10 +3451,10 @@ proof
     assume u INTER s = s [hyp2];
     thus subtopology top u closure_of s = u INTER top closure_of s by (REWRITE_TAC [CLOSURE_OF_SUBTOPOLOGY] THEN ASM_MESON_TAC [OPEN_IN_INTER_CLOSURE_OF_EQ]), hyp2;
   end;
-  forall (top :(A)topology) u s.
-      open_in (top :(A)topology) u \/ u INTER s = s
-      ==> subtopology (top :(A)topology) u closure_of s =
-          u INTER (top :(A)topology) closure_of s [sufficient] by REPEAT STRIP_TAC, first, second;
+  (!(top :(A)topology).
+   forall u s.
+       open_in top u \/ u INTER s = s
+       ==> subtopology top u closure_of s = u INTER top closure_of s) [sufficient] by REPEAT STRIP_TAC, first, second;
 qed by REWRITE_TAC [SET_RULE `s SUBSET u <=> u INTER s = s`], sufficient;
 |miz}));;
 
@@ -3473,10 +3462,11 @@ let DISCRETE_TOPOLOGY_CLOSURE_OF = Miz3_inline.prove
  (`!u s:A->bool. (discrete_topology u) closure_of s = u INTER s`,
   ("@binding:Multivariate/metric.ml:1434:4:DISCRETE_TOPOLOGY_CLOSURE_OF:0", {miz|!(u:A->bool) s. (discrete_topology u closure_of s = u INTER s)
 proof
-  forall (u :A->bool) s.
-      discrete_topology (u :A->bool) closure_of
-      (topspace (discrete_topology (u :A->bool)) INTER s) =
-      (u :A->bool) INTER s [sufficient] by REWRITE_TAC [TOPSPACE_DISCRETE_TOPOLOGY; CLOSURE_OF_EQ; CLOSED_IN_DISCRETE_TOPOLOGY; INTER_SUBSET];
+  (!(u :A->bool).
+   forall s.
+       discrete_topology u closure_of
+       (topspace (discrete_topology u) INTER s) =
+       u INTER s) [sufficient] by REWRITE_TAC [TOPSPACE_DISCRETE_TOPOLOGY; CLOSURE_OF_EQ; CLOSED_IN_DISCRETE_TOPOLOGY; INTER_SUBSET];
 qed by ONCE_REWRITE_TAC [CLOSURE_OF_RESTRICT], sufficient;
 |miz}));;
 
@@ -3649,7 +3639,7 @@ proof
       {(x :A) | exists t.
                     open_in top t /\
                     (x :A) IN t /\
-                    (forall (x :A). (x :A) IN t ==> (x :A) IN INTERS f)}
+                    (!(x :A). x IN t ==> x IN INTERS f)}
       ==> (x :A) IN
           {a | forall s.
                    s IN f
@@ -3657,8 +3647,7 @@ proof
                        {(x :A) | exists t.
                                      open_in top t /\
                                      (x :A) IN t /\
-                                     (forall (x :A).
-                                          (x :A) IN t ==> (x :A) IN s)}} [sufficient] by (REWRITE_TAC [IN_ELIM_THM; IN_INTERS] THEN MESON_TAC []);
+                                     (!(x :A). x IN t ==> x IN s)}} [sufficient] by (REWRITE_TAC [IN_ELIM_THM; IN_INTERS] THEN MESON_TAC []);
 qed by REWRITE_TAC [SUBSET; interior_of; INTERS_GSPEC], sufficient;
 |miz}));;
 
@@ -3716,16 +3705,14 @@ let INTERIOR_OF_COMPLEMENT = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:1575:4:INTERIOR_OF_COMPLEMENT:0", {miz|!(top:(A)topology) s. (top interior_of (topspace top DIFF s) =
 topspace top DIFF top closure_of s)
 proof
-  forall (top :(A)topology) s.
-      {x | exists t.
-               open_in (top :(A)topology) t /\
-               x IN t /\
-               t SUBSET topspace (top :(A)topology) DIFF s} =
-      topspace (top :(A)topology) DIFF
-      {x | x IN topspace (top :(A)topology) /\
-           (forall t.
-                x IN t /\ open_in (top :(A)topology) t
-                ==> (exists y. y IN s /\ y IN t))} [sufficient] by (REWRITE_TAC [EXTENSION; IN_DIFF; IN_ELIM_THM; SUBSET] THEN MESON_TAC [REWRITE_RULE [SUBSET] OPEN_IN_SUBSET]);
+  (!(top :(A)topology).
+   forall s.
+       {x | exists t.
+                open_in top t /\ x IN t /\ t SUBSET topspace top DIFF s} =
+       topspace top DIFF
+       {x | x IN topspace top /\
+            (forall t.
+                 x IN t /\ open_in top t ==> (exists y. y IN s /\ y IN t))}) [sufficient] by (REWRITE_TAC [EXTENSION; IN_DIFF; IN_ELIM_THM; SUBSET] THEN MESON_TAC [REWRITE_RULE [SUBSET] OPEN_IN_SUBSET]);
 qed by REWRITE_TAC [interior_of; closure_of], sufficient;
 |miz}));;
 
@@ -3752,10 +3739,10 @@ let CLOSURE_OF_INTERIOR_OF = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:1592:4:CLOSURE_OF_INTERIOR_OF:0", {miz|!(top:(A)topology) s. (top closure_of s =
 topspace top DIFF top interior_of (topspace top DIFF s))
 proof
-  forall (top :(A)topology) s.
-      (top :(A)topology) closure_of s =
-      topspace (top :(A)topology) DIFF
-      (topspace (top :(A)topology) DIFF (top :(A)topology) closure_of s) [sufficient] by REWRITE_TAC [SET_RULE `s = t DIFF (t DIFF s) <=> s SUBSET t`; CLOSURE_OF_SUBSET_TOPSPACE];
+  (!(top :(A)topology).
+   forall s.
+       top closure_of s =
+       topspace top DIFF (topspace top DIFF top closure_of s)) [sufficient] by REWRITE_TAC [SET_RULE `s = t DIFF (t DIFF s) <=> s SUBSET t`; CLOSURE_OF_SUBSET_TOPSPACE];
 qed by REWRITE_TAC [INTERIOR_OF_COMPLEMENT], sufficient;
 |miz}));;
 
@@ -3818,13 +3805,11 @@ proof
   forall top s u (x :A).
       (x :A) IN u /\
       (exists t.
-           open_in top t /\
-           (x :A) IN t /\
-           (forall (x :A). (x :A) IN t ==> (x :A) IN s))
+           open_in top t /\ (x :A) IN t /\ (!(x :A). x IN t ==> x IN s))
       ==> (exists t.
                (exists t'. open_in top t' /\ t = t' INTER u) /\
                (x :A) IN t /\
-               (forall (x :A). (x :A) IN t ==> (x :A) IN s)) [sufficient]
+               (!(x :A). x IN t ==> x IN s)) [sufficient]
   proof
     let top be (A)topology;
     let s u be A->bool;
@@ -3997,29 +3982,24 @@ let DENSE_INTERSECTS_OPEN = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:1670:4:DENSE_INTERSECTS_OPEN:0", {miz|!(top:(A)topology) s. (top closure_of s = topspace top <=>
 (forall t. open_in top t /\ ~(t = {}) ==> ~(s INTER t = {})))
 proof
-  forall (top :(A)topology) s.
-      (forall t.
-           open_in (top :(A)topology) t /\ ~(t = {})
-           ==> ~(t DIFF (topspace (top :(A)topology) DIFF s) = {})) <=>
-      (forall t.
-           open_in (top :(A)topology) t /\ ~(t = {})
-           ==> ~(s INTER t = {})) [sufficient3] by SIMP_TAC
+  (!(top :(A)topology).
+   forall s.
+       (forall t.
+            open_in top t /\ ~(t = {})
+            ==> ~(t DIFF (topspace top DIFF s) = {})) <=>
+       (forall t. open_in top t /\ ~(t = {}) ==> ~(s INTER t = {}))) [sufficient3] by SIMP_TAC
     [OPEN_IN_SUBSET;
     SET_RULE
       `t SUBSET u ==> (~(t DIFF (u DIFF s) = {}) <=> ~(s INTER t = {}))`];
-  forall (top :(A)topology) s.
-      (top :(A)topology) interior_of (topspace (top :(A)topology) DIFF s) =
-      {} <=>
-      (forall t.
-           open_in (top :(A)topology) t /\ ~(t = {})
-           ==> ~(s INTER t = {})) [sufficient2] by REWRITE_TAC [INTERIOR_OF_EQ_EMPTY_ALT], sufficient3;
-  forall (top :(A)topology) s.
-      topspace (top :(A)topology) DIFF
-      (top :(A)topology) interior_of (topspace (top :(A)topology) DIFF s) =
-      topspace (top :(A)topology) <=>
-      (forall t.
-           open_in (top :(A)topology) t /\ ~(t = {})
-           ==> ~(s INTER t = {})) [sufficient] by SIMP_TAC
+  (!(top :(A)topology).
+   forall s.
+       top interior_of (topspace top DIFF s) = {} <=>
+       (forall t. open_in top t /\ ~(t = {}) ==> ~(s INTER t = {}))) [sufficient2] by REWRITE_TAC [INTERIOR_OF_EQ_EMPTY_ALT], sufficient3;
+  (!(top :(A)topology).
+   forall s.
+       topspace top DIFF top interior_of (topspace top DIFF s) =
+       topspace top <=>
+       (forall t. open_in top t /\ ~(t = {}) ==> ~(s INTER t = {}))) [sufficient] by SIMP_TAC
     [INTERIOR_OF_SUBSET_TOPSPACE;
     SET_RULE `s SUBSET u ==> (u DIFF s = u <=> s = {})`], sufficient2;
 qed by REWRITE_TAC [CLOSURE_OF_INTERIOR_OF], sufficient;
@@ -4171,10 +4151,11 @@ let DISCRETE_TOPOLOGY_INTERIOR_OF = Miz3_inline.prove
  (`!u s:A->bool. (discrete_topology u) interior_of s = u INTER s`,
   ("@binding:Multivariate/metric.ml:1710:4:DISCRETE_TOPOLOGY_INTERIOR_OF:0", {miz|!(u:A->bool) s. (discrete_topology u interior_of s = u INTER s)
 proof
-  forall (u :A->bool) s.
-      discrete_topology (u :A->bool) interior_of
-      (topspace (discrete_topology (u :A->bool)) INTER s) =
-      (u :A->bool) INTER s [sufficient] by REWRITE_TAC [TOPSPACE_DISCRETE_TOPOLOGY; INTERIOR_OF_EQ; OPEN_IN_DISCRETE_TOPOLOGY; INTER_SUBSET];
+  (!(u :A->bool).
+   forall s.
+       discrete_topology u interior_of
+       (topspace (discrete_topology u) INTER s) =
+       u INTER s) [sufficient] by REWRITE_TAC [TOPSPACE_DISCRETE_TOPOLOGY; INTERIOR_OF_EQ; OPEN_IN_DISCRETE_TOPOLOGY; INTER_SUBSET];
 qed by ONCE_REWRITE_TAC [INTERIOR_OF_RESTRICT], sufficient;
 |miz}));;
 
@@ -4580,13 +4561,11 @@ let FRONTIER_OF_INTER_CLOSED_IN = Miz3_inline.prove
 ==> top frontier_of (s INTER t) =
     top frontier_of s INTER t UNION s INTER top frontier_of t)
 proof
-  forall (top :(A)topology) s t.
-      closed_in (top :(A)topology) s /\ closed_in (top :(A)topology) t
-      ==> (s INTER t) INTER
-          ((top :(A)topology) frontier_of s UNION
-           (top :(A)topology) frontier_of t) =
-          (top :(A)topology) frontier_of s INTER t UNION
-          s INTER (top :(A)topology) frontier_of t [sufficient]
+  (!(top :(A)topology).
+   forall s t.
+       closed_in top s /\ closed_in top t
+       ==> (s INTER t) INTER (top frontier_of s UNION top frontier_of t) =
+           top frontier_of s INTER t UNION s INTER top frontier_of t) [sufficient]
   proof
     let top be (A)topology;
     let s t be A->bool;
@@ -4608,11 +4587,11 @@ let FRONTIER_OF_UNION_SUBSET = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:1897:4:FRONTIER_OF_UNION_SUBSET:0", {miz|!(top:(A)topology) s t. (top frontier_of (s UNION t) SUBSET
 top frontier_of s UNION top frontier_of t)
 proof
-  forall (top :(A)topology) s t.
-      (top :(A)topology) frontier_of
-      (topspace (top :(A)topology) DIFF (s UNION t)) SUBSET
-      (top :(A)topology) frontier_of (topspace (top :(A)topology) DIFF s) UNION
-      (top :(A)topology) frontier_of (topspace (top :(A)topology) DIFF t) [sufficient] by REWRITE_TAC [SET_RULE `u DIFF (s UNION t) = (u DIFF s) INTER (u DIFF t)`; FRONTIER_OF_INTER_SUBSET];
+  (!(top :(A)topology).
+   forall s t.
+       top frontier_of (topspace top DIFF (s UNION t)) SUBSET
+       top frontier_of (topspace top DIFF s) UNION
+       top frontier_of (topspace top DIFF t)) [sufficient] by REWRITE_TAC [SET_RULE `u DIFF (s UNION t) = (u DIFF s) INTER (u DIFF t)`; FRONTIER_OF_INTER_SUBSET];
 qed by ONCE_REWRITE_TAC [GSYM FRONTIER_OF_COMPLEMENT], sufficient;
 |miz}));;
 
@@ -5875,8 +5854,7 @@ let CLOSED_IN_LOCALLY_FINITE_UNIONS = Miz3_inline.prove
 ==> closed_in top (UNIONS f))
 proof
   forall top f.
-      (forall (s :A->bool).
-           (s :A->bool) IN f ==> closed_in top (s :A->bool)) /\
+      (!(s :A->bool). s IN f ==> closed_in top s) /\
       (forall u. u IN f ==> u SUBSET topspace top) /\
       (forall x.
            x IN topspace top
@@ -6424,289 +6402,172 @@ proof
   let f be A->B;
   let s be A->bool;
   assume continuous_map (top,top') f [hyp];
-  now [sufficient]
-    assume IMAGE f (topspace top) SUBSET topspace top' [hyp2];
-    thus IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s
+  IMAGE f (topspace top) SUBSET topspace top' [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+  IMAGE f (top closure_of (topspace top INTER s)) SUBSET
+  top' closure_of IMAGE f (topspace top INTER s) /\
+  top' closure_of IMAGE f (topspace top INTER s) SUBSET
+  top' closure_of (topspace top' INTER IMAGE f s) [sufficient2]
+  proof
+    thus IMAGE f (top closure_of (topspace top INTER s)) SUBSET
+    top' closure_of IMAGE f (topspace top INTER s)
     proof
-      IMAGE f (top closure_of (topspace top INTER s)) SUBSET
-      top' closure_of IMAGE f (topspace top INTER s) /\
-      top' closure_of IMAGE f (topspace top INTER s) SUBSET
-      top' closure_of (topspace top' INTER IMAGE f s) [sufficient3]
+      forall s.
+          s SUBSET topspace top
+          ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s [sufficient5]
       proof
-        thus IMAGE f (top closure_of (topspace top INTER s)) SUBSET
-        top' closure_of IMAGE f (topspace top INTER s)
+        let s be A->bool;
+        assume s SUBSET topspace top [hyp2];
+        s SUBSET
+        {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s} /\
+        closed_in top
+        {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s} [sufficient7]
         proof
-          forall s.
-              s SUBSET topspace top
-              ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s [sufficient6]
+          thus s SUBSET
+          {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s}
           proof
-            let s be A->bool;
-            assume s SUBSET topspace top [hyp3];
-            s SUBSET
-            {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s} /\
-            closed_in top
-            {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s} [sufficient8]
+            s SUBSET top closure_of s /\ IMAGE f s SUBSET top' closure_of IMAGE f s [sufficient9]
             proof
-              thus s SUBSET
-              {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s}
+              thus s SUBSET top closure_of s by MATCH_MP_TAC CLOSURE_OF_SUBSET, hyp2;
+              thus IMAGE f s SUBSET top' closure_of IMAGE f s
               proof
-                s SUBSET top closure_of s /\ IMAGE f s SUBSET top' closure_of IMAGE f s [sufficient10]
-                proof
-                  thus s SUBSET top closure_of s by MATCH_MP_TAC CLOSURE_OF_SUBSET, hyp3;
-                  thus IMAGE f s SUBSET top' closure_of IMAGE f s
-                  proof
-                    IMAGE f s SUBSET topspace top' [sufficient11] by ASM SET_TAC [], hyp, hyp2, hyp3;
-                  qed by MATCH_MP_TAC CLOSURE_OF_SUBSET, sufficient11;
-                end;
-              qed by MATCH_MP_TAC
-                (SET_RULE
-                   `s SUBSET s' /\ IMAGE f s SUBSET t'
-                    ==> s SUBSET {x | x IN s' /\ f x IN t'}`), sufficient10;
-              thus closed_in top
-              {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s}
-              proof
-                exists top''.
-                    continuous_map (top,top'') f /\
-                    closed_in top (top closure_of s) /\
-                    closed_in top'' (top' closure_of IMAGE f s) [sufficient9]
-                proof
-                  take top';
-                qed by ASM_REWRITE_TAC [CLOSED_IN_CLOSURE_OF], hyp;
-              qed by MATCH_MP_TAC CLOSED_IN_CONTINUOUS_MAP_PREIMAGE_GEN, sufficient9;
+                IMAGE f s SUBSET topspace top' [sufficient10] by ASM SET_TAC [], hyp, fact, hyp2;
+              qed by MATCH_MP_TAC CLOSURE_OF_SUBSET, sufficient10;
             end;
-            top closure_of s SUBSET
-            {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s} [sufficient7] by MATCH_MP_TAC CLOSURE_OF_MINIMAL, sufficient8;
-          qed by REWRITE_TAC
-            [SET_RULE
-               `IMAGE f s SUBSET t <=> s SUBSET {x | x IN s /\ f x IN t}`], sufficient7;
-          topspace top INTER s SUBSET topspace top
-          ==> IMAGE f (top closure_of (topspace top INTER s)) SUBSET
-              top' closure_of IMAGE f (topspace top INTER s) [sufficient5] by SPEC_TAC
-            (`topspace top INTER s:A->bool`, `s:A->bool`), hyp, hyp2, sufficient6;
-        qed by MP_TAC
-          (SET_RULE `(topspace top INTER s:A->bool) SUBSET topspace top`), hyp, hyp2, sufficient5;
-        thus top' closure_of IMAGE f (topspace top INTER s) SUBSET
-        top' closure_of (topspace top' INTER IMAGE f s)
-        proof
-          IMAGE f (topspace top INTER s) SUBSET topspace top' INTER IMAGE f s [sufficient4] by ASM SET_TAC [], hyp, hyp2;
-        qed by MATCH_MP_TAC CLOSURE_OF_MONO, sufficient4;
-      end;
-      IMAGE f (top closure_of (topspace top INTER s)) SUBSET
-      top' closure_of (topspace top' INTER IMAGE f s) [sufficient2] by TRANS_TAC SUBSET_TRANS
-        `top' closure_of (IMAGE (f:A->B) (topspace top INTER s))`, hyp, hyp2, sufficient3;
-    qed by ONCE_REWRITE_TAC [CLOSURE_OF_RESTRICT], sufficient2;
+          qed by MATCH_MP_TAC
+            (SET_RULE
+               `s SUBSET s' /\ IMAGE f s SUBSET t'
+                ==> s SUBSET {x | x IN s' /\ f x IN t'}`), sufficient9;
+          thus closed_in top
+          {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s}
+          proof
+            exists top''.
+                continuous_map (top,top'') f /\
+                closed_in top (top closure_of s) /\
+                closed_in top'' (top' closure_of IMAGE f s) [sufficient8]
+            proof
+              take top';
+            qed by ASM_REWRITE_TAC [CLOSED_IN_CLOSURE_OF], hyp;
+          qed by MATCH_MP_TAC CLOSED_IN_CONTINUOUS_MAP_PREIMAGE_GEN, sufficient8;
+        end;
+        top closure_of s SUBSET
+        {x | x IN top closure_of s /\ f x IN top' closure_of IMAGE f s} [sufficient6] by MATCH_MP_TAC CLOSURE_OF_MINIMAL, sufficient7;
+      qed by REWRITE_TAC
+        [SET_RULE
+           `IMAGE f s SUBSET t <=> s SUBSET {x | x IN s /\ f x IN t}`], sufficient6;
+      topspace top INTER s SUBSET topspace top
+      ==> IMAGE f (top closure_of (topspace top INTER s)) SUBSET
+          top' closure_of IMAGE f (topspace top INTER s) [sufficient4] by SPEC_TAC
+        (`topspace top INTER s:A->bool`, `s:A->bool`), hyp, fact, sufficient5;
+    qed by MP_TAC
+      (SET_RULE `(topspace top INTER s:A->bool) SUBSET topspace top`), hyp, fact, sufficient4;
+    thus top' closure_of IMAGE f (topspace top INTER s) SUBSET
+    top' closure_of (topspace top' INTER IMAGE f s)
+    proof
+      IMAGE f (topspace top INTER s) SUBSET topspace top' INTER IMAGE f s [sufficient3] by ASM SET_TAC [], hyp, fact;
+    qed by MATCH_MP_TAC CLOSURE_OF_MONO, sufficient3;
   end;
-qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE)), hyp, sufficient;
+  IMAGE f (top closure_of (topspace top INTER s)) SUBSET
+  top' closure_of (topspace top' INTER IMAGE f s) [sufficient] by TRANS_TAC SUBSET_TRANS
+    `top' closure_of (IMAGE (f:A->B) (topspace top INTER s))`, hyp, fact, sufficient2;
+qed by ONCE_REWRITE_TAC [CLOSURE_OF_RESTRICT], sufficient;
 |miz}));;
 
 let [CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET;
      CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET_ALT;
-     CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET_GEN] = [(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2355:5:CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    (!(s:A->bool).
-         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-         ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-         (top':(B)topology) closure_of
-         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [1]
+     CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET_GEN] = [(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2355:5:CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET:0" {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  !f.
+      continuous_map (top,top') f =
+      (!s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s))) [1]
 proof
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-           (top':(B)topology) closure_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-               (top':(B)topology) closure_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-            (top':(B)topology) closure_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [2]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             IMAGE f (top closure_of s) SUBSET
+             top' closure_of IMAGE f s) /\
+        continuous_map (top,top') f =
+        (!s.
+             s SUBSET topspace top
+             ==> IMAGE f (top closure_of s) SUBSET
+                 top' closure_of IMAGE f s) /\
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!s.
+              IMAGE f (top closure_of s) SUBSET
+              top' closure_of IMAGE f s)))) [2]
   proof
     let top be (A)topology;
     let top' be (B)topology;
     let f be A->B;
-    (!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [3]
+    (!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f [3]
     proof
-      assume !(s:A->bool).
-                 (s:A->bool) SUBSET
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-                     (top':(B)topology) closure_of
-                     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     (s:A->bool) [4];
-      (top':(B)topology) closure_of
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (topspace:(B)topology->B->bool) (top':(B)topology) [5]
+      assume !s.
+                 s SUBSET topspace top
+                 ==> IMAGE f (top closure_of s) SUBSET
+                     top' closure_of IMAGE f s [4];
+      top' closure_of IMAGE f (topspace top) SUBSET topspace top' [5]
         from REWRITE_TAC [CLOSURE_OF_SUBSET_TOPSPACE];
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (top':(B)topology) closure_of
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology))
-      ==> (!(x:A).
-               (x:A) IN
-               (topspace:(A)topology->A->bool) (top:(A)topology)
-               ==> (f:A->B) (x:A) IN
-                   (topspace:(B)topology->B->bool) (top':(B)topology)) [6]
+      IMAGE f (topspace top) SUBSET
+      top' closure_of IMAGE f (topspace top)
+      ==> (!x. x IN topspace top ==> f x IN topspace top') [6]
         by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (SET_RULE
      (parse_term
         "v' SUBSET v ==> IMAGE f u SUBSET v' ==> !x. x IN u ==> f x IN v"))),5;
-      ((topspace:(A)topology->A->bool) (top:(A)topology) SUBSET
-       (topspace:(A)topology->A->bool) (top:(A)topology)
-       ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) closure_of
-            (topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-           (top':(B)topology) closure_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((topspace:(A)topology->A->bool) (top:(A)topology)))
-      ==> (!(x:A).
-               (x:A) IN
-               (topspace:(A)topology->A->bool) (top:(A)topology)
-               ==> (f:A->B) (x:A) IN
-                   (topspace:(B)topology->B->bool) (top':(B)topology)) [7]
+      (topspace top SUBSET topspace top
+       ==> IMAGE f (top closure_of topspace top) SUBSET
+           top' closure_of IMAGE f (topspace top))
+      ==> (!x. x IN topspace top ==> f x IN topspace top') [7]
         by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET_REFL; CLOSURE_OF_TOPSPACE]),6;
-      !(x:A).
-          (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-          ==> (f:A->B) (x:A) IN
-              (topspace:(B)topology->B->bool) (top':(B)topology) [8]
+      !x. x IN topspace top ==> f x IN topspace top' [8]
         by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "topspace top:A->bool")))),4,7;
-      !(c:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (c:B->bool)} [9]
+      !c.
+          closed_in top' c
+          ==> closed_in top {x | x IN topspace top /\ f x IN c} [9]
       proof
         let c be B->bool;
-        (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-        (c:B->bool)
-        ==> (closed_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (c:B->bool)} [10]
+        closed_in top' c
+        ==> closed_in top {x | x IN topspace top /\ f x IN c} [10]
         proof
-          assume (closed_in:(B)topology->(B->bool)->bool)
-                 (top':(B)topology)
-                 (c:B->bool) [11];
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (c:B->bool) /\
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool) [12]
+          assume closed_in top' c [11];
+          IMAGE f {x | x IN topspace top /\ f x IN c} SUBSET c /\
+          closed_in top' c [12]
             by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),4,11;
-          (top':(B)topology) closure_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (c:B->bool) [13]
+          top' closure_of IMAGE f {x | x IN topspace top /\ f x IN c} SUBSET
+          c [13]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC CLOSURE_OF_MINIMAL),4,11,12;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (top':(B)topology) closure_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)}
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-              ((top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-              (c:B->bool) [14]
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          top' closure_of IMAGE f {x | x IN topspace top /\ f x IN c}
+          ==> IMAGE f
+              (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+              c [14]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS)),4,11,13;
-          ({(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) closure_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-               (top':(B)topology) closure_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)})
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-              ((top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-              (c:B->bool) [15]
+          ({x | x IN topspace top /\ f x IN c} SUBSET topspace top
+           ==> IMAGE f
+               (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+               top' closure_of
+               IMAGE f {x | x IN topspace top /\ f x IN c})
+          ==> IMAGE f
+              (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+              c [15]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET_RESTRICT]),4,11,14;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (c:B->bool) [16]
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          c [16]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
   (fun th ->
      W ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) th)) lhand) snd))),4,11,15;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (topspace:(A)topology->A->bool) (top:(A)topology) /\
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (c:B->bool) [17]
+          top closure_of {x | x IN topspace top /\ f x IN c} SUBSET
+          topspace top /\
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          c [17]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CLOSURE_OF_SUBSET_TOPSPACE]),4,11,16;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} [18]
+          top closure_of {x | x IN topspace top /\ f x IN c} SUBSET
+          {x | x IN topspace top /\ f x IN c} [18]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
   [SET_RULE
      (parse_term
@@ -6714,323 +6575,160 @@ proof
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM CLOSURE_OF_SUBSET_EQ; SUBSET_RESTRICT]),4,11,18;
       qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),4,10;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-      (!(c:B->bool).
-           (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-           (c:B->bool)
-           ==> (closed_in:(A)topology->(A->bool)->bool)
-               (top:(A)topology)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) [19]
+      (!x. x IN topspace top ==> f x IN topspace top') /\
+      (!c.
+           closed_in top' c
+           ==> closed_in top {x | x IN topspace top /\ f x IN c}) [19]
         by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,8,9;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN]),4,19;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [20]
+    (continuous_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    ((!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f) [20]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE]),3;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (!(s:A->bool).
-    (s:A->bool) SUBSET
-    (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-        (top':(B)topology) closure_of
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [21]
+    (continuous_map (top,top') f
+    ==> (!s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)) /\
+    ((!s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> (!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)) /\
+    (continuous_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    ((!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f) [21]
       by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [CONTINUOUS_MAP_IMAGE_CLOSURE_SUBSET]),20;
   qed
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (TAUT
      (parse_term
         "(p ==> q) /\\ (q ==> q') /\\ (p ==> r) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)"))),21;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-            (top':(B)topology) closure_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (s:A->bool) SUBSET
-            (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-                (top':(B)topology) closure_of
-                (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(s:A->bool).
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-             (top':(B)topology) closure_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)))) [22]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             IMAGE f (top closure_of s) SUBSET
+             top' closure_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             s SUBSET topspace top
+             ==> IMAGE f (top closure_of s) SUBSET
+                 top' closure_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!s.
+              IMAGE f (top closure_of s) SUBSET
+              top' closure_of IMAGE f s)))) [22]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        !s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s) /\\\n   (!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        !s. s SUBSET topspace top\n            ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s) /\\\n   (!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        IMAGE f (topspace top) SUBSET topspace top' /\\\n        !s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 0))),22;
-|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2356:5:CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET_ALT:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    (!(s:A->bool).
-         (s:A->bool) SUBSET
-         (topspace:(A)topology->A->bool) (top:(A)topology)
-         ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-             (top':(B)topology) closure_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [1]
+|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2356:5:CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET_ALT:0" {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  !f.
+      continuous_map (top,top') f =
+      (!s.
+           s SUBSET topspace top
+           ==> IMAGE f (top closure_of s) SUBSET
+               top' closure_of IMAGE f s))) [1]
 proof
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-           (top':(B)topology) closure_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-               (top':(B)topology) closure_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-            (top':(B)topology) closure_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [2]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             IMAGE f (top closure_of s) SUBSET
+             top' closure_of IMAGE f s) /\
+        continuous_map (top,top') f =
+        (!s.
+             s SUBSET topspace top
+             ==> IMAGE f (top closure_of s) SUBSET
+                 top' closure_of IMAGE f s) /\
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!s.
+              IMAGE f (top closure_of s) SUBSET
+              top' closure_of IMAGE f s)))) [2]
   proof
     let top be (A)topology;
     let top' be (B)topology;
     let f be A->B;
-    (!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [3]
+    (!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f [3]
     proof
-      assume !(s:A->bool).
-                 (s:A->bool) SUBSET
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-                     (top':(B)topology) closure_of
-                     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     (s:A->bool) [4];
-      (top':(B)topology) closure_of
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (topspace:(B)topology->B->bool) (top':(B)topology) [5]
+      assume !s.
+                 s SUBSET topspace top
+                 ==> IMAGE f (top closure_of s) SUBSET
+                     top' closure_of IMAGE f s [4];
+      top' closure_of IMAGE f (topspace top) SUBSET topspace top' [5]
         from REWRITE_TAC [CLOSURE_OF_SUBSET_TOPSPACE];
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (top':(B)topology) closure_of
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology))
-      ==> (!(x:A).
-               (x:A) IN
-               (topspace:(A)topology->A->bool) (top:(A)topology)
-               ==> (f:A->B) (x:A) IN
-                   (topspace:(B)topology->B->bool) (top':(B)topology)) [6]
+      IMAGE f (topspace top) SUBSET
+      top' closure_of IMAGE f (topspace top)
+      ==> (!x. x IN topspace top ==> f x IN topspace top') [6]
         by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (SET_RULE
      (parse_term
         "v' SUBSET v ==> IMAGE f u SUBSET v' ==> !x. x IN u ==> f x IN v"))),5;
-      ((topspace:(A)topology->A->bool) (top:(A)topology) SUBSET
-       (topspace:(A)topology->A->bool) (top:(A)topology)
-       ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) closure_of
-            (topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-           (top':(B)topology) closure_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((topspace:(A)topology->A->bool) (top:(A)topology)))
-      ==> (!(x:A).
-               (x:A) IN
-               (topspace:(A)topology->A->bool) (top:(A)topology)
-               ==> (f:A->B) (x:A) IN
-                   (topspace:(B)topology->B->bool) (top':(B)topology)) [7]
+      (topspace top SUBSET topspace top
+       ==> IMAGE f (top closure_of topspace top) SUBSET
+           top' closure_of IMAGE f (topspace top))
+      ==> (!x. x IN topspace top ==> f x IN topspace top') [7]
         by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET_REFL; CLOSURE_OF_TOPSPACE]),6;
-      !(x:A).
-          (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-          ==> (f:A->B) (x:A) IN
-              (topspace:(B)topology->B->bool) (top':(B)topology) [8]
+      !x. x IN topspace top ==> f x IN topspace top' [8]
         by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "topspace top:A->bool")))),4,7;
-      !(c:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (c:B->bool)} [9]
+      !c.
+          closed_in top' c
+          ==> closed_in top {x | x IN topspace top /\ f x IN c} [9]
       proof
         let c be B->bool;
-        (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-        (c:B->bool)
-        ==> (closed_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (c:B->bool)} [10]
+        closed_in top' c
+        ==> closed_in top {x | x IN topspace top /\ f x IN c} [10]
         proof
-          assume (closed_in:(B)topology->(B->bool)->bool)
-                 (top':(B)topology)
-                 (c:B->bool) [11];
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (c:B->bool) /\
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool) [12]
+          assume closed_in top' c [11];
+          IMAGE f {x | x IN topspace top /\ f x IN c} SUBSET c /\
+          closed_in top' c [12]
             by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),4,11;
-          (top':(B)topology) closure_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (c:B->bool) [13]
+          top' closure_of IMAGE f {x | x IN topspace top /\ f x IN c} SUBSET
+          c [13]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC CLOSURE_OF_MINIMAL),4,11,12;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (top':(B)topology) closure_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)}
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-              ((top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-              (c:B->bool) [14]
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          top' closure_of IMAGE f {x | x IN topspace top /\ f x IN c}
+          ==> IMAGE f
+              (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+              c [14]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS)),4,11,13;
-          ({(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) closure_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-               (top':(B)topology) closure_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)})
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-              ((top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-              (c:B->bool) [15]
+          ({x | x IN topspace top /\ f x IN c} SUBSET topspace top
+           ==> IMAGE f
+               (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+               top' closure_of
+               IMAGE f {x | x IN topspace top /\ f x IN c})
+          ==> IMAGE f
+              (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+              c [15]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET_RESTRICT]),4,11,14;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (c:B->bool) [16]
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          c [16]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
   (fun th ->
      W ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) th)) lhand) snd))),4,11,15;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (topspace:(A)topology->A->bool) (top:(A)topology) /\
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (c:B->bool) [17]
+          top closure_of {x | x IN topspace top /\ f x IN c} SUBSET
+          topspace top /\
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          c [17]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CLOSURE_OF_SUBSET_TOPSPACE]),4,11,16;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} [18]
+          top closure_of {x | x IN topspace top /\ f x IN c} SUBSET
+          {x | x IN topspace top /\ f x IN c} [18]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
   [SET_RULE
      (parse_term
@@ -7038,324 +6736,159 @@ proof
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM CLOSURE_OF_SUBSET_EQ; SUBSET_RESTRICT]),4,11,18;
       qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),4,10;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-      (!(c:B->bool).
-           (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-           (c:B->bool)
-           ==> (closed_in:(A)topology->(A->bool)->bool)
-               (top:(A)topology)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) [19]
+      (!x. x IN topspace top ==> f x IN topspace top') /\
+      (!c.
+           closed_in top' c
+           ==> closed_in top {x | x IN topspace top /\ f x IN c}) [19]
         by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,8,9;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN]),4,19;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [20]
+    (continuous_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    ((!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f) [20]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE]),3;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (!(s:A->bool).
-    (s:A->bool) SUBSET
-    (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-        (top':(B)topology) closure_of
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [21]
+    (continuous_map (top,top') f
+    ==> (!s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)) /\
+    ((!s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> (!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)) /\
+    (continuous_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    ((!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f) [21]
       by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [CONTINUOUS_MAP_IMAGE_CLOSURE_SUBSET]),20;
   qed
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (TAUT
      (parse_term
         "(p ==> q) /\\ (q ==> q') /\\ (p ==> r) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)"))),21;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-            (top':(B)topology) closure_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (s:A->bool) SUBSET
-            (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-                (top':(B)topology) closure_of
-                (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(s:A->bool).
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-             (top':(B)topology) closure_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)))) [22]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             IMAGE f (top closure_of s) SUBSET
+             top' closure_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             s SUBSET topspace top
+             ==> IMAGE f (top closure_of s) SUBSET
+                 top' closure_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!s.
+              IMAGE f (top closure_of s) SUBSET
+              top' closure_of IMAGE f s)))) [22]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        !s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s) /\\\n   (!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        !s. s SUBSET topspace top\n            ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s) /\\\n   (!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        IMAGE f (topspace top) SUBSET topspace top' /\\\n        !s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 1))),22;
-|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2357:5:CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET_GEN:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-     ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-     (topspace:(B)topology->B->bool) (top':(B)topology) /\
-     (!(s:A->bool).
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-          (top':(B)topology) closure_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [1]
+|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2357:5:CONTINUOUS_MAP_EQ_IMAGE_CLOSURE_SUBSET_GEN:0" {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  !f.
+      continuous_map (top,top') f =
+      (IMAGE f (topspace top) SUBSET topspace top' /\
+       (!s.
+            IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)))) [1]
 proof
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-           (top':(B)topology) closure_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-               (top':(B)topology) closure_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-            (top':(B)topology) closure_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [2]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             IMAGE f (top closure_of s) SUBSET
+             top' closure_of IMAGE f s) /\
+        continuous_map (top,top') f =
+        (!s.
+             s SUBSET topspace top
+             ==> IMAGE f (top closure_of s) SUBSET
+                 top' closure_of IMAGE f s) /\
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!s.
+              IMAGE f (top closure_of s) SUBSET
+              top' closure_of IMAGE f s)))) [2]
   proof
     let top be (A)topology;
     let top' be (B)topology;
     let f be A->B;
-    (!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [3]
+    (!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f [3]
     proof
-      assume !(s:A->bool).
-                 (s:A->bool) SUBSET
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-                     (top':(B)topology) closure_of
-                     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     (s:A->bool) [4];
-      (top':(B)topology) closure_of
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (topspace:(B)topology->B->bool) (top':(B)topology) [5]
+      assume !s.
+                 s SUBSET topspace top
+                 ==> IMAGE f (top closure_of s) SUBSET
+                     top' closure_of IMAGE f s [4];
+      top' closure_of IMAGE f (topspace top) SUBSET topspace top' [5]
         from REWRITE_TAC [CLOSURE_OF_SUBSET_TOPSPACE];
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (top':(B)topology) closure_of
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology))
-      ==> (!(x:A).
-               (x:A) IN
-               (topspace:(A)topology->A->bool) (top:(A)topology)
-               ==> (f:A->B) (x:A) IN
-                   (topspace:(B)topology->B->bool) (top':(B)topology)) [6]
+      IMAGE f (topspace top) SUBSET
+      top' closure_of IMAGE f (topspace top)
+      ==> (!x. x IN topspace top ==> f x IN topspace top') [6]
         by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (SET_RULE
      (parse_term
         "v' SUBSET v ==> IMAGE f u SUBSET v' ==> !x. x IN u ==> f x IN v"))),5;
-      ((topspace:(A)topology->A->bool) (top:(A)topology) SUBSET
-       (topspace:(A)topology->A->bool) (top:(A)topology)
-       ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) closure_of
-            (topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-           (top':(B)topology) closure_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((topspace:(A)topology->A->bool) (top:(A)topology)))
-      ==> (!(x:A).
-               (x:A) IN
-               (topspace:(A)topology->A->bool) (top:(A)topology)
-               ==> (f:A->B) (x:A) IN
-                   (topspace:(B)topology->B->bool) (top':(B)topology)) [7]
+      (topspace top SUBSET topspace top
+       ==> IMAGE f (top closure_of topspace top) SUBSET
+           top' closure_of IMAGE f (topspace top))
+      ==> (!x. x IN topspace top ==> f x IN topspace top') [7]
         by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET_REFL; CLOSURE_OF_TOPSPACE]),6;
-      !(x:A).
-          (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-          ==> (f:A->B) (x:A) IN
-              (topspace:(B)topology->B->bool) (top':(B)topology) [8]
+      !x. x IN topspace top ==> f x IN topspace top' [8]
         by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "topspace top:A->bool")))),4,7;
-      !(c:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (c:B->bool)} [9]
+      !c.
+          closed_in top' c
+          ==> closed_in top {x | x IN topspace top /\ f x IN c} [9]
       proof
         let c be B->bool;
-        (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-        (c:B->bool)
-        ==> (closed_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (c:B->bool)} [10]
+        closed_in top' c
+        ==> closed_in top {x | x IN topspace top /\ f x IN c} [10]
         proof
-          assume (closed_in:(B)topology->(B->bool)->bool)
-                 (top':(B)topology)
-                 (c:B->bool) [11];
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (c:B->bool) /\
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool) [12]
+          assume closed_in top' c [11];
+          IMAGE f {x | x IN topspace top /\ f x IN c} SUBSET c /\
+          closed_in top' c [12]
             by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),4,11;
-          (top':(B)topology) closure_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (c:B->bool) [13]
+          top' closure_of IMAGE f {x | x IN topspace top /\ f x IN c} SUBSET
+          c [13]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC CLOSURE_OF_MINIMAL),4,11,12;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (top':(B)topology) closure_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)}
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-              ((top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-              (c:B->bool) [14]
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          top' closure_of IMAGE f {x | x IN topspace top /\ f x IN c}
+          ==> IMAGE f
+              (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+              c [14]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS)),4,11,13;
-          ({(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) closure_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-               (top':(B)topology) closure_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)})
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-              ((top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-              (c:B->bool) [15]
+          ({x | x IN topspace top /\ f x IN c} SUBSET topspace top
+           ==> IMAGE f
+               (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+               top' closure_of
+               IMAGE f {x | x IN topspace top /\ f x IN c})
+          ==> IMAGE f
+              (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+              c [15]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET_RESTRICT]),4,11,14;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (c:B->bool) [16]
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          c [16]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
   (fun th ->
      W ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) th)) lhand) snd))),4,11,15;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          (topspace:(A)topology->A->bool) (top:(A)topology) /\
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) closure_of
-           {(x:A) | (x:A) IN
-                    (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                    (f:A->B) (x:A) IN (c:B->bool)}) SUBSET
-          (c:B->bool) [17]
+          top closure_of {x | x IN topspace top /\ f x IN c} SUBSET
+          topspace top /\
+          IMAGE f (top closure_of {x | x IN topspace top /\ f x IN c}) SUBSET
+          c [17]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CLOSURE_OF_SUBSET_TOPSPACE]),4,11,16;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (c:B->bool)} [18]
+          top closure_of {x | x IN topspace top /\ f x IN c} SUBSET
+          {x | x IN topspace top /\ f x IN c} [18]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
   [SET_RULE
      (parse_term
@@ -7363,111 +6896,59 @@ proof
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM CLOSURE_OF_SUBSET_EQ; SUBSET_RESTRICT]),4,11,18;
       qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),4,10;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-      (!(c:B->bool).
-           (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-           (c:B->bool)
-           ==> (closed_in:(A)topology->(A->bool)->bool)
-               (top:(A)topology)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) [19]
+      (!x. x IN topspace top ==> f x IN topspace top') /\
+      (!c.
+           closed_in top' c
+           ==> closed_in top {x | x IN topspace top /\ f x IN c}) [19]
         by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,8,9;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN]),4,19;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [20]
+    (continuous_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    ((!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f) [20]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE]),3;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (!(s:A->bool).
-    (s:A->bool) SUBSET
-    (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-        (top':(B)topology) closure_of
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-    (top':(B)topology) closure_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [21]
+    (continuous_map (top,top') f
+    ==> (!s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)) /\
+    ((!s. IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> (!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)) /\
+    (continuous_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    ((!s.
+    s SUBSET topspace top
+    ==> IMAGE f (top closure_of s) SUBSET top' closure_of IMAGE f s)
+    ==> continuous_map (top,top') f) [21]
       by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [CONTINUOUS_MAP_IMAGE_CLOSURE_SUBSET]),20;
   qed
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (TAUT
      (parse_term
         "(p ==> q) /\\ (q ==> q') /\\ (p ==> r) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)"))),21;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-            (top':(B)topology) closure_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (s:A->bool) SUBSET
-            (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-                (top':(B)topology) closure_of
-                (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(s:A->bool).
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) closure_of (s:A->bool)) SUBSET
-             (top':(B)topology) closure_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)))) [22]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             IMAGE f (top closure_of s) SUBSET
+             top' closure_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (!s.
+             s SUBSET topspace top
+             ==> IMAGE f (top closure_of s) SUBSET
+                 top' closure_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!s.
+              IMAGE f (top closure_of s) SUBSET
+              top' closure_of IMAGE f s)))) [22]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
@@ -7517,766 +6998,343 @@ qed by REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN], sufficient;
 |miz}));;
 
 let CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET,
-    CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET_ALT = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:2403:4:CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-     ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-     (topspace:(B)topology->B->bool) (top':(B)topology) /\
-     (!(t:B->bool).
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN
-                   (top':(B)topology) closure_of (t:B->bool)})) [1]
+    CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET_ALT = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:2403:4:CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET:0" {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  !f.
+      continuous_map (top,top') f =
+      (IMAGE f (topspace top) SUBSET topspace top' /\
+       (!t.
+            top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+            {x | x IN topspace top /\ f x IN top' closure_of t})))) [1]
 proof
-  !(top:(A)topology) (f:A->B) (top':(B)topology).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (top:(A)topology) closure_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) closure_of (t:B->bool)})) [2]
+  (!(top :(A)topology).
+   !f (top' :(B)topology).
+       continuous_map (top,(top' :(B)topology)) f =
+       (IMAGE f (topspace top) SUBSET topspace (top' :(B)topology) /\
+        (!t.
+             top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+             {x | x IN topspace top /\
+                  f x IN (top' :(B)topology) closure_of t}))) [2]
   proof
     let top be (A)topology;
     let f be A->B;
     let top' be (B)topology;
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)}) [3] by SIMP_TAC
+    continuous_map (top,top') f
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t}) [3] by SIMP_TAC
   [CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE;
   CONTINUOUS_MAP_CLOSURE_PREIMAGE_SUBSET];
-    (!(t:B->bool).
-    (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [4]
+    (!t.
+    top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> IMAGE f (topspace top) SUBSET topspace top'
+    ==> continuous_map (top,top') f [4]
     proof
-      assume !(t:B->bool).
-                 (top:(A)topology) closure_of
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN
-                          (top':(B)topology) closure_of (t:B->bool)} [5];
-      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology) [6];
-      !(t:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (t:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [7]
+      assume !t.
+                 top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                 {x | x IN topspace top /\ f x IN top' closure_of t} [5];
+      assume IMAGE f (topspace top) SUBSET topspace top' [6];
+      !t.
+          closed_in top' t
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [7]
       proof
         let t be B->bool;
-        (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-        (t:B->bool)
-        ==> (closed_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} [8]
+        closed_in top' t
+        ==> closed_in top {x | x IN topspace top /\ f x IN t} [8]
         proof
-          assume (closed_in:(B)topology->(B->bool)->bool)
-                 (top':(B)topology)
-                 (t:B->bool) [9];
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)}
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [10]
+          assume closed_in top' t [9];
+          top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+          {x | x IN topspace top /\ f x IN t}
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [10]
             by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [GSYM CLOSURE_OF_SUBSET_EQ; SUBSET_RESTRICT]),6,9;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN
-                   (top':(B)topology) closure_of (t:B->bool)}
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [11]
+          top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+          {x | x IN topspace top /\ f x IN top' closure_of t}
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [11]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [CLOSURE_OF_CLOSED_IN; CLOSED_IN_SUBSET]),6,9,10;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "t:B->bool")))),6,5,9,11;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),6,5,8;
-      !(c:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (c:B->bool)} [12]
+      !c.
+          closed_in top' c
+          ==> closed_in top {x | x IN topspace top /\ f x IN c} [12]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "t:B->bool")),6,5,7;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-      (!(c:B->bool).
-           (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-           (c:B->bool)
-           ==> (closed_in:(A)topology->(A->bool)->bool)
-               (top:(A)topology)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) [13]
+      (!x. x IN topspace top ==> f x IN topspace top') /\
+      (!c.
+           closed_in top' c
+           ==> closed_in top {x | x IN topspace top /\ f x IN c}) [13]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),6,5,12;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN]),6,5,13;
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [14] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
+    IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> continuous_map (top,top') f [14]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
   qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,14;
-  !(top:(A)topology) (f:A->B) (top':(B)topology).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (t:B->bool) SUBSET
-            (topspace:(B)topology->B->bool) (top':(B)topology)
-            ==> (top:(A)topology) closure_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN
-                         (top':(B)topology) closure_of (t:B->bool)})) [15]
+  (!(top :(A)topology).
+   !f (top' :(B)topology).
+       continuous_map (top,(top' :(B)topology)) f =
+       (IMAGE f (topspace top) SUBSET topspace (top' :(B)topology) /\
+        (!t.
+             t SUBSET topspace (top' :(B)topology)
+             ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                 {x | x IN topspace top /\
+                      f x IN (top' :(B)topology) closure_of t}))) [15]
   proof
     let top be (A)topology;
     let f be A->B;
     let top' be (B)topology;
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (top:(A)topology) closure_of
-       {(x:A) | (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-       {(x:A) | (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                (f:A->B) (x:A) IN
-                (top':(B)topology) closure_of (t:B->bool)}) [16] from SIMP_TAC
+    continuous_map (top,top') f
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+       {x | x IN topspace top /\ f x IN top' closure_of t}) [16] from SIMP_TAC
   [CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE;
   CONTINUOUS_MAP_CLOSURE_PREIMAGE_SUBSET];
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [17]
+    (!t.
+    t SUBSET topspace top'
+    ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> IMAGE f (topspace top) SUBSET topspace top'
+    ==> continuous_map (top,top') f [17]
     proof
-      assume !(t:B->bool).
-                 (t:B->bool) SUBSET
-                 (topspace:(B)topology->B->bool) (top':(B)topology)
-                 ==> (top:(A)topology) closure_of
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN
-                              (top':(B)topology) closure_of (t:B->bool)} [18];
-      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology) [19];
-      !(t:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (t:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [20]
+      assume !t.
+                 t SUBSET topspace top'
+                 ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                     {x | x IN topspace top /\ f x IN top' closure_of t} [18];
+      assume IMAGE f (topspace top) SUBSET topspace top' [19];
+      !t.
+          closed_in top' t
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [20]
       proof
         let t be B->bool;
-        (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-        (t:B->bool)
-        ==> (closed_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} [21]
+        closed_in top' t
+        ==> closed_in top {x | x IN topspace top /\ f x IN t} [21]
         proof
-          assume (closed_in:(B)topology->(B->bool)->bool)
-                 (top':(B)topology)
-                 (t:B->bool) [22];
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)}
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [23]
+          assume closed_in top' t [22];
+          top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+          {x | x IN topspace top /\ f x IN t}
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [23]
             by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [GSYM CLOSURE_OF_SUBSET_EQ; SUBSET_RESTRICT]),19,22;
-          ((t:B->bool) SUBSET
-           (topspace:(B)topology->B->bool) (top':(B)topology)
-           ==> (top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (top':(B)topology) closure_of (t:B->bool)})
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [24]
+          (t SUBSET topspace top'
+           ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+               {x | x IN topspace top /\ f x IN top' closure_of t})
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [24]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [CLOSURE_OF_CLOSED_IN; CLOSED_IN_SUBSET]),19,22,23;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "t:B->bool")))),19,18,22,24;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),19,18,21;
-      !(c:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (c:B->bool)} [25]
+      !c.
+          closed_in top' c
+          ==> closed_in top {x | x IN topspace top /\ f x IN c} [25]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "t:B->bool")),19,18,20;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-      (!(c:B->bool).
-           (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-           (c:B->bool)
-           ==> (closed_in:(A)topology->(A->bool)->bool)
-               (top:(A)topology)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) [26]
+      (!x. x IN topspace top ==> f x IN topspace top') /\
+      (!c.
+           closed_in top' c
+           ==> closed_in top {x | x IN topspace top /\ f x IN c}) [26]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),19,18,25;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN]),19,18,26;
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [27] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),17;
+    IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> continuous_map (top,top') f [27]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),17;
   qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),16,27;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             (top:(A)topology) closure_of
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN
-                      (top':(B)topology) closure_of (t:B->bool)}))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             (t:B->bool) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology)
-             ==> (top:(A)topology) closure_of
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN
-                          (top':(B)topology) closure_of (t:B->bool)}))) [28]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+              {x | x IN topspace top /\ f x IN top' closure_of t})))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                  {x | x IN topspace top /\ f x IN top' closure_of t})))) [28]
     by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,15;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        IMAGE f (topspace top) SUBSET topspace top' /\\\n        !t. top closure_of {x | x IN topspace top /\\ f x IN t}\n            SUBSET {x | x IN topspace top /\\ f x IN top' closure_of t}) /\\\n   (!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        IMAGE f (topspace top) SUBSET topspace top' /\\\n        !t. t SUBSET topspace top'\n            ==> top closure_of {x | x IN topspace top /\\ f x IN t}\n                SUBSET {x | x IN topspace top /\\ f x IN top' closure_of t})") (ACCEPT_TAC o CONJUNCT1)),28;
-|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2404:4:CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET_ALT:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-     ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-     (topspace:(B)topology->B->bool) (top':(B)topology) /\
-     (!(t:B->bool).
-          (t:B->bool) SUBSET
-          (topspace:(B)topology->B->bool) (top':(B)topology)
-          ==> (top:(A)topology) closure_of
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) closure_of (t:B->bool)})) [1]
+|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2404:4:CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET_ALT:0" {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  !f.
+      continuous_map (top,top') f =
+      (IMAGE f (topspace top) SUBSET topspace top' /\
+       (!t.
+            t SUBSET topspace top'
+            ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                {x | x IN topspace top /\ f x IN top' closure_of t})))) [1]
 proof
-  !(top:(A)topology) (f:A->B) (top':(B)topology).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (top:(A)topology) closure_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) closure_of (t:B->bool)})) [2]
+  (!(top :(A)topology).
+   !f (top' :(B)topology).
+       continuous_map (top,(top' :(B)topology)) f =
+       (IMAGE f (topspace top) SUBSET topspace (top' :(B)topology) /\
+        (!t.
+             top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+             {x | x IN topspace top /\
+                  f x IN (top' :(B)topology) closure_of t}))) [2]
   proof
     let top be (A)topology;
     let f be A->B;
     let top' be (B)topology;
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)}) [3] by SIMP_TAC
+    continuous_map (top,top') f
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t}) [3] by SIMP_TAC
   [CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE;
   CONTINUOUS_MAP_CLOSURE_PREIMAGE_SUBSET];
-    (!(t:B->bool).
-    (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [4]
+    (!t.
+    top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> IMAGE f (topspace top) SUBSET topspace top'
+    ==> continuous_map (top,top') f [4]
     proof
-      assume !(t:B->bool).
-                 (top:(A)topology) closure_of
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN
-                          (top':(B)topology) closure_of (t:B->bool)} [5];
-      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology) [6];
-      !(t:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (t:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [7]
+      assume !t.
+                 top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                 {x | x IN topspace top /\ f x IN top' closure_of t} [5];
+      assume IMAGE f (topspace top) SUBSET topspace top' [6];
+      !t.
+          closed_in top' t
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [7]
       proof
         let t be B->bool;
-        (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-        (t:B->bool)
-        ==> (closed_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} [8]
+        closed_in top' t
+        ==> closed_in top {x | x IN topspace top /\ f x IN t} [8]
         proof
-          assume (closed_in:(B)topology->(B->bool)->bool)
-                 (top':(B)topology)
-                 (t:B->bool) [9];
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)}
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [10]
+          assume closed_in top' t [9];
+          top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+          {x | x IN topspace top /\ f x IN t}
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [10]
             by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [GSYM CLOSURE_OF_SUBSET_EQ; SUBSET_RESTRICT]),6,9;
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN
-                   (top':(B)topology) closure_of (t:B->bool)}
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [11]
+          top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+          {x | x IN topspace top /\ f x IN top' closure_of t}
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [11]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [CLOSURE_OF_CLOSED_IN; CLOSED_IN_SUBSET]),6,9,10;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "t:B->bool")))),6,5,9,11;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),6,5,8;
-      !(c:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (c:B->bool)} [12]
+      !c.
+          closed_in top' c
+          ==> closed_in top {x | x IN topspace top /\ f x IN c} [12]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "t:B->bool")),6,5,7;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-      (!(c:B->bool).
-           (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-           (c:B->bool)
-           ==> (closed_in:(A)topology->(A->bool)->bool)
-               (top:(A)topology)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) [13]
+      (!x. x IN topspace top ==> f x IN topspace top') /\
+      (!c.
+           closed_in top' c
+           ==> closed_in top {x | x IN topspace top /\ f x IN c}) [13]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),6,5,12;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN]),6,5,13;
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-        (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [14] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
+    IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> continuous_map (top,top') f [14]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
   qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,14;
-  !(top:(A)topology) (f:A->B) (top':(B)topology).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (t:B->bool) SUBSET
-            (topspace:(B)topology->B->bool) (top':(B)topology)
-            ==> (top:(A)topology) closure_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN
-                         (top':(B)topology) closure_of (t:B->bool)})) [15]
+  (!(top :(A)topology).
+   !f (top' :(B)topology).
+       continuous_map (top,(top' :(B)topology)) f =
+       (IMAGE f (topspace top) SUBSET topspace (top' :(B)topology) /\
+        (!t.
+             t SUBSET topspace (top' :(B)topology)
+             ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                 {x | x IN topspace top /\
+                      f x IN (top' :(B)topology) closure_of t}))) [15]
   proof
     let top be (A)topology;
     let f be A->B;
     let top' be (B)topology;
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (top:(A)topology) closure_of
-       {(x:A) | (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-       {(x:A) | (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                (f:A->B) (x:A) IN
-                (top':(B)topology) closure_of (t:B->bool)}) [16] from SIMP_TAC
+    continuous_map (top,top') f
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+       {x | x IN topspace top /\ f x IN top' closure_of t}) [16] from SIMP_TAC
   [CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE;
   CONTINUOUS_MAP_CLOSURE_PREIMAGE_SUBSET];
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [17]
+    (!t.
+    t SUBSET topspace top'
+    ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> IMAGE f (topspace top) SUBSET topspace top'
+    ==> continuous_map (top,top') f [17]
     proof
-      assume !(t:B->bool).
-                 (t:B->bool) SUBSET
-                 (topspace:(B)topology->B->bool) (top':(B)topology)
-                 ==> (top:(A)topology) closure_of
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN
-                              (top':(B)topology) closure_of (t:B->bool)} [18];
-      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology) [19];
-      !(t:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (t:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [20]
+      assume !t.
+                 t SUBSET topspace top'
+                 ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                     {x | x IN topspace top /\ f x IN top' closure_of t} [18];
+      assume IMAGE f (topspace top) SUBSET topspace top' [19];
+      !t.
+          closed_in top' t
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [20]
       proof
         let t be B->bool;
-        (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-        (t:B->bool)
-        ==> (closed_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} [21]
+        closed_in top' t
+        ==> closed_in top {x | x IN topspace top /\ f x IN t} [21]
         proof
-          assume (closed_in:(B)topology->(B->bool)->bool)
-                 (top':(B)topology)
-                 (t:B->bool) [22];
-          (top:(A)topology) closure_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)}
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [23]
+          assume closed_in top' t [22];
+          top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+          {x | x IN topspace top /\ f x IN t}
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [23]
             by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [GSYM CLOSURE_OF_SUBSET_EQ; SUBSET_RESTRICT]),19,22;
-          ((t:B->bool) SUBSET
-           (topspace:(B)topology->B->bool) (top':(B)topology)
-           ==> (top:(A)topology) closure_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (top':(B)topology) closure_of (t:B->bool)})
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} [24]
+          (t SUBSET topspace top'
+           ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+               {x | x IN topspace top /\ f x IN top' closure_of t})
+          ==> closed_in top {x | x IN topspace top /\ f x IN t} [24]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [CLOSURE_OF_CLOSED_IN; CLOSED_IN_SUBSET]),19,22,23;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "t:B->bool")))),19,18,22,24;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),19,18,21;
-      !(c:B->bool).
-          (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          (c:B->bool)
-          ==> (closed_in:(A)topology->(A->bool)->bool)
-              (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (c:B->bool)} [25]
+      !c.
+          closed_in top' c
+          ==> closed_in top {x | x IN topspace top /\ f x IN c} [25]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "t:B->bool")),19,18,20;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-      (!(c:B->bool).
-           (closed_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-           (c:B->bool)
-           ==> (closed_in:(A)topology->(A->bool)->bool)
-               (top:(A)topology)
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (c:B->bool)}) [26]
+      (!x. x IN topspace top ==> f x IN topspace top') /\
+      (!c.
+           closed_in top' c
+           ==> closed_in top {x | x IN topspace top /\ f x IN c}) [26]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),19,18,25;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONTINUOUS_MAP_CLOSED_IN]),19,18,26;
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (top:(A)topology) closure_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (top':(B)topology) closure_of (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [27] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),17;
+    IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+    {x | x IN topspace top /\ f x IN top' closure_of t})
+    ==> continuous_map (top,top') f [27]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),17;
   qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),16,27;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             (top:(A)topology) closure_of
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN
-                      (top':(B)topology) closure_of (t:B->bool)}))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             (t:B->bool) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology)
-             ==> (top:(A)topology) closure_of
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN
-                          (top':(B)topology) closure_of (t:B->bool)}))) [28]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+              {x | x IN topspace top /\ f x IN top' closure_of t})))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+                  {x | x IN topspace top /\ f x IN top' closure_of t})))) [28]
     by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,15;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
@@ -8297,215 +7355,101 @@ proof
   let f be A->B;
   let t be B->bool;
   assume continuous_map (top,top') f [hyp];
-  now [sufficient]
-    assume IMAGE f (topspace top) SUBSET topspace top' [hyp2];
-    thus {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
-    top interior_of {x | x IN topspace top /\ f x IN t}
-    proof
-      top closure_of (topspace top DIFF {x | x IN topspace top /\ f x IN t}) SUBSET
-      {x | x IN topspace top /\ f x IN top' closure_of (topspace top' DIFF t)}
-      ==> topspace top DIFF
-          {x | x IN topspace top /\
-               f x IN top' closure_of (topspace top' DIFF t)} SUBSET
-          topspace top DIFF
-          top closure_of
-          (topspace top DIFF {x | x IN topspace top /\ f x IN t}) [sufficient3] by SET_TAC [], hyp, hyp2;
-      top closure_of {x | x IN topspace top /\ f x IN topspace top' DIFF t} SUBSET
-      {x | x IN topspace top /\ f x IN top' closure_of (topspace top' DIFF t)}
-      ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
-          top interior_of {x | x IN topspace top /\ f x IN t} [sufficient2] by ASM_SIMP_TAC
-        [INTERIOR_OF_CLOSURE_OF;
-        SET_RULE
-          `IMAGE f t SUBSET u
-              ==> {x | x IN t /\ f x IN u DIFF v} =
-                  t DIFF {x | x IN t /\ f x IN v}`], hyp, hyp2, sufficient3;
-    qed by FIRST_ASSUM
-      ((o) ((o) MP_TAC (SPEC `topspace top' DIFF (t:B->bool)`))
-         (MATCH_MP CONTINUOUS_MAP_CLOSURE_PREIMAGE_SUBSET)), hyp, hyp2, sufficient2;
-  end;
-qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE)), hyp, sufficient;
+  IMAGE f (topspace top) SUBSET topspace top' [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+  top closure_of (topspace top DIFF {x | x IN topspace top /\ f x IN t}) SUBSET
+  {x | x IN topspace top /\ f x IN top' closure_of (topspace top' DIFF t)}
+  ==> topspace top DIFF
+      {x | x IN topspace top /\
+           f x IN top' closure_of (topspace top' DIFF t)} SUBSET
+      topspace top DIFF
+      top closure_of
+      (topspace top DIFF {x | x IN topspace top /\ f x IN t}) [sufficient2] by SET_TAC [], hyp, fact;
+  top closure_of {x | x IN topspace top /\ f x IN topspace top' DIFF t} SUBSET
+  {x | x IN topspace top /\ f x IN top' closure_of (topspace top' DIFF t)}
+  ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+      top interior_of {x | x IN topspace top /\ f x IN t} [sufficient] by ASM_SIMP_TAC
+    [INTERIOR_OF_CLOSURE_OF;
+    SET_RULE
+      `IMAGE f t SUBSET u
+          ==> {x | x IN t /\ f x IN u DIFF v} =
+              t DIFF {x | x IN t /\ f x IN v}`], hyp, fact, sufficient2;
+qed by FIRST_ASSUM
+  ((o) ((o) MP_TAC (SPEC `topspace top' DIFF (t:B->bool)`))
+     (MATCH_MP CONTINUOUS_MAP_CLOSURE_PREIMAGE_SUBSET)), hyp, fact, sufficient;
 |miz}));;
 
 let CONTINUOUS_MAP_EQ_INTERIOR_PREIMAGE_SUBSET,
-    CONTINUOUS_MAP_EQ_INTERIOR_PREIMAGE_SUBSET_ALT = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:2441:4:CONTINUOUS_MAP_EQ_INTERIOR_PREIMAGE_SUBSET:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-     ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-     (topspace:(B)topology->B->bool) (top':(B)topology) /\
-     (!(t:B->bool).
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN
-                   (top':(B)topology) interior_of (t:B->bool)} SUBSET
-          (top:(A)topology) interior_of
-          {(x:A) | (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                   (f:A->B) (x:A) IN (t:B->bool)})) [1]
+    CONTINUOUS_MAP_EQ_INTERIOR_PREIMAGE_SUBSET_ALT = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:2441:4:CONTINUOUS_MAP_EQ_INTERIOR_PREIMAGE_SUBSET:0" {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  !f.
+      continuous_map (top,top') f =
+      (IMAGE f (topspace top) SUBSET topspace top' /\
+       (!t.
+            {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+            top interior_of {x | x IN topspace top /\ f x IN t})))) [1]
 proof
-  !(top':(B)topology) (top:(A)topology) (f:A->B).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) interior_of (t:B->bool)} SUBSET
-            (top:(A)topology) interior_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)})) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (t:B->bool) SUBSET
-            (topspace:(B)topology->B->bool) (top':(B)topology)
-            ==> {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN
-                         (top':(B)topology) interior_of (t:B->bool)} SUBSET
-                (top:(A)topology) interior_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)})) [2]
+  (!(top' :(B)topology).
+   (!(top :(A)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+              top interior_of {x | x IN topspace top /\ f x IN t})) /\
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+                  top interior_of {x | x IN topspace top /\ f x IN t})))) [2]
   proof
     let top' be (B)topology;
     let top be (A)topology;
     let f be A->B;
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN
-            (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [3]
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> IMAGE f (topspace top) SUBSET topspace top'
+    ==> continuous_map (top,top') f [3]
     proof
-      assume !(t:B->bool).
-                 (t:B->bool) SUBSET
-                 (topspace:(B)topology->B->bool) (top':(B)topology)
-                 ==> {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN
-                              (top':(B)topology) interior_of
-                              (t:B->bool)} SUBSET
-                     (top:(A)topology) interior_of
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN (t:B->bool)} [4];
-      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology) [5];
-      !(t:B->bool).
-          (t:B->bool) SUBSET
-          (topspace:(B)topology->B->bool) (top':(B)topology)
-          ==> (top:(A)topology) closure_of
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) closure_of (t:B->bool)} [6]
+      assume !t.
+                 t SUBSET topspace top'
+                 ==> {x | x IN topspace top /\
+                          f x IN top' interior_of t} SUBSET
+                     top interior_of
+                     {x | x IN topspace top /\ f x IN t} [4];
+      assume IMAGE f (topspace top) SUBSET topspace top' [5];
+      !t.
+          t SUBSET topspace top'
+          ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+              {x | x IN topspace top /\ f x IN top' closure_of t} [6]
       proof
         let t be B->bool;
-        (t:B->bool) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology)
-        ==> (top:(A)topology) closure_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) closure_of (t:B->bool)} [7]
+        t SUBSET topspace top'
+        ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+            {x | x IN topspace top /\ f x IN top' closure_of t} [7]
         proof
-          assume (t:B->bool) SUBSET
-                 (topspace:(B)topology->B->bool) (top':(B)topology) [8];
-          ((topspace:(B)topology->B->bool) (top':(B)topology) DIFF
-           (t:B->bool) SUBSET
-           (topspace:(B)topology->B->bool) (top':(B)topology)
-           ==> {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (top':(B)topology) interior_of
-                        ((topspace:(B)topology->B->bool)
-                         (top':(B)topology) DIFF
-                         (t:B->bool))} SUBSET
-               (top:(A)topology) interior_of
-               ((topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)}))
-          ==> (topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-              (top:(A)topology) interior_of
-              ((topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (t:B->bool)}) SUBSET
-              (topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) interior_of
-                       ((topspace:(B)topology->B->bool)
-                        (top':(B)topology) DIFF
-                        (t:B->bool))} [9]
+          assume t SUBSET topspace top' [8];
+          (topspace top' DIFF t SUBSET topspace top'
+           ==> {x | x IN topspace top /\
+                    f x IN top' interior_of (topspace top' DIFF t)} SUBSET
+               top interior_of
+               (topspace top DIFF {x | x IN topspace top /\ f x IN t}))
+          ==> topspace top DIFF
+              top interior_of
+              (topspace top DIFF {x | x IN topspace top /\ f x IN t}) SUBSET
+              topspace top DIFF
+              {x | x IN topspace top /\
+                   f x IN top' interior_of (topspace top' DIFF t)} [9]
             by MIZ3_HOL_CONTEXT [""; ""] (SET_TAC []),5,8;
-          ((topspace:(B)topology->B->bool) (top':(B)topology) DIFF
-           (t:B->bool) SUBSET
-           (topspace:(B)topology->B->bool) (top':(B)topology)
-           ==> {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (top':(B)topology) interior_of
-                        ((topspace:(B)topology->B->bool)
-                         (top':(B)topology) DIFF
-                         (t:B->bool))} SUBSET
-               (top:(A)topology) interior_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (topspace:(B)topology->B->bool)
-                        (top':(B)topology) DIFF
-                        (t:B->bool)})
-          ==> (top:(A)topology) closure_of
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) closure_of (t:B->bool)} [10]
+          (topspace top' DIFF t SUBSET topspace top'
+           ==> {x | x IN topspace top /\
+                    f x IN top' interior_of (topspace top' DIFF t)} SUBSET
+               top interior_of
+               {x | x IN topspace top /\ f x IN topspace top' DIFF t})
+          ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+              {x | x IN topspace top /\ f x IN top' closure_of t} [10]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
   [CLOSURE_OF_INTERIOR_OF;
   SET_RULE
@@ -8517,70 +7461,33 @@ proof
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),5,4,7;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET_ALT]),5,4,6;
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN
-            (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [11] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN
-             (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN (t:B->bool)})) /\
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-         (f:A->B) (x:A) IN (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-         (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                 (f:A->B) (x:A) IN
-                 (top':(B)topology) interior_of (t:B->bool)} SUBSET
-        (top:(A)topology) interior_of
-        {(x:A) | (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                 (f:A->B) (x:A) IN (t:B->bool)})) /\
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN
-             (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [12] by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
+    IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> continuous_map (top,top') f [11]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+    (continuous_map (top,top') f
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})) /\
+    (IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+        top interior_of {x | x IN topspace top /\ f x IN t})) /\
+    (IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> continuous_map (top,top') f) [12] by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
   [CONTINUOUS_MAP_INTERIOR_PREIMAGE_SUBSET;
   CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE]),11;
   qed
@@ -8588,265 +7495,114 @@ proof
   (TAUT
      (parse_term
         "(p ==> q) /\\ (q ==> r) /\\ (r ==> p) ==> (p <=> q) /\\ (p <=> r)"))),12;
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) interior_of (t:B->bool)} SUBSET
-            (top:(A)topology) interior_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)})) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (t:B->bool) SUBSET
-            (topspace:(B)topology->B->bool) (top':(B)topology)
-            ==> {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN
-                         (top':(B)topology) interior_of (t:B->bool)} SUBSET
-                (top:(A)topology) interior_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)})) [13]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+              top interior_of {x | x IN topspace top /\ f x IN t})) /\
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+                  top interior_of {x | x IN topspace top /\ f x IN t})))) [13]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN
-                      (top':(B)topology) interior_of (t:B->bool)} SUBSET
-             (top:(A)topology) interior_of
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN (t:B->bool)}))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             (t:B->bool) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology)
-             ==> {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN
-                          (top':(B)topology) interior_of (t:B->bool)} SUBSET
-                 (top:(A)topology) interior_of
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN (t:B->bool)}))) [14]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+              top interior_of {x | x IN topspace top /\ f x IN t})))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+                  top interior_of {x | x IN topspace top /\ f x IN t})))) [14]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),13;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        IMAGE f (topspace top) SUBSET topspace top' /\\\n        !t. {x | x IN topspace top /\\ f x IN top' interior_of t} SUBSET\n            top interior_of {x | x IN topspace top /\\ f x IN t}) /\\\n   (!top top' f:A->B.\n        continuous_map (top,top') f <=>\n        IMAGE f (topspace top) SUBSET topspace top' /\\\n        !t. t SUBSET topspace top'\n            ==> {x | x IN topspace top /\\ f x IN top' interior_of t} SUBSET\n                top interior_of {x | x IN topspace top /\\ f x IN t})") (ACCEPT_TAC o CONJUNCT1)),14;
-|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2442:4:CONTINUOUS_MAP_EQ_INTERIOR_PREIMAGE_SUBSET_ALT:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-     ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-     (topspace:(B)topology->B->bool) (top':(B)topology) /\
-     (!(t:B->bool).
-          (t:B->bool) SUBSET
-          (topspace:(B)topology->B->bool) (top':(B)topology)
-          ==> {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) interior_of (t:B->bool)} SUBSET
-              (top:(A)topology) interior_of
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)})) [1]
+|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:2442:4:CONTINUOUS_MAP_EQ_INTERIOR_PREIMAGE_SUBSET_ALT:0" {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  !f.
+      continuous_map (top,top') f =
+      (IMAGE f (topspace top) SUBSET topspace top' /\
+       (!t.
+            t SUBSET topspace top'
+            ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+                top interior_of {x | x IN topspace top /\ f x IN t})))) [1]
 proof
-  !(top':(B)topology) (top:(A)topology) (f:A->B).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) interior_of (t:B->bool)} SUBSET
-            (top:(A)topology) interior_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)})) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (t:B->bool) SUBSET
-            (topspace:(B)topology->B->bool) (top':(B)topology)
-            ==> {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN
-                         (top':(B)topology) interior_of (t:B->bool)} SUBSET
-                (top:(A)topology) interior_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)})) [2]
+  (!(top' :(B)topology).
+   (!(top :(A)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+              top interior_of {x | x IN topspace top /\ f x IN t})) /\
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+                  top interior_of {x | x IN topspace top /\ f x IN t})))) [2]
   proof
     let top' be (B)topology;
     let top be (A)topology;
     let f be A->B;
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN
-            (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [3]
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> IMAGE f (topspace top) SUBSET topspace top'
+    ==> continuous_map (top,top') f [3]
     proof
-      assume !(t:B->bool).
-                 (t:B->bool) SUBSET
-                 (topspace:(B)topology->B->bool) (top':(B)topology)
-                 ==> {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN
-                              (top':(B)topology) interior_of
-                              (t:B->bool)} SUBSET
-                     (top:(A)topology) interior_of
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->B) (x:A) IN (t:B->bool)} [4];
-      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology) [5];
-      !(t:B->bool).
-          (t:B->bool) SUBSET
-          (topspace:(B)topology->B->bool) (top':(B)topology)
-          ==> (top:(A)topology) closure_of
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) closure_of (t:B->bool)} [6]
+      assume !t.
+                 t SUBSET topspace top'
+                 ==> {x | x IN topspace top /\
+                          f x IN top' interior_of t} SUBSET
+                     top interior_of
+                     {x | x IN topspace top /\ f x IN t} [4];
+      assume IMAGE f (topspace top) SUBSET topspace top' [5];
+      !t.
+          t SUBSET topspace top'
+          ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+              {x | x IN topspace top /\ f x IN top' closure_of t} [6]
       proof
         let t be B->bool;
-        (t:B->bool) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology)
-        ==> (top:(A)topology) closure_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) closure_of (t:B->bool)} [7]
+        t SUBSET topspace top'
+        ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+            {x | x IN topspace top /\ f x IN top' closure_of t} [7]
         proof
-          assume (t:B->bool) SUBSET
-                 (topspace:(B)topology->B->bool) (top':(B)topology) [8];
-          ((topspace:(B)topology->B->bool) (top':(B)topology) DIFF
-           (t:B->bool) SUBSET
-           (topspace:(B)topology->B->bool) (top':(B)topology)
-           ==> {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (top':(B)topology) interior_of
-                        ((topspace:(B)topology->B->bool)
-                         (top':(B)topology) DIFF
-                         (t:B->bool))} SUBSET
-               (top:(A)topology) interior_of
-               ((topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)}))
-          ==> (topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-              (top:(A)topology) interior_of
-              ((topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN (t:B->bool)}) SUBSET
-              (topspace:(A)topology->A->bool) (top:(A)topology) DIFF
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) interior_of
-                       ((topspace:(B)topology->B->bool)
-                        (top':(B)topology) DIFF
-                        (t:B->bool))} [9]
+          assume t SUBSET topspace top' [8];
+          (topspace top' DIFF t SUBSET topspace top'
+           ==> {x | x IN topspace top /\
+                    f x IN top' interior_of (topspace top' DIFF t)} SUBSET
+               top interior_of
+               (topspace top DIFF {x | x IN topspace top /\ f x IN t}))
+          ==> topspace top DIFF
+              top interior_of
+              (topspace top DIFF {x | x IN topspace top /\ f x IN t}) SUBSET
+              topspace top DIFF
+              {x | x IN topspace top /\
+                   f x IN top' interior_of (topspace top' DIFF t)} [9]
             by MIZ3_HOL_CONTEXT [""; ""] (SET_TAC []),5,8;
-          ((topspace:(B)topology->B->bool) (top':(B)topology) DIFF
-           (t:B->bool) SUBSET
-           (topspace:(B)topology->B->bool) (top':(B)topology)
-           ==> {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (top':(B)topology) interior_of
-                        ((topspace:(B)topology->B->bool)
-                         (top':(B)topology) DIFF
-                         (t:B->bool))} SUBSET
-               (top:(A)topology) interior_of
-               {(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->B) (x:A) IN
-                        (topspace:(B)topology->B->bool)
-                        (top':(B)topology) DIFF
-                        (t:B->bool)})
-          ==> (top:(A)topology) closure_of
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN (t:B->bool)} SUBSET
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->B) (x:A) IN
-                       (top':(B)topology) closure_of (t:B->bool)} [10]
+          (topspace top' DIFF t SUBSET topspace top'
+           ==> {x | x IN topspace top /\
+                    f x IN top' interior_of (topspace top' DIFF t)} SUBSET
+               top interior_of
+               {x | x IN topspace top /\ f x IN topspace top' DIFF t})
+          ==> top closure_of {x | x IN topspace top /\ f x IN t} SUBSET
+              {x | x IN topspace top /\ f x IN top' closure_of t} [10]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
   [CLOSURE_OF_INTERIOR_OF;
   SET_RULE
@@ -8858,70 +7614,33 @@ proof
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),5,4,7;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET_ALT]),5,4,6;
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN
-            (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-            (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [11] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN
-             (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN (t:B->bool)})) /\
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-         (f:A->B) (x:A) IN (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-         (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                 (f:A->B) (x:A) IN
-                 (top':(B)topology) interior_of (t:B->bool)} SUBSET
-        (top:(A)topology) interior_of
-        {(x:A) | (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                 (f:A->B) (x:A) IN (t:B->bool)})) /\
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology) /\
-    (!(t:B->bool).
-    (t:B->bool) SUBSET (topspace:(B)topology->B->bool) (top':(B)topology)
-    ==> {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN
-             (top':(B)topology) interior_of (t:B->bool)} SUBSET
-    (top:(A)topology) interior_of
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B) (x:A) IN (t:B->bool)})
-    ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [12] by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
+    IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> continuous_map (top,top') f [11]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+    (continuous_map (top,top') f
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})) /\
+    (IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+        top interior_of {x | x IN topspace top /\ f x IN t})) /\
+    (IMAGE f (topspace top) SUBSET topspace top' /\
+    (!t.
+    t SUBSET topspace top'
+    ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+    top interior_of {x | x IN topspace top /\ f x IN t})
+    ==> continuous_map (top,top') f) [12] by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
   [CONTINUOUS_MAP_INTERIOR_PREIMAGE_SUBSET;
   CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE]),11;
   qed
@@ -8929,78 +7648,38 @@ proof
   (TAUT
      (parse_term
         "(p ==> q) /\\ (q ==> r) /\\ (r ==> p) ==> (p <=> q) /\\ (p <=> r)"))),12;
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN
-                     (top':(B)topology) interior_of (t:B->bool)} SUBSET
-            (top:(A)topology) interior_of
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B) (x:A) IN (t:B->bool)})) /\
-      (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(t:B->bool).
-            (t:B->bool) SUBSET
-            (topspace:(B)topology->B->bool) (top':(B)topology)
-            ==> {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN
-                         (top':(B)topology) interior_of (t:B->bool)} SUBSET
-                (top:(A)topology) interior_of
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->B) (x:A) IN (t:B->bool)})) [13]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+              top interior_of {x | x IN topspace top /\ f x IN t})) /\
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+                  top interior_of {x | x IN topspace top /\ f x IN t})))) [13]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN
-                      (top':(B)topology) interior_of (t:B->bool)} SUBSET
-             (top:(A)topology) interior_of
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->B) (x:A) IN (t:B->bool)}))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(t:B->bool).
-             (t:B->bool) SUBSET
-             (topspace:(B)topology->B->bool) (top':(B)topology)
-             ==> {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN
-                          (top':(B)topology) interior_of (t:B->bool)} SUBSET
-                 (top:(A)topology) interior_of
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->B) (x:A) IN (t:B->bool)}))) [14]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+              top interior_of {x | x IN topspace top /\ f x IN t})))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    !f.
+        continuous_map (top,top') f =
+        (IMAGE f (topspace top) SUBSET topspace top' /\
+         (!t.
+              t SUBSET topspace top'
+              ==> {x | x IN topspace top /\ f x IN top' interior_of t} SUBSET
+                  top interior_of {x | x IN topspace top /\ f x IN t})))) [14]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),13;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
@@ -9052,10 +7731,9 @@ let CONTINUOUS_MAP_ID = Miz3_inline.prove
  (`!top:A topology. continuous_map (top,top) (\x. x)`,
   ("@binding:Multivariate/metric.ml:2483:4:CONTINUOUS_MAP_ID:0", {miz|!(top:(A)topology). (continuous_map (top,top) (\x. x))
 proof
-  forall (top :(A)topology) u.
-      open_in (top :(A)topology) u
-      ==> open_in (top :(A)topology)
-          {x | x IN topspace (top :(A)topology) /\ x IN u} [sufficient]
+  (!(top :(A)topology).
+   forall u.
+       open_in top u ==> open_in top {x | x IN topspace top /\ x IN u}) [sufficient]
   proof
     let top be (A)topology;
     let u be A->bool;
@@ -9683,16 +8361,15 @@ let CONTINUOUS_MAP_FROM_DISCRETE_TOPOLOGY = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:2598:4:CONTINUOUS_MAP_FROM_DISCRETE_TOPOLOGY:0", {miz|!(f:A->B) top u. (continuous_map (discrete_topology u,top) f <=>
 IMAGE f u SUBSET topspace top)
 proof
-  forall (f :A->B) top u.
-      (forall x.
-           x IN topspace (discrete_topology u)
-           ==> (f :A->B) x IN topspace top) /\
-      (forall u'.
-           open_in top u'
-           ==> {x | x IN topspace (discrete_topology u) /\
-                    (f :A->B) x IN u'} SUBSET
-               u) <=>
-      IMAGE (f :A->B) u SUBSET topspace top [sufficient] by (REWRITE_TAC [TOPSPACE_DISCRETE_TOPOLOGY; SUBSET_RESTRICT] THEN SET_TAC []);
+  (!(f :A->B).
+   forall top u.
+       (forall x.
+            x IN topspace (discrete_topology u) ==> f x IN topspace top) /\
+       (forall u'.
+            open_in top u'
+            ==> {x | x IN topspace (discrete_topology u) /\ f x IN u'} SUBSET
+                u) <=>
+       IMAGE f u SUBSET topspace top) [sufficient] by (REWRITE_TAC [TOPSPACE_DISCRETE_TOPOLOGY; SUBSET_RESTRICT] THEN SET_TAC []);
 qed by REWRITE_TAC [continuous_map; OPEN_IN_DISCRETE_TOPOLOGY], sufficient;
 |miz}));;
 
@@ -10248,23 +8925,20 @@ proof
   thus continuous_map (top,top') (\x. f (@i. i IN k /\ x IN t i) x)
   proof
     exists f' t' k'.
-        (forall (i :K).
-             (i :K) IN k'
-             ==> open_in top (t' (i :K)) /\
-                 continuous_map (subtopology top (t' (i :K)),top')
-                 (f' (i :K))) /\
-        (forall (i :K) j x.
-             (i :K) IN k' /\
-             j IN k' /\
-             x IN topspace top INTER t' (i :K) INTER t' j
-             ==> f' (i :K) x = f' j x) /\
+        (!(i :K).
+         i IN k'
+         ==> open_in top (t' i) /\
+             continuous_map (subtopology top (t' i),top') (f' i)) /\
+        (!(i :K).
+         forall j x.
+             i IN k' /\ j IN k' /\ x IN topspace top INTER t' i INTER t' j
+             ==> f' i x = f' j x) /\
         (forall x.
              x IN topspace top
              ==> (exists j.
                       j IN k' /\
                       x IN t' j /\
-                      (\x. f (@(i :K). (i :K) IN k /\ x IN t (i :K)) x) x =
-                      f' j x)) [sufficient2] by (MAP_EVERY EXISTS_TAC
+                      (\x. f (@(i :K). i IN k /\ x IN t i) x) x = f' j x)) [sufficient2] by (MAP_EVERY EXISTS_TAC
       [`f:K->A->B`; `t:K->A->bool`; `k:K->bool`] THEN ASM SET_TAC []), hyp;
   qed by MATCH_MP_TAC PASTING_LEMMA, sufficient2;
   thus forall x i.
@@ -11199,23 +9873,20 @@ proof
                       x IN v /\
                       FINITE
                       {(i :K) | (i :K) IN k' /\ ~(t' (i :K) INTER v = {})})) /\
-        (forall (i :K).
-             (i :K) IN k'
-             ==> closed_in top (t' (i :K)) /\
-                 continuous_map (subtopology top (t' (i :K)),top')
-                 (f' (i :K))) /\
-        (forall (i :K) j x.
-             (i :K) IN k' /\
-             j IN k' /\
-             x IN topspace top INTER t' (i :K) INTER t' j
-             ==> f' (i :K) x = f' j x) /\
+        (!(i :K).
+         i IN k'
+         ==> closed_in top (t' i) /\
+             continuous_map (subtopology top (t' i),top') (f' i)) /\
+        (!(i :K).
+         forall j x.
+             i IN k' /\ j IN k' /\ x IN topspace top INTER t' i INTER t' j
+             ==> f' i x = f' j x) /\
         (forall x.
              x IN topspace top
              ==> (exists j.
                       j IN k' /\
                       x IN t' j /\
-                      (\x. f (@(i :K). (i :K) IN k /\ x IN t (i :K)) x) x =
-                      f' j x)) [sufficient2] by (MAP_EVERY EXISTS_TAC
+                      (\x. f (@(i :K). i IN k /\ x IN t i) x) x = f' j x)) [sufficient2] by (MAP_EVERY EXISTS_TAC
       [`f:K->A->B`; `t:K->A->bool`; `k:K->bool`] THEN ASM SET_TAC []), hyp;
   qed by MATCH_MP_TAC PASTING_LEMMA_LOCALLY_FINITE, sufficient2;
   thus forall x i.
@@ -11327,46 +9998,45 @@ proof
     qed by MATCH_MP_TAC MONO_IMP, sufficient3;
   end;
   (forall top (top' :(B)topology) f g t k.
-       (forall (x :A).
-            (x :A) IN topspace top
-            ==> (exists v.
-                     open_in top v /\
-                     (x :A) IN v /\
-                     FINITE
-                     {(i :K) | (i :K) IN k /\ ~(t (i :K) INTER v = {})})) /\
-       (forall (i :K).
-            (i :K) IN k
-            ==> closed_in top (t (i :K)) /\
-                continuous_map
-                (subtopology top (t (i :K)),(top' :(B)topology))
-                (f (i :K))) /\
-       (forall (i :K) j (x :A).
-            (i :K) IN k /\
+       (!(x :A).
+        x IN topspace top
+        ==> (exists v.
+                 open_in top v /\
+                 x IN v /\
+                 FINITE
+                 {(i :K) | (i :K) IN k /\ ~(t (i :K) INTER v = {})})) /\
+       (!(i :K).
+        i IN k
+        ==> closed_in top (t i) /\
+            continuous_map (subtopology top (t i),(top' :(B)topology))
+            (f i)) /\
+       (!(i :K).
+        forall j (x :A).
+            i IN k /\
             j IN k /\
-            (x :A) IN topspace top INTER t (i :K) INTER t j
-            ==> f (i :K) (x :A) = f j (x :A)) /\
-       (forall (x :A).
-            (x :A) IN topspace top
-            ==> (exists j.
-                     j IN k /\ (x :A) IN t j /\ g (x :A) = f j (x :A)))
+            (x :A) IN topspace top INTER t i INTER t j
+            ==> f i (x :A) = f j (x :A)) /\
+       (!(x :A).
+        x IN topspace top
+        ==> (exists j. j IN k /\ x IN t j /\ g x = f j x))
        ==> continuous_map (top,(top' :(B)topology)) g)
   ==> (forall top (top' :(B)topology) f g t k.
            FINITE k /\
-           (forall (i :K).
-                (i :K) IN k
-                ==> closed_in top (t (i :K)) /\
-                    continuous_map
-                    (subtopology top (t (i :K)),(top' :(B)topology))
-                    (f (i :K))) /\
-           (forall (i :K) j (x :A).
-                (i :K) IN k /\
+           (!(i :K).
+            i IN k
+            ==> closed_in top (t i) /\
+                continuous_map
+                (subtopology top (t i),(top' :(B)topology))
+                (f i)) /\
+           (!(i :K).
+            forall j (x :A).
+                i IN k /\
                 j IN k /\
-                (x :A) IN topspace top INTER t (i :K) INTER t j
-                ==> f (i :K) (x :A) = f j (x :A)) /\
-           (forall (x :A).
-                (x :A) IN topspace top
-                ==> (exists j.
-                         j IN k /\ (x :A) IN t j /\ g (x :A) = f j (x :A)))
+                (x :A) IN topspace top INTER t i INTER t j
+                ==> f i (x :A) = f j (x :A)) /\
+           (!(x :A).
+            x IN topspace top
+            ==> (exists j. j IN k /\ x IN t j /\ g x = f j x))
            ==> continuous_map (top,(top' :(B)topology)) g) [sufficient] by REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC), sufficient2;
 qed by MP_TAC PASTING_LEMMA_LOCALLY_FINITE, sufficient;
 |miz}));;
@@ -11468,50 +10138,51 @@ proof
     qed by MATCH_MP_TAC MONO_IMP, sufficient3;
   end;
   (forall top (top' :(B)topology) f t k.
-       (forall (x :A).
-            (x :A) IN topspace top
-            ==> (exists v.
-                     open_in top v /\
-                     (x :A) IN v /\
-                     FINITE
-                     {(i :K) | (i :K) IN k /\ ~(t (i :K) INTER v = {})})) /\
+       (!(x :A).
+        x IN topspace top
+        ==> (exists v.
+                 open_in top v /\
+                 x IN v /\
+                 FINITE
+                 {(i :K) | (i :K) IN k /\ ~(t (i :K) INTER v = {})})) /\
        topspace top SUBSET UNIONS {t (i :K) | (i :K) IN k} /\
-       (forall (i :K).
-            (i :K) IN k
-            ==> closed_in top (t (i :K)) /\
-                continuous_map
-                (subtopology top (t (i :K)),(top' :(B)topology))
-                (f (i :K))) /\
-       (forall (i :K) j (x :A).
-            (i :K) IN k /\
+       (!(i :K).
+        i IN k
+        ==> closed_in top (t i) /\
+            continuous_map (subtopology top (t i),(top' :(B)topology))
+            (f i)) /\
+       (!(i :K).
+        forall j (x :A).
+            i IN k /\
             j IN k /\
-            (x :A) IN topspace top INTER t (i :K) INTER t j
-            ==> f (i :K) (x :A) = f j (x :A))
+            (x :A) IN topspace top INTER t i INTER t j
+            ==> f i (x :A) = f j (x :A))
        ==> (exists g.
                 continuous_map (top,(top' :(B)topology)) g /\
-                (forall (x :A) (i :K).
-                     (i :K) IN k /\ (x :A) IN topspace top INTER t (i :K)
-                     ==> g (x :A) = f (i :K) (x :A))))
+                (!(x :A).
+                 (!(i :K).
+                  i IN k /\ x IN topspace top INTER t i ==> g x = f i x))))
   ==> (forall top (top' :(B)topology) f t k.
            FINITE k /\
            topspace top SUBSET UNIONS {t (i :K) | (i :K) IN k} /\
-           (forall (i :K).
-                (i :K) IN k
-                ==> closed_in top (t (i :K)) /\
-                    continuous_map
-                    (subtopology top (t (i :K)),(top' :(B)topology))
-                    (f (i :K))) /\
-           (forall (i :K) j (x :A).
-                (i :K) IN k /\
+           (!(i :K).
+            i IN k
+            ==> closed_in top (t i) /\
+                continuous_map
+                (subtopology top (t i),(top' :(B)topology))
+                (f i)) /\
+           (!(i :K).
+            forall j (x :A).
+                i IN k /\
                 j IN k /\
-                (x :A) IN topspace top INTER t (i :K) INTER t j
-                ==> f (i :K) (x :A) = f j (x :A))
+                (x :A) IN topspace top INTER t i INTER t j
+                ==> f i (x :A) = f j (x :A))
            ==> (exists g.
                     continuous_map (top,(top' :(B)topology)) g /\
-                    (forall (x :A) (i :K).
-                         (i :K) IN k /\
-                         (x :A) IN topspace top INTER t (i :K)
-                         ==> g (x :A) = f (i :K) (x :A)))) [sufficient] by REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC), sufficient2;
+                    (!(x :A).
+                     (!(i :K).
+                      i IN k /\ x IN topspace top INTER t i
+                      ==> g x = f i x)))) [sufficient] by REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC), sufficient2;
 qed by MP_TAC PASTING_LEMMA_EXISTS_LOCALLY_FINITE, sufficient;
 |miz}));;
 
@@ -11778,26 +10449,21 @@ g /\
      x IN top frontier_of {x | x IN topspace top /\ P x} ==> f x = g x)
 ==> continuous_map (top,top') (\x. if P x then f x else g x))
 proof
-  forall (top :(A)topology) (top' :(B)topology) P f g.
-      continuous_map
-      (subtopology (top :(A)topology)
-       ((top :(A)topology) closure_of
-        (topspace (top :(A)topology) INTER {x | P x})),
-       (top' :(B)topology))
-      f /\
-      continuous_map
-      (subtopology (top :(A)topology)
-       ((top :(A)topology) closure_of
-        (topspace (top :(A)topology) INTER {x | ~P x})),
-       (top' :(B)topology))
-      g /\
-      (forall x.
-           x IN
-           (top :(A)topology) frontier_of
-           (topspace (top :(A)topology) INTER {x | P x})
-           ==> f x = g x)
-      ==> continuous_map ((top :(A)topology),(top' :(B)topology))
-          (\x. if P x then f x else g x) [sufficient] by REWRITE_TAC [GSYM CLOSURE_OF_RESTRICT; GSYM FRONTIER_OF_RESTRICT; CONTINUOUS_MAP_CASES];
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall P f g.
+        continuous_map
+        (subtopology top (top closure_of (topspace top INTER {x | P x})),
+         top')
+        f /\
+        continuous_map
+        (subtopology top (top closure_of (topspace top INTER {x | ~P x})),
+         top')
+        g /\
+        (forall x.
+             x IN top frontier_of (topspace top INTER {x | P x})
+             ==> f x = g x)
+        ==> continuous_map (top,top') (\x. if P x then f x else g x))) [sufficient] by REWRITE_TAC [GSYM CLOSURE_OF_RESTRICT; GSYM FRONTIER_OF_RESTRICT; CONTINUOUS_MAP_CASES];
 qed by REWRITE_TAC
   [SET_RULE `{x | x IN s /\ P x} = s INTER {x | P x}`], sufficient;
 |miz}));;
@@ -12219,11 +10885,8 @@ proof
   let top be (A)topology;
   let s be A->bool;
   assume open_in top s [hyp];
-  now [sufficient]
-    assume s SUBSET topspace top [hyp2];
-    thus open_map (subtopology top s,top) (\x. x) by (REWRITE_TAC [OPEN_MAP_INCLUSION_EQ] THEN ASM_SIMP_TAC [SET_RULE `s SUBSET u ==> u INTER s = s`]), hyp, hyp2;
-  end;
-qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)), hyp, sufficient;
+  s SUBSET topspace top [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+qed by (REWRITE_TAC [OPEN_MAP_INCLUSION_EQ] THEN ASM_SIMP_TAC [SET_RULE `s SUBSET u ==> u INTER s = s`]), hyp, fact;
 |miz}));;
 
 let OPEN_MAP_COMPOSE = Miz3_inline.prove
@@ -12349,11 +11012,8 @@ proof
   let top be (A)topology;
   let s be A->bool;
   assume closed_in top s [hyp];
-  now [sufficient]
-    assume s SUBSET topspace top [hyp2];
-    thus closed_map (subtopology top s,top) (\x. x) by (REWRITE_TAC [CLOSED_MAP_INCLUSION_EQ] THEN ASM_SIMP_TAC [SET_RULE `s SUBSET u ==> u INTER s = s`]), hyp, hyp2;
-  end;
-qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)), hyp, sufficient;
+  s SUBSET topspace top [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+qed by (REWRITE_TAC [CLOSED_MAP_INCLUSION_EQ] THEN ASM_SIMP_TAC [SET_RULE `s SUBSET u ==> u INTER s = s`]), hyp, fact;
 |miz}));;
 
 let OPEN_MAP_INTO_SUBTOPOLOGY = Miz3_inline.prove
@@ -12940,773 +11600,356 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let [OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET;
      OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_ALT;
-     OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_GEN] = [(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3095:5:OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    (!(s:A->bool).
-         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-         ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-         (top':(B)topology) interior_of
-         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [1]
+     OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_GEN] = [(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3095:5:OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET:0" {miz|!(top:(A)topology) (top':(B)topology) f. (open_map (top,top') f <=>
+(forall s.
+     IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s))
 proof
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-           (top':(B)topology) interior_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [2]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        (open_map (top,top') f <=>
+         (forall s.
+              IMAGE f (top interior_of s) SUBSET
+              top' interior_of IMAGE f s)) /\
+        (open_map (top,top') f <=>
+         (forall s.
+              s SUBSET topspace top
+              ==> IMAGE f (top interior_of s) SUBSET
+                  top' interior_of IMAGE f s)) /\
+        (open_map (top,top') f <=>
+         IMAGE f (topspace top) SUBSET topspace top' /\
+         (forall s.
+              IMAGE f (top interior_of s) SUBSET
+              top' interior_of IMAGE f s)))) [sufficient2]
   proof
     let top be (A)topology;
     let top' be (B)topology;
     let f be A->B;
-    (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [3]
+    (open_map (top,top') f
+     ==> (forall s.
+              IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)) /\
+    ((forall s.
+          s SUBSET topspace top
+          ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> open_map (top,top') f) [sufficient4]
     proof
-      assume (open_map:(A)topology#(B)topology->(A->B)->bool)
-             ((top:(A)topology),(top':(B)topology))
-             (f:A->B) [4];
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (topspace:(B)topology->B->bool) (top':(B)topology)
-      ==> (!(s:A->bool).
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [5]
+      thus open_map (top,top') f
+      ==> (forall s.
+               IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
       proof
-        assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-               (topspace:(B)topology->B->bool) (top':(B)topology) [6];
-        !(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [7]
+        assume open_map (top,top') f [hyp3];
+        IMAGE f (topspace top) SUBSET topspace top'
+        ==> (forall s.
+                 IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s) [sufficient11]
         proof
+          assume IMAGE f (topspace top) SUBSET topspace top' [hyp4];
           let s be A->bool;
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          ((top:(A)topology) interior_of (s:A->bool)) [8]
-            by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [OPEN_IN_INTERIOR_OF]),4,6;
-          (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool))) [9]
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (REWRITE_RULE [open_map]))),4,6,8;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) /\
-          (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool))) [10]
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [IMAGE_SUBSET; INTERIOR_OF_SUBSET]),4,6,9;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INTERIOR_OF_MAXIMAL),4,6,10;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,6,7;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE))),4,5;
-    (!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [11]
-    proof
-      assume !(s:A->bool).
-                 (s:A->bool) SUBSET
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-                     (top':(B)topology) interior_of
-                     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     (s:A->bool) [12];
-      !(s:A->bool).
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          (s:A->bool)
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [13]
+          open_in top' (IMAGE f (top interior_of s)) [sufficient13] by (FIRST_ASSUM ((o) MATCH_MP_TAC (REWRITE_RULE [open_map])) THEN REWRITE_TAC [OPEN_IN_INTERIOR_OF]), hyp3, hyp4;
+          IMAGE f (top interior_of s) SUBSET IMAGE f s /\
+          open_in top' (IMAGE f (top interior_of s)) [sufficient12] by SIMP_TAC [IMAGE_SUBSET; INTERIOR_OF_SUBSET], hyp3, hyp4, sufficient13;
+        qed by MATCH_MP_TAC INTERIOR_OF_MAXIMAL, sufficient12;
+      qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE)), hyp3, sufficient11;
+      thus (forall s.
+           s SUBSET topspace top
+           ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+      ==> open_map (top,top') f
       proof
-        let s be A->bool;
-        (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-        (s:A->bool)
-        ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-            ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [14]
-        proof
-          assume (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 (s:A->bool) [15];
-          (s:A->bool) SUBSET (top:(A)topology) interior_of (s:A->bool) [16]
-            by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [SUBSET_INTERIOR_OF_EQ]),15;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) [17]
-            by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IMAGE_SUBSET),15,16;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-          (top':(B)topology) interior_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-              (top':(B)topology) interior_of
-              (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [18]
-            by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS)),15,17;
-          ((s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [19]
-            by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [OPEN_IN_SUBSET; GSYM SUBSET_INTERIOR_OF_EQ]),15,18;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s:A->bool")))),12,15,19;
-      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),12,14;
-      !(u:A->bool).
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          (u:A->bool)
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (u:A->bool)) [20]
-        by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "s:A->bool")),12,13;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [open_map]),12,20;
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [21] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),3,11;
-    ((!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (!(s:A->bool).
-    (s:A->bool) SUBSET
-    (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-        (top':(B)topology) interior_of
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [22]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [OPEN_MAP_IMP_SUBSET_TOPSPACE]),21;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (TAUT
-     (parse_term
-        "(q ==> q') /\\ (p ==> r) /\\ (p ==> q) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)"))),22;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (s:A->bool) SUBSET
-            (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-                (top':(B)topology) interior_of
-                (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(s:A->bool).
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-             (top':(B)topology) interior_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)))) [23]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!top top' f:A->B.\n        open_map (top,top') f <=>\n        !s. IMAGE f (top interior_of s) SUBSET\n            top' interior_of (IMAGE f s)) /\\\n   (!top top' f:A->B.\n      open_map (top,top') f <=>\n      !s. s SUBSET topspace top\n          ==> IMAGE f (top interior_of s) SUBSET\n              top' interior_of (IMAGE f s)) /\\\n   (!top top' f:A->B.\n      open_map (top,top') f <=>\n      IMAGE f (topspace top) SUBSET topspace top' /\\\n      !s. IMAGE f (top interior_of s) SUBSET top' interior_of (IMAGE f s))") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 0))),23;
-|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3096:5:OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_ALT:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    (!(s:A->bool).
-         (s:A->bool) SUBSET
-         (topspace:(A)topology->A->bool) (top:(A)topology)
-         ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-             (top':(B)topology) interior_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [1]
+        assume forall s.
+            s SUBSET topspace top
+            ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s [hyp];
+        now [sufficient6]
+          let s be A->bool;
+          thus open_in top s ==> open_in top' (IMAGE f s)
+          proof
+            assume open_in top s [hyp2];
+            s SUBSET top interior_of s [sufficient10] by ASM_REWRITE_TAC [SUBSET_INTERIOR_OF_EQ], hyp2;
+            IMAGE f s SUBSET IMAGE f (top interior_of s) [sufficient9] by MATCH_MP_TAC IMAGE_SUBSET, sufficient10;
+            IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s
+            ==> IMAGE f s SUBSET top' interior_of IMAGE f s [sufficient8] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS), sufficient9;
+            (s SUBSET topspace top
+             ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+            ==> open_in top' (IMAGE f s) [sufficient7] by ASM_SIMP_TAC [OPEN_IN_SUBSET; GSYM SUBSET_INTERIOR_OF_EQ], hyp2, sufficient8;
+          qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s:A->bool"))), hyp, hyp2, sufficient7;
+        end;
+        forall u. open_in top u ==> open_in top' (IMAGE f u) [sufficient5] by X_GEN_TAC (parse_term "s:A->bool"), hyp, sufficient6;
+      qed by REWRITE_TAC [open_map], sufficient5;
+    end;
+    ((forall s.
+          IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> (forall s.
+              s SUBSET topspace top
+              ==> IMAGE f (top interior_of s) SUBSET
+                  top' interior_of IMAGE f s)) /\
+    (open_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    (open_map (top,top') f
+     ==> (forall s.
+              IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)) /\
+    ((forall s.
+          s SUBSET topspace top
+          ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> open_map (top,top') f) [sufficient3] by SIMP_TAC [OPEN_MAP_IMP_SUBSET_TOPSPACE], sufficient4;
+  qed by MATCH_MP_TAC
+    (TAUT
+       (parse_term
+          "(q ==> q') /\\ (p ==> r) /\\ (p ==> q) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)")), sufficient3;
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        (forall s.
+             IMAGE f (top interior_of s) SUBSET
+             top' interior_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        (forall s.
+             s SUBSET topspace top
+             ==> IMAGE f (top interior_of s) SUBSET
+                 top' interior_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        IMAGE f (topspace top) SUBSET topspace top' /\
+        (forall s.
+             IMAGE f (top interior_of s) SUBSET
+             top' interior_of IMAGE f s))) [sufficient] by REWRITE_TAC [AND_FORALL_THM], sufficient2;
+qed by (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 0)), sufficient;
+|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3096:5:OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_ALT:0" {miz|!(top:(A)topology) (top':(B)topology) f. (open_map (top,top') f <=>
+(forall s.
+     s SUBSET topspace top
+     ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s))
 proof
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-           (top':(B)topology) interior_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [2]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        (open_map (top,top') f <=>
+         (forall s.
+              IMAGE f (top interior_of s) SUBSET
+              top' interior_of IMAGE f s)) /\
+        (open_map (top,top') f <=>
+         (forall s.
+              s SUBSET topspace top
+              ==> IMAGE f (top interior_of s) SUBSET
+                  top' interior_of IMAGE f s)) /\
+        (open_map (top,top') f <=>
+         IMAGE f (topspace top) SUBSET topspace top' /\
+         (forall s.
+              IMAGE f (top interior_of s) SUBSET
+              top' interior_of IMAGE f s)))) [sufficient2]
   proof
     let top be (A)topology;
     let top' be (B)topology;
     let f be A->B;
-    (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [3]
+    (open_map (top,top') f
+     ==> (forall s.
+              IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)) /\
+    ((forall s.
+          s SUBSET topspace top
+          ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> open_map (top,top') f) [sufficient4]
     proof
-      assume (open_map:(A)topology#(B)topology->(A->B)->bool)
-             ((top:(A)topology),(top':(B)topology))
-             (f:A->B) [4];
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (topspace:(B)topology->B->bool) (top':(B)topology)
-      ==> (!(s:A->bool).
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [5]
+      thus open_map (top,top') f
+      ==> (forall s.
+               IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
       proof
-        assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-               (topspace:(B)topology->B->bool) (top':(B)topology) [6];
-        !(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [7]
+        assume open_map (top,top') f [hyp3];
+        IMAGE f (topspace top) SUBSET topspace top'
+        ==> (forall s.
+                 IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s) [sufficient11]
         proof
+          assume IMAGE f (topspace top) SUBSET topspace top' [hyp4];
           let s be A->bool;
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          ((top:(A)topology) interior_of (s:A->bool)) [8]
-            by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [OPEN_IN_INTERIOR_OF]),4,6;
-          (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool))) [9]
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (REWRITE_RULE [open_map]))),4,6,8;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) /\
-          (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool))) [10]
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [IMAGE_SUBSET; INTERIOR_OF_SUBSET]),4,6,9;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INTERIOR_OF_MAXIMAL),4,6,10;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,6,7;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE))),4,5;
-    (!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [11]
-    proof
-      assume !(s:A->bool).
-                 (s:A->bool) SUBSET
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-                     (top':(B)topology) interior_of
-                     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     (s:A->bool) [12];
-      !(s:A->bool).
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          (s:A->bool)
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [13]
+          open_in top' (IMAGE f (top interior_of s)) [sufficient13] by (FIRST_ASSUM ((o) MATCH_MP_TAC (REWRITE_RULE [open_map])) THEN REWRITE_TAC [OPEN_IN_INTERIOR_OF]), hyp3, hyp4;
+          IMAGE f (top interior_of s) SUBSET IMAGE f s /\
+          open_in top' (IMAGE f (top interior_of s)) [sufficient12] by SIMP_TAC [IMAGE_SUBSET; INTERIOR_OF_SUBSET], hyp3, hyp4, sufficient13;
+        qed by MATCH_MP_TAC INTERIOR_OF_MAXIMAL, sufficient12;
+      qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE)), hyp3, sufficient11;
+      thus (forall s.
+           s SUBSET topspace top
+           ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+      ==> open_map (top,top') f
       proof
-        let s be A->bool;
-        (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-        (s:A->bool)
-        ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-            ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [14]
-        proof
-          assume (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 (s:A->bool) [15];
-          (s:A->bool) SUBSET (top:(A)topology) interior_of (s:A->bool) [16]
-            by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [SUBSET_INTERIOR_OF_EQ]),15;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) [17]
-            by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IMAGE_SUBSET),15,16;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-          (top':(B)topology) interior_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-              (top':(B)topology) interior_of
-              (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [18]
-            by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS)),15,17;
-          ((s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [19]
-            by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [OPEN_IN_SUBSET; GSYM SUBSET_INTERIOR_OF_EQ]),15,18;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s:A->bool")))),12,15,19;
-      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),12,14;
-      !(u:A->bool).
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          (u:A->bool)
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (u:A->bool)) [20]
-        by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "s:A->bool")),12,13;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [open_map]),12,20;
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [21] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),3,11;
-    ((!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (!(s:A->bool).
-    (s:A->bool) SUBSET
-    (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-        (top':(B)topology) interior_of
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [22]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [OPEN_MAP_IMP_SUBSET_TOPSPACE]),21;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (TAUT
-     (parse_term
-        "(q ==> q') /\\ (p ==> r) /\\ (p ==> q) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)"))),22;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (s:A->bool) SUBSET
-            (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-                (top':(B)topology) interior_of
-                (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(s:A->bool).
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-             (top':(B)topology) interior_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)))) [23]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!top top' f:A->B.\n        open_map (top,top') f <=>\n        !s. IMAGE f (top interior_of s) SUBSET\n            top' interior_of (IMAGE f s)) /\\\n   (!top top' f:A->B.\n      open_map (top,top') f <=>\n      !s. s SUBSET topspace top\n          ==> IMAGE f (top interior_of s) SUBSET\n              top' interior_of (IMAGE f s)) /\\\n   (!top top' f:A->B.\n      open_map (top,top') f <=>\n      IMAGE f (topspace top) SUBSET topspace top' /\\\n      !s. IMAGE f (top interior_of s) SUBSET top' interior_of (IMAGE f s))") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 1))),23;
-|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3097:5:OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_GEN:0" {miz|!(top:(A)topology) (top':(B)topology) (f:A->B).
-    (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) =
-    ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-     ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-     (topspace:(B)topology->B->bool) (top':(B)topology) /\
-     (!(s:A->bool).
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-          (top':(B)topology) interior_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [1]
+        assume forall s.
+            s SUBSET topspace top
+            ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s [hyp];
+        now [sufficient6]
+          let s be A->bool;
+          thus open_in top s ==> open_in top' (IMAGE f s)
+          proof
+            assume open_in top s [hyp2];
+            s SUBSET top interior_of s [sufficient10] by ASM_REWRITE_TAC [SUBSET_INTERIOR_OF_EQ], hyp2;
+            IMAGE f s SUBSET IMAGE f (top interior_of s) [sufficient9] by MATCH_MP_TAC IMAGE_SUBSET, sufficient10;
+            IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s
+            ==> IMAGE f s SUBSET top' interior_of IMAGE f s [sufficient8] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS), sufficient9;
+            (s SUBSET topspace top
+             ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+            ==> open_in top' (IMAGE f s) [sufficient7] by ASM_SIMP_TAC [OPEN_IN_SUBSET; GSYM SUBSET_INTERIOR_OF_EQ], hyp2, sufficient8;
+          qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s:A->bool"))), hyp, hyp2, sufficient7;
+        end;
+        forall u. open_in top u ==> open_in top' (IMAGE f u) [sufficient5] by X_GEN_TAC (parse_term "s:A->bool"), hyp, sufficient6;
+      qed by REWRITE_TAC [open_map], sufficient5;
+    end;
+    ((forall s.
+          IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> (forall s.
+              s SUBSET topspace top
+              ==> IMAGE f (top interior_of s) SUBSET
+                  top' interior_of IMAGE f s)) /\
+    (open_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    (open_map (top,top') f
+     ==> (forall s.
+              IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)) /\
+    ((forall s.
+          s SUBSET topspace top
+          ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> open_map (top,top') f) [sufficient3] by SIMP_TAC [OPEN_MAP_IMP_SUBSET_TOPSPACE], sufficient4;
+  qed by MATCH_MP_TAC
+    (TAUT
+       (parse_term
+          "(q ==> q') /\\ (p ==> r) /\\ (p ==> q) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)")), sufficient3;
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        (forall s.
+             IMAGE f (top interior_of s) SUBSET
+             top' interior_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        (forall s.
+             s SUBSET topspace top
+             ==> IMAGE f (top interior_of s) SUBSET
+                 top' interior_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        IMAGE f (topspace top) SUBSET topspace top' /\
+        (forall s.
+             IMAGE f (top interior_of s) SUBSET
+             top' interior_of IMAGE f s))) [sufficient] by REWRITE_TAC [AND_FORALL_THM], sufficient2;
+qed by (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 1)), sufficient;
+|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3097:5:OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_GEN:0" {miz|!(top:(A)topology) (top':(B)topology) f. (open_map (top,top') f <=>
+IMAGE f (topspace top) SUBSET topspace top' /\
+(forall s.
+     IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s))
 proof
-  !(top:(A)topology) (top':(B)topology) (f:A->B).
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-           ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-           (top':(B)topology) interior_of
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      (!(s:A->bool).
-           (s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) /\
-      (open_map:(A)topology#(B)topology->(A->B)->bool)
-      ((top:(A)topology),(top':(B)topology))
-      (f:A->B) =
-      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (topspace:(B)topology->B->bool) (top':(B)topology) /\
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) [2]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        (open_map (top,top') f <=>
+         (forall s.
+              IMAGE f (top interior_of s) SUBSET
+              top' interior_of IMAGE f s)) /\
+        (open_map (top,top') f <=>
+         (forall s.
+              s SUBSET topspace top
+              ==> IMAGE f (top interior_of s) SUBSET
+                  top' interior_of IMAGE f s)) /\
+        (open_map (top,top') f <=>
+         IMAGE f (topspace top) SUBSET topspace top' /\
+         (forall s.
+              IMAGE f (top interior_of s) SUBSET
+              top' interior_of IMAGE f s)))) [sufficient2]
   proof
     let top be (A)topology;
     let top' be (B)topology;
     let f be A->B;
-    (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [3]
+    (open_map (top,top') f
+     ==> (forall s.
+              IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)) /\
+    ((forall s.
+          s SUBSET topspace top
+          ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> open_map (top,top') f) [sufficient4]
     proof
-      assume (open_map:(A)topology#(B)topology->(A->B)->bool)
-             ((top:(A)topology),(top':(B)topology))
-             (f:A->B) [4];
-      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-      ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-      (topspace:(B)topology->B->bool) (top':(B)topology)
-      ==> (!(s:A->bool).
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [5]
+      thus open_map (top,top') f
+      ==> (forall s.
+               IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
       proof
-        assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-               (topspace:(B)topology->B->bool) (top':(B)topology) [6];
-        !(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [7]
+        assume open_map (top,top') f [hyp3];
+        IMAGE f (topspace top) SUBSET topspace top'
+        ==> (forall s.
+                 IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s) [sufficient11]
         proof
+          assume IMAGE f (topspace top) SUBSET topspace top' [hyp4];
           let s be A->bool;
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          ((top:(A)topology) interior_of (s:A->bool)) [8]
-            by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [OPEN_IN_INTERIOR_OF]),4,6;
-          (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool))) [9]
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (REWRITE_RULE [open_map]))),4,6,8;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) /\
-          (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool))) [10]
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [IMAGE_SUBSET; INTERIOR_OF_SUBSET]),4,6,9;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INTERIOR_OF_MAXIMAL),4,6,10;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,6,7;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE))),4,5;
-    (!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B) [11]
-    proof
-      assume !(s:A->bool).
-                 (s:A->bool) SUBSET
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-                     (top':(B)topology) interior_of
-                     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                     (s:A->bool) [12];
-      !(s:A->bool).
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          (s:A->bool)
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [13]
+          open_in top' (IMAGE f (top interior_of s)) [sufficient13] by (FIRST_ASSUM ((o) MATCH_MP_TAC (REWRITE_RULE [open_map])) THEN REWRITE_TAC [OPEN_IN_INTERIOR_OF]), hyp3, hyp4;
+          IMAGE f (top interior_of s) SUBSET IMAGE f s /\
+          open_in top' (IMAGE f (top interior_of s)) [sufficient12] by SIMP_TAC [IMAGE_SUBSET; INTERIOR_OF_SUBSET], hyp3, hyp4, sufficient13;
+        qed by MATCH_MP_TAC INTERIOR_OF_MAXIMAL, sufficient12;
+      qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE)), hyp3, sufficient11;
+      thus (forall s.
+           s SUBSET topspace top
+           ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+      ==> open_map (top,top') f
       proof
-        let s be A->bool;
-        (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-        (s:A->bool)
-        ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-            ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [14]
-        proof
-          assume (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 (s:A->bool) [15];
-          (s:A->bool) SUBSET (top:(A)topology) interior_of (s:A->bool) [16]
-            by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [SUBSET_INTERIOR_OF_EQ]),15;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) [17]
-            by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IMAGE_SUBSET),15,16;
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-          ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-          (top':(B)topology) interior_of
-          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)
-          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-              (top':(B)topology) interior_of
-              (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [18]
-            by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS)),15,17;
-          ((s:A->bool) SUBSET
-           (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-               ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-               (top':(B)topology) interior_of
-               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) [19]
-            by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [OPEN_IN_SUBSET; GSYM SUBSET_INTERIOR_OF_EQ]),15,18;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s:A->bool")))),12,15,19;
-      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),12,14;
-      !(u:A->bool).
-          (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-          (u:A->bool)
-          ==> (open_in:(B)topology->(B->bool)->bool) (top':(B)topology)
-              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (u:A->bool)) [20]
-        by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "s:A->bool")),12,13;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [open_map]),12,20;
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [21] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),3,11;
-    ((!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (!(s:A->bool).
-    (s:A->bool) SUBSET
-    (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-        (top':(B)topology) interior_of
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (topspace:(B)topology->B->bool) (top':(B)topology)) /\
-    ((open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)
-    ==> (!(s:A->bool).
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-    ((!(s:A->bool).
-    (s:A->bool) SUBSET (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-    (top':(B)topology) interior_of
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-    ==> (open_map:(A)topology#(B)topology->(A->B)->bool)
-    ((top:(A)topology),(top':(B)topology))
-    (f:A->B)) [22]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [OPEN_MAP_IMP_SUBSET_TOPSPACE]),21;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (TAUT
-     (parse_term
-        "(q ==> q') /\\ (p ==> r) /\\ (p ==> q) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)"))),22;
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-            ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-            (top':(B)topology) interior_of
-            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       (!(s:A->bool).
-            (s:A->bool) SUBSET
-            (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-                ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-                (top':(B)topology) interior_of
-                (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))) /\
-  (!(top:(A)topology) (top':(B)topology) (f:A->B).
-       (open_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top':(B)topology))
-       (f:A->B) =
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (topspace:(B)topology->B->bool) (top':(B)topology) /\
-        (!(s:A->bool).
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-             ((top:(A)topology) interior_of (s:A->bool)) SUBSET
-             (top':(B)topology) interior_of
-             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)))) [23]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!top top' f:A->B.\n        open_map (top,top') f <=>\n        !s. IMAGE f (top interior_of s) SUBSET\n            top' interior_of (IMAGE f s)) /\\\n   (!top top' f:A->B.\n      open_map (top,top') f <=>\n      !s. s SUBSET topspace top\n          ==> IMAGE f (top interior_of s) SUBSET\n              top' interior_of (IMAGE f s)) /\\\n   (!top top' f:A->B.\n      open_map (top,top') f <=>\n      IMAGE f (topspace top) SUBSET topspace top' /\\\n      !s. IMAGE f (top interior_of s) SUBSET top' interior_of (IMAGE f s))") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 2))),23;
+        assume forall s.
+            s SUBSET topspace top
+            ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s [hyp];
+        now [sufficient6]
+          let s be A->bool;
+          thus open_in top s ==> open_in top' (IMAGE f s)
+          proof
+            assume open_in top s [hyp2];
+            s SUBSET top interior_of s [sufficient10] by ASM_REWRITE_TAC [SUBSET_INTERIOR_OF_EQ], hyp2;
+            IMAGE f s SUBSET IMAGE f (top interior_of s) [sufficient9] by MATCH_MP_TAC IMAGE_SUBSET, sufficient10;
+            IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s
+            ==> IMAGE f s SUBSET top' interior_of IMAGE f s [sufficient8] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS), sufficient9;
+            (s SUBSET topspace top
+             ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+            ==> open_in top' (IMAGE f s) [sufficient7] by ASM_SIMP_TAC [OPEN_IN_SUBSET; GSYM SUBSET_INTERIOR_OF_EQ], hyp2, sufficient8;
+          qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s:A->bool"))), hyp, hyp2, sufficient7;
+        end;
+        forall u. open_in top u ==> open_in top' (IMAGE f u) [sufficient5] by X_GEN_TAC (parse_term "s:A->bool"), hyp, sufficient6;
+      qed by REWRITE_TAC [open_map], sufficient5;
+    end;
+    ((forall s.
+          IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> (forall s.
+              s SUBSET topspace top
+              ==> IMAGE f (top interior_of s) SUBSET
+                  top' interior_of IMAGE f s)) /\
+    (open_map (top,top') f ==> IMAGE f (topspace top) SUBSET topspace top') /\
+    (open_map (top,top') f
+     ==> (forall s.
+              IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)) /\
+    ((forall s.
+          s SUBSET topspace top
+          ==> IMAGE f (top interior_of s) SUBSET top' interior_of IMAGE f s)
+     ==> open_map (top,top') f) [sufficient3] by SIMP_TAC [OPEN_MAP_IMP_SUBSET_TOPSPACE], sufficient4;
+  qed by MATCH_MP_TAC
+    (TAUT
+       (parse_term
+          "(q ==> q') /\\ (p ==> r) /\\ (p ==> q) /\\ (q' ==> p)\n    ==> (p <=> q) /\\ (p <=> q') /\\ (p <=> r /\\ q)")), sufficient3;
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        (forall s.
+             IMAGE f (top interior_of s) SUBSET
+             top' interior_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        (forall s.
+             s SUBSET topspace top
+             ==> IMAGE f (top interior_of s) SUBSET
+                 top' interior_of IMAGE f s))) /\
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        open_map (top,top') f <=>
+        IMAGE f (topspace top) SUBSET topspace top' /\
+        (forall s.
+             IMAGE f (top interior_of s) SUBSET
+             top' interior_of IMAGE f s))) [sufficient] by REWRITE_TAC [AND_FORALL_THM], sufficient2;
+qed by (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 2)), sufficient;
 |miz})];;
 
 let OPEN_MAP_PREIMAGE_NEIGHBOURHOOD = Miz3_inline.prove
@@ -13743,49 +11986,36 @@ proof
                   t SUBSET v /\
                   {x | x IN topspace top /\ f x IN v} SUBSET u))
     proof
-      now [sufficient]
-        assume IMAGE f (topspace top) SUBSET topspace top' [hyp2];
-        thus IMAGE f (topspace top) SUBSET topspace top' /\
-        (forall u t.
-             closed_in top u /\
-             t SUBSET topspace top' /\
-             {x | x IN topspace top /\ f x IN t} SUBSET u
-             ==> (exists v.
-                      closed_in top' v /\
-                      t SUBSET v /\
-                      {x | x IN topspace top /\ f x IN v} SUBSET u))
-        proof
-          forall u t.
-              closed_in top u /\
-              t SUBSET topspace top' /\
-              {x | x IN topspace top /\ f x IN t} SUBSET u
-              ==> (exists v.
-                       closed_in top' v /\
-                       t SUBSET v /\
-                       {x | x IN topspace top /\ f x IN v} SUBSET u) [sufficient2]
-          proof
-            let u be A->bool;
-            let t be B->bool;
-            assume closed_in top u /\
-            t SUBSET topspace top' /\
-            {x | x IN topspace top /\ f x IN t} SUBSET u [hyp3];
-            closed_in top u [part] by MESON_TAC, hyp3;
-            t SUBSET topspace top' [part2] by MESON_TAC, hyp3;
-            {x | x IN topspace top /\ f x IN t} SUBSET u [part3] by MESON_TAC, hyp3;
-            take topspace top' DIFF IMAGE f (topspace top DIFF u);
-            now [sufficient3]
-              assume forall u. open_in top u ==> open_in top' (IMAGE f u) [hyp4];
-              thus closed_in top' (topspace top' DIFF IMAGE f (topspace top DIFF u)) /\
-              t SUBSET topspace top' DIFF IMAGE f (topspace top DIFF u) /\
-              {x | x IN topspace top /\
-                   f x IN topspace top' DIFF IMAGE f (topspace top DIFF u)} SUBSET
-              u by (ASM_SIMP_TAC
-                [CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE; OPEN_IN_DIFF; OPEN_IN_TOPSPACE] THEN ASM SET_TAC []), hyp4, hyp2, part, part2, part3;
-            end;
-          qed by RULE_ASSUM_TAC (REWRITE_RULE [open_map]), hyp, hyp2, part, part2, part3, sufficient3;
-        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient2;
-      end;
-    qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE)), hyp, sufficient;
+      IMAGE f (topspace top) SUBSET topspace top' [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_MAP_IMP_SUBSET_TOPSPACE)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+      forall u t.
+          closed_in top u /\
+          t SUBSET topspace top' /\
+          {x | x IN topspace top /\ f x IN t} SUBSET u
+          ==> (exists v.
+                   closed_in top' v /\
+                   t SUBSET v /\
+                   {x | x IN topspace top /\ f x IN v} SUBSET u) [sufficient]
+      proof
+        let u be A->bool;
+        let t be B->bool;
+        assume closed_in top u /\
+        t SUBSET topspace top' /\
+        {x | x IN topspace top /\ f x IN t} SUBSET u [hyp2];
+        closed_in top u [part] by MESON_TAC, hyp2;
+        t SUBSET topspace top' [part2] by MESON_TAC, hyp2;
+        {x | x IN topspace top /\ f x IN t} SUBSET u [part3] by MESON_TAC, hyp2;
+        take topspace top' DIFF IMAGE f (topspace top DIFF u);
+        now [sufficient2]
+          assume forall u. open_in top u ==> open_in top' (IMAGE f u) [hyp3];
+          thus closed_in top' (topspace top' DIFF IMAGE f (topspace top DIFF u)) /\
+          t SUBSET topspace top' DIFF IMAGE f (topspace top DIFF u) /\
+          {x | x IN topspace top /\
+               f x IN topspace top' DIFF IMAGE f (topspace top DIFF u)} SUBSET
+          u by (ASM_SIMP_TAC
+            [CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE; OPEN_IN_DIFF; OPEN_IN_TOPSPACE] THEN ASM SET_TAC []), hyp3, fact, part, part2, part3;
+        end;
+      qed by RULE_ASSUM_TAC (REWRITE_RULE [open_map]), hyp, fact, part, part2, part3, sufficient2;
+    qed by ASM_REWRITE_TAC [], hyp, fact, sufficient;
   end;
   now [backward]
     assume IMAGE f (topspace top) SUBSET topspace top' /\
@@ -13796,8 +12026,8 @@ proof
          ==> (exists v.
                   closed_in top' v /\
                   t SUBSET v /\
-                  {x | x IN topspace top /\ f x IN v} SUBSET u)) [hyp5];
-    IMAGE f (topspace top) SUBSET topspace top' [part4] by MESON_TAC, hyp5;
+                  {x | x IN topspace top /\ f x IN v} SUBSET u)) [hyp4];
+    IMAGE f (topspace top) SUBSET topspace top' [part4] by MESON_TAC, hyp4;
     forall u t.
         closed_in top u /\
         t SUBSET topspace top' /\
@@ -13805,14 +12035,14 @@ proof
         ==> (exists v.
                  closed_in top' v /\
                  t SUBSET v /\
-                 {x | x IN topspace top /\ f x IN v} SUBSET u) [part5] by MESON_TAC, hyp5;
+                 {x | x IN topspace top /\ f x IN v} SUBSET u) [part5] by MESON_TAC, hyp4;
     thus open_map (top,top') f
     proof
-      now [sufficient5]
+      now [sufficient4]
         let c be A->bool;
         thus open_in top c ==> open_in top' (IMAGE f c)
         proof
-          assume open_in top c [hyp6];
+          assume open_in top c [hyp5];
           closed_in top (topspace top DIFF c) /\
           topspace top' DIFF IMAGE f c SUBSET topspace top' /\
           {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
@@ -13820,35 +12050,35 @@ proof
           ==> (exists v.
                    closed_in top' v /\
                    topspace top' DIFF IMAGE f c SUBSET v /\
-                   {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c) [fact] by SPECL
+                   {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c) [fact2] by SPECL
             [`topspace top DIFF c:A->bool`;
             `topspace top' DIFF IMAGE (f:A->B) c`], part5;
           topspace top' DIFF IMAGE f c SUBSET topspace top' /\
           {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
-          topspace top DIFF c [first] by ASM SET_TAC [], part4, hyp6;
+          topspace top DIFF c [first] by ASM SET_TAC [], part4, hyp5;
           (exists v.
                closed_in top' v /\
                topspace top' DIFF IMAGE f c SUBSET v /\
                {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c)
           ==> open_in top' (IMAGE f c) [second]
           proof
-            now [sufficient8]
+            now [sufficient7]
               let v be B->bool;
-              assume closed_in top' v [hyp7];
-              assume topspace top' DIFF IMAGE f c SUBSET v [hyp8];
-              assume {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c [hyp9];
+              assume closed_in top' v [hyp6];
+              assume topspace top' DIFF IMAGE f c SUBSET v [hyp7];
+              assume {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c [hyp8];
               thus open_in top' (IMAGE f c)
               proof
                 IMAGE f c = topspace top' DIFF v [first2]
                 proof
-                  c SUBSET topspace top [fact2] by MATCH_MP OPEN_IN_SUBSET, hyp6;
-                  c SUBSET topspace top ==> IMAGE f c = topspace top' DIFF v [sufficient9] by ASM SET_TAC [], part4, hyp7, hyp8, hyp9;
-                qed by MATCH_MP_TAC, sufficient9, fact2;
-                open_in top' (topspace top' DIFF v) [second2] by ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_TOPSPACE], hyp7;
+                  c SUBSET topspace top [fact3] by MATCH_MP OPEN_IN_SUBSET, hyp5;
+                  c SUBSET topspace top ==> IMAGE f c = topspace top' DIFF v [sufficient8] by ASM SET_TAC [], part4, hyp6, hyp7, hyp8;
+                qed by MATCH_MP_TAC, sufficient8, fact3;
+                open_in top' (topspace top' DIFF v) [second2] by ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_TOPSPACE], hyp6;
               qed by SUBGOAL_THEN `IMAGE (f:A->B) c = topspace top' DIFF v`
-                SUBST1_TAC, part4, hyp6, hyp7, hyp8, hyp9, first2, second2;
+                SUBST1_TAC, part4, hyp5, hyp6, hyp7, hyp8, first2, second2;
             end;
-          qed by DISCH_THEN (X_CHOOSE_THEN `v:B->bool` STRIP_ASSUME_TAC), part4, hyp6, sufficient8;
+          qed by DISCH_THEN (X_CHOOSE_THEN `v:B->bool` STRIP_ASSUME_TAC), part4, hyp5, sufficient7;
           (topspace top' DIFF IMAGE f c SUBSET topspace top' /\
            {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
            topspace top DIFF c
@@ -13857,7 +12087,7 @@ proof
                     topspace top' DIFF IMAGE f c SUBSET v /\
                     {x | x IN topspace top /\ f x IN v} SUBSET
                     topspace top DIFF c))
-          ==> open_in top' (IMAGE f c) [sufficient7] by ANTS_TAC, part4, hyp6, first, second;
+          ==> open_in top' (IMAGE f c) [sufficient6] by ANTS_TAC, part4, hyp5, first, second;
           (closed_in top (topspace top DIFF c) /\
            topspace top' DIFF IMAGE f c SUBSET topspace top' /\
            {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
@@ -13867,11 +12097,11 @@ proof
                     topspace top' DIFF IMAGE f c SUBSET v /\
                     {x | x IN topspace top /\ f x IN v} SUBSET
                     topspace top DIFF c))
-          ==> open_in top' (IMAGE f c) [sufficient6] by ASM_SIMP_TAC [CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE], part4, hyp6, sufficient7;
-        qed by MATCH_MP_TAC, sufficient6, fact;
+          ==> open_in top' (IMAGE f c) [sufficient5] by ASM_SIMP_TAC [CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE], part4, hyp5, sufficient6;
+        qed by MATCH_MP_TAC, sufficient5, fact2;
       end;
-      forall u. open_in top u ==> open_in top' (IMAGE f u) [sufficient4] by X_GEN_TAC `c:A->bool`, part4, part5, sufficient5;
-    qed by REWRITE_TAC [open_map], sufficient4;
+      forall u. open_in top u ==> open_in top' (IMAGE f u) [sufficient3] by X_GEN_TAC `c:A->bool`, part4, part5, sufficient4;
+    qed by REWRITE_TAC [open_map], sufficient3;
   end;
 qed by EQ_TAC, forward, backward;
 |miz}));;
@@ -13910,49 +12140,36 @@ proof
                   t SUBSET v /\
                   {x | x IN topspace top /\ f x IN v} SUBSET u))
     proof
-      now [sufficient]
-        assume IMAGE f (topspace top) SUBSET topspace top' [hyp2];
-        thus IMAGE f (topspace top) SUBSET topspace top' /\
-        (forall u t.
-             open_in top u /\
-             t SUBSET topspace top' /\
-             {x | x IN topspace top /\ f x IN t} SUBSET u
-             ==> (exists v.
-                      open_in top' v /\
-                      t SUBSET v /\
-                      {x | x IN topspace top /\ f x IN v} SUBSET u))
-        proof
-          forall u t.
-              open_in top u /\
-              t SUBSET topspace top' /\
-              {x | x IN topspace top /\ f x IN t} SUBSET u
-              ==> (exists v.
-                       open_in top' v /\
-                       t SUBSET v /\
-                       {x | x IN topspace top /\ f x IN v} SUBSET u) [sufficient2]
-          proof
-            let u be A->bool;
-            let t be B->bool;
-            assume open_in top u /\
-            t SUBSET topspace top' /\
-            {x | x IN topspace top /\ f x IN t} SUBSET u [hyp3];
-            open_in top u [part] by MESON_TAC, hyp3;
-            t SUBSET topspace top' [part2] by MESON_TAC, hyp3;
-            {x | x IN topspace top /\ f x IN t} SUBSET u [part3] by MESON_TAC, hyp3;
-            take topspace top' DIFF IMAGE f (topspace top DIFF u);
-            now [sufficient3]
-              assume forall u. closed_in top u ==> closed_in top' (IMAGE f u) [hyp4];
-              thus open_in top' (topspace top' DIFF IMAGE f (topspace top DIFF u)) /\
-              t SUBSET topspace top' DIFF IMAGE f (topspace top DIFF u) /\
-              {x | x IN topspace top /\
-                   f x IN topspace top' DIFF IMAGE f (topspace top DIFF u)} SUBSET
-              u by (ASM_SIMP_TAC
-                [OPEN_IN_DIFF; OPEN_IN_TOPSPACE; CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE] THEN ASM SET_TAC []), hyp4, hyp2, part, part2, part3;
-            end;
-          qed by RULE_ASSUM_TAC (REWRITE_RULE [closed_map]), hyp, hyp2, part, part2, part3, sufficient3;
-        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient2;
-      end;
-    qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_MAP_IMP_SUBSET_TOPSPACE)), hyp, sufficient;
+      IMAGE f (topspace top) SUBSET topspace top' [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_MAP_IMP_SUBSET_TOPSPACE)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+      forall u t.
+          open_in top u /\
+          t SUBSET topspace top' /\
+          {x | x IN topspace top /\ f x IN t} SUBSET u
+          ==> (exists v.
+                   open_in top' v /\
+                   t SUBSET v /\
+                   {x | x IN topspace top /\ f x IN v} SUBSET u) [sufficient]
+      proof
+        let u be A->bool;
+        let t be B->bool;
+        assume open_in top u /\
+        t SUBSET topspace top' /\
+        {x | x IN topspace top /\ f x IN t} SUBSET u [hyp2];
+        open_in top u [part] by MESON_TAC, hyp2;
+        t SUBSET topspace top' [part2] by MESON_TAC, hyp2;
+        {x | x IN topspace top /\ f x IN t} SUBSET u [part3] by MESON_TAC, hyp2;
+        take topspace top' DIFF IMAGE f (topspace top DIFF u);
+        now [sufficient2]
+          assume forall u. closed_in top u ==> closed_in top' (IMAGE f u) [hyp3];
+          thus open_in top' (topspace top' DIFF IMAGE f (topspace top DIFF u)) /\
+          t SUBSET topspace top' DIFF IMAGE f (topspace top DIFF u) /\
+          {x | x IN topspace top /\
+               f x IN topspace top' DIFF IMAGE f (topspace top DIFF u)} SUBSET
+          u by (ASM_SIMP_TAC
+            [OPEN_IN_DIFF; OPEN_IN_TOPSPACE; CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE] THEN ASM SET_TAC []), hyp3, fact, part, part2, part3;
+        end;
+      qed by RULE_ASSUM_TAC (REWRITE_RULE [closed_map]), hyp, fact, part, part2, part3, sufficient2;
+    qed by ASM_REWRITE_TAC [], hyp, fact, sufficient;
   end;
   now [backward]
     assume IMAGE f (topspace top) SUBSET topspace top' /\
@@ -13963,8 +12180,8 @@ proof
          ==> (exists v.
                   open_in top' v /\
                   t SUBSET v /\
-                  {x | x IN topspace top /\ f x IN v} SUBSET u)) [hyp5];
-    IMAGE f (topspace top) SUBSET topspace top' [part4] by MESON_TAC, hyp5;
+                  {x | x IN topspace top /\ f x IN v} SUBSET u)) [hyp4];
+    IMAGE f (topspace top) SUBSET topspace top' [part4] by MESON_TAC, hyp4;
     forall u t.
         open_in top u /\
         t SUBSET topspace top' /\
@@ -13972,14 +12189,14 @@ proof
         ==> (exists v.
                  open_in top' v /\
                  t SUBSET v /\
-                 {x | x IN topspace top /\ f x IN v} SUBSET u) [part5] by MESON_TAC, hyp5;
+                 {x | x IN topspace top /\ f x IN v} SUBSET u) [part5] by MESON_TAC, hyp4;
     thus closed_map (top,top') f
     proof
-      now [sufficient5]
+      now [sufficient4]
         let c be A->bool;
         thus closed_in top c ==> closed_in top' (IMAGE f c)
         proof
-          assume closed_in top c [hyp6];
+          assume closed_in top c [hyp5];
           open_in top (topspace top DIFF c) /\
           topspace top' DIFF IMAGE f c SUBSET topspace top' /\
           {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
@@ -13987,35 +12204,35 @@ proof
           ==> (exists v.
                    open_in top' v /\
                    topspace top' DIFF IMAGE f c SUBSET v /\
-                   {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c) [fact] by SPECL
+                   {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c) [fact2] by SPECL
             [`topspace top DIFF c:A->bool`;
             `topspace top' DIFF IMAGE (f:A->B) c`], part5;
           topspace top' DIFF IMAGE f c SUBSET topspace top' /\
           {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
-          topspace top DIFF c [first] by ASM SET_TAC [], part4, hyp6;
+          topspace top DIFF c [first] by ASM SET_TAC [], part4, hyp5;
           (exists v.
                open_in top' v /\
                topspace top' DIFF IMAGE f c SUBSET v /\
                {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c)
           ==> closed_in top' (IMAGE f c) [second]
           proof
-            now [sufficient8]
+            now [sufficient7]
               let v be B->bool;
-              assume open_in top' v [hyp7];
-              assume topspace top' DIFF IMAGE f c SUBSET v [hyp8];
-              assume {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c [hyp9];
+              assume open_in top' v [hyp6];
+              assume topspace top' DIFF IMAGE f c SUBSET v [hyp7];
+              assume {x | x IN topspace top /\ f x IN v} SUBSET topspace top DIFF c [hyp8];
               thus closed_in top' (IMAGE f c)
               proof
                 IMAGE f c = topspace top' DIFF v [first2]
                 proof
-                  c SUBSET topspace top [fact2] by MATCH_MP CLOSED_IN_SUBSET, hyp6;
-                  c SUBSET topspace top ==> IMAGE f c = topspace top' DIFF v [sufficient9] by ASM SET_TAC [], part4, hyp7, hyp8, hyp9;
-                qed by MATCH_MP_TAC, sufficient9, fact2;
-                closed_in top' (topspace top' DIFF v) [second2] by ASM_SIMP_TAC [CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE], hyp7;
+                  c SUBSET topspace top [fact3] by MATCH_MP CLOSED_IN_SUBSET, hyp5;
+                  c SUBSET topspace top ==> IMAGE f c = topspace top' DIFF v [sufficient8] by ASM SET_TAC [], part4, hyp6, hyp7, hyp8;
+                qed by MATCH_MP_TAC, sufficient8, fact3;
+                closed_in top' (topspace top' DIFF v) [second2] by ASM_SIMP_TAC [CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE], hyp6;
               qed by SUBGOAL_THEN `IMAGE (f:A->B) c = topspace top' DIFF v`
-                SUBST1_TAC, part4, hyp6, hyp7, hyp8, hyp9, first2, second2;
+                SUBST1_TAC, part4, hyp5, hyp6, hyp7, hyp8, first2, second2;
             end;
-          qed by DISCH_THEN (X_CHOOSE_THEN `v:B->bool` STRIP_ASSUME_TAC), part4, hyp6, sufficient8;
+          qed by DISCH_THEN (X_CHOOSE_THEN `v:B->bool` STRIP_ASSUME_TAC), part4, hyp5, sufficient7;
           (topspace top' DIFF IMAGE f c SUBSET topspace top' /\
            {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
            topspace top DIFF c
@@ -14024,7 +12241,7 @@ proof
                     topspace top' DIFF IMAGE f c SUBSET v /\
                     {x | x IN topspace top /\ f x IN v} SUBSET
                     topspace top DIFF c))
-          ==> closed_in top' (IMAGE f c) [sufficient7] by ANTS_TAC, part4, hyp6, first, second;
+          ==> closed_in top' (IMAGE f c) [sufficient6] by ANTS_TAC, part4, hyp5, first, second;
           (open_in top (topspace top DIFF c) /\
            topspace top' DIFF IMAGE f c SUBSET topspace top' /\
            {x | x IN topspace top /\ f x IN topspace top' DIFF IMAGE f c} SUBSET
@@ -14034,11 +12251,11 @@ proof
                     topspace top' DIFF IMAGE f c SUBSET v /\
                     {x | x IN topspace top /\ f x IN v} SUBSET
                     topspace top DIFF c))
-          ==> closed_in top' (IMAGE f c) [sufficient6] by ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_TOPSPACE], part4, hyp6, sufficient7;
-        qed by MATCH_MP_TAC, sufficient6, fact;
+          ==> closed_in top' (IMAGE f c) [sufficient5] by ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_TOPSPACE], part4, hyp5, sufficient6;
+        qed by MATCH_MP_TAC, sufficient5, fact2;
       end;
-      forall u. closed_in top u ==> closed_in top' (IMAGE f u) [sufficient4] by X_GEN_TAC `c:A->bool`, part4, part5, sufficient5;
-    qed by REWRITE_TAC [closed_map], sufficient4;
+      forall u. closed_in top u ==> closed_in top' (IMAGE f u) [sufficient3] by X_GEN_TAC `c:A->bool`, part4, part5, sufficient4;
+    qed by REWRITE_TAC [closed_map], sufficient3;
   end;
 qed by EQ_TAC, forward, backward;
 |miz}));;
@@ -14695,14 +12912,13 @@ IMAGE f (topspace top) = topspace top' /\
 discrete_space top
 ==> discrete_space top')
 proof
-  forall (top :(A)topology) (top' :(B)topology) f.
-      (forall u.
-           open_in (top :(A)topology) u
-           ==> open_in (top' :(B)topology) (IMAGE f u)) /\
-      IMAGE f (topspace (top :(A)topology)) =
-      topspace (top' :(B)topology) /\
-      discrete_space (top :(A)topology)
-      ==> discrete_space (top' :(B)topology) [sufficient]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        (forall u. open_in top u ==> open_in top' (IMAGE f u)) /\
+        IMAGE f (topspace top) = topspace top' /\
+        discrete_space top
+        ==> discrete_space top')) [sufficient]
   proof
     let top be (A)topology;
     let top' be (B)topology;
@@ -14730,14 +12946,13 @@ IMAGE f (topspace top) = topspace top' /\
 discrete_space top
 ==> discrete_space top')
 proof
-  forall (top :(A)topology) (top' :(B)topology) f.
-      (forall u.
-           closed_in (top :(A)topology) u
-           ==> closed_in (top' :(B)topology) (IMAGE f u)) /\
-      IMAGE f (topspace (top :(A)topology)) =
-      topspace (top' :(B)topology) /\
-      discrete_space (top :(A)topology)
-      ==> discrete_space (top' :(B)topology) [sufficient]
+  (!(top :(A)topology).
+   (!(top' :(B)topology).
+    forall f.
+        (forall u. closed_in top u ==> closed_in top' (IMAGE f u)) /\
+        IMAGE f (topspace top) = topspace top' /\
+        discrete_space top
+        ==> discrete_space top')) [sufficient]
   proof
     let top be (A)topology;
     let top' be (B)topology;
@@ -15385,73 +13600,63 @@ proof
         proof
           let u be A->bool;
           assume open_in top u [hyp3];
-          now [sufficient3]
-            assume u SUBSET topspace top [hyp4];
-            thus open_in top' (IMAGE f u)
+          u SUBSET topspace top [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3;
+          now [sufficient4]
+            assume IMAGE f (topspace top) = topspace top' [hyp4];
+            thus (IMAGE f u SUBSET topspace top'
+             ==> (open_in top {x | x IN topspace top /\ f x IN IMAGE f u} <=>
+                  open_in top' (IMAGE f u)))
+            ==> open_in top' (IMAGE f u)
             proof
-              now [sufficient5]
-                assume IMAGE f (topspace top) = topspace top' [hyp5];
-                thus (IMAGE f u SUBSET topspace top'
-                 ==> (open_in top {x | x IN topspace top /\ f x IN IMAGE f u} <=>
-                      open_in top' (IMAGE f u)))
-                ==> open_in top' (IMAGE f u)
-                proof
-                  {x | x IN topspace top /\ f x IN IMAGE f u} = u [sufficient7] by ASM SET_TAC [], hyp, hyp2, hyp3, hyp4, hyp5;
-                  open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient6] by SUBGOAL_THEN
-                    `{x | x IN topspace top /\ (f:A->B) x IN IMAGE f u} = u`
-                    (fun th -> ASM_REWRITE_TAC [th]), hyp, hyp2, hyp3, hyp4, hyp5, sufficient7;
-                qed by thenl_ ANTS_TAC [ASM SET_TAC []; DISCH_THEN ((o) SUBST1_TAC SYM)], hyp, hyp2, hyp3, hyp4, hyp5, sufficient6;
-              end;
-              IMAGE f (topspace top) = topspace top' /\
-              (forall u.
-                   u SUBSET topspace top'
-                   ==> (open_in top {x | x IN topspace top /\ f x IN u} <=>
-                        open_in top' u))
-              ==> open_in top' (IMAGE f u) [sufficient4] by DISCH_THEN
-                (CONJUNCTS_THEN2 ASSUME_TAC
-                   ((o) MP_TAC (SPEC `IMAGE (f:A->B) u`))), hyp, hyp2, hyp3, hyp4, sufficient5;
-            qed by FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [quotient_map])), hyp, hyp2, hyp3, hyp4, sufficient4;
+              {x | x IN topspace top /\ f x IN IMAGE f u} = u [sufficient6] by ASM SET_TAC [], hyp, hyp2, hyp3, fact, hyp4;
+              open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient5] by SUBGOAL_THEN
+                `{x | x IN topspace top /\ (f:A->B) x IN IMAGE f u} = u`
+                (fun th -> ASM_REWRITE_TAC [th]), hyp, hyp2, hyp3, fact, hyp4, sufficient6;
+            qed by thenl_ ANTS_TAC [ASM SET_TAC []; DISCH_THEN ((o) SUBST1_TAC SYM)], hyp, hyp2, hyp3, fact, hyp4, sufficient5;
           end;
-        qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)), hyp, hyp2, hyp3, sufficient3;
+          IMAGE f (topspace top) = topspace top' /\
+          (forall u.
+               u SUBSET topspace top'
+               ==> (open_in top {x | x IN topspace top /\ f x IN u} <=>
+                    open_in top' u))
+          ==> open_in top' (IMAGE f u) [sufficient3] by DISCH_THEN
+            (CONJUNCTS_THEN2 ASSUME_TAC
+               ((o) MP_TAC (SPEC `IMAGE (f:A->B) u`))), hyp, hyp2, hyp3, fact, sufficient4;
+        qed by FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [quotient_map])), hyp, hyp2, hyp3, fact, sufficient3;
       qed by REWRITE_TAC [open_map; closed_map], sufficient2;
     end;
     now [second]
-      assume quotient_map (top,top') f [hyp6];
+      assume quotient_map (top,top') f [hyp5];
       thus closed_map (top,top') f
       proof
-        forall u. closed_in top u ==> closed_in top' (IMAGE f u) [sufficient8]
+        forall u. closed_in top u ==> closed_in top' (IMAGE f u) [sufficient7]
         proof
           let u be A->bool;
-          assume closed_in top u [hyp7];
+          assume closed_in top u [hyp6];
+          u SUBSET topspace top [fact2] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp5, hyp6;
           now [sufficient9]
-            assume u SUBSET topspace top [hyp8];
-            thus closed_in top' (IMAGE f u)
+            assume IMAGE f (topspace top) = topspace top' [hyp7];
+            thus (IMAGE f u SUBSET topspace top'
+             ==> (closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} <=>
+                  closed_in top' (IMAGE f u)))
+            ==> closed_in top' (IMAGE f u)
             proof
-              now [sufficient11]
-                assume IMAGE f (topspace top) = topspace top' [hyp9];
-                thus (IMAGE f u SUBSET topspace top'
-                 ==> (closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} <=>
-                      closed_in top' (IMAGE f u)))
-                ==> closed_in top' (IMAGE f u)
-                proof
-                  {x | x IN topspace top /\ f x IN IMAGE f u} = u [sufficient13] by ASM SET_TAC [], hyp, hyp6, hyp7, hyp8, hyp9;
-                  closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient12] by SUBGOAL_THEN
-                    `{x | x IN topspace top /\ (f:A->B) x IN IMAGE f u} = u`
-                    (fun th -> ASM_REWRITE_TAC [th]), hyp, hyp6, hyp7, hyp8, hyp9, sufficient13;
-                qed by thenl_ ANTS_TAC [ASM SET_TAC []; DISCH_THEN ((o) SUBST1_TAC SYM)], hyp, hyp6, hyp7, hyp8, hyp9, sufficient12;
-              end;
-              IMAGE f (topspace top) = topspace top' /\
-              (forall u.
-                   u SUBSET topspace top'
-                   ==> (closed_in top {x | x IN topspace top /\ f x IN u} <=>
-                        closed_in top' u))
-              ==> closed_in top' (IMAGE f u) [sufficient10] by DISCH_THEN
-                (CONJUNCTS_THEN2 ASSUME_TAC
-                   ((o) MP_TAC (SPEC `IMAGE (f:A->B) u`))), hyp, hyp6, hyp7, hyp8, sufficient11;
-            qed by FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [QUOTIENT_MAP])), hyp, hyp6, hyp7, hyp8, sufficient10;
+              {x | x IN topspace top /\ f x IN IMAGE f u} = u [sufficient11] by ASM SET_TAC [], hyp, hyp5, hyp6, fact2, hyp7;
+              closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient10] by SUBGOAL_THEN
+                `{x | x IN topspace top /\ (f:A->B) x IN IMAGE f u} = u`
+                (fun th -> ASM_REWRITE_TAC [th]), hyp, hyp5, hyp6, fact2, hyp7, sufficient11;
+            qed by thenl_ ANTS_TAC [ASM SET_TAC []; DISCH_THEN ((o) SUBST1_TAC SYM)], hyp, hyp5, hyp6, fact2, hyp7, sufficient10;
           end;
-        qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)), hyp, hyp6, hyp7, sufficient9;
-      qed by REWRITE_TAC [open_map; closed_map], sufficient8;
+          IMAGE f (topspace top) = topspace top' /\
+          (forall u.
+               u SUBSET topspace top'
+               ==> (closed_in top {x | x IN topspace top /\ f x IN u} <=>
+                    closed_in top' u))
+          ==> closed_in top' (IMAGE f u) [sufficient8] by DISCH_THEN
+            (CONJUNCTS_THEN2 ASSUME_TAC
+               ((o) MP_TAC (SPEC `IMAGE (f:A->B) u`))), hyp, hyp5, hyp6, fact2, sufficient9;
+        qed by FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [QUOTIENT_MAP])), hyp, hyp5, hyp6, fact2, sufficient8;
+      qed by REWRITE_TAC [open_map; closed_map], sufficient7;
     end;
     quotient_map (top,top') f
     ==> open_map (top,top') f /\ closed_map (top,top') f [sufficient] by REPEAT STRIP_TAC, hyp, first, second;
@@ -15616,99 +13821,83 @@ proof
     thus quotient_map (top,top') f
     ==> quotient_map (subtopology top u,subtopology top' v) f
     proof
-      now [sufficient2]
-        assume v SUBSET topspace top' [hyp3];
-        thus IMAGE f (topspace top) = topspace top' /\
+      v SUBSET topspace top' [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2;
+      IMAGE f (topspace top) = topspace top' /\
+      (forall u.
+           u SUBSET topspace top'
+           ==> (open_in top {x | x IN topspace top /\ f x IN u} <=>
+                open_in top' u))
+      ==> IMAGE f
+          (topspace (subtopology top {x | x IN topspace top /\ f x IN v})) =
+          topspace (subtopology top' v) /\
+          (forall u.
+               u SUBSET topspace (subtopology top' v)
+               ==> (open_in
+                    (subtopology top {x | x IN topspace top /\ f x IN v})
+                    {x | x IN
+                         topspace
+                         (subtopology top
+                         {x | x IN topspace top /\ f x IN v}) /\
+                         f x IN u} <=>
+                    open_in (subtopology top' v) u)) [sufficient2]
+      proof
+        assume IMAGE f (topspace top) = topspace top' /\
         (forall u.
              u SUBSET topspace top'
              ==> (open_in top {x | x IN topspace top /\ f x IN u} <=>
-                  open_in top' u))
-        ==> IMAGE f (topspace (subtopology top u)) =
-            topspace (subtopology top' v) /\
-            (forall u'.
-                 u' SUBSET topspace (subtopology top' v)
-                 ==> (open_in (subtopology top u)
-                      {x | x IN topspace (subtopology top u) /\ f x IN u'} <=>
-                      open_in (subtopology top' v) u'))
+                  open_in top' u)) [hyp3];
+        forall u.
+            u SUBSET topspace top' /\ u SUBSET v
+            ==> (open_in top' u /\
+                 {x | x IN topspace top /\ f x IN u} SUBSET
+                 {x | x IN topspace top /\ f x IN v} <=>
+                 open_in top' u) [sufficient6]
         proof
-          IMAGE f (topspace top) = topspace top' /\
-          (forall u.
-               u SUBSET topspace top'
-               ==> (open_in top {x | x IN topspace top /\ f x IN u} <=>
-                    open_in top' u))
-          ==> IMAGE f
-              (topspace (subtopology top {x | x IN topspace top /\ f x IN v})) =
-              topspace (subtopology top' v) /\
-              (forall u.
-                   u SUBSET topspace (subtopology top' v)
-                   ==> (open_in
-                        (subtopology top {x | x IN topspace top /\ f x IN v})
-                        {x | x IN
-                             topspace
-                             (subtopology top
-                             {x | x IN topspace top /\ f x IN v}) /\
-                             f x IN u} <=>
-                        open_in (subtopology top' v) u)) [sufficient3]
-          proof
-            assume IMAGE f (topspace top) = topspace top' /\
-            (forall u.
-                 u SUBSET topspace top'
-                 ==> (open_in top {x | x IN topspace top /\ f x IN u} <=>
-                      open_in top' u)) [hyp4];
-            forall u.
-                u SUBSET topspace top' /\ u SUBSET v
-                ==> (open_in top' u /\
-                     {x | x IN topspace top /\ f x IN u} SUBSET
-                     {x | x IN topspace top /\ f x IN v} <=>
-                     open_in top' u) [sufficient7]
-            proof
-              let u be B->bool;
-              assume u SUBSET topspace top' /\ u SUBSET v [hyp5];
-              open_in top' u /\
-              {x | x IN topspace top /\ f x IN u} SUBSET
-              {x | x IN topspace top /\ f x IN v}
-              ==> open_in top' u [forward] by STRIP_TAC, hyp, hyp3, hyp4, hyp5;
-              now [backward]
-                assume open_in top' u [hyp6];
-                thus open_in top' u /\
-                {x | x IN topspace top /\ f x IN u} SUBSET
-                {x | x IN topspace top /\ f x IN v} by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp, hyp3, hyp4, hyp5, hyp6;
-              end;
-            qed by EQ_TAC, forward, backward;
-            forall u.
-                u SUBSET topspace top' /\ u SUBSET v
-                ==> (open_in top
-                     {x | x IN
-                          topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                          f x IN u} /\
-                     {x | x IN
-                          topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                          f x IN u} SUBSET
-                     {x | x IN topspace top /\ f x IN v} <=>
-                     open_in top' u) [sufficient6] by ASM_SIMP_TAC
-              [SET_RULE
-                 `u SUBSET v
-                 ==> (x IN t INTER {x | x IN t /\ f x IN v} /\ f x IN u <=>
-                      x IN t /\ f x IN u)`], hyp, hyp3, hyp4, sufficient7;
-            forall u.
-                u SUBSET topspace top' /\ u SUBSET v
-                ==> (open_in (subtopology top {x | x IN topspace top /\ f x IN v})
-                     {x | x IN
-                          topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                          f x IN u} <=>
-                     open_in (subtopology top' v) u) [sufficient5] by ASM_SIMP_TAC [OPEN_IN_OPEN_SUBTOPOLOGY; CLOSED_IN_CLOSED_SUBTOPOLOGY], hyp, hyp3, hyp4, sufficient6;
-            IMAGE f (topspace top INTER {x | x IN topspace top /\ f x IN v}) =
-            topspace top' INTER v /\
-            (forall u.
-                 u SUBSET topspace top' /\ u SUBSET v
-                 ==> (open_in (subtopology top {x | x IN topspace top /\ f x IN v})
-                      {x | x IN
-                           topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                           f x IN u} <=>
-                      open_in (subtopology top' v) u)) [sufficient4] by thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC], hyp, hyp3, hyp4, sufficient5;
-          qed by ASM_SIMP_TAC [TOPSPACE_SUBTOPOLOGY; SUBSET_INTER], hyp, hyp3, hyp4, sufficient4;
-        qed by FIRST_X_ASSUM ((o) SUBST1_TAC SYM), hyp, hyp2, hyp3, sufficient3;
-      end;
+          let u be B->bool;
+          assume u SUBSET topspace top' /\ u SUBSET v [hyp4];
+          open_in top' u /\
+          {x | x IN topspace top /\ f x IN u} SUBSET
+          {x | x IN topspace top /\ f x IN v}
+          ==> open_in top' u [forward] by STRIP_TAC, hyp, fact, hyp3, hyp4;
+          now [backward]
+            assume open_in top' u [hyp5];
+            thus open_in top' u /\
+            {x | x IN topspace top /\ f x IN u} SUBSET
+            {x | x IN topspace top /\ f x IN v} by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp, fact, hyp3, hyp4, hyp5;
+          end;
+        qed by EQ_TAC, forward, backward;
+        forall u.
+            u SUBSET topspace top' /\ u SUBSET v
+            ==> (open_in top
+                 {x | x IN
+                      topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                      f x IN u} /\
+                 {x | x IN
+                      topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                      f x IN u} SUBSET
+                 {x | x IN topspace top /\ f x IN v} <=>
+                 open_in top' u) [sufficient5] by ASM_SIMP_TAC
+          [SET_RULE
+             `u SUBSET v
+             ==> (x IN t INTER {x | x IN t /\ f x IN v} /\ f x IN u <=>
+                  x IN t /\ f x IN u)`], hyp, fact, hyp3, sufficient6;
+        forall u.
+            u SUBSET topspace top' /\ u SUBSET v
+            ==> (open_in (subtopology top {x | x IN topspace top /\ f x IN v})
+                 {x | x IN
+                      topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                      f x IN u} <=>
+                 open_in (subtopology top' v) u) [sufficient4] by ASM_SIMP_TAC [OPEN_IN_OPEN_SUBTOPOLOGY; CLOSED_IN_CLOSED_SUBTOPOLOGY], hyp, fact, hyp3, sufficient5;
+        IMAGE f (topspace top INTER {x | x IN topspace top /\ f x IN v}) =
+        topspace top' INTER v /\
+        (forall u.
+             u SUBSET topspace top' /\ u SUBSET v
+             ==> (open_in (subtopology top {x | x IN topspace top /\ f x IN v})
+                  {x | x IN
+                       topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                       f x IN u} <=>
+                  open_in (subtopology top' v) u)) [sufficient3] by thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC], hyp, fact, hyp3, sufficient4;
+      qed by ASM_SIMP_TAC [TOPSPACE_SUBTOPOLOGY; SUBSET_INTER], hyp, fact, hyp3, sufficient3;
       IMAGE f (topspace top) = topspace top' /\
       (forall u.
            u SUBSET topspace top'
@@ -15720,110 +13909,94 @@ proof
                u' SUBSET topspace (subtopology top' v)
                ==> (open_in (subtopology top u)
                     {x | x IN topspace (subtopology top u) /\ f x IN u'} <=>
-                    open_in (subtopology top' v) u')) [sufficient] by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)), hyp, hyp2, sufficient2;
+                    open_in (subtopology top' v) u')) [sufficient] by FIRST_X_ASSUM ((o) SUBST1_TAC SYM), hyp, hyp2, fact, sufficient2;
     qed by REWRITE_TAC [quotient_map], sufficient;
   end;
   now [second]
-    assume closed_in top' v [hyp7];
-    assume {x | x IN topspace top /\ f x IN v} = u [hyp8];
+    assume closed_in top' v [hyp6];
+    assume {x | x IN topspace top /\ f x IN v} = u [hyp7];
     thus quotient_map (top,top') f
     ==> quotient_map (subtopology top u,subtopology top' v) f
     proof
-      now [sufficient9]
-        assume v SUBSET topspace top' [hyp9];
-        thus IMAGE f (topspace top) = topspace top' /\
+      v SUBSET topspace top' [fact2] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), hyp6, hyp7;
+      IMAGE f (topspace top) = topspace top' /\
+      (forall u.
+           u SUBSET topspace top'
+           ==> (closed_in top {x | x IN topspace top /\ f x IN u} <=>
+                closed_in top' u))
+      ==> IMAGE f
+          (topspace (subtopology top {x | x IN topspace top /\ f x IN v})) =
+          topspace (subtopology top' v) /\
+          (forall u.
+               u SUBSET topspace (subtopology top' v)
+               ==> (closed_in
+                    (subtopology top {x | x IN topspace top /\ f x IN v})
+                    {x | x IN
+                         topspace
+                         (subtopology top
+                         {x | x IN topspace top /\ f x IN v}) /\
+                         f x IN u} <=>
+                    closed_in (subtopology top' v) u)) [sufficient8]
+      proof
+        assume IMAGE f (topspace top) = topspace top' /\
         (forall u.
              u SUBSET topspace top'
              ==> (closed_in top {x | x IN topspace top /\ f x IN u} <=>
-                  closed_in top' u))
-        ==> IMAGE f (topspace (subtopology top u)) =
-            topspace (subtopology top' v) /\
-            (forall u'.
-                 u' SUBSET topspace (subtopology top' v)
-                 ==> (closed_in (subtopology top u)
-                      {x | x IN topspace (subtopology top u) /\ f x IN u'} <=>
-                      closed_in (subtopology top' v) u'))
+                  closed_in top' u)) [hyp8];
+        forall u.
+            u SUBSET topspace top' /\ u SUBSET v
+            ==> (closed_in top' u /\
+                 {x | x IN topspace top /\ f x IN u} SUBSET
+                 {x | x IN topspace top /\ f x IN v} <=>
+                 closed_in top' u) [sufficient12]
         proof
-          IMAGE f (topspace top) = topspace top' /\
-          (forall u.
-               u SUBSET topspace top'
-               ==> (closed_in top {x | x IN topspace top /\ f x IN u} <=>
-                    closed_in top' u))
-          ==> IMAGE f
-              (topspace (subtopology top {x | x IN topspace top /\ f x IN v})) =
-              topspace (subtopology top' v) /\
-              (forall u.
-                   u SUBSET topspace (subtopology top' v)
-                   ==> (closed_in
-                        (subtopology top {x | x IN topspace top /\ f x IN v})
-                        {x | x IN
-                             topspace
-                             (subtopology top
-                             {x | x IN topspace top /\ f x IN v}) /\
-                             f x IN u} <=>
-                        closed_in (subtopology top' v) u)) [sufficient10]
-          proof
-            assume IMAGE f (topspace top) = topspace top' /\
-            (forall u.
-                 u SUBSET topspace top'
-                 ==> (closed_in top {x | x IN topspace top /\ f x IN u} <=>
-                      closed_in top' u)) [hyp10];
-            forall u.
-                u SUBSET topspace top' /\ u SUBSET v
-                ==> (closed_in top' u /\
-                     {x | x IN topspace top /\ f x IN u} SUBSET
-                     {x | x IN topspace top /\ f x IN v} <=>
-                     closed_in top' u) [sufficient14]
-            proof
-              let u be B->bool;
-              assume u SUBSET topspace top' /\ u SUBSET v [hyp11];
-              closed_in top' u /\
-              {x | x IN topspace top /\ f x IN u} SUBSET
-              {x | x IN topspace top /\ f x IN v}
-              ==> closed_in top' u [forward2] by STRIP_TAC, hyp7, hyp9, hyp10, hyp11;
-              now [backward2]
-                assume closed_in top' u [hyp12];
-                thus closed_in top' u /\
-                {x | x IN topspace top /\ f x IN u} SUBSET
-                {x | x IN topspace top /\ f x IN v} by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp7, hyp9, hyp10, hyp11, hyp12;
-              end;
-            qed by EQ_TAC, forward2, backward2;
-            forall u.
-                u SUBSET topspace top' /\ u SUBSET v
-                ==> (closed_in top
-                     {x | x IN
-                          topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                          f x IN u} /\
-                     {x | x IN
-                          topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                          f x IN u} SUBSET
-                     {x | x IN topspace top /\ f x IN v} <=>
-                     closed_in top' u) [sufficient13] by ASM_SIMP_TAC
-              [SET_RULE
-                 `u SUBSET v
-                 ==> (x IN t INTER {x | x IN t /\ f x IN v} /\ f x IN u <=>
-                      x IN t /\ f x IN u)`], hyp7, hyp9, hyp10, sufficient14;
-            forall u.
-                u SUBSET topspace top' /\ u SUBSET v
-                ==> (closed_in
-                     (subtopology top {x | x IN topspace top /\ f x IN v})
-                     {x | x IN
-                          topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                          f x IN u} <=>
-                     closed_in (subtopology top' v) u) [sufficient12] by ASM_SIMP_TAC [OPEN_IN_OPEN_SUBTOPOLOGY; CLOSED_IN_CLOSED_SUBTOPOLOGY], hyp7, hyp9, hyp10, sufficient13;
-            IMAGE f (topspace top INTER {x | x IN topspace top /\ f x IN v}) =
-            topspace top' INTER v /\
-            (forall u.
-                 u SUBSET topspace top' /\ u SUBSET v
-                 ==> (closed_in
-                      (subtopology top {x | x IN topspace top /\ f x IN v})
-                      {x | x IN
-                           topspace top INTER {x | x IN topspace top /\ f x IN v} /\
-                           f x IN u} <=>
-                      closed_in (subtopology top' v) u)) [sufficient11] by thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC], hyp7, hyp9, hyp10, sufficient12;
-          qed by ASM_SIMP_TAC [TOPSPACE_SUBTOPOLOGY; SUBSET_INTER], hyp7, hyp9, hyp10, sufficient11;
-        qed by FIRST_X_ASSUM ((o) SUBST1_TAC SYM), hyp7, hyp8, hyp9, sufficient10;
-      end;
+          let u be B->bool;
+          assume u SUBSET topspace top' /\ u SUBSET v [hyp9];
+          closed_in top' u /\
+          {x | x IN topspace top /\ f x IN u} SUBSET
+          {x | x IN topspace top /\ f x IN v}
+          ==> closed_in top' u [forward2] by STRIP_TAC, hyp6, fact2, hyp8, hyp9;
+          now [backward2]
+            assume closed_in top' u [hyp10];
+            thus closed_in top' u /\
+            {x | x IN topspace top /\ f x IN u} SUBSET
+            {x | x IN topspace top /\ f x IN v} by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp6, fact2, hyp8, hyp9, hyp10;
+          end;
+        qed by EQ_TAC, forward2, backward2;
+        forall u.
+            u SUBSET topspace top' /\ u SUBSET v
+            ==> (closed_in top
+                 {x | x IN
+                      topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                      f x IN u} /\
+                 {x | x IN
+                      topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                      f x IN u} SUBSET
+                 {x | x IN topspace top /\ f x IN v} <=>
+                 closed_in top' u) [sufficient11] by ASM_SIMP_TAC
+          [SET_RULE
+             `u SUBSET v
+             ==> (x IN t INTER {x | x IN t /\ f x IN v} /\ f x IN u <=>
+                  x IN t /\ f x IN u)`], hyp6, fact2, hyp8, sufficient12;
+        forall u.
+            u SUBSET topspace top' /\ u SUBSET v
+            ==> (closed_in
+                 (subtopology top {x | x IN topspace top /\ f x IN v})
+                 {x | x IN
+                      topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                      f x IN u} <=>
+                 closed_in (subtopology top' v) u) [sufficient10] by ASM_SIMP_TAC [OPEN_IN_OPEN_SUBTOPOLOGY; CLOSED_IN_CLOSED_SUBTOPOLOGY], hyp6, fact2, hyp8, sufficient11;
+        IMAGE f (topspace top INTER {x | x IN topspace top /\ f x IN v}) =
+        topspace top' INTER v /\
+        (forall u.
+             u SUBSET topspace top' /\ u SUBSET v
+             ==> (closed_in
+                  (subtopology top {x | x IN topspace top /\ f x IN v})
+                  {x | x IN
+                       topspace top INTER {x | x IN topspace top /\ f x IN v} /\
+                       f x IN u} <=>
+                  closed_in (subtopology top' v) u)) [sufficient9] by thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC], hyp6, fact2, hyp8, sufficient10;
+      qed by ASM_SIMP_TAC [TOPSPACE_SUBTOPOLOGY; SUBSET_INTER], hyp6, fact2, hyp8, sufficient9;
       IMAGE f (topspace top) = topspace top' /\
       (forall u.
            u SUBSET topspace top'
@@ -15835,8 +14008,8 @@ proof
                u' SUBSET topspace (subtopology top' v)
                ==> (closed_in (subtopology top u)
                     {x | x IN topspace (subtopology top u) /\ f x IN u'} <=>
-                    closed_in (subtopology top' v) u')) [sufficient8] by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)), hyp7, hyp8, sufficient9;
-    qed by REWRITE_TAC [QUOTIENT_MAP], sufficient8;
+                    closed_in (subtopology top' v) u')) [sufficient7] by FIRST_X_ASSUM ((o) SUBST1_TAC SYM), hyp6, hyp7, fact2, sufficient8;
+    qed by REWRITE_TAC [QUOTIENT_MAP], sufficient7;
   end;
 qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC), first, second;
 |miz}));;
@@ -15909,71 +14082,67 @@ proof
           assume open_in top u /\ {x | x IN topspace top /\ f x IN IMAGE f u} SUBSET u [hyp3];
           open_in top u [part3] by MESON_TAC, hyp3;
           {x | x IN topspace top /\ f x IN IMAGE f u} SUBSET u [part4] by MESON_TAC, hyp3;
-          now [sufficient6]
-            assume u SUBSET topspace top [hyp4];
-            thus IMAGE f u SUBSET topspace top' /\
-            open_in top {x | x IN topspace top /\ f x IN IMAGE f u}
-            proof
-              thus IMAGE f u SUBSET topspace top' by ASM SET_TAC [], part, part2, part3, part4, hyp4;
-              thus open_in top {x | x IN topspace top /\ f x IN IMAGE f u}
-              proof
-                open_in top u <=>
-                open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient8] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, part4, hyp4;
-                open_in top u
-                ==> open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient7] by MATCH_MP_TAC EQ_IMP, sufficient8;
-              qed by MATCH_MP_TAC, sufficient7, part3;
-            end;
-          end;
           IMAGE f u SUBSET topspace top' /\
-          open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient5] by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)), part, part2, part3, part4, sufficient6;
+          open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient5]
+          proof
+            u SUBSET topspace top [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP OPEN_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), part, part2, part3, part4;
+            thus IMAGE f u SUBSET topspace top' by ASM SET_TAC [], part, part2, part3, part4, fact;
+            thus open_in top {x | x IN topspace top /\ f x IN IMAGE f u}
+            proof
+              open_in top u <=>
+              open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient7] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, part4, fact;
+              open_in top u
+              ==> open_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient6] by MATCH_MP_TAC EQ_IMP, sufficient7;
+            qed by MATCH_MP_TAC, sufficient6, part3;
+          end;
         qed by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, hyp2, part3, part4, sufficient5;
       end;
       now [backward]
         assume forall u.
             open_in top u /\
             {x | x IN topspace top /\ f x IN IMAGE f u} SUBSET u
-            ==> open_in top' (IMAGE f u) [hyp5];
+            ==> open_in top' (IMAGE f u) [hyp4];
         thus forall u.
             u SUBSET topspace top' /\
             open_in top {x | x IN topspace top /\ f x IN u}
             ==> open_in top' u
         proof
-          now [sufficient9]
+          now [sufficient8]
             let v be B->bool;
             thus v SUBSET topspace top' /\
             open_in top {x | x IN topspace top /\ f x IN v}
             ==> open_in top' v
             proof
               assume v SUBSET topspace top' /\
-              open_in top {x | x IN topspace top /\ f x IN v} [hyp6];
+              open_in top {x | x IN topspace top /\ f x IN v} [hyp5];
               open_in top {x | x IN topspace top /\ f x IN v} /\
               {x | x IN topspace top /\
                    f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
               {x | x IN topspace top /\ f x IN v}
-              ==> open_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}) [fact] by SPEC `{x | x IN topspace top /\ (f:A->B) x IN v}`, hyp5;
+              ==> open_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}) [fact2] by SPEC `{x | x IN topspace top /\ (f:A->B) x IN v}`, hyp4;
               {x | x IN topspace top /\
                    f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
-              {x | x IN topspace top /\ f x IN v} [first] by ASM SET_TAC [], part, part2, hyp6;
+              {x | x IN topspace top /\ f x IN v} [first] by ASM SET_TAC [], part, part2, hyp5;
               open_in top' (IMAGE f {x | x IN topspace top /\ f x IN v})
               ==> open_in top' v [second]
               proof
                 open_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}) <=>
-                open_in top' v [sufficient12] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, hyp6;
-              qed by MATCH_MP_TAC EQ_IMP, sufficient12;
+                open_in top' v [sufficient11] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, hyp5;
+              qed by MATCH_MP_TAC EQ_IMP, sufficient11;
               ({x | x IN topspace top /\
                     f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
                {x | x IN topspace top /\ f x IN v}
                ==> open_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}))
-              ==> open_in top' v [sufficient11] by ANTS_TAC, part, part2, hyp6, first, second;
+              ==> open_in top' v [sufficient10] by ANTS_TAC, part, part2, hyp5, first, second;
               (open_in top {x | x IN topspace top /\ f x IN v} /\
                {x | x IN topspace top /\
                     f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
                {x | x IN topspace top /\ f x IN v}
                ==> open_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}))
-              ==> open_in top' v [sufficient10] by ASM_REWRITE_TAC [], part, part2, hyp6, sufficient11;
-            qed by MATCH_MP_TAC, sufficient10, fact;
+              ==> open_in top' v [sufficient9] by ASM_REWRITE_TAC [], part, part2, hyp5, sufficient10;
+            qed by MATCH_MP_TAC, sufficient9, fact2;
           end;
-        qed by X_GEN_TAC `v:B->bool`, part, part2, hyp5, sufficient9;
+        qed by X_GEN_TAC `v:B->bool`, part, part2, hyp4, sufficient8;
       end;
     qed by EQ_TAC, forward, backward;
   end;
@@ -16104,71 +14273,67 @@ proof
           assume closed_in top u /\ {x | x IN topspace top /\ f x IN IMAGE f u} SUBSET u [hyp3];
           closed_in top u [part3] by MESON_TAC, hyp3;
           {x | x IN topspace top /\ f x IN IMAGE f u} SUBSET u [part4] by MESON_TAC, hyp3;
-          now [sufficient6]
-            assume u SUBSET topspace top [hyp4];
-            thus IMAGE f u SUBSET topspace top' /\
-            closed_in top {x | x IN topspace top /\ f x IN IMAGE f u}
-            proof
-              thus IMAGE f u SUBSET topspace top' by ASM SET_TAC [], part, part2, part3, part4, hyp4;
-              thus closed_in top {x | x IN topspace top /\ f x IN IMAGE f u}
-              proof
-                closed_in top u <=>
-                closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient8] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, part4, hyp4;
-                closed_in top u
-                ==> closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient7] by MATCH_MP_TAC EQ_IMP, sufficient8;
-              qed by MATCH_MP_TAC, sufficient7, part3;
-            end;
-          end;
           IMAGE f u SUBSET topspace top' /\
-          closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient5] by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)), part, part2, part3, part4, sufficient6;
+          closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient5]
+          proof
+            u SUBSET topspace top [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_SUBSET)) THEN FIRST_ASSUM ACCEPT_TAC), part, part2, part3, part4;
+            thus IMAGE f u SUBSET topspace top' by ASM SET_TAC [], part, part2, part3, part4, fact;
+            thus closed_in top {x | x IN topspace top /\ f x IN IMAGE f u}
+            proof
+              closed_in top u <=>
+              closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient7] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, part4, fact;
+              closed_in top u
+              ==> closed_in top {x | x IN topspace top /\ f x IN IMAGE f u} [sufficient6] by MATCH_MP_TAC EQ_IMP, sufficient7;
+            qed by MATCH_MP_TAC, sufficient6, part3;
+          end;
         qed by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, hyp2, part3, part4, sufficient5;
       end;
       now [backward]
         assume forall u.
             closed_in top u /\
             {x | x IN topspace top /\ f x IN IMAGE f u} SUBSET u
-            ==> closed_in top' (IMAGE f u) [hyp5];
+            ==> closed_in top' (IMAGE f u) [hyp4];
         thus forall u.
             u SUBSET topspace top' /\
             closed_in top {x | x IN topspace top /\ f x IN u}
             ==> closed_in top' u
         proof
-          now [sufficient9]
+          now [sufficient8]
             let v be B->bool;
             thus v SUBSET topspace top' /\
             closed_in top {x | x IN topspace top /\ f x IN v}
             ==> closed_in top' v
             proof
               assume v SUBSET topspace top' /\
-              closed_in top {x | x IN topspace top /\ f x IN v} [hyp6];
+              closed_in top {x | x IN topspace top /\ f x IN v} [hyp5];
               closed_in top {x | x IN topspace top /\ f x IN v} /\
               {x | x IN topspace top /\
                    f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
               {x | x IN topspace top /\ f x IN v}
-              ==> closed_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}) [fact] by SPEC `{x | x IN topspace top /\ (f:A->B) x IN v}`, hyp5;
+              ==> closed_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}) [fact2] by SPEC `{x | x IN topspace top /\ (f:A->B) x IN v}`, hyp4;
               {x | x IN topspace top /\
                    f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
-              {x | x IN topspace top /\ f x IN v} [first] by ASM SET_TAC [], part, part2, hyp6;
+              {x | x IN topspace top /\ f x IN v} [first] by ASM SET_TAC [], part, part2, hyp5;
               closed_in top' (IMAGE f {x | x IN topspace top /\ f x IN v})
               ==> closed_in top' v [second]
               proof
                 closed_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}) <=>
-                closed_in top' v [sufficient12] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, hyp6;
-              qed by MATCH_MP_TAC EQ_IMP, sufficient12;
+                closed_in top' v [sufficient11] by (AP_TERM_TAC THEN ASM SET_TAC []), part, part2, hyp5;
+              qed by MATCH_MP_TAC EQ_IMP, sufficient11;
               ({x | x IN topspace top /\
                     f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
                {x | x IN topspace top /\ f x IN v}
                ==> closed_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}))
-              ==> closed_in top' v [sufficient11] by ANTS_TAC, part, part2, hyp6, first, second;
+              ==> closed_in top' v [sufficient10] by ANTS_TAC, part, part2, hyp5, first, second;
               (closed_in top {x | x IN topspace top /\ f x IN v} /\
                {x | x IN topspace top /\
                     f x IN IMAGE f {x | x IN topspace top /\ f x IN v}} SUBSET
                {x | x IN topspace top /\ f x IN v}
                ==> closed_in top' (IMAGE f {x | x IN topspace top /\ f x IN v}))
-              ==> closed_in top' v [sufficient10] by ASM_REWRITE_TAC [], part, part2, hyp6, sufficient11;
-            qed by MATCH_MP_TAC, sufficient10, fact;
+              ==> closed_in top' v [sufficient9] by ASM_REWRITE_TAC [], part, part2, hyp5, sufficient10;
+            qed by MATCH_MP_TAC, sufficient9, fact2;
           end;
-        qed by X_GEN_TAC `v:B->bool`, part, part2, hyp5, sufficient9;
+        qed by X_GEN_TAC `v:B->bool`, part, part2, hyp4, sufficient8;
       end;
     qed by EQ_TAC, forward, backward;
   end;
@@ -16510,11 +14675,10 @@ let OPEN_IN_PROD_TOPOLOGY = Miz3_inline.prove
   ("@binding:Multivariate/metric.ml:3664:4:OPEN_IN_PROD_TOPOLOGY:0", {miz|!(top1:(A)topology) (top2:(B)topology). (open_in (prod_topology top1 top2) =
 ARBITRARY UNION_OF {s CROSS t | open_in top1 s /\ open_in top2 t})
 proof
-  forall (top1 :(A)topology) (top2 :(B)topology).
-      istopology
-      (ARBITRARY UNION_OF
-       {s CROSS t | open_in (top1 :(A)topology) s /\
-                    open_in (top2 :(B)topology) t}) [sufficient]
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    istopology
+    (ARBITRARY UNION_OF {s CROSS t | open_in top1 s /\ open_in top2 t}))) [sufficient]
   proof
     let top1 be (A)topology;
     let top2 be (B)topology;
@@ -16928,16 +15092,16 @@ let PROD_TOPOLOGY_SUBTOPOLOGY = Miz3_inline.prove
    (!(top:A topology) (top':B topology) t.
         prod_topology top (subtopology top' t) =
         subtopology (prod_topology top top') (topspace top CROSS t))`,
-  ("@binding:Multivariate/metric.ml:3714:4:PROD_TOPOLOGY_SUBTOPOLOGY:0", {miz|(forall (top :(A)topology) (top' :(B)topology) s.
-     prod_topology (subtopology (top :(A)topology) s)
-     (top' :(B)topology) =
-     subtopology (prod_topology (top :(A)topology) (top' :(B)topology))
-     (s CROSS topspace (top' :(B)topology))) /\
-(forall (top :(A)topology) (top' :(B)topology) t.
-     prod_topology (top :(A)topology)
-     (subtopology (top' :(B)topology) t) =
-     subtopology (prod_topology (top :(A)topology) (top' :(B)topology))
-     (topspace (top :(A)topology) CROSS t)) by REWRITE_TAC [SUBTOPOLOGY_CROSS; SUBTOPOLOGY_TOPSPACE];
+  ("@binding:Multivariate/metric.ml:3714:4:PROD_TOPOLOGY_SUBTOPOLOGY:0", {miz|(!(top :(A)topology).
+ (!(top' :(B)topology).
+  forall s.
+      prod_topology (subtopology top s) top' =
+      subtopology (prod_topology top top') (s CROSS topspace top'))) /\
+(!(top :(A)topology).
+ (!(top' :(B)topology).
+  forall t.
+      prod_topology top (subtopology top' t) =
+      subtopology (prod_topology top top') (topspace top CROSS t))) by REWRITE_TAC [SUBTOPOLOGY_CROSS; SUBTOPOLOGY_TOPSPACE];
 |miz}));;
 
 let PROD_TOPOLOGY_DISCRETE_TOPOLOGY = Miz3_inline.prove
@@ -17005,19 +15169,20 @@ let OPEN_IN_PROD_TOPOLOGY_ALT = Miz3_inline.prove
               y IN v /\
               u CROSS v SUBSET s)))
 proof
-  forall (top1 :(A)topology) (top2 :(B)topology) s.
-      (ARBITRARY UNION_OF
-       {s CROSS t | open_in (top1 :(A)topology) s /\
-                    open_in (top2 :(B)topology) t})
-      s <=>
-      (forall x y.
-           x,y IN s
-           ==> (exists u v.
-                    open_in (top1 :(A)topology) u /\
-                    open_in (top2 :(B)topology) v /\
-                    x IN u /\
-                    y IN v /\
-                    u CROSS v SUBSET s)) [sufficient] by REWRITE_TAC [ARBITRARY_UNION_OF_ALT; EXISTS_IN_GSPEC; FORALL_PAIR_THM; IN_CROSS; GSYM CONJ_ASSOC];
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    forall s.
+        (ARBITRARY UNION_OF
+         {s CROSS t | open_in top1 s /\ open_in top2 t})
+        s <=>
+        (forall x y.
+             x,y IN s
+             ==> (exists u v.
+                      open_in top1 u /\
+                      open_in top2 v /\
+                      x IN u /\
+                      y IN v /\
+                      u CROSS v SUBSET s)))) [sufficient] by REWRITE_TAC [ARBITRARY_UNION_OF_ALT; EXISTS_IN_GSPEC; FORALL_PAIR_THM; IN_CROSS; GSYM CONJ_ASSOC];
 qed by REWRITE_TAC [OPEN_IN_PROD_TOPOLOGY], sufficient;
 |miz}));;
 
@@ -17896,19 +16061,20 @@ topspace (prod_topology top1 top2) = {} \/
 discrete_space top1 /\ discrete_space top2)
 proof
   forall top1 top2.
-      (forall (p1 :A) (p2 :B).
-           (p1 :A) IN topspace top1 /\ (p2 :B) IN topspace top2
-           ==> {(p1 :A)} = {} \/
-               {(p2 :B)} = {} \/
-               open_in top1 {(p1 :A)} /\ open_in top2 {(p2 :B)}) <=>
+      (!(p1 :A).
+       (!(p2 :B).
+        p1 IN topspace top1 /\ p2 IN topspace top2
+        ==> {p1} = {} \/
+            {p2} = {} \/
+            open_in top1 {p1} /\ open_in top2 {p2})) <=>
       topspace top1 CROSS topspace top2 = {} \/
       (forall x. x IN topspace top1 ==> open_in top1 {x}) /\
       (forall x. x IN topspace top2 ==> open_in top2 {x}) [sufficient2] by (REWRITE_TAC [NOT_INSERT_EMPTY; CROSS_EQ_EMPTY] THEN SET_TAC []);
   forall top1 top2.
-      (forall (p1 :A) (p2 :B).
-           (p1 :A),(p2 :B) IN topspace (prod_topology top1 top2)
-           ==> open_in (prod_topology top1 top2)
-               ({(p1 :A)} CROSS {(p2 :B)})) <=>
+      (!(p1 :A).
+       (!(p2 :B).
+        p1,p2 IN topspace (prod_topology top1 top2)
+        ==> open_in (prod_topology top1 top2) ({p1} CROSS {p2}))) <=>
       topspace (prod_topology top1 top2) = {} \/
       (forall x. x IN topspace top1 ==> open_in top1 {x}) /\
       (forall x. x IN topspace top2 ==> open_in top2 {x}) [sufficient] by REWRITE_TAC [OPEN_IN_CROSS; TOPSPACE_PROD_TOPOLOGY; IN_CROSS], sufficient2;
@@ -17920,758 +16086,297 @@ let CONTINUOUS_MAP_PAIRWISE = Miz3_inline.prove
         continuous_map (top,prod_topology top1 top2) f <=>
         continuous_map (top,top1) (FST o f) /\
         continuous_map (top,top2) (SND o f)`,
-  ("@binding:Multivariate/metric.ml:3830:4:CONTINUOUS_MAP_PAIRWISE:0", {miz|!(top:(A)topology) (top1:(B)topology) (top2:(C)topology) (f:A->B#C).
-    (continuous_map:(A)topology#(B#C)topology->(A->B#C)->bool)
-    ((top:(A)topology),
-     (prod_topology:(B)topology->(C)topology->(B#C)topology)
-     (top1:(B)topology)
-     (top2:(C)topology))
-    (f:A->B#C) =
-    ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-     ((top:(A)topology),(top1:(B)topology))
-     ((FST:B#C->B) o (f:A->B#C)) /\
-     (continuous_map:(A)topology#(C)topology->(A->C)->bool)
-     ((top:(A)topology),(top2:(C)topology))
-     ((SND:B#C->C) o (f:A->B#C))) [1]
+  ("@binding:Multivariate/metric.ml:3830:4:CONTINUOUS_MAP_PAIRWISE:0", {miz|(!(top :(A)topology).
+ (!(top1 :(B)topology).
+  (!(top2 :(C)topology).
+   !f.
+       continuous_map (top,prod_topology top1 top2) f =
+       (continuous_map (top,top1) (FST o f) /\
+        continuous_map (top,top2) (SND o f))))) [1]
 proof
-  !(top1:(B)topology) (top:(A)topology) (top2:(C)topology) (f:A->B#C).
-      (continuous_map:(A)topology#(B#C)topology->(A->B#C)->bool)
-      ((top:(A)topology),
-       (prod_topology:(B)topology->(C)topology->(B#C)topology)
-       (top1:(B)topology)
-       (top2:(C)topology))
-      (f:A->B#C) =
-      ((continuous_map:(A)topology#(B)topology->(A->B)->bool)
-       ((top:(A)topology),(top1:(B)topology))
-       ((FST:B#C->B) o (f:A->B#C)) /\
-       (continuous_map:(A)topology#(C)topology->(A->C)->bool)
-       ((top:(A)topology),(top2:(C)topology))
-       ((SND:B#C->C) o (f:A->B#C))) [2]
+  (!(top1 :(B)topology).
+   (!(top :(A)topology).
+    (!(top2 :(C)topology).
+     !f.
+         continuous_map (top,prod_topology top1 top2) f =
+         (continuous_map (top,top1) (FST o f) /\
+          continuous_map (top,top2) (SND o f))))) [2]
   proof
     let top1 be (B)topology;
     let top be (A)topology;
     let top2 be (C)topology;
     let f be A->B#C;
-    !(g:A->B) (h:A->C).
-    (SND:B#C->C) o (f:A->B#C) = (h:A->C)
-    ==> (FST:B#C->B) o (f:A->B#C) = (g:A->B)
-    ==> ((!(x:A).
-        (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-        ==> (f:A->B#C) (x:A) IN
-            (topspace:(B)topology->B->bool) (top1:(B)topology) CROSS
-            (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-    (!(u:B#C->bool).
-        (open_in:(B#C)topology->(B#C->bool)->bool)
-        ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-         (top1:(B)topology)
-        (top2:(C)topology))
-        (u:B#C->bool)
-        ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (f:A->B#C) (x:A) IN (u:B#C->bool)})) =
-    (((!(x:A).
-         (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-         ==> (g:A->B) (x:A) IN
-             (topspace:(B)topology->B->bool) (top1:(B)topology)) /\
-    (!(u:B->bool).
-         (open_in:(B)topology->(B->bool)->bool) (top1:(B)topology)
-         (u:B->bool)
-         ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (g:A->B) (x:A) IN (u:B->bool)})) /\
-    (!(x:A).
-        (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-        ==> (h:A->C) (x:A) IN
-            (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-    (!(u:C->bool).
-        (open_in:(C)topology->(C->bool)->bool) (top2:(C)topology)
-        (u:C->bool)
-        ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-            {(x:A) | (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                     (h:A->C) (x:A) IN (u:C->bool)})) [3]
+    !g h.
+    SND o f = h
+    ==> FST o f = g
+    ==> ((!x. x IN topspace top ==> f x IN topspace top1 CROSS topspace top2) /\
+    (!u.
+        open_in (prod_topology top1 top2) u
+        ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+    (((!x. x IN topspace top ==> g x IN topspace top1) /\
+    (!u.
+         open_in top1 u
+         ==> open_in top {x | x IN topspace top /\ g x IN u})) /\
+    (!x. x IN topspace top ==> h x IN topspace top2) /\
+    (!u.
+        open_in top2 u
+        ==> open_in top {x | x IN topspace top /\ h x IN u})) [3]
     proof
       let g be A->B;
       let h be A->C;
-      assume (SND:B#C->C) o (f:A->B#C) = (h:A->C) [4];
-      assume (FST:B#C->B) o (f:A->B#C) = (g:A->B) [5];
-      !(x:A).
-          (f:A->B#C) (x:A) =
-          ((FST:B#C->B) o (f:A->B#C)) (x:A),
-          ((SND:B#C->C) o (f:A->B#C)) (x:A) [6]
+      assume SND o f = h [4];
+      assume FST o f = g [5];
+      !x. f x = (FST o f) x,(SND o f) x [6]
         by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [o_THM]),5,4;
-      !(x:A). (f:A->B#C) (x:A) = (g:A->B) (x:A),(h:A->C) (x:A) [7]
+      !x. f x = g x,h x [7]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY EXPAND_TAC ["g"; "h"]),5,4,6;
-      (!(x:A).
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (g:A->B) (x:A) IN
-               (topspace:(B)topology->B->bool) (top1:(B)topology))
-      ==> ((!(x:A).
-                (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology)
-                ==> (g:A->B) (x:A) IN
-                    (topspace:(B)topology->B->bool) (top1:(B)topology) /\
-                    (h:A->C) (x:A) IN
-                    (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-           (!(u:B#C->bool).
-                (open_in:(B#C)topology->(B#C->bool)->bool)
-                ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                 (top1:(B)topology)
-                (top2:(C)topology))
-                (u:B#C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A),(h:A->C) (x:A) IN
-                             (u:B#C->bool)})) =
-          (((!(x:A).
-                 (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (g:A->B) (x:A) IN
-                     (topspace:(B)topology->B->bool) (top1:(B)topology)) /\
-            (!(u:B->bool).
-                 (open_in:(B)topology->(B->bool)->bool)
-                 (top1:(B)topology)
-                 (u:B->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     (top:(A)topology)
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (g:A->B) (x:A) IN (u:B->bool)})) /\
-           (!(x:A).
-                (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology)
-                ==> (h:A->C) (x:A) IN
-                    (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-           (!(u:C->bool).
-                (open_in:(C)topology->(C->bool)->bool)
-                (top2:(C)topology)
-                (u:C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (h:A->C) (x:A) IN (u:C->bool)})) [8]
+      (!x. x IN topspace top ==> g x IN topspace top1)
+      ==> ((!x.
+                x IN topspace top
+                ==> g x IN topspace top1 /\ h x IN topspace top2) /\
+           (!u.
+                open_in (prod_topology top1 top2) u
+                ==> open_in top {x | x IN topspace top /\ g x,h x IN u})) =
+          (((!x. x IN topspace top ==> g x IN topspace top1) /\
+            (!u.
+                 open_in top1 u
+                 ==> open_in top {x | x IN topspace top /\ g x IN u})) /\
+           (!x. x IN topspace top ==> h x IN topspace top2) /\
+           (!u.
+                open_in top2 u
+                ==> open_in top {x | x IN topspace top /\ h x IN u})) [8]
       proof
-        assume !(x:A).
-                   (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology)
-                   ==> (g:A->B) (x:A) IN
-                       (topspace:(B)topology->B->bool)
-                       (top1:(B)topology) [9];
-        (!(x:A).
-             (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-             ==> (h:A->C) (x:A) IN
-                 (topspace:(C)topology->C->bool) (top2:(C)topology))
-        ==> ((!(x:A).
-                  (x:A) IN
-                  (topspace:(A)topology->A->bool) (top:(A)topology)
-                  ==> (h:A->C) (x:A) IN
-                      (topspace:(C)topology->C->bool)
-                      (top2:(C)topology)) /\
-             (!(u:B#C->bool).
-                  (open_in:(B#C)topology->(B#C->bool)->bool)
-                  ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                   (top1:(B)topology)
-                  (top2:(C)topology))
-                  (u:B#C->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (g:A->B) (x:A),(h:A->C) (x:A) IN
-                               (u:B#C->bool)})) =
-            ((!(u:B->bool).
-                  (open_in:(B)topology->(B->bool)->bool)
-                  (top1:(B)topology)
-                  (u:B->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (g:A->B) (x:A) IN (u:B->bool)}) /\
-             (!(x:A).
-                  (x:A) IN
-                  (topspace:(A)topology->A->bool) (top:(A)topology)
-                  ==> (h:A->C) (x:A) IN
-                      (topspace:(C)topology->C->bool)
-                      (top2:(C)topology)) /\
-             (!(u:C->bool).
-                  (open_in:(C)topology->(C->bool)->bool)
-                  (top2:(C)topology)
-                  (u:C->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (h:A->C) (x:A) IN (u:C->bool)})) [10]
+        assume !x. x IN topspace top ==> g x IN topspace top1 [9];
+        (!x. x IN topspace top ==> h x IN topspace top2)
+        ==> ((!x. x IN topspace top ==> h x IN topspace top2) /\
+             (!u.
+                  open_in (prod_topology top1 top2) u
+                  ==> open_in top
+                      {x | x IN topspace top /\ g x,h x IN u})) =
+            ((!u.
+                  open_in top1 u
+                  ==> open_in top {x | x IN topspace top /\ g x IN u}) /\
+             (!x. x IN topspace top ==> h x IN topspace top2) /\
+             (!u.
+                  open_in top2 u
+                  ==> open_in top {x | x IN topspace top /\ h x IN u})) [10]
         proof
-          assume !(x:A).
-                     (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology)
-                     ==> (h:A->C) (x:A) IN
-                         (topspace:(C)topology->C->bool)
-                         (top2:(C)topology) [11];
-          (!(u:B#C->bool).
-               (open_in:(B#C)topology->(B#C->bool)->bool)
-               ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                (top1:(B)topology)
-               (top2:(C)topology))
-               (u:B#C->bool)
-               ==> (open_in:(A)topology->(A->bool)->bool)
-                   (top:(A)topology)
-                   {(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (g:A->B) (x:A),(h:A->C) (x:A) IN
-                            (u:B#C->bool)})
-          ==> (!(u:B->bool).
-                   (open_in:(B)topology->(B->bool)->bool)
-                   (top1:(B)topology)
-                   (u:B->bool)
-                   ==> (open_in:(A)topology->(A->bool)->bool)
-                       (top:(A)topology)
-                       {(x:A) | (x:A) IN
-                                (topspace:(A)topology->A->bool)
-                                (top:(A)topology) /\
-                                (g:A->B) (x:A) IN (u:B->bool)}) /\
-              (!(u:C->bool).
-                   (open_in:(C)topology->(C->bool)->bool)
-                   (top2:(C)topology)
-                   (u:C->bool)
-                   ==> (open_in:(A)topology->(A->bool)->bool)
-                       (top:(A)topology)
-                       {(x:A) | (x:A) IN
-                                (topspace:(A)topology->A->bool)
-                                (top:(A)topology) /\
-                                (h:A->C) (x:A) IN (u:C->bool)}) [12]
+          assume !x. x IN topspace top ==> h x IN topspace top2 [11];
+          (!u.
+               open_in (prod_topology top1 top2) u
+               ==> open_in top {x | x IN topspace top /\ g x,h x IN u})
+          ==> (!u.
+                   open_in top1 u
+                   ==> open_in top {x | x IN topspace top /\ g x IN u}) /\
+              (!u.
+                   open_in top2 u
+                   ==> open_in top {x | x IN topspace top /\ h x IN u}) [12]
           proof
-            assume !(u:B#C->bool).
-                       (open_in:(B#C)topology->(B#C->bool)->bool)
-                       ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                        (top1:(B)topology)
-                       (top2:(C)topology))
-                       (u:B#C->bool)
-                       ==> (open_in:(A)topology->(A->bool)->bool)
-                           (top:(A)topology)
-                           {(x:A) | (x:A) IN
-                                    (topspace:(A)topology->A->bool)
-                                    (top:(A)topology) /\
-                                    (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                    (u:B#C->bool)} [13];
-            !(u:B->bool).
-                (open_in:(B)topology->(B->bool)->bool)
-                (top1:(B)topology)
-                (u:B->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A) IN (u:B->bool)} [14]
+            assume !u.
+                       open_in (prod_topology top1 top2) u
+                       ==> open_in top
+                           {x | x IN topspace top /\ g x,h x IN u} [13];
+            !u.
+                open_in top1 u
+                ==> open_in top {x | x IN topspace top /\ g x IN u} [14]
             proof
               let u be B->bool;
-              (open_in:(B)topology->(B->bool)->bool) (top1:(B)topology)
-              (u:B->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (g:A->B) (x:A) IN (u:B->bool)} [15]
+              open_in top1 u
+              ==> open_in top {x | x IN topspace top /\ g x IN u} [15]
               proof
-                assume (open_in:(B)topology->(B->bool)->bool)
-                       (top1:(B)topology)
-                       (u:B->bool) [16];
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN (u:B->bool) /\
-                         (h:A->C) (x:A) IN
-                         (topspace:(C)topology->C->bool)
-                         (top2:(C)topology)} =
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN (u:B->bool)} [17]
+                assume open_in top1 u [16];
+                {x | x IN topspace top /\
+                     g x IN u /\
+                     h x IN topspace top2} =
+                {x | x IN topspace top /\ g x IN u} [17]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),5,4,9,11,16;
-                (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN (u:B->bool) /\
-                         (h:A->C) (x:A) IN
-                         (topspace:(C)topology->C->bool)
-                         (top2:(C)topology)} =
-                (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN (u:B->bool)} [18]
+                open_in top
+                {x | x IN topspace top /\
+                     g x IN u /\
+                     h x IN topspace top2} =
+                open_in top {x | x IN topspace top /\ g x IN u} [18]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (AP_TERM_TAC),5,4,9,11,16,17;
-                (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN (u:B->bool) /\
-                         (h:A->C) (x:A) IN
-                         (topspace:(C)topology->C->bool)
-                         (top2:(C)topology)}
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A) IN (u:B->bool)} [19]
+                open_in top
+                {x | x IN topspace top /\
+                     g x IN u /\
+                     h x IN topspace top2}
+                ==> open_in top {x | x IN topspace top /\ g x IN u} [19]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),5,4,9,11,16,18;
-                ((open_in:(B#C)topology->(B#C->bool)->bool)
-                 ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                  (top1:(B)topology)
-                 (top2:(C)topology))
-                 ((u:B->bool) CROSS
-                  (topspace:(C)topology->C->bool) (top2:(C)topology))
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     (top:(A)topology)
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (g:A->B) (x:A),(h:A->C) (x:A) IN
-                              (u:B->bool) CROSS
-                              (topspace:(C)topology->C->bool)
-                              (top2:(C)topology)})
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A) IN (u:B->bool)} [20]
+                (open_in (prod_topology top1 top2)
+                 (u CROSS topspace top2)
+                 ==> open_in top
+                     {x | x IN topspace top /\
+                          g x,h x IN u CROSS topspace top2})
+                ==> open_in top {x | x IN topspace top /\ g x IN u} [20]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_CROSS; OPEN_IN_CROSS; OPEN_IN_TOPSPACE]),5,4,9,11,16,19;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC (SPEC (parse_term "(u:B->bool) CROSS (topspace top2:C->bool)")))),5,4,9,11,13,16,20;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,9,11,13,15;
-            !(v:C->bool).
-                (open_in:(C)topology->(C->bool)->bool)
-                (top2:(C)topology)
-                (v:C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (h:A->C) (x:A) IN (v:C->bool)} [21]
+            !v.
+                open_in top2 v
+                ==> open_in top {x | x IN topspace top /\ h x IN v} [21]
             proof
               let v be C->bool;
-              (open_in:(C)topology->(C->bool)->bool) (top2:(C)topology)
-              (v:C->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (h:A->C) (x:A) IN (v:C->bool)} [22]
+              open_in top2 v
+              ==> open_in top {x | x IN topspace top /\ h x IN v} [22]
               proof
-                assume (open_in:(C)topology->(C->bool)->bool)
-                       (top2:(C)topology)
-                       (v:C->bool) [23];
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN
-                         (topspace:(B)topology->B->bool)
-                         (top1:(B)topology) /\
-                         (h:A->C) (x:A) IN (v:C->bool)} =
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (h:A->C) (x:A) IN (v:C->bool)} [24]
+                assume open_in top2 v [23];
+                {x | x IN topspace top /\
+                     g x IN topspace top1 /\
+                     h x IN v} =
+                {x | x IN topspace top /\ h x IN v} [24]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),5,4,9,11,23;
-                (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN
-                         (topspace:(B)topology->B->bool)
-                         (top1:(B)topology) /\
-                         (h:A->C) (x:A) IN (v:C->bool)} =
-                (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (h:A->C) (x:A) IN (v:C->bool)} [25]
+                open_in top
+                {x | x IN topspace top /\
+                     g x IN topspace top1 /\
+                     h x IN v} =
+                open_in top {x | x IN topspace top /\ h x IN v} [25]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (AP_TERM_TAC),5,4,9,11,23,24;
-                (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A) IN
-                         (topspace:(B)topology->B->bool)
-                         (top1:(B)topology) /\
-                         (h:A->C) (x:A) IN (v:C->bool)}
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (h:A->C) (x:A) IN (v:C->bool)} [26]
+                open_in top
+                {x | x IN topspace top /\
+                     g x IN topspace top1 /\
+                     h x IN v}
+                ==> open_in top {x | x IN topspace top /\ h x IN v} [26]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),5,4,9,11,23,25;
-                ((open_in:(B#C)topology->(B#C->bool)->bool)
-                 ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                  (top1:(B)topology)
-                 (top2:(C)topology))
-                 ((topspace:(B)topology->B->bool) (top1:(B)topology) CROSS
-                  (v:C->bool))
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     (top:(A)topology)
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (g:A->B) (x:A),(h:A->C) (x:A) IN
-                              (topspace:(B)topology->B->bool)
-                              (top1:(B)topology) CROSS
-                              (v:C->bool)})
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (h:A->C) (x:A) IN (v:C->bool)} [27]
+                (open_in (prod_topology top1 top2)
+                 (topspace top1 CROSS v)
+                 ==> open_in top
+                     {x | x IN topspace top /\
+                          g x,h x IN topspace top1 CROSS v})
+                ==> open_in top {x | x IN topspace top /\ h x IN v} [27]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_CROSS; OPEN_IN_CROSS; OPEN_IN_TOPSPACE]),5,4,9,11,23,26;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC (SPEC (parse_term "(topspace top1:B->bool) CROSS (v:C->bool)")))),5,4,9,11,13,23,27;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,9,11,13,22;
-            !(u:C->bool).
-                (open_in:(C)topology->(C->bool)->bool)
-                (top2:(C)topology)
-                (u:C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (h:A->C) (x:A) IN (u:C->bool)} [28]
+            !u.
+                open_in top2 u
+                ==> open_in top {x | x IN topspace top /\ h x IN u} [28]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "v:C->bool")),5,4,9,11,13,21;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,9,11,13,14,28;
-          (!(u:B->bool).
-               (open_in:(B)topology->(B->bool)->bool)
-               (top1:(B)topology)
-               (u:B->bool)
-               ==> (open_in:(A)topology->(A->bool)->bool)
-                   (top:(A)topology)
-                   {(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (g:A->B) (x:A) IN (u:B->bool)}) /\
-          (!(u:C->bool).
-               (open_in:(C)topology->(C->bool)->bool)
-               (top2:(C)topology)
-               (u:C->bool)
-               ==> (open_in:(A)topology->(A->bool)->bool)
-                   (top:(A)topology)
-                   {(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (h:A->C) (x:A) IN (u:C->bool)})
-          ==> (!(u:B#C->bool).
-                   (open_in:(B#C)topology->(B#C->bool)->bool)
-                   ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                    (top1:(B)topology)
-                   (top2:(C)topology))
-                   (u:B#C->bool)
-                   ==> (open_in:(A)topology->(A->bool)->bool)
-                       (top:(A)topology)
-                       {(x:A) | (x:A) IN
-                                (topspace:(A)topology->A->bool)
-                                (top:(A)topology) /\
-                                (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                (u:B#C->bool)}) [29]
+          (!u.
+               open_in top1 u
+               ==> open_in top {x | x IN topspace top /\ g x IN u}) /\
+          (!u.
+               open_in top2 u
+               ==> open_in top {x | x IN topspace top /\ h x IN u})
+          ==> (!u.
+                   open_in (prod_topology top1 top2) u
+                   ==> open_in top
+                       {x | x IN topspace top /\ g x,h x IN u}) [29]
           proof
-            assume (!(u:B->bool).
-                        (open_in:(B)topology->(B->bool)->bool)
-                        (top1:(B)topology)
-                        (u:B->bool)
-                        ==> (open_in:(A)topology->(A->bool)->bool)
-                            (top:(A)topology)
-                            {(x:A) | (x:A) IN
-                                     (topspace:(A)topology->A->bool)
-                                     (top:(A)topology) /\
-                                     (g:A->B) (x:A) IN (u:B->bool)}) /\
-                   (!(u:C->bool).
-                        (open_in:(C)topology->(C->bool)->bool)
-                        (top2:(C)topology)
-                        (u:C->bool)
-                        ==> (open_in:(A)topology->(A->bool)->bool)
-                            (top:(A)topology)
-                            {(x:A) | (x:A) IN
-                                     (topspace:(A)topology->A->bool)
-                                     (top:(A)topology) /\
-                                     (h:A->C) (x:A) IN (u:C->bool)}) [30];
-            !(w:B#C->bool).
-                (open_in:(B#C)topology->(B#C->bool)->bool)
-                ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                 (top1:(B)topology)
-                (top2:(C)topology))
-                (w:B#C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A),(h:A->C) (x:A) IN
-                             (w:B#C->bool)} [31]
+            assume (!u.
+                        open_in top1 u
+                        ==> open_in top
+                            {x | x IN topspace top /\ g x IN u}) /\
+                   (!u.
+                        open_in top2 u
+                        ==> open_in top
+                            {x | x IN topspace top /\ h x IN u}) [30];
+            !w.
+                open_in (prod_topology top1 top2) w
+                ==> open_in top {x | x IN topspace top /\ g x,h x IN w} [31]
             proof
               let w be B#C->bool;
-              (open_in:(B#C)topology->(B#C->bool)->bool)
-              ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-               (top1:(B)topology)
-              (top2:(C)topology))
-              (w:B#C->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (g:A->B) (x:A),(h:A->C) (x:A) IN
-                           (w:B#C->bool)} [32]
+              open_in (prod_topology top1 top2) w
+              ==> open_in top {x | x IN topspace top /\ g x,h x IN w} [32]
               proof
-                assume (open_in:(B#C)topology->(B#C->bool)->bool)
-                       ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                        (top1:(B)topology)
-                       (top2:(C)topology))
-                       (w:B#C->bool) [33];
-                !(x:A).
-                    (x:A) IN
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A),(h:A->C) (x:A) IN
-                             (w:B#C->bool)}
-                    ==> (?(t:A->bool).
-                             (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             (t:A->bool) /\
-                             (x:A) IN (t:A->bool) /\
-                             (t:A->bool) SUBSET
-                             {(x:A) | (x:A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                      (w:B#C->bool)}) [34]
+                assume open_in (prod_topology top1 top2) w [33];
+                !x.
+                    x IN {x | x IN topspace top /\ g x,h x IN w}
+                    ==> (?t.
+                             open_in top t /\
+                             x IN t /\
+                             t SUBSET
+                             {x | x IN topspace top /\ g x,h x IN w}) [34]
                 proof
                   let x be A;
-                  (g:A->B) (x:A),(h:A->C) (x:A) IN (w:B#C->bool)
-                  ==> (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology)
-                  ==> (?(t:A->bool).
-                           (open_in:(A)topology->(A->bool)->bool)
-                           (top:(A)topology)
-                           (t:A->bool) /\
-                           (x:A) IN (t:A->bool) /\
-                           (t:A->bool) SUBSET
-                           {(x:A) | (x:A) IN
-                                    (topspace:(A)topology->A->bool)
-                                    (top:(A)topology) /\
-                                    (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                    (w:B#C->bool)}) [35]
+                  g x,h x IN w
+                  ==> x IN topspace top
+                  ==> (?t.
+                           open_in top t /\
+                           x IN t /\
+                           t SUBSET
+                           {x | x IN topspace top /\ g x,h x IN w}) [35]
                   proof
-                    assume (g:A->B) (x:A),(h:A->C) (x:A) IN
-                           (w:B#C->bool) [36];
-                    assume (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) [37];
-                    !(u:B->bool) (v:C->bool).
-                        (open_in:(B)topology->(B->bool)->bool)
-                        (top1:(B)topology)
-                        (u:B->bool) /\
-                        (open_in:(C)topology->(C->bool)->bool)
-                        (top2:(C)topology)
-                        (v:C->bool) /\
-                        (g:A->B) (x:A) IN (u:B->bool) /\
-                        (h:A->C) (x:A) IN (v:C->bool) /\
-                        (u:B->bool) CROSS (v:C->bool) SUBSET
-                        (w:B#C->bool)
-                        ==> (?(t:A->bool).
-                                 (open_in:(A)topology->(A->bool)->bool)
-                                 (top:(A)topology)
-                                 (t:A->bool) /\
-                                 (x:A) IN (t:A->bool) /\
-                                 (t:A->bool) SUBSET
-                                 {(x:A) | (x:A) IN
-                                          (topspace:(A)topology->A->bool)
-                                          (top:(A)topology) /\
-                                          (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                          (w:B#C->bool)}) [38]
+                    assume g x,h x IN w [36];
+                    assume x IN topspace top [37];
+                    !u v.
+                        open_in top1 u /\
+                        open_in top2 v /\
+                        g x IN u /\
+                        h x IN v /\
+                        u CROSS v SUBSET w
+                        ==> (?t.
+                                 open_in top t /\
+                                 x IN t /\
+                                 t SUBSET
+                                 {x | x IN topspace top /\ g x,h x IN w}) [38]
                     proof
                       let u be B->bool;
                       let v be C->bool;
-                      (u:B->bool) CROSS (v:C->bool) SUBSET
-                      (w:B#C->bool)
-                      ==> (h:A->C) (x:A) IN (v:C->bool)
-                      ==> (g:A->B) (x:A) IN (u:B->bool)
-                      ==> (open_in:(C)topology->(C->bool)->bool)
-                          (top2:(C)topology)
-                          (v:C->bool)
-                      ==> (open_in:(B)topology->(B->bool)->bool)
-                          (top1:(B)topology)
-                          (u:B->bool)
-                      ==> (?(t:A->bool).
-                               (open_in:(A)topology->(A->bool)->bool)
-                               (top:(A)topology)
-                               (t:A->bool) /\
-                               (x:A) IN (t:A->bool) /\
-                               (t:A->bool) SUBSET
-                               {(x:A) | (x:A) IN
-                                        (topspace:(A)topology->A->bool)
-                                        (top:(A)topology) /\
-                                        (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                        (w:B#C->bool)}) [39]
+                      u CROSS v SUBSET w
+                      ==> h x IN v
+                      ==> g x IN u
+                      ==> open_in top2 v
+                      ==> open_in top1 u
+                      ==> (?t.
+                               open_in top t /\
+                               x IN t /\
+                               t SUBSET
+                               {x | x IN topspace top /\ g x,h x IN w}) [39]
                       proof
-                        assume (u:B->bool) CROSS (v:C->bool) SUBSET
-                               (w:B#C->bool) [40];
-                        assume (h:A->C) (x:A) IN (v:C->bool) [41];
-                        assume (g:A->B) (x:A) IN (u:B->bool) [42];
-                        assume (open_in:(C)topology->(C->bool)->bool)
-                               (top2:(C)topology)
-                               (v:C->bool) [43];
-                        assume (open_in:(B)topology->(B->bool)->bool)
-                               (top1:(B)topology)
-                               (u:B->bool) [44];
-                        (!(p1:B) (p2:C).
-                             (p1:B) IN (u:B->bool) /\
-                             (p2:C) IN (v:C->bool)
-                             ==> (p1:B),(p2:C) IN (w:B#C->bool))
-                        ==> {(x:A) | (x:A) IN
-                                     (topspace:(A)topology->A->bool)
-                                     (top:(A)topology) /\
-                                     (h:A->C) (x:A) IN (v:C->bool)} INTER
-                            {(x:A) | (x:A) IN
-                                     (topspace:(A)topology->A->bool)
-                                     (top:(A)topology) /\
-                                     (g:A->B) (x:A) IN (u:B->bool)} SUBSET
-                            {(x:A) | (x:A) IN
-                                     (topspace:(A)topology->A->bool)
-                                     (top:(A)topology) /\
-                                     (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                     (w:B#C->bool)} [45]
+                        assume u CROSS v SUBSET w [40];
+                        assume h x IN v [41];
+                        assume g x IN u [42];
+                        assume open_in top2 v [43];
+                        assume open_in top1 u [44];
+                        (!p1 p2. p1 IN u /\ p2 IN v ==> p1,p2 IN w)
+                        ==> {x | x IN topspace top /\ h x IN v} INTER
+                            {x | x IN topspace top /\ g x IN u} SUBSET
+                            {x | x IN topspace top /\ g x,h x IN w} [45]
                         proof
-                          assume !(p1:B) (p2:C).
-                                     (p1:B) IN (u:B->bool) /\
-                                     (p2:C) IN (v:C->bool)
-                                     ==> (p1:B),(p2:C) IN (w:B#C->bool) [46];
+                          assume !p1 p2.
+                                     p1 IN u /\ p2 IN v ==> p1,p2 IN w [46];
                         qed
                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,4,9,11,37,36,44,43,42,41,46;
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (h:A->C) (x:A) IN (v:C->bool)} INTER
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (g:A->B) (x:A) IN (u:B->bool)} SUBSET
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                 (w:B#C->bool)} [47]
+                        {x | x IN topspace top /\ h x IN v} INTER
+                        {x | x IN topspace top /\ g x IN u} SUBSET
+                        {x | x IN topspace top /\ g x,h x IN w} [47]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET; FORALL_PAIR_THM; IN_CROSS])),5,4,9,11,37,36,44,43,42,41,40,45;
-                        (x:A) IN
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (h:A->C) (x:A) IN (v:C->bool)} INTER
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (g:A->B) (x:A) IN (u:B->bool)} /\
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (h:A->C) (x:A) IN (v:C->bool)} INTER
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (g:A->B) (x:A) IN (u:B->bool)} SUBSET
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                 (w:B#C->bool)} [48]
+                        x IN
+                        {x | x IN topspace top /\ h x IN v} INTER
+                        {x | x IN topspace top /\ g x IN u} /\
+                        {x | x IN topspace top /\ h x IN v} INTER
+                        {x | x IN topspace top /\ g x IN u} SUBSET
+                        {x | x IN topspace top /\ g x,h x IN w} [48]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_INTER; IN_ELIM_THM]),5,4,9,11,37,36,44,43,42,41,40,47;
-                        (open_in:(A)topology->(A->bool)->bool)
-                        (top:(A)topology)
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (h:A->C) (x:A) IN (v:C->bool)} /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        (top:(A)topology)
-                        {(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (g:A->B) (x:A) IN (u:B->bool)}
-                        ==> (?(t:A->bool).
-                                 (open_in:(A)topology->(A->bool)->bool)
-                                 (top:(A)topology)
-                                 (t:A->bool) /\
-                                 (x:A) IN (t:A->bool) /\
-                                 (t:A->bool) SUBSET
-                                 {(x:A) | (x:A) IN
-                                          (topspace:(A)topology->A->bool)
-                                          (top:(A)topology) /\
-                                          (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                          (w:B#C->bool)}) [49]
+                        open_in top {x | x IN topspace top /\ h x IN v} /\
+                        open_in top {x | x IN topspace top /\ g x IN u}
+                        ==> (?t.
+                                 open_in top t /\
+                                 x IN t /\
+                                 t SUBSET
+                                 {x | x IN topspace top /\ g x,h x IN w}) [49]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (MESON [OPEN_IN_INTER]
      (parse_term
         "P(s INTER t)\n      ==> open_in top s /\\ open_in top t ==> ?u. open_in top u /\\ P u"))),5,4,9,11,37,36,44,43,42,41,40,48;
-                        ((open_in:(C)topology->(C->bool)->bool)
-                         (top2:(C)topology)
-                         (v:C->bool)
-                         ==> (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             {(x:A) | (x:A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (h:A->C) (x:A) IN (v:C->bool)})
-                        ==> ((open_in:(B)topology->(B->bool)->bool)
-                             (top1:(B)topology)
-                             (u:B->bool)
-                             ==> (open_in:(A)topology->(A->bool)->bool)
-                                 (top:(A)topology)
-                                 {(x:A) | (x:A) IN
-                                          (topspace:(A)topology->A->bool)
-                                          (top:(A)topology) /\
-                                          (g:A->B) (x:A) IN (u:B->bool)})
-                        ==> (?(t:A->bool).
-                                 (open_in:(A)topology->(A->bool)->bool)
-                                 (top:(A)topology)
-                                 (t:A->bool) /\
-                                 (x:A) IN (t:A->bool) /\
-                                 (t:A->bool) SUBSET
-                                 {(x:A) | (x:A) IN
-                                          (topspace:(A)topology->A->bool)
-                                          (top:(A)topology) /\
-                                          (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                          (w:B#C->bool)}) [50]
+                        (open_in top2 v
+                         ==> open_in top
+                             {x | x IN topspace top /\ h x IN v})
+                        ==> (open_in top1 u
+                             ==> open_in top
+                                 {x | x IN topspace top /\ g x IN u})
+                        ==> (?t.
+                                 open_in top t /\
+                                 x IN t /\
+                                 t SUBSET
+                                 {x | x IN topspace top /\ g x,h x IN w}) [50]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IMP_IMP]),5,4,9,11,37,36,44,43,42,41,40,49;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
@@ -18679,72 +16384,42 @@ proof
      ((o) MP_TAC (SPEC (parse_term "v:C->bool"))))),5,4,9,11,30,37,36,44,43,42,41,40,50;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,9,11,30,37,36,39;
-                    ((g:A->B) (x:A),(h:A->C) (x:A) IN (w:B#C->bool)
-                     ==> (?(u:B->bool) (v:C->bool).
-                              (open_in:(B)topology->(B->bool)->bool)
-                              (top1:(B)topology)
-                              (u:B->bool) /\
-                              (open_in:(C)topology->(C->bool)->bool)
-                              (top2:(C)topology)
-                              (v:C->bool) /\
-                              (g:A->B) (x:A) IN (u:B->bool) /\
-                              (h:A->C) (x:A) IN (v:C->bool) /\
-                              (u:B->bool) CROSS (v:C->bool) SUBSET
-                              (w:B#C->bool)))
-                    ==> (?(t:A->bool).
-                             (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             (t:A->bool) /\
-                             (x:A) IN (t:A->bool) /\
-                             (t:A->bool) SUBSET
-                             {(x:A) | (x:A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                      (w:B#C->bool)}) [51]
+                    (g x,h x IN w
+                     ==> (?u v.
+                              open_in top1 u /\
+                              open_in top2 v /\
+                              g x IN u /\
+                              h x IN v /\
+                              u CROSS v SUBSET w))
+                    ==> (?t.
+                             open_in top t /\
+                             x IN t /\
+                             t SUBSET
+                             {x | x IN topspace top /\ g x,h x IN w}) [51]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),5,4,9,11,30,37,36,38;
-                    (!(x:B) (y:C).
-                         (x:B),(y:C) IN (w:B#C->bool)
-                         ==> (?(u:B->bool) (v:C->bool).
-                                  (open_in:(B)topology->(B->bool)->bool)
-                                  (top1:(B)topology)
-                                  (u:B->bool) /\
-                                  (open_in:(C)topology->(C->bool)->bool)
-                                  (top2:(C)topology)
-                                  (v:C->bool) /\
-                                  (x:B) IN (u:B->bool) /\
-                                  (y:C) IN (v:C->bool) /\
-                                  (u:B->bool) CROSS (v:C->bool) SUBSET
-                                  (w:B#C->bool)))
-                    ==> (?(t:A->bool).
-                             (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             (t:A->bool) /\
-                             (x:A) IN (t:A->bool) /\
-                             (t:A->bool) SUBSET
-                             {(x:A) | (x:A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                      (w:B#C->bool)}) [52]
+                    (!x y.
+                         x,y IN w
+                         ==> (?u v.
+                                  open_in top1 u /\
+                                  open_in top2 v /\
+                                  x IN u /\
+                                  y IN v /\
+                                  u CROSS v SUBSET w))
+                    ==> (?t.
+                             open_in top t /\
+                             x IN t /\
+                             t SUBSET
+                             {x | x IN topspace top /\ g x,h x IN w}) [52]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
   ((o) MP_TAC (SPECL [parse_term "(g:A->B) x"; parse_term "(h:A->C) x"]))),5,4,9,11,30,37,36,51;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [OPEN_IN_PROD_TOPOLOGY_ALT]))),5,4,9,11,30,33,37,36,52;
-                  (x:A) IN
-                  (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                  (g:A->B) (x:A),(h:A->C) (x:A) IN (w:B#C->bool)
-                  ==> (?(t:A->bool).
-                           (open_in:(A)topology->(A->bool)->bool)
-                           (top:(A)topology)
-                           (t:A->bool) /\
-                           (x:A) IN (t:A->bool) /\
-                           (t:A->bool) SUBSET
-                           {(x:A) | (x:A) IN
-                                    (topspace:(A)topology->A->bool)
-                                    (top:(A)topology) /\
-                                    (g:A->B) (x:A),(h:A->C) (x:A) IN
-                                    (w:B#C->bool)}) [53]
+                  x IN topspace top /\ g x,h x IN w
+                  ==> (?t.
+                           open_in top t /\
+                           x IN t /\
+                           t SUBSET
+                           {x | x IN topspace top /\ g x,h x IN w}) [53]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,9,11,30,33,35;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),5,4,9,11,30,33,53;
@@ -18754,355 +16429,120 @@ proof
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,9,11,30,32;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:B#C->bool")),5,4,9,11,30,31;
-          (!(u:B#C->bool).
-               (open_in:(B#C)topology->(B#C->bool)->bool)
-               ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                (top1:(B)topology)
-               (top2:(C)topology))
-               (u:B#C->bool)
-               ==> (open_in:(A)topology->(A->bool)->bool)
-                   (top:(A)topology)
-                   {(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (g:A->B) (x:A),(h:A->C) (x:A) IN
-                            (u:B#C->bool)}) =
-          ((!(u:B->bool).
-                (open_in:(B)topology->(B->bool)->bool)
-                (top1:(B)topology)
-                (u:B->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A) IN (u:B->bool)}) /\
-           (!(u:C->bool).
-                (open_in:(C)topology->(C->bool)->bool)
-                (top2:(C)topology)
-                (u:C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (h:A->C) (x:A) IN (u:C->bool)})) [54]
+          (!u.
+               open_in (prod_topology top1 top2) u
+               ==> open_in top {x | x IN topspace top /\ g x,h x IN u}) =
+          ((!u.
+                open_in top1 u
+                ==> open_in top {x | x IN topspace top /\ g x IN u}) /\
+           (!u.
+                open_in top2 u
+                ==> open_in top {x | x IN topspace top /\ h x IN u})) [54]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (EQ_TAC),5,4,9,11,12,29;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC []),5,4,9,11,54;
-        ~(!(x:A).
-              (x:A) IN
-              (topspace:(A)topology->A->bool) (top:(A)topology)
-              ==> (h:A->C) (x:A) IN
-                  (topspace:(C)topology->C->bool) (top2:(C)topology))
-        ==> ((!(x:A).
-                  (x:A) IN
-                  (topspace:(A)topology->A->bool) (top:(A)topology)
-                  ==> (h:A->C) (x:A) IN
-                      (topspace:(C)topology->C->bool)
-                      (top2:(C)topology)) /\
-             (!(u:B#C->bool).
-                  (open_in:(B#C)topology->(B#C->bool)->bool)
-                  ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                   (top1:(B)topology)
-                  (top2:(C)topology))
-                  (u:B#C->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (g:A->B) (x:A),(h:A->C) (x:A) IN
-                               (u:B#C->bool)})) =
-            ((!(u:B->bool).
-                  (open_in:(B)topology->(B->bool)->bool)
-                  (top1:(B)topology)
-                  (u:B->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (g:A->B) (x:A) IN (u:B->bool)}) /\
-             (!(x:A).
-                  (x:A) IN
-                  (topspace:(A)topology->A->bool) (top:(A)topology)
-                  ==> (h:A->C) (x:A) IN
-                      (topspace:(C)topology->C->bool)
-                      (top2:(C)topology)) /\
-             (!(u:C->bool).
-                  (open_in:(C)topology->(C->bool)->bool)
-                  (top2:(C)topology)
-                  (u:C->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (h:A->C) (x:A) IN (u:C->bool)})) [55]
+        ~(!x. x IN topspace top ==> h x IN topspace top2)
+        ==> ((!x. x IN topspace top ==> h x IN topspace top2) /\
+             (!u.
+                  open_in (prod_topology top1 top2) u
+                  ==> open_in top
+                      {x | x IN topspace top /\ g x,h x IN u})) =
+            ((!u.
+                  open_in top1 u
+                  ==> open_in top {x | x IN topspace top /\ g x IN u}) /\
+             (!x. x IN topspace top ==> h x IN topspace top2) /\
+             (!u.
+                  open_in top2 u
+                  ==> open_in top {x | x IN topspace top /\ h x IN u})) [55]
         proof
-          assume ~(!(x:A).
-                       (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology)
-                       ==> (h:A->C) (x:A) IN
-                           (topspace:(C)topology->C->bool)
-                           (top2:(C)topology)) [56];
+          assume ~(!x. x IN topspace top ==> h x IN topspace top2) [56];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC []),5,4,9,56;
-        ((!(x:A).
-              (x:A) IN
-              (topspace:(A)topology->A->bool) (top:(A)topology)
-              ==> (h:A->C) (x:A) IN
-                  (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-         (!(u:B#C->bool).
-              (open_in:(B#C)topology->(B#C->bool)->bool)
-              ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-               (top1:(B)topology)
-              (top2:(C)topology))
-              (u:B#C->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (g:A->B) (x:A),(h:A->C) (x:A) IN
-                           (u:B#C->bool)})) =
-        ((!(u:B->bool).
-              (open_in:(B)topology->(B->bool)->bool) (top1:(B)topology)
-              (u:B->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (g:A->B) (x:A) IN (u:B->bool)}) /\
-         (!(x:A).
-              (x:A) IN
-              (topspace:(A)topology->A->bool) (top:(A)topology)
-              ==> (h:A->C) (x:A) IN
-                  (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-         (!(u:C->bool).
-              (open_in:(C)topology->(C->bool)->bool) (top2:(C)topology)
-              (u:C->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (h:A->C) (x:A) IN (u:C->bool)})) [57]
+        ((!x. x IN topspace top ==> h x IN topspace top2) /\
+         (!u.
+              open_in (prod_topology top1 top2) u
+              ==> open_in top {x | x IN topspace top /\ g x,h x IN u})) =
+        ((!u.
+              open_in top1 u
+              ==> open_in top {x | x IN topspace top /\ g x IN u}) /\
+         (!x. x IN topspace top ==> h x IN topspace top2) /\
+         (!u.
+              open_in top2 u
+              ==> open_in top {x | x IN topspace top /\ h x IN u})) [57]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC
   (parse_term "!x. x IN topspace top ==> (h:A->C) x IN topspace top2")),5,4,9,10,55;
       qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC []),5,4,9,57;
-      ~(!(x:A).
-            (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (g:A->B) (x:A) IN
-                (topspace:(B)topology->B->bool) (top1:(B)topology))
-      ==> ((!(x:A).
-                (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology)
-                ==> (g:A->B) (x:A) IN
-                    (topspace:(B)topology->B->bool) (top1:(B)topology) /\
-                    (h:A->C) (x:A) IN
-                    (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-           (!(u:B#C->bool).
-                (open_in:(B#C)topology->(B#C->bool)->bool)
-                ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                 (top1:(B)topology)
-                (top2:(C)topology))
-                (u:B#C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (g:A->B) (x:A),(h:A->C) (x:A) IN
-                             (u:B#C->bool)})) =
-          (((!(x:A).
-                 (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (g:A->B) (x:A) IN
-                     (topspace:(B)topology->B->bool) (top1:(B)topology)) /\
-            (!(u:B->bool).
-                 (open_in:(B)topology->(B->bool)->bool)
-                 (top1:(B)topology)
-                 (u:B->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     (top:(A)topology)
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (g:A->B) (x:A) IN (u:B->bool)})) /\
-           (!(x:A).
-                (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology)
-                ==> (h:A->C) (x:A) IN
-                    (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-           (!(u:C->bool).
-                (open_in:(C)topology->(C->bool)->bool)
-                (top2:(C)topology)
-                (u:C->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (h:A->C) (x:A) IN (u:C->bool)})) [58]
+      ~(!x. x IN topspace top ==> g x IN topspace top1)
+      ==> ((!x.
+                x IN topspace top
+                ==> g x IN topspace top1 /\ h x IN topspace top2) /\
+           (!u.
+                open_in (prod_topology top1 top2) u
+                ==> open_in top {x | x IN topspace top /\ g x,h x IN u})) =
+          (((!x. x IN topspace top ==> g x IN topspace top1) /\
+            (!u.
+                 open_in top1 u
+                 ==> open_in top {x | x IN topspace top /\ g x IN u})) /\
+           (!x. x IN topspace top ==> h x IN topspace top2) /\
+           (!u.
+                open_in top2 u
+                ==> open_in top {x | x IN topspace top /\ h x IN u})) [58]
       proof
-        assume ~(!(x:A).
-                     (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology)
-                     ==> (g:A->B) (x:A) IN
-                         (topspace:(B)topology->B->bool)
-                         (top1:(B)topology)) [59];
-        ~((!(x:A).
-               (x:A) IN
-               (topspace:(A)topology->A->bool) (top:(A)topology)
-               ==> (g:A->B) (x:A) IN
-                   (topspace:(B)topology->B->bool) (top1:(B)topology) /\
-                   (h:A->C) (x:A) IN
-                   (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-          (!(u:B#C->bool).
-               (open_in:(B#C)topology->(B#C->bool)->bool)
-               ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-                (top1:(B)topology)
-               (top2:(C)topology))
-               (u:B#C->bool)
-               ==> (open_in:(A)topology->(A->bool)->bool)
-                   (top:(A)topology)
-                   {(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (g:A->B) (x:A),(h:A->C) (x:A) IN
-                            (u:B#C->bool)})) [60]
+        assume ~(!x. x IN topspace top ==> g x IN topspace top1) [59];
+        ~((!x.
+               x IN topspace top
+               ==> g x IN topspace top1 /\ h x IN topspace top2) /\
+          (!u.
+               open_in (prod_topology top1 top2) u
+               ==> open_in top {x | x IN topspace top /\ g x,h x IN u})) [60]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),5,4,59;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC []),5,4,59,60;
-      ((!(x:A).
-            (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (g:A->B) (x:A) IN
-                (topspace:(B)topology->B->bool) (top1:(B)topology) /\
-                (h:A->C) (x:A) IN
-                (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-       (!(u:B#C->bool).
-            (open_in:(B#C)topology->(B#C->bool)->bool)
-            ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-             (top1:(B)topology)
-            (top2:(C)topology))
-            (u:B#C->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A),(h:A->C) (x:A) IN (u:B#C->bool)})) =
-      (((!(x:A).
-             (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-             ==> (g:A->B) (x:A) IN
-                 (topspace:(B)topology->B->bool) (top1:(B)topology)) /\
-        (!(u:B->bool).
-             (open_in:(B)topology->(B->bool)->bool) (top1:(B)topology)
-             (u:B->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (g:A->B) (x:A) IN (u:B->bool)})) /\
-       (!(x:A).
-            (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (h:A->C) (x:A) IN
-                (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-       (!(u:C->bool).
-            (open_in:(C)topology->(C->bool)->bool) (top2:(C)topology)
-            (u:C->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (h:A->C) (x:A) IN (u:C->bool)})) [61]
+      ((!x.
+            x IN topspace top
+            ==> g x IN topspace top1 /\ h x IN topspace top2) /\
+       (!u.
+            open_in (prod_topology top1 top2) u
+            ==> open_in top {x | x IN topspace top /\ g x,h x IN u})) =
+      (((!x. x IN topspace top ==> g x IN topspace top1) /\
+        (!u.
+             open_in top1 u
+             ==> open_in top {x | x IN topspace top /\ g x IN u})) /\
+       (!x. x IN topspace top ==> h x IN topspace top2) /\
+       (!u.
+            open_in top2 u
+            ==> open_in top {x | x IN topspace top /\ h x IN u})) [61]
         by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC
   (parse_term "!x. x IN topspace top ==> (g:A->B) x IN topspace top1")),5,4,8,58;
-      ((!(x:A).
-            (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (g:A->B) (x:A),(h:A->C) (x:A) IN
-                (topspace:(B)topology->B->bool) (top1:(B)topology) CROSS
-                (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-       (!(u:B#C->bool).
-            (open_in:(B#C)topology->(B#C->bool)->bool)
-            ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-             (top1:(B)topology)
-            (top2:(C)topology))
-            (u:B#C->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (g:A->B) (x:A),(h:A->C) (x:A) IN (u:B#C->bool)})) =
-      (((!(x:A).
-             (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-             ==> (g:A->B) (x:A) IN
-                 (topspace:(B)topology->B->bool) (top1:(B)topology)) /\
-        (!(u:B->bool).
-             (open_in:(B)topology->(B->bool)->bool) (top1:(B)topology)
-             (u:B->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (g:A->B) (x:A) IN (u:B->bool)})) /\
-       (!(x:A).
-            (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (h:A->C) (x:A) IN
-                (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-       (!(u:C->bool).
-            (open_in:(C)topology->(C->bool)->bool) (top2:(C)topology)
-            (u:C->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (h:A->C) (x:A) IN (u:C->bool)})) [62]
+      ((!x.
+            x IN topspace top
+            ==> g x,h x IN topspace top1 CROSS topspace top2) /\
+       (!u.
+            open_in (prod_topology top1 top2) u
+            ==> open_in top {x | x IN topspace top /\ g x,h x IN u})) =
+      (((!x. x IN topspace top ==> g x IN topspace top1) /\
+        (!u.
+             open_in top1 u
+             ==> open_in top {x | x IN topspace top /\ g x IN u})) /\
+       (!x. x IN topspace top ==> h x IN topspace top2) /\
+       (!u.
+            open_in top2 u
+            ==> open_in top {x | x IN topspace top /\ h x IN u})) [62]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_CROSS]),5,4,61;
     qed by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "!x. (f:A->B#C) x = g x,h x")
   (fun th -> REWRITE_TAC [th])),5,4,7,62;
-    ((!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (f:A->B#C) (x:A) IN
-    (topspace:(B)topology->B->bool) (top1:(B)topology) CROSS
-    (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-    (!(u:B#C->bool).
-    (open_in:(B#C)topology->(B#C->bool)->bool)
-    ((prod_topology:(B)topology->(C)topology->(B#C)topology)
-    (top1:(B)topology)
-    (top2:(C)topology))
-    (u:B#C->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->B#C) (x:A) IN (u:B#C->bool)})) =
-    (((!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> ((FST:B#C->B) o (f:A->B#C)) (x:A) IN
-     (topspace:(B)topology->B->bool) (top1:(B)topology)) /\
-    (!(u:B->bool).
-    (open_in:(B)topology->(B->bool)->bool) (top1:(B)topology) (u:B->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-     {(x:A) | (x:A) IN
-              (topspace:(A)topology->A->bool) (top:(A)topology) /\
-              ((FST:B#C->B) o (f:A->B#C)) (x:A) IN (u:B->bool)})) /\
-    (!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> ((SND:B#C->C) o (f:A->B#C)) (x:A) IN
-    (topspace:(C)topology->C->bool) (top2:(C)topology)) /\
-    (!(u:C->bool).
-    (open_in:(C)topology->(C->bool)->bool) (top2:(C)topology) (u:C->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             ((SND:B#C->C) o (f:A->B#C)) (x:A) IN (u:C->bool)})) [63]
+    ((!x. x IN topspace top ==> f x IN topspace top1 CROSS topspace top2) /\
+    (!u.
+    open_in (prod_topology top1 top2) u
+    ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+    (((!x. x IN topspace top ==> (FST o f) x IN topspace top1) /\
+    (!u.
+    open_in top1 u
+    ==> open_in top {x | x IN topspace top /\ (FST o f) x IN u})) /\
+    (!x. x IN topspace top ==> (SND o f) x IN topspace top2) /\
+    (!u.
+    open_in top2 u
+    ==> open_in top {x | x IN topspace top /\ (SND o f) x IN u})) [63]
       by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY ABBREV_TAC
   [parse_term "g = FST o (f:A->B#C)"; parse_term "h = SND o (f:A->B#C)"]),3;
   qed
@@ -19118,154 +16558,68 @@ let CONTINUOUS_MAP_PAIRED = Miz3_inline.prove
 continuous_map (top,top1) f /\ continuous_map (top,top2) g) by REWRITE_TAC [CONTINUOUS_MAP_PAIRWISE; o_DEF; ETA_AX];
 |miz}));;
 
-let CONTINUOUS_MAP_FST,CONTINUOUS_MAP_SND = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:3873:4:CONTINUOUS_MAP_FST:0" {miz|!(top1:(A)topology) (top2:(B)topology).
-    (continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-     (top1:(A)topology)
-     (top2:(B)topology),
-     (top1:(A)topology))
-    (FST:A#B->A) [1]
+let CONTINUOUS_MAP_FST,CONTINUOUS_MAP_SND = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:3873:4:CONTINUOUS_MAP_FST:0" {miz|(!(top1 :(A)topology).
+ (!(top2 :(B)topology).
+  continuous_map (prod_topology top1 top2,top1) FST)) [1]
 proof
-  !(top1:(A)topology) (top2:(B)topology).
-      (continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top1:(A)topology))
-      (FST:A#B->A) /\
-      (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top2:(B)topology))
-      (SND:A#B->B) [2]
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    continuous_map (prod_topology top1 top2,top1) FST /\
+    continuous_map (prod_topology top1 top2,top2) SND)) [2]
   proof
     let top1 be (A)topology;
     let top2 be (B)topology;
-    (continuous_map:(A#B)topology#(A#B)topology->(A#B->A#B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology),
-    (prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology))
-    (\(x:A#B). (x:A#B)) =
-    ((continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology),
-    (top1:(A)topology))
-    ((FST:A#B->A) o (\(x:A#B). (x:A#B))) /\
-    (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology),
-    (top2:(B)topology))
-    ((SND:A#B->B) o (\(x:A#B). (x:A#B))))
-    ==> (continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-    (top1:(A)topology)
-    (top2:(B)topology),
-    (top1:(A)topology))
-    (FST:A#B->A) /\
-    (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-    (top1:(A)topology)
-    (top2:(B)topology),
-    (top2:(B)topology))
-    (SND:A#B->B) [3] by SIMP_TAC [CONTINUOUS_MAP_ID; o_DEF; ETA_AX];
+    continuous_map (prod_topology top1 top2,prod_topology top1 top2) (\x. x) =
+    (continuous_map (prod_topology top1 top2,top1) (FST o (\x. x)) /\
+    continuous_map (prod_topology top1 top2,top2) (SND o (\x. x)))
+    ==> continuous_map (prod_topology top1 top2,top1) FST /\
+    continuous_map (prod_topology top1 top2,top2) SND [3]
+      by SIMP_TAC [CONTINUOUS_MAP_ID; o_DEF; ETA_AX];
   qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
   (ISPECL
      [parse_term "prod_topology top1 top2 :(A#B)topology";
      parse_term "top1:A topology";
      parse_term "top2:B topology";
      parse_term "\\x:A#B. x"] CONTINUOUS_MAP_PAIRWISE)),3;
-  (!(top1:(A)topology) (top2:(B)topology).
-       (continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top1:(A)topology))
-       (FST:A#B->A)) /\
-  (!(top1:(A)topology) (top2:(B)topology).
-       (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top2:(B)topology))
-       (SND:A#B->B)) [4]
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    continuous_map (prod_topology top1 top2,top1) FST)) /\
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    continuous_map (prod_topology top1 top2,top2) SND)) [4]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!top1:A topology top2:B topology.\n        continuous_map (prod_topology top1 top2,top1) FST) /\\\n   (!top1:A topology top2:B topology.\n        continuous_map (prod_topology top1 top2,top2) SND)") (ACCEPT_TAC o CONJUNCT1)),4;
-|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3873:23:CONTINUOUS_MAP_SND:0" {miz|!(top1:(A)topology) (top2:(B)topology).
-    (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-     (top1:(A)topology)
-     (top2:(B)topology),
-     (top2:(B)topology))
-    (SND:A#B->B) [1]
+|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3873:23:CONTINUOUS_MAP_SND:0" {miz|(!(top1 :(A)topology).
+ (!(top2 :(B)topology).
+  continuous_map (prod_topology top1 top2,top2) SND)) [1]
 proof
-  !(top1:(A)topology) (top2:(B)topology).
-      (continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top1:(A)topology))
-      (FST:A#B->A) /\
-      (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top2:(B)topology))
-      (SND:A#B->B) [2]
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    continuous_map (prod_topology top1 top2,top1) FST /\
+    continuous_map (prod_topology top1 top2,top2) SND)) [2]
   proof
     let top1 be (A)topology;
     let top2 be (B)topology;
-    (continuous_map:(A#B)topology#(A#B)topology->(A#B->A#B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology),
-    (prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology))
-    (\(x:A#B). (x:A#B)) =
-    ((continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology),
-    (top1:(A)topology))
-    ((FST:A#B->A) o (\(x:A#B). (x:A#B))) /\
-    (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology) (top1:(A)topology)
-    (top2:(B)topology),
-    (top2:(B)topology))
-    ((SND:A#B->B) o (\(x:A#B). (x:A#B))))
-    ==> (continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-    (top1:(A)topology)
-    (top2:(B)topology),
-    (top1:(A)topology))
-    (FST:A#B->A) /\
-    (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-    (top1:(A)topology)
-    (top2:(B)topology),
-    (top2:(B)topology))
-    (SND:A#B->B) [3] by SIMP_TAC [CONTINUOUS_MAP_ID; o_DEF; ETA_AX];
+    continuous_map (prod_topology top1 top2,prod_topology top1 top2) (\x. x) =
+    (continuous_map (prod_topology top1 top2,top1) (FST o (\x. x)) /\
+    continuous_map (prod_topology top1 top2,top2) (SND o (\x. x)))
+    ==> continuous_map (prod_topology top1 top2,top1) FST /\
+    continuous_map (prod_topology top1 top2,top2) SND [3]
+      by SIMP_TAC [CONTINUOUS_MAP_ID; o_DEF; ETA_AX];
   qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
   (ISPECL
      [parse_term "prod_topology top1 top2 :(A#B)topology";
      parse_term "top1:A topology";
      parse_term "top2:B topology";
      parse_term "\\x:A#B. x"] CONTINUOUS_MAP_PAIRWISE)),3;
-  (!(top1:(A)topology) (top2:(B)topology).
-       (continuous_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top1:(A)topology))
-       (FST:A#B->A)) /\
-  (!(top1:(A)topology) (top2:(B)topology).
-       (continuous_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top2:(B)topology))
-       (SND:A#B->B)) [4]
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    continuous_map (prod_topology top1 top2,top1) FST)) /\
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology).
+    continuous_map (prod_topology top1 top2,top2) SND)) [4]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
@@ -19302,1028 +16656,554 @@ proof
 qed by (GEN_REWRITE_TAC RAND_CONV [GSYM o_DEF] THEN ASM_MESON_TAC [CONTINUOUS_MAP_COMPOSE; CONTINUOUS_MAP_SND]), hyp;
 |miz}));;
 
-let OPEN_MAP_FST,OPEN_MAP_SND = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:3898:4:OPEN_MAP_FST:0" {miz|!(top1:(A)topology) (top2:(B)topology).
-    (open_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-     (top1:(A)topology)
-     (top2:(B)topology),
-     (top1:(A)topology))
-    (FST:A#B->A) [1]
+let OPEN_MAP_FST,OPEN_MAP_SND = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:3898:4:OPEN_MAP_FST:0" {miz|(!(top1 :(A)topology).
+ (!(top2 :(B)topology). open_map (prod_topology top1 top2,top1) FST)) [1]
 proof
-  !(top2:(B)topology) (top1:(A)topology).
-      (open_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top1:(A)topology))
-      (FST:A#B->A) [2]
+  (!(top2 :(B)topology).
+   (!(top1 :(A)topology). open_map (prod_topology top1 top2,top1) FST)) [2]
   proof
     let top2 be (B)topology;
     let top1 be (A)topology;
-    !(w:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (w:A#B->bool)
-    ==> (?(u:A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u:A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u:A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-    ==> (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-    ((IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A) (w:A#B->bool)) [3]
+    !w.
+    (!x y.
+    x,y IN w
+    ==> (?u v.
+            open_in top1 u /\
+            open_in top2 v /\
+            x IN u /\
+            y IN v /\
+            u CROSS v SUBSET w))
+    ==> open_in top1 (IMAGE FST w) [3]
     proof
       let w be A#B->bool;
-      (!(x:A) (y:B).
-           (x:A),(y:B) IN (w:A#B->bool)
-           ==> (?(u:A->bool) (v:B->bool).
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top1:(A)topology)
-                    (u:A->bool) /\
-                    (open_in:(B)topology->(B->bool)->bool)
-                    (top2:(B)topology)
-                    (v:B->bool) /\
-                    (x:A) IN (u:A->bool) /\
-                    (y:B) IN (v:B->bool) /\
-                    (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-      ==> (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-          ((IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-          (w:A#B->bool)) [4]
+      (!x y.
+           x,y IN w
+           ==> (?u v.
+                    open_in top1 u /\
+                    open_in top2 v /\
+                    x IN u /\
+                    y IN v /\
+                    u CROSS v SUBSET w))
+      ==> open_in top1 (IMAGE FST w) [4]
       proof
-        assume !(x:A) (y:B).
-                   (x:A),(y:B) IN (w:A#B->bool)
-                   ==> (?(u:A->bool) (v:B->bool).
-                            (open_in:(A)topology->(A->bool)->bool)
-                            (top1:(A)topology)
-                            (u:A->bool) /\
-                            (open_in:(B)topology->(B->bool)->bool)
-                            (top2:(B)topology)
-                            (v:B->bool) /\
-                            (x:A) IN (u:A->bool) /\
-                            (y:B) IN (v:B->bool) /\
-                            (u:A->bool) CROSS (v:B->bool) SUBSET
-                            (w:A#B->bool)) [5];
-        !(y:B) (x:A).
-            (x:A),(y:B) IN (w:A#B->bool)
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (x:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [6]
+        assume !x y.
+                   x,y IN w
+                   ==> (?u v.
+                            open_in top1 u /\
+                            open_in top2 v /\
+                            x IN u /\
+                            y IN v /\
+                            u CROSS v SUBSET w) [5];
+        !y x.
+            x,y IN w
+            ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [6]
         proof
           let y be B;
           let x be A;
-          (x:A),(y:B) IN (w:A#B->bool)
-          ==> (?(t:A->bool).
-                   (open_in:(A)topology->(A->bool)->bool)
-                   (top1:(A)topology)
-                   (t:A->bool) /\
-                   (x:A) IN (t:A->bool) /\
-                   (t:A->bool) SUBSET
-                   (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                   (w:A#B->bool)) [7]
+          x,y IN w
+          ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [7]
           proof
-            assume (x:A),(y:B) IN (w:A#B->bool) [8];
-            !(u:A->bool) (v:B->bool).
-                (open_in:(A)topology->(A->bool)->bool)
-                (top1:(A)topology)
-                (u:A->bool) /\
-                (open_in:(B)topology->(B->bool)->bool)
-                (top2:(B)topology)
-                (v:B->bool) /\
-                (x:A) IN (u:A->bool) /\
-                (y:B) IN (v:B->bool) /\
-                (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-                ==> (?(t:A->bool).
-                         (open_in:(A)topology->(A->bool)->bool)
-                         (top1:(A)topology)
-                         (t:A->bool) /\
-                         (x:A) IN (t:A->bool) /\
-                         (t:A->bool) SUBSET
-                         (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                         (FST:A#B->A)
-                         (w:A#B->bool)) [9]
+            assume x,y IN w [8];
+            !u v.
+                open_in top1 u /\
+                open_in top2 v /\
+                x IN u /\
+                y IN v /\
+                u CROSS v SUBSET w
+                ==> (?t.
+                         open_in top1 t /\
+                         x IN t /\
+                         t SUBSET IMAGE FST w) [9]
             proof
               let u be A->bool;
               let v be B->bool;
-              (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-              ==> (y:B) IN (v:B->bool)
-              ==> (x:A) IN (u:A->bool)
-              ==> (open_in:(B)topology->(B->bool)->bool)
-                  (top2:(B)topology)
-                  (v:B->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top1:(A)topology)
-                  (u:A->bool)
-              ==> (?(t:A->bool).
-                       (open_in:(A)topology->(A->bool)->bool)
-                       (top1:(A)topology)
-                       (t:A->bool) /\
-                       (x:A) IN (t:A->bool) /\
-                       (t:A->bool) SUBSET
-                       (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                       (FST:A#B->A)
-                       (w:A#B->bool)) [10]
+              u CROSS v SUBSET w
+              ==> y IN v
+              ==> x IN u
+              ==> open_in top2 v
+              ==> open_in top1 u
+              ==> (?t.
+                       open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [10]
               proof
-                assume (u:A->bool) CROSS (v:B->bool) SUBSET
-                       (w:A#B->bool) [11];
-                assume (y:B) IN (v:B->bool) [12];
-                assume (x:A) IN (u:A->bool) [13];
-                assume (open_in:(B)topology->(B->bool)->bool)
-                       (top2:(B)topology)
-                       (v:B->bool) [14];
-                assume (open_in:(A)topology->(A->bool)->bool)
-                       (top1:(A)topology)
-                       (u:A->bool) [15];
-                (v:B->bool) = {} ==> (u:A->bool) SUBSET {} [16]
+                assume u CROSS v SUBSET w [11];
+                assume y IN v [12];
+                assume x IN u [13];
+                assume open_in top2 v [14];
+                assume open_in top1 u [15];
+                v = {} ==> u SUBSET {} [16]
                 proof
-                  assume (v:B->bool) = {} [17];
-                  (u:A->bool) SUBSET {} [18]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),8,15,14,13,12,11,17;
+                  assume v = {} [17];
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET_REFL]),8,15,14,13,12,11,17,18;
-                ~((v:B->bool) = {}) ==> (u:A->bool) SUBSET (u:A->bool) [19]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),8,15,14,13,12,11,17;
+                ~(v = {}) ==> u SUBSET u [18]
                 proof
-                  assume ~((v:B->bool) = {}) [20];
+                  assume ~(v = {}) [19];
                 qed
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),8,15,14,13,12,11,20;
-                (u:A->bool) SUBSET
-                (if (v:B->bool) = {} then {} else (u:A->bool)) [21]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,15,14,13,12,11,16,19;
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                ((u:A->bool) CROSS (v:B->bool)) [22]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),8,15,14,13,12,11,21;
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                ((u:A->bool) CROSS (v:B->bool)) /\
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                ((u:A->bool) CROSS (v:B->bool)) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                (w:A#B->bool) [23]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),8,15,14,13,12,11,22;
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                (w:A#B->bool) [24]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),8,15,14,13,12,11,19;
+                u SUBSET (if v = {} then {} else u) [20]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,15,14,13,12,11,16,18;
+                u SUBSET IMAGE FST (u CROSS v) [21]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),8,15,14,13,12,11,20;
+                u SUBSET IMAGE FST (u CROSS v) /\
+                IMAGE FST (u CROSS v) SUBSET IMAGE FST w [22]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),8,15,14,13,12,11,21;
+                u SUBSET IMAGE FST w [23]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS
-  (parse_term "IMAGE FST ((u:A->bool) CROSS (v:B->bool))")),8,15,14,13,12,11,23;
-                (open_in:(A)topology->(A->bool)->bool)
-                (top1:(A)topology)
-                (u:A->bool) /\
-                (x:A) IN (u:A->bool) /\
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                (w:A#B->bool) [25]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,15,14,13,12,11,24;
+  (parse_term "IMAGE FST ((u:A->bool) CROSS (v:B->bool))")),8,15,14,13,12,11,22;
+                open_in top1 u /\ x IN u /\ u SUBSET IMAGE FST w [24]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,15,14,13,12,11,23;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:A->bool")),8,15,14,13,12,11,25;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:A->bool")),8,15,14,13,12,11,24;
             qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),8,10;
-            ((x:A),(y:B) IN (w:A#B->bool)
-             ==> (?(u:A->bool) (v:B->bool).
-                      (open_in:(A)topology->(A->bool)->bool)
-                      (top1:(A)topology)
-                      (u:A->bool) /\
-                      (open_in:(B)topology->(B->bool)->bool)
-                      (top2:(B)topology)
-                      (v:B->bool) /\
-                      (x:A) IN (u:A->bool) /\
-                      (y:B) IN (v:B->bool) /\
-                      (u:A->bool) CROSS (v:B->bool) SUBSET
-                      (w:A#B->bool)))
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (x:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [26]
+            (x,y IN w
+             ==> (?u v.
+                      open_in top1 u /\
+                      open_in top2 v /\
+                      x IN u /\
+                      y IN v /\
+                      u CROSS v SUBSET w))
+            ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [25]
               by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),8,9;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),5,8,26;
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),5,8,25;
         qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),5,7;
-        !(p1:A) (p2:B).
-            (p1:A),(p2:B) IN (w:A#B->bool)
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (p1:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [27]
+        !p1 p2.
+            p1,p2 IN w
+            ==> (?t. open_in top1 t /\ p1 IN t /\ t SUBSET IMAGE FST w) [26]
           by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:B"]),5,6;
-        !(x:A).
-            (x:A) IN
-            (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-            (w:A#B->bool)
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (x:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [28]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),5,27;
+        !x.
+            x IN IMAGE FST w
+            ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [27]
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),5,26;
       qed
-        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),5,28;
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),5,27;
     qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
-    !(u:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (u:A#B->bool)
-    ==> (?(u':A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u':A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u':A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u':A->bool) CROSS (v:B->bool) SUBSET (u:A#B->bool)))
-    ==> (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-    ((IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A) (u:A#B->bool)) [29]
+    !u.
+    (!x y.
+    x,y IN u
+    ==> (?u' v.
+            open_in top1 u' /\
+            open_in top2 v /\
+            x IN u' /\
+            y IN v /\
+            u' CROSS v SUBSET u))
+    ==> open_in top1 (IMAGE FST u) [28]
       by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "w:A#B->bool")),3;
   qed
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),29;
-  !(top1:(A)topology) (top2:(B)topology).
-      (open_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top2:(B)topology))
-      (SND:A#B->B) [30]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),28;
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology). open_map (prod_topology top1 top2,top2) SND)) [29]
   proof
     let top1 be (A)topology;
     let top2 be (B)topology;
-    !(w:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (w:A#B->bool)
-    ==> (?(u:A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u:A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u:A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-    ==> (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-    ((IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B) (w:A#B->bool)) [31]
+    !w.
+    (!x y.
+    x,y IN w
+    ==> (?u v.
+            open_in top1 u /\
+            open_in top2 v /\
+            x IN u /\
+            y IN v /\
+            u CROSS v SUBSET w))
+    ==> open_in top2 (IMAGE SND w) [30]
     proof
       let w be A#B->bool;
-      (!(x:A) (y:B).
-           (x:A),(y:B) IN (w:A#B->bool)
-           ==> (?(u:A->bool) (v:B->bool).
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top1:(A)topology)
-                    (u:A->bool) /\
-                    (open_in:(B)topology->(B->bool)->bool)
-                    (top2:(B)topology)
-                    (v:B->bool) /\
-                    (x:A) IN (u:A->bool) /\
-                    (y:B) IN (v:B->bool) /\
-                    (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-      ==> (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-          ((IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-          (w:A#B->bool)) [32]
+      (!x y.
+           x,y IN w
+           ==> (?u v.
+                    open_in top1 u /\
+                    open_in top2 v /\
+                    x IN u /\
+                    y IN v /\
+                    u CROSS v SUBSET w))
+      ==> open_in top2 (IMAGE SND w) [31]
       proof
-        assume !(x:A) (y:B).
-                   (x:A),(y:B) IN (w:A#B->bool)
-                   ==> (?(u:A->bool) (v:B->bool).
-                            (open_in:(A)topology->(A->bool)->bool)
-                            (top1:(A)topology)
-                            (u:A->bool) /\
-                            (open_in:(B)topology->(B->bool)->bool)
-                            (top2:(B)topology)
-                            (v:B->bool) /\
-                            (x:A) IN (u:A->bool) /\
-                            (y:B) IN (v:B->bool) /\
-                            (u:A->bool) CROSS (v:B->bool) SUBSET
-                            (w:A#B->bool)) [33];
-        !(x:A) (y:B).
-            (x:A),(y:B) IN (w:A#B->bool)
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (y:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [34]
+        assume !x y.
+                   x,y IN w
+                   ==> (?u v.
+                            open_in top1 u /\
+                            open_in top2 v /\
+                            x IN u /\
+                            y IN v /\
+                            u CROSS v SUBSET w) [32];
+        !x y.
+            x,y IN w
+            ==> (?t. open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [33]
         proof
           let x be A;
           let y be B;
-          (x:A),(y:B) IN (w:A#B->bool)
-          ==> (?(t:B->bool).
-                   (open_in:(B)topology->(B->bool)->bool)
-                   (top2:(B)topology)
-                   (t:B->bool) /\
-                   (y:B) IN (t:B->bool) /\
-                   (t:B->bool) SUBSET
-                   (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                   (w:A#B->bool)) [35]
+          x,y IN w
+          ==> (?t. open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [34]
           proof
-            assume (x:A),(y:B) IN (w:A#B->bool) [36];
-            !(u:A->bool) (v:B->bool).
-                (open_in:(A)topology->(A->bool)->bool)
-                (top1:(A)topology)
-                (u:A->bool) /\
-                (open_in:(B)topology->(B->bool)->bool)
-                (top2:(B)topology)
-                (v:B->bool) /\
-                (x:A) IN (u:A->bool) /\
-                (y:B) IN (v:B->bool) /\
-                (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-                ==> (?(t:B->bool).
-                         (open_in:(B)topology->(B->bool)->bool)
-                         (top2:(B)topology)
-                         (t:B->bool) /\
-                         (y:B) IN (t:B->bool) /\
-                         (t:B->bool) SUBSET
-                         (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                         (SND:A#B->B)
-                         (w:A#B->bool)) [37]
+            assume x,y IN w [35];
+            !u v.
+                open_in top1 u /\
+                open_in top2 v /\
+                x IN u /\
+                y IN v /\
+                u CROSS v SUBSET w
+                ==> (?t.
+                         open_in top2 t /\
+                         y IN t /\
+                         t SUBSET IMAGE SND w) [36]
             proof
               let u be A->bool;
               let v be B->bool;
-              (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-              ==> (y:B) IN (v:B->bool)
-              ==> (x:A) IN (u:A->bool)
-              ==> (open_in:(B)topology->(B->bool)->bool)
-                  (top2:(B)topology)
-                  (v:B->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top1:(A)topology)
-                  (u:A->bool)
-              ==> (?(t:B->bool).
-                       (open_in:(B)topology->(B->bool)->bool)
-                       (top2:(B)topology)
-                       (t:B->bool) /\
-                       (y:B) IN (t:B->bool) /\
-                       (t:B->bool) SUBSET
-                       (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                       (SND:A#B->B)
-                       (w:A#B->bool)) [38]
+              u CROSS v SUBSET w
+              ==> y IN v
+              ==> x IN u
+              ==> open_in top2 v
+              ==> open_in top1 u
+              ==> (?t.
+                       open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [37]
               proof
-                assume (u:A->bool) CROSS (v:B->bool) SUBSET
-                       (w:A#B->bool) [39];
-                assume (y:B) IN (v:B->bool) [40];
-                assume (x:A) IN (u:A->bool) [41];
-                assume (open_in:(B)topology->(B->bool)->bool)
-                       (top2:(B)topology)
-                       (v:B->bool) [42];
-                assume (open_in:(A)topology->(A->bool)->bool)
-                       (top1:(A)topology)
-                       (u:A->bool) [43];
-                (u:A->bool) = {} ==> (v:B->bool) SUBSET {} [44]
+                assume u CROSS v SUBSET w [38];
+                assume y IN v [39];
+                assume x IN u [40];
+                assume open_in top2 v [41];
+                assume open_in top1 u [42];
+                u = {} ==> v SUBSET {} [43]
                 proof
-                  assume (u:A->bool) = {} [45];
-                  (v:B->bool) SUBSET {} [46]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),36,43,42,41,40,39,45;
+                  assume u = {} [44];
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET_REFL]),36,43,42,41,40,39,45,46;
-                ~((u:A->bool) = {}) ==> (v:B->bool) SUBSET (v:B->bool) [47]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),35,42,41,40,39,38,44;
+                ~(u = {}) ==> v SUBSET v [45]
                 proof
-                  assume ~((u:A->bool) = {}) [48];
+                  assume ~(u = {}) [46];
                 qed
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),36,43,42,41,40,39,48;
-                (v:B->bool) SUBSET
-                (if (u:A->bool) = {} then {} else (v:B->bool)) [49]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),36,43,42,41,40,39,44,47;
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                ((u:A->bool) CROSS (v:B->bool)) [50]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),36,43,42,41,40,39,49;
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                ((u:A->bool) CROSS (v:B->bool)) /\
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                ((u:A->bool) CROSS (v:B->bool)) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                (w:A#B->bool) [51]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),36,43,42,41,40,39,50;
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                (w:A#B->bool) [52]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),35,42,41,40,39,38,46;
+                v SUBSET (if u = {} then {} else v) [47]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),35,42,41,40,39,38,43,45;
+                v SUBSET IMAGE SND (u CROSS v) [48]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),35,42,41,40,39,38,47;
+                v SUBSET IMAGE SND (u CROSS v) /\
+                IMAGE SND (u CROSS v) SUBSET IMAGE SND w [49]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),35,42,41,40,39,38,48;
+                v SUBSET IMAGE SND w [50]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS
-  (parse_term "IMAGE SND ((u:A->bool) CROSS (v:B->bool))")),36,43,42,41,40,39,51;
-                (open_in:(B)topology->(B->bool)->bool)
-                (top2:(B)topology)
-                (v:B->bool) /\
-                (y:B) IN (v:B->bool) /\
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                (w:A#B->bool) [53]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),36,43,42,41,40,39,52;
+  (parse_term "IMAGE SND ((u:A->bool) CROSS (v:B->bool))")),35,42,41,40,39,38,49;
+                open_in top2 v /\ y IN v /\ v SUBSET IMAGE SND w [51]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),35,42,41,40,39,38,50;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:B->bool")),36,43,42,41,40,39,53;
-            qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),36,38;
-            ((x:A),(y:B) IN (w:A#B->bool)
-             ==> (?(u:A->bool) (v:B->bool).
-                      (open_in:(A)topology->(A->bool)->bool)
-                      (top1:(A)topology)
-                      (u:A->bool) /\
-                      (open_in:(B)topology->(B->bool)->bool)
-                      (top2:(B)topology)
-                      (v:B->bool) /\
-                      (x:A) IN (u:A->bool) /\
-                      (y:B) IN (v:B->bool) /\
-                      (u:A->bool) CROSS (v:B->bool) SUBSET
-                      (w:A#B->bool)))
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (y:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [54]
-              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),36,37;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:B->bool")),35,42,41,40,39,38,51;
+            qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),35,37;
+            (x,y IN w
+             ==> (?u v.
+                      open_in top1 u /\
+                      open_in top2 v /\
+                      x IN u /\
+                      y IN v /\
+                      u CROSS v SUBSET w))
+            ==> (?t. open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [52]
+              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),35,36;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),33,36,54;
-        qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),33,35;
-        !(p1:A) (p2:B).
-            (p1:A),(p2:B) IN (w:A#B->bool)
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (p2:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [55]
-          by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:B"]),33,34;
-        !(x:B).
-            (x:B) IN
-            (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-            (w:A#B->bool)
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (x:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [56]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),33,55;
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),32,35,52;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),32,34;
+        !p1 p2.
+            p1,p2 IN w
+            ==> (?t. open_in top2 t /\ p2 IN t /\ t SUBSET IMAGE SND w) [53]
+          by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:B"]),32,33;
+        !x.
+            x IN IMAGE SND w
+            ==> (?t. open_in top2 t /\ x IN t /\ t SUBSET IMAGE SND w) [54]
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),32,53;
       qed
-        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),33,56;
-    qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),32;
-    !(u:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (u:A#B->bool)
-    ==> (?(u':A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u':A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u':A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u':A->bool) CROSS (v:B->bool) SUBSET (u:A#B->bool)))
-    ==> (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-    ((IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B) (u:A#B->bool)) [57]
-      by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "w:A#B->bool")),31;
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),32,54;
+    qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),31;
+    !u.
+    (!x y.
+    x,y IN u
+    ==> (?u' v.
+            open_in top1 u' /\
+            open_in top2 v /\
+            x IN u' /\
+            y IN v /\
+            u' CROSS v SUBSET u))
+    ==> open_in top2 (IMAGE SND u) [55]
+      by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "w:A#B->bool")),30;
   qed
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),57;
-  (!(top1:(A)topology) (top2:(B)topology).
-       (open_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top1:(A)topology))
-       (FST:A#B->A)) /\
-  (!(top1:(A)topology) (top2:(B)topology).
-       (open_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top2:(B)topology))
-       (SND:A#B->B)) [58]
-    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,30;
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),55;
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology). open_map (prod_topology top1 top2,top1) FST)) /\
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology). open_map (prod_topology top1 top2,top2) SND)) [56]
+    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,29;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!top1:A topology top2:B topology.\n      open_map (prod_topology top1 top2,top1) FST) /\\\n   (!top1:A topology top2:B topology.\n      open_map (prod_topology top1 top2,top2) SND)") (ACCEPT_TAC o CONJUNCT1)),58;
-|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3898:17:OPEN_MAP_SND:0" {miz|!(top1:(A)topology) (top2:(B)topology).
-    (open_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-    ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-     (top1:(A)topology)
-     (top2:(B)topology),
-     (top2:(B)topology))
-    (SND:A#B->B) [1]
+  "(!top1:A topology top2:B topology.\n      open_map (prod_topology top1 top2,top1) FST) /\\\n   (!top1:A topology top2:B topology.\n      open_map (prod_topology top1 top2,top2) SND)") (ACCEPT_TAC o CONJUNCT1)),56;
+|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:3898:17:OPEN_MAP_SND:0" {miz|(!(top1 :(A)topology).
+ (!(top2 :(B)topology). open_map (prod_topology top1 top2,top2) SND)) [1]
 proof
-  !(top2:(B)topology) (top1:(A)topology).
-      (open_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top1:(A)topology))
-      (FST:A#B->A) [2]
+  (!(top2 :(B)topology).
+   (!(top1 :(A)topology). open_map (prod_topology top1 top2,top1) FST)) [2]
   proof
     let top2 be (B)topology;
     let top1 be (A)topology;
-    !(w:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (w:A#B->bool)
-    ==> (?(u:A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u:A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u:A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-    ==> (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-    ((IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A) (w:A#B->bool)) [3]
+    !w.
+    (!x y.
+    x,y IN w
+    ==> (?u v.
+            open_in top1 u /\
+            open_in top2 v /\
+            x IN u /\
+            y IN v /\
+            u CROSS v SUBSET w))
+    ==> open_in top1 (IMAGE FST w) [3]
     proof
       let w be A#B->bool;
-      (!(x:A) (y:B).
-           (x:A),(y:B) IN (w:A#B->bool)
-           ==> (?(u:A->bool) (v:B->bool).
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top1:(A)topology)
-                    (u:A->bool) /\
-                    (open_in:(B)topology->(B->bool)->bool)
-                    (top2:(B)topology)
-                    (v:B->bool) /\
-                    (x:A) IN (u:A->bool) /\
-                    (y:B) IN (v:B->bool) /\
-                    (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-      ==> (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-          ((IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-          (w:A#B->bool)) [4]
+      (!x y.
+           x,y IN w
+           ==> (?u v.
+                    open_in top1 u /\
+                    open_in top2 v /\
+                    x IN u /\
+                    y IN v /\
+                    u CROSS v SUBSET w))
+      ==> open_in top1 (IMAGE FST w) [4]
       proof
-        assume !(x:A) (y:B).
-                   (x:A),(y:B) IN (w:A#B->bool)
-                   ==> (?(u:A->bool) (v:B->bool).
-                            (open_in:(A)topology->(A->bool)->bool)
-                            (top1:(A)topology)
-                            (u:A->bool) /\
-                            (open_in:(B)topology->(B->bool)->bool)
-                            (top2:(B)topology)
-                            (v:B->bool) /\
-                            (x:A) IN (u:A->bool) /\
-                            (y:B) IN (v:B->bool) /\
-                            (u:A->bool) CROSS (v:B->bool) SUBSET
-                            (w:A#B->bool)) [5];
-        !(y:B) (x:A).
-            (x:A),(y:B) IN (w:A#B->bool)
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (x:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [6]
+        assume !x y.
+                   x,y IN w
+                   ==> (?u v.
+                            open_in top1 u /\
+                            open_in top2 v /\
+                            x IN u /\
+                            y IN v /\
+                            u CROSS v SUBSET w) [5];
+        !y x.
+            x,y IN w
+            ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [6]
         proof
           let y be B;
           let x be A;
-          (x:A),(y:B) IN (w:A#B->bool)
-          ==> (?(t:A->bool).
-                   (open_in:(A)topology->(A->bool)->bool)
-                   (top1:(A)topology)
-                   (t:A->bool) /\
-                   (x:A) IN (t:A->bool) /\
-                   (t:A->bool) SUBSET
-                   (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                   (w:A#B->bool)) [7]
+          x,y IN w
+          ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [7]
           proof
-            assume (x:A),(y:B) IN (w:A#B->bool) [8];
-            !(u:A->bool) (v:B->bool).
-                (open_in:(A)topology->(A->bool)->bool)
-                (top1:(A)topology)
-                (u:A->bool) /\
-                (open_in:(B)topology->(B->bool)->bool)
-                (top2:(B)topology)
-                (v:B->bool) /\
-                (x:A) IN (u:A->bool) /\
-                (y:B) IN (v:B->bool) /\
-                (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-                ==> (?(t:A->bool).
-                         (open_in:(A)topology->(A->bool)->bool)
-                         (top1:(A)topology)
-                         (t:A->bool) /\
-                         (x:A) IN (t:A->bool) /\
-                         (t:A->bool) SUBSET
-                         (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                         (FST:A#B->A)
-                         (w:A#B->bool)) [9]
+            assume x,y IN w [8];
+            !u v.
+                open_in top1 u /\
+                open_in top2 v /\
+                x IN u /\
+                y IN v /\
+                u CROSS v SUBSET w
+                ==> (?t.
+                         open_in top1 t /\
+                         x IN t /\
+                         t SUBSET IMAGE FST w) [9]
             proof
               let u be A->bool;
               let v be B->bool;
-              (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-              ==> (y:B) IN (v:B->bool)
-              ==> (x:A) IN (u:A->bool)
-              ==> (open_in:(B)topology->(B->bool)->bool)
-                  (top2:(B)topology)
-                  (v:B->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top1:(A)topology)
-                  (u:A->bool)
-              ==> (?(t:A->bool).
-                       (open_in:(A)topology->(A->bool)->bool)
-                       (top1:(A)topology)
-                       (t:A->bool) /\
-                       (x:A) IN (t:A->bool) /\
-                       (t:A->bool) SUBSET
-                       (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                       (FST:A#B->A)
-                       (w:A#B->bool)) [10]
+              u CROSS v SUBSET w
+              ==> y IN v
+              ==> x IN u
+              ==> open_in top2 v
+              ==> open_in top1 u
+              ==> (?t.
+                       open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [10]
               proof
-                assume (u:A->bool) CROSS (v:B->bool) SUBSET
-                       (w:A#B->bool) [11];
-                assume (y:B) IN (v:B->bool) [12];
-                assume (x:A) IN (u:A->bool) [13];
-                assume (open_in:(B)topology->(B->bool)->bool)
-                       (top2:(B)topology)
-                       (v:B->bool) [14];
-                assume (open_in:(A)topology->(A->bool)->bool)
-                       (top1:(A)topology)
-                       (u:A->bool) [15];
-                (v:B->bool) = {} ==> (u:A->bool) SUBSET {} [16]
+                assume u CROSS v SUBSET w [11];
+                assume y IN v [12];
+                assume x IN u [13];
+                assume open_in top2 v [14];
+                assume open_in top1 u [15];
+                v = {} ==> u SUBSET {} [16]
                 proof
-                  assume (v:B->bool) = {} [17];
-                  (u:A->bool) SUBSET {} [18]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),8,15,14,13,12,11,17;
+                  assume v = {} [17];
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET_REFL]),8,15,14,13,12,11,17,18;
-                ~((v:B->bool) = {}) ==> (u:A->bool) SUBSET (u:A->bool) [19]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),8,15,14,13,12,11,17;
+                ~(v = {}) ==> u SUBSET u [18]
                 proof
-                  assume ~((v:B->bool) = {}) [20];
+                  assume ~(v = {}) [19];
                 qed
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),8,15,14,13,12,11,20;
-                (u:A->bool) SUBSET
-                (if (v:B->bool) = {} then {} else (u:A->bool)) [21]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,15,14,13,12,11,16,19;
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                ((u:A->bool) CROSS (v:B->bool)) [22]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),8,15,14,13,12,11,21;
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                ((u:A->bool) CROSS (v:B->bool)) /\
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                ((u:A->bool) CROSS (v:B->bool)) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                (w:A#B->bool) [23]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),8,15,14,13,12,11,22;
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                (w:A#B->bool) [24]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),8,15,14,13,12,11,19;
+                u SUBSET (if v = {} then {} else u) [20]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,15,14,13,12,11,16,18;
+                u SUBSET IMAGE FST (u CROSS v) [21]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),8,15,14,13,12,11,20;
+                u SUBSET IMAGE FST (u CROSS v) /\
+                IMAGE FST (u CROSS v) SUBSET IMAGE FST w [22]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),8,15,14,13,12,11,21;
+                u SUBSET IMAGE FST w [23]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS
-  (parse_term "IMAGE FST ((u:A->bool) CROSS (v:B->bool))")),8,15,14,13,12,11,23;
-                (open_in:(A)topology->(A->bool)->bool)
-                (top1:(A)topology)
-                (u:A->bool) /\
-                (x:A) IN (u:A->bool) /\
-                (u:A->bool) SUBSET
-                (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-                (w:A#B->bool) [25]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,15,14,13,12,11,24;
+  (parse_term "IMAGE FST ((u:A->bool) CROSS (v:B->bool))")),8,15,14,13,12,11,22;
+                open_in top1 u /\ x IN u /\ u SUBSET IMAGE FST w [24]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,15,14,13,12,11,23;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:A->bool")),8,15,14,13,12,11,25;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:A->bool")),8,15,14,13,12,11,24;
             qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),8,10;
-            ((x:A),(y:B) IN (w:A#B->bool)
-             ==> (?(u:A->bool) (v:B->bool).
-                      (open_in:(A)topology->(A->bool)->bool)
-                      (top1:(A)topology)
-                      (u:A->bool) /\
-                      (open_in:(B)topology->(B->bool)->bool)
-                      (top2:(B)topology)
-                      (v:B->bool) /\
-                      (x:A) IN (u:A->bool) /\
-                      (y:B) IN (v:B->bool) /\
-                      (u:A->bool) CROSS (v:B->bool) SUBSET
-                      (w:A#B->bool)))
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (x:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [26]
+            (x,y IN w
+             ==> (?u v.
+                      open_in top1 u /\
+                      open_in top2 v /\
+                      x IN u /\
+                      y IN v /\
+                      u CROSS v SUBSET w))
+            ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [25]
               by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),8,9;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),5,8,26;
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),5,8,25;
         qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),5,7;
-        !(p1:A) (p2:B).
-            (p1:A),(p2:B) IN (w:A#B->bool)
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (p1:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [27]
+        !p1 p2.
+            p1,p2 IN w
+            ==> (?t. open_in top1 t /\ p1 IN t /\ t SUBSET IMAGE FST w) [26]
           by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:B"]),5,6;
-        !(x:A).
-            (x:A) IN
-            (IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A)
-            (w:A#B->bool)
-            ==> (?(t:A->bool).
-                     (open_in:(A)topology->(A->bool)->bool)
-                     (top1:(A)topology)
-                     (t:A->bool) /\
-                     (x:A) IN (t:A->bool) /\
-                     (t:A->bool) SUBSET
-                     (IMAGE:(A#B->A)->(A#B->bool)->A->bool)
-                     (FST:A#B->A)
-                     (w:A#B->bool)) [28]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),5,27;
+        !x.
+            x IN IMAGE FST w
+            ==> (?t. open_in top1 t /\ x IN t /\ t SUBSET IMAGE FST w) [27]
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),5,26;
       qed
-        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),5,28;
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),5,27;
     qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
-    !(u:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (u:A#B->bool)
-    ==> (?(u':A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u':A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u':A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u':A->bool) CROSS (v:B->bool) SUBSET (u:A#B->bool)))
-    ==> (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-    ((IMAGE:(A#B->A)->(A#B->bool)->A->bool) (FST:A#B->A) (u:A#B->bool)) [29]
+    !u.
+    (!x y.
+    x,y IN u
+    ==> (?u' v.
+            open_in top1 u' /\
+            open_in top2 v /\
+            x IN u' /\
+            y IN v /\
+            u' CROSS v SUBSET u))
+    ==> open_in top1 (IMAGE FST u) [28]
       by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "w:A#B->bool")),3;
   qed
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),29;
-  !(top1:(A)topology) (top2:(B)topology).
-      (open_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-      ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-       (top1:(A)topology)
-       (top2:(B)topology),
-       (top2:(B)topology))
-      (SND:A#B->B) [30]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),28;
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology). open_map (prod_topology top1 top2,top2) SND)) [29]
   proof
     let top1 be (A)topology;
     let top2 be (B)topology;
-    !(w:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (w:A#B->bool)
-    ==> (?(u:A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u:A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u:A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-    ==> (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-    ((IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B) (w:A#B->bool)) [31]
+    !w.
+    (!x y.
+    x,y IN w
+    ==> (?u v.
+            open_in top1 u /\
+            open_in top2 v /\
+            x IN u /\
+            y IN v /\
+            u CROSS v SUBSET w))
+    ==> open_in top2 (IMAGE SND w) [30]
     proof
       let w be A#B->bool;
-      (!(x:A) (y:B).
-           (x:A),(y:B) IN (w:A#B->bool)
-           ==> (?(u:A->bool) (v:B->bool).
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top1:(A)topology)
-                    (u:A->bool) /\
-                    (open_in:(B)topology->(B->bool)->bool)
-                    (top2:(B)topology)
-                    (v:B->bool) /\
-                    (x:A) IN (u:A->bool) /\
-                    (y:B) IN (v:B->bool) /\
-                    (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)))
-      ==> (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-          ((IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-          (w:A#B->bool)) [32]
+      (!x y.
+           x,y IN w
+           ==> (?u v.
+                    open_in top1 u /\
+                    open_in top2 v /\
+                    x IN u /\
+                    y IN v /\
+                    u CROSS v SUBSET w))
+      ==> open_in top2 (IMAGE SND w) [31]
       proof
-        assume !(x:A) (y:B).
-                   (x:A),(y:B) IN (w:A#B->bool)
-                   ==> (?(u:A->bool) (v:B->bool).
-                            (open_in:(A)topology->(A->bool)->bool)
-                            (top1:(A)topology)
-                            (u:A->bool) /\
-                            (open_in:(B)topology->(B->bool)->bool)
-                            (top2:(B)topology)
-                            (v:B->bool) /\
-                            (x:A) IN (u:A->bool) /\
-                            (y:B) IN (v:B->bool) /\
-                            (u:A->bool) CROSS (v:B->bool) SUBSET
-                            (w:A#B->bool)) [33];
-        !(x:A) (y:B).
-            (x:A),(y:B) IN (w:A#B->bool)
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (y:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [34]
+        assume !x y.
+                   x,y IN w
+                   ==> (?u v.
+                            open_in top1 u /\
+                            open_in top2 v /\
+                            x IN u /\
+                            y IN v /\
+                            u CROSS v SUBSET w) [32];
+        !x y.
+            x,y IN w
+            ==> (?t. open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [33]
         proof
           let x be A;
           let y be B;
-          (x:A),(y:B) IN (w:A#B->bool)
-          ==> (?(t:B->bool).
-                   (open_in:(B)topology->(B->bool)->bool)
-                   (top2:(B)topology)
-                   (t:B->bool) /\
-                   (y:B) IN (t:B->bool) /\
-                   (t:B->bool) SUBSET
-                   (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                   (w:A#B->bool)) [35]
+          x,y IN w
+          ==> (?t. open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [34]
           proof
-            assume (x:A),(y:B) IN (w:A#B->bool) [36];
-            !(u:A->bool) (v:B->bool).
-                (open_in:(A)topology->(A->bool)->bool)
-                (top1:(A)topology)
-                (u:A->bool) /\
-                (open_in:(B)topology->(B->bool)->bool)
-                (top2:(B)topology)
-                (v:B->bool) /\
-                (x:A) IN (u:A->bool) /\
-                (y:B) IN (v:B->bool) /\
-                (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-                ==> (?(t:B->bool).
-                         (open_in:(B)topology->(B->bool)->bool)
-                         (top2:(B)topology)
-                         (t:B->bool) /\
-                         (y:B) IN (t:B->bool) /\
-                         (t:B->bool) SUBSET
-                         (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                         (SND:A#B->B)
-                         (w:A#B->bool)) [37]
+            assume x,y IN w [35];
+            !u v.
+                open_in top1 u /\
+                open_in top2 v /\
+                x IN u /\
+                y IN v /\
+                u CROSS v SUBSET w
+                ==> (?t.
+                         open_in top2 t /\
+                         y IN t /\
+                         t SUBSET IMAGE SND w) [36]
             proof
               let u be A->bool;
               let v be B->bool;
-              (u:A->bool) CROSS (v:B->bool) SUBSET (w:A#B->bool)
-              ==> (y:B) IN (v:B->bool)
-              ==> (x:A) IN (u:A->bool)
-              ==> (open_in:(B)topology->(B->bool)->bool)
-                  (top2:(B)topology)
-                  (v:B->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top1:(A)topology)
-                  (u:A->bool)
-              ==> (?(t:B->bool).
-                       (open_in:(B)topology->(B->bool)->bool)
-                       (top2:(B)topology)
-                       (t:B->bool) /\
-                       (y:B) IN (t:B->bool) /\
-                       (t:B->bool) SUBSET
-                       (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                       (SND:A#B->B)
-                       (w:A#B->bool)) [38]
+              u CROSS v SUBSET w
+              ==> y IN v
+              ==> x IN u
+              ==> open_in top2 v
+              ==> open_in top1 u
+              ==> (?t.
+                       open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [37]
               proof
-                assume (u:A->bool) CROSS (v:B->bool) SUBSET
-                       (w:A#B->bool) [39];
-                assume (y:B) IN (v:B->bool) [40];
-                assume (x:A) IN (u:A->bool) [41];
-                assume (open_in:(B)topology->(B->bool)->bool)
-                       (top2:(B)topology)
-                       (v:B->bool) [42];
-                assume (open_in:(A)topology->(A->bool)->bool)
-                       (top1:(A)topology)
-                       (u:A->bool) [43];
-                (u:A->bool) = {} ==> (v:B->bool) SUBSET {} [44]
+                assume u CROSS v SUBSET w [38];
+                assume y IN v [39];
+                assume x IN u [40];
+                assume open_in top2 v [41];
+                assume open_in top1 u [42];
+                u = {} ==> v SUBSET {} [43]
                 proof
-                  assume (u:A->bool) = {} [45];
-                  (v:B->bool) SUBSET {} [46]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),36,43,42,41,40,39,45;
+                  assume u = {} [44];
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET_REFL]),36,43,42,41,40,39,45,46;
-                ~((u:A->bool) = {}) ==> (v:B->bool) SUBSET (v:B->bool) [47]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),35,42,41,40,39,38,44;
+                ~(u = {}) ==> v SUBSET v [45]
                 proof
-                  assume ~((u:A->bool) = {}) [48];
+                  assume ~(u = {}) [46];
                 qed
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),36,43,42,41,40,39,48;
-                (v:B->bool) SUBSET
-                (if (u:A->bool) = {} then {} else (v:B->bool)) [49]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),36,43,42,41,40,39,44,47;
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                ((u:A->bool) CROSS (v:B->bool)) [50]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),36,43,42,41,40,39,49;
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                ((u:A->bool) CROSS (v:B->bool)) /\
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                ((u:A->bool) CROSS (v:B->bool)) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                (w:A#B->bool) [51]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),36,43,42,41,40,39,50;
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                (w:A#B->bool) [52]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),35,42,41,40,39,38,46;
+                v SUBSET (if u = {} then {} else v) [47]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),35,42,41,40,39,38,43,45;
+                v SUBSET IMAGE SND (u CROSS v) [48]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_FST_CROSS; IMAGE_SND_CROSS]),35,42,41,40,39,38,47;
+                v SUBSET IMAGE SND (u CROSS v) /\
+                IMAGE SND (u CROSS v) SUBSET IMAGE SND w [49]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMAGE_SUBSET]),35,42,41,40,39,38,48;
+                v SUBSET IMAGE SND w [50]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS
-  (parse_term "IMAGE SND ((u:A->bool) CROSS (v:B->bool))")),36,43,42,41,40,39,51;
-                (open_in:(B)topology->(B->bool)->bool)
-                (top2:(B)topology)
-                (v:B->bool) /\
-                (y:B) IN (v:B->bool) /\
-                (v:B->bool) SUBSET
-                (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-                (w:A#B->bool) [53]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),36,43,42,41,40,39,52;
+  (parse_term "IMAGE SND ((u:A->bool) CROSS (v:B->bool))")),35,42,41,40,39,38,49;
+                open_in top2 v /\ y IN v /\ v SUBSET IMAGE SND w [51]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),35,42,41,40,39,38,50;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:B->bool")),36,43,42,41,40,39,53;
-            qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),36,38;
-            ((x:A),(y:B) IN (w:A#B->bool)
-             ==> (?(u:A->bool) (v:B->bool).
-                      (open_in:(A)topology->(A->bool)->bool)
-                      (top1:(A)topology)
-                      (u:A->bool) /\
-                      (open_in:(B)topology->(B->bool)->bool)
-                      (top2:(B)topology)
-                      (v:B->bool) /\
-                      (x:A) IN (u:A->bool) /\
-                      (y:B) IN (v:B->bool) /\
-                      (u:A->bool) CROSS (v:B->bool) SUBSET
-                      (w:A#B->bool)))
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (y:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [54]
-              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),36,37;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:B->bool")),35,42,41,40,39,38,51;
+            qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),35,37;
+            (x,y IN w
+             ==> (?u v.
+                      open_in top1 u /\
+                      open_in top2 v /\
+                      x IN u /\
+                      y IN v /\
+                      u CROSS v SUBSET w))
+            ==> (?t. open_in top2 t /\ y IN t /\ t SUBSET IMAGE SND w) [52]
+              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),35,36;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),33,36,54;
-        qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),33,35;
-        !(p1:A) (p2:B).
-            (p1:A),(p2:B) IN (w:A#B->bool)
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (p2:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [55]
-          by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:B"]),33,34;
-        !(x:B).
-            (x:B) IN
-            (IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B)
-            (w:A#B->bool)
-            ==> (?(t:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     (top2:(B)topology)
-                     (t:B->bool) /\
-                     (x:B) IN (t:B->bool) /\
-                     (t:B->bool) SUBSET
-                     (IMAGE:(A#B->B)->(A#B->bool)->B->bool)
-                     (SND:A#B->B)
-                     (w:A#B->bool)) [56]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),33,55;
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:B"]))),32,35,52;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),32,34;
+        !p1 p2.
+            p1,p2 IN w
+            ==> (?t. open_in top2 t /\ p2 IN t /\ t SUBSET IMAGE SND w) [53]
+          by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:B"]),32,33;
+        !x.
+            x IN IMAGE SND w
+            ==> (?t. open_in top2 t /\ x IN t /\ t SUBSET IMAGE SND w) [54]
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; FORALL_PAIR_THM; IN_CROSS]),32,53;
       qed
-        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),33,56;
-    qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),32;
-    !(u:A#B->bool).
-    (!(x:A) (y:B).
-    (x:A),(y:B) IN (u:A#B->bool)
-    ==> (?(u':A->bool) (v:B->bool).
-            (open_in:(A)topology->(A->bool)->bool) (top1:(A)topology)
-            (u':A->bool) /\
-            (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-            (v:B->bool) /\
-            (x:A) IN (u':A->bool) /\
-            (y:B) IN (v:B->bool) /\
-            (u':A->bool) CROSS (v:B->bool) SUBSET (u:A#B->bool)))
-    ==> (open_in:(B)topology->(B->bool)->bool) (top2:(B)topology)
-    ((IMAGE:(A#B->B)->(A#B->bool)->B->bool) (SND:A#B->B) (u:A#B->bool)) [57]
-      by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "w:A#B->bool")),31;
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [OPEN_IN_SUBOPEN]),32,54;
+    qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),31;
+    !u.
+    (!x y.
+    x,y IN u
+    ==> (?u' v.
+            open_in top1 u' /\
+            open_in top2 v /\
+            x IN u' /\
+            y IN v /\
+            u' CROSS v SUBSET u))
+    ==> open_in top2 (IMAGE SND u) [55]
+      by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "w:A#B->bool")),30;
   qed
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),57;
-  (!(top1:(A)topology) (top2:(B)topology).
-       (open_map:(A#B)topology#(A)topology->(A#B->A)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top1:(A)topology))
-       (FST:A#B->A)) /\
-  (!(top1:(A)topology) (top2:(B)topology).
-       (open_map:(A#B)topology#(B)topology->(A#B->B)->bool)
-       ((prod_topology:(A)topology->(B)topology->(A#B)topology)
-        (top1:(A)topology)
-        (top2:(B)topology),
-        (top2:(B)topology))
-       (SND:A#B->B)) [58]
-    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,30;
-qed by ACCEPT_TAC,30;
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_map; OPEN_IN_PROD_TOPOLOGY_ALT]),55;
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology). open_map (prod_topology top1 top2,top1) FST)) /\
+  (!(top1 :(A)topology).
+   (!(top2 :(B)topology). open_map (prod_topology top1 top2,top2) SND)) [56]
+    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,29;
+qed by ACCEPT_TAC,29;
 |miz}));;
 
 let QUOTIENT_MAP_FST = Miz3_inline.prove
@@ -21510,573 +18390,239 @@ let PRODUCT_TOPOLOGY_SUBBASE_ALT = Miz3_inline.prove
            k IN t /\ open_in (tops k) u /\ u PSUBSET topspace (tops k)})
          relative_to topspace (product_topology t tops))`,
   ("@binding:Multivariate/metric.ml:4168:4:PRODUCT_TOPOLOGY_SUBBASE_ALT:0", {miz|parameter t be K->bool;
-!(tops:K->(A)topology).
-    (FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN (t:K->bool) /\
-                                                  (open_in:(A)topology->(A->bool)->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (k:K))
-                                                  (u:A->bool)} relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-     (t:K->bool)
-    (tops:K->(A)topology)) =
-    (FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN (t:K->bool) /\
-                                                  (open_in:(A)topology->(A->bool)->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (k:K))
-                                                  (u:A->bool) /\
-                                                  (u:A->bool) PSUBSET
-                                                  (topspace:(A)topology->A->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (k:K))} relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-     (t:K->bool)
-    (tops:K->(A)topology)) [1]
+(!(tops :K->(A)topology).
+ FINITE INTERSECTION_OF {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+ topspace (product_topology t tops) =
+ FINITE INTERSECTION_OF
+ {{x | x k IN u} | k IN t /\
+                   open_in (tops k) u /\
+                   u PSUBSET topspace (tops k)} relative_to
+ topspace (product_topology t tops)) [1]
 proof
   let tops be K->(A)topology;
-  !(s:(K->A)->bool).
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                     (t:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (k:K))
-                                                     (u:A->bool)} relative_to
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology)))
-      (s:(K->A)->bool) =
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                     (t:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (k:K))
-                                                     (u:A->bool) /\
-                                                     (u:A->bool) PSUBSET
-                                                     (topspace:(A)topology->A->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (k:K))} relative_to
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology)))
-      (s:(K->A)->bool) [2]
+  !s.
+      (FINITE INTERSECTION_OF
+       {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+       topspace (product_topology t tops))
+      s =
+      (FINITE INTERSECTION_OF
+       {{x | x k IN u} | k IN t /\
+                         open_in (tops k) u /\
+                         u PSUBSET topspace (tops k)} relative_to
+       topspace (product_topology t tops))
+      s [2]
   proof
     let s be (K->A)->bool;
-    !(w:((K->A)->bool)->bool).
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (w:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)
-    ==> (!(c:(K->A)->bool).
-       (c:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-       ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                (k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool) /\
-                (u:(K->A)->bool) =
-                {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology)) INTER
-                (u:(K->A)->bool) =
-                (c:(K->A)->bool)))
-    ==> (FINITE:(((K->A)->bool)->bool)->bool) (w:((K->A)->bool)->bool)
-    ==> (?(u:((K->A)->bool)->bool).
-       (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-       (!(c:(K->A)->bool).
-            (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-            ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                     (k:K) IN (t:K->bool) /\
-                     (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (k:K))
-                     (u':A->bool) /\
-                     (u':A->bool) PSUBSET
-                     (topspace:(A)topology->A->bool)
-                     ((tops:K->(A)topology) (k:K)) /\
-                     (u:(K->A)->bool) =
-                     {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                     (topspace:(K->A)topology->(K->A)->bool)
-                     ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                      (t:K->bool)
-                     (tops:K->(A)topology)) INTER
-                     (u:(K->A)->bool) =
-                     (c:(K->A)->bool))) /\
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology)) INTER
-       (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-       (u:((K->A)->bool)->bool) =
-       (s:(K->A)->bool)) [3]
+    !w.
+    topspace (product_topology t tops) INTER INTERS w = s
+    ==> (!c.
+       c IN w
+       ==> (?u k u'.
+                k IN t /\
+                open_in (tops k) u' /\
+                u = {x | x k IN u'} /\
+                topspace (product_topology t tops) INTER u = c))
+    ==> FINITE w
+    ==> (?u.
+       FINITE u /\
+       (!c.
+            c IN u
+            ==> (?u k u'.
+                     k IN t /\
+                     open_in (tops k) u' /\
+                     u' PSUBSET topspace (tops k) /\
+                     u = {x | x k IN u'} /\
+                     topspace (product_topology t tops) INTER u = c)) /\
+       topspace (product_topology t tops) INTER INTERS u = s) [3]
     proof
       let w be ((K->A)->bool)->bool;
-      assume (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)) INTER
-             (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-             (w:((K->A)->bool)->bool) =
-             (s:(K->A)->bool) [4];
-      assume !(c:(K->A)->bool).
-                 (c:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-                 ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                          (k:K) IN (t:K->bool) /\
-                          (open_in:(A)topology->(A->bool)->bool)
-                          ((tops:K->(A)topology) (k:K))
-                          (u':A->bool) /\
-                          (u:(K->A)->bool) =
-                          {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                          (topspace:(K->A)topology->(K->A)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology)) INTER
-                          (u:(K->A)->bool) =
-                          (c:(K->A)->bool)) [5];
-      assume (FINITE:(((K->A)->bool)->bool)->bool)
-             (w:((K->A)->bool)->bool) [6];
-      !(w':(K->A)->bool).
-          (w':(K->A)->bool) IN (w:((K->A)->bool)->bool) /\
-          ~((w':(K->A)->bool) =
-            (topspace:(K->A)topology->(K->A)->bool)
-            ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-             (t:K->bool)
-            (tops:K->(A)topology)))
-          ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                   (k:K) IN (t:K->bool) /\
-                   (open_in:(A)topology->(A->bool)->bool)
-                   ((tops:K->(A)topology) (k:K))
-                   (u':A->bool) /\
-                   (u':A->bool) PSUBSET
-                   (topspace:(A)topology->A->bool)
-                   ((tops:K->(A)topology) (k:K)) /\
-                   (u:(K->A)->bool) =
-                   {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                   (topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (t:K->bool)
-                   (tops:K->(A)topology)) INTER
-                   (u:(K->A)->bool) =
-                   (w':(K->A)->bool)) [7]
+      assume topspace (product_topology t tops) INTER INTERS w = s [4];
+      assume !c.
+                 c IN w
+                 ==> (?u k u'.
+                          k IN t /\
+                          open_in (tops k) u' /\
+                          u = {x | x k IN u'} /\
+                          topspace (product_topology t tops) INTER u =
+                          c) [5];
+      assume FINITE w [6];
+      !w'.
+          w' IN w /\ ~(w' = topspace (product_topology t tops))
+          ==> (?u k u'.
+                   k IN t /\
+                   open_in (tops k) u' /\
+                   u' PSUBSET topspace (tops k) /\
+                   u = {x | x k IN u'} /\
+                   topspace (product_topology t tops) INTER u = w') [7]
       proof
         let w be (K->A)->bool;
-        ~((w:(K->A)->bool) =
-          (topspace:(K->A)topology->(K->A)->bool)
-          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-           (t:K->bool)
-          (tops:K->(A)topology)))
-        ==> (w:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-        ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                 (k:K) IN (t:K->bool) /\
-                 (open_in:(A)topology->(A->bool)->bool)
-                 ((tops:K->(A)topology) (k:K))
-                 (u':A->bool) /\
-                 (u':A->bool) PSUBSET
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (k:K)) /\
-                 (u:(K->A)->bool) =
-                 {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                 (topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (u:(K->A)->bool) =
-                 (w:(K->A)->bool)) [8]
+        ~((w :(K->A)->bool) = topspace (product_topology t tops))
+        ==> (w :(K->A)->bool) IN (w :((K->A)->bool)->bool)
+        ==> (?u k u'.
+                 k IN t /\
+                 open_in (tops k) u' /\
+                 u' PSUBSET topspace (tops k) /\
+                 u = {x | x k IN u'} /\
+                 topspace (product_topology t tops) INTER u =
+                 (w :(K->A)->bool)) [8]
         proof
-          assume ~((w:(K->A)->bool) =
-                   (topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (t:K->bool)
-                   (tops:K->(A)topology))) [9];
-          assume (w:(K->A)->bool) IN (w:((K->A)->bool)->bool) [10];
-          !(k:K) (u':A->bool) (u:(K->A)->bool).
-              (k:K) IN (t:K->bool) /\
-              (open_in:(A)topology->(A->bool)->bool)
-              ((tops:K->(A)topology) (k:K))
-              (u':A->bool) /\
-              (u:(K->A)->bool) =
-              {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) INTER
-              (u:(K->A)->bool) =
-              (w:(K->A)->bool)
-              ==> (k:K) IN (t:K->bool) /\
-                  (open_in:(A)topology->(A->bool)->bool)
-                  ((tops:K->(A)topology) (k:K))
-                  (u':A->bool) /\
-                  (u':A->bool) PSUBSET
-                  (topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (k:K)) /\
-                  (u:(K->A)->bool) =
-                  {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                  (topspace:(K->A)topology->(K->A)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology)) INTER
-                  (u:(K->A)->bool) =
-                  (w:(K->A)->bool) [11]
+          assume ~((w :(K->A)->bool) =
+                   topspace (product_topology t tops)) [9];
+          assume (w :(K->A)->bool) IN (w :((K->A)->bool)->bool) [10];
+          !k u' u.
+              k IN t /\
+              open_in (tops k) u' /\
+              u = {x | x k IN u'} /\
+              topspace (product_topology t tops) INTER u =
+              (w :(K->A)->bool)
+              ==> k IN t /\
+                  open_in (tops k) u' /\
+                  u' PSUBSET topspace (tops k) /\
+                  u = {x | x k IN u'} /\
+                  topspace (product_topology t tops) INTER u =
+                  (w :(K->A)->bool) [11]
           proof
             let k be K;
             let u' be A->bool;
             let u be (K->A)->bool;
-            (u:(K->A)->bool) =
-            {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool)
-            ==> (k:K) IN (t:K->bool)
-            ==> (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology)) INTER
-                (u:(K->A)->bool) =
-                (w:(K->A)->bool)
-            ==> (k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool) /\
-                (u':A->bool) PSUBSET
-                (topspace:(A)topology->A->bool)
-                ((tops:K->(A)topology) (k:K)) /\
-                (u:(K->A)->bool) =
-                {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology)) INTER
-                (u:(K->A)->bool) =
-                (w:(K->A)->bool) [12]
+            u = {x | x k IN u'}
+            ==> open_in (tops k) u'
+            ==> k IN t
+            ==> topspace (product_topology t tops) INTER u =
+                (w :(K->A)->bool)
+            ==> k IN t /\
+                open_in (tops k) u' /\
+                u' PSUBSET topspace (tops k) /\
+                u = {x | x k IN u'} /\
+                topspace (product_topology t tops) INTER u =
+                (w :(K->A)->bool) [12]
             proof
-              assume (u:(K->A)->bool) =
-                     {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} [13];
-              assume (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (k:K))
-                     (u':A->bool) [14];
-              assume (k:K) IN (t:K->bool) [15];
-              (u:(K->A)->bool) =
-              {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  ((tops:K->(A)topology) (k:K))
-                  (u':A->bool)
-              ==> (k:K) IN (t:K->bool)
-              ==> ~((topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    (u:(K->A)->bool) =
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)))
-              ==> (topspace:(K->A)topology->(K->A)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology)) INTER
-                  (u:(K->A)->bool) IN
-                  (w:((K->A)->bool)->bool)
-              ==> (k:K) IN (t:K->bool) /\
-                  (open_in:(A)topology->(A->bool)->bool)
-                  ((tops:K->(A)topology) (k:K))
-                  (u':A->bool) /\
-                  (u':A->bool) PSUBSET
-                  (topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (k:K)) /\
-                  (u:(K->A)->bool) =
-                  {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                  (topspace:(K->A)topology->(K->A)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology)) INTER
-                  (u:(K->A)->bool) =
-                  (topspace:(K->A)topology->(K->A)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology)) INTER
-                  (u:(K->A)->bool) [16]
+              assume u = {x | x k IN u'} [13];
+              assume open_in (tops k) u' [14];
+              assume k IN t [15];
+              u = {x | x k IN u'}
+              ==> open_in (tops k) u'
+              ==> k IN t
+              ==> ~(topspace (product_topology t tops) INTER u =
+                    topspace (product_topology t tops))
+              ==> topspace (product_topology t tops) INTER u IN
+                  (w :((K->A)->bool)->bool)
+              ==> k IN t /\
+                  open_in (tops k) u' /\
+                  u' PSUBSET topspace (tops k) /\
+                  u = {x | x k IN u'} /\
+                  topspace (product_topology t tops) INTER u =
+                  topspace (product_topology t tops) INTER u [16]
               proof
-                assume (u:(K->A)->bool) =
-                       {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} [17];
-                assume (open_in:(A)topology->(A->bool)->bool)
-                       ((tops:K->(A)topology) (k:K))
-                       (u':A->bool) [18];
-                assume (k:K) IN (t:K->bool) [19];
-                assume ~((topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (u:(K->A)->bool) =
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology))) [20];
-                assume (topspace:(K->A)topology->(K->A)->bool)
-                       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                        (t:K->bool)
-                       (tops:K->(A)topology)) INTER
-                       (u:(K->A)->bool) IN
-                       (w:((K->A)->bool)->bool) [21];
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool)
-                ==> (k:K) IN (t:K->bool)
-                ==> ~((topspace:(K->A)topology->(K->A)->bool)
-                      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                       (t:K->bool)
-                      (tops:K->(A)topology)) INTER
-                      {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} =
-                      (topspace:(K->A)topology->(K->A)->bool)
-                      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                       (t:K->bool)
-                      (tops:K->(A)topology)))
-                ==> (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} IN
-                    (w:((K->A)->bool)->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    (u':A->bool) /\
-                    (u':A->bool) PSUBSET
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K)) /\
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} =
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} =
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} [22]
+                assume u = {x | x k IN u'} [17];
+                assume open_in (tops k) u' [18];
+                assume k IN t [19];
+                assume ~(topspace (product_topology t tops) INTER u =
+                         topspace (product_topology t tops)) [20];
+                assume topspace (product_topology t tops) INTER u IN
+                       (w :((K->A)->bool)->bool) [21];
+                open_in (tops k) u'
+                ==> k IN t
+                ==> ~(topspace (product_topology t tops) INTER
+                      {x | x k IN u'} =
+                      topspace (product_topology t tops))
+                ==> topspace (product_topology t tops) INTER
+                    {x | x k IN u'} IN
+                    (w :((K->A)->bool)->bool)
+                ==> open_in (tops k) u' /\
+                    u' PSUBSET topspace (tops k) /\
+                    {x | x k IN u'} = {x | x k IN u'} /\
+                    topspace (product_topology t tops) INTER
+                    {x | x k IN u'} =
+                    topspace (product_topology t tops) INTER
+                    {x | x k IN u'} [22]
                 proof
-                  assume (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (k:K))
-                         (u':A->bool) [23];
-                  assume (k:K) IN (t:K->bool) [24];
-                  assume ~((topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology)) INTER
-                           {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} =
-                           (topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology))) [25];
-                  assume (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} IN
-                         (w:((K->A)->bool)->bool) [26];
-                  (u':A->bool) SUBSET
-                  (topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (k:K)) [27]
+                  assume open_in (tops k) u' [23];
+                  assume k IN t [24];
+                  assume ~(topspace (product_topology t tops) INTER
+                           {x | x k IN u'} =
+                           topspace (product_topology t tops)) [25];
+                  assume topspace (product_topology t tops) INTER
+                         {x | x k IN u'} IN
+                         (w :((K->A)->bool)->bool) [26];
+                  u' SUBSET topspace (tops k) [27]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [OPEN_IN_SUBSET]),6,4,26,25,24,23;
-                  (open_in:(A)topology->(A->bool)->bool)
-                  ((tops:K->(A)topology) (k:K))
-                  ((topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (k:K)))
-                  ==> (k:K) IN (t:K->bool)
-                  ==> ~((topspace:(K->A)topology->(K->A)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology)) INTER
-                        {(x:K->A) | (x:K->A) (k:K) IN
-                                    (topspace:(A)topology->A->bool)
-                                    ((tops:K->(A)topology) (k:K))} =
-                        (topspace:(K->A)topology->(K->A)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology)))
-                  ==> (topspace:(K->A)topology->(K->A)->bool)
-                      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                       (t:K->bool)
-                      (tops:K->(A)topology)) INTER
-                      {(x:K->A) | (x:K->A) (k:K) IN
-                                  (topspace:(A)topology->A->bool)
-                                  ((tops:K->(A)topology) (k:K))} IN
-                      (w:((K->A)->bool)->bool)
-                  ==> (F:bool) [28]
+                  open_in (tops k) (topspace (tops k))
+                  ==> k IN t
+                  ==> ~(topspace (product_topology t tops) INTER
+                        {x | x k IN topspace (tops k)} =
+                        topspace (product_topology t tops))
+                  ==> topspace (product_topology t tops) INTER
+                      {x | x k IN topspace (tops k)} IN
+                      (w :((K->A)->bool)->bool)
+                  ==> F [28]
                   proof
-                    assume (open_in:(A)topology->(A->bool)->bool)
-                           ((tops:K->(A)topology) (k:K))
-                           ((topspace:(A)topology->A->bool)
-                           ((tops:K->(A)topology) (k:K))) [29];
-                    assume (k:K) IN (t:K->bool) [30];
-                    assume ~((topspace:(K->A)topology->(K->A)->bool)
-                             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                              (t:K->bool)
-                             (tops:K->(A)topology)) INTER
-                             {(x:K->A) | (x:K->A) (k:K) IN
-                                         (topspace:(A)topology->A->bool)
-                                         ((tops:K->(A)topology) (k:K))} =
-                             (topspace:(K->A)topology->(K->A)->bool)
-                             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                              (t:K->bool)
-                             (tops:K->(A)topology))) [31];
-                    assume (topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology)) INTER
-                           {(x:K->A) | (x:K->A) (k:K) IN
-                                       (topspace:(A)topology->A->bool)
-                                       ((tops:K->(A)topology) (k:K))} IN
-                           (w:((K->A)->bool)->bool) [32];
-                    (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    ((topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K)))
-                    ==> (k:K) IN (t:K->bool)
-                    ==> ~({(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                      (t:K->bool)
-                                      (x:K->A) /\
-                                      (!(k:K).
-                                           (k:K) IN (t:K->bool)
-                                           ==> (x:K->A) (k:K) IN
-                                               (topspace:(A)topology->A->bool)
-                                               ((tops:K->(A)topology)
-                                               (k:K)))} INTER
-                          {(x:K->A) | (x:K->A) (k:K) IN
-                                      (topspace:(A)topology->A->bool)
-                                      ((tops:K->(A)topology) (k:K))} =
-                          {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                      (t:K->bool)
-                                      (x:K->A) /\
-                                      (!(k:K).
-                                           (k:K) IN (t:K->bool)
-                                           ==> (x:K->A) (k:K) IN
-                                               (topspace:(A)topology->A->bool)
-                                               ((tops:K->(A)topology)
-                                               (k:K)))})
-                    ==> {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                    (t:K->bool)
-                                    (x:K->A) /\
-                                    (!(k:K).
-                                         (k:K) IN (t:K->bool)
-                                         ==> (x:K->A) (k:K) IN
-                                             (topspace:(A)topology->A->bool)
-                                             ((tops:K->(A)topology)
-                                             (k:K)))} INTER
-                        {(x:K->A) | (x:K->A) (k:K) IN
-                                    (topspace:(A)topology->A->bool)
-                                    ((tops:K->(A)topology) (k:K))} IN
-                        (w:((K->A)->bool)->bool)
-                    ==> {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                    (t:K->bool)
-                                    (x:K->A) /\
-                                    (!(k:K).
-                                         (k:K) IN (t:K->bool)
-                                         ==> (x:K->A) (k:K) IN
-                                             (topspace:(A)topology->A->bool)
-                                             ((tops:K->(A)topology)
-                                             (k:K)))} INTER
-                        (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                        (w:((K->A)->bool)->bool) =
-                        (s:(K->A)->bool)
-                    ==> (F:bool) [33]
+                    assume open_in (tops k) (topspace (tops k)) [29];
+                    assume k IN t [30];
+                    assume ~(topspace (product_topology t tops) INTER
+                             {x | x k IN topspace (tops k)} =
+                             topspace (product_topology t tops)) [31];
+                    assume topspace (product_topology t tops) INTER
+                           {x | x k IN topspace (tops k)} IN
+                           (w :((K->A)->bool)->bool) [32];
+                    open_in (tops k) (topspace (tops k))
+                    ==> k IN t
+                    ==> ~({x | EXTENSIONAL t x /\
+                               (!k.
+                                    k IN t ==> x k IN topspace (tops k))} INTER
+                          {x | x k IN topspace (tops k)} =
+                          {x | EXTENSIONAL t x /\
+                               (!k.
+                                    k IN t ==> x k IN topspace (tops k))})
+                    ==> {x | EXTENSIONAL t x /\
+                             (!k. k IN t ==> x k IN topspace (tops k))} INTER
+                        {x | x k IN topspace (tops k)} IN
+                        (w :((K->A)->bool)->bool)
+                    ==> {x | EXTENSIONAL t x /\
+                             (!k. k IN t ==> x k IN topspace (tops k))} INTER
+                        INTERS (w :((K->A)->bool)->bool) =
+                        s
+                    ==> F [33]
                     proof
-                      assume (open_in:(A)topology->(A->bool)->bool)
-                             ((tops:K->(A)topology) (k:K))
-                             ((topspace:(A)topology->A->bool)
-                             ((tops:K->(A)topology) (k:K))) [34];
-                      assume (k:K) IN (t:K->bool) [35];
-                      assume ~({(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                           (t:K->bool)
-                                           (x:K->A) /\
-                                           (!(k:K).
-                                                (k:K) IN (t:K->bool)
-                                                ==> (x:K->A) (k:K) IN
-                                                    (topspace:(A)topology->A->bool)
-                                                    ((tops:K->(A)topology)
-                                                    (k:K)))} INTER
-                               {(x:K->A) | (x:K->A) (k:K) IN
-                                           (topspace:(A)topology->A->bool)
-                                           ((tops:K->(A)topology)
-                                           (k:K))} =
-                               {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                           (t:K->bool)
-                                           (x:K->A) /\
-                                           (!(k:K).
-                                                (k:K) IN (t:K->bool)
-                                                ==> (x:K->A) (k:K) IN
-                                                    (topspace:(A)topology->A->bool)
-                                                    ((tops:K->(A)topology)
-                                                    (k:K)))}) [36];
-                      assume {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                         (t:K->bool)
-                                         (x:K->A) /\
-                                         (!(k:K).
-                                              (k:K) IN (t:K->bool)
-                                              ==> (x:K->A) (k:K) IN
-                                                  (topspace:(A)topology->A->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (k:K)))} INTER
-                             {(x:K->A) | (x:K->A) (k:K) IN
-                                         (topspace:(A)topology->A->bool)
-                                         ((tops:K->(A)topology) (k:K))} IN
-                             (w:((K->A)->bool)->bool) [37];
-                      assume {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                                         (t:K->bool)
-                                         (x:K->A) /\
-                                         (!(k:K).
-                                              (k:K) IN (t:K->bool)
-                                              ==> (x:K->A) (k:K) IN
-                                                  (topspace:(A)topology->A->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (k:K)))} INTER
-                             (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                             (w:((K->A)->bool)->bool) =
-                             (s:(K->A)->bool) [38];
+                      assume open_in (tops k) (topspace (tops k)) [34];
+                      assume k IN t [35];
+                      assume ~({x | EXTENSIONAL t x /\
+                                    (!k.
+                                         k IN t
+                                         ==> x k IN topspace (tops k))} INTER
+                               {x | x k IN topspace (tops k)} =
+                               {x | EXTENSIONAL t x /\
+                                    (!k.
+                                         k IN t
+                                         ==> x k IN topspace (tops k))}) [36];
+                      assume {x | EXTENSIONAL t x /\
+                                  (!k.
+                                       k IN t
+                                       ==> x k IN topspace (tops k))} INTER
+                             {x | x k IN topspace (tops k)} IN
+                             (w :((K->A)->bool)->bool) [37];
+                      assume {x | EXTENSIONAL t x /\
+                                  (!k.
+                                       k IN t
+                                       ==> x k IN topspace (tops k))} INTER
+                             INTERS (w :((K->A)->bool)->bool) =
+                             s [38];
                     qed
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,38,37,36,35,34;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [TOPSPACE_PRODUCT_TOPOLOGY_ALT])),6,4,32,31,30,29,33;
-                  ~((u':A->bool) =
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K))) [39]
+                  ~(u' = topspace (tops k)) [39]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),6,4,26,25,24,23,28;
-                  (u':A->bool) SUBSET
-                  (topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (k:K)) /\
-                  ~((u':A->bool) =
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K))) [40]
+                  u' SUBSET topspace (tops k) /\
+                  ~(u' = topspace (tops k)) [40]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,4,26,25,24,23,27,39;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PSUBSET]),6,4,26,25,24,23,40;
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool) /\
-                (u':A->bool) PSUBSET
-                (topspace:(A)topology->A->bool)
-                ((tops:K->(A)topology) (k:K)) /\
-                (u:(K->A)->bool) =
-                {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology)) INTER
-                (u:(K->A)->bool) =
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology)) INTER
-                (u:(K->A)->bool) [41]
+                open_in (tops k) u' /\
+                u' PSUBSET topspace (tops k) /\
+                u = {x | x k IN u'} /\
+                topspace (product_topology t tops) INTER u =
+                topspace (product_topology t tops) INTER u [41]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM SUBST_ALL_TAC),6,4,21,20,19,18,17,22;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (STRIP_TAC),6,4,21,20,19,18,17,19,41;
@@ -22084,671 +18630,284 @@ proof
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),6,4,10,9,15,14,13,16;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),6,4,10,9,12;
-          (?(u:(K->A)->bool) (k:K) (u':A->bool).
-               (k:K) IN (t:K->bool) /\
-               (open_in:(A)topology->(A->bool)->bool)
-               ((tops:K->(A)topology) (k:K))
-               (u':A->bool) /\
-               (u:(K->A)->bool) =
-               {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-               (topspace:(K->A)topology->(K->A)->bool)
-               ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                (t:K->bool)
-               (tops:K->(A)topology)) INTER
-               (u:(K->A)->bool) =
-               (w:(K->A)->bool))
-          ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                   (k:K) IN (t:K->bool) /\
-                   (open_in:(A)topology->(A->bool)->bool)
-                   ((tops:K->(A)topology) (k:K))
-                   (u':A->bool) /\
-                   (u':A->bool) PSUBSET
-                   (topspace:(A)topology->A->bool)
-                   ((tops:K->(A)topology) (k:K)) /\
-                   (u:(K->A)->bool) =
-                   {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                   (topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (t:K->bool)
-                   (tops:K->(A)topology)) INTER
-                   (u:(K->A)->bool) =
-                   (w:(K->A)->bool)) [42]
+          (?u k u'.
+               k IN t /\
+               open_in (tops k) u' /\
+               u = {x | x k IN u'} /\
+               topspace (product_topology t tops) INTER u =
+               (w :(K->A)->bool))
+          ==> (?u k u'.
+                   k IN t /\
+                   open_in (tops k) u' /\
+                   u' PSUBSET topspace (tops k) /\
+                   u = {x | x k IN u'} /\
+                   topspace (product_topology t tops) INTER u =
+                   (w :(K->A)->bool)) [42]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (then_ (MATCH_MP_TAC MONO_EXISTS) GEN_TAC)),6,4,10,9,11;
-          ((w:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-           ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                    (k:K) IN (t:K->bool) /\
-                    (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    (u':A->bool) /\
-                    (u:(K->A)->bool) =
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    (u:(K->A)->bool) =
-                    (w:(K->A)->bool)))
-          ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                   (k:K) IN (t:K->bool) /\
-                   (open_in:(A)topology->(A->bool)->bool)
-                   ((tops:K->(A)topology) (k:K))
-                   (u':A->bool) /\
-                   (u':A->bool) PSUBSET
-                   (topspace:(A)topology->A->bool)
-                   ((tops:K->(A)topology) (k:K)) /\
-                   (u:(K->A)->bool) =
-                   {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                   (topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (t:K->bool)
-                   (tops:K->(A)topology)) INTER
-                   (u:(K->A)->bool) =
-                   (w:(K->A)->bool)) [43]
+          ((w :(K->A)->bool) IN (w :((K->A)->bool)->bool)
+           ==> (?u k u'.
+                    k IN t /\
+                    open_in (tops k) u' /\
+                    u = {x | x k IN u'} /\
+                    topspace (product_topology t tops) INTER u =
+                    (w :(K->A)->bool)))
+          ==> (?u k u'.
+                   k IN t /\
+                   open_in (tops k) u' /\
+                   u' PSUBSET topspace (tops k) /\
+                   u = {x | x k IN u'} /\
+                   topspace (product_topology t tops) INTER u =
+                   (w :(K->A)->bool)) [43]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,4,10,9,42;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "w:(K->A)->bool")))),6,5,4,10,9,43;
       qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),6,5,4,8;
-      !(c:(K->A)->bool).
-          (c:(K->A)->bool) IN (w:((K->A)->bool)->bool) /\
-          ~((c:(K->A)->bool) =
-            (topspace:(K->A)topology->(K->A)->bool)
-            ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-             (t:K->bool)
-            (tops:K->(A)topology)))
-          ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                   (k:K) IN (t:K->bool) /\
-                   (open_in:(A)topology->(A->bool)->bool)
-                   ((tops:K->(A)topology) (k:K))
-                   (u':A->bool) /\
-                   (u':A->bool) PSUBSET
-                   (topspace:(A)topology->A->bool)
-                   ((tops:K->(A)topology) (k:K)) /\
-                   (u:(K->A)->bool) =
-                   {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                   (topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (t:K->bool)
-                   (tops:K->(A)topology)) INTER
-                   (u:(K->A)->bool) =
-                   (c:(K->A)->bool)) [44]
+      !c.
+          c IN w /\ ~(c = topspace (product_topology t tops))
+          ==> (?u k u'.
+                   k IN t /\
+                   open_in (tops k) u' /\
+                   u' PSUBSET topspace (tops k) /\
+                   u = {x | x k IN u'} /\
+                   topspace (product_topology t tops) INTER u = c) [44]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "w:(K->A)->bool")),6,5,4,7;
-      (!(c:(K->A)->bool).
-           (c:(K->A)->bool) IN (w:((K->A)->bool)->bool) /\
-           ~((c:(K->A)->bool) =
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)))
-           ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                    (k:K) IN (t:K->bool) /\
-                    (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    (u':A->bool) /\
-                    (u':A->bool) PSUBSET
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K)) /\
-                    (u:(K->A)->bool) =
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    (u:(K->A)->bool) =
-                    (c:(K->A)->bool))) /\
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology)) INSERT
-       (w:((K->A)->bool)->bool)) =
-      (s:(K->A)->bool) [45]
+      (!c.
+           c IN w /\ ~(c = topspace (product_topology t tops))
+           ==> (?u k u'.
+                    k IN t /\
+                    open_in (tops k) u' /\
+                    u' PSUBSET topspace (tops k) /\
+                    u = {x | x k IN u'} /\
+                    topspace (product_topology t tops) INTER u = c)) /\
+      INTERS (topspace (product_topology t tops) INSERT w) = s [45]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [INTERS_INSERT]),6,5,4,44;
-      (!(c:(K->A)->bool).
-           (c:(K->A)->bool) IN (w:((K->A)->bool)->bool) /\
-           ~((c:(K->A)->bool) =
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)))
-           ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                    (k:K) IN (t:K->bool) /\
-                    (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    (u':A->bool) /\
-                    (u':A->bool) PSUBSET
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K)) /\
-                    (u:(K->A)->bool) =
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    (u:(K->A)->bool) =
-                    (c:(K->A)->bool))) /\
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology)) INSERT
-       ((w:((K->A)->bool)->bool) DELETE
-        (topspace:(K->A)topology->(K->A)->bool)
-        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-         (t:K->bool)
-        (tops:K->(A)topology)))) =
-      (s:(K->A)->bool) [46]
+      (!c.
+           c IN w /\ ~(c = topspace (product_topology t tops))
+           ==> (?u k u'.
+                    k IN t /\
+                    open_in (tops k) u' /\
+                    u' PSUBSET topspace (tops k) /\
+                    u = {x | x k IN u'} /\
+                    topspace (product_topology t tops) INTER u = c)) /\
+      INTERS
+      (topspace (product_topology t tops) INSERT
+       (w DELETE topspace (product_topology t tops))) =
+      s [46]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SET_RULE (parse_term "x INSERT (s DELETE x) = x INSERT s")]),6,5,4,45;
-      (!(c:(K->A)->bool).
-           (c:(K->A)->bool) IN (w:((K->A)->bool)->bool) /\
-           ~((c:(K->A)->bool) =
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)))
-           ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                    (k:K) IN (t:K->bool) /\
-                    (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    (u':A->bool) /\
-                    (u':A->bool) PSUBSET
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K)) /\
-                    (u:(K->A)->bool) =
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    (u:(K->A)->bool) =
-                    (c:(K->A)->bool))) /\
-      (topspace:(K->A)topology->(K->A)->bool)
-      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       (t:K->bool)
-      (tops:K->(A)topology)) INTER
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((w:((K->A)->bool)->bool) DELETE
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology))) =
-      (s:(K->A)->bool) [47]
+      (!c.
+           c IN w /\ ~(c = topspace (product_topology t tops))
+           ==> (?u k u'.
+                    k IN t /\
+                    open_in (tops k) u' /\
+                    u' PSUBSET topspace (tops k) /\
+                    u = {x | x k IN u'} /\
+                    topspace (product_topology t tops) INTER u = c)) /\
+      topspace (product_topology t tops) INTER
+      INTERS (w DELETE topspace (product_topology t tops)) =
+      s [47]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM INTERS_INSERT]),6,5,4,46;
-      (FINITE:(((K->A)->bool)->bool)->bool)
-      ((w:((K->A)->bool)->bool) DELETE
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology))) /\
-      (!(c:(K->A)->bool).
-           (c:(K->A)->bool) IN
-           (w:((K->A)->bool)->bool) DELETE
-           (topspace:(K->A)topology->(K->A)->bool)
-           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-            (t:K->bool)
-           (tops:K->(A)topology))
-           ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                    (k:K) IN (t:K->bool) /\
-                    (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    (u':A->bool) /\
-                    (u':A->bool) PSUBSET
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K)) /\
-                    (u:(K->A)->bool) =
-                    {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                    (topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology)) INTER
-                    (u:(K->A)->bool) =
-                    (c:(K->A)->bool))) /\
-      (topspace:(K->A)topology->(K->A)->bool)
-      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       (t:K->bool)
-      (tops:K->(A)topology)) INTER
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((w:((K->A)->bool)->bool) DELETE
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology))) =
-      (s:(K->A)->bool) [48]
+      FINITE (w DELETE topspace (product_topology t tops)) /\
+      (!c.
+           c IN w DELETE topspace (product_topology t tops)
+           ==> (?u k u'.
+                    k IN t /\
+                    open_in (tops k) u' /\
+                    u' PSUBSET topspace (tops k) /\
+                    u = {x | x k IN u'} /\
+                    topspace (product_topology t tops) INTER u = c)) /\
+      topspace (product_topology t tops) INTER
+      INTERS (w DELETE topspace (product_topology t tops)) =
+      s [48]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_DELETE; IN_DELETE]),6,5,4,47;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC
   (parse_term "w DELETE topspace(product_topology t (tops:K->A topology))")),6,5,4,48;
-    (?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-    ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-             (k:K) IN (t:K->bool) /\
-             (open_in:(A)topology->(A->bool)->bool)
-             ((tops:K->(A)topology) (k:K))
-             (u':A->bool) /\
-             (u:(K->A)->bool) =
-             {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)) INTER
-             (u:(K->A)->bool) =
-             (c:(K->A)->bool))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool))
-    ==> (?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-        (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-        ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                 (k:K) IN (t:K->bool) /\
-                 (open_in:(A)topology->(A->bool)->bool)
-                 ((tops:K->(A)topology) (k:K))
-                 (u':A->bool) /\
-                 (u':A->bool) PSUBSET
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (k:K)) /\
-                 (u:(K->A)->bool) =
-                 {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                 (topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (u:(K->A)->bool) =
-                 (c:(K->A)->bool))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) [49]
+    (?u.
+    FINITE u /\
+    (!c.
+    c IN u
+    ==> (?u k u'.
+             k IN t /\
+             open_in (tops k) u' /\
+             u = {x | x k IN u'} /\
+             topspace (product_topology t tops) INTER u = c)) /\
+    topspace (product_topology t tops) INTER INTERS u = s)
+    ==> (?u.
+    FINITE u /\
+    (!c.
+        c IN u
+        ==> (?u k u'.
+                 k IN t /\
+                 open_in (tops k) u' /\
+                 u' PSUBSET topspace (tops k) /\
+                 u = {x | x k IN u'} /\
+                 topspace (product_topology t tops) INTER u = c)) /\
+    topspace (product_topology t tops) INTER INTERS u = s) [49]
       by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
   (X_CHOOSE_THEN (parse_term "w:((K->A)->bool)->bool") STRIP_ASSUME_TAC)),3;
-    (?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-    ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-             (k:K) IN (t:K->bool) /\
-             (open_in:(A)topology->(A->bool)->bool)
-             ((tops:K->(A)topology) (k:K))
-             (u':A->bool) /\
-             (u':A->bool) PSUBSET
-             (topspace:(A)topology->A->bool)
-             ((tops:K->(A)topology) (k:K)) /\
-             (u:(K->A)->bool) =
-             {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)) INTER
-             (u:(K->A)->bool) =
-             (c:(K->A)->bool))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool))
-    ==> (?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-        (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-        ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-                 (k:K) IN (t:K->bool) /\
-                 (open_in:(A)topology->(A->bool)->bool)
-                 ((tops:K->(A)topology) (k:K))
-                 (u':A->bool) /\
-                 (u:(K->A)->bool) =
-                 {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-                 (topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (u:(K->A)->bool) =
-                 (c:(K->A)->bool))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) [50] from MESON_TAC [];
-    (?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-    ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-             (k:K) IN (t:K->bool) /\
-             (open_in:(A)topology->(A->bool)->bool)
-             ((tops:K->(A)topology) (k:K))
-             (u':A->bool) /\
-             (u:(K->A)->bool) =
-             {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)) INTER
-             (u:(K->A)->bool) =
-             (c:(K->A)->bool))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    (?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-    ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-             (k:K) IN (t:K->bool) /\
-             (open_in:(A)topology->(A->bool)->bool)
-             ((tops:K->(A)topology) (k:K))
-             (u':A->bool) /\
-             (u':A->bool) PSUBSET
-             (topspace:(A)topology->A->bool)
-             ((tops:K->(A)topology) (k:K)) /\
-             (u:(K->A)->bool) =
-             {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)} /\
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)) INTER
-             (u:(K->A)->bool) =
-             (c:(K->A)->bool))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) [51] by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),49,50;
-    (?(u:((K->A)->bool)->bool) (u':(K->A)->bool).
-    ((INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (u':(K->A)->bool) /\
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-     (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-     ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-              (((k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool)) /\
-               (u:(K->A)->bool) =
-               {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) INTER
-              (u:(K->A)->bool) =
-              (c:(K->A)->bool)))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u':(K->A)->bool) =
-    (s:(K->A)->bool)) =
-    (?(u:((K->A)->bool)->bool) (u':(K->A)->bool).
-    ((INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (u':(K->A)->bool) /\
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-     (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-     ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-              (((k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool) /\
-                (u':A->bool) PSUBSET
-                (topspace:(A)topology->A->bool)
-                ((tops:K->(A)topology) (k:K))) /\
-               (u:(K->A)->bool) =
-               {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) INTER
-              (u:(K->A)->bool) =
-              (c:(K->A)->bool)))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u':(K->A)->bool) =
-    (s:(K->A)->bool)) [52]
+    (?u.
+    FINITE u /\
+    (!c.
+    c IN u
+    ==> (?u k u'.
+             k IN t /\
+             open_in (tops k) u' /\
+             u' PSUBSET topspace (tops k) /\
+             u = {x | x k IN u'} /\
+             topspace (product_topology t tops) INTER u = c)) /\
+    topspace (product_topology t tops) INTER INTERS u = s)
+    ==> (?u.
+    FINITE u /\
+    (!c.
+        c IN u
+        ==> (?u k u'.
+                 k IN t /\
+                 open_in (tops k) u' /\
+                 u = {x | x k IN u'} /\
+                 topspace (product_topology t tops) INTER u = c)) /\
+    topspace (product_topology t tops) INTER INTERS u = s) [50]
+      from MESON_TAC [];
+    (?u.
+    FINITE u /\
+    (!c.
+    c IN u
+    ==> (?u k u'.
+             k IN t /\
+             open_in (tops k) u' /\
+             u = {x | x k IN u'} /\
+             topspace (product_topology t tops) INTER u = c)) /\
+    topspace (product_topology t tops) INTER INTERS u = s) =
+    (?u.
+    FINITE u /\
+    (!c.
+    c IN u
+    ==> (?u k u'.
+             k IN t /\
+             open_in (tops k) u' /\
+             u' PSUBSET topspace (tops k) /\
+             u = {x | x k IN u'} /\
+             topspace (product_topology t tops) INTER u = c)) /\
+    topspace (product_topology t tops) INTER INTERS u = s) [51]
+      by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),49,50;
+    (?u u'.
+    (INTERS u = u' /\
+    FINITE u /\
+    (!c.
+     c IN u
+     ==> (?u k u'.
+              ((k IN t /\ open_in (tops k) u') /\ u = {x | x k IN u'}) /\
+              topspace (product_topology t tops) INTER u = c))) /\
+    topspace (product_topology t tops) INTER u' = s) =
+    (?u u'.
+    (INTERS u = u' /\
+    FINITE u /\
+    (!c.
+     c IN u
+     ==> (?u k u'.
+              ((k IN t /\
+                open_in (tops k) u' /\
+                u' PSUBSET topspace (tops k)) /\
+               u = {x | x k IN u'}) /\
+              topspace (product_topology t tops) INTER u = c))) /\
+    topspace (product_topology t tops) INTER u' = s) [52]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [UNWIND_THM1; GSYM CONJ_ASSOC]),51;
-    (?(u:((K->A)->bool)->bool) (u':(K->A)->bool).
-    ((FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-     (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-     ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-              (((k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool)) /\
-               (u:(K->A)->bool) =
-               {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) INTER
-              (u:(K->A)->bool) =
-              (c:(K->A)->bool))) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (u':(K->A)->bool)) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u':(K->A)->bool) =
-    (s:(K->A)->bool)) =
-    (?(u:((K->A)->bool)->bool) (u':(K->A)->bool).
-    ((FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-     (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-     ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-              (((k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool) /\
-                (u':A->bool) PSUBSET
-                (topspace:(A)topology->A->bool)
-                ((tops:K->(A)topology) (k:K))) /\
-               (u:(K->A)->bool) =
-               {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) INTER
-              (u:(K->A)->bool) =
-              (c:(K->A)->bool))) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u:((K->A)->bool)->bool) =
-    (u':(K->A)->bool)) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u':(K->A)->bool) =
-    (s:(K->A)->bool)) [53]
+    (?u u'.
+    (FINITE u /\
+    (!c.
+     c IN u
+     ==> (?u k u'.
+              ((k IN t /\ open_in (tops k) u') /\ u = {x | x k IN u'}) /\
+              topspace (product_topology t tops) INTER u = c)) /\
+    INTERS u = u') /\
+    topspace (product_topology t tops) INTER u' = s) =
+    (?u u'.
+    (FINITE u /\
+    (!c.
+     c IN u
+     ==> (?u k u'.
+              ((k IN t /\
+                open_in (tops k) u' /\
+                u' PSUBSET topspace (tops k)) /\
+               u = {x | x k IN u'}) /\
+              topspace (product_topology t tops) INTER u = c)) /\
+    INTERS u = u') /\
+    topspace (product_topology t tops) INTER u' = s) [53]
       by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p /\\ q /\\ r <=> r /\\ p /\\ q")]),52;
-    (?(u:(K->A)->bool) (u':((K->A)->bool)->bool).
-    ((FINITE:(((K->A)->bool)->bool)->bool) (u':((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-     (c:(K->A)->bool) IN (u':((K->A)->bool)->bool)
-     ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-              (((k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool)) /\
-               (u:(K->A)->bool) =
-               {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) INTER
-              (u:(K->A)->bool) =
-              (c:(K->A)->bool))) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u':((K->A)->bool)->bool) =
-    (u:(K->A)->bool)) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u:(K->A)->bool) =
-    (s:(K->A)->bool)) =
-    (?(u:(K->A)->bool) (u':((K->A)->bool)->bool).
-    ((FINITE:(((K->A)->bool)->bool)->bool) (u':((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-     (c:(K->A)->bool) IN (u':((K->A)->bool)->bool)
-     ==> (?(u:(K->A)->bool) (k:K) (u':A->bool).
-              (((k:K) IN (t:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (u':A->bool) /\
-                (u':A->bool) PSUBSET
-                (topspace:(A)topology->A->bool)
-                ((tops:K->(A)topology) (k:K))) /\
-               (u:(K->A)->bool) =
-               {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) INTER
-              (u:(K->A)->bool) =
-              (c:(K->A)->bool))) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) (u':((K->A)->bool)->bool) =
-    (u:(K->A)->bool)) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u:(K->A)->bool) =
-    (s:(K->A)->bool)) [54]
+    (?u u'.
+    (FINITE u' /\
+    (!c.
+     c IN u'
+     ==> (?u k u'.
+              ((k IN t /\ open_in (tops k) u') /\ u = {x | x k IN u'}) /\
+              topspace (product_topology t tops) INTER u = c)) /\
+    INTERS u' = u) /\
+    topspace (product_topology t tops) INTER u = s) =
+    (?u u'.
+    (FINITE u' /\
+    (!c.
+     c IN u'
+     ==> (?u k u'.
+              ((k IN t /\
+                open_in (tops k) u' /\
+                u' PSUBSET topspace (tops k)) /\
+               u = {x | x k IN u'}) /\
+              topspace (product_topology t tops) INTER u = c)) /\
+    INTERS u' = u) /\
+    topspace (product_topology t tops) INTER u = s) [54]
       by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SWAP_EXISTS_THM]),53;
-    (?(u:(K->A)->bool).
-    (?(u':((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u':((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-         (c:(K->A)->bool) IN (u':((K->A)->bool)->bool)
-         ==> (?(u:(K->A)->bool).
-                  (?(k:K) (u':A->bool).
-                       ((k:K) IN (t:K->bool) /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (k:K))
-                        (u':A->bool)) /\
-                       (u:(K->A)->bool) =
-                       {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-                  (topspace:(K->A)topology->(K->A)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology)) INTER
-                  (u:(K->A)->bool) =
-                  (c:(K->A)->bool))) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u':((K->A)->bool)->bool) =
-    (u:(K->A)->bool)) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u:(K->A)->bool) =
-    (s:(K->A)->bool)) =
-    (?(u:(K->A)->bool).
-    (?(u':((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u':((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-         (c:(K->A)->bool) IN (u':((K->A)->bool)->bool)
-         ==> (?(u:(K->A)->bool).
-                  (?(k:K) (u':A->bool).
-                       ((k:K) IN (t:K->bool) /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (k:K))
-                        (u':A->bool) /\
-                        (u':A->bool) PSUBSET
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (k:K))) /\
-                       (u:(K->A)->bool) =
-                       {(x:K->A) | (x:K->A) (k:K) IN (u':A->bool)}) /\
-                  (topspace:(K->A)topology->(K->A)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology)) INTER
-                  (u:(K->A)->bool) =
-                  (c:(K->A)->bool))) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u':((K->A)->bool)->bool) =
-    (u:(K->A)->bool)) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology)) INTER
-    (u:(K->A)->bool) =
-    (s:(K->A)->bool)) [55]
+    (?u.
+    (?u'.
+    FINITE u' /\
+    (!c.
+         c IN u'
+         ==> (?u.
+                  (?k u'.
+                       (k IN t /\ open_in (tops k) u') /\
+                       u = {x | x k IN u'}) /\
+                  topspace (product_topology t tops) INTER u = c)) /\
+    INTERS u' = u) /\
+    topspace (product_topology t tops) INTER u = s) =
+    (?u.
+    (?u'.
+    FINITE u' /\
+    (!c.
+         c IN u'
+         ==> (?u.
+                  (?k u'.
+                       (k IN t /\
+                        open_in (tops k) u' /\
+                        u' PSUBSET topspace (tops k)) /\
+                       u = {x | x k IN u'}) /\
+                  topspace (product_topology t tops) INTER u = c)) /\
+    INTERS u' = u) /\
+    topspace (product_topology t tops) INTER u = s) [55]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM]),54;
-    ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    ({{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN (t:K->bool) /\
-                                          (open_in:(A)topology->(A->bool)->bool)
-                                          ((tops:K->(A)topology) (k:K))
-                                          (u:A->bool)} relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology) (t:K->bool)
-    (tops:K->(A)topology))) relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology) (t:K->bool)
-    (tops:K->(A)topology)))
-    (s:(K->A)->bool) =
-    ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    ({{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN (t:K->bool) /\
-                                          (open_in:(A)topology->(A->bool)->bool)
-                                          ((tops:K->(A)topology) (k:K))
-                                          (u:A->bool) /\
-                                          (u:A->bool) PSUBSET
-                                          (topspace:(A)topology->A->bool)
-                                          ((tops:K->(A)topology) (k:K))} relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology) (t:K->bool)
-    (tops:K->(A)topology))) relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology) (t:K->bool)
-    (tops:K->(A)topology)))
-    (s:(K->A)->bool) [56]
+    (FINITE INTERSECTION_OF
+    ({{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+    topspace (product_topology t tops)) relative_to
+    topspace (product_topology t tops))
+    s =
+    (FINITE INTERSECTION_OF
+    ({{x | x k IN u} | k IN t /\
+              open_in (tops k) u /\
+              u PSUBSET topspace (tops k)} relative_to
+    topspace (product_topology t tops)) relative_to
+    topspace (product_topology t tops))
+    s [56]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INTERSECTION_OF; relative_to; IN_ELIM_THM]),55;
   qed
     by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [FINITE_INTERSECTION_OF_RELATIVE_TO]),56;
-  !(x:(K->A)->bool).
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                     (t:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (k:K))
-                                                     (u:A->bool)} relative_to
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology)))
-      (x:(K->A)->bool) =
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                     (t:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (k:K))
-                                                     (u:A->bool) /\
-                                                     (u:A->bool) PSUBSET
-                                                     (topspace:(A)topology->A->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (k:K))} relative_to
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (t:K->bool)
-       (tops:K->(A)topology)))
-      (x:(K->A)->bool) [57]
+  !x.
+      (FINITE INTERSECTION_OF
+       {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+       topspace (product_topology t tops))
+      x =
+      (FINITE INTERSECTION_OF
+       {{x | x k IN u} | k IN t /\
+                         open_in (tops k) u /\
+                         u PSUBSET topspace (tops k)} relative_to
+       topspace (product_topology t tops))
+      x [57]
     by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "s:(K->A)->bool")),2;
 qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [FUN_EQ_THM]),57;
 |miz}));;
@@ -22760,793 +18919,386 @@ let PRODUCT_TOPOLOGY_BASE_ALT = Miz3_inline.prove
         { cartesian_product k u | u |
           FINITE {i | i IN k /\ ~(u i = topspace(tops i))} /\
           !i. i IN k ==> open_in (tops i) (u i)}`,
-  ("@binding:Multivariate/metric.ml:4204:4:PRODUCT_TOPOLOGY_BASE_ALT:0", {miz|!(tops:K->(A)topology) (k:K->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN (k:K->bool) /\
-                                                  (open_in:(A)topology->(A->bool)->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (i:K))
-                                                  (u:A->bool)} relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-     (k:K->bool)
-    (tops:K->(A)topology)) =
-    {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-     (k:K->bool)
-     (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                       {(i:K) | (i:K) IN (k:K->bool) /\
-                                                ~((u:K->A->bool) (i:K) =
-                                                  (topspace:(A)topology->A->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (i:K)))} /\
-                                       (!(i:K).
-                                            (i:K) IN (k:K->bool)
-                                            ==> (open_in:(A)topology->(A->bool)->bool)
-                                                ((tops:K->(A)topology)
-                                                (i:K))
-                                                ((u:K->A->bool) (i:K)))} [1]
+  ("@binding:Multivariate/metric.ml:4204:4:PRODUCT_TOPOLOGY_BASE_ALT:0", {miz|(!(tops :K->(A)topology).
+ !k.
+     FINITE INTERSECTION_OF
+     {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+     topspace (product_topology k tops) =
+     {cartesian_product k u | u | FINITE
+                                  {i | i IN k /\
+                                       ~(u i = topspace (tops i))} /\
+                                  (!i.
+                                       i IN k
+                                       ==> open_in (tops i) (u i))}) [1]
 proof
   let tops be K->(A)topology;
   let k be K->bool;
-  (topspace:(K->A)topology->(K->A)->bool)
-  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-   (k:K->bool)
-  (tops:K->(A)topology)) =
-  (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool) (k:K->bool)
-  (\(i:K).
-       (topspace:(A)topology->A->bool) ((tops:K->(A)topology) (i:K))) [2]
+  topspace (product_topology k tops) =
+  cartesian_product k (\i. topspace (tops i)) [2]
     by REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY; o_DEF];
-  (FINITE:(K->bool)->bool) {} /\
-  (!(i:K).
-       (i:K) IN (k:K->bool)
-       ==> (open_in:(A)topology->(A->bool)->bool)
-           ((tops:K->(A)topology) (i:K))
-           ((topspace:(A)topology->A->bool)
-           ((tops:K->(A)topology) (i:K)))) /\
-  (topspace:(K->A)topology->(K->A)->bool)
-  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-   (k:K->bool)
-  (tops:K->(A)topology)) =
-  (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool) (k:K->bool)
-  (\(i:K).
-       (topspace:(A)topology->A->bool) ((tops:K->(A)topology) (i:K))) [3]
+  FINITE ({} :K->bool) /\
+  (!i. i IN k ==> open_in (tops i) (topspace (tops i))) /\
+  topspace (product_topology k tops) =
+  cartesian_product k (\i. topspace (tops i)) [3]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FINITE_EMPTY; OPEN_IN_TOPSPACE]),2;
-  (FINITE:(K->bool)->bool)
-  {(i:K) | (i:K) IN (k:K->bool) /\
-           ~((\(i:K).
-                  (topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (i:K)))
-             (i:K) =
-             (topspace:(A)topology->A->bool)
-             ((tops:K->(A)topology) (i:K)))} /\
-  (!(i:K).
-       (i:K) IN (k:K->bool)
-       ==> (open_in:(A)topology->(A->bool)->bool)
-           ((tops:K->(A)topology) (i:K))
-           ((\(i:K).
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))
-           (i:K))) /\
-  (topspace:(K->A)topology->(K->A)->bool)
-  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-   (k:K->bool)
-  (tops:K->(A)topology)) INTER
-  (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) {} =
-  (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool) (k:K->bool)
-  (\(i:K).
-       (topspace:(A)topology->A->bool) ((tops:K->(A)topology) (i:K))) [4]
+  FINITE
+  {i | i IN k /\ ~((\i. topspace (tops i)) i = topspace (tops i))} /\
+  (!i. i IN k ==> open_in (tops i) ((\i. topspace (tops i)) i)) /\
+  topspace (product_topology k tops) INTER INTERS {} =
+  cartesian_product k (\i. topspace (tops i)) [4]
     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EMPTY_GSPEC; INTERS_0; INTER_UNIV])),3;
-  ?(u:K->A->bool).
-      (FINITE:(K->bool)->bool)
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))} /\
-      (!(i:K).
-           (i:K) IN (k:K->bool)
-           ==> (open_in:(A)topology->(A->bool)->bool)
-               ((tops:K->(A)topology) (i:K))
-               ((u:K->A->bool) (i:K))) /\
-      (topspace:(K->A)topology->(K->A)->bool)
-      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       (k:K->bool)
-      (tops:K->(A)topology)) INTER
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) {} =
-      (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-      (k:K->bool)
-      (u:K->A->bool) [5]
+  ?u.
+      FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+      (!i. i IN k ==> open_in (tops i) (u i)) /\
+      topspace (product_topology k tops) INTER INTERS {} =
+      cartesian_product k u [5]
     by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "(\\i. topspace(tops i)):K->A->bool")),4;
-  (!(c:(K->A)->bool).
-       (c:(K->A)->bool) IN {}
-       ==> (?(i:K) (u:A->bool).
-                (i:K) IN (k:K->bool) /\
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (i:K))
-                (u:A->bool) /\
-                (c:(K->A)->bool) =
-                {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-  ==> (?(u:K->A->bool).
-           (FINITE:(K->bool)->bool)
-           {(i:K) | (i:K) IN (k:K->bool) /\
-                    ~((u:K->A->bool) (i:K) =
-                      (topspace:(A)topology->A->bool)
-                      ((tops:K->(A)topology) (i:K)))} /\
-           (!(i:K).
-                (i:K) IN (k:K->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (i:K))
-                    ((u:K->A->bool) (i:K))) /\
-           (topspace:(K->A)topology->(K->A)->bool)
-           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-            (k:K->bool)
-           (tops:K->(A)topology)) INTER
-           (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) {} =
-           (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-           (k:K->bool)
-           (u:K->A->bool)) [6]
+  (!c.
+       c IN {}
+       ==> (?i u. i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+  ==> (?u.
+           FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+           (!i. i IN k ==> open_in (tops i) (u i)) /\
+           topspace (product_topology k tops) INTER INTERS {} =
+           cartesian_product k u) [6]
     by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),5;
-  !(v:(K->A)->bool) (ovs:((K->A)->bool)->bool).
-      ((!(c:(K->A)->bool).
-            (c:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)
-            ==> (?(i:K) (u:A->bool).
-                     (i:K) IN (k:K->bool) /\
-                     (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (i:K))
-                     (u:A->bool) /\
-                     (c:(K->A)->bool) =
-                     {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-       ==> (?(u:K->A->bool).
-                (FINITE:(K->bool)->bool)
-                {(i:K) | (i:K) IN (k:K->bool) /\
-                         ~((u:K->A->bool) (i:K) =
-                           (topspace:(A)topology->A->bool)
-                           ((tops:K->(A)topology) (i:K)))} /\
-                (!(i:K).
-                     (i:K) IN (k:K->bool)
-                     ==> (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (i:K))
-                         ((u:K->A->bool) (i:K))) /\
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (k:K->bool)
-                (tops:K->(A)topology)) INTER
-                (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                (ovs:((K->A)->bool)->bool) =
-                (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                (k:K->bool)
-                (u:K->A->bool))) /\
-      ~((v:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)) /\
-      (FINITE:(((K->A)->bool)->bool)->bool) (ovs:((K->A)->bool)->bool)
-      ==> (!(c:(K->A)->bool).
-               (c:(K->A)->bool) IN
-               (v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)
-               ==> (?(i:K) (u:A->bool).
-                        (i:K) IN (k:K->bool) /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (i:K))
-                        (u:A->bool) /\
-                        (c:(K->A)->bool) =
-                        {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-      ==> (?(u:K->A->bool).
-               (FINITE:(K->bool)->bool)
-               {(i:K) | (i:K) IN (k:K->bool) /\
-                        ~((u:K->A->bool) (i:K) =
-                          (topspace:(A)topology->A->bool)
-                          ((tops:K->(A)topology) (i:K)))} /\
-               (!(i:K).
-                    (i:K) IN (k:K->bool)
-                    ==> (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (i:K))
-                        ((u:K->A->bool) (i:K))) /\
-               (topspace:(K->A)topology->(K->A)->bool)
-               ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                (k:K->bool)
-               (tops:K->(A)topology)) INTER
-               (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-               ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-               (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-               (k:K->bool)
-               (u:K->A->bool)) [7]
+  !v ovs.
+      ((!c.
+            c IN ovs
+            ==> (?i u.
+                     i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+       ==> (?u.
+                FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+                (!i. i IN k ==> open_in (tops i) (u i)) /\
+                topspace (product_topology k tops) INTER INTERS ovs =
+                cartesian_product k u)) /\
+      ~(v IN ovs) /\
+      FINITE ovs
+      ==> (!c.
+               c IN v INSERT ovs
+               ==> (?i u.
+                        i IN k /\
+                        open_in (tops i) u /\
+                        c = {x | x i IN u}))
+      ==> (?u.
+               FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+               (!i. i IN k ==> open_in (tops i) (u i)) /\
+               topspace (product_topology k tops) INTER
+               INTERS (v INSERT ovs) =
+               cartesian_product k u) [7]
   proof
     let v be (K->A)->bool;
     let ovs be ((K->A)->bool)->bool;
-    (FINITE:(((K->A)->bool)->bool)->bool) (ovs:((K->A)->bool)->bool)
-    ==> ~((v:(K->A)->bool) IN (ovs:((K->A)->bool)->bool))
-    ==> (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)
-    ==> (?(i:K) (u:A->bool).
-            (i:K) IN (k:K->bool) /\
-            (open_in:(A)topology->(A->bool)->bool)
-            ((tops:K->(A)topology) (i:K))
-            (u:A->bool) /\
-            (c:(K->A)->bool) =
-            {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-    ==> (?(i:K) (u:A->bool).
-    (i:K) IN (k:K->bool) /\
-    (open_in:(A)topology->(A->bool)->bool) ((tops:K->(A)topology) (i:K))
-    (u:A->bool) /\
-    (v:(K->A)->bool) = {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)})
-    ==> ((!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)
-    ==> (?(i:K) (u:A->bool).
-             (i:K) IN (k:K->bool) /\
-             (open_in:(A)topology->(A->bool)->bool)
-             ((tops:K->(A)topology) (i:K))
-             (u:A->bool) /\
-             (c:(K->A)->bool) =
-             {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-    ==> (?(u:K->A->bool).
-        (FINITE:(K->bool)->bool)
-        {(i:K) | (i:K) IN (k:K->bool) /\
-                 ~((u:K->A->bool) (i:K) =
-                   (topspace:(A)topology->A->bool)
-                   ((tops:K->(A)topology) (i:K)))} /\
-        (!(i:K).
-             (i:K) IN (k:K->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 ((tops:K->(A)topology) (i:K))
-                 ((u:K->A->bool) (i:K))) /\
-        (topspace:(K->A)topology->(K->A)->bool)
-        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-         (k:K->bool)
-        (tops:K->(A)topology)) INTER
-        (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-        (ovs:((K->A)->bool)->bool) =
-        (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-        (k:K->bool)
-        (u:K->A->bool)))
-    ==> (?(u:K->A->bool).
-    (FINITE:(K->bool)->bool)
-    {(i:K) | (i:K) IN (k:K->bool) /\
-            ~((u:K->A->bool) (i:K) =
-              (topspace:(A)topology->A->bool)
-              ((tops:K->(A)topology) (i:K)))} /\
-    (!(i:K).
-        (i:K) IN (k:K->bool)
-        ==> (open_in:(A)topology->(A->bool)->bool)
-            ((tops:K->(A)topology) (i:K))
-            ((u:K->A->bool) (i:K))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (k:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-    (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-    (k:K->bool)
-    (u:K->A->bool)) [8]
+    FINITE ovs
+    ==> ~(v IN ovs)
+    ==> (!c.
+    c IN ovs
+    ==> (?i u. i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+    ==> (?i u. i IN k /\ open_in (tops i) u /\ v = {x | x i IN u})
+    ==> ((!c.
+    c IN ovs
+    ==> (?i u. i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+    ==> (?u.
+        FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+        (!i. i IN k ==> open_in (tops i) (u i)) /\
+        topspace (product_topology k tops) INTER INTERS ovs =
+        cartesian_product k u))
+    ==> (?u.
+    FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+    (!i. i IN k ==> open_in (tops i) (u i)) /\
+    topspace (product_topology k tops) INTER INTERS (v INSERT ovs) =
+    cartesian_product k u) [8]
     proof
-      assume (FINITE:(((K->A)->bool)->bool)->bool)
-             (ovs:((K->A)->bool)->bool) [9];
-      assume ~((v:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)) [10];
-      assume !(c:(K->A)->bool).
-                 (c:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)
-                 ==> (?(i:K) (u:A->bool).
-                          (i:K) IN (k:K->bool) /\
-                          (open_in:(A)topology->(A->bool)->bool)
-                          ((tops:K->(A)topology) (i:K))
-                          (u:A->bool) /\
-                          (c:(K->A)->bool) =
-                          {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}) [11];
-      assume ?(i:K) (u:A->bool).
-                 (i:K) IN (k:K->bool) /\
-                 (open_in:(A)topology->(A->bool)->bool)
-                 ((tops:K->(A)topology) (i:K))
-                 (u:A->bool) /\
-                 (v:(K->A)->bool) =
-                 {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} [12];
-      !(u:K->A->bool).
-          (FINITE:(K->bool)->bool)
-          {(i:K) | (i:K) IN (k:K->bool) /\
-                   ~((u:K->A->bool) (i:K) =
-                     (topspace:(A)topology->A->bool)
-                     ((tops:K->(A)topology) (i:K)))} /\
-          (!(i:K).
-               (i:K) IN (k:K->bool)
-               ==> (open_in:(A)topology->(A->bool)->bool)
-                   ((tops:K->(A)topology) (i:K))
-                   ((u:K->A->bool) (i:K))) /\
-          (topspace:(K->A)topology->(K->A)->bool)
-          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-           (k:K->bool)
-          (tops:K->(A)topology)) INTER
-          (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-          (ovs:((K->A)->bool)->bool) =
-          (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-          (k:K->bool)
-          (u:K->A->bool)
-          ==> (?(u:K->A->bool).
-                   (FINITE:(K->bool)->bool)
-                   {(i:K) | (i:K) IN (k:K->bool) /\
-                            ~((u:K->A->bool) (i:K) =
-                              (topspace:(A)topology->A->bool)
-                              ((tops:K->(A)topology) (i:K)))} /\
-                   (!(i:K).
-                        (i:K) IN (k:K->bool)
-                        ==> (open_in:(A)topology->(A->bool)->bool)
-                            ((tops:K->(A)topology) (i:K))
-                            ((u:K->A->bool) (i:K))) /\
-                   (topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (k:K->bool)
-                   (tops:K->(A)topology)) INTER
-                   (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                   ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-                   (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                   (k:K->bool)
-                   (u:K->A->bool)) [13]
+      assume FINITE ovs [9];
+      assume ~(v IN ovs) [10];
+      assume !c.
+                 c IN ovs
+                 ==> (?i u.
+                          i IN k /\
+                          open_in (tops i) u /\
+                          c = {x | x i IN u}) [11];
+      assume ?i u. i IN k /\ open_in (tops i) u /\ v = {x | x i IN u} [12];
+      !u.
+          FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+          (!i. i IN k ==> open_in (tops i) (u i)) /\
+          topspace (product_topology k tops) INTER INTERS ovs =
+          cartesian_product k u
+          ==> (?u.
+                   FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+                   (!i. i IN k ==> open_in (tops i) (u i)) /\
+                   topspace (product_topology k tops) INTER
+                   INTERS (v INSERT ovs) =
+                   cartesian_product k u) [13]
       proof
         let u be K->A->bool;
-        (topspace:(K->A)topology->(K->A)->bool)
-        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-         (k:K->bool)
-        (tops:K->(A)topology)) INTER
-        (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-        (ovs:((K->A)->bool)->bool) =
-        (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-        (k:K->bool)
-        (u:K->A->bool)
-        ==> (!(i:K).
-                 (i:K) IN (k:K->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (i:K))
-                     ((u:K->A->bool) (i:K)))
-        ==> (FINITE:(K->bool)->bool)
-            {(i:K) | (i:K) IN (k:K->bool) /\
-                     ~((u:K->A->bool) (i:K) =
-                       (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (i:K)))}
-        ==> (?(u:K->A->bool).
-                 (FINITE:(K->bool)->bool)
-                 {(i:K) | (i:K) IN (k:K->bool) /\
-                          ~((u:K->A->bool) (i:K) =
-                            (topspace:(A)topology->A->bool)
-                            ((tops:K->(A)topology) (i:K)))} /\
-                 (!(i:K).
-                      (i:K) IN (k:K->bool)
-                      ==> (open_in:(A)topology->(A->bool)->bool)
-                          ((tops:K->(A)topology) (i:K))
-                          ((u:K->A->bool) (i:K))) /\
-                 (topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (k:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-                 (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                 (k:K->bool)
-                 (u:K->A->bool)) [14]
+        topspace (product_topology k tops) INTER INTERS ovs =
+        cartesian_product k u
+        ==> (!i. i IN k ==> open_in (tops i) (u i))
+        ==> FINITE {i | i IN k /\ ~(u i = topspace (tops i))}
+        ==> (?u.
+                 FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+                 (!i. i IN k ==> open_in (tops i) (u i)) /\
+                 topspace (product_topology k tops) INTER
+                 INTERS (v INSERT ovs) =
+                 cartesian_product k u) [14]
         proof
-          assume (topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (k:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (ovs:((K->A)->bool)->bool) =
-                 (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                 (k:K->bool)
-                 (u:K->A->bool) [15];
-          assume !(i:K).
-                     (i:K) IN (k:K->bool)
-                     ==> (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (i:K))
-                         ((u:K->A->bool) (i:K)) [16];
-          assume (FINITE:(K->bool)->bool)
-                 {(i:K) | (i:K) IN (k:K->bool) /\
-                          ~((u:K->A->bool) (i:K) =
-                            (topspace:(A)topology->A->bool)
-                            ((tops:K->(A)topology) (i:K)))} [17];
-          !(v':A->bool) (i:K).
-              {(x:K->A) | (x:K->A) (i:K) IN (v':A->bool)} =
-              (v:(K->A)->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  ((tops:K->(A)topology) (i:K))
-                  (v':A->bool)
-              ==> (i:K) IN (k:K->bool)
-              ==> (?(u:K->A->bool).
-                       (FINITE:(K->bool)->bool)
-                       {(i:K) | (i:K) IN (k:K->bool) /\
-                                ~((u:K->A->bool) (i:K) =
-                                  (topspace:(A)topology->A->bool)
-                                  ((tops:K->(A)topology) (i:K)))} /\
-                       (!(i:K).
-                            (i:K) IN (k:K->bool)
-                            ==> (open_in:(A)topology->(A->bool)->bool)
-                                ((tops:K->(A)topology) (i:K))
-                                ((u:K->A->bool) (i:K))) /\
-                       (topspace:(K->A)topology->(K->A)->bool)
-                       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                        (k:K->bool)
-                       (tops:K->(A)topology)) INTER
-                       (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                       ((v:(K->A)->bool) INSERT
-                        (ovs:((K->A)->bool)->bool)) =
-                       (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                       (k:K->bool)
-                       (u:K->A->bool)) [18]
+          assume topspace (product_topology k tops) INTER INTERS ovs =
+                 cartesian_product k u [15];
+          assume !i. i IN k ==> open_in (tops i) (u i) [16];
+          assume FINITE {i | i IN k /\ ~(u i = topspace (tops i))} [17];
+          !v' i.
+              {x | x i IN v'} = v
+              ==> open_in (tops i) v'
+              ==> i IN k
+              ==> (?u.
+                       FINITE
+                       {i | i IN k /\ ~(u i = topspace (tops i))} /\
+                       (!i. i IN k ==> open_in (tops i) (u i)) /\
+                       topspace (product_topology k tops) INTER
+                       INTERS (v INSERT ovs) =
+                       cartesian_product k u) [18]
           proof
             let v be A->bool;
             let i be K;
-            assume {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} =
-                   (v:(K->A)->bool) [19];
-            assume (open_in:(A)topology->(A->bool)->bool)
-                   ((tops:K->(A)topology) (i:K))
-                   (v:A->bool) [20];
-            assume (i:K) IN (k:K->bool) [21];
-            {(i':K) | (i':K) IN (k:K->bool) /\
-                      ~((u:K->A->bool) (i':K) INTER
-                        (if (i':K) = (i:K)
-                         then (v:A->bool)
-                         else (topspace:(A)topology->A->bool)
-                              ((tops:K->(A)topology) (i':K))) =
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (i':K)))} SUBSET
-            (i:K) INSERT
-            {(i:K) | (i:K) IN (k:K->bool) /\
-                     ~((u:K->A->bool) (i:K) =
-                       (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (i:K)))} [22]
+            assume {x | x i IN (v :A->bool)} = (v :(K->A)->bool) [19];
+            assume open_in (tops i) (v :A->bool) [20];
+            assume i IN k [21];
+            {i' | i' IN k /\
+                  ~(u i' INTER
+                    (if i' = i
+                     then (v :A->bool)
+                     else topspace (tops i')) =
+                    topspace (tops i'))} SUBSET
+            i INSERT {i | i IN k /\ ~(u i = topspace (tops i))} [22]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),11,10,9,17,16,15,21,20,19;
-            (FINITE:(K->bool)->bool)
-            ((i:K) INSERT
-             {(i:K) | (i:K) IN (k:K->bool) /\
-                      ~((u:K->A->bool) (i:K) =
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (i:K)))}) /\
-            {(i':K) | (i':K) IN (k:K->bool) /\
-                      ~((u:K->A->bool) (i':K) INTER
-                        (if (i':K) = (i:K)
-                         then (v:A->bool)
-                         else (topspace:(A)topology->A->bool)
-                              ((tops:K->(A)topology) (i':K))) =
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (i':K)))} SUBSET
-            (i:K) INSERT
-            {(i:K) | (i:K) IN (k:K->bool) /\
-                     ~((u:K->A->bool) (i:K) =
-                       (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (i:K)))} [23]
+            FINITE
+            (i INSERT {i | i IN k /\ ~(u i = topspace (tops i))}) /\
+            {i' | i' IN k /\
+                  ~(u i' INTER
+                    (if i' = i
+                     then (v :A->bool)
+                     else topspace (tops i')) =
+                    topspace (tops i'))} SUBSET
+            i INSERT {i | i IN k /\ ~(u i = topspace (tops i))} [23]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_INSERT]),11,10,9,17,16,15,21,20,19,22;
-            ?(t:K->bool).
-                (FINITE:(K->bool)->bool) (t:K->bool) /\
-                {(i':K) | (i':K) IN (k:K->bool) /\
-                          ~((u:K->A->bool) (i':K) INTER
-                            (if (i':K) = (i:K)
-                             then (v:A->bool)
-                             else (topspace:(A)topology->A->bool)
-                                  ((tops:K->(A)topology) (i':K))) =
-                            (topspace:(A)topology->A->bool)
-                            ((tops:K->(A)topology) (i':K)))} SUBSET
-                (t:K->bool) [24]
+            ?t.
+                FINITE t /\
+                {i' | i' IN k /\
+                      ~(u i' INTER
+                        (if i' = i
+                         then (v :A->bool)
+                         else topspace (tops i')) =
+                        topspace (tops i'))} SUBSET
+                t [24]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
   (parse_term
      "i INSERT {i | i IN k /\\ ~((u:K->A->bool) i = topspace (tops i))}")),11,10,9,17,16,15,21,20,19,23;
-            (FINITE:(K->bool)->bool)
-            {(i':K) | (i':K) IN (k:K->bool) /\
-                      ~((u:K->A->bool) (i':K) INTER
-                        (if (i':K) = (i:K)
-                         then (v:A->bool)
-                         else (topspace:(A)topology->A->bool)
-                              ((tops:K->(A)topology) (i':K))) =
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (i':K)))} [25]
+            FINITE
+            {i' | i' IN k /\
+                  ~(u i' INTER
+                    (if i' = i
+                     then (v :A->bool)
+                     else topspace (tops i')) =
+                    topspace (tops i'))} [25]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),11,10,9,17,16,15,21,20,19,24;
-            !(i':K).
-                (i':K) IN (k:K->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (i':K))
-                    ((u:K->A->bool) (i':K) INTER
-                     (if (i':K) = (i:K)
-                      then (v:A->bool)
-                      else (topspace:(A)topology->A->bool)
-                           ((tops:K->(A)topology) (i':K)))) [26]
+            !i'.
+                i' IN k
+                ==> open_in (tops i')
+                    (u i' INTER
+                     (if i' = i
+                      then (v :A->bool)
+                      else topspace (tops i'))) [26]
             proof
               let i' be K;
-              assume (i':K) IN (k:K->bool) [27];
-              (i':K) = (i:K)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  ((tops:K->(A)topology) (i':K))
-                  ((u:K->A->bool) (i':K) INTER (v:A->bool)) [28]
+              assume i' IN k [27];
+              i' = i ==> open_in (tops i') (u i' INTER (v :A->bool)) [28]
               proof
-                assume (i':K) = (i:K) [29];
+                assume i' = i [29];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [OPEN_IN_INTER; OPEN_IN_TOPSPACE]),11,10,9,17,16,15,21,20,19,27,29;
-              ~((i':K) = (i:K))
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  ((tops:K->(A)topology) (i':K))
-                  ((u:K->A->bool) (i':K) INTER
-                   (topspace:(A)topology->A->bool)
-                   ((tops:K->(A)topology) (i':K))) [30]
+              ~(i' = i)
+              ==> open_in (tops i') (u i' INTER topspace (tops i')) [30]
               proof
-                assume ~((i':K) = (i:K)) [31];
+                assume ~(i' = i) [31];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [OPEN_IN_INTER; OPEN_IN_TOPSPACE]),11,10,9,17,16,15,21,20,19,27,31;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),11,10,9,17,16,15,21,20,19,27,28,30;
-            !(f:K->A).
-                (((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                  (f:K->A) /\
-                  (!(i:K).
-                       (i:K) IN (k:K->bool)
-                       ==> (f:K->A) (i:K) IN (u:K->A->bool) (i:K))) /\
-                 (f:K->A) (i:K) IN (v:A->bool)) =
-                (((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                  (f:K->A) /\
-                  (!(i:K).
-                       (i:K) IN (k:K->bool)
-                       ==> (f:K->A) (i:K) IN (u:K->A->bool) (i:K))) /\
-                 (EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                 (f:K->A) /\
-                 (!(i':K).
-                      (i':K) IN (k:K->bool)
-                      ==> (f:K->A) (i':K) IN
-                          (if (i':K) = (i:K)
-                           then (v:A->bool)
-                           else (topspace:(A)topology->A->bool)
-                                ((tops:K->(A)topology) (i':K))))) [32]
+            !f.
+                ((EXTENSIONAL k f /\ (!i. i IN k ==> f i IN u i)) /\
+                 f i IN (v :A->bool)) =
+                ((EXTENSIONAL k f /\ (!i. i IN k ==> f i IN u i)) /\
+                 EXTENSIONAL k f /\
+                 (!i'.
+                      i' IN k
+                      ==> f i' IN
+                          (if i' = i
+                           then (v :A->bool)
+                           else topspace (tops i')))) [32]
             proof
               let f be K->A;
-              (!(i:K).
-                   (i:K) IN (k:K->bool)
-                   ==> (f:K->A) (i:K) IN (u:K->A->bool) (i:K))
-              ==> (EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                  (f:K->A)
-              ==> ((f:K->A) (i:K) IN (v:A->bool)) =
-                  ((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                   (f:K->A) /\
-                   (!(i':K).
-                        (i':K) IN (k:K->bool)
-                        ==> (f:K->A) (i':K) IN
-                            (if (i':K) = (i:K)
-                             then (v:A->bool)
-                             else (topspace:(A)topology->A->bool)
-                                  ((tops:K->(A)topology) (i':K))))) [33]
+              (!i. i IN k ==> f i IN u i)
+              ==> EXTENSIONAL k f
+              ==> (f i IN (v :A->bool)) =
+                  (EXTENSIONAL k f /\
+                   (!i'.
+                        i' IN k
+                        ==> f i' IN
+                            (if i' = i
+                             then (v :A->bool)
+                             else topspace (tops i')))) [33]
               proof
-                assume !(i:K).
-                           (i:K) IN (k:K->bool)
-                           ==> (f:K->A) (i:K) IN (u:K->A->bool) (i:K) [34];
-                assume (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                       (k:K->bool)
-                       (f:K->A) [35];
-                (f:K->A) (i:K) IN (v:A->bool)
-                ==> (!(i':K).
-                         (i':K) IN (k:K->bool)
-                         ==> (f:K->A) (i':K) IN
-                             (if (i':K) = (i:K)
-                              then (v:A->bool)
-                              else (topspace:(A)topology->A->bool)
-                                   ((tops:K->(A)topology) (i':K)))) [36]
+                assume !i. i IN k ==> f i IN u i [34];
+                assume EXTENSIONAL k f [35];
+                f i IN (v :A->bool)
+                ==> (!i'.
+                         i' IN k
+                         ==> f i' IN
+                             (if i' = i
+                              then (v :A->bool)
+                              else topspace (tops i'))) [36]
                 proof
-                  assume (f:K->A) (i:K) IN (v:A->bool) [37];
-                  !(j:K).
-                      (j:K) IN (k:K->bool)
-                      ==> (f:K->A) (j:K) IN
-                          (if (j:K) = (i:K)
-                           then (v:A->bool)
-                           else (topspace:(A)topology->A->bool)
-                                ((tops:K->(A)topology) (j:K))) [38]
+                  assume f i IN (v :A->bool) [37];
+                  !j.
+                      j IN k
+                      ==> f j IN
+                          (if j = i
+                           then (v :A->bool)
+                           else topspace (tops j)) [38]
                   proof
                     let j be K;
-                    (j:K) = (i:K)
-                    ==> (j:K) IN (k:K->bool)
-                    ==> (f:K->A) (j:K) IN (v:A->bool) [39]
+                    j = i ==> j IN k ==> f j IN (v :A->bool) [39]
                     proof
-                      assume (j:K) = (i:K) [40];
+                      assume j = i [40];
                     qed
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),11,10,9,17,16,15,21,20,19,35,34,37,40;
-                    ~((j:K) = (i:K))
-                    ==> (j:K) IN (k:K->bool)
-                    ==> (f:K->A) (j:K) IN
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (j:K)) [41]
+                    ~(j = i) ==> j IN k ==> f j IN topspace (tops j) [41]
                     proof
-                      assume ~((j:K) = (i:K)) [42];
-                      (j:K) IN (k:K->bool)
-                      ==> (f:K->A) (j:K) IN
-                          (topspace:(A)topology->A->bool)
-                          ((tops:K->(A)topology) (j:K)) [43]
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REWRITE_RULE [SUBSET] OPEN_IN_SUBSET]),11,10,9,17,16,15,21,20,19,35,34,37,42;
+                      assume ~(j = i) [42];
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),11,10,9,17,16,15,21,20,19,35,34,37,42,43;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REWRITE_RULE [SUBSET] OPEN_IN_SUBSET]),11,10,9,17,16,15,21,20,19,35,34,37,42;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),11,10,9,17,16,15,21,20,19,35,34,37,39,41;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "j:K")),11,10,9,17,16,15,21,20,19,35,34,37,38;
-                (!(i':K).
-                     (i':K) IN (k:K->bool)
-                     ==> (f:K->A) (i':K) IN
-                         (if (i':K) = (i:K)
-                          then (v:A->bool)
-                          else (topspace:(A)topology->A->bool)
-                               ((tops:K->(A)topology) (i':K))))
-                ==> (f:K->A) (i:K) IN (v:A->bool) [44]
+                (!i'.
+                     i' IN k
+                     ==> f i' IN
+                         (if i' = i
+                          then (v :A->bool)
+                          else topspace (tops i')))
+                ==> f i IN (v :A->bool) [43]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),11,10,9,17,16,15,21,20,19,35,34;
-                ((f:K->A) (i:K) IN (v:A->bool)) =
-                (!(i':K).
-                     (i':K) IN (k:K->bool)
-                     ==> (f:K->A) (i':K) IN
-                         (if (i':K) = (i:K)
-                          then (v:A->bool)
-                          else (topspace:(A)topology->A->bool)
-                               ((tops:K->(A)topology) (i':K)))) [45]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (EQ_TAC),11,10,9,17,16,15,21,20,19,35,34,36,44;
+                (f i IN (v :A->bool)) =
+                (!i'.
+                     i' IN k
+                     ==> f i' IN
+                         (if i' = i
+                          then (v :A->bool)
+                          else topspace (tops i'))) [44]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (EQ_TAC),11,10,9,17,16,15,21,20,19,35,34,36,43;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),11,10,9,17,16,15,21,20,19,35,34,45;
-              (EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-              (f:K->A) /\
-              (!(i:K).
-                   (i:K) IN (k:K->bool)
-                   ==> (f:K->A) (i:K) IN (u:K->A->bool) (i:K))
-              ==> ((f:K->A) (i:K) IN (v:A->bool)) =
-                  ((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                   (f:K->A) /\
-                   (!(i':K).
-                        (i':K) IN (k:K->bool)
-                        ==> (f:K->A) (i':K) IN
-                            (if (i':K) = (i:K)
-                             then (v:A->bool)
-                             else (topspace:(A)topology->A->bool)
-                                  ((tops:K->(A)topology) (i':K))))) [46]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),11,10,9,17,16,15,21,20,19,35,34,44;
+              EXTENSIONAL k f /\ (!i. i IN k ==> f i IN u i)
+              ==> (f i IN (v :A->bool)) =
+                  (EXTENSIONAL k f /\
+                   (!i'.
+                        i' IN k
+                        ==> f i' IN
+                            (if i' = i
+                             then (v :A->bool)
+                             else topspace (tops i')))) [45]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),11,10,9,17,16,15,21,20,19,33;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
-  (TAUT (parse_term "(p ==> (q <=> r)) ==> (p /\\ q <=> p /\\ r)"))),11,10,9,17,16,15,21,20,19,46;
-            !(x:K->A).
-                (((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                  (x:K->A) /\
-                  (!(i:K).
-                       (i:K) IN (k:K->bool)
-                       ==> (x:K->A) (i:K) IN (u:K->A->bool) (i:K))) /\
-                 (x:K->A) (i:K) IN (v:A->bool)) =
-                (((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                  (x:K->A) /\
-                  (!(i:K).
-                       (i:K) IN (k:K->bool)
-                       ==> (x:K->A) (i:K) IN (u:K->A->bool) (i:K))) /\
-                 (EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool)
-                 (x:K->A) /\
-                 (!(i':K).
-                      (i':K) IN (k:K->bool)
-                      ==> (x:K->A) (i':K) IN
-                          (if (i':K) = (i:K)
-                           then (v:A->bool)
-                           else (topspace:(A)topology->A->bool)
-                                ((tops:K->(A)topology) (i':K))))) [47]
+  (TAUT (parse_term "(p ==> (q <=> r)) ==> (p /\\ q <=> p /\\ r)"))),11,10,9,17,16,15,21,20,19,45;
+            !x.
+                ((EXTENSIONAL k x /\ (!i. i IN k ==> x i IN u i)) /\
+                 x i IN (v :A->bool)) =
+                ((EXTENSIONAL k x /\ (!i. i IN k ==> x i IN u i)) /\
+                 EXTENSIONAL k x /\
+                 (!i'.
+                      i' IN k
+                      ==> x i' IN
+                          (if i' = i
+                           then (v :A->bool)
+                           else topspace (tops i')))) [46]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "f:K->A")),11,10,9,17,16,15,21,20,19,32;
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (u:K->A->bool) INTER
-            {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} =
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (u:K->A->bool) INTER
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (\(j:K).
-                 if (j:K) = (i:K)
-                 then (v:A->bool)
-                 else (topspace:(A)topology->A->bool)
-                      ((tops:K->(A)topology) (j:K))) [48]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; cartesian_product; IN_ELIM_THM; IN_INTER]),11,10,9,17,16,15,21,20,19,47;
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (u:K->A->bool) INTER
-            (v:(K->A)->bool) =
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (u:K->A->bool) INTER
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (\(j:K).
-                 if (j:K) = (i:K)
-                 then (v:A->bool)
-                 else (topspace:(A)topology->A->bool)
-                      ((tops:K->(A)topology) (j:K))) [49]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "v"),11,10,9,17,16,15,21,20,19,48;
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (u:K->A->bool) INTER
-            (v:(K->A)->bool) =
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (\(j:K).
-                 (u:K->A->bool) (j:K) INTER
-                 (if (j:K) = (i:K)
-                  then (v:A->bool)
-                  else (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (j:K)))) [50]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM INTER_CARTESIAN_PRODUCT]),11,10,9,17,16,15,21,20,19,49;
-            (topspace:(K->A)topology->(K->A)->bool)
-            ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-             (k:K->bool)
-            (tops:K->(A)topology)) INTER
-            (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-            ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (\(j:K).
-                 (u:K->A->bool) (j:K) INTER
-                 (if (j:K) = (i:K)
-                  then (v:A->bool)
-                  else (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (j:K)))) [51]
+            cartesian_product k u INTER {x | x i IN (v :A->bool)} =
+            cartesian_product k u INTER
+            cartesian_product k
+            (\j. if j = i then (v :A->bool) else topspace (tops j)) [47]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; cartesian_product; IN_ELIM_THM; IN_INTER]),11,10,9,17,16,15,21,20,19,46;
+            cartesian_product k u INTER (v :(K->A)->bool) =
+            cartesian_product k u INTER
+            cartesian_product k
+            (\j. if j = i then (v :A->bool) else topspace (tops j)) [48]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "v"),11,10,9,17,16,15,21,20,19,47;
+            cartesian_product k u INTER (v :(K->A)->bool) =
+            cartesian_product k
+            (\j.
+                 u j INTER
+                 (if j = i then (v :A->bool) else topspace (tops j))) [49]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM INTER_CARTESIAN_PRODUCT]),11,10,9,17,16,15,21,20,19,48;
+            topspace (product_topology k tops) INTER
+            INTERS ((v :(K->A)->bool) INSERT ovs) =
+            cartesian_product k
+            (\j.
+                 u j INTER
+                 (if j = i then (v :A->bool) else topspace (tops j))) [50]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
   [INTERS_INSERT;
-  SET_RULE (parse_term "s INTER (t INTER u) = (s INTER u) INTER t")]),11,10,9,17,16,15,21,20,19,50;
-            (FINITE:(K->bool)->bool)
-            {(i':K) | (i':K) IN (k:K->bool) /\
-                      ~((u:K->A->bool) (i':K) INTER
-                        (if (i':K) = (i:K)
-                         then (v:A->bool)
-                         else (topspace:(A)topology->A->bool)
-                              ((tops:K->(A)topology) (i':K))) =
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (i':K)))} /\
-            (!(i':K).
-                 (i':K) IN (k:K->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (i':K))
-                     ((u:K->A->bool) (i':K) INTER
-                      (if (i':K) = (i:K)
-                       then (v:A->bool)
-                       else (topspace:(A)topology->A->bool)
-                            ((tops:K->(A)topology) (i':K))))) /\
-            (topspace:(K->A)topology->(K->A)->bool)
-            ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-             (k:K->bool)
-            (tops:K->(A)topology)) INTER
-            (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-            ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (\(j:K).
-                 (u:K->A->bool) (j:K) INTER
-                 (if (j:K) = (i:K)
-                  then (v:A->bool)
-                  else (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (j:K)))) [52]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),11,10,9,17,16,15,21,20,19,25,26,51;
-            (FINITE:(K->bool)->bool)
-            {(i':K) | (i':K) IN (k:K->bool) /\
-                      ~((\(j:K).
-                             (u:K->A->bool) (j:K) INTER
-                             (if (j:K) = (i:K)
-                              then (v:A->bool)
-                              else (topspace:(A)topology->A->bool)
-                                   ((tops:K->(A)topology) (j:K))))
-                        (i':K) =
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (i':K)))} /\
-            (!(i':K).
-                 (i':K) IN (k:K->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (i':K))
-                     ((\(j:K).
-                           (u:K->A->bool) (j:K) INTER
-                           (if (j:K) = (i:K)
-                            then (v:A->bool)
-                            else (topspace:(A)topology->A->bool)
-                                 ((tops:K->(A)topology) (j:K))))
-                     (i':K))) /\
-            (topspace:(K->A)topology->(K->A)->bool)
-            ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-             (k:K->bool)
-            (tops:K->(A)topology)) INTER
-            (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-            ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (\(j:K).
-                 (u:K->A->bool) (j:K) INTER
-                 (if (j:K) = (i:K)
-                  then (v:A->bool)
-                  else (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (j:K)))) [53]
-              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),11,10,9,17,16,15,21,20,19,52;
+  SET_RULE (parse_term "s INTER (t INTER u) = (s INTER u) INTER t")]),11,10,9,17,16,15,21,20,19,49;
+            FINITE
+            {i' | i' IN k /\
+                  ~(u i' INTER
+                    (if i' = i
+                     then (v :A->bool)
+                     else topspace (tops i')) =
+                    topspace (tops i'))} /\
+            (!i'.
+                 i' IN k
+                 ==> open_in (tops i')
+                     (u i' INTER
+                      (if i' = i
+                       then (v :A->bool)
+                       else topspace (tops i')))) /\
+            topspace (product_topology k tops) INTER
+            INTERS ((v :(K->A)->bool) INSERT ovs) =
+            cartesian_product k
+            (\j.
+                 u j INTER
+                 (if j = i then (v :A->bool) else topspace (tops j))) [51]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),11,10,9,17,16,15,21,20,19,25,26,50;
+            FINITE
+            {i' | i' IN k /\
+                  ~((\j.
+                         u j INTER
+                         (if j = i
+                          then (v :A->bool)
+                          else topspace (tops j)))
+                    i' =
+                    topspace (tops i'))} /\
+            (!i'.
+                 i' IN k
+                 ==> open_in (tops i')
+                     ((\j.
+                           u j INTER
+                           (if j = i
+                            then (v :A->bool)
+                            else topspace (tops j)))
+                     i')) /\
+            topspace (product_topology k tops) INTER
+            INTERS ((v :(K->A)->bool) INSERT ovs) =
+            cartesian_product k
+            (\j.
+                 u j INTER
+                 (if j = i then (v :A->bool) else topspace (tops j))) [52]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),11,10,9,17,16,15,21,20,19,51;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
   (parse_term
-     "\\j. (u:K->(A->bool)) j INTER\n            (if j = i then v else topspace(tops j))")),11,10,9,17,16,15,21,20,19,53;
+     "\\j. (u:K->(A->bool)) j INTER\n            (if j = i then v else topspace(tops j))")),11,10,9,17,16,15,21,20,19,52;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   (X_CHOOSE_THEN (parse_term "i:K")
@@ -23555,791 +19307,318 @@ proof
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),12,11,10,9,14;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),12,11,10,9,13;
-    ((!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)
-    ==> (?(i:K) (u:A->bool).
-         (i:K) IN (k:K->bool) /\
-         (open_in:(A)topology->(A->bool)->bool)
-         ((tops:K->(A)topology) (i:K))
-         (u:A->bool) /\
-         (c:(K->A)->bool) = {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-    ==> (?(u:K->A->bool).
-    (FINITE:(K->bool)->bool)
-    {(i:K) | (i:K) IN (k:K->bool) /\
-             ~((u:K->A->bool) (i:K) =
-               (topspace:(A)topology->A->bool)
-               ((tops:K->(A)topology) (i:K)))} /\
-    (!(i:K).
-         (i:K) IN (k:K->bool)
-         ==> (open_in:(A)topology->(A->bool)->bool)
-             ((tops:K->(A)topology) (i:K))
-             ((u:K->A->bool) (i:K))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-     (k:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (ovs:((K->A)->bool)->bool) =
-    (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-    (k:K->bool)
-    (u:K->A->bool))) /\
-    ~((v:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)) /\
-    (FINITE:(((K->A)->bool)->bool)->bool) (ovs:((K->A)->bool)->bool)
-    ==> (?(i:K) (u:A->bool).
-    (i:K) IN (k:K->bool) /\
-    (open_in:(A)topology->(A->bool)->bool) ((tops:K->(A)topology) (i:K))
-    (u:A->bool) /\
-    (v:(K->A)->bool) = {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}) /\
-    (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (ovs:((K->A)->bool)->bool)
-    ==> (?(i:K) (u:A->bool).
-            (i:K) IN (k:K->bool) /\
-            (open_in:(A)topology->(A->bool)->bool)
-            ((tops:K->(A)topology) (i:K))
-            (u:A->bool) /\
-            (c:(K->A)->bool) =
-            {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-    ==> (?(u:K->A->bool).
-    (FINITE:(K->bool)->bool)
-    {(i:K) | (i:K) IN (k:K->bool) /\
-            ~((u:K->A->bool) (i:K) =
-              (topspace:(A)topology->A->bool)
-              ((tops:K->(A)topology) (i:K)))} /\
-    (!(i:K).
-        (i:K) IN (k:K->bool)
-        ==> (open_in:(A)topology->(A->bool)->bool)
-            ((tops:K->(A)topology) (i:K))
-            ((u:K->A->bool) (i:K))) /\
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (k:K->bool)
-    (tops:K->(A)topology)) INTER
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    ((v:(K->A)->bool) INSERT (ovs:((K->A)->bool)->bool)) =
-    (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-    (k:K->bool)
-    (u:K->A->bool)) [54] by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+    ((!c.
+    c IN ovs ==> (?i u. i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+    ==> (?u.
+    FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+    (!i. i IN k ==> open_in (tops i) (u i)) /\
+    topspace (product_topology k tops) INTER INTERS ovs =
+    cartesian_product k u)) /\
+    ~(v IN ovs) /\
+    FINITE ovs
+    ==> (?i u. i IN k /\ open_in (tops i) u /\ v = {x | x i IN u}) /\
+    (!c.
+    c IN ovs
+    ==> (?i u. i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+    ==> (?u.
+    FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+    (!i. i IN k ==> open_in (tops i) (u i)) /\
+    topspace (product_topology k tops) INTER INTERS (v INSERT ovs) =
+    cartesian_product k u) [53] by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
   (fun th ->
      then_ (DISCH_THEN (CONJUNCTS_THEN ASSUME_TAC))
        (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC th))),8;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_IN_INSERT]),54;
-  !(x:(K->A)->bool) (t:((K->A)->bool)->bool).
-      ((!(c:(K->A)->bool).
-            (c:(K->A)->bool) IN (t:((K->A)->bool)->bool)
-            ==> (?(i:K) (u:A->bool).
-                     (i:K) IN (k:K->bool) /\
-                     (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (i:K))
-                     (u:A->bool) /\
-                     (c:(K->A)->bool) =
-                     {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-       ==> (?(u:K->A->bool).
-                (FINITE:(K->bool)->bool)
-                {(i:K) | (i:K) IN (k:K->bool) /\
-                         ~((u:K->A->bool) (i:K) =
-                           (topspace:(A)topology->A->bool)
-                           ((tops:K->(A)topology) (i:K)))} /\
-                (!(i:K).
-                     (i:K) IN (k:K->bool)
-                     ==> (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (i:K))
-                         ((u:K->A->bool) (i:K))) /\
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (k:K->bool)
-                (tops:K->(A)topology)) INTER
-                (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                (t:((K->A)->bool)->bool) =
-                (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                (k:K->bool)
-                (u:K->A->bool))) /\
-      ~((x:(K->A)->bool) IN (t:((K->A)->bool)->bool)) /\
-      (FINITE:(((K->A)->bool)->bool)->bool) (t:((K->A)->bool)->bool)
-      ==> (!(c:(K->A)->bool).
-               (c:(K->A)->bool) IN
-               (x:(K->A)->bool) INSERT (t:((K->A)->bool)->bool)
-               ==> (?(i:K) (u:A->bool).
-                        (i:K) IN (k:K->bool) /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (i:K))
-                        (u:A->bool) /\
-                        (c:(K->A)->bool) =
-                        {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-      ==> (?(u:K->A->bool).
-               (FINITE:(K->bool)->bool)
-               {(i:K) | (i:K) IN (k:K->bool) /\
-                        ~((u:K->A->bool) (i:K) =
-                          (topspace:(A)topology->A->bool)
-                          ((tops:K->(A)topology) (i:K)))} /\
-               (!(i:K).
-                    (i:K) IN (k:K->bool)
-                    ==> (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (i:K))
-                        ((u:K->A->bool) (i:K))) /\
-               (topspace:(K->A)topology->(K->A)->bool)
-               ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                (k:K->bool)
-               (tops:K->(A)topology)) INTER
-               (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-               ((x:(K->A)->bool) INSERT (t:((K->A)->bool)->bool)) =
-               (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-               (k:K->bool)
-               (u:K->A->bool)) [55]
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_IN_INSERT]),53;
+  !x t.
+      ((!c.
+            c IN t
+            ==> (?i u.
+                     i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+       ==> (?u.
+                FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+                (!i. i IN k ==> open_in (tops i) (u i)) /\
+                topspace (product_topology k tops) INTER INTERS t =
+                cartesian_product k u)) /\
+      ~(x IN t) /\
+      FINITE t
+      ==> (!c.
+               c IN x INSERT t
+               ==> (?i u.
+                        i IN k /\
+                        open_in (tops i) u /\
+                        c = {x | x i IN u}))
+      ==> (?u.
+               FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+               (!i. i IN k ==> open_in (tops i) (u i)) /\
+               topspace (product_topology k tops) INTER
+               INTERS (x INSERT t) =
+               cartesian_product k u) [54]
     by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
   [parse_term "v:(K->A)->bool"; parse_term "ovs:((K->A)->bool)->bool"]),7;
-  ((!(c:(K->A)->bool).
-        (c:(K->A)->bool) IN {}
-        ==> (?(i:K) (u:A->bool).
-                 (i:K) IN (k:K->bool) /\
-                 (open_in:(A)topology->(A->bool)->bool)
-                 ((tops:K->(A)topology) (i:K))
-                 (u:A->bool) /\
-                 (c:(K->A)->bool) =
-                 {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-   ==> (?(u:K->A->bool).
-            (FINITE:(K->bool)->bool)
-            {(i:K) | (i:K) IN (k:K->bool) /\
-                     ~((u:K->A->bool) (i:K) =
-                       (topspace:(A)topology->A->bool)
-                       ((tops:K->(A)topology) (i:K)))} /\
-            (!(i:K).
-                 (i:K) IN (k:K->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (i:K))
-                     ((u:K->A->bool) (i:K))) /\
-            (topspace:(K->A)topology->(K->A)->bool)
-            ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-             (k:K->bool)
-            (tops:K->(A)topology)) INTER
-            (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) {} =
-            (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (u:K->A->bool))) /\
-  (!(x:(K->A)->bool) (t:((K->A)->bool)->bool).
-       ((!(c:(K->A)->bool).
-             (c:(K->A)->bool) IN (t:((K->A)->bool)->bool)
-             ==> (?(i:K) (u:A->bool).
-                      (i:K) IN (k:K->bool) /\
-                      (open_in:(A)topology->(A->bool)->bool)
-                      ((tops:K->(A)topology) (i:K))
-                      (u:A->bool) /\
-                      (c:(K->A)->bool) =
-                      {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-        ==> (?(u:K->A->bool).
-                 (FINITE:(K->bool)->bool)
-                 {(i:K) | (i:K) IN (k:K->bool) /\
-                          ~((u:K->A->bool) (i:K) =
-                            (topspace:(A)topology->A->bool)
-                            ((tops:K->(A)topology) (i:K)))} /\
-                 (!(i:K).
-                      (i:K) IN (k:K->bool)
-                      ==> (open_in:(A)topology->(A->bool)->bool)
-                          ((tops:K->(A)topology) (i:K))
-                          ((u:K->A->bool) (i:K))) /\
-                 (topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (k:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (t:((K->A)->bool)->bool) =
-                 (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                 (k:K->bool)
-                 (u:K->A->bool))) /\
-       ~((x:(K->A)->bool) IN (t:((K->A)->bool)->bool)) /\
-       (FINITE:(((K->A)->bool)->bool)->bool) (t:((K->A)->bool)->bool)
-       ==> (!(c:(K->A)->bool).
-                (c:(K->A)->bool) IN
-                (x:(K->A)->bool) INSERT (t:((K->A)->bool)->bool)
-                ==> (?(i:K) (u:A->bool).
-                         (i:K) IN (k:K->bool) /\
-                         (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (i:K))
-                         (u:A->bool) /\
-                         (c:(K->A)->bool) =
-                         {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-       ==> (?(u:K->A->bool).
-                (FINITE:(K->bool)->bool)
-                {(i:K) | (i:K) IN (k:K->bool) /\
-                         ~((u:K->A->bool) (i:K) =
-                           (topspace:(A)topology->A->bool)
-                           ((tops:K->(A)topology) (i:K)))} /\
-                (!(i:K).
-                     (i:K) IN (k:K->bool)
-                     ==> (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (i:K))
-                         ((u:K->A->bool) (i:K))) /\
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (k:K->bool)
-                (tops:K->(A)topology)) INTER
-                (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                ((x:(K->A)->bool) INSERT (t:((K->A)->bool)->bool)) =
-                (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-                (k:K->bool)
-                (u:K->A->bool))) [56]
-    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),6,55;
-  !(t:((K->A)->bool)->bool).
-      (FINITE:(((K->A)->bool)->bool)->bool) (t:((K->A)->bool)->bool)
-      ==> (!(c:(K->A)->bool).
-               (c:(K->A)->bool) IN (t:((K->A)->bool)->bool)
-               ==> (?(i:K) (u:A->bool).
-                        (i:K) IN (k:K->bool) /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (i:K))
-                        (u:A->bool) /\
-                        (c:(K->A)->bool) =
-                        {(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)}))
-      ==> (?(u:K->A->bool).
-               (FINITE:(K->bool)->bool)
-               {(i:K) | (i:K) IN (k:K->bool) /\
-                        ~((u:K->A->bool) (i:K) =
-                          (topspace:(A)topology->A->bool)
-                          ((tops:K->(A)topology) (i:K)))} /\
-               (!(i:K).
-                    (i:K) IN (k:K->bool)
-                    ==> (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (i:K))
-                        ((u:K->A->bool) (i:K))) /\
-               (topspace:(K->A)topology->(K->A)->bool)
-               ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                (k:K->bool)
-               (tops:K->(A)topology)) INTER
-               (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-               (t:((K->A)->bool)->bool) =
-               (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-               (k:K->bool)
-               (u:K->A->bool)) [57]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),56;
-  !(t:((K->A)->bool)->bool).
-      (FINITE:(((K->A)->bool)->bool)->bool) (t:((K->A)->bool)->bool) /\
-      (!(c:(K->A)->bool).
-           (c:(K->A)->bool) IN (t:((K->A)->bool)->bool)
-           ==> {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                             (k:K->bool) /\
-                                                             (open_in:(A)topology->(A->bool)->bool)
-                                                             ((tops:K->(A)topology)
-                                                             (i:K))
-                                                             (u:A->bool)}
-               (c:(K->A)->bool))
-      ==> (topspace:(K->A)topology->(K->A)->bool)
-          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-           (k:K->bool)
-          (tops:K->(A)topology)) INTER
-          (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-          (t:((K->A)->bool)->bool) IN
-          {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-           (k:K->bool)
-           (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                             {(i:K) | (i:K) IN
-                                                      (k:K->bool) /\
-                                                      ~((u:K->A->bool)
-                                                        (i:K) =
-                                                        (topspace:(A)topology->A->bool)
-                                                        ((tops:K->(A)topology)
-                                                        (i:K)))} /\
-                                             (!(i:K).
-                                                  (i:K) IN (k:K->bool)
-                                                  ==> (open_in:(A)topology->(A->bool)->bool)
-                                                      ((tops:K->(A)topology)
-                                                      (i:K))
-                                                      ((u:K->A->bool)
-                                                      (i:K)))} [58]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; IN_ELIM_THM; GSYM CONJ_ASSOC]),57;
-  !(x:(K->A)->bool).
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                     (k:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K))
-                                                     (u:A->bool)} relative_to
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (k:K->bool)
-       (tops:K->(A)topology)))
-      (x:(K->A)->bool)
-      ==> (x:(K->A)->bool) IN
-          {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-           (k:K->bool)
-           (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                             {(i:K) | (i:K) IN
-                                                      (k:K->bool) /\
-                                                      ~((u:K->A->bool)
-                                                        (i:K) =
-                                                        (topspace:(A)topology->A->bool)
-                                                        ((tops:K->(A)topology)
-                                                        (i:K)))} /\
-                                             (!(i:K).
-                                                  (i:K) IN (k:K->bool)
-                                                  ==> (open_in:(A)topology->(A->bool)->bool)
-                                                      ((tops:K->(A)topology)
-                                                      (i:K))
-                                                      ((u:K->A->bool)
-                                                      (i:K)))} [59]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_RELATIVE_TO; FORALL_INTERSECTION_OF]),58;
-  !(u:K->A->bool).
-      (FINITE:(K->bool)->bool)
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))} /\
-      (!(i:K).
-           (i:K) IN (k:K->bool)
-           ==> (open_in:(A)topology->(A->bool)->bool)
-               ((tops:K->(A)topology) (i:K))
-               ((u:K->A->bool) (i:K)))
-      ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-           {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                         (k:K->bool) /\
-                                                         (open_in:(A)topology->(A->bool)->bool)
-                                                         ((tops:K->(A)topology)
-                                                         (i:K))
-                                                         (u:A->bool)} relative_to
-           (topspace:(K->A)topology->(K->A)->bool)
-           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-            (k:K->bool)
-           (tops:K->(A)topology)))
-          ((cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-           (k:K->bool)
-          (u:K->A->bool)) [60]
+  ((!c.
+        c IN {}
+        ==> (?i u. i IN k /\ open_in (tops i) u /\ c = {x | x i IN u}))
+   ==> (?u.
+            FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+            (!i. i IN k ==> open_in (tops i) (u i)) /\
+            topspace (product_topology k tops) INTER INTERS {} =
+            cartesian_product k u)) /\
+  (!x t.
+       ((!c.
+             c IN t
+             ==> (?i u.
+                      i IN k /\
+                      open_in (tops i) u /\
+                      c = {x | x i IN u}))
+        ==> (?u.
+                 FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+                 (!i. i IN k ==> open_in (tops i) (u i)) /\
+                 topspace (product_topology k tops) INTER INTERS t =
+                 cartesian_product k u)) /\
+       ~(x IN t) /\
+       FINITE t
+       ==> (!c.
+                c IN x INSERT t
+                ==> (?i u.
+                         i IN k /\
+                         open_in (tops i) u /\
+                         c = {x | x i IN u}))
+       ==> (?u.
+                FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+                (!i. i IN k ==> open_in (tops i) (u i)) /\
+                topspace (product_topology k tops) INTER
+                INTERS (x INSERT t) =
+                cartesian_product k u)) [55]
+    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),6,54;
+  !t.
+      FINITE t
+      ==> (!c.
+               c IN t
+               ==> (?i u.
+                        i IN k /\
+                        open_in (tops i) u /\
+                        c = {x | x i IN u}))
+      ==> (?u.
+               FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+               (!i. i IN k ==> open_in (tops i) (u i)) /\
+               topspace (product_topology k tops) INTER INTERS t =
+               cartesian_product k u) [56]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),55;
+  !t.
+      FINITE t /\
+      (!c.
+           c IN t ==> {{x | x i IN u} | i IN k /\ open_in (tops i) u} c)
+      ==> topspace (product_topology k tops) INTER INTERS t IN
+          {cartesian_product k u | u | FINITE
+                                       {i | i IN k /\
+                                            ~(u i = topspace (tops i))} /\
+                                       (!i.
+                                            i IN k
+                                            ==> open_in (tops i) (u i))} [57]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; IN_ELIM_THM; GSYM CONJ_ASSOC]),56;
+  !x.
+      (FINITE INTERSECTION_OF
+       {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+       topspace (product_topology k tops))
+      x
+      ==> x IN
+          {cartesian_product k u | u | FINITE
+                                       {i | i IN k /\
+                                            ~(u i = topspace (tops i))} /\
+                                       (!i.
+                                            i IN k
+                                            ==> open_in (tops i) (u i))} [58]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_RELATIVE_TO; FORALL_INTERSECTION_OF]),57;
+  !u.
+      FINITE {i | i IN k /\ ~(u i = topspace (tops i))} /\
+      (!i. i IN k ==> open_in (tops i) (u i))
+      ==> (FINITE INTERSECTION_OF
+           {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+           topspace (product_topology k tops))
+          (cartesian_product k u) [59]
   proof
     let u be K->A->bool;
-    (!(i:K).
-    (i:K) IN (k:K->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) ((tops:K->(A)topology) (i:K))
-    ((u:K->A->bool) (i:K)))
-    ==> (FINITE:(K->bool)->bool)
-    {(i:K) | (i:K) IN (k:K->bool) /\
-       ~((u:K->A->bool) (i:K) =
-         (topspace:(A)topology->A->bool) ((tops:K->(A)topology) (i:K)))}
-    ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN (k:K->bool) /\
-                                             (open_in:(A)topology->(A->bool)->bool)
-                                             ((tops:K->(A)topology)
-                                             (i:K))
-                                             (u:A->bool)} relative_to
-    (topspace:(K->A)topology->(K->A)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (k:K->bool)
-    (tops:K->(A)topology)))
-    ((cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool) (k:K->bool)
-    (u:K->A->bool)) [61]
+    (!i. i IN k ==> open_in (tops i) (u i))
+    ==> FINITE {i | i IN k /\ ~(u i = topspace (tops i))}
+    ==> (FINITE INTERSECTION_OF {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+    topspace (product_topology k tops))
+    (cartesian_product k u) [60]
     proof
-      assume !(i:K).
-                 (i:K) IN (k:K->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (i:K))
-                     ((u:K->A->bool) (i:K)) [62];
-      assume (FINITE:(K->bool)->bool)
-             {(i:K) | (i:K) IN (k:K->bool) /\
-                      ~((u:K->A->bool) (i:K) =
-                        (topspace:(A)topology->A->bool)
-                        ((tops:K->(A)topology) (i:K)))} [63];
-      !(i:K).
-          (i:K) IN
-          {(i:K) | (i:K) IN (k:K->bool) /\
-                   ~((u:K->A->bool) (i:K) =
-                     (topspace:(A)topology->A->bool)
-                     ((tops:K->(A)topology) (i:K)))}
-          ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-               {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                             (k:K->bool) /\
-                                                             (open_in:(A)topology->(A->bool)->bool)
-                                                             ((tops:K->(A)topology)
-                                                             (i:K))
-                                                             (u:A->bool)})
-              {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)} [64]
+      assume !i. i IN k ==> open_in (tops i) (u i) [61];
+      assume FINITE {i | i IN k /\ ~(u i = topspace (tops i))} [62];
+      !i.
+          i IN {i | i IN k /\ ~(u i = topspace (tops i))}
+          ==> (FINITE INTERSECTION_OF
+               {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+              {x | x i IN u i} [63]
       proof
         let i be K;
-        ~((u:K->A->bool) (i:K) =
-          (topspace:(A)topology->A->bool) ((tops:K->(A)topology) (i:K)))
-        ==> (i:K) IN (k:K->bool)
-        ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-             {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                           (k:K->bool) /\
-                                                           (open_in:(A)topology->(A->bool)->bool)
-                                                           ((tops:K->(A)topology)
-                                                           (i:K))
-                                                           (u:A->bool)})
-            {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)} [65]
+        ~(u i = topspace (tops i))
+        ==> i IN k
+        ==> (FINITE INTERSECTION_OF
+             {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+            {x | x i IN u i} [64]
         proof
-          assume ~((u:K->A->bool) (i:K) =
-                   (topspace:(A)topology->A->bool)
-                   ((tops:K->(A)topology) (i:K))) [66];
-          assume (i:K) IN (k:K->bool) [67];
-          ((i:K) IN (k:K->bool) /\
-           (open_in:(A)topology->(A->bool)->bool)
-           ((tops:K->(A)topology) (i:K))
-           ((u:K->A->bool) (i:K))) /\
-          {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)} =
-          {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)} [68]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC []),63,62,67,66;
-          ?(i':K) (u':A->bool).
-              ((i':K) IN (k:K->bool) /\
-               (open_in:(A)topology->(A->bool)->bool)
-               ((tops:K->(A)topology) (i':K))
-               (u':A->bool)) /\
-              {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)} =
-              {(x:K->A) | (x:K->A) (i':K) IN (u':A->bool)} [69]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "i:K"; parse_term "(u:K->A->bool) i"]),63,62,67,66,68;
-          {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                        (k:K->bool) /\
-                                                        (open_in:(A)topology->(A->bool)->bool)
-                                                        ((tops:K->(A)topology)
-                                                        (i:K))
-                                                        (u:A->bool)}
-          {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)} [70]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),63,62,67,66,69;
+          assume ~(u i = topspace (tops i)) [65];
+          assume i IN k [66];
+          (i IN k /\ open_in (tops i) (u i)) /\
+          {x | x i IN u i} = {x | x i IN u i} [67]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC []),62,61,66,65;
+          ?i' u'.
+              (i' IN k /\ open_in (tops i') u') /\
+              {x | x i IN u i} = {x | x i' IN u'} [68]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "i:K"; parse_term "(u:K->A->bool) i"]),62,61,66,65,67;
+          {{x | x i IN u} | i IN k /\ open_in (tops i) u}
+          {x | x i IN u i} [69]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),62,61,66,65,68;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_INTERSECTION_OF_INC),63,62,67,66,70;
-        (i:K) IN (k:K->bool) /\
-        ~((u:K->A->bool) (i:K) =
-          (topspace:(A)topology->A->bool) ((tops:K->(A)topology) (i:K)))
-        ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-             {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                           (k:K->bool) /\
-                                                           (open_in:(A)topology->(A->bool)->bool)
-                                                           ((tops:K->(A)topology)
-                                                           (i:K))
-                                                           (u:A->bool)})
-            {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)} [71]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),63,62,65;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_INTERSECTION_OF_INC),62,61,66,65,69;
+        i IN k /\ ~(u i = topspace (tops i))
+        ==> (FINITE INTERSECTION_OF
+             {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+            {x | x i IN u i} [70]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),62,61,64;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),63,62,71;
-      !(x:K).
-          (x:K) IN
-          {(i:K) | (i:K) IN (k:K->bool) /\
-                   ~((u:K->A->bool) (i:K) =
-                     (topspace:(A)topology->A->bool)
-                     ((tops:K->(A)topology) (i:K)))}
-          ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-               {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                             (k:K->bool) /\
-                                                             (open_in:(A)topology->(A->bool)->bool)
-                                                             ((tops:K->(A)topology)
-                                                             (i:K))
-                                                             (u:A->bool)})
-              {(x':K->A) | (x':K->A) (x:K) IN (u:K->A->bool) (x:K)} [72]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "i:K")),63,62,64;
-      (FINITE:(((K->A)->bool)->bool)->bool)
-      ((IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-       (\(i:K). {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))}) /\
-      (!(s:(K->A)->bool).
-           (s:(K->A)->bool) IN
-           (IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-           (\(i:K).
-                {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-           {(i:K) | (i:K) IN (k:K->bool) /\
-                    ~((u:K->A->bool) (i:K) =
-                      (topspace:(A)topology->A->bool)
-                      ((tops:K->(A)topology) (i:K)))}
-           ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                              (k:K->bool) /\
-                                                              (open_in:(A)topology->(A->bool)->bool)
-                                                              (
-                                                              (tops:K->(A)topology)
-                                                              (i:K))
-                                                              (u:A->bool)})
-               (s:(K->A)->bool)) [73]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [FINITE_IMAGE; FORALL_IN_IMAGE]),63,62,72;
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                     (k:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K))
-                                                     (u:A->bool)})
-      ((INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-       (\(i:K). {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))})) [74]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC FINITE_INTERSECTION_OF_INTERS),63,62,73;
-      !(x:K->A).
-          (((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool) (x:K->A) /\
-            (!(i:K).
-                 (i:K) IN (k:K->bool)
-                 ==> (x:K->A) (i:K) IN
-                     (topspace:(A)topology->A->bool)
-                     ((tops:K->(A)topology) (i:K)))) /\
-           (!(x':K).
-                (x':K) IN (k:K->bool) /\
-                ~((u:K->A->bool) (x':K) =
-                  (topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (x':K)))
-                ==> (x:K->A) (x':K) IN (u:K->A->bool) (x':K))) =
-          ((EXTENSIONAL:(K->bool)->(K->A)->bool) (k:K->bool) (x:K->A) /\
-           (!(i:K).
-                (i:K) IN (k:K->bool)
-                ==> (x:K->A) (i:K) IN (u:K->A->bool) (i:K))) [75]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [REWRITE_RULE [SUBSET] OPEN_IN_SUBSET]),63,62;
-      !(x:K->A).
-          ((x:K->A) IN
-           (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-           (k:K->bool)
-           (\(x:K).
-                (topspace:(A)topology->A->bool)
-                ((tops:K->(A)topology) (x:K))) INTER
-           (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-           ((IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-            (\(i:K).
-                 {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-           {(i:K) | (i:K) IN (k:K->bool) /\
-                    ~((u:K->A->bool) (i:K) =
-                      (topspace:(A)topology->A->bool)
-                      ((tops:K->(A)topology) (i:K)))})) =
-          ((x:K->A) IN
-           (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-           (k:K->bool)
-           (u:K->A->bool)) [76]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [cartesian_product; IN_ELIM_THM; IN_INTER; INTERS_IMAGE]),63,62,75;
-      (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-      (k:K->bool)
-      (\(x:K).
-           (topspace:(A)topology->A->bool)
-           ((tops:K->(A)topology) (x:K))) INTER
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-       (\(i:K). {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))}) =
-      (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-      (k:K->bool)
-      (u:K->A->bool) [77]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC I [EXTENSION]),63,62,76;
-      (topspace:(K->A)topology->(K->A)->bool)
-      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       (k:K->bool)
-      (tops:K->(A)topology)) INTER
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-       (\(i:K). {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))}) =
-      (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-      (k:K->bool)
-      (u:K->A->bool) [78]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY; o_DEF]),63,62,77;
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                     (k:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K))
-                                                     (u:A->bool)})
-      ((INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-       (\(i:K). {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))})) /\
-      (topspace:(K->A)topology->(K->A)->bool)
-      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       (k:K->bool)
-      (tops:K->(A)topology)) INTER
-      (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-      ((IMAGE:(K->(K->A)->bool)->(K->bool)->((K->A)->bool)->bool)
-       (\(i:K). {(x:K->A) | (x:K->A) (i:K) IN (u:K->A->bool) (i:K)})
-      {(i:K) | (i:K) IN (k:K->bool) /\
-               ~((u:K->A->bool) (i:K) =
-                 (topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (i:K)))}) =
-      (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-      (k:K->bool)
-      (u:K->A->bool) [79]
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),63,62,74,78;
-      ?(u':(K->A)->bool).
-          ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-           {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                         (k:K->bool) /\
-                                                         (open_in:(A)topology->(A->bool)->bool)
-                                                         ((tops:K->(A)topology)
-                                                         (i:K))
-                                                         (u:A->bool)})
-          (u':(K->A)->bool) /\
-          (topspace:(K->A)topology->(K->A)->bool)
-          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-           (k:K->bool)
-          (tops:K->(A)topology)) INTER
-          (u':(K->A)->bool) =
-          (cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-          (k:K->bool)
-          (u:K->A->bool) [80]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),62,61,70;
+      !x.
+          x IN {i | i IN k /\ ~(u i = topspace (tops i))}
+          ==> (FINITE INTERSECTION_OF
+               {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+              {x' | x' x IN u x} [71]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "i:K")),62,61,63;
+      FINITE
+      (IMAGE (\i. {x | x i IN u i})
+      {i | i IN k /\ ~(u i = topspace (tops i))}) /\
+      (!s.
+           s IN
+           IMAGE (\i. {x | x i IN u i})
+           {i | i IN k /\ ~(u i = topspace (tops i))}
+           ==> (FINITE INTERSECTION_OF
+                {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+               s) [72]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [FINITE_IMAGE; FORALL_IN_IMAGE]),62,61,71;
+      (FINITE INTERSECTION_OF
+       {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+      (INTERS
+      (IMAGE (\i. {x | x i IN u i})
+      {i | i IN k /\ ~(u i = topspace (tops i))})) [73]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC FINITE_INTERSECTION_OF_INTERS),62,61,72;
+      !x.
+          ((EXTENSIONAL k x /\
+            (!i. i IN k ==> x i IN topspace (tops i))) /\
+           (!x'.
+                x' IN k /\ ~(u x' = topspace (tops x'))
+                ==> x x' IN u x')) =
+          (EXTENSIONAL k x /\ (!i. i IN k ==> x i IN u i)) [74]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [REWRITE_RULE [SUBSET] OPEN_IN_SUBSET]),62,61;
+      !x.
+          (x IN
+           cartesian_product k (\x. topspace (tops x)) INTER
+           INTERS
+           (IMAGE (\i. {x | x i IN u i})
+           {i | i IN k /\ ~(u i = topspace (tops i))})) =
+          (x IN cartesian_product k u) [75]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [cartesian_product; IN_ELIM_THM; IN_INTER; INTERS_IMAGE]),62,61,74;
+      cartesian_product k (\x. topspace (tops x)) INTER
+      INTERS
+      (IMAGE (\i. {x | x i IN u i})
+      {i | i IN k /\ ~(u i = topspace (tops i))}) =
+      cartesian_product k u [76]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC I [EXTENSION]),62,61,75;
+      topspace (product_topology k tops) INTER
+      INTERS
+      (IMAGE (\i. {x | x i IN u i})
+      {i | i IN k /\ ~(u i = topspace (tops i))}) =
+      cartesian_product k u [77]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY; o_DEF]),62,61,76;
+      (FINITE INTERSECTION_OF
+       {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+      (INTERS
+      (IMAGE (\i. {x | x i IN u i})
+      {i | i IN k /\ ~(u i = topspace (tops i))})) /\
+      topspace (product_topology k tops) INTER
+      INTERS
+      (IMAGE (\i. {x | x i IN u i})
+      {i | i IN k /\ ~(u i = topspace (tops i))}) =
+      cartesian_product k u [78]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),62,61,73,77;
+      ?u'.
+          (FINITE INTERSECTION_OF
+           {{x | x i IN u} | i IN k /\ open_in (tops i) u})
+          u' /\
+          topspace (product_topology k tops) INTER u' =
+          cartesian_product k u [79]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
   (parse_term
-     "INTERS (IMAGE (\\i. {x | x i IN u i})\n             {i | i IN k /\\ ~(u i = topspace((tops:K->A topology) i))})")),63,62,79;
+     "INTERS (IMAGE (\\i. {x | x i IN u i})\n             {i | i IN k /\\ ~(u i = topspace((tops:K->A topology) i))})")),62,61,78;
     qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [relative_to]),63,62,80;
-  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),61;
-  !(x:(K->A)->bool).
-      (x:(K->A)->bool) IN
-      {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-       (k:K->bool)
-       (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                         {(i:K) | (i:K) IN (k:K->bool) /\
-                                                  ~((u:K->A->bool)
-                                                    (i:K) =
-                                                    (topspace:(A)topology->A->bool)
-                                                    ((tops:K->(A)topology)
-                                                    (i:K)))} /\
-                                         (!(i:K).
-                                              (i:K) IN (k:K->bool)
-                                              ==> (open_in:(A)topology->(A->bool)->bool)
-                                                  ((tops:K->(A)topology)
-                                                  (i:K))
-                                                  ((u:K->A->bool)
-                                                  (i:K)))}
-      ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-           {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                         (k:K->bool) /\
-                                                         (open_in:(A)topology->(A->bool)->bool)
-                                                         ((tops:K->(A)topology)
-                                                         (i:K))
-                                                         (u:A->bool)} relative_to
-           (topspace:(K->A)topology->(K->A)->bool)
-           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-            (k:K->bool)
-           (tops:K->(A)topology)))
-          (x:(K->A)->bool) [81]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),60;
-  (!(x:(K->A)->bool).
-       ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-        {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                      (k:K->bool) /\
-                                                      (open_in:(A)topology->(A->bool)->bool)
-                                                      ((tops:K->(A)topology)
-                                                      (i:K))
-                                                      (u:A->bool)} relative_to
-        (topspace:(K->A)topology->(K->A)->bool)
-        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-         (k:K->bool)
-        (tops:K->(A)topology)))
-       (x:(K->A)->bool)
-       ==> (x:(K->A)->bool) IN
-           {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-            (k:K->bool)
-            (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                              {(i:K) | (i:K) IN
-                                                       (k:K->bool) /\
-                                                       ~((u:K->A->bool)
-                                                         (i:K) =
-                                                         (topspace:(A)topology->A->bool)
-                                                         ((tops:K->(A)topology)
-                                                         (i:K)))} /\
-                                              (!(i:K).
-                                                   (i:K) IN (k:K->bool)
-                                                   ==> (open_in:(A)topology->(A->bool)->bool)
-                                                       ((tops:K->(A)topology)
-                                                       (i:K))
-                                                       ((u:K->A->bool)
-                                                       (i:K)))}) /\
-  (!(x:(K->A)->bool).
-       (x:(K->A)->bool) IN
-       {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-        (k:K->bool)
-        (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                          {(i:K) | (i:K) IN (k:K->bool) /\
-                                                   ~((u:K->A->bool)
-                                                     (i:K) =
-                                                     (topspace:(A)topology->A->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K)))} /\
-                                          (!(i:K).
-                                               (i:K) IN (k:K->bool)
-                                               ==> (open_in:(A)topology->(A->bool)->bool)
-                                                   ((tops:K->(A)topology)
-                                                   (i:K))
-                                                   ((u:K->A->bool)
-                                                   (i:K)))}
-       ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-            {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                          (k:K->bool) /\
-                                                          (open_in:(A)topology->(A->bool)->bool)
-                                                          ((tops:K->(A)topology)
-                                                          (i:K))
-                                                          (u:A->bool)} relative_to
-            (topspace:(K->A)topology->(K->A)->bool)
-            ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-             (k:K->bool)
-            (tops:K->(A)topology)))
-           (x:(K->A)->bool)) [82]
-    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),59,81;
-  !(x:(K->A)->bool).
-      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                     (k:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K))
-                                                     (u:A->bool)} relative_to
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (k:K->bool)
-       (tops:K->(A)topology)))
-      (x:(K->A)->bool) =
-      ((x:(K->A)->bool) IN
-       {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-        (k:K->bool)
-        (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                          {(i:K) | (i:K) IN (k:K->bool) /\
-                                                   ~((u:K->A->bool)
-                                                     (i:K) =
-                                                     (topspace:(A)topology->A->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K)))} /\
-                                          (!(i:K).
-                                               (i:K) IN (k:K->bool)
-                                               ==> (open_in:(A)topology->(A->bool)->bool)
-                                                   ((tops:K->(A)topology)
-                                                   (i:K))
-                                                   ((u:K->A->bool)
-                                                   (i:K)))}) [83]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [relative_to]),62,61,79;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),60;
+  !x.
+      x IN
+      {cartesian_product k u | u | FINITE
+                                   {i | i IN k /\
+                                        ~(u i = topspace (tops i))} /\
+                                   (!i.
+                                        i IN k
+                                        ==> open_in (tops i) (u i))}
+      ==> (FINITE INTERSECTION_OF
+           {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+           topspace (product_topology k tops))
+          x [80]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),59;
+  (!x.
+       (FINITE INTERSECTION_OF
+        {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+        topspace (product_topology k tops))
+       x
+       ==> x IN
+           {cartesian_product k u | u | FINITE
+                                        {i | i IN k /\
+                                             ~(u i = topspace (tops i))} /\
+                                        (!i.
+                                             i IN k
+                                             ==> open_in (tops i) (u i))}) /\
+  (!x.
+       x IN
+       {cartesian_product k u | u | FINITE
+                                    {i | i IN k /\
+                                         ~(u i = topspace (tops i))} /\
+                                    (!i.
+                                         i IN k
+                                         ==> open_in (tops i) (u i))}
+       ==> (FINITE INTERSECTION_OF
+            {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+            topspace (product_topology k tops))
+           x) [81] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),58,80;
+  !x.
+      (FINITE INTERSECTION_OF
+       {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+       topspace (product_topology k tops))
+      x =
+      (x IN
+       {cartesian_product k u | u | FINITE
+                                    {i | i IN k /\
+                                         ~(u i = topspace (tops i))} /\
+                                    (!i.
+                                         i IN k
+                                         ==> open_in (tops i) (u i))}) [82]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
-  [FORALL_AND_THM; TAUT (parse_term "(p <=> q) <=> (p ==> q) /\\ (q ==> p)")]),82;
-  !(x:(K->A)->bool).
-      ((x:(K->A)->bool) IN
-       (FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-       {{(x:K->A) | (x:K->A) (i:K) IN (u:A->bool)} | (i:K) IN
-                                                     (k:K->bool) /\
-                                                     (open_in:(A)topology->(A->bool)->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K))
-                                                     (u:A->bool)} relative_to
-       (topspace:(K->A)topology->(K->A)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        (k:K->bool)
-       (tops:K->(A)topology))) =
-      ((x:(K->A)->bool) IN
-       {(cartesian_product:(K->bool)->(K->A->bool)->(K->A)->bool)
-        (k:K->bool)
-        (u:K->A->bool) | (u:K->A->bool) | (FINITE:(K->bool)->bool)
-                                          {(i:K) | (i:K) IN (k:K->bool) /\
-                                                   ~((u:K->A->bool)
-                                                     (i:K) =
-                                                     (topspace:(A)topology->A->bool)
-                                                     ((tops:K->(A)topology)
-                                                     (i:K)))} /\
-                                          (!(i:K).
-                                               (i:K) IN (k:K->bool)
-                                               ==> (open_in:(A)topology->(A->bool)->bool)
-                                                   ((tops:K->(A)topology)
-                                                   (i:K))
-                                                   ((u:K->A->bool)
-                                                   (i:K)))}) [84]
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) BINDER_CONV LAND_CONV) [IN]),83;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [EXTENSION]),84;
+  [FORALL_AND_THM; TAUT (parse_term "(p <=> q) <=> (p ==> q) /\\ (q ==> p)")]),81;
+  !x.
+      (x IN
+       FINITE INTERSECTION_OF
+       {{x | x i IN u} | i IN k /\ open_in (tops i) u} relative_to
+       topspace (product_topology k tops)) =
+      (x IN
+       {cartesian_product k u | u | FINITE
+                                    {i | i IN k /\
+                                         ~(u i = topspace (tops i))} /\
+                                    (!i.
+                                         i IN k
+                                         ==> open_in (tops i) (u i))}) [83]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) BINDER_CONV LAND_CONV) [IN]),82;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [EXTENSION]),83;
 |miz}));;
 
 let OPEN_IN_PRODUCT_TOPOLOGY_ALT = Miz3_inline.prove
@@ -24574,476 +19853,190 @@ let CONTINUOUS_MAP_COMPONENTWISE = Miz3_inline.prove
        continuous_map (top,product_topology t tops) f <=>
        IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
        !k. k IN t ==> continuous_map (top,tops k) (\x. f x k)`,
-  ("@binding:Multivariate/metric.ml:4298:4:CONTINUOUS_MAP_COMPONENTWISE:0", {miz|!(top:(A)topology) (tops:K->(B)topology) (t:K->bool) (f:A->K->B).
-    (continuous_map:(A)topology#(K->B)topology->(A->K->B)->bool)
-    ((top:(A)topology),
-     (product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-     (t:K->bool)
-     (tops:K->(B)topology))
-    (f:A->K->B) =
-    ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-     ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-     (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-     (!(k:K).
-          (k:K) IN (t:K->bool)
-          ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-              ((top:(A)topology),(tops:K->(B)topology) (k:K))
-              (\(x:A). (f:A->K->B) (x:A) (k:K)))) [1]
+  ("@binding:Multivariate/metric.ml:4298:4:CONTINUOUS_MAP_COMPONENTWISE:0", {miz|(!(top :(A)topology).
+ (!(tops :K->(B)topology).
+  !t f.
+      continuous_map (top,product_topology t tops) f =
+      (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+       (!k. k IN t ==> continuous_map (top,tops k) (\x. f x k))))) [1]
 proof
-  !(t:K->bool) (top:(A)topology) (tops:K->(B)topology) (f:A->K->B).
-      (continuous_map:(A)topology#(K->B)topology->(A->K->B)->bool)
-      ((top:(A)topology),
-       (product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-       (t:K->bool)
-       (tops:K->(B)topology))
-      (f:A->K->B) =
-      ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-       (!(k:K).
-            (k:K) IN (t:K->bool)
-            ==> (continuous_map:(A)topology#(B)topology->(A->B)->bool)
-                ((top:(A)topology),(tops:K->(B)topology) (k:K))
-                (\(x:A). (f:A->K->B) (x:A) (k:K)))) [2]
+  !t (top :(A)topology) (tops :K->(B)topology) f.
+      continuous_map
+      ((top :(A)topology),product_topology t (tops :K->(B)topology))
+      f =
+      (IMAGE f (topspace (top :(A)topology)) SUBSET EXTENSIONAL t /\
+       (!k.
+            k IN t
+            ==> continuous_map
+                ((top :(A)topology),(tops :K->(B)topology) k)
+                (\x. f x k))) [2]
   proof
     let t be K->bool;
     let top be (A)topology;
     let tops be K->(B)topology;
     let f be A->K->B;
-    (!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool)
-    ((f:A->K->B) (x:A)))
-    ==> ((!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool)
-        ((f:A->K->B) (x:A)) /\
-        (!(k:K).
-             (k:K) IN (t:K->bool)
-             ==> (f:A->K->B) (x:A) (k:K) IN
-                 (topspace:(B)topology->B->bool)
-                 ((tops:K->(B)topology) (k:K)))) /\
-    (!(u:(K->B)->bool).
-    (open_in:(K->B)topology->((K->B)->bool)->bool)
-    ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-     (t:K->bool)
-    (tops:K->(B)topology))
-    (u:(K->B)->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-        {(x:A) | (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                 (f:A->K->B) (x:A) IN (u:(K->B)->bool)})) =
-    ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-    (!(k:K).
-    (k:K) IN (t:K->bool)
-    ==> (!(x:A).
-             (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-             ==> (f:A->K->B) (x:A) (k:K) IN
-                 (topspace:(B)topology->B->bool)
-                 ((tops:K->(B)topology) (k:K))) /\
-        (!(u:B->bool).
-             (open_in:(B)topology->(B->bool)->bool)
-             ((tops:K->(B)topology) (k:K))
-             (u:B->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) (k:K) IN (u:B->bool)}))) [3]
+    (!x. x IN topspace top ==> EXTENSIONAL t (f x))
+    ==> ((!x.
+    x IN topspace top
+    ==> EXTENSIONAL t (f x) /\
+        (!k. k IN t ==> f x k IN topspace (tops k))) /\
+    (!u.
+    open_in (product_topology t tops) u
+    ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+    (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+    (!k.
+    k IN t
+    ==> (!x. x IN topspace top ==> f x k IN topspace (tops k)) /\
+        (!u.
+             open_in (tops k) u
+             ==> open_in top {x | x IN topspace top /\ f x k IN u}))) [3]
     proof
-      assume !(x:A).
-                 (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology)
-                 ==> (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool)
-                     ((f:A->K->B) (x:A)) [4];
-      (!(k:K) (x:A).
-           (k:K) IN (t:K->bool) /\
-           (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-           ==> (f:A->K->B) (x:A) (k:K) IN
-               (topspace:(B)topology->B->bool)
-               ((tops:K->(B)topology) (k:K)))
-      ==> ((!(x:A).
-                (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology)
-                ==> (!(k:K).
-                         (k:K) IN (t:K->bool)
-                         ==> (f:A->K->B) (x:A) (k:K) IN
-                             (topspace:(B)topology->B->bool)
-                             ((tops:K->(B)topology) (k:K)))) /\
-           (!(u:(K->B)->bool).
-                (open_in:(K->B)topology->((K->B)->bool)->bool)
-                ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                 (t:K->bool)
-                (tops:K->(B)topology))
-                (u:(K->B)->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (f:A->K->B) (x:A) IN (u:(K->B)->bool)})) =
-          ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-           ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-           (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-           (!(k:K).
-                (k:K) IN (t:K->bool)
-                ==> (!(x:A).
-                         (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology)
-                         ==> (f:A->K->B) (x:A) (k:K) IN
-                             (topspace:(B)topology->B->bool)
-                             ((tops:K->(B)topology) (k:K))) /\
-                    (!(u:B->bool).
-                         (open_in:(B)topology->(B->bool)->bool)
-                         ((tops:K->(B)topology) (k:K))
-                         (u:B->bool)
-                         ==> (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             {(x:A) | (x:A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (f:A->K->B) (x:A) (k:K) IN
-                                      (u:B->bool)}))) [5]
+      assume !x. x IN topspace top ==> EXTENSIONAL t (f x) [4];
+      (!k x.
+           k IN t /\ x IN topspace top ==> f x k IN topspace (tops k))
+      ==> ((!x.
+                x IN topspace top
+                ==> (!k. k IN t ==> f x k IN topspace (tops k))) /\
+           (!u.
+                open_in (product_topology t tops) u
+                ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+          (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+           (!k.
+                k IN t
+                ==> (!x.
+                         x IN topspace top
+                         ==> f x k IN topspace (tops k)) /\
+                    (!u.
+                         open_in (tops k) u
+                         ==> open_in top
+                             {x | x IN topspace top /\ f x k IN u}))) [5]
       proof
-        assume !(k:K) (x:A).
-                   (k:K) IN (t:K->bool) /\
-                   (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology)
-                   ==> (f:A->K->B) (x:A) (k:K) IN
-                       (topspace:(B)topology->B->bool)
-                       ((tops:K->(B)topology) (k:K)) [6];
-        (IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) [7]
+        assume !k x.
+                   k IN t /\ x IN topspace top
+                   ==> f x k IN topspace (tops k) [6];
+        IMAGE f (topspace top) SUBSET EXTENSIONAL t [7]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),4,6;
-        (!(u:(K->B)->bool).
-             (open_in:(K->B)topology->((K->B)->bool)->bool)
-             ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-              (t:K->bool)
-             (tops:K->(B)topology))
-             (u:(K->B)->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) IN (u:(K->B)->bool)})
-        ==> (!(k:K) (u:B->bool).
-                 (k:K) IN (t:K->bool) /\
-                 (open_in:(B)topology->(B->bool)->bool)
-                 ((tops:K->(B)topology) (k:K))
-                 (u:B->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     (top:(A)topology)
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->K->B) (x:A) (k:K) IN (u:B->bool)}) [8]
+        (!u.
+             open_in (product_topology t tops) u
+             ==> open_in top {x | x IN topspace top /\ f x IN u})
+        ==> (!k u.
+                 k IN t /\ open_in (tops k) u
+                 ==> open_in top {x | x IN topspace top /\ f x k IN u}) [8]
         proof
-          assume !(u:(K->B)->bool).
-                     (open_in:(K->B)topology->((K->B)->bool)->bool)
-                     ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                      (t:K->bool)
-                     (tops:K->(B)topology))
-                     (u:(K->B)->bool)
-                     ==> (open_in:(A)topology->(A->bool)->bool)
-                         (top:(A)topology)
-                         {(x:A) | (x:A) IN
-                                  (topspace:(A)topology->A->bool)
-                                  (top:(A)topology) /\
-                                  (f:A->K->B) (x:A) IN (u:(K->B)->bool)} [9];
-          !(k:K) (u:B->bool).
-              (k:K) IN (t:K->bool) /\
-              (open_in:(B)topology->(B->bool)->bool)
-              ((tops:K->(B)topology) (k:K))
-              (u:B->bool)
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (f:A->K->B) (x:A) (k:K) IN (u:B->bool)} [10]
+          assume !u.
+                     open_in (product_topology t tops) u
+                     ==> open_in top
+                         {x | x IN topspace top /\ f x IN u} [9];
+          !k u.
+              k IN t /\ open_in (tops k) u
+              ==> open_in top {x | x IN topspace top /\ f x k IN u} [10]
           proof
             let k be K;
             let u be B->bool;
-            (k:K) IN (t:K->bool) /\
-            (open_in:(B)topology->(B->bool)->bool)
-            ((tops:K->(B)topology) (k:K))
-            (u:B->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->K->B) (x:A) (k:K) IN (u:B->bool)} [11]
+            k IN t /\ open_in (tops k) u
+            ==> open_in top {x | x IN topspace top /\ f x k IN u} [11]
             proof
-              assume (k:K) IN (t:K->bool) /\
-                     (open_in:(B)topology->(B->bool)->bool)
-                     ((tops:K->(B)topology) (k:K))
-                     (u:B->bool) [12];
-              ((k:K) IN (t:K->bool) /\
-               (open_in:(B)topology->(B->bool)->bool)
-               ((tops:K->(B)topology) (k:K))
-               (u:B->bool)) /\
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} =
-              {(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} [13]
+              assume k IN t /\ open_in (tops k) u [12];
+              (k IN t /\ open_in (tops k) u) /\
+              {y | y k IN u} = {x | x k IN u} [13]
                 by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),4,6,12;
-              ?(k':K) (u':B->bool).
-                  ((k':K) IN (t:K->bool) /\
-                   (open_in:(B)topology->(B->bool)->bool)
-                   ((tops:K->(B)topology) (k':K))
-                   (u':B->bool)) /\
-                  {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} =
-                  {(x:K->B) | (x:K->B) (k':K) IN (u':B->bool)} [14]
+              ?k' u'.
+                  (k' IN t /\ open_in (tops k') u') /\
+                  {y | y k IN u} = {x | x k' IN u'} [14]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "k:K"; parse_term "u:B->bool"]),4,6,12,13;
-              {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | (k:K) IN
-                                                            (t:K->bool) /\
-                                                            (open_in:(B)topology->(B->bool)->bool)
-                                                            ((tops:K->(B)topology)
-                                                            (k:K))
-                                                            (u:B->bool)}
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} [15]
+              {{x | x k IN u} | k IN t /\ open_in (tops k) u}
+              {y | y k IN u} [15]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),4,6,12,14;
-              ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-               {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | (k:K) IN
-                                                             (t:K->bool) /\
-                                                             (open_in:(B)topology->(B->bool)->bool)
-                                                             ((tops:K->(B)topology)
-                                                             (k:K))
-                                                             (u:B->bool)})
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} [16]
+              (FINITE INTERSECTION_OF
+               {{x | x k IN u} | k IN t /\ open_in (tops k) u})
+              {y | y k IN u} [16]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC FINITE_INTERSECTION_OF_INC),4,6,12,15;
-              ((ARBITRARY:(((K->B)->bool)->bool)->bool) UNION_OF
-               ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | (k:K) IN
-                                                              (t:K->bool) /\
-                                                              (open_in:(B)topology->(B->bool)->bool)
-                                                              (
-                                                              (tops:K->(B)topology)
-                                                              (k:K))
-                                                              (u:B->bool)}))
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} [17]
+              (ARBITRARY UNION_OF
+               (FINITE INTERSECTION_OF
+                {{x | x k IN u} | k IN t /\ open_in (tops k) u}))
+              {y | y k IN u} [17]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC ARBITRARY_UNION_OF_INC),4,6,12,16;
-              {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                          (t:K->bool)
-                          (x:K->B) /\
-                          (!(k:K).
-                               (k:K) IN (t:K->bool)
-                               ==> (x:K->B) (k:K) IN
-                                   (topspace:(B)topology->B->bool)
-                                   ((tops:K->(B)topology) (k:K)))} INTER
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} =
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-              {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                          (t:K->bool)
-                          (x:K->B) /\
-                          (!(k:K).
-                               (k:K) IN (t:K->bool)
-                               ==> (x:K->B) (k:K) IN
-                                   (topspace:(B)topology->B->bool)
-                                   ((tops:K->(B)topology) (k:K)))} [18]
+              {x | EXTENSIONAL t x /\
+                   (!k. k IN t ==> x k IN topspace (tops k))} INTER
+              {y | y k IN u} =
+              {y | y k IN u} INTER
+              {x | EXTENSIONAL t x /\
+                   (!k. k IN t ==> x k IN topspace (tops k))} [18]
                 by MIZ3_HOL_CONTEXT [""; ""; ""] (SET_TAC []),4,6,12;
-              ((ARBITRARY:(((K->B)->bool)->bool)->bool) UNION_OF
-               ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | (k:K) IN
-                                                              (t:K->bool) /\
-                                                              (open_in:(B)topology->(B->bool)->bool)
-                                                              (
-                                                              (tops:K->(B)topology)
-                                                              (k:K))
-                                                              (u:B->bool)}))
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} /\
-              {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                          (t:K->bool)
-                          (x:K->B) /\
-                          (!(k:K).
-                               (k:K) IN (t:K->bool)
-                               ==> (x:K->B) (k:K) IN
-                                   (topspace:(B)topology->B->bool)
-                                   ((tops:K->(B)topology) (k:K)))} INTER
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} =
-              {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-              {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                          (t:K->bool)
-                          (x:K->B) /\
-                          (!(k:K).
-                               (k:K) IN (t:K->bool)
-                               ==> (x:K->B) (k:K) IN
-                                   (topspace:(B)topology->B->bool)
-                                   ((tops:K->(B)topology) (k:K)))} [19]
+              (ARBITRARY UNION_OF
+               (FINITE INTERSECTION_OF
+                {{x | x k IN u} | k IN t /\ open_in (tops k) u}))
+              {y | y k IN u} /\
+              {x | EXTENSIONAL t x /\
+                   (!k. k IN t ==> x k IN topspace (tops k))} INTER
+              {y | y k IN u} =
+              {y | y k IN u} INTER
+              {x | EXTENSIONAL t x /\
+                   (!k. k IN t ==> x k IN topspace (tops k))} [19]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),4,6,12,17,18;
-              ?(u':(K->B)->bool).
-                  ((ARBITRARY:(((K->B)->bool)->bool)->bool) UNION_OF
-                   ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                    {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                    (k:K) IN (t:K->bool) /\
-                    (open_in:(B)topology->(B->bool)->bool)
-                    ((tops:K->(B)topology) (k:K))
-                    (u:B->bool)}))
-                  (u':(K->B)->bool) /\
-                  {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                              (t:K->bool)
-                              (x:K->B) /\
-                              (!(k:K).
-                                   (k:K) IN (t:K->bool)
-                                   ==> (x:K->B) (k:K) IN
-                                       (topspace:(B)topology->B->bool)
-                                       ((tops:K->(B)topology) (k:K)))} INTER
-                  (u':(K->B)->bool) =
-                  {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-                  {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                              (t:K->bool)
-                              (x:K->B) /\
-                              (!(k:K).
-                                   (k:K) IN (t:K->bool)
-                                   ==> (x:K->B) (k:K) IN
-                                       (topspace:(B)topology->B->bool)
-                                       ((tops:K->(B)topology) (k:K)))} [20]
+              ?u'.
+                  (ARBITRARY UNION_OF
+                   (FINITE INTERSECTION_OF
+                    {{x | x k IN u} | k IN t /\ open_in (tops k) u}))
+                  u' /\
+                  {x | EXTENSIONAL t x /\
+                       (!k. k IN t ==> x k IN topspace (tops k))} INTER
+                  u' =
+                  {y | y k IN u} INTER
+                  {x | EXTENSIONAL t x /\
+                       (!k. k IN t ==> x k IN topspace (tops k))} [20]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "{y:K->B | y k IN u}")),4,6,12,19;
-              ((ARBITRARY:(((K->B)->bool)->bool)->bool) UNION_OF
-               ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | (k:K) IN
-                                                              (t:K->bool) /\
-                                                              (open_in:(B)topology->(B->bool)->bool)
-                                                              (
-                                                              (tops:K->(B)topology)
-                                                              (k:K))
-                                                              (u:B->bool)}) relative_to
-               (topspace:(K->B)topology->(K->B)->bool)
-               ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                (t:K->bool)
-               (tops:K->(B)topology)))
-              ({(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-               (topspace:(K->B)topology->(K->B)->bool)
-               ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                (t:K->bool)
-               (tops:K->(B)topology))) [21]
+              (ARBITRARY UNION_OF
+               (FINITE INTERSECTION_OF
+                {{x | x k IN u} | k IN t /\ open_in (tops k) u}) relative_to
+               topspace (product_topology t tops))
+              ({y | y k IN u} INTER topspace (product_topology t tops)) [21]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [relative_to; TOPSPACE_PRODUCT_TOPOLOGY_ALT]),4,6,12,20;
-              ((ARBITRARY:(((K->B)->bool)->bool)->bool) UNION_OF
-               ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | (k:K) IN
-                                                              (t:K->bool) /\
-                                                              (open_in:(B)topology->(B->bool)->bool)
-                                                              (
-                                                              (tops:K->(B)topology)
-                                                              (k:K))
-                                                              (u:B->bool)} relative_to
-                (topspace:(K->B)topology->(K->B)->bool)
-                ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                 (t:K->bool)
-                (tops:K->(B)topology))))
-              ({(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-               (topspace:(K->B)topology->(K->B)->bool)
-               ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                (t:K->bool)
-               (tops:K->(B)topology))) [22]
+              (ARBITRARY UNION_OF
+               (FINITE INTERSECTION_OF
+                {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                topspace (product_topology t tops)))
+              ({y | y k IN u} INTER topspace (product_topology t tops)) [22]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM ARBITRARY_UNION_OF_RELATIVE_TO]),4,6,12,21;
-              (open_in:(K->B)topology->((K->B)->bool)->bool)
-              ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-               (t:K->bool)
-              (tops:K->(B)topology))
-              ({(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-               (topspace:(K->B)topology->(K->B)->bool)
-               ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                (t:K->bool)
-               (tops:K->(B)topology))) [23]
+              open_in (product_topology t tops)
+              ({y | y k IN u} INTER topspace (product_topology t tops)) [23]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY]),4,6,12,22;
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->K->B) (x:A) IN
-                       {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-                       {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                                   (t:K->bool)
-                                   (x:K->B) /\
-                                   (!(k:K).
-                                        (k:K) IN (t:K->bool)
-                                        ==> (x:K->B) (k:K) IN
-                                            (topspace:(B)topology->B->bool)
-                                            ((tops:K->(B)topology)
-                                            (k:K)))}} =
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->K->B) (x:A) (k:K) IN (u:B->bool)} [24]
+              {x | x IN topspace top /\
+                   f x IN
+                   {y | y k IN u} INTER
+                   {x | EXTENSIONAL t x /\
+                        (!k. k IN t ==> x k IN topspace (tops k))}} =
+              {x | x IN topspace top /\ f x k IN u} [24]
                 by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),4,6,12;
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->K->B) (x:A) IN
-                       {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-                       (topspace:(K->B)topology->(K->B)->bool)
-                       ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                        (t:K->bool)
-                       (tops:K->(B)topology))} =
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->K->B) (x:A) (k:K) IN (u:B->bool)} [25]
+              {x | x IN topspace top /\
+                   f x IN
+                   {y | y k IN u} INTER
+                   topspace (product_topology t tops)} =
+              {x | x IN topspace top /\ f x k IN u} [25]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY_ALT]),4,6,12,24;
-              (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->K->B) (x:A) IN
-                       {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-                       (topspace:(K->B)topology->(K->B)->bool)
-                       ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                        (t:K->bool)
-                       (tops:K->(B)topology))} =
-              (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->K->B) (x:A) (k:K) IN (u:B->bool)} [26]
+              open_in top
+              {x | x IN topspace top /\
+                   f x IN
+                   {y | y k IN u} INTER
+                   topspace (product_topology t tops)} =
+              open_in top {x | x IN topspace top /\ f x k IN u} [26]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),4,6,12,25;
-              (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-              {(x:A) | (x:A) IN
-                       (topspace:(A)topology->A->bool)
-                       (top:(A)topology) /\
-                       (f:A->K->B) (x:A) IN
-                       {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-                       (topspace:(K->B)topology->(K->B)->bool)
-                       ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                        (t:K->bool)
-                       (tops:K->(B)topology))}
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (f:A->K->B) (x:A) (k:K) IN (u:B->bool)} [27]
+              open_in top
+              {x | x IN topspace top /\
+                   f x IN
+                   {y | y k IN u} INTER
+                   topspace (product_topology t tops)}
+              ==> open_in top {x | x IN topspace top /\ f x k IN u} [27]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),4,6,12,26;
-              ((open_in:(K->B)topology->((K->B)->bool)->bool)
-               ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                (t:K->bool)
-               (tops:K->(B)topology))
-               ({(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-                (topspace:(K->B)topology->(K->B)->bool)
-                ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                 (t:K->bool)
-                (tops:K->(B)topology)))
-               ==> (open_in:(A)topology->(A->bool)->bool)
-                   (top:(A)topology)
-                   {(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (f:A->K->B) (x:A) IN
-                            {(y:K->B) | (y:K->B) (k:K) IN (u:B->bool)} INTER
-                            (topspace:(K->B)topology->(K->B)->bool)
-                            ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                             (t:K->bool)
-                            (tops:K->(B)topology))})
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (f:A->K->B) (x:A) (k:K) IN (u:B->bool)} [28]
+              (open_in (product_topology t tops)
+               ({y | y k IN u} INTER
+                topspace (product_topology t tops))
+               ==> open_in top
+                   {x | x IN topspace top /\
+                        f x IN
+                        {y | y k IN u} INTER
+                        topspace (product_topology t tops)})
+              ==> open_in top {x | x IN topspace top /\ f x k IN u} [28]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),4,6,12,23,27;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM
@@ -25055,822 +20048,353 @@ proof
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT DISCH_TAC),4,6,9,11;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "k:K"; parse_term "u:B->bool"]),4,6,9,10;
-        (!(k:K) (u:B->bool).
-             (k:K) IN (t:K->bool) /\
-             (open_in:(B)topology->(B->bool)->bool)
-             ((tops:K->(B)topology) (k:K))
-             (u:B->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) (k:K) IN (u:B->bool)})
-        ==> (!(u:(K->B)->bool).
-                 (open_in:(K->B)topology->((K->B)->bool)->bool)
-                 ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                  (t:K->bool)
-                 (tops:K->(B)topology))
-                 (u:(K->B)->bool)
-                 ==> (open_in:(A)topology->(A->bool)->bool)
-                     (top:(A)topology)
-                     {(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->K->B) (x:A) IN (u:(K->B)->bool)}) [29]
+        (!k u.
+             k IN t /\ open_in (tops k) u
+             ==> open_in top {x | x IN topspace top /\ f x k IN u})
+        ==> (!u.
+                 open_in (product_topology t tops) u
+                 ==> open_in top {x | x IN topspace top /\ f x IN u}) [29]
         proof
-          assume !(k:K) (u:B->bool).
-                     (k:K) IN (t:K->bool) /\
-                     (open_in:(B)topology->(B->bool)->bool)
-                     ((tops:K->(B)topology) (k:K))
-                     (u:B->bool)
-                     ==> (open_in:(A)topology->(A->bool)->bool)
-                         (top:(A)topology)
-                         {(x:A) | (x:A) IN
-                                  (topspace:(A)topology->A->bool)
-                                  (top:(A)topology) /\
-                                  (f:A->K->B) (x:A) (k:K) IN
-                                  (u:B->bool)} [30];
-          !(v:((K->B)->bool)->bool).
-              (!(c:(K->B)->bool).
-                   (c:(K->B)->bool) IN (v:((K->B)->bool)->bool)
-                   ==> ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                        {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                        (k:K) IN (t:K->bool) /\
-                        (open_in:(B)topology->(B->bool)->bool)
-                        ((tops:K->(B)topology) (k:K))
-                        (u:B->bool)} relative_to
-                        (topspace:(K->B)topology->(K->B)->bool)
-                        ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                         (t:K->bool)
-                        (tops:K->(B)topology)))
-                       (c:(K->B)->bool))
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (f:A->K->B) (x:A) IN
-                           (UNIONS:(((K->B)->bool)->bool)->(K->B)->bool)
-                           (v:((K->B)->bool)->bool)} [31]
+          assume !k u.
+                     k IN t /\ open_in (tops k) u
+                     ==> open_in top
+                         {x | x IN topspace top /\ f x k IN u} [30];
+          !v.
+              (!c.
+                   c IN v
+                   ==> (FINITE INTERSECTION_OF
+                        {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                        topspace (product_topology t tops))
+                       c)
+              ==> open_in top
+                  {x | x IN topspace top /\ f x IN UNIONS v} [31]
           proof
             let v be ((K->B)->bool)->bool;
-            (!(c:(K->B)->bool).
-                 (c:(K->B)->bool) IN (v:((K->B)->bool)->bool)
-                 ==> ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                      {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                      (k:K) IN (t:K->bool) /\
-                      (open_in:(B)topology->(B->bool)->bool)
-                      ((tops:K->(B)topology) (k:K))
-                      (u:B->bool)} relative_to
-                      (topspace:(K->B)topology->(K->B)->bool)
-                      ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                       (t:K->bool)
-                      (tops:K->(B)topology)))
-                     (c:(K->B)->bool))
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->K->B) (x:A) IN
-                         (UNIONS:(((K->B)->bool)->bool)->(K->B)->bool)
-                         (v:((K->B)->bool)->bool)} [32]
+            (!c.
+                 c IN v
+                 ==> (FINITE INTERSECTION_OF
+                      {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                      topspace (product_topology t tops))
+                     c)
+            ==> open_in top {x | x IN topspace top /\ f x IN UNIONS v} [32]
             proof
-              assume !(c:(K->B)->bool).
-                         (c:(K->B)->bool) IN (v:((K->B)->bool)->bool)
-                         ==> ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                              {{(x:K->B) | (x:K->B) (k:K) IN
-                                           (u:B->bool)} | (k:K) IN
-                                                          (t:K->bool) /\
-                                                          (open_in:(B)topology->(B->bool)->bool)
-                                                          ((tops:K->(B)topology)
-                                                          (k:K))
-                                                          (u:B->bool)} relative_to
-                              (topspace:(K->B)topology->(K->B)->bool)
-                              ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                               (t:K->bool)
-                              (tops:K->(B)topology)))
-                             (c:(K->B)->bool) [33];
-              !(w:((K->B)->bool)->bool).
-                  (FINITE:(((K->B)->bool)->bool)->bool)
-                  (w:((K->B)->bool)->bool) /\
-                  (!(c:(K->B)->bool).
-                       (c:(K->B)->bool) IN (w:((K->B)->bool)->bool)
-                       ==> {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                           (k:K) IN (t:K->bool) /\
-                           (open_in:(B)topology->(B->bool)->bool)
-                           ((tops:K->(B)topology) (k:K))
-                           (u:B->bool)}
-                           (c:(K->B)->bool))
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (f:A->K->B) (x:A) IN
-                               (topspace:(K->B)topology->(K->B)->bool)
-                               ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                                (t:K->bool)
-                               (tops:K->(B)topology)) INTER
-                               (INTERS:(((K->B)->bool)->bool)->(K->B)->bool)
-                               (w:((K->B)->bool)->bool)} [34]
+              assume !c.
+                         c IN v
+                         ==> (FINITE INTERSECTION_OF
+                              {{x | x k IN u} | k IN t /\
+                                                open_in (tops k) u} relative_to
+                              topspace (product_topology t tops))
+                             c [33];
+              !w.
+                  FINITE w /\
+                  (!c.
+                       c IN w
+                       ==> {{x | x k IN u} | k IN t /\
+                                             open_in (tops k) u}
+                           c)
+                  ==> open_in top
+                      {x | x IN topspace top /\
+                           f x IN
+                           topspace (product_topology t tops) INTER
+                           INTERS w} [34]
               proof
                 let w be ((K->B)->bool)->bool;
-                (!(c:(K->B)->bool).
-                     (c:(K->B)->bool) IN (w:((K->B)->bool)->bool)
-                     ==> {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                         (k:K) IN (t:K->bool) /\
-                         (open_in:(B)topology->(B->bool)->bool)
-                         ((tops:K->(B)topology) (k:K))
-                         (u:B->bool)}
-                         (c:(K->B)->bool))
-                ==> (FINITE:(((K->B)->bool)->bool)->bool)
-                    (w:((K->B)->bool)->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (f:A->K->B) (x:A) IN
-                             (topspace:(K->B)topology->(K->B)->bool)
-                             ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                              (t:K->bool)
-                             (tops:K->(B)topology)) INTER
-                             (INTERS:(((K->B)->bool)->bool)->(K->B)->bool)
-                             (w:((K->B)->bool)->bool)} [35]
+                (!c.
+                     c IN w
+                     ==> {{x | x k IN u} | k IN t /\ open_in (tops k) u}
+                         c)
+                ==> FINITE w
+                ==> open_in top
+                    {x | x IN topspace top /\
+                         f x IN
+                         topspace (product_topology t tops) INTER
+                         INTERS w} [35]
                 proof
-                  assume !(c:(K->B)->bool).
-                             (c:(K->B)->bool) IN
-                             (w:((K->B)->bool)->bool)
-                             ==> {{(x:K->B) | (x:K->B) (k:K) IN
-                                              (u:B->bool)} | (k:K) IN
-                                                             (t:K->bool) /\
-                                                             (open_in:(B)topology->(B->bool)->bool)
-                                                             ((tops:K->(B)topology)
-                                                             (k:K))
-                                                             (u:B->bool)}
-                                 (c:(K->B)->bool) [36];
-                  assume (FINITE:(((K->B)->bool)->bool)->bool)
-                         (w:((K->B)->bool)->bool) [37];
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (f:A->K->B) (x:A) IN
-                           {(x:K->B) | (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                                       (t:K->bool)
-                                       (x:K->B) /\
-                                       (!(k:K).
-                                            (k:K) IN (t:K->bool)
-                                            ==> (x:K->B) (k:K) IN
-                                                (topspace:(B)topology->B->bool)
-                                                ((tops:K->(B)topology)
-                                                (k:K)))}} =
-                  (topspace:(A)topology->A->bool) (top:(A)topology) [38]
+                  assume !c.
+                             c IN w
+                             ==> {{x | x k IN u} | k IN t /\
+                                                   open_in (tops k) u}
+                                 c [36];
+                  assume FINITE w [37];
+                  {x | x IN topspace top /\
+                       f x IN
+                       {x | EXTENSIONAL t x /\
+                            (!k. k IN t ==> x k IN topspace (tops k))}} =
+                  topspace top [38]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),4,6,30,37,36;
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (f:A->K->B) (x:A) IN
-                           (topspace:(K->B)topology->(K->B)->bool)
-                           ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                            (t:K->bool)
-                           (tops:K->(B)topology))} =
-                  (topspace:(A)topology->A->bool) (top:(A)topology) [39]
+                  {x | x IN topspace top /\
+                       f x IN topspace (product_topology t tops)} =
+                  topspace top [39]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY_ALT]),4,6,30,37,36,38;
-                  (w:((K->B)->bool)->bool) = {}
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      ((topspace:(A)topology->A->bool)
-                       (top:(A)topology) INTER
-                       (INTERS:((A->bool)->bool)->A->bool)
-                       {{(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                       (u:(K->B)->bool) IN
-                       (w:((K->B)->bool)->bool)}) [40]
+                  w = {}
+                  ==> open_in top
+                      (topspace top INTER
+                       INTERS
+                       {{x | x IN topspace top /\ f x IN u} | u IN w}) [40]
                   proof
-                    assume (w:((K->B)->bool)->bool) = {} [41];
+                    assume w = {} [41];
                   qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC
   [NOT_IN_EMPTY;
   SET_RULE (parse_term "{f x | x | F} = {}");
   INTERS_0;
   INTER_UNIV;
   OPEN_IN_TOPSPACE]),4,6,30,37,36,41;
-                  ~((w:((K->B)->bool)->bool) = {})
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      ((topspace:(A)topology->A->bool)
-                       (top:(A)topology) INTER
-                       (INTERS:((A->bool)->bool)->A->bool)
-                       {{(x:A) | (x:A) IN
-                                 (topspace:(A)topology->A->bool)
-                                 (top:(A)topology) /\
-                                 (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                       (u:(K->B)->bool) IN
-                       (w:((K->B)->bool)->bool)}) [42]
+                  ~(w = {})
+                  ==> open_in top
+                      (topspace top INTER
+                       INTERS
+                       {{x | x IN topspace top /\ f x IN u} | u IN w}) [42]
                   proof
-                    assume ~((w:((K->B)->bool)->bool) = {}) [43];
-                    !(k:K) (u:B->bool).
-                        (k:K) IN (t:K->bool) /\
-                        (open_in:(B)topology->(B->bool)->bool)
-                        ((tops:K->(B)topology) (k:K))
-                        (u:B->bool)
-                        ==> (open_in:(A)topology->(A->bool)->bool)
-                            (top:(A)topology)
-                            {(x:A) | (x:A) IN
-                                     (topspace:(A)topology->A->bool)
-                                     (top:(A)topology) /\
-                                     (f:A->K->B) (x:A) IN
-                                     {(x:K->B) | (x:K->B) (k:K) IN
-                                                 (u:B->bool)}} [44]
+                    assume ~(w = {}) [43];
+                    !k u.
+                        k IN t /\ open_in (tops k) u
+                        ==> open_in top
+                            {x | x IN topspace top /\
+                                 f x IN {x | x k IN u}} [44]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [IN_ELIM_THM]),4,6,30,37,43;
-                    !(x:(K->B)->bool).
-                        (x:(K->B)->bool) IN
-                        (\(c:(K->B)->bool).
-                             {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                             (k:K) IN (t:K->bool) /\
-                             (open_in:(B)topology->(B->bool)->bool)
-                             ((tops:K->(B)topology) (k:K))
-                             (u:B->bool)}
-                             (c:(K->B)->bool))
-                        ==> (open_in:(A)topology->(A->bool)->bool)
-                            (top:(A)topology)
-                            {(x':A) | (x':A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (f:A->K->B) (x':A) IN
-                                      (x:(K->B)->bool)} [45]
+                    !x.
+                        x IN
+                        (\c.
+                             {{x | x k IN u} | k IN t /\
+                                               open_in (tops k) u}
+                             c)
+                        ==> open_in top
+                            {x' | x' IN topspace top /\ f x' IN x} [45]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [ETA_AX; FORALL_IN_GSPEC]),4,6,30,37,43,44;
-                    !(x:(K->B)->bool).
-                        (x:(K->B)->bool) IN (w:((K->B)->bool)->bool)
-                        ==> (open_in:(A)topology->(A->bool)->bool)
-                            (top:(A)topology)
-                            {(x':A) | (x':A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (f:A->K->B) (x':A) IN
-                                      (x:(K->B)->bool)} [46]
+                    !x.
+                        x IN w
+                        ==> open_in top
+                            {x' | x' IN topspace top /\ f x' IN x} [46]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MATCH_MP_TAC
      (MATCH_MP
         (SET_RULE
            (parse_term
               "(!x. P x ==> Q x)\n                ==> (!x. x IN Q ==> R x) ==> (!x. P x ==> R x)"))))),4,6,30,37,36,43,45;
-                    ~((IMAGE:(((K->B)->bool)->A->bool)->(((K->B)->bool)->bool)->(A->bool)->bool)
-                      (\(u:(K->B)->bool).
-                           {(x:A) | (x:A) IN
-                                    (topspace:(A)topology->A->bool)
-                                    (top:(A)topology) /\
-                                    (f:A->K->B) (x:A) IN
-                                    (u:(K->B)->bool)})
-                      (w:((K->B)->bool)->bool) =
+                    ~(IMAGE (\u. {x | x IN topspace top /\ f x IN u}) w =
                       {}) /\
-                    (!(x:(K->B)->bool).
-                         (x:(K->B)->bool) IN (w:((K->B)->bool)->bool)
-                         ==> (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             {(x':A) | (x':A) IN
-                                       (topspace:(A)topology->A->bool)
-                                       (top:(A)topology) /\
-                                       (f:A->K->B) (x':A) IN
-                                       (x:(K->B)->bool)}) [47]
+                    (!x.
+                         x IN w
+                         ==> open_in top
+                             {x' | x' IN topspace top /\ f x' IN x}) [47]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IMAGE_EQ_EMPTY]),4,6,30,37,36,43,46;
-                    (FINITE:((A->bool)->bool)->bool)
-                    {{(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                    (u:(K->B)->bool) IN
-                    (w:((K->B)->bool)->bool)} /\
-                    ~({{(x:A) | (x:A) IN
-                                (topspace:(A)topology->A->bool)
-                                (top:(A)topology) /\
-                                (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                      (u:(K->B)->bool) IN
-                      (w:((K->B)->bool)->bool)} =
+                    FINITE
+                    {{x | x IN topspace top /\ f x IN u} | u IN w} /\
+                    ~({{x | x IN topspace top /\ f x IN u} | u IN w} =
                       {}) /\
-                    (!(t:A->bool).
-                         (t:A->bool) IN
-                         {{(x:A) | (x:A) IN
-                                   (topspace:(A)topology->A->bool)
-                                   (top:(A)topology) /\
-                                   (f:A->K->B) (x:A) IN
-                                   (u:(K->B)->bool)} | (u:(K->B)->bool) IN
-                                                       (w:((K->B)->bool)->bool)}
-                         ==> (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             (t:A->bool)) [48]
+                    (!t.
+                         t IN
+                         {{x | x IN topspace top /\ f x IN u} | 
+                         u IN w}
+                         ==> open_in top t) [48]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SIMPLE_IMAGE; FINITE_IMAGE; FORALL_IN_IMAGE]),4,6,30,37,36,43,47;
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    ((INTERS:((A->bool)->bool)->A->bool)
-                    {{(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                    (u:(K->B)->bool) IN
-                    (w:((K->B)->bool)->bool)}) [49]
+                    open_in top
+                    (INTERS
+                    {{x | x IN topspace top /\ f x IN u} | u IN w}) [49]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_INTERS),4,6,30,37,36,43,48;
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    ((topspace:(A)topology->A->bool) (top:(A)topology)) /\
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    ((INTERS:((A->bool)->bool)->A->bool)
-                    {{(x:A) | (x:A) IN
-                              (topspace:(A)topology->A->bool)
-                              (top:(A)topology) /\
-                              (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                    (u:(K->B)->bool) IN
-                    (w:((K->B)->bool)->bool)}) [50]
+                    open_in top (topspace top) /\
+                    open_in top
+                    (INTERS
+                    {{x | x IN topspace top /\ f x IN u} | u IN w}) [50]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_IN_TOPSPACE]),4,6,30,37,36,43,49;
-                    (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    ((topspace:(A)topology->A->bool) (top:(A)topology) INTER
-                     (INTERS:((A->bool)->bool)->A->bool)
-                     {{(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                     (u:(K->B)->bool) IN
-                     (w:((K->B)->bool)->bool)}) [51]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_INTER),4,6,30,37,36,43,50;
-                  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
-  [NOT_IN_EMPTY;
-  SET_RULE (parse_term "{f x | x | F} = {}");
-  INTERS_0;
-  INTER_UNIV;
-  OPEN_IN_TOPSPACE]),4,6,30,37,36,43,51;
-                  (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  ((topspace:(A)topology->A->bool) (top:(A)topology) INTER
-                   (INTERS:((A->bool)->bool)->A->bool)
-                   {{(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                   (u:(K->B)->bool) IN
-                   (w:((K->B)->bool)->bool)}) [52]
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_INTER),4,6,30,37,36,43,50;
+                  open_in top
+                  (topspace top INTER
+                   INTERS
+                   {{x | x IN topspace top /\ f x IN u} | u IN w}) [51]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "w:((K->B)->bool)->bool = {}")),4,6,30,37,36,40,42;
-                  (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  ({(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (f:A->K->B) (x:A) IN
-                            (topspace:(K->B)topology->(K->B)->bool)
-                            ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                             (t:K->bool)
-                            (tops:K->(B)topology))} INTER
-                   (INTERS:((A->bool)->bool)->A->bool)
-                   {{(x:A) | (x:A) IN
-                             {(x:A) | (x:A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (f:A->K->B) (x:A) IN
-                                      (topspace:(K->B)topology->(K->B)->bool)
-                                      ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                                       (t:K->bool)
-                                      (tops:K->(B)topology))} /\
-                             (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                   (u:(K->B)->bool) IN
-                   (w:((K->B)->bool)->bool)}) [53] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+                  open_in top
+                  ({x | x IN topspace top /\
+                        f x IN topspace (product_topology t tops)} INTER
+                   INTERS
+                   {{x | x IN
+                         {x | x IN topspace top /\
+                              f x IN topspace (product_topology t tops)} /\
+                         f x IN u} | u IN w}) [52] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term
      "{x | x IN topspace top /\\\n           (f:A->K->B) x IN topspace (product_topology t tops)} =\n      topspace top")
-  SUBST1_TAC),4,6,30,37,36,39,52;
-                  (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           {(x:A) | (x:A) IN
-                                    (topspace:(A)topology->A->bool)
-                                    (top:(A)topology) /\
-                                    (f:A->K->B) (x:A) IN
-                                    (topspace:(K->B)topology->(K->B)->bool)
-                                    ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                                     (t:K->bool)
-                                    (tops:K->(B)topology))} /\
-                           (f:A->K->B) (x:A) IN
-                           (INTERS:(((K->B)->bool)->bool)->(K->B)->bool)
-                           (w:((K->B)->bool)->bool)} [54]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"{x | x IN s /\\\\ f x IN UNIONS v} =\\n     UNIONS {{x | x IN s /\\\\ f x IN u} | u IN v} /\\\\\\n     {x | x IN s /\\\\ f x IN INTERS v} =\\n     s INTER INTERS {{x | x IN s /\\\\ f x IN u} | u IN v}\"),\n      (then_ (REWRITE_TAC [UNIONS_GSPEC; INTERS_GSPEC]) (SET_TAC []))) in\nREWRITE_TAC [lemma]"),4,6,30,37,36,53;
+  SUBST1_TAC),4,6,30,37,36,39,51;
+                  open_in top
+                  {x | x IN
+                       {x | x IN topspace top /\
+                            f x IN topspace (product_topology t tops)} /\
+                       f x IN INTERS w} [53]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"{x | x IN s /\\\\ f x IN UNIONS v} =\\n     UNIONS {{x | x IN s /\\\\ f x IN u} | u IN v} /\\\\\\n     {x | x IN s /\\\\ f x IN INTERS v} =\\n     s INTER INTERS {{x | x IN s /\\\\ f x IN u} | u IN v}\"),\n      (then_ (REWRITE_TAC [UNIONS_GSPEC; INTERS_GSPEC]) (SET_TAC []))) in\nREWRITE_TAC [lemma]"),4,6,30,37,36,52;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC
   [SET_RULE
      (parse_term
-        "{x | x IN s /\\ f x IN t INTER u} =\n     {x | x IN {x | x IN s /\\ f x IN t} /\\ f x IN u}")]),4,6,30,37,36,54;
+        "{x | x IN s /\\ f x IN t INTER u} =\n     {x | x IN {x | x IN s /\\ f x IN t} /\\ f x IN u}")]),4,6,30,37,36,53;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),4,6,30,35;
-              !(t':((K->B)->bool)->bool).
-                  (FINITE:(((K->B)->bool)->bool)->bool)
-                  (t':((K->B)->bool)->bool) /\
-                  (!(c:(K->B)->bool).
-                       (c:(K->B)->bool) IN (t':((K->B)->bool)->bool)
-                       ==> {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                           (k:K) IN (t:K->bool) /\
-                           (open_in:(B)topology->(B->bool)->bool)
-                           ((tops:K->(B)topology) (k:K))
-                           (u:B->bool)}
-                           (c:(K->B)->bool))
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (f:A->K->B) (x:A) IN
-                               (topspace:(K->B)topology->(K->B)->bool)
-                               ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                                (t:K->bool)
-                               (tops:K->(B)topology)) INTER
-                               (INTERS:(((K->B)->bool)->bool)->(K->B)->bool)
-                               (t':((K->B)->bool)->bool)} [55]
+              !t'.
+                  FINITE t' /\
+                  (!c.
+                       c IN t'
+                       ==> {{x | x k IN u} | k IN t /\
+                                             open_in (tops k) u}
+                           c)
+                  ==> open_in top
+                      {x | x IN topspace top /\
+                           f x IN
+                           topspace (product_topology t tops) INTER
+                           INTERS t'} [54]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "w:((K->B)->bool)->bool")),4,6,30,34;
-              !(u:(K->B)->bool).
-                  ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                   {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                   (k:K) IN (t:K->bool) /\
-                   (open_in:(B)topology->(B->bool)->bool)
-                   ((tops:K->(B)topology) (k:K))
-                   (u:B->bool)} relative_to
-                   (topspace:(K->B)topology->(K->B)->bool)
-                   ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                    (t:K->bool)
-                   (tops:K->(B)topology)))
-                  (u:(K->B)->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (f:A->K->B) (x:A) IN (u:(K->B)->bool)} [56]
-                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORALL_RELATIVE_TO; FORALL_INTERSECTION_OF]),4,6,30,55;
-              !(u:(K->B)->bool).
-                  (u:(K->B)->bool) IN (v:((K->B)->bool)->bool)
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      {(x:A) | (x:A) IN
-                               (topspace:(A)topology->A->bool)
-                               (top:(A)topology) /\
-                               (f:A->K->B) (x:A) IN (u:(K->B)->bool)} [57]
+              !u.
+                  (FINITE INTERSECTION_OF
+                   {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                   topspace (product_topology t tops))
+                  u
+                  ==> open_in top {x | x IN topspace top /\ f x IN u} [55]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORALL_RELATIVE_TO; FORALL_INTERSECTION_OF]),4,6,30,54;
+              !u.
+                  u IN v
+                  ==> open_in top {x | x IN topspace top /\ f x IN u} [56]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MATCH_MP_TAC
      (MATCH_MP
         (SET_RULE
            (parse_term
-              "(!x. P x ==> Q x)\n                ==> (!x. Q x ==> R x) ==> (!x. P x ==> R x)"))))),4,6,30,33,56;
-              !(s:A->bool).
-                  (s:A->bool) IN
-                  {{(x:A) | (x:A) IN
-                            (topspace:(A)topology->A->bool)
-                            (top:(A)topology) /\
-                            (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-                  (u:(K->B)->bool) IN
-                  (v:((K->B)->bool)->bool)}
-                  ==> (open_in:(A)topology->(A->bool)->bool)
-                      (top:(A)topology)
-                      (s:A->bool) [58]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),4,6,30,33,57;
-              (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-              ((UNIONS:((A->bool)->bool)->A->bool)
-              {{(x:A) | (x:A) IN
-                        (topspace:(A)topology->A->bool)
-                        (top:(A)topology) /\
-                        (f:A->K->B) (x:A) IN (u:(K->B)->bool)} | 
-              (u:(K->B)->bool) IN
-              (v:((K->B)->bool)->bool)}) [59]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_UNIONS),4,6,30,33,58;
+              "(!x. P x ==> Q x)\n                ==> (!x. Q x ==> R x) ==> (!x. P x ==> R x)"))))),4,6,30,33,55;
+              !s.
+                  s IN {{x | x IN topspace top /\ f x IN u} | u IN v}
+                  ==> open_in top s [57]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),4,6,30,33,56;
+              open_in top
+              (UNIONS {{x | x IN topspace top /\ f x IN u} | u IN v}) [58]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_UNIONS),4,6,30,33,57;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"{x | x IN s /\\\\ f x IN UNIONS v} =\\n     UNIONS {{x | x IN s /\\\\ f x IN u} | u IN v} /\\\\\\n     {x | x IN s /\\\\ f x IN INTERS v} =\\n     s INTER INTERS {{x | x IN s /\\\\ f x IN u} | u IN v}\"),\n      (then_ (REWRITE_TAC [UNIONS_GSPEC; INTERS_GSPEC]) (SET_TAC []))) in\nREWRITE_TAC [lemma]"),4,6,30,33,59;
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"{x | x IN s /\\\\ f x IN UNIONS v} =\\n     UNIONS {{x | x IN s /\\\\ f x IN u} | u IN v} /\\\\\\n     {x | x IN s /\\\\ f x IN INTERS v} =\\n     s INTER INTERS {{x | x IN s /\\\\ f x IN u} | u IN v}\"),\n      (then_ (REWRITE_TAC [UNIONS_GSPEC; INTERS_GSPEC]) (SET_TAC []))) in\nREWRITE_TAC [lemma]"),4,6,30,33,58;
           qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),4,6,30,32;
-          !(t':((K->B)->bool)->bool).
-              (!(c:(K->B)->bool).
-                   (c:(K->B)->bool) IN (t':((K->B)->bool)->bool)
-                   ==> ((FINITE:(((K->B)->bool)->bool)->bool) INTERSECTION_OF
-                        {{(x:K->B) | (x:K->B) (k:K) IN (u:B->bool)} | 
-                        (k:K) IN (t:K->bool) /\
-                        (open_in:(B)topology->(B->bool)->bool)
-                        ((tops:K->(B)topology) (k:K))
-                        (u:B->bool)} relative_to
-                        (topspace:(K->B)topology->(K->B)->bool)
-                        ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                         (t:K->bool)
-                        (tops:K->(B)topology)))
-                       (c:(K->B)->bool))
-              ==> (open_in:(A)topology->(A->bool)->bool)
-                  (top:(A)topology)
-                  {(x:A) | (x:A) IN
-                           (topspace:(A)topology->A->bool)
-                           (top:(A)topology) /\
-                           (f:A->K->B) (x:A) IN
-                           (UNIONS:(((K->B)->bool)->bool)->(K->B)->bool)
-                           (t':((K->B)->bool)->bool)} [60]
+          !t'.
+              (!c.
+                   c IN t'
+                   ==> (FINITE INTERSECTION_OF
+                        {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                        topspace (product_topology t tops))
+                       c)
+              ==> open_in top
+                  {x | x IN topspace top /\ f x IN UNIONS t'} [59]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "v:((K->B)->bool)->bool")),4,6,30,31;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY; FORALL_UNION_OF; ARBITRARY]),4,6,30,60;
-        (!(u:(K->B)->bool).
-             (open_in:(K->B)topology->((K->B)->bool)->bool)
-             ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-              (t:K->bool)
-             (tops:K->(B)topology))
-             (u:(K->B)->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) IN (u:(K->B)->bool)}) =
-        (!(k:K) (u:B->bool).
-             (k:K) IN (t:K->bool) /\
-             (open_in:(B)topology->(B->bool)->bool)
-             ((tops:K->(B)topology) (k:K))
-             (u:B->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) (k:K) IN (u:B->bool)}) [61]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY; FORALL_UNION_OF; ARBITRARY]),4,6,30,59;
+        (!u.
+             open_in (product_topology t tops) u
+             ==> open_in top {x | x IN topspace top /\ f x IN u}) =
+        (!k u.
+             k IN t /\ open_in (tops k) u
+             ==> open_in top {x | x IN topspace top /\ f x k IN u}) [60]
           by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,6,8,29;
-        (!(u:(K->B)->bool).
-             (open_in:(K->B)topology->((K->B)->bool)->bool)
-             ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-              (t:K->bool)
-             (tops:K->(B)topology))
-             (u:(K->B)->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) IN (u:(K->B)->bool)}) =
-        (!(k:K).
-             (k:K) IN (t:K->bool)
-             ==> (!(u:B->bool).
-                      (open_in:(B)topology->(B->bool)->bool)
-                      ((tops:K->(B)topology) (k:K))
-                      (u:B->bool)
-                      ==> (open_in:(A)topology->(A->bool)->bool)
-                          (top:(A)topology)
-                          {(x:A) | (x:A) IN
-                                   (topspace:(A)topology->A->bool)
-                                   (top:(A)topology) /\
-                                   (f:A->K->B) (x:A) (k:K) IN
-                                   (u:B->bool)})) [62]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [RIGHT_IMP_FORALL_THM; IMP_IMP]),4,6,61;
-        (IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-        ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-        (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-        (!(u:(K->B)->bool).
-             (open_in:(K->B)topology->((K->B)->bool)->bool)
-             ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-              (t:K->bool)
-             (tops:K->(B)topology))
-             (u:(K->B)->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) IN (u:(K->B)->bool)}) =
-        (!(k:K).
-             (k:K) IN (t:K->bool)
-             ==> (!(u:B->bool).
-                      (open_in:(B)topology->(B->bool)->bool)
-                      ((tops:K->(B)topology) (k:K))
-                      (u:B->bool)
-                      ==> (open_in:(A)topology->(A->bool)->bool)
-                          (top:(A)topology)
-                          {(x:A) | (x:A) IN
-                                   (topspace:(A)topology->A->bool)
-                                   (top:(A)topology) /\
-                                   (f:A->K->B) (x:A) (k:K) IN
-                                   (u:B->bool)})) [63]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,6,7,62;
-        (!(u:(K->B)->bool).
-             (open_in:(K->B)topology->((K->B)->bool)->bool)
-             ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-              (t:K->bool)
-             (tops:K->(B)topology))
-             (u:(K->B)->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) IN (u:(K->B)->bool)}) =
-        ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-         ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-         (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-         (!(k:K).
-              (k:K) IN (t:K->bool)
-              ==> (!(u:B->bool).
-                       (open_in:(B)topology->(B->bool)->bool)
-                       ((tops:K->(B)topology) (k:K))
-                       (u:B->bool)
-                       ==> (open_in:(A)topology->(A->bool)->bool)
-                           (top:(A)topology)
-                           {(x:A) | (x:A) IN
-                                    (topspace:(A)topology->A->bool)
-                                    (top:(A)topology) /\
-                                    (f:A->K->B) (x:A) (k:K) IN
-                                    (u:B->bool)}))) [64]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "q /\\ (p <=> r) ==> (p <=> q /\\ r)"))),4,6,63;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC []),4,6,64;
-      ~(!(k:K) (x:A).
-            (k:K) IN (t:K->bool) /\
-            (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (f:A->K->B) (x:A) (k:K) IN
-                (topspace:(B)topology->B->bool)
-                ((tops:K->(B)topology) (k:K)))
-      ==> ((!(x:A).
-                (x:A) IN
-                (topspace:(A)topology->A->bool) (top:(A)topology)
-                ==> (!(k:K).
-                         (k:K) IN (t:K->bool)
-                         ==> (f:A->K->B) (x:A) (k:K) IN
-                             (topspace:(B)topology->B->bool)
-                             ((tops:K->(B)topology) (k:K)))) /\
-           (!(u:(K->B)->bool).
-                (open_in:(K->B)topology->((K->B)->bool)->bool)
-                ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-                 (t:K->bool)
-                (tops:K->(B)topology))
-                (u:(K->B)->bool)
-                ==> (open_in:(A)topology->(A->bool)->bool)
-                    (top:(A)topology)
-                    {(x:A) | (x:A) IN
-                             (topspace:(A)topology->A->bool)
-                             (top:(A)topology) /\
-                             (f:A->K->B) (x:A) IN (u:(K->B)->bool)})) =
-          ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-           ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-           (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-           (!(k:K).
-                (k:K) IN (t:K->bool)
-                ==> (!(x:A).
-                         (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology)
-                         ==> (f:A->K->B) (x:A) (k:K) IN
-                             (topspace:(B)topology->B->bool)
-                             ((tops:K->(B)topology) (k:K))) /\
-                    (!(u:B->bool).
-                         (open_in:(B)topology->(B->bool)->bool)
-                         ((tops:K->(B)topology) (k:K))
-                         (u:B->bool)
-                         ==> (open_in:(A)topology->(A->bool)->bool)
-                             (top:(A)topology)
-                             {(x:A) | (x:A) IN
-                                      (topspace:(A)topology->A->bool)
-                                      (top:(A)topology) /\
-                                      (f:A->K->B) (x:A) (k:K) IN
-                                      (u:B->bool)}))) [65]
+        (!u.
+             open_in (product_topology t tops) u
+             ==> open_in top {x | x IN topspace top /\ f x IN u}) =
+        (!k.
+             k IN t
+             ==> (!u.
+                      open_in (tops k) u
+                      ==> open_in top
+                          {x | x IN topspace top /\ f x k IN u})) [61]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [RIGHT_IMP_FORALL_THM; IMP_IMP]),4,6,60;
+        IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+        (!u.
+             open_in (product_topology t tops) u
+             ==> open_in top {x | x IN topspace top /\ f x IN u}) =
+        (!k.
+             k IN t
+             ==> (!u.
+                      open_in (tops k) u
+                      ==> open_in top
+                          {x | x IN topspace top /\ f x k IN u})) [62]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,6,7,61;
+        (!u.
+             open_in (product_topology t tops) u
+             ==> open_in top {x | x IN topspace top /\ f x IN u}) =
+        (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+         (!k.
+              k IN t
+              ==> (!u.
+                       open_in (tops k) u
+                       ==> open_in top
+                           {x | x IN topspace top /\ f x k IN u}))) [63]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "q /\\ (p <=> r) ==> (p <=> q /\\ r)"))),4,6,62;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC []),4,6,63;
+      ~(!k x.
+            k IN t /\ x IN topspace top ==> f x k IN topspace (tops k))
+      ==> ((!x.
+                x IN topspace top
+                ==> (!k. k IN t ==> f x k IN topspace (tops k))) /\
+           (!u.
+                open_in (product_topology t tops) u
+                ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+          (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+           (!k.
+                k IN t
+                ==> (!x.
+                         x IN topspace top
+                         ==> f x k IN topspace (tops k)) /\
+                    (!u.
+                         open_in (tops k) u
+                         ==> open_in top
+                             {x | x IN topspace top /\ f x k IN u}))) [64]
       proof
-        assume ~(!(k:K) (x:A).
-                     (k:K) IN (t:K->bool) /\
-                     (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology)
-                     ==> (f:A->K->B) (x:A) (k:K) IN
-                         (topspace:(B)topology->B->bool)
-                         ((tops:K->(B)topology) (k:K))) [66];
-      qed by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),4,66;
-      ((!(x:A).
-            (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-            ==> (!(k:K).
-                     (k:K) IN (t:K->bool)
-                     ==> (f:A->K->B) (x:A) (k:K) IN
-                         (topspace:(B)topology->B->bool)
-                         ((tops:K->(B)topology) (k:K)))) /\
-       (!(u:(K->B)->bool).
-            (open_in:(K->B)topology->((K->B)->bool)->bool)
-            ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-             (t:K->bool)
-            (tops:K->(B)topology))
-            (u:(K->B)->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                (top:(A)topology)
-                {(x:A) | (x:A) IN
-                         (topspace:(A)topology->A->bool)
-                         (top:(A)topology) /\
-                         (f:A->K->B) (x:A) IN (u:(K->B)->bool)})) =
-      ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-       ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-       (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-       (!(k:K).
-            (k:K) IN (t:K->bool)
-            ==> (!(x:A).
-                     (x:A) IN
-                     (topspace:(A)topology->A->bool) (top:(A)topology)
-                     ==> (f:A->K->B) (x:A) (k:K) IN
-                         (topspace:(B)topology->B->bool)
-                         ((tops:K->(B)topology) (k:K))) /\
-                (!(u:B->bool).
-                     (open_in:(B)topology->(B->bool)->bool)
-                     ((tops:K->(B)topology) (k:K))
-                     (u:B->bool)
-                     ==> (open_in:(A)topology->(A->bool)->bool)
-                         (top:(A)topology)
-                         {(x:A) | (x:A) IN
-                                  (topspace:(A)topology->A->bool)
-                                  (top:(A)topology) /\
-                                  (f:A->K->B) (x:A) (k:K) IN
-                                  (u:B->bool)}))) [67]
+        assume ~(!k x.
+                     k IN t /\ x IN topspace top
+                     ==> f x k IN topspace (tops k)) [65];
+      qed by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),4,65;
+      ((!x.
+            x IN topspace top
+            ==> (!k. k IN t ==> f x k IN topspace (tops k))) /\
+       (!u.
+            open_in (product_topology t tops) u
+            ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+      (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+       (!k.
+            k IN t
+            ==> (!x. x IN topspace top ==> f x k IN topspace (tops k)) /\
+                (!u.
+                     open_in (tops k) u
+                     ==> open_in top
+                         {x | x IN topspace top /\ f x k IN u}))) [66]
         by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC
   (parse_term
-     "!k x. k IN t /\\ x IN topspace top\n           ==> (f:A->K->B) x k IN topspace(tops k)")),4,5,65;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC []),4,67;
-    ~(!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool)
-    ((f:A->K->B) (x:A)))
-    ==> ((!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool)
-        ((f:A->K->B) (x:A)) /\
-        (!(k:K).
-             (k:K) IN (t:K->bool)
-             ==> (f:A->K->B) (x:A) (k:K) IN
-                 (topspace:(B)topology->B->bool)
-                 ((tops:K->(B)topology) (k:K)))) /\
-    (!(u:(K->B)->bool).
-    (open_in:(K->B)topology->((K->B)->bool)->bool)
-    ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-     (t:K->bool)
-    (tops:K->(B)topology))
-    (u:(K->B)->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-        {(x:A) | (x:A) IN
-                 (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                 (f:A->K->B) (x:A) IN (u:(K->B)->bool)})) =
-    ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-    (!(k:K).
-    (k:K) IN (t:K->bool)
-    ==> (!(x:A).
-             (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-             ==> (f:A->K->B) (x:A) (k:K) IN
-                 (topspace:(B)topology->B->bool)
-                 ((tops:K->(B)topology) (k:K))) /\
-        (!(u:B->bool).
-             (open_in:(B)topology->(B->bool)->bool)
-             ((tops:K->(B)topology) (k:K))
-             (u:B->bool)
-             ==> (open_in:(A)topology->(A->bool)->bool)
-                 (top:(A)topology)
-                 {(x:A) | (x:A) IN
-                          (topspace:(A)topology->A->bool)
-                          (top:(A)topology) /\
-                          (f:A->K->B) (x:A) (k:K) IN (u:B->bool)}))) [68]
+     "!k x. k IN t /\\ x IN topspace top\n           ==> (f:A->K->B) x k IN topspace(tops k)")),4,5,64;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC []),4,66;
+    ~(!x. x IN topspace top ==> EXTENSIONAL t (f x))
+    ==> ((!x.
+    x IN topspace top
+    ==> EXTENSIONAL t (f x) /\
+        (!k. k IN t ==> f x k IN topspace (tops k))) /\
+    (!u.
+    open_in (product_topology t tops) u
+    ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+    (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+    (!k.
+    k IN t
+    ==> (!x. x IN topspace top ==> f x k IN topspace (tops k)) /\
+        (!u.
+             open_in (tops k) u
+             ==> open_in top {x | x IN topspace top /\ f x k IN u}))) [67]
     proof
-      assume ~(!(x:A).
-                   (x:A) IN
-                   (topspace:(A)topology->A->bool) (top:(A)topology)
-                   ==> (EXTENSIONAL:(K->bool)->(K->B)->bool)
-                       (t:K->bool)
-                       ((f:A->K->B) (x:A))) [69];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC []),69;
-    ((!(x:A).
-    (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-    ==> (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool)
-    ((f:A->K->B) (x:A)) /\
-    (!(k:K).
-         (k:K) IN (t:K->bool)
-         ==> (f:A->K->B) (x:A) (k:K) IN
-             (topspace:(B)topology->B->bool)
-             ((tops:K->(B)topology) (k:K)))) /\
-    (!(u:(K->B)->bool).
-    (open_in:(K->B)topology->((K->B)->bool)->bool)
-    ((product_topology:(K->bool)->(K->(B)topology)->(K->B)topology)
-    (t:K->bool)
-    (tops:K->(B)topology))
-    (u:(K->B)->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-    {(x:A) | (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology) /\
-             (f:A->K->B) (x:A) IN (u:(K->B)->bool)})) =
-    ((IMAGE:(A->K->B)->(A->bool)->(K->B)->bool) (f:A->K->B)
-    ((topspace:(A)topology->A->bool) (top:(A)topology)) SUBSET
-    (EXTENSIONAL:(K->bool)->(K->B)->bool) (t:K->bool) /\
-    (!(k:K).
-    (k:K) IN (t:K->bool)
-    ==> (!(x:A).
-         (x:A) IN (topspace:(A)topology->A->bool) (top:(A)topology)
-         ==> (f:A->K->B) (x:A) (k:K) IN
-             (topspace:(B)topology->B->bool)
-             ((tops:K->(B)topology) (k:K))) /\
-    (!(u:B->bool).
-         (open_in:(B)topology->(B->bool)->bool)
-         ((tops:K->(B)topology) (k:K))
-         (u:B->bool)
-         ==> (open_in:(A)topology->(A->bool)->bool) (top:(A)topology)
-             {(x:A) | (x:A) IN
-                      (topspace:(A)topology->A->bool) (top:(A)topology) /\
-                      (f:A->K->B) (x:A) (k:K) IN (u:B->bool)}))) [70]
+      assume ~(!x. x IN topspace top ==> EXTENSIONAL t (f x)) [68];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC []),68;
+    ((!x.
+    x IN topspace top
+    ==> EXTENSIONAL t (f x) /\ (!k. k IN t ==> f x k IN topspace (tops k))) /\
+    (!u.
+    open_in (product_topology t tops) u
+    ==> open_in top {x | x IN topspace top /\ f x IN u})) =
+    (IMAGE f (topspace top) SUBSET EXTENSIONAL t /\
+    (!k.
+    k IN t
+    ==> (!x. x IN topspace top ==> f x k IN topspace (tops k)) /\
+    (!u.
+         open_in (tops k) u
+         ==> open_in top {x | x IN topspace top /\ f x k IN u}))) [69]
       by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC
-  (parse_term "!x. x IN topspace top ==> EXTENSIONAL t ((f:A->K->B) x)")),3,68;
+  (parse_term "!x. x IN topspace top ==> EXTENSIONAL t ((f:A->K->B) x)")),3,67;
   qed
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [continuous_map; TOPSPACE_PRODUCT_TOPOLOGY_ALT; IN_ELIM_THM]),70;
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [continuous_map; TOPSPACE_PRODUCT_TOPOLOGY_ALT; IN_ELIM_THM]),69;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
@@ -25917,1120 +20441,531 @@ qed by MP_TAC
 let OPEN_MAP_PRODUCT_PROJECTION = Miz3_inline.prove
  (`!(tops:K->A topology) t k.
         k IN t ==> open_map (product_topology t tops,tops k) (\x. x k)`,
-  ("@binding:Multivariate/metric.ml:4387:4:OPEN_MAP_PRODUCT_PROJECTION:0", {miz|!(tops:K->(A)topology) (t:K->bool) (k:K).
-    (k:K) IN (t:K->bool)
-    ==> (open_map:(K->A)topology#(A)topology->((K->A)->A)->bool)
-        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-         (t:K->bool)
-         (tops:K->(A)topology),
-         (tops:K->(A)topology) (k:K))
-        (\(x:K->A). (x:K->A) (k:K)) [1]
+  ("@binding:Multivariate/metric.ml:4387:4:OPEN_MAP_PRODUCT_PROJECTION:0", {miz|(!(tops :K->(A)topology).
+ !t k. k IN t ==> open_map (product_topology t tops,tops k) (\x. x k)) [1]
 proof
-  !(t:K->bool) (tops:K->(A)topology) (k:K).
-      (k:K) IN (t:K->bool)
-      ==> (open_map:(K->A)topology#(A)topology->((K->A)->A)->bool)
-          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-           (t:K->bool)
-           (tops:K->(A)topology),
-           (tops:K->(A)topology) (k:K))
-          (\(x:K->A). (x:K->A) (k:K)) [2]
+  !t (tops :K->(A)topology) k.
+      k IN t
+      ==> open_map
+          (product_topology t (tops :K->(A)topology),
+           (tops :K->(A)topology) k)
+          (\x. x k) [2]
   proof
     let t be K->bool;
     let tops be K->(A)topology;
     let k be K;
-    assume (k:K) IN (t:K->bool) [3];
-    !(v:((K->A)->bool)->bool).
-    (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (v:((K->A)->bool)->bool)
-    ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-        {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                      (t:K->bool) /\
-                                                      (open_in:(A)topology->(A->bool)->bool)
-                                                      ((tops:K->(A)topology)
-                                                      (k:K))
-                                                      (u:A->bool)} relative_to
-        (topspace:(K->A)topology->(K->A)->bool)
-        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-         (t:K->bool)
-        (tops:K->(A)topology)))
-       (c:(K->A)->bool))
-    ==> (open_in:(A)topology->(A->bool)->bool) ((tops:K->(A)topology) (k:K))
-    ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-    (\(x:K->A). (x:K->A) (k:K))
-    ((UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (v:((K->A)->bool)->bool))) [4]
+    assume k IN t [3];
+    !v.
+    (!c.
+    c IN v
+    ==> (FINITE INTERSECTION_OF
+        {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+        topspace (product_topology t tops))
+       c)
+    ==> open_in (tops k) (IMAGE (\x. x k) (UNIONS v)) [4]
     proof
       let v be ((K->A)->bool)->bool;
-      (!(c:(K->A)->bool).
-           (c:(K->A)->bool) IN (v:((K->A)->bool)->bool)
-           ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                              (t:K->bool) /\
-                                                              (open_in:(A)topology->(A->bool)->bool)
-                                                              (
-                                                              (tops:K->(A)topology)
-                                                              (k:K))
-                                                              (u:A->bool)} relative_to
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology)))
-               (c:(K->A)->bool))
-      ==> (open_in:(A)topology->(A->bool)->bool)
-          ((tops:K->(A)topology) (k:K))
-          ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-           (\(x:K->A). (x:K->A) (k:K))
-          ((UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-          (v:((K->A)->bool)->bool))) [5]
+      (!c.
+           c IN v
+           ==> (FINITE INTERSECTION_OF
+                {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                topspace (product_topology t tops))
+               c)
+      ==> open_in (tops k) (IMAGE (\x. x k) (UNIONS v)) [5]
       proof
-        assume !(c:(K->A)->bool).
-                   (c:(K->A)->bool) IN (v:((K->A)->bool)->bool)
-                   ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                        {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                        (k:K) IN (t:K->bool) /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (k:K))
-                        (u:A->bool)} relative_to
-                        (topspace:(K->A)topology->(K->A)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology)))
-                       (c:(K->A)->bool) [6];
-        !(w:((K->A)->bool)->bool).
-            (FINITE:(((K->A)->bool)->bool)->bool)
-            (w:((K->A)->bool)->bool) /\
-            (!(c:(K->A)->bool).
-                 (c:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-                 ==> {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                     (k:K) IN (t:K->bool) /\
-                     (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (k:K))
-                     (u:A->bool)}
-                     (c:(K->A)->bool))
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                 (\(x:K->A). (x:K->A) (k:K))
-                ((topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (w:((K->A)->bool)->bool))) [7]
+        assume !c.
+                   c IN v
+                   ==> (FINITE INTERSECTION_OF
+                        {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                        topspace (product_topology t tops))
+                       c [6];
+        !w.
+            FINITE w /\
+            (!c.
+                 c IN w
+                 ==> {{x | x k IN u} | k IN t /\ open_in (tops k) u} c)
+            ==> open_in (tops k)
+                (IMAGE (\x. x k)
+                (topspace (product_topology t tops) INTER INTERS w)) [7]
         proof
           let w be ((K->A)->bool)->bool;
-          (!(c:(K->A)->bool).
-               (c:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-               ==> {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                   (k:K) IN (t:K->bool) /\
-                   (open_in:(A)topology->(A->bool)->bool)
-                   ((tops:K->(A)topology) (k:K))
-                   (u:A->bool)}
-                   (c:(K->A)->bool))
-          ==> (FINITE:(((K->A)->bool)->bool)->bool)
-              (w:((K->A)->bool)->bool)
-          ==> (open_in:(A)topology->(A->bool)->bool)
-              ((tops:K->(A)topology) (k:K))
-              ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-               (\(x:K->A). (x:K->A) (k:K))
-              ((topspace:(K->A)topology->(K->A)->bool)
-               ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                (t:K->bool)
-               (tops:K->(A)topology)) INTER
-               (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-               (w:((K->A)->bool)->bool))) [8]
+          (!c.
+               c IN w
+               ==> {{x | x k IN u} | k IN t /\ open_in (tops k) u} c)
+          ==> FINITE w
+          ==> open_in (tops k)
+              (IMAGE (\x. x k)
+              (topspace (product_topology t tops) INTER INTERS w)) [8]
           proof
-            assume !(c:(K->A)->bool).
-                       (c:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-                       ==> {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                           (k:K) IN (t:K->bool) /\
-                           (open_in:(A)topology->(A->bool)->bool)
-                           ((tops:K->(A)topology) (k:K))
-                           (u:A->bool)}
-                           (c:(K->A)->bool) [9];
-            assume (FINITE:(((K->A)->bool)->bool)->bool)
-                   (w:((K->A)->bool)->bool) [10];
-            !(x:K->A).
-                (x:K->A) IN
-                (topspace:(K->A)topology->(K->A)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology)) INTER
-                (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                (w:((K->A)->bool)->bool)
-                ==> (?(t':A->bool).
-                         (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (k:K))
-                         (t':A->bool) /\
-                         (x:K->A) (k:K) IN (t':A->bool) /\
-                         (t':A->bool) SUBSET
-                         (IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                         (\(x:K->A). (x:K->A) (k:K))
-                         ((topspace:(K->A)topology->(K->A)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology)) INTER
-                          (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                          (w:((K->A)->bool)->bool))) [11]
+            assume !c.
+                       c IN w
+                       ==> {{x | x k IN u} | k IN t /\
+                                             open_in (tops k) u}
+                           c [9];
+            assume FINITE w [10];
+            !x.
+                x IN topspace (product_topology t tops) INTER INTERS w
+                ==> (?t'.
+                         open_in (tops k) t' /\
+                         x k IN t' /\
+                         t' SUBSET
+                         IMAGE (\x. x k)
+                         (topspace (product_topology t tops) INTER
+                          INTERS w)) [11]
             proof
               let x be K->A;
-              (x:K->A) IN
-              (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-              (w:((K->A)->bool)->bool)
-              ==> (x:K->A) IN
-                  (topspace:(K->A)topology->(K->A)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology))
-              ==> (?(t':A->bool).
-                       (open_in:(A)topology->(A->bool)->bool)
-                       ((tops:K->(A)topology) (k:K))
-                       (t':A->bool) /\
-                       (x:K->A) (k:K) IN (t':A->bool) /\
-                       (t':A->bool) SUBSET
-                       (IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                       (\(x:K->A). (x:K->A) (k:K))
-                       ((topspace:(K->A)topology->(K->A)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology)) INTER
-                        (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                        (w:((K->A)->bool)->bool))) [12]
+              x IN INTERS w
+              ==> x IN topspace (product_topology t tops)
+              ==> (?t'.
+                       open_in (tops k) t' /\
+                       x k IN t' /\
+                       t' SUBSET
+                       IMAGE (\x. x k)
+                       (topspace (product_topology t tops) INTER
+                        INTERS w)) [12]
               proof
-                assume (x:K->A) IN
-                       (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                       (w:((K->A)->bool)->bool) [13];
-                assume (x:K->A) IN
-                       (topspace:(K->A)topology->(K->A)->bool)
-                       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                        (t:K->bool)
-                       (tops:K->(A)topology)) [14];
-                !(x':A).
-                    (x':A) IN
-                    (topspace:(A)topology->A->bool)
-                    ((tops:K->(A)topology) (k:K))
-                    ==> (!(x'':K).
-                             ~((x'':K) IN (t:K->bool))
-                             ==> (if (x'':K) = (k:K)
-                                  then (x':A)
-                                  else if (x'':K) IN (t:K->bool)
-                                       then (x:K->A) (x'':K)
-                                       else (ARB:A)) =
-                                 (ARB:A)) [15]
+                assume x IN INTERS w [13];
+                assume x IN topspace (product_topology t tops) [14];
+                !x'.
+                    x' IN topspace (tops k)
+                    ==> (!x''.
+                             ~(x'' IN t)
+                             ==> (if x'' = k
+                                  then x'
+                                  else if x'' IN t then x x'' else ARB) =
+                                 ARB) [15]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),3,10,9,14,13;
-                (IMAGE:(A->K->A)->(A->bool)->(K->A)->bool)
-                (\(a:A) (i:K).
-                     if (i:K) = (k:K)
-                     then (a:A)
-                     else if (i:K) IN (t:K->bool)
-                          then (x:K->A) (i:K)
-                          else (ARB:A))
-                ((topspace:(A)topology->A->bool)
-                ((tops:K->(A)topology) (k:K))) SUBSET
-                (EXTENSIONAL:(K->bool)->(K->A)->bool) (t:K->bool) [16]
+                IMAGE
+                (\a i.
+                     if i = k then a else if i IN t then x i else ARB)
+                (topspace (tops k)) SUBSET
+                EXTENSIONAL t [16]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; EXTENSIONAL; IN_ELIM_THM]),3,10,9,14,13,15;
-                !(j:K).
-                    (j:K) IN (t:K->bool)
-                    ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                        ((tops:K->(A)topology) (k:K),
-                         (tops:K->(A)topology) (j:K))
-                        (\(x':A).
-                             if (j:K) = (k:K)
-                             then (x':A)
-                             else if (j:K) IN (t:K->bool)
-                                  then (x:K->A) (j:K)
-                                  else (ARB:A)) [17]
+                !j.
+                    j IN t
+                    ==> continuous_map (tops k,tops j)
+                        (\x'.
+                             if j = k
+                             then x'
+                             else if j IN t then x j else ARB) [17]
                 proof
                   let j be K;
-                  (j:K) = (k:K)
-                  ==> (j:K) IN (t:K->bool)
-                  ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                      ((tops:K->(A)topology) (k:K),
-                       (tops:K->(A)topology) (j:K))
-                      (\(x':A).
-                           if (j:K) = (k:K)
-                           then (x':A)
-                           else if (j:K) IN (t:K->bool)
-                                then (x:K->A) (j:K)
-                                else (ARB:A)) [18]
+                  j = k
+                  ==> j IN t
+                  ==> continuous_map (tops k,tops j)
+                      (\x'.
+                           if j = k
+                           then x'
+                           else if j IN t then x j else ARB) [18]
                   proof
-                    assume (j:K) = (k:K) [19];
+                    assume j = k [19];
                   qed
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ETA_AX; CONTINUOUS_MAP_ID]),3,10,9,14,13,19;
-                  ~((j:K) = (k:K))
-                  ==> (j:K) IN (t:K->bool)
-                  ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                      ((tops:K->(A)topology) (k:K),
-                       (tops:K->(A)topology) (j:K))
-                      (\(x':A).
-                           if (j:K) = (k:K)
-                           then (x':A)
-                           else if (j:K) IN (t:K->bool)
-                                then (x:K->A) (j:K)
-                                else (ARB:A)) [20]
+                  ~(j = k)
+                  ==> j IN t
+                  ==> continuous_map (tops k,tops j)
+                      (\x'.
+                           if j = k
+                           then x'
+                           else if j IN t then x j else ARB) [20]
                   proof
-                    assume ~((j:K) = (k:K)) [21];
-                    ~((j:K) = (k:K))
-                    ==> (x:K->A) IN
-                        (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                        (w:((K->A)->bool)->bool)
-                    ==> (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                        (t:K->bool)
-                        (x:K->A) /\
-                        (!(k:K).
-                             (k:K) IN (t:K->bool)
-                             ==> (x:K->A) (k:K) IN
-                                 (topspace:(A)topology->A->bool)
-                                 ((tops:K->(A)topology) (k:K)))
-                    ==> (!(c:(K->A)->bool).
-                             (c:(K->A)->bool) IN
-                             (w:((K->A)->bool)->bool)
-                             ==> (?(k:K) (u:A->bool).
-                                      ((k:K) IN (t:K->bool) /\
-                                       (open_in:(A)topology->(A->bool)->bool)
-                                       ((tops:K->(A)topology) (k:K))
-                                       (u:A->bool)) /\
-                                      (c:(K->A)->bool) =
-                                      {(x:K->A) | (x:K->A) (k:K) IN
-                                                  (u:A->bool)}))
-                    ==> (j:K) IN (t:K->bool)
-                    ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                        ((tops:K->(A)topology) (k:K),
-                         (tops:K->(A)topology) (j:K))
-                        (\(x':A).
-                             if (j:K) IN (t:K->bool)
-                             then (x:K->A) (j:K)
-                             else (ARB:A)) [22]
+                    assume ~(j = k) [21];
+                    ~(j = k)
+                    ==> x IN INTERS w
+                    ==> EXTENSIONAL t x /\
+                        (!k. k IN t ==> x k IN topspace (tops k))
+                    ==> (!c.
+                             c IN w
+                             ==> (?k u.
+                                      (k IN t /\ open_in (tops k) u) /\
+                                      c = {x | x k IN u}))
+                    ==> j IN t
+                    ==> continuous_map (tops k,tops j)
+                        (\x'. if j IN t then x j else ARB) [22]
                     proof
-                      assume ~((j:K) = (k:K)) [23];
-                      assume (x:K->A) IN
-                             (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                             (w:((K->A)->bool)->bool) [24];
-                      assume (EXTENSIONAL:(K->bool)->(K->A)->bool)
-                             (t:K->bool)
-                             (x:K->A) /\
-                             (!(k:K).
-                                  (k:K) IN (t:K->bool)
-                                  ==> (x:K->A) (k:K) IN
-                                      (topspace:(A)topology->A->bool)
-                                      ((tops:K->(A)topology) (k:K))) [25];
-                      assume !(c:(K->A)->bool).
-                                 (c:(K->A)->bool) IN
-                                 (w:((K->A)->bool)->bool)
-                                 ==> (?(k:K) (u:A->bool).
-                                          ((k:K) IN (t:K->bool) /\
-                                           (open_in:(A)topology->(A->bool)->bool)
-                                           ((tops:K->(A)topology)
-                                           (k:K))
-                                           (u:A->bool)) /\
-                                          (c:(K->A)->bool) =
-                                          {(x:K->A) | (x:K->A) (k:K) IN
-                                                      (u:A->bool)}) [26];
-                      (j:K) IN (t:K->bool)
-                      ==> (j:K) IN (t:K->bool)
-                      ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                          ((tops:K->(A)topology) (k:K),
-                           (tops:K->(A)topology) (j:K))
-                          (\(x':A).
-                               if (j:K) IN (t:K->bool)
-                               then (x:K->A) (j:K)
-                               else (ARB:A)) [27]
+                      assume ~(j = k) [23];
+                      assume x IN INTERS w [24];
+                      assume EXTENSIONAL t x /\
+                             (!k. k IN t ==> x k IN topspace (tops k)) [25];
+                      assume !c.
+                                 c IN w
+                                 ==> (?k u.
+                                          (k IN t /\
+                                           open_in (tops k) u) /\
+                                          c = {x | x k IN u}) [26];
+                      j IN t
+                      ==> j IN t
+                      ==> continuous_map (tops k,tops j)
+                          (\x'. if j IN t then x j else ARB) [27]
                       proof
-                        assume (j:K) IN (t:K->bool) [28];
+                        assume j IN t [28];
                       qed
                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [CONTINUOUS_MAP_CONST]),3,10,26,25,24,23,28;
-                      ~((j:K) IN (t:K->bool))
-                      ==> (j:K) IN (t:K->bool)
-                      ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                          ((tops:K->(A)topology) (k:K),
-                           (tops:K->(A)topology) (j:K))
-                          (\(x':A).
-                               if (j:K) IN (t:K->bool)
-                               then (x:K->A) (j:K)
-                               else (ARB:A)) [29]
+                      ~(j IN t)
+                      ==> j IN t
+                      ==> continuous_map (tops k,tops j)
+                          (\x'. if j IN t then x j else ARB) [29]
                       proof
-                        assume ~((j:K) IN (t:K->bool)) [30];
+                        assume ~(j IN t) [30];
                       qed
                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [CONTINUOUS_MAP_CONST]),3,10,26,25,24,23,30;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(j:K) IN t")),3,10,26,25,24,23,27,29;
-                    (j:K) IN (t:K->bool)
-                    ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                        ((tops:K->(A)topology) (k:K),
-                         (tops:K->(A)topology) (j:K))
-                        (\(x':A).
-                             if (j:K) IN (t:K->bool)
-                             then (x:K->A) (j:K)
-                             else (ARB:A)) [31]
+                    j IN t
+                    ==> continuous_map (tops k,tops j)
+                        (\x'. if j IN t then x j else ARB) [31]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [TOPSPACE_PRODUCT_TOPOLOGY_ALT; IN_ELIM_THM])),3,10,9,14,13,21,22;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ETA_AX; CONTINUOUS_MAP_ID]),3,10,9,14,13,21,31;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "j:K = k")),3,10,9,14,13,18,20;
-                !(k':K).
-                    (k':K) IN (t:K->bool)
-                    ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                        ((tops:K->(A)topology) (k:K),
-                         (tops:K->(A)topology) (k':K))
-                        (\(x':A).
-                             if (k':K) = (k:K)
-                             then (x':A)
-                             else if (k':K) IN (t:K->bool)
-                                  then (x:K->A) (k':K)
-                                  else (ARB:A)) [32]
+                !k'.
+                    k' IN t
+                    ==> continuous_map (tops k,tops k')
+                        (\x'.
+                             if k' = k
+                             then x'
+                             else if k' IN t then x k' else ARB) [32]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "j:K")),3,10,9,14,13,17;
-                (w:((K->A)->bool)->bool) = {}
-                ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology))
-                    ((topspace:(K->A)topology->(K->A)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology))) [33]
+                w = {}
+                ==> open_in (product_topology t tops)
+                    (topspace (product_topology t tops)) [33]
                 proof
-                  assume (w:((K->A)->bool)->bool) = {} [34];
+                  assume w = {} [34];
                 qed
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REWRITE_TAC [GSYM TOPSPACE_PRODUCT_TOPOLOGY_ALT; OPEN_IN_TOPSPACE]),3,10,9,14,13,34;
-                ~((w:((K->A)->bool)->bool) = {})
-                ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                     (t:K->bool)
-                    (tops:K->(A)topology))
-                    ((INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                    {(topspace:(K->A)topology->(K->A)->bool)
-                     ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                      (t:K->bool)
-                     (tops:K->(A)topology)) INTER
-                     (t':(K->A)->bool) | (t':(K->A)->bool) IN
-                                         (w:((K->A)->bool)->bool)}) [35]
+                ~(w = {})
+                ==> open_in (product_topology t tops)
+                    (INTERS
+                    {topspace (product_topology t tops) INTER t' | 
+                    t' IN
+                    w}) [35]
                 proof
-                  assume ~((w:((K->A)->bool)->bool) = {}) [36];
-                  !(i:K) (v:A->bool).
-                      (i:K) IN (t:K->bool) /\
-                      (open_in:(A)topology->(A->bool)->bool)
-                      ((tops:K->(A)topology) (i:K))
-                      (v:A->bool)
-                      ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology))
-                          ((topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology)) INTER
-                           {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)}) [37]
+                  assume ~(w = {}) [36];
+                  !i v.
+                      i IN t /\ open_in (tops i) v
+                      ==> open_in (product_topology t tops)
+                          (topspace (product_topology t tops) INTER
+                           {x | x i IN v}) [37]
                   proof
                     let i be K;
                     let v be A->bool;
-                    (open_in:(A)topology->(A->bool)->bool)
-                    ((tops:K->(A)topology) (i:K))
-                    (v:A->bool)
-                    ==> (i:K) IN (t:K->bool)
-                    ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology))
-                        ((topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)}) [38]
+                    open_in (tops i) (v :A->bool)
+                    ==> i IN t
+                    ==> open_in (product_topology t tops)
+                        (topspace (product_topology t tops) INTER
+                         {x | x i IN (v :A->bool)}) [38]
                     proof
-                      assume (open_in:(A)topology->(A->bool)->bool)
-                             ((tops:K->(A)topology) (i:K))
-                             (v:A->bool) [39];
-                      assume (i:K) IN (t:K->bool) [40];
-                      ((i:K) IN (t:K->bool) /\
-                       (open_in:(A)topology->(A->bool)->bool)
-                       ((tops:K->(A)topology) (i:K))
-                       (v:A->bool)) /\
-                      {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} =
-                      {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} [41]
+                      assume open_in (tops i) (v :A->bool) [39];
+                      assume i IN t [40];
+                      (i IN t /\ open_in (tops i) (v :A->bool)) /\
+                      {x | x i IN (v :A->bool)} =
+                      {x | x i IN (v :A->bool)} [41]
                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),3,10,14,13,36,40,39;
-                      ?(k:K) (u:A->bool).
-                          ((k:K) IN (t:K->bool) /\
-                           (open_in:(A)topology->(A->bool)->bool)
-                           ((tops:K->(A)topology) (k:K))
-                           (u:A->bool)) /\
-                          {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} =
-                          {(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} [42]
+                      ?k u.
+                          (k IN t /\ open_in (tops k) u) /\
+                          {x | x i IN (v :A->bool)} = {x | x k IN u} [42]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "i:K"; parse_term "v:A->bool"]),3,10,14,13,36,40,39,41;
-                      {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                      (k:K) IN (t:K->bool) /\
-                      (open_in:(A)topology->(A->bool)->bool)
-                      ((tops:K->(A)topology) (k:K))
-                      (u:A->bool)}
-                      {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} [43]
+                      {{x | x k IN u} | k IN t /\ open_in (tops k) u}
+                      {x | x i IN (v :A->bool)} [43]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),3,10,14,13,36,40,39,42;
-                      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                       {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                       (k:K) IN (t:K->bool) /\
-                       (open_in:(A)topology->(A->bool)->bool)
-                       ((tops:K->(A)topology) (k:K))
-                       (u:A->bool)})
-                      {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} [44]
+                      (FINITE INTERSECTION_OF
+                       {{x | x k IN u} | k IN t /\ open_in (tops k) u})
+                      {x | x i IN (v :A->bool)} [44]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_INTERSECTION_OF_INC),3,10,14,13,36,40,39,43;
-                      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                       {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                       (k:K) IN (t:K->bool) /\
-                       (open_in:(A)topology->(A->bool)->bool)
-                       ((tops:K->(A)topology) (k:K))
-                       (u:A->bool)})
-                      {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} /\
-                      (topspace:(K->A)topology->(K->A)->bool)
-                      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                       (t:K->bool)
-                      (tops:K->(A)topology)) INTER
-                      {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} =
-                      (topspace:(K->A)topology->(K->A)->bool)
-                      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                       (t:K->bool)
-                      (tops:K->(A)topology)) INTER
-                      {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} [45]
+                      (FINITE INTERSECTION_OF
+                       {{x | x k IN u} | k IN t /\ open_in (tops k) u})
+                      {x | x i IN (v :A->bool)} /\
+                      topspace (product_topology t tops) INTER
+                      {x | x i IN (v :A->bool)} =
+                      topspace (product_topology t tops) INTER
+                      {x | x i IN (v :A->bool)} [45]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY_ALT]),3,10,14,13,36,40,39,44;
-                      ?(u:(K->A)->bool).
-                          ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                           {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                           (k:K) IN (t:K->bool) /\
-                           (open_in:(A)topology->(A->bool)->bool)
-                           ((tops:K->(A)topology) (k:K))
-                           (u:A->bool)})
-                          (u:(K->A)->bool) /\
-                          (topspace:(K->A)topology->(K->A)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology)) INTER
-                          (u:(K->A)->bool) =
-                          (topspace:(K->A)topology->(K->A)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology)) INTER
-                          {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)} [46]
+                      ?u.
+                          (FINITE INTERSECTION_OF
+                           {{x | x k IN u} | k IN t /\
+                                             open_in (tops k) u})
+                          u /\
+                          topspace (product_topology t tops) INTER u =
+                          topspace (product_topology t tops) INTER
+                          {x | x i IN (v :A->bool)} [46]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{x:K->A | x i IN v}")),3,10,14,13,36,40,39,45;
-                      ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                       {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                       (k:K) IN (t:K->bool) /\
-                       (open_in:(A)topology->(A->bool)->bool)
-                       ((tops:K->(A)topology) (k:K))
-                       (u:A->bool)} relative_to
-                       (topspace:(K->A)topology->(K->A)->bool)
-                       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                        (t:K->bool)
-                       (tops:K->(A)topology)))
-                      ((topspace:(K->A)topology->(K->A)->bool)
-                       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                        (t:K->bool)
-                       (tops:K->(A)topology)) INTER
-                       {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)}) [47]
+                      (FINITE INTERSECTION_OF
+                       {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                       topspace (product_topology t tops))
+                      (topspace (product_topology t tops) INTER
+                       {x | x i IN (v :A->bool)}) [47]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [relative_to]),3,10,14,13,36,40,39,46;
-                      ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-                       ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-                        {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                        (k:K) IN (t:K->bool) /\
-                        (open_in:(A)topology->(A->bool)->bool)
-                        ((tops:K->(A)topology) (k:K))
-                        (u:A->bool)} relative_to
-                        (topspace:(K->A)topology->(K->A)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology))))
-                      ((topspace:(K->A)topology->(K->A)->bool)
-                       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                        (t:K->bool)
-                       (tops:K->(A)topology)) INTER
-                       {(x:K->A) | (x:K->A) (i:K) IN (v:A->bool)}) [48]
+                      (ARBITRARY UNION_OF
+                       (FINITE INTERSECTION_OF
+                        {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+                        topspace (product_topology t tops)))
+                      (topspace (product_topology t tops) INTER
+                       {x | x i IN (v :A->bool)}) [48]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ARBITRARY_UNION_OF_INC),3,10,14,13,36,40,39,47;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY]),3,10,14,13,36,40,39,48;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),3,10,14,13,36,38;
-                  !(k:K) (u:A->bool).
-                      (k:K) IN (t:K->bool) /\
-                      (open_in:(A)topology->(A->bool)->bool)
-                      ((tops:K->(A)topology) (k:K))
-                      (u:A->bool)
-                      ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology))
-                          ((topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology)) INTER
-                           {(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)}) [49]
+                  !k u.
+                      k IN t /\ open_in (tops k) u
+                      ==> open_in (product_topology t tops)
+                          (topspace (product_topology t tops) INTER
+                           {x | x k IN u}) [49]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "i:K"; parse_term "v:A->bool"]),3,10,14,13,36,37;
-                  !(x:(K->A)->bool).
-                      (x:(K->A)->bool) IN
-                      (\(c:(K->A)->bool).
-                           {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                           (k:K) IN (t:K->bool) /\
-                           (open_in:(A)topology->(A->bool)->bool)
-                           ((tops:K->(A)topology) (k:K))
-                           (u:A->bool)}
-                           (c:(K->A)->bool))
-                      ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology))
-                          ((topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology)) INTER
-                           (x:(K->A)->bool)) [50]
+                  !x.
+                      x IN
+                      (\c.
+                           {{x | x k IN u} | k IN t /\
+                                             open_in (tops k) u}
+                           c)
+                      ==> open_in (product_topology t tops)
+                          (topspace (product_topology t tops) INTER x) [50]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC; ETA_AX]),3,10,14,13,36,49;
-                  !(x:(K->A)->bool).
-                      (x:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-                      ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology))
-                          ((topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology)) INTER
-                           (x:(K->A)->bool)) [51]
+                  !x.
+                      x IN w
+                      ==> open_in (product_topology t tops)
+                          (topspace (product_topology t tops) INTER x) [51]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MATCH_MP_TAC
      (MATCH_MP
         (SET_RULE
            (parse_term
               "(!x. P x ==> Q x)\n                ==> (!x. x IN Q ==> R x) ==> (!x. P x ==> R x)"))))),3,10,9,14,13,36,50;
-                  !(t':(K->A)->bool).
-                      (t':(K->A)->bool) IN
-                      (IMAGE:(((K->A)->bool)->(K->A)->bool)->(((K->A)->bool)->bool)->((K->A)->bool)->bool)
-                      (\(t':(K->A)->bool).
-                           (topspace:(K->A)topology->(K->A)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology)) INTER
-                           (t':(K->A)->bool))
-                      (w:((K->A)->bool)->bool)
-                      ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology))
-                          (t':(K->A)->bool) [52]
+                  !t'.
+                      t' IN
+                      IMAGE
+                      (\t'.
+                           topspace (product_topology t tops) INTER t')
+                      w
+                      ==> open_in (product_topology t tops) t' [52]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_IMAGE]),3,10,9,14,13,36,51;
-                  (FINITE:(((K->A)->bool)->bool)->bool)
-                  {(topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (t:K->bool)
-                   (tops:K->(A)topology)) INTER
-                   (t':(K->A)->bool) | (t':(K->A)->bool) IN
-                                       (w:((K->A)->bool)->bool)} /\
-                  ~({(topspace:(K->A)topology->(K->A)->bool)
-                     ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                      (t:K->bool)
-                     (tops:K->(A)topology)) INTER
-                     (t':(K->A)->bool) | (t':(K->A)->bool) IN
-                                         (w:((K->A)->bool)->bool)} =
+                  FINITE
+                  {topspace (product_topology t tops) INTER t' | 
+                  t' IN
+                  w} /\
+                  ~({topspace (product_topology t tops) INTER t' | 
+                    t' IN
+                    w} =
                     {}) /\
-                  (!(t':(K->A)->bool).
-                       (t':(K->A)->bool) IN
-                       {(topspace:(K->A)topology->(K->A)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology)) INTER
-                        (t':(K->A)->bool) | (t':(K->A)->bool) IN
-                                            (w:((K->A)->bool)->bool)}
-                       ==> (open_in:(K->A)topology->((K->A)->bool)->bool)
-                           ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                            (t:K->bool)
-                           (tops:K->(A)topology))
-                           (t':(K->A)->bool)) [53]
+                  (!t'.
+                       t' IN
+                       {topspace (product_topology t tops) INTER t' | 
+                       t' IN
+                       w}
+                       ==> open_in (product_topology t tops) t') [53]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_IMAGE; IMAGE_EQ_EMPTY; SIMPLE_IMAGE]),3,10,9,14,13,36,52;
-                  (open_in:(K->A)topology->((K->A)->bool)->bool)
-                  ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                   (t:K->bool)
-                  (tops:K->(A)topology))
-                  ((INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                  {(topspace:(K->A)topology->(K->A)->bool)
-                   ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                    (t:K->bool)
-                   (tops:K->(A)topology)) INTER
-                   (t':(K->A)->bool) | (t':(K->A)->bool) IN
-                                       (w:((K->A)->bool)->bool)}) [54]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_INTERS),3,10,9,14,13,36,53;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM TOPSPACE_PRODUCT_TOPOLOGY_ALT; OPEN_IN_TOPSPACE]),3,10,9,14,13,36,54;
-                (open_in:(K->A)topology->((K->A)->bool)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology))
-                (if (w:((K->A)->bool)->bool) = {}
-                 then (topspace:(K->A)topology->(K->A)->bool)
-                      ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                       (t:K->bool)
-                      (tops:K->(A)topology))
-                 else (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                      {(topspace:(K->A)topology->(K->A)->bool)
-                       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                        (t:K->bool)
-                       (tops:K->(A)topology)) INTER
-                       (t':(K->A)->bool) | (t':(K->A)->bool) IN
-                                           (w:((K->A)->bool)->bool)}) [55]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_INTERS),3,10,9,14,13,36,53;
+                open_in (product_topology t tops)
+                (if w = {}
+                 then topspace (product_topology t tops)
+                 else INTERS
+                      {topspace (product_topology t tops) INTER t' | 
+                      t' IN
+                      w}) [54]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (COND_CASES_TAC),3,10,9,14,13,33,35;
-                (open_in:(K->A)topology->((K->A)->bool)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology))
-                ((topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (w:((K->A)->bool)->bool)) [56]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTER_INTERS]),3,10,9,14,13,55;
-                ((IMAGE:(A->K->A)->(A->bool)->(K->A)->bool)
-                 (\(a:A) (i:K).
-                      if (i:K) = (k:K)
-                      then (a:A)
-                      else if (i:K) IN (t:K->bool)
-                           then (x:K->A) (i:K)
-                           else (ARB:A))
-                 ((topspace:(A)topology->A->bool)
-                 ((tops:K->(A)topology) (k:K))) SUBSET
-                 (EXTENSIONAL:(K->bool)->(K->A)->bool) (t:K->bool) /\
-                 (!(k':K).
-                      (k':K) IN (t:K->bool)
-                      ==> (continuous_map:(A)topology#(A)topology->(A->A)->bool)
-                          ((tops:K->(A)topology) (k:K),
-                           (tops:K->(A)topology) (k':K))
-                          (\(x':A).
-                               if (k':K) = (k:K)
-                               then (x':A)
-                               else if (k':K) IN (t:K->bool)
-                                    then (x:K->A) (k':K)
-                                    else (ARB:A)))) /\
-                (open_in:(K->A)topology->((K->A)->bool)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology))
-                ((topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (w:((K->A)->bool)->bool)) [57]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),3,10,9,14,13,16,32,56;
-                (continuous_map:(A)topology#(K->A)topology->(A->K->A)->bool)
-                ((tops:K->(A)topology) (k:K),
-                 (product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                 (tops:K->(A)topology))
-                (\(a:A) (i:K).
-                     if (i:K) = (k:K)
-                     then (a:A)
-                     else if (i:K) IN (t:K->bool)
-                          then (x:K->A) (i:K)
-                          else (ARB:A)) /\
-                (open_in:(K->A)topology->((K->A)->bool)->bool)
-                ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                 (t:K->bool)
-                (tops:K->(A)topology))
-                ((topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (w:((K->A)->bool)->bool)) [58]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_MAP_COMPONENTWISE]),3,10,9,14,13,57;
-                ?(top':(K->A)topology).
-                    (continuous_map:(A)topology#(K->A)topology->(A->K->A)->bool)
-                    ((tops:K->(A)topology) (k:K),(top':(K->A)topology))
-                    (\(a:A) (i:K).
-                         if (i:K) = (k:K)
-                         then (a:A)
-                         else if (i:K) IN (t:K->bool)
-                              then (x:K->A) (i:K)
-                              else (ARB:A)) /\
-                    (open_in:(K->A)topology->((K->A)->bool)->bool)
-                    (top':(K->A)topology)
-                    ((topspace:(K->A)topology->(K->A)->bool)
-                     ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                      (t:K->bool)
-                     (tops:K->(A)topology)) INTER
-                     (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                     (w:((K->A)->bool)->bool)) [59]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "product_topology t (tops:K->A topology)")),3,10,9,14,13,58;
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                {(a:A) | (a:A) IN
-                         (topspace:(A)topology->A->bool)
-                         ((tops:K->(A)topology) (k:K)) /\
-                         (\(i:K).
-                              if (i:K) = (k:K)
-                              then (a:A)
-                              else if (i:K) IN (t:K->bool)
-                                   then (x:K->A) (i:K)
-                                   else (ARB:A)) IN
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool)} [60]
+                open_in (product_topology t tops)
+                (topspace (product_topology t tops) INTER INTERS w) [55]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTER_INTERS]),3,10,9,14,13,54;
+                (IMAGE
+                 (\a i.
+                      if i = k then a else if i IN t then x i else ARB)
+                 (topspace (tops k)) SUBSET
+                 EXTENSIONAL t /\
+                 (!k'.
+                      k' IN t
+                      ==> continuous_map (tops k,tops k')
+                          (\x'.
+                               if k' = k
+                               then x'
+                               else if k' IN t then x k' else ARB))) /\
+                open_in (product_topology t tops)
+                (topspace (product_topology t tops) INTER INTERS w) [56]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),3,10,9,14,13,16,32,55;
+                continuous_map (tops k,product_topology t tops)
+                (\a i.
+                     if i = k then a else if i IN t then x i else ARB) /\
+                open_in (product_topology t tops)
+                (topspace (product_topology t tops) INTER INTERS w) [57]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_MAP_COMPONENTWISE]),3,10,9,14,13,56;
+                ?top'.
+                    continuous_map (tops k,top')
+                    (\a i.
+                         if i = k
+                         then a
+                         else if i IN t then x i else ARB) /\
+                    open_in top'
+                    (topspace (product_topology t tops) INTER INTERS w) [58]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "product_topology t (tops:K->A topology)")),3,10,9,14,13,57;
+                open_in (tops k)
+                {a | a IN topspace (tops k) /\
+                     (\i.
+                          if i = k
+                          then a
+                          else if i IN t then x i else ARB) IN
+                     topspace (product_topology t tops) INTER INTERS w} [59]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (MESON [continuous_map]
      (parse_term
-        "!top'. continuous_map (top,top') f /\\ open_in top' u\n           ==> open_in top {x | x IN topspace top /\\ f x IN u}"))),3,10,9,14,13,59;
-                (x:K->A) IN
-                (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                (w:((K->A)->bool)->bool)
-                ==> (!(x':K).
-                         ~((x':K) IN (t:K->bool))
-                         ==> (x:K->A) (x':K) = (ARB:A)) /\
-                    (!(k:K).
-                         (k:K) IN (t:K->bool)
-                         ==> (x:K->A) (k:K) IN
-                             (topspace:(A)topology->A->bool)
-                             ((tops:K->(A)topology) (k:K)))
-                ==> (!(c:(K->A)->bool).
-                         (c:(K->A)->bool) IN (w:((K->A)->bool)->bool)
-                         ==> (?(k:K) (u:A->bool).
-                                  ((k:K) IN (t:K->bool) /\
-                                   (open_in:(A)topology->(A->bool)->bool)
-                                   ((tops:K->(A)topology) (k:K))
-                                   (u:A->bool)) /\
-                                  (c:(K->A)->bool) =
-                                  {(x:K->A) | (x:K->A) (k:K) IN
-                                              (u:A->bool)}))
-                ==> (x:K->A) (k:K) IN
-                    {(a:A) | (a:A) IN
-                             (topspace:(A)topology->A->bool)
-                             ((tops:K->(A)topology) (k:K)) /\
-                             (\(i:K).
-                                  if (i:K) = (k:K)
-                                  then (a:A)
-                                  else if (i:K) IN (t:K->bool)
-                                       then (x:K->A) (i:K)
-                                       else (ARB:A)) IN
-                             (topspace:(K->A)topology->(K->A)->bool)
-                             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                              (t:K->bool)
-                             (tops:K->(A)topology)) INTER
-                             (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                             (w:((K->A)->bool)->bool)} [61]
+        "!top'. continuous_map (top,top') f /\\ open_in top' u\n           ==> open_in top {x | x IN topspace top /\\ f x IN u}"))),3,10,9,14,13,58;
+                x IN INTERS w
+                ==> (!x'. ~(x' IN t) ==> x x' = ARB) /\
+                    (!k. k IN t ==> x k IN topspace (tops k))
+                ==> (!c.
+                         c IN w
+                         ==> (?k u.
+                                  (k IN t /\ open_in (tops k) u) /\
+                                  c = {x | x k IN u}))
+                ==> x k IN
+                    {a | a IN topspace (tops k) /\
+                         (\i.
+                              if i = k
+                              then a
+                              else if i IN t then x i else ARB) IN
+                         topspace (product_topology t tops) INTER
+                         INTERS w} [60]
                 proof
-                  assume (x:K->A) IN
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool) [62];
-                  assume (!(x':K).
-                              ~((x':K) IN (t:K->bool))
-                              ==> (x:K->A) (x':K) = (ARB:A)) /\
-                         (!(k:K).
-                              (k:K) IN (t:K->bool)
-                              ==> (x:K->A) (k:K) IN
-                                  (topspace:(A)topology->A->bool)
-                                  ((tops:K->(A)topology) (k:K))) [63];
-                  assume !(c:(K->A)->bool).
-                             (c:(K->A)->bool) IN
-                             (w:((K->A)->bool)->bool)
-                             ==> (?(k:K) (u:A->bool).
-                                      ((k:K) IN (t:K->bool) /\
-                                       (open_in:(A)topology->(A->bool)->bool)
-                                       ((tops:K->(A)topology) (k:K))
-                                       (u:A->bool)) /\
-                                      (c:(K->A)->bool) =
-                                      {(x:K->A) | (x:K->A) (k:K) IN
-                                                  (u:A->bool)}) [64];
-                  (x:K->A) (k:K) IN
-                  (topspace:(A)topology->A->bool)
-                  ((tops:K->(A)topology) (k:K)) /\
-                  (\(i:K).
-                       if (i:K) = (k:K)
-                       then (x:K->A) (k:K)
-                       else if (i:K) IN (t:K->bool)
-                            then (x:K->A) (i:K)
-                            else (ARB:A)) IN
-                  {(x:K->A) | (!(x':K).
-                                   ~((x':K) IN (t:K->bool))
-                                   ==> (x:K->A) (x':K) = (ARB:A)) /\
-                              (!(k:K).
-                                   (k:K) IN (t:K->bool)
-                                   ==> (x:K->A) (k:K) IN
-                                       (topspace:(A)topology->A->bool)
-                                       ((tops:K->(A)topology) (k:K)))} INTER
-                  (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                  (w:((K->A)->bool)->bool) [65]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),3,10,64,63,62;
+                  assume x IN INTERS w [61];
+                  assume (!x'. ~(x' IN t) ==> x x' = ARB) /\
+                         (!k. k IN t ==> x k IN topspace (tops k)) [62];
+                  assume !c.
+                             c IN w
+                             ==> (?k u.
+                                      (k IN t /\ open_in (tops k) u) /\
+                                      c = {x | x k IN u}) [63];
+                  x k IN topspace (tops k) /\
+                  (\i.
+                       if i = k
+                       then x k
+                       else if i IN t then x i else ARB) IN
+                  {x | (!x'. ~(x' IN t) ==> x x' = ARB) /\
+                       (!k. k IN t ==> x k IN topspace (tops k))} INTER
+                  INTERS w [64]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),3,10,63,62,61;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY_ALT; EXTENSIONAL; IN_ELIM_THM]),3,10,64,63,62,65;
-                (x:K->A) (k:K) IN
-                {(a:A) | (a:A) IN
-                         (topspace:(A)topology->A->bool)
-                         ((tops:K->(A)topology) (k:K)) /\
-                         (\(i:K).
-                              if (i:K) = (k:K)
-                              then (a:A)
-                              else if (i:K) IN (t:K->bool)
-                                   then (x:K->A) (i:K)
-                                   else (ARB:A)) IN
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool)} [66]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [TOPSPACE_PRODUCT_TOPOLOGY_ALT; EXTENSIONAL; IN_ELIM_THM]),3,10,63,62,61,64;
+                x k IN
+                {a | a IN topspace (tops k) /\
+                     (\i.
+                          if i = k
+                          then a
+                          else if i IN t then x i else ARB) IN
+                     topspace (product_topology t tops) INTER INTERS w} [65]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
-  (REWRITE_RULE [TOPSPACE_PRODUCT_TOPOLOGY_ALT; EXTENSIONAL; IN_ELIM_THM])),3,10,9,14,13,61;
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                {(a:A) | (a:A) IN
-                         (topspace:(A)topology->A->bool)
-                         ((tops:K->(A)topology) (k:K)) /\
-                         (\(i:K).
-                              if (i:K) = (k:K)
-                              then (a:A)
-                              else if (i:K) IN (t:K->bool)
-                                   then (x:K->A) (i:K)
-                                   else (ARB:A)) IN
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool)} /\
-                (x:K->A) (k:K) IN
-                {(a:A) | (a:A) IN
-                         (topspace:(A)topology->A->bool)
-                         ((tops:K->(A)topology) (k:K)) /\
-                         (\(i:K).
-                              if (i:K) = (k:K)
-                              then (a:A)
-                              else if (i:K) IN (t:K->bool)
-                                   then (x:K->A) (i:K)
-                                   else (ARB:A)) IN
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool)} [67]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),3,10,9,14,13,60,66;
-                (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                {(a:A) | (a:A) IN
-                         (topspace:(A)topology->A->bool)
-                         ((tops:K->(A)topology) (k:K)) /\
-                         (\(i:K).
-                              if (i:K) = (k:K)
-                              then (a:A)
-                              else if (i:K) IN (t:K->bool)
-                                   then (x:K->A) (i:K)
-                                   else (ARB:A)) IN
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool)} /\
-                (x:K->A) (k:K) IN
-                {(a:A) | (a:A) IN
-                         (topspace:(A)topology->A->bool)
-                         ((tops:K->(A)topology) (k:K)) /\
-                         (\(i:K).
-                              if (i:K) = (k:K)
-                              then (a:A)
-                              else if (i:K) IN (t:K->bool)
-                                   then (x:K->A) (i:K)
-                                   else (ARB:A)) IN
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool)} /\
-                {(a:A) | (a:A) IN
-                         (topspace:(A)topology->A->bool)
-                         ((tops:K->(A)topology) (k:K)) /\
-                         (\(i:K).
-                              if (i:K) = (k:K)
-                              then (a:A)
-                              else if (i:K) IN (t:K->bool)
-                                   then (x:K->A) (i:K)
-                                   else (ARB:A)) IN
-                         (topspace:(K->A)topology->(K->A)->bool)
-                         ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                          (t:K->bool)
-                         (tops:K->(A)topology)) INTER
-                         (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                         (w:((K->A)->bool)->bool)} SUBSET
-                (IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                (\(x:K->A). (x:K->A) (k:K))
-                ((topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (w:((K->A)->bool)->bool)) [68]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"k IN t\\n     ==> {a | a IN v /\\\\\\n          (\\\\i. if i = k then a else if i IN t then x i else b) IN u}\\n     SUBSET IMAGE (\\\\x:K->A. x k) u\"),\n      (then_\n         (then_\n            (then_ (REWRITE_TAC [SUBSET; FORALL_IN_GSPEC; IN_IMAGE])\n               (REPEAT STRIP_TAC))\n            (EXISTS_TAC\n               (parse_term\n                  \"(\\\\i. if i = k then a else if i IN t then x i else b):K->A\")))\n         (ASM_REWRITE_TAC []))) in\nASM_SIMP_TAC [lemma]"),3,10,9,14,13,67;
+  (REWRITE_RULE [TOPSPACE_PRODUCT_TOPOLOGY_ALT; EXTENSIONAL; IN_ELIM_THM])),3,10,9,14,13,60;
+                open_in (tops k)
+                {a | a IN topspace (tops k) /\
+                     (\i.
+                          if i = k
+                          then a
+                          else if i IN t then x i else ARB) IN
+                     topspace (product_topology t tops) INTER INTERS w} /\
+                x k IN
+                {a | a IN topspace (tops k) /\
+                     (\i.
+                          if i = k
+                          then a
+                          else if i IN t then x i else ARB) IN
+                     topspace (product_topology t tops) INTER INTERS w} [66]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),3,10,9,14,13,59,65;
+                open_in (tops k)
+                {a | a IN topspace (tops k) /\
+                     (\i.
+                          if i = k
+                          then a
+                          else if i IN t then x i else ARB) IN
+                     topspace (product_topology t tops) INTER INTERS w} /\
+                x k IN
+                {a | a IN topspace (tops k) /\
+                     (\i.
+                          if i = k
+                          then a
+                          else if i IN t then x i else ARB) IN
+                     topspace (product_topology t tops) INTER INTERS w} /\
+                {a | a IN topspace (tops k) /\
+                     (\i.
+                          if i = k
+                          then a
+                          else if i IN t then x i else ARB) IN
+                     topspace (product_topology t tops) INTER INTERS w} SUBSET
+                IMAGE (\x. x k)
+                (topspace (product_topology t tops) INTER INTERS w) [67]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"k IN t\\n     ==> {a | a IN v /\\\\\\n          (\\\\i. if i = k then a else if i IN t then x i else b) IN u}\\n     SUBSET IMAGE (\\\\x:K->A. x k) u\"),\n      (then_\n         (then_\n            (then_ (REWRITE_TAC [SUBSET; FORALL_IN_GSPEC; IN_IMAGE])\n               (REPEAT STRIP_TAC))\n            (EXISTS_TAC\n               (parse_term\n                  \"(\\\\i. if i = k then a else if i IN t then x i else b):K->A\")))\n         (ASM_REWRITE_TAC []))) in\nASM_SIMP_TAC [lemma]"),3,10,9,14,13,66;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC
   (parse_term
-     "{a | a IN topspace(tops k) /\\\n                   (\\i:K. if i = k then a:A\n                          else if i IN t then x i else ARB) IN\n                   topspace(product_topology t tops) INTER INTERS w}")),3,10,9,14,13,68;
-              (x:K->A) IN
-              (topspace:(K->A)topology->(K->A)->bool)
-              ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-               (t:K->bool)
-              (tops:K->(A)topology)) /\
-              (x:K->A) IN
-              (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-              (w:((K->A)->bool)->bool)
-              ==> (?(t':A->bool).
-                       (open_in:(A)topology->(A->bool)->bool)
-                       ((tops:K->(A)topology) (k:K))
-                       (t':A->bool) /\
-                       (x:K->A) (k:K) IN (t':A->bool) /\
-                       (t':A->bool) SUBSET
-                       (IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                       (\(x:K->A). (x:K->A) (k:K))
-                       ((topspace:(K->A)topology->(K->A)->bool)
-                        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                         (t:K->bool)
-                        (tops:K->(A)topology)) INTER
-                        (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                        (w:((K->A)->bool)->bool))) [69]
+     "{a | a IN topspace(tops k) /\\\n                   (\\i:K. if i = k then a:A\n                          else if i IN t then x i else ARB) IN\n                   topspace(product_topology t tops) INTER INTERS w}")),3,10,9,14,13,67;
+              x IN topspace (product_topology t tops) /\ x IN INTERS w
+              ==> (?t'.
+                       open_in (tops k) t' /\
+                       x k IN t' /\
+                       t' SUBSET
+                       IMAGE (\x. x k)
+                       (topspace (product_topology t tops) INTER
+                        INTERS w)) [68]
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),3,10,9,12;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_INTER; IN_ELIM_THM]),3,10,9,69;
-            !(x:A).
-                (x:A) IN
-                (IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                (\(x:K->A). (x:K->A) (k:K))
-                ((topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (w:((K->A)->bool)->bool))
-                ==> (?(t':A->bool).
-                         (open_in:(A)topology->(A->bool)->bool)
-                         ((tops:K->(A)topology) (k:K))
-                         (t':A->bool) /\
-                         (x:A) IN (t':A->bool) /\
-                         (t':A->bool) SUBSET
-                         (IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                         (\(x:K->A). (x:K->A) (k:K))
-                         ((topspace:(K->A)topology->(K->A)->bool)
-                          ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                           (t:K->bool)
-                          (tops:K->(A)topology)) INTER
-                          (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                          (w:((K->A)->bool)->bool))) [70]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_INTER; IN_ELIM_THM]),3,10,9,68;
+            !x.
+                x IN
+                IMAGE (\x. x k)
+                (topspace (product_topology t tops) INTER INTERS w)
+                ==> (?t'.
+                         open_in (tops k) t' /\
+                         x IN t' /\
+                         t' SUBSET
+                         IMAGE (\x. x k)
+                         (topspace (product_topology t tops) INTER
+                          INTERS w)) [69]
               by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_IMAGE]),3,10,9,11;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [OPEN_IN_SUBOPEN]),3,10,9,70;
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [OPEN_IN_SUBOPEN]),3,10,9,69;
         qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),3,8;
-        !(t':((K->A)->bool)->bool).
-            (FINITE:(((K->A)->bool)->bool)->bool)
-            (t':((K->A)->bool)->bool) /\
-            (!(c:(K->A)->bool).
-                 (c:(K->A)->bool) IN (t':((K->A)->bool)->bool)
-                 ==> {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | 
-                     (k:K) IN (t:K->bool) /\
-                     (open_in:(A)topology->(A->bool)->bool)
-                     ((tops:K->(A)topology) (k:K))
-                     (u:A->bool)}
-                     (c:(K->A)->bool))
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                 (\(x:K->A). (x:K->A) (k:K))
-                ((topspace:(K->A)topology->(K->A)->bool)
-                 ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-                  (t:K->bool)
-                 (tops:K->(A)topology)) INTER
-                 (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-                 (t':((K->A)->bool)->bool))) [71]
+        !t'.
+            FINITE t' /\
+            (!c.
+                 c IN t'
+                 ==> {{x | x k IN u} | k IN t /\ open_in (tops k) u} c)
+            ==> open_in (tops k)
+                (IMAGE (\x. x k)
+                (topspace (product_topology t tops) INTER INTERS t')) [70]
           by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "w:((K->A)->bool)->bool")),3,7;
-        !(x:(K->A)->bool).
-            ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-             {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                           (t:K->bool) /\
-                                                           (open_in:(A)topology->(A->bool)->bool)
-                                                           ((tops:K->(A)topology)
-                                                           (k:K))
-                                                           (u:A->bool)} relative_to
-             (topspace:(K->A)topology->(K->A)->bool)
-             ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-              (t:K->bool)
-             (tops:K->(A)topology)))
-            (x:(K->A)->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                 (\(x:K->A). (x:K->A) (k:K))
-                (x:(K->A)->bool)) [72]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_RELATIVE_TO; FORALL_INTERSECTION_OF]),3,71;
-        !(x:(K->A)->bool).
-            (x:(K->A)->bool) IN (v:((K->A)->bool)->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-                 (\(x:K->A). (x:K->A) (k:K))
-                (x:(K->A)->bool)) [73]
+        !x.
+            (FINITE INTERSECTION_OF
+             {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+             topspace (product_topology t tops))
+            x
+            ==> open_in (tops k) (IMAGE (\x. x k) x) [71]
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_RELATIVE_TO; FORALL_INTERSECTION_OF]),3,70;
+        !x. x IN v ==> open_in (tops k) (IMAGE (\x. x k) x) [72]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM
   ((o) MATCH_MP_TAC
      (MATCH_MP
         (SET_RULE
            (parse_term
-              "(!x. P x ==> Q x)\n              ==> (!x. Q x ==> R x) ==> (!x. P x ==> R x)"))))),3,6,72;
-        !(s:A->bool).
-            (s:A->bool) IN
-            (IMAGE:(((K->A)->bool)->A->bool)->(((K->A)->bool)->bool)->(A->bool)->bool)
-            ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-            (\(x:K->A). (x:K->A) (k:K)))
-            (v:((K->A)->bool)->bool)
-            ==> (open_in:(A)topology->(A->bool)->bool)
-                ((tops:K->(A)topology) (k:K))
-                (s:A->bool) [74]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_IN_IMAGE]),3,6,73;
-        (open_in:(A)topology->(A->bool)->bool)
-        ((tops:K->(A)topology) (k:K))
-        ((UNIONS:((A->bool)->bool)->A->bool)
-        ((IMAGE:(((K->A)->bool)->A->bool)->(((K->A)->bool)->bool)->(A->bool)->bool)
-         ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-         (\(x:K->A). (x:K->A) (k:K)))
-        (v:((K->A)->bool)->bool))) [75]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC OPEN_IN_UNIONS),3,6,74;
+              "(!x. P x ==> Q x)\n              ==> (!x. Q x ==> R x) ==> (!x. P x ==> R x)"))))),3,6,71;
+        !s. s IN IMAGE (IMAGE (\x. x k)) v ==> open_in (tops k) s [73]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_IN_IMAGE]),3,6,72;
+        open_in (tops k) (UNIONS (IMAGE (IMAGE (\x. x k)) v)) [74]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC OPEN_IN_UNIONS),3,6,73;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IMAGE_UNIONS]),3,6,75;
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IMAGE_UNIONS]),3,6,74;
     qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),3,5;
-    !(t':((K->A)->bool)->bool).
-    (!(c:(K->A)->bool).
-    (c:(K->A)->bool) IN (t':((K->A)->bool)->bool)
-    ==> ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-        {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN
-                                                      (t:K->bool) /\
-                                                      (open_in:(A)topology->(A->bool)->bool)
-                                                      ((tops:K->(A)topology)
-                                                      (k:K))
-                                                      (u:A->bool)} relative_to
-        (topspace:(K->A)topology->(K->A)->bool)
-        ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-         (t:K->bool)
-        (tops:K->(A)topology)))
-       (c:(K->A)->bool))
-    ==> (open_in:(A)topology->(A->bool)->bool) ((tops:K->(A)topology) (k:K))
-    ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-    (\(x:K->A). (x:K->A) (k:K))
-    ((UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (t':((K->A)->bool)->bool))) [76]
+    !t'.
+    (!c.
+    c IN t'
+    ==> (FINITE INTERSECTION_OF
+        {{x | x k IN u} | k IN t /\ open_in (tops k) u} relative_to
+        topspace (product_topology t tops))
+       c)
+    ==> open_in (tops k) (IMAGE (\x. x k) (UNIONS t')) [75]
       by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "v:((K->A)->bool)->bool")),3,4;
-    !(u:(K->A)->bool).
-    (open_in:(K->A)topology->((K->A)->bool)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-    (t:K->bool)
-    (tops:K->(A)topology))
-    (u:(K->A)->bool)
-    ==> (open_in:(A)topology->(A->bool)->bool) ((tops:K->(A)topology) (k:K))
-    ((IMAGE:((K->A)->A)->((K->A)->bool)->A->bool)
-    (\(x:K->A). (x:K->A) (k:K))
-    (u:(K->A)->bool)) [77]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY; FORALL_UNION_OF; ARBITRARY]),3,76;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [open_map]),3,77;
+    !u.
+    open_in (product_topology t tops) u
+    ==> open_in (tops k) (IMAGE (\x. x k) u) [76]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY; FORALL_UNION_OF; ARBITRARY]),3,75;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [open_map]),3,76;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
@@ -27200,473 +21135,266 @@ let OPEN_IN_CARTESIAN_PRODUCT = Miz3_inline.prove
      (forall i. i IN k ==> open_in (tops i) (s i)))) by SIMP_TAC [OPEN_IN_CARTESIAN_PRODUCT_GEN; FINITE_RESTRICT];
 |miz}));;
 
-let PRODUCT_TOPOLOGY_EMPTY,OPEN_IN_PRODUCT_TOPOLOGY_EMPTY = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:4496:4:PRODUCT_TOPOLOGY_EMPTY:0" {miz|!(tops:K->(A)topology).
-    (product_topology:(K->bool)->(K->(A)topology)->(K->A)topology) {}
-    (tops:K->(A)topology) =
-    (topology:(((K->A)->bool)->bool)->(K->A)topology)
-    {{}, {(\(k:K). (ARB:A))}} [1]
+let PRODUCT_TOPOLOGY_EMPTY,OPEN_IN_PRODUCT_TOPOLOGY_EMPTY = ((Miz3_inline.theorem "@binding:Multivariate/metric.ml:4496:4:PRODUCT_TOPOLOGY_EMPTY:0" {miz|(!(tops :K->(A)topology).
+ product_topology {} tops = topology {{}, {(\k. ARB)}}) [1]
 proof
-  !(g:K->A).
-      (\(x:K). (ARB:A)) = (g:K->A)
-      ==> (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-          ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-           {(g:K->A)}) =
-          {{}, {(g:K->A)}} [2]
+  (!(g :K->A).
+   (\x. ARB) = g
+   ==> ARBITRARY UNION_OF (FINITE INTERSECTION_OF {} relative_to {g}) =
+       {{}, {g}}) [2]
   proof
     let g be K->A;
-    assume (\(x:K). (ARB:A)) = (g:K->A) [3];
-    !(x:(K->A)->bool).
-    ({} = (x:(K->A)->bool) \/ {(g:K->A)} = (x:(K->A)->bool)) =
-    ((x:(K->A)->bool) = {} \/ (x:(K->A)->bool) = {(g:K->A)}) [4]
+    assume (\x. ARB) = g [3];
+    !x. ({} = x \/ {g} = x) = (x = {} \/ x = {g}) [4]
       by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),3;
-    !(x:(K->A)->bool).
-    ((x:(K->A)->bool) IN
-    (\(s:(K->A)->bool).
-    {} = (s:(K->A)->bool) \/ {(g:K->A)} = (s:(K->A)->bool))) =
-    ((x:(K->A)->bool) IN {{}, {(g:K->A)}}) [5]
+    !x. (x IN (\s. {} = s \/ {g} = s)) = (x IN {{}, {g}}) [5]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_INSERT; NOT_IN_EMPTY]),3,4;
-    (\(s:(K->A)->bool). {} = (s:(K->A)->bool) \/ {(g:K->A)} = (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [6]
+    (\s. {} = s \/ {g} = s) = {{}, {g}} [6]
       by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [EXTENSION]),3,5;
-    (\(s:(K->A)->bool).
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool) {} = (s:(K->A)->bool) \/
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool) {{(g:K->A)}} =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [7]
+    (\s. UNIONS {} = s \/ UNIONS {{g}} = s) = {{}, {g}} [7]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNIONS_0; UNIONS_1]),3,6;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    ((u:((K->A)->bool)->bool) = {} \/
-    (u:((K->A)->bool)->bool) = {{(g:K->A)}}) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [8]
+    (\s. ?u. (u = {} \/ u = {{g}}) /\ UNIONS u = s) = {{}, {g}} [8]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [EXISTS_OR_THM; UNWIND_THM2; RIGHT_OR_DISTRIB]),3,7;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (u:((K->A)->bool)->bool) SUBSET {{(g:K->A)}} /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [9]
+    (\s. ?u. u SUBSET {{g}} /\ UNIONS u = s) = {{}, {g}} [9]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "s SUBSET {a} <=> s = {} \\/ s = {a}")]),3,8;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (u:((K->A)->bool)->bool) SUBSET
-    (IMAGE:(((K->A)->bool)->(K->A)->bool)->(((K->A)->bool)->bool)->((K->A)->bool)->bool)
-    (\(s:(K->A)->bool). {(g:K->A)} INTER (s:(K->A)->bool))
-    (\(s:(K->A)->bool). {(:K->A)} (s:(K->A)->bool)) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [10]
+    (\s. ?u. u SUBSET IMAGE (\s. {g} INTER s) (\s. {(:K->A)} s) /\ UNIONS u = s) =
+    {{}, {g}} [10]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IMAGE_CLAUSES; ETA_AX; INTER_UNIV]),3,9;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (u:((K->A)->bool)->bool) SUBSET {(:K->A)} relative_to {(g:K->A)} /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [11]
+    (\s. ?u. u SUBSET {(:K->A)} relative_to {g} /\ UNIONS u = s) = {{}, {g}} [11]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [RELATIVE_TO; SET_RULE (parse_term "{f x | s x} = IMAGE f s")]),3,10;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (u:((K->A)->bool)->bool) SUBSET
-    (\(c:(K->A)->bool).
-        ({(:K->A)} relative_to {(g:K->A)}) (c:(K->A)->bool)) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [12]
+    (\s.
+    ?u.
+    ARBITRARY u /\
+    u SUBSET (\c. ({(:K->A)} relative_to {g}) c) /\
+    UNIONS u = s) =
+    {{}, {g}} [12]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ETA_AX; ARBITRARY]),3,11;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-        (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-        ==> ({(:K->A)} relative_to {(g:K->A)}) (c:(K->A)->bool)) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [13]
+    (\s.
+    ?u.
+    ARBITRARY u /\
+    (!c. c IN u ==> ({(:K->A)} relative_to {g}) c) /\
+    UNIONS u = s) =
+    {{}, {g}} [13]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "(!x. x IN s ==> t x) <=> s SUBSET t")]),3,12;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ({(:K->A)} relative_to {(g:K->A)}) =
-    {{}, {(g:K->A)}} [14]
+    ARBITRARY UNION_OF ({(:K->A)} relative_to {g}) = {{}, {g}} [14]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNION_OF]),3,13;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ((\(s:(K->A)->bool).
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) {} = (s:(K->A)->bool)) relative_to
-    {(g:K->A)}) =
-    {{}, {(g:K->A)}} [15]
+    ARBITRARY UNION_OF ((\s. INTERS {} = s) relative_to {g}) = {{}, {g}} [15]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "(\\s. a = s) = {a}"); INTERS_0]),3,14;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ((\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (u:((K->A)->bool)->bool) SUBSET {} /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) relative_to
-    {(g:K->A)}) =
-    {{}, {(g:K->A)}} [16]
+    ARBITRARY UNION_OF
+    ((\s. ?u. FINITE u /\ u SUBSET {} /\ INTERS u = s) relative_to {g}) =
+    {{}, {g}} [16]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
   [MESON [SUBSET_EMPTY; FINITE_EMPTY]
      (parse_term "(?u. FINITE u /\\ u SUBSET {} /\\ P u) <=> P {}")]),3,15;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ((\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-         (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-         ==> {} (c:(K->A)->bool)) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) relative_to
-    {(g:K->A)}) =
-    {{}, {(g:K->A)}} [17]
+    ARBITRARY UNION_OF
+    ((\s. ?u. FINITE u /\ (!c. c IN u ==> {} c) /\ INTERS u = s) relative_to {g}) =
+    {{}, {g}} [17]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "(!x. x IN s ==> t x) <=> s SUBSET t")]),3,16;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INTERSECTION_OF]),3,17;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-   {(\(x:K). (ARB:A))}) =
-  {{}, {(\(k:K). (ARB:A))}} [18]
+  (ARBITRARY :(((K->A)->bool)->bool)->bool) UNION_OF
+  (FINITE INTERSECTION_OF {} relative_to {(\x. ARB)}) =
+  {{}, {(\k. ARB)}} [18]
     by MIZ3_HOL_BRANCHES [] 1 (ABBREV_TAC (parse_term "g:K->A = \\x. ARB")),2;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [19]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [19]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{x | s x} = s"); ETA_AX]),18;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-   {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [20]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [20]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{f x y | x,y| F} = {}")]),19;
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-   ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-    {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)})) =
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  {{}, {(\(k:K). (ARB:A))}} [21]
+  topology
+  (ARBITRARY UNION_OF
+   (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+    {(x :K->A) | {(\x. ARB)} (x :K->A)})) =
+  topology {{}, {(\k. ARB)}} [21]
     by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),20;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [22]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [22]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{x | s x} = s"); ETA_AX]),18;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-   {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [23]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [23]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{f x y | x,y| F} = {}")]),22;
-  (\(s:(K->A)->bool).
-       ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-        ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-         {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-         {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}))
-       (s:(K->A)->bool)) =
-  {{}, {(\(k:K). (ARB:A))}} [24]
+  (\s.
+       (ARBITRARY UNION_OF
+        (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+         {(x :K->A) | {(\x. ARB)} (x :K->A)}))
+       s) =
+  {{}, {(\k. ARB)}} [24]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ETA_AX]),23;
-  !(s:(K->A)->bool).
-      ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-       ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-        {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-        {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}))
-      (s:(K->A)->bool) =
-      ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}}) [25]
+  !s.
+      (ARBITRARY UNION_OF
+       (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+        {(x :K->A) | {(\x. ARB)} (x :K->A)}))
+      s =
+      (s IN {{}, {(\k. ARB)}}) [25]
     by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SET_RULE (parse_term "(!x. P x <=> x IN s) <=> P = s")]),24;
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-   ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-    {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)})) =
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  {{}, {(\(k:K). (ARB:A))}} /\
-  (!(s:(K->A)->bool).
-       ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-        ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-         {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-         {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}))
-       (s:(K->A)->bool) =
-       ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}})) [26]
+  topology
+  (ARBITRARY UNION_OF
+   (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+    {(x :K->A) | {(\x. ARB)} (x :K->A)})) =
+  topology {{}, {(\k. ARB)}} /\
+  (!s.
+       (ARBITRARY UNION_OF
+        (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+         {(x :K->A) | {(\x. ARB)} (x :K->A)}))
+       s =
+       (s IN {{}, {(\k. ARB)}})) [26]
     by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),21,25;
-  (!(tops:K->(A)topology).
-       (product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       {}
-       (tops:K->(A)topology) =
-       (topology:(((K->A)->bool)->bool)->(K->A)topology)
-       {{}, {(\(k:K). (ARB:A))}}) /\
-  (!(tops:K->(A)topology) (s:(K->A)->bool).
-       ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-        ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-         {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN {} /\
-                                                       (open_in:(A)topology->(A->bool)->bool)
-                                                       ((tops:K->(A)topology)
-                                                       (k:K))
-                                                       (u:A->bool)} relative_to
-         {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool) {} (x:K->A) /\
-                     (!(k:K).
-                          (k:K) IN {}
-                          ==> (x:K->A) (k:K) IN
-                              (topspace:(A)topology->A->bool)
-                              ((tops:K->(A)topology) (k:K)))}))
-       (s:(K->A)->bool) =
-       ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}})) [27]
+  (!(tops :K->(A)topology).
+   product_topology {} tops = topology {{}, {(\k. ARB)}}) /\
+  (!(tops :K->(A)topology).
+   !s.
+       (ARBITRARY UNION_OF
+        (FINITE INTERSECTION_OF
+         {{x | x k IN u} | k IN {} /\ open_in (tops k) u} relative_to
+         {x | EXTENSIONAL {} x /\
+              (!k. k IN {} ==> x k IN topspace (tops k))}))
+       s =
+       (s IN {{}, {(\k. ARB)}})) [27]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [product_topology; EXTENSIONAL_EMPTY; NOT_IN_EMPTY]),26;
-  (!(tops:K->(A)topology).
-       (product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       {}
-       (tops:K->(A)topology) =
-       (topology:(((K->A)->bool)->bool)->(K->A)topology)
-       {{}, {(\(k:K). (ARB:A))}}) /\
-  (!(tops:K->(A)topology) (s:(K->A)->bool).
-       (open_in:(K->A)topology->((K->A)->bool)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        {}
-       (tops:K->(A)topology))
-       (s:(K->A)->bool) =
-       ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}})) [28]
+  (!(tops :K->(A)topology).
+   product_topology {} tops = topology {{}, {(\k. ARB)}}) /\
+  (!(tops :K->(A)topology).
+   !s. open_in (product_topology {} tops) s = (s IN {{}, {(\k. ARB)}})) [28]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY; TOPSPACE_PRODUCT_TOPOLOGY_ALT]),27;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!tops:K->A topology.\n        product_topology {} tops = topology {{},{\\k. ARB}}) /\\\n   (!tops:K->A topology s.\n        open_in (product_topology {} tops) s <=> s IN {{},{\\k. ARB}})") (ACCEPT_TAC o CONJUNCT1)),28;
-|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:4496:27:OPEN_IN_PRODUCT_TOPOLOGY_EMPTY:0" {miz|!(tops:K->(A)topology) (s:(K->A)->bool).
-    (open_in:(K->A)topology->((K->A)->bool)->bool)
-    ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology) {}
-    (tops:K->(A)topology))
-    (s:(K->A)->bool) =
-    ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}}) [1]
+|miz}),(Miz3_inline.theorem "@binding:Multivariate/metric.ml:4496:27:OPEN_IN_PRODUCT_TOPOLOGY_EMPTY:0" {miz|(!(tops :K->(A)topology).
+ !s. open_in (product_topology {} tops) s = (s IN {{}, {(\k. ARB)}})) [1]
 proof
-  !(g:K->A).
-      (\(x:K). (ARB:A)) = (g:K->A)
-      ==> (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-          ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-           {(g:K->A)}) =
-          {{}, {(g:K->A)}} [2]
+  (!(g :K->A).
+   (\x. ARB) = g
+   ==> ARBITRARY UNION_OF (FINITE INTERSECTION_OF {} relative_to {g}) =
+       {{}, {g}}) [2]
   proof
     let g be K->A;
-    assume (\(x:K). (ARB:A)) = (g:K->A) [3];
-    !(x:(K->A)->bool).
-    ({} = (x:(K->A)->bool) \/ {(g:K->A)} = (x:(K->A)->bool)) =
-    ((x:(K->A)->bool) = {} \/ (x:(K->A)->bool) = {(g:K->A)}) [4]
+    assume (\x. ARB) = g [3];
+    !x. ({} = x \/ {g} = x) = (x = {} \/ x = {g}) [4]
       by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),3;
-    !(x:(K->A)->bool).
-    ((x:(K->A)->bool) IN
-    (\(s:(K->A)->bool).
-    {} = (s:(K->A)->bool) \/ {(g:K->A)} = (s:(K->A)->bool))) =
-    ((x:(K->A)->bool) IN {{}, {(g:K->A)}}) [5]
+    !x. (x IN (\s. {} = s \/ {g} = s)) = (x IN {{}, {g}}) [5]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_INSERT; NOT_IN_EMPTY]),3,4;
-    (\(s:(K->A)->bool). {} = (s:(K->A)->bool) \/ {(g:K->A)} = (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [6]
+    (\s. {} = s \/ {g} = s) = {{}, {g}} [6]
       by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [EXTENSION]),3,5;
-    (\(s:(K->A)->bool).
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool) {} = (s:(K->A)->bool) \/
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool) {{(g:K->A)}} =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [7]
+    (\s. UNIONS {} = s \/ UNIONS {{g}} = s) = {{}, {g}} [7]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNIONS_0; UNIONS_1]),3,6;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    ((u:((K->A)->bool)->bool) = {} \/
-    (u:((K->A)->bool)->bool) = {{(g:K->A)}}) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [8]
+    (\s. ?u. (u = {} \/ u = {{g}}) /\ UNIONS u = s) = {{}, {g}} [8]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [EXISTS_OR_THM; UNWIND_THM2; RIGHT_OR_DISTRIB]),3,7;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (u:((K->A)->bool)->bool) SUBSET {{(g:K->A)}} /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [9]
+    (\s. ?u. u SUBSET {{g}} /\ UNIONS u = s) = {{}, {g}} [9]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "s SUBSET {a} <=> s = {} \\/ s = {a}")]),3,8;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (u:((K->A)->bool)->bool) SUBSET
-    (IMAGE:(((K->A)->bool)->(K->A)->bool)->(((K->A)->bool)->bool)->((K->A)->bool)->bool)
-    (\(s:(K->A)->bool). {(g:K->A)} INTER (s:(K->A)->bool))
-    (\(s:(K->A)->bool). {(:K->A)} (s:(K->A)->bool)) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [10]
+    (\s. ?u. u SUBSET IMAGE (\s. {g} INTER s) (\s. {(:K->A)} s) /\ UNIONS u = s) =
+    {{}, {g}} [10]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IMAGE_CLAUSES; ETA_AX; INTER_UNIV]),3,9;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (u:((K->A)->bool)->bool) SUBSET {(:K->A)} relative_to {(g:K->A)} /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [11]
+    (\s. ?u. u SUBSET {(:K->A)} relative_to {g} /\ UNIONS u = s) = {{}, {g}} [11]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [RELATIVE_TO; SET_RULE (parse_term "{f x | s x} = IMAGE f s")]),3,10;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (u:((K->A)->bool)->bool) SUBSET
-    (\(c:(K->A)->bool).
-        ({(:K->A)} relative_to {(g:K->A)}) (c:(K->A)->bool)) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [12]
+    (\s.
+    ?u.
+    ARBITRARY u /\
+    u SUBSET (\c. ({(:K->A)} relative_to {g}) c) /\
+    UNIONS u = s) =
+    {{}, {g}} [12]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ETA_AX; ARBITRARY]),3,11;
-    (\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-        (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-        ==> ({(:K->A)} relative_to {(g:K->A)}) (c:(K->A)->bool)) /\
-    (UNIONS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) =
-    {{}, {(g:K->A)}} [13]
+    (\s.
+    ?u.
+    ARBITRARY u /\
+    (!c. c IN u ==> ({(:K->A)} relative_to {g}) c) /\
+    UNIONS u = s) =
+    {{}, {g}} [13]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "(!x. x IN s ==> t x) <=> s SUBSET t")]),3,12;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ({(:K->A)} relative_to {(g:K->A)}) =
-    {{}, {(g:K->A)}} [14]
+    ARBITRARY UNION_OF ({(:K->A)} relative_to {g}) = {{}, {g}} [14]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNION_OF]),3,13;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ((\(s:(K->A)->bool).
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool) {} = (s:(K->A)->bool)) relative_to
-    {(g:K->A)}) =
-    {{}, {(g:K->A)}} [15]
+    ARBITRARY UNION_OF ((\s. INTERS {} = s) relative_to {g}) = {{}, {g}} [15]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "(\\s. a = s) = {a}"); INTERS_0]),3,14;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ((\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (u:((K->A)->bool)->bool) SUBSET {} /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) relative_to
-    {(g:K->A)}) =
-    {{}, {(g:K->A)}} [16]
+    ARBITRARY UNION_OF
+    ((\s. ?u. FINITE u /\ u SUBSET {} /\ INTERS u = s) relative_to {g}) =
+    {{}, {g}} [16]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
   [MESON [SUBSET_EMPTY; FINITE_EMPTY]
      (parse_term "(?u. FINITE u /\\ u SUBSET {} /\\ P u) <=> P {}")]),3,15;
-    (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-    ((\(s:(K->A)->bool).
-    ?(u:((K->A)->bool)->bool).
-    (FINITE:(((K->A)->bool)->bool)->bool) (u:((K->A)->bool)->bool) /\
-    (!(c:(K->A)->bool).
-         (c:(K->A)->bool) IN (u:((K->A)->bool)->bool)
-         ==> {} (c:(K->A)->bool)) /\
-    (INTERS:(((K->A)->bool)->bool)->(K->A)->bool)
-    (u:((K->A)->bool)->bool) =
-    (s:(K->A)->bool)) relative_to
-    {(g:K->A)}) =
-    {{}, {(g:K->A)}} [17]
+    ARBITRARY UNION_OF
+    ((\s. ?u. FINITE u /\ (!c. c IN u ==> {} c) /\ INTERS u = s) relative_to {g}) =
+    {{}, {g}} [17]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SET_RULE (parse_term "(!x. x IN s ==> t x) <=> s SUBSET t")]),3,16;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INTERSECTION_OF]),3,17;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-   {(\(x:K). (ARB:A))}) =
-  {{}, {(\(k:K). (ARB:A))}} [18]
+  (ARBITRARY :(((K->A)->bool)->bool)->bool) UNION_OF
+  (FINITE INTERSECTION_OF {} relative_to {(\x. ARB)}) =
+  {{}, {(\k. ARB)}} [18]
     by MIZ3_HOL_BRANCHES [] 1 (ABBREV_TAC (parse_term "g:K->A = \\x. ARB")),2;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [19]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [19]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{x | s x} = s"); ETA_AX]),18;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-   {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [20]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [20]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{f x y | x,y| F} = {}")]),19;
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-   ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-    {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)})) =
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  {{}, {(\(k:K). (ARB:A))}} [21]
+  topology
+  (ARBITRARY UNION_OF
+   (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+    {(x :K->A) | {(\x. ARB)} (x :K->A)})) =
+  topology {{}, {(\k. ARB)}} [21]
     by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),20;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF {} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [22]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [22]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{x | s x} = s"); ETA_AX]),18;
-  (ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-  ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-   {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-   {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}) =
-  {{}, {(\(k:K). (ARB:A))}} [23]
+  ARBITRARY UNION_OF
+  (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+   {(x :K->A) | {(\x. ARB)} (x :K->A)}) =
+  {{}, {(\k. ARB)}} [23]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SET_RULE (parse_term "{f x y | x,y| F} = {}")]),22;
-  (\(s:(K->A)->bool).
-       ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-        ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-         {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-         {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}))
-       (s:(K->A)->bool)) =
-  {{}, {(\(k:K). (ARB:A))}} [24]
+  (\s.
+       (ARBITRARY UNION_OF
+        (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+         {(x :K->A) | {(\x. ARB)} (x :K->A)}))
+       s) =
+  {{}, {(\k. ARB)}} [24]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ETA_AX]),23;
-  !(s:(K->A)->bool).
-      ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-       ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-        {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-        {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}))
-      (s:(K->A)->bool) =
-      ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}}) [25]
+  !s.
+      (ARBITRARY UNION_OF
+       (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+        {(x :K->A) | {(\x. ARB)} (x :K->A)}))
+      s =
+      (s IN {{}, {(\k. ARB)}}) [25]
     by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SET_RULE (parse_term "(!x. P x <=> x IN s) <=> P = s")]),24;
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-   ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-    {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-    {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)})) =
-  (topology:(((K->A)->bool)->bool)->(K->A)topology)
-  {{}, {(\(k:K). (ARB:A))}} /\
-  (!(s:(K->A)->bool).
-       ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-        ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-         {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (F:bool)} relative_to
-         {(x:K->A) | {(\(x:K). (ARB:A))} (x:K->A)}))
-       (s:(K->A)->bool) =
-       ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}})) [26]
+  topology
+  (ARBITRARY UNION_OF
+   (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+    {(x :K->A) | {(\x. ARB)} (x :K->A)})) =
+  topology {{}, {(\k. ARB)}} /\
+  (!s.
+       (ARBITRARY UNION_OF
+        (FINITE INTERSECTION_OF {{(x :K->A) | (x :K->A) k IN u} | F} relative_to
+         {(x :K->A) | {(\x. ARB)} (x :K->A)}))
+       s =
+       (s IN {{}, {(\k. ARB)}})) [26]
     by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),21,25;
-  (!(tops:K->(A)topology).
-       (product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       {}
-       (tops:K->(A)topology) =
-       (topology:(((K->A)->bool)->bool)->(K->A)topology)
-       {{}, {(\(k:K). (ARB:A))}}) /\
-  (!(tops:K->(A)topology) (s:(K->A)->bool).
-       ((ARBITRARY:(((K->A)->bool)->bool)->bool) UNION_OF
-        ((FINITE:(((K->A)->bool)->bool)->bool) INTERSECTION_OF
-         {{(x:K->A) | (x:K->A) (k:K) IN (u:A->bool)} | (k:K) IN {} /\
-                                                       (open_in:(A)topology->(A->bool)->bool)
-                                                       ((tops:K->(A)topology)
-                                                       (k:K))
-                                                       (u:A->bool)} relative_to
-         {(x:K->A) | (EXTENSIONAL:(K->bool)->(K->A)->bool) {} (x:K->A) /\
-                     (!(k:K).
-                          (k:K) IN {}
-                          ==> (x:K->A) (k:K) IN
-                              (topspace:(A)topology->A->bool)
-                              ((tops:K->(A)topology) (k:K)))}))
-       (s:(K->A)->bool) =
-       ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}})) [27]
+  (!(tops :K->(A)topology).
+   product_topology {} tops = topology {{}, {(\k. ARB)}}) /\
+  (!(tops :K->(A)topology).
+   !s.
+       (ARBITRARY UNION_OF
+        (FINITE INTERSECTION_OF
+         {{x | x k IN u} | k IN {} /\ open_in (tops k) u} relative_to
+         {x | EXTENSIONAL {} x /\
+              (!k. k IN {} ==> x k IN topspace (tops k))}))
+       s =
+       (s IN {{}, {(\k. ARB)}})) [27]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [product_topology; EXTENSIONAL_EMPTY; NOT_IN_EMPTY]),26;
-  (!(tops:K->(A)topology).
-       (product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-       {}
-       (tops:K->(A)topology) =
-       (topology:(((K->A)->bool)->bool)->(K->A)topology)
-       {{}, {(\(k:K). (ARB:A))}}) /\
-  (!(tops:K->(A)topology) (s:(K->A)->bool).
-       (open_in:(K->A)topology->((K->A)->bool)->bool)
-       ((product_topology:(K->bool)->(K->(A)topology)->(K->A)topology)
-        {}
-       (tops:K->(A)topology))
-       (s:(K->A)->bool) =
-       ((s:(K->A)->bool) IN {{}, {(\(k:K). (ARB:A))}})) [28]
+  (!(tops :K->(A)topology).
+   product_topology {} tops = topology {{}, {(\k. ARB)}}) /\
+  (!(tops :K->(A)topology).
+   !s. open_in (product_topology {} tops) s = (s IN {{}, {(\k. ARB)}})) [28]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [OPEN_IN_PRODUCT_TOPOLOGY; TOPSPACE_PRODUCT_TOPOLOGY_ALT]),27;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term

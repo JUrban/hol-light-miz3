@@ -146,7 +146,7 @@ Examples/doomsday.ml	51	36	14	166	372	50203
 Examples/forster.ml	5	5	5	62	5527	6931
 Examples/gcdrecurrence.ml	15	15	8	144	3207	47479
 Examples/harmonicsum.ml	2	2	2	99	32731	41916
-Examples/hol88.ml	81	0	0	0	126	544
+Examples/hol88.ml	81	0	0	0	58	544
 Examples/holby.ml	47	0	0	0	202	1478
 Examples/inverse_bug_puzzle_tac.ml	28	14	14	81	678	31392
 Examples/lagrange_lemma.ml	6	0	0	0	2514	7356
@@ -267,7 +267,7 @@ Library/rabin_test.ml	17	3	3	311	5504	137655
 Library/ringtheory.ml	2062	164	148	5336	637	768805
 Library/rstc.ml	119	0	0	0	120	1725
 Library/symmetric_group.ml	25	1	1	45	1992	53978
-Library/transc.ml	312	78	63	2774	954	605434
+Library/transc.ml	312	72	55	2461	954	290773
 Library/wo.ml	146	26	24	1059	287	83490
 Library/word_automata.ml	18	16	4	122	2384	22686
 Library/words.ml	858	129	129	1283	339	45229
@@ -306,14 +306,14 @@ Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/degree.ml	381	31	31	3648	953	1116901
 Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	321	22	21	612	639	181106
-Multivariate/flyspeck.ml	285	26	25	1288	908	336039
+Multivariate/flyspeck.ml	286	26	25	1288	905	336039
 Multivariate/gamma.ml	92	15	15	1779	970	380654
 Multivariate/geom.ml	104	11	11	214	463	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
 Multivariate/integration.ml	892	142	127	9307	1680	1467470
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	767	118	117	12657	2484	944540
-Multivariate/metric.ml	2464	235	226	12571	1031	2117213
+Multivariate/metric.ml	2464	232	223	12513	1031	2117213
 Multivariate/misc.ml	180	18	16	819	431	214024
 Multivariate/moretop.ml	144	34	34	2745	3724	1153854
 Multivariate/msum.ml	83	0	0	0	235	6458

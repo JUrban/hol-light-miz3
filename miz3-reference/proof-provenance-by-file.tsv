@@ -170,7 +170,7 @@ Examples/doomsday.ml	51	0	0	0	0	0	51	0
 Examples/forster.ml	5	0	0	0	0	0	5	0
 Examples/gcdrecurrence.ml	15	0	0	0	0	0	15	0
 Examples/harmonicsum.ml	2	0	0	0	0	0	2	0
-Examples/hol88.ml	81	0	0	0	0	0	81	0
+Examples/hol88.ml	81	81	0	0	0	0	0	0
 Examples/holby.ml	47	1	0	0	0	0	46	0
 Examples/inverse_bug_puzzle_miz3.ml	0	0	0	0	0	0	0	0
 Examples/inverse_bug_puzzle_tac.ml	28	0	0	0	0	0	28	0
@@ -356,7 +356,7 @@ Library/ringtheory.ml	2062	0	2056	0	0	0	6	0
 Library/rstc.ml	119	119	0	0	0	0	0	0
 Library/symmetric_group.ml	25	0	0	0	0	0	25	0
 Library/tactician_light.ml	0	0	0	0	0	0	0	0
-Library/transc.ml	312	0	227	0	0	0	85	0
+Library/transc.ml	312	87	225	0	0	0	0	0
 Library/wo.ml	146	146	0	0	0	0	0	0
 Library/word_automata.ml	18	0	0	0	0	0	18	0
 Library/words.ml	858	858	0	0	0	0	0	0
@@ -410,7 +410,7 @@ Multivariate/cvectors.ml	273	0	273	0	0	0	0	3
 Multivariate/degree.ml	381	6	375	0	0	0	0	0
 Multivariate/derivatives.ml	201	0	201	0	0	0	0	0
 Multivariate/determinants.ml	321	2	319	0	0	0	0	0
-Multivariate/flyspeck.ml	285	2	283	0	0	0	0	0
+Multivariate/flyspeck.ml	286	3	283	0	0	0	0	0
 Multivariate/gamma.ml	92	18	72	0	0	0	2	0
 Multivariate/geom.ml	104	7	0	0	0	0	97	0
 Multivariate/homology.ml	329	7	321	1	0	0	0	0
@@ -419,7 +419,7 @@ Multivariate/lpspaces.ml	59	0	9	0	0	0	50	0
 Multivariate/make.ml	0	0	0	0	0	0	0	0
 Multivariate/make_complex.ml	0	0	0	0	0	0	0	0
 Multivariate/measure.ml	767	20	747	0	0	0	0	0
-Multivariate/metric.ml	2464	10	2040	0	0	0	414	0
+Multivariate/metric.ml	2464	391	2040	0	0	0	33	0
 Multivariate/misc.ml	180	1	175	0	0	0	4	0
 Multivariate/moretop.ml	144	4	140	0	0	0	0	0
 Multivariate/msum.ml	83	0	0	0	0	0	83	0

@@ -6377,12 +6377,16 @@ end;
 
 let conv0 = new_definition `conv0 S:real^A->bool = affsign sgn_gt {} S`;;
 
-let CONV0_INJECTIVE_LINEAR_IMAGE = prove
+let CONV0_INJECTIVE_LINEAR_IMAGE = Miz3_inline.prove
  (`!f s. linear f /\ (!x y. f x = f y ==> x = y)
          ==> conv0(IMAGE f s) = IMAGE f (conv0 s)`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o GSYM o MATCH_MP AFFSIGN_INJECTIVE_LINEAR_IMAGE) THEN
-  ASM_REWRITE_TAC[conv0; IMAGE_CLAUSES]);;
+  ("@binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0", {miz|!(f:real^?1852442->real^?1852409) s. (linear f /\ (forall x y. f x = f y ==> x = y)
+==> conv0 (IMAGE f s) = IMAGE f (conv0 s)) by then_
+  (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)
+     (FIRST_ASSUM
+        ((o) ((o) ASSUME_TAC GSYM) (MATCH_MP AFFSIGN_INJECTIVE_LINEAR_IMAGE))))
+  (ASM_REWRITE_TAC [conv0; IMAGE_CLAUSES]);
+|miz}));;
 
 add_linear_invariants [CONV0_INJECTIVE_LINEAR_IMAGE];;
 
