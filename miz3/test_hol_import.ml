@@ -559,6 +559,9 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let witness = `0:num` in let witness = unavailable in let fact = prove (`?n. n = 0`, EXISTS_TAC witness THEN REFL_TAC) in fun _ -> fact;;" <> []
   then failwith "an unsupported local value shadowed a quoted witness";
+  if initializer_dependencies
+     "let test = let conv = GEN_REWRITE_CONV I [prove (`p <=> p`, REFL_TAC)] in fun t -> conv t;;" <> [[]]
+  then failwith "missing eager proof in a rewrite conversion's rule list";
   if not (returns_functions "let test = FIRST_CONV [REWR_CONV TRUTH];;" &&
           returns_functions "let test = (REWR_CONV TRUTH, REWRITE_RULE []);;") ||
      returns_functions "let test = (REWR_CONV TRUTH, TRUTH);;" ||

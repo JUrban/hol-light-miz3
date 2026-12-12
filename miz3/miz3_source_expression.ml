@@ -120,6 +120,13 @@ module Miz3_source_expression = struct
         when direct_proof proof -> Some(fn,a,b,proof)
     | _ -> None
 
+  let eager_rewrite_call e =
+    List.mem (fst(call e []))
+      ["extend_basic_rewrites";"extend_basic_congs";
+       "GEN_REWRITE_CONV";"REWRITE_CONV";"PURE_REWRITE_CONV";
+       "ONCE_REWRITE_CONV";"PURE_ONCE_REWRITE_CONV";
+       "GEN_REWRITE_TAC";"REWRITE_TAC";"ASM_REWRITE_TAC";"SIMP_TAC";"ASM_SIMP_TAC"]
+
   let initial_expression_proofs ?terminal transform expr =
     let rec walk scope e = match e.pexp_desc with
       | Pexp_apply _ when Option.is_some(type_witness e) ->
@@ -135,10 +142,13 @@ module Miz3_source_expression = struct
              built. Observe those results in place, before prove uses them. *)
           let pair={pair with pexp_desc=Pexp_tuple [goal;walk scope tactic]} in
           {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,pair])}
-      | Pexp_apply (fn,[Asttypes.Nolabel,rules])
-          when List.mem (fst(call fn [])) ["extend_basic_rewrites";"extend_basic_congs"] ->
-          (* These rule lists eagerly evaluate their theorem initializers. *)
-          {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,walk_rules scope rules])}
+      | Pexp_apply (fn,args) when eager_rewrite_call e ->
+          (* The final argument supplies an eagerly evaluated theorem list. *)
+          (match List.rev args with
+           | (Asttypes.Nolabel,rules)::preceding ->
+               let args=List.rev_append preceding [Asttypes.Nolabel,walk_rules scope rules] in
+               {e with pexp_desc=Pexp_apply(fn,args)}
+           | _ -> e)
       | Pexp_let(recursion,bindings,body) ->
           let after=ref scope and introduced_module=ref false in
           let rewrite b =
@@ -175,7 +185,14 @@ module Miz3_source_expression = struct
     and walk_rules scope e = match e.pexp_desc with
       | Pexp_construct (({txt=Longident.Lident "::";_} as head),
             Some ({pexp_desc=Pexp_tuple [rule;rest];_} as pair)) ->
-          let pair={pair with pexp_desc=Pexp_tuple [walk scope rule;walk_rules scope rest]} in
+          let rule=match local_proof_body scope rule with
+            | Some proof ->
+                (match local_dependencies scope rule with
+                 | Some deps ->
+                     let loc=proof.pexp_loc in transform (local_name loc) loc deps rule
+                 | None -> walk scope rule)
+            | None -> walk scope rule in
+          let pair={pair with pexp_desc=Pexp_tuple [rule;walk_rules scope rest]} in
           {e with pexp_desc=Pexp_construct(head,Some pair)}
       | _ -> e in
     walk Names.empty expr
