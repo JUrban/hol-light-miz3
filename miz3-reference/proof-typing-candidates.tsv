@@ -9,7 +9,7 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:578:4:FORMSUBST_TWICE_GENER
 Logic/given.ml	@binding:Logic/given.ml:158:4:ISARESOLVENT_SYM:0	1212	4088	39
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:467:4:FORMSUBST_EQ:0	1185	2880	8
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:399:4:MILLER_RABIN_PSEUDOPRIME_BOUND_PHI:0	1111	3394	222
-Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:1832:4:NAGATA_SMIRNOV_METRIZATION:0	1068	6353	1044
+Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:1832:4:NAGATA_SMIRNOV_METRIZATION:0	1068	6354	468
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3375:4:LEADSTO_thm35_lemma01:0	931	4305	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:800:4:STRUCT_lemma00:0	929	2888	1
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:28:4:INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED:0	926	3345	265

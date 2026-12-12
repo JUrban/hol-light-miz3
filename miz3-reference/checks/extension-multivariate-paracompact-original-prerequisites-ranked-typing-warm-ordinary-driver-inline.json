@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Multivariate/paracompact.ml": "757f7d7727d4da7d5d52674421edc36fd1e7ea7518de1ce78a092b63b964ee9c"
+  },
+  "loads": [
+    "Multivariate/paracompact.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/metric.ml"
+  ],
+  "original_source_sha256": "2b62638e0ad7894cb929fc4598857058a1a4f78db2b0f0aa775f87ae5cc79f35"
+}

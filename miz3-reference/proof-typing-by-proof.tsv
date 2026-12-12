@@ -5,7 +5,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0
 100/pascal.ml	@binding:100/pascal.ml:423:4:PASCAL:0	23229	17
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0	22893	86
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
-Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:1832:4:NAGATA_SMIRNOV_METRIZATION:0	21120	95
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:31792:4:STEPANOV_GEN:0	20495	67
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	20224	33
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24440:4:COVERING_SPACE_LIFT_HOMOTOPY:0	19535	85
@@ -87,6 +86,7 @@ Library/card.ml	@binding:Library/card.ml:935:4:CARD_SQUARE_INFINITE:0	7489	35
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:8283:4:ABSOLUTELY_INTEGRABLE_IMPROPER:0	7457	37
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:27991:4:IRREDUCIBLE_PRIMITIVE_POLY_FRACTION_RING:0	7455	48
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4224:4:INFERISIGN_ZERO_ZERO_NEG:0	7429	42
+Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:1832:4:NAGATA_SMIRNOV_METRIZATION:0	7411	60
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6360:4:ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM:0	7396	64
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0	7349	40
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:578:4:FORMSUBST_TWICE_GENERAL:0	7306	49
