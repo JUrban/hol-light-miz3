@@ -992,7 +992,6 @@ Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q
 100/cubedissection	@binding:100/cubedissection.ml:88:4:cube_dissection:0	fafd84d92044b6965f1b40c9ea8533e7
 100/cubedissection	@binding:100/cubedissection.ml:951:4:REAL_OPEN_INTERVAL_AVOID_FINITE:0	271c0c7baf14d12e38c3bf5840b6e313
 100/cubedissection	@binding:100/cubedissection.ml:98:4:POINT_IN_MULTIPLE_DIVISION_OF_GEN:0	7e7ff04d64dfd1ceaa755cbf1e888064
-Examples/mangoldt	@binding:Examples/mangoldt.ml:406:4:MERTENS_MANGOLDT_VERSUS_LOG:0	9886fd3db4e7e17123021f6d7182d2b5
 100/dirichlet	@binding:100/dirichlet.ml:1332:4:PRODUCT_POW_NSUM:0	9b9601c2d89fe4af01d934fb32a3c174
 100/dirichlet	@binding:100/dirichlet.ml:1337:4:PRODUCT_SPECIAL:0	f22bbb16274b1c5e58926494a335e663
 100/dirichlet	@binding:100/dirichlet.ml:1372:4:DIVISORSUM_PRIMEPOW:0	84fde93cca9da09f44971f3a4b2d7b00

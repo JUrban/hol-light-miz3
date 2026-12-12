@@ -8281,7 +8281,7 @@ Examples/mangoldt.ml	12426	16056	PSI_BOUND_INDUCT	checked call	@binding:Examples
 Examples/mangoldt.ml	16080	16469	PSI_BOUND_EXP	checked call	@binding:Examples/mangoldt.ml:325:4:PSI_BOUND_EXP:0	e70d608594beb4f2f0413654098fbee85e4a9baa74aa3cb2447b77785cc0a8e3
 Examples/mangoldt.ml	16489	17848	PSI_BOUND	checked call	@binding:Examples/mangoldt.ml:335:4:PSI_BOUND:0	d1fe32b075026a927e6f9db1b90473a21c52bc8321618df2fc8f497c1ad966e1
 Examples/mangoldt.ml	18113	19965	MERTENS_LEMMA	checked call	@binding:Examples/mangoldt.ml:369:4:MERTENS_LEMMA:0	4236456a46cfd098da98501152ab8f9028698dd624a400cce32631c32d911ff0
-Examples/mangoldt.ml	20003	32556	MERTENS_MANGOLDT_VERSUS_LOG	original call retained		e4e6770fc1fdc625fb76c7b05d473374970494da293a9c003f74b945b35e57dc
+Examples/mangoldt.ml	20003	32556	MERTENS_MANGOLDT_VERSUS_LOG	checked call	@binding:Examples/mangoldt.ml:406:4:MERTENS_MANGOLDT_VERSUS_LOG:0	e4e6770fc1fdc625fb76c7b05d473374970494da293a9c003f74b945b35e57dc
 Examples/mangoldt.ml	32574	33223	MERTENS	checked call	@binding:Examples/mangoldt.ml:657:4:MERTENS:0	a1a0d62221c9ccf3308ea8e494551cb921fbfad03e2add8492e23b8d09dac49c
 Examples/mccarthy.ml	4746	4857	S'_APPEND	checked call	@binding:Examples/mccarthy.ml:139:4:S'_APPEND:0	67bb62ffbbde923e3c45de5ac497e04a5c2abeda2ee2b7bb2c74b14cc32cc5a3
 Examples/mccarthy.ml	4884	4964	UPDATE_DIFFERENT	checked call	@binding:Examples/mccarthy.ml:143:4:UPDATE_DIFFERENT:0	e4161d60fce1eb76906aa9b10e59694a48f6fcb43c5354f98e60b1d3249fd63a

@@ -36830,6 +36830,7 @@ Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:252:4:PSI_BOUND_INDUCT:0	0	0
 Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:325:4:PSI_BOUND_EXP:0	0	0
 Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:335:4:PSI_BOUND:0	0	0
 Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:369:4:MERTENS_LEMMA:0	0	0
+Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:406:4:MERTENS_MANGOLDT_VERSUS_LOG:0	0	0
 Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:40:4:LOG_2_BOUNDS:0	0	0
 Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:51:4:LOG_LE_REFL:0	0	0
 Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:61:4:LOG_FACT_BOUNDS:0	0	0

@@ -2294,256 +2294,3273 @@ proof
 qed by MATCH_MP_TAC REAL_LE_LCANCEL_IMP, sufficient;
 |miz}));;
 
-let MERTENS_MANGOLDT_VERSUS_LOG = prove
+let MERTENS_MANGOLDT_VERSUS_LOG = Miz3_inline.prove
  (`!n s. s SUBSET (1..n)
          ==> abs (sum s (\d. mangoldt d / &d) -
                   sum {p | prime p /\ p IN s} (\p. log (&p) / &p)) <= &3`,
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `n = 0` THENL
-   [ASM_REWRITE_TAC[NUMSEG_CLAUSES; ARITH; SUBSET_EMPTY] THEN
-    DISCH_THEN SUBST_ALL_TAC THEN
-    REWRITE_TAC[NOT_IN_EMPTY; EMPTY_GSPEC; SUM_CLAUSES] THEN REAL_ARITH_TAC;
-    DISCH_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `abs(sum (1..n) (\d. mangoldt d / &d) -
-                  sum {p | prime p /\ p IN 1..n} (\p. log (&p) / &p))` THEN
-  CONJ_TAC THENL
-   [SUBGOAL_THEN `FINITE(s:num->bool)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[FINITE_SUBSET; FINITE_NUMSEG]; ALL_TAC] THEN
-    ONCE_REWRITE_TAC[CONJ_SYM] THEN
-    ASM_SIMP_TAC[SUM_RESTRICT_SET; FINITE_NUMSEG] THEN
-    ASM_SIMP_TAC[GSYM SUM_SUB; FINITE_NUMSEG] THEN
-    MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x <= y ==> abs x <= abs y`) THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_POS_LE; MATCH_MP_TAC SUM_SUBSET_SIMPLE] THEN
-    ASM_SIMP_TAC[IN_DIFF; FINITE_NUMSEG; REAL_SUB_LE] THEN
-    X_GEN_TAC `x:num` THEN STRIP_TAC THEN COND_CASES_TAC THEN
-    ASM_SIMP_TAC[REAL_LE_DIV; MANGOLDT_POS_LE; REAL_POS] THEN
-    GEN_REWRITE_TAC (RAND_CONV o LAND_CONV o RAND_CONV) [GSYM EXP_1] THEN
-    ASM_SIMP_TAC[MANGOLDT_PRIMEPOW; LE_REFL; REAL_LE_REFL];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `{p | prime p /\ p IN 1..n} = {p | prime p /\ p <= n}`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_NUMSEG] THEN
-    MESON_TAC[ARITH_RULE `2 <= p ==> 1 <= p`; PRIME_GE_2];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `sum(1..n) (\d. mangoldt d / &d) -
-    sum {p | prime p /\ p <= n} (\p. log (&p) / &p) =
-    sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} (\d. mangoldt d / &d)`
-  SUBST1_TAC THENL
-   [SUBGOAL_THEN
-     `sum {p | prime p /\ p <= n} (\p. log (&p) / &p) =
-      sum {p | prime p /\ p <= n} (\d. mangoldt d / &d)`
-    SUBST1_TAC THENL
-     [MATCH_MP_TAC SUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      REPEAT STRIP_TAC THEN
-      GEN_REWRITE_TAC (RAND_CONV o LAND_CONV o RAND_CONV) [GSYM EXP_1] THEN
-      ASM_SIMP_TAC[MANGOLDT_PRIMEPOW; ARITH];
-      ALL_TAC] THEN
-    REWRITE_TAC[REAL_EQ_SUB_RADD] THEN MATCH_MP_TAC EQ_TRANS THEN
-    EXISTS_TAC
-     `sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 1}
-          (\d. mangoldt d / &d)` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_SUPERSET THEN
-      SIMP_TAC[IN_ELIM_THM; SUBSET; IN_NUMSEG] THEN
-      CONJ_TAC THEN GEN_TAC THEN STRIP_TAC THEN
-      ASM_REWRITE_TAC[ARITH_RULE `1 <= x <=> ~(x = 0)`; EXP_EQ_0] THENL
-       [ASM_MESON_TAC[PRIME_0]; ALL_TAC] THEN
-      REWRITE_TAC[real_div; REAL_ENTIRE] THEN DISJ1_TAC THEN
-      REWRITE_TAC[mangoldt] THEN ASM_MESON_TAC[GE];
-      ALL_TAC] THEN
-    CONV_TAC SYM_CONV THEN MATCH_MP_TAC SUM_UNION_EQ THEN CONJ_TAC THENL
-     [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `0..n` THEN
-      REWRITE_TAC[SUBSET; IN_ELIM_THM; FINITE_NUMSEG; IN_NUMSEG; LE_0] THEN
-      MESON_TAC[];
-      ALL_TAC] THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; NOT_IN_EMPTY] THEN
-      MESON_TAC[PRIME_EXP; ARITH_RULE `~(1 >= 2)`];
-      REWRITE_TAC[ARITH_RULE `k >= 1 <=> k >= 2 \/ k = 1`] THEN
-      REWRITE_TAC[EXTENSION; IN_UNION; IN_ELIM_THM] THEN MESON_TAC[EXP_1]];
-    ALL_TAC] THEN
-  MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x <= y ==> abs(x) <= y`) THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_POS_LE THEN
-    SIMP_TAC[REAL_LE_DIV; REAL_POS; MANGOLDT_POS_LE]THEN
-    MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `0..n` THEN
-    REWRITE_TAC[SUBSET; IN_ELIM_THM; FINITE_NUMSEG; IN_NUMSEG; LE_0] THEN
-    MESON_TAC[];
-    ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC
-   `sum {p | p IN 1..n /\ prime p}
-        (\p. sum (2..n) (\k. log(&p) / &p pow k))` THEN
-  CONJ_TAC THENL
-   [SIMP_TAC[SUM_SUM_PRODUCT; FINITE_NUMSEG; FINITE_RESTRICT] THEN
-    MATCH_MP_TAC SUM_LE_INCLUDED THEN EXISTS_TAC `\(p,k). p EXP k` THEN
-    SIMP_TAC[FINITE_PRODUCT; FINITE_NUMSEG; FINITE_RESTRICT] THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `0..n` THEN
-      REWRITE_TAC[SUBSET; IN_ELIM_THM; FINITE_NUMSEG; IN_NUMSEG; LE_0] THEN
-      MESON_TAC[];
-      ALL_TAC] THEN
-    REWRITE_TAC[FORALL_PAIR_THM; IN_ELIM_PAIR_THM; EXISTS_PAIR_THM] THEN
-    SIMP_TAC[IN_ELIM_THM; IN_NUMSEG; REAL_LE_DIV; REAL_POW_LE; REAL_POS;
-             LOG_POS; REAL_OF_NUM_LE] THEN
-    X_GEN_TAC `x:num` THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `p:num` THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `k:num` THEN
-    STRIP_TAC THEN FIRST_X_ASSUM SUBST_ALL_TAC THEN
-    ASM_SIMP_TAC[MANGOLDT_PRIMEPOW; GSYM REAL_OF_NUM_POW; REAL_LE_REFL;
-                 ARITH_RULE `k >= 2 ==> 1 <= k /\ 2 <= k`] THEN
-    ASM_SIMP_TAC[PRIME_IMP_NZ; ARITH_RULE `1 <= k <=> ~(k = 0)`] THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `p EXP k` THEN ASM_SIMP_TAC[] THEN
-      GEN_REWRITE_TAC LAND_CONV [GSYM EXP_1] THEN
-      ASM_SIMP_TAC[PRIME_IMP_NZ; LE_EXP] THEN ASM_ARITH_TAC;
-      MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `p EXP k` THEN ASM_SIMP_TAC[] THEN
-      MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `2 EXP k` THEN
-      ASM_SIMP_TAC[LT_POW2_REFL; LT_IMP_LE; EXP_MONO_LE; PRIME_GE_2]];
-    ALL_TAC] THEN
-  REWRITE_TAC[real_div; SUM_LMUL; GSYM REAL_POW_INV; SUM_GP] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `sum {p | p IN 1..n /\ prime p}
-                  (\p. log(&p) / (&p * (&p - &1)))` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_LE THEN SIMP_TAC[FINITE_NUMSEG; FINITE_RESTRICT] THEN
-    X_GEN_TAC `p:num` THEN REWRITE_TAC[IN_ELIM_THM; IN_NUMSEG] THEN
-    ASM_SIMP_TAC[REAL_INV_EQ_1; REAL_OF_NUM_EQ; PRIME_GE_2;
-                 ARITH_RULE `2 <= p ==> ~(p = 1)`] THEN
-    STRIP_TAC THEN COND_CASES_TAC THEN
-    ASM_SIMP_TAC[REAL_MUL_RZERO; REAL_LE_DIV; REAL_LE_MUL; REAL_SUB_LE;
-                 REAL_OF_NUM_LE; LOG_POS; LE_0] THEN
-    REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-    ASM_SIMP_TAC[LOG_POS; REAL_OF_NUM_LE] THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `&0 <= y * z /\ x * z <= a ==> (x - y) * z <= a`) THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_MUL THEN
-      ASM_SIMP_TAC[REAL_POW_LE; REAL_LE_INV_EQ; REAL_POS; REAL_SUB_LE] THEN
-      MATCH_MP_TAC REAL_INV_LE_1 THEN ASM_REWRITE_TAC[REAL_OF_NUM_LE];
-      ALL_TAC] THEN
-    MATCH_MP_TAC REAL_EQ_IMP_LE THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP PRIME_GE_2) THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN CONV_TAC REAL_FIELD;
-    ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `sum (2..n)  (\p. log(&p) / (&p * (&p - &1)))` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_SUBSET THEN SIMP_TAC[FINITE_NUMSEG; FINITE_RESTRICT] THEN
-    REWRITE_TAC[IN_DIFF; IN_NUMSEG; IN_ELIM_THM] THEN
-    CONJ_TAC THENL [MESON_TAC[PRIME_GE_2]; ALL_TAC] THEN
-    ASM_SIMP_TAC[LOG_POS; REAL_OF_NUM_LE; ARITH_RULE `2 <= p ==> 1 <= p`;
-                 REAL_LE_MUL; REAL_POS; REAL_SUB_LE; REAL_LE_DIV];
-    ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `sum (2..n) (\m. log(&m) / (&m - &1) pow 2)` THEN CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_LE_NUMSEG THEN REPEAT STRIP_TAC THEN
-    REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-    ASM_SIMP_TAC[LOG_POS; REAL_OF_NUM_LE; ARITH_RULE `2 <= p ==> 1 <= p`] THEN
-    MATCH_MP_TAC REAL_LE_INV2 THEN
-    ASM_SIMP_TAC[REAL_POW_2; REAL_LE_RMUL_EQ; REAL_LT_MUL; REAL_LT_IMP_LE;
-                 REAL_SUB_LT; REAL_OF_NUM_LT; ARITH_RULE `1 < p <=> 2 <= p`;
-                 REAL_ARITH `x - &1 <= x`];
-    ALL_TAC] THEN
-  ASM_CASES_TAC `n < 2` THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[GSYM NUMSEG_EMPTY]);
-    RULE_ASSUM_TAC(REWRITE_RULE[NOT_LT])] THEN
-  ASM_SIMP_TAC[SUM_CLAUSES] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  ASM_SIMP_TAC[SUM_CLAUSES_LEFT; ARITH] THEN
-  MATCH_MP_TAC(REAL_ARITH
-    `x <= &1 /\ y <= e - &1 ==> x + y <= e`) THEN
-  CONJ_TAC THENL [MP_TAC LOG_2_BOUNDS THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  ASM_CASES_TAC `n < 3` THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[GSYM NUMSEG_EMPTY]);
-    RULE_ASSUM_TAC(REWRITE_RULE[NOT_LT])] THEN
-  ASM_SIMP_TAC[SUM_CLAUSES] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  MP_TAC(ISPECL
-   [`\z. clog(z) / (z - Cx(&1)) pow 2`;
-    `\z. clog(z - Cx(&1)) - clog(z) - clog(z) / (z - Cx(&1))`;
-    `3`; `n:num`] SUM_INTEGRAL_UBOUND_DECREASING) THEN
-  ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [REWRITE_TAC[IN_SEGMENT_CX_GEN] THEN X_GEN_TAC `z:complex` THEN
-      STRIP_TAC THENL
-       [COMPLEX_DIFF_TAC THEN SIMP_TAC[COMPLEX_SUB_RZERO; COMPLEX_MUL_LID] THEN
-        ASM_SIMP_TAC[RE_SUB; RE_CX; REAL_SUB_LT] THEN
-        ASM_SIMP_TAC[REAL_ARITH `&2 <= x ==> &1 < x /\ &0 < x`] THEN
-        SUBGOAL_THEN `~(z = Cx(&0)) /\ ~(z = Cx(&1))` MP_TAC THENL
-         [ALL_TAC; CONV_TAC COMPLEX_FIELD] THEN
-        REPEAT STRIP_TAC THEN UNDISCH_TAC `&2 <= Re z` THEN
-        ASM_REWRITE_TAC[RE_CX] THEN REAL_ARITH_TAC;
-        RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-        ASM_ARITH_TAC];
-      ALL_TAC] THEN
-    MAP_EVERY X_GEN_TAC [`x:real`; `y:real`] THEN STRIP_TAC THEN
-    MP_TAC(SPECL [`\z. clog(z) / (z - Cx(&1)) pow 2`;
-                  `\z. inv(z * (z - Cx(&1)) pow 2) -
-                       Cx(&2) * clog(z) / (z - Cx(&1)) pow 3`;
-                  `Cx(x)`; `Cx(y)`] COMPLEX_MVT_LINE) THEN
-    REWRITE_TAC[] THEN ANTS_TAC THENL
-     [REWRITE_TAC[IN_SEGMENT_CX_GEN] THEN X_GEN_TAC `z:complex` THEN
-      REWRITE_TAC[REAL_ARITH `a <= x /\ x <= b \/ b <= x /\ x <= a <=>
-                         a <= x /\ x <= b \/ b < a /\ b <= x /\ x <= a`] THEN
-      STRIP_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
-      COMPLEX_DIFF_TAC THEN REWRITE_TAC[GSYM CONJ_ASSOC] THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      CONV_TAC NUM_REDUCE_CONV THEN
-      SUBGOAL_THEN `~(z = Cx(&0)) /\ ~(z = Cx(&1))` MP_TAC THENL
-       [ALL_TAC; CONV_TAC COMPLEX_FIELD] THEN
-      CONJ_TAC THEN DISCH_THEN SUBST_ALL_TAC THEN
-      REPEAT(POP_ASSUM MP_TAC) THEN REWRITE_TAC[RE_CX; IM_CX] THEN
-      REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    GEN_REWRITE_TAC RAND_CONV [REAL_ARITH `x <= y <=> x - y <= &0`] THEN
-    DISCH_THEN(X_CHOOSE_THEN `w:complex`
-     (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)) THEN
-    REWRITE_TAC[GSYM CX_SUB; RE_MUL_CX] THEN
-    REWRITE_TAC[REAL_ARITH `a * (y - x) <= &0 <=> &0 <= --a * (y - x)`] THEN
-    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[REAL_SUB_LE] THEN
-    REWRITE_TAC[RE_SUB; REAL_NEG_SUB; REAL_SUB_LE] THEN
-    SUBGOAL_THEN `real w` ASSUME_TAC THENL
-     [ASM_MESON_TAC[REAL_SEGMENT; REAL_CX]; ALL_TAC] THEN
-    FIRST_X_ASSUM(SUBST_ALL_TAC o SYM o GEN_REWRITE_RULE I [REAL]) THEN
-    ABBREV_TAC `u = Re w` THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_SEGMENT_CX]) THEN
-    ASM_SIMP_TAC[REAL_ARITH
-     `x <= y
-      ==> (x <= u /\ u <= y \/ y <= u /\ u <= x <=> x <= u /\ u <= y)`] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN `&0 < u /\ &1 < u /\ &2 <= u` STRIP_ASSUME_TAC THENL
-     [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_SIMP_TAC[GSYM CX_LOG; GSYM CX_SUB; GSYM CX_POW; GSYM CX_DIV;
-                 GSYM CX_MUL; GSYM CX_INV; RE_CX] THEN
-    REWRITE_TAC[REAL_POW_2; real_div; REAL_INV_MUL; REAL_MUL_ASSOC;
-                REAL_RING `(x:real) pow 3 = x * x pow 2`] THEN
-    ASM_SIMP_TAC[REAL_LE_RMUL_EQ; REAL_LT_INV_EQ; REAL_SUB_LT] THEN
-    ASM_SIMP_TAC[GSYM real_div; REAL_LE_RDIV_EQ; REAL_SUB_LT] THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `a * b <= &1 /\ &1 / &2 <= c ==> b * a <= &2 * c`) THEN
-    ASM_SIMP_TAC[GSYM real_div; REAL_LE_LDIV_EQ] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `log(&2)` THEN
-    REWRITE_TAC[LOG_2_BOUNDS] THEN MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  MATCH_MP_TAC(REAL_ARITH `x = y /\ a <= b ==> x <= a ==> y <= b`) THEN
-  CONJ_TAC THENL [MATCH_MP_TAC SUM_EQ_NUMSEG; ALL_TAC] THEN
-  ASM_SIMP_TAC[GSYM CX_SUB; GSYM CX_LOG; GSYM CX_DIV; REAL_SUB_LT; ARITH;
-      RE_CX; REAL_OF_NUM_LT; ARITH_RULE `3 <= n ==> 0 < n /\ 1 < n`;
-      GSYM CX_POW] THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[LOG_1; REAL_ARITH `a - (&0 - x - x / &1) = a + &2 * x`] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `a <= e - &2 /\ x <= &1 ==> a + &2 * x <= e`) THEN
-  REWRITE_TAC[LOG_2_BOUNDS] THEN
-  MATCH_MP_TAC(REAL_ARITH `a <= b /\ --c <= e ==> a - b - c <= e`) THEN
-  REWRITE_TAC[REAL_SUB_REFL; REAL_ARITH `--x <= &0 <=> &0 <= x`] THEN
-  ASM_SIMP_TAC[REAL_LE_DIV; REAL_SUB_LE; LOG_POS; REAL_OF_NUM_LE;
-    REAL_OF_NUM_LT; LOG_MONO_LE_IMP; REAL_ARITH `x - &1 <= x`; REAL_SUB_LT;
-    LE_0; ARITH_RULE `3 <= n ==> 1 <= n /\ 1 < n`]);;
+  ("@binding:Examples/mangoldt.ml:406:4:MERTENS_MANGOLDT_VERSUS_LOG:0", {miz|!n s.
+    s SUBSET 1..n
+    ==> real_le
+        (real_abs
+        (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+        (sum {p | prime p /\ p IN s}
+        (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+        (real_of_num 3) [1]
+proof
+  let n be num;
+  let s be num->bool;
+  n = 0
+  ==> s SUBSET 1..n
+  ==> real_le
+      (real_abs
+      (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN s}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+      (real_of_num 3) [2]
+  proof
+    assume n = 0 [3];
+    real_le (real_abs (real_sub (real_of_num 0) (real_of_num 0))) (real_of_num 3) [4]
+      by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),3;
+    real_le
+    (real_abs
+    (real_sub (sum {} (\d. real_div (mangoldt d) (real_of_num d)))
+    (sum {p | prime p /\ p IN {}}
+    (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+    (real_of_num 3) [5]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [NOT_IN_EMPTY; EMPTY_GSPEC; SUM_CLAUSES]),3,4;
+    s = {}
+    ==> real_le
+    (real_abs
+    (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+    (sum {p | prime p /\ p IN s}
+    (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+    (real_of_num 3) [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST_ALL_TAC),3,5;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [NUMSEG_CLAUSES; ARITH; SUBSET_EMPTY]),3,6;
+  ~(n = 0)
+  ==> s SUBSET 1..n
+  ==> real_le
+      (real_abs
+      (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN s}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+      (real_of_num 3) [7]
+  proof
+    assume ~(n = 0) [8];
+    s SUBSET 1..n
+    ==> real_le
+    (real_abs
+    (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+    (sum {p | prime p /\ p IN s}
+    (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+    (real_of_num 3) [9]
+    proof
+      assume s SUBSET 1..n [10];
+      FINITE s [11]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [FINITE_SUBSET; FINITE_NUMSEG]),8,10;
+      FINITE s
+      ==> real_le
+          (real_abs
+          (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+          (sum {p | prime p /\ p IN s}
+          (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+          (real_abs
+          (real_sub
+           (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+          (sum {p | prime p /\ p IN 1..n}
+          (\p. real_div (log (real_of_num p)) (real_of_num p))))) [12]
+      proof
+        assume FINITE s [13];
+        !x.
+            x IN s
+            ==> real_le
+                (if prime x
+                 then real_div (log (real_of_num x)) (real_of_num x)
+                 else (real_of_num 0))
+                (real_div (mangoldt x) (real_of_num x)) [14]
+        proof
+          let x be num;
+          x IN s
+          ==> real_le
+              (if prime x
+               then real_div (log (real_of_num x)) (real_of_num x)
+               else (real_of_num 0))
+              (real_div (mangoldt x) (real_of_num x)) [15]
+          proof
+            assume x IN s [16];
+            prime x
+            ==> real_le
+                (real_div (log (real_of_num x)) (real_of_num x))
+                (real_div (mangoldt x) (real_of_num x)) [17]
+            proof
+              assume prime x [18];
+              real_le (real_div (log (real_of_num x)) (real_of_num x))
+              (real_div (mangoldt (x EXP 1)) (real_of_num x)) [19]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [MANGOLDT_PRIMEPOW; LE_REFL; REAL_LE_REFL]),8,10,13,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) RAND_CONV) [GSYM EXP_1]),8,10,13,16,18,19;
+            ~prime x
+            ==> real_le (real_of_num 0)
+                (real_div (mangoldt x) (real_of_num x)) [20]
+            proof
+              assume ~prime x [21];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [REAL_LE_DIV; MANGOLDT_POS_LE; REAL_POS]),8,10,13,16,21;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (COND_CASES_TAC),8,10,13,16,17,20;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),8,10,13,15;
+        !x.
+            x IN s
+            ==> real_le (real_of_num 0)
+                ((\x.
+                      real_sub (real_div (mangoldt x) (real_of_num x))
+                      (if prime x
+                       then real_div (log (real_of_num x))
+                            (real_of_num x)
+                       else (real_of_num 0)))
+                x) [22]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [IN_DIFF; FINITE_NUMSEG; REAL_SUB_LE])),8,10,13,14;
+        real_le (real_of_num 0)
+        (sum s
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0)))) [23]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SUM_POS_LE),8,10,13,22;
+        !x.
+            x IN 1..n /\ ~(x IN s)
+            ==> real_le
+                (if prime x
+                 then real_div (log (real_of_num x)) (real_of_num x)
+                 else (real_of_num 0))
+                (real_div (mangoldt x) (real_of_num x)) [24]
+        proof
+          let x be num;
+          ~(x IN s)
+          ==> x IN 1..n
+          ==> real_le
+              (if prime x
+               then real_div (log (real_of_num x)) (real_of_num x)
+               else (real_of_num 0))
+              (real_div (mangoldt x) (real_of_num x)) [25]
+          proof
+            assume ~(x IN s) [26];
+            assume x IN 1..n [27];
+            prime x
+            ==> real_le
+                (real_div (log (real_of_num x)) (real_of_num x))
+                (real_div (mangoldt x) (real_of_num x)) [28]
+            proof
+              assume prime x [29];
+              real_le (real_div (log (real_of_num x)) (real_of_num x))
+              (real_div (mangoldt (x EXP 1)) (real_of_num x)) [30]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [MANGOLDT_PRIMEPOW; LE_REFL; REAL_LE_REFL]),8,10,13,27,26,29;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) RAND_CONV) [GSYM EXP_1]),8,10,13,27,26,29,30;
+            ~prime x
+            ==> real_le (real_of_num 0)
+                (real_div (mangoldt x) (real_of_num x)) [31]
+            proof
+              assume ~prime x [32];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [REAL_LE_DIV; MANGOLDT_POS_LE; REAL_POS]),8,10,13,27,26,32;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,10,13,27,26,28,31;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),8,10,13,25;
+        FINITE (1..n) /\
+        s SUBSET 1..n /\
+        (!x.
+             x IN (1..n) DIFF s
+             ==> real_le (real_of_num 0)
+                 ((\x.
+                       real_sub (real_div (mangoldt x) (real_of_num x))
+                       (if prime x
+                        then real_div (log (real_of_num x))
+                             (real_of_num x)
+                        else (real_of_num 0)))
+                 x)) [33]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [IN_DIFF; FINITE_NUMSEG; REAL_SUB_LE])),8,10,13,24;
+        real_le
+        (sum s
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0))))
+        (sum (1..n)
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0)))) [34]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SUM_SUBSET_SIMPLE),8,10,13,33;
+        real_le (real_of_num 0)
+        (sum s
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0)))) /\
+        real_le
+        (sum s
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0))))
+        (sum (1..n)
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0)))) [35]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),8,10,13,23,34;
+        real_le
+        (real_abs
+        (sum s
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0)))))
+        (real_abs
+        (sum (1..n)
+        (\x.
+             real_sub (real_div (mangoldt x) (real_of_num x))
+             (if prime x
+              then real_div (log (real_of_num x)) (real_of_num x)
+              else (real_of_num 0))))) [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "&0 <= x /\\ x <= y ==> abs x <= abs y"))),8,10,13,35;
+        real_le
+        (real_abs
+        (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+        (sum s
+        (\x.
+             if prime x
+             then real_div (log (real_of_num x)) (real_of_num x)
+             else (real_of_num 0)))))
+        (real_abs
+        (real_sub
+         (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+        (sum (1..n)
+        (\p.
+             if prime p
+             then real_div (log (real_of_num p)) (real_of_num p)
+             else (real_of_num 0))))) [37]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [GSYM SUM_SUB; FINITE_NUMSEG]),8,10,13,36;
+        real_le
+        (real_abs
+        (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+        (sum {p | p IN s /\ prime p}
+        (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+        (real_abs
+        (real_sub
+         (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+        (sum {p | p IN 1..n /\ prime p}
+        (\p. real_div (log (real_of_num p)) (real_of_num p))))) [38]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [SUM_RESTRICT_SET; FINITE_NUMSEG]),8,10,13,37;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_SYM]),8,10,13,38;
+      real_le
+      (real_abs
+      (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN s}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+      (real_abs
+      (real_sub
+       (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN 1..n}
+      (\p. real_div (log (real_of_num p)) (real_of_num p))))) [39]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "FINITE(s:num->bool)") ASSUME_TAC),8,10,11,12;
+      !x. (prime x /\ 1 <= x /\ x <= n) = (prime x /\ x <= n) [40]
+        by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [ARITH_RULE (parse_term "2 <= p ==> 1 <= p"); PRIME_GE_2]),8,10;
+      {p | prime p /\ p IN 1..n} = {p | prime p /\ p <= n} [41]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_NUMSEG]),8,10,40;
+      !x.
+          x <= n
+          ==> prime x
+          ==> real_div (log (real_of_num x)) (real_of_num x) =
+              real_div (mangoldt x) (real_of_num x) [42]
+      proof
+        let x be num;
+        assume x <= n [43];
+        assume prime x [44];
+        real_div (log (real_of_num x)) (real_of_num x) =
+        real_div (mangoldt (x EXP 1)) (real_of_num x) [45]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [MANGOLDT_PRIMEPOW; ARITH]),8,10,44,43;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) RAND_CONV) [GSYM EXP_1]),8,10,44,43,45;
+      !x.
+          prime x /\ x <= n
+          ==> real_div (log (real_of_num x)) (real_of_num x) =
+              real_div (mangoldt x) (real_of_num x) [46]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC),8,10,42;
+      !x.
+          x IN {p | prime p /\ p <= n}
+          ==> (\p. real_div (log (real_of_num p)) (real_of_num p)) x =
+              (\d. real_div (mangoldt d) (real_of_num d)) x [47]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_ELIM_THM])),8,10,46;
+      sum {p | prime p /\ p <= n}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)) =
+      sum {p | prime p /\ p <= n}
+      (\d. real_div (mangoldt d) (real_of_num d)) [48]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_EQ),8,10,47;
+      !x.
+          (?p k. (prime p /\ p EXP k <= n /\ k >= 1) /\ x = p EXP k)
+          ==> 1 <= x /\ x <= n [49]
+      proof
+        let x be num;
+        !k p.
+            x = p EXP k
+            ==> k >= 1
+            ==> p EXP k <= n
+            ==> prime p
+            ==> 1 <= x /\ x <= n [50]
+        proof
+          let k p be num;
+          assume x = p EXP k [51];
+          assume k >= 1 [52];
+          assume p EXP k <= n [53];
+          assume prime p [54];
+          ~(p = 0 /\ ~(k = 0)) [55]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_0]),8,10,54,53,52,51;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH_RULE (parse_term "1 <= x <=> ~(x = 0)"); EXP_EQ_0]),8,10,54,53,52,51,55;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),8,10,50;
+      !x.
+          (1 <= x /\ x <= n) /\
+          ~(?p k. (prime p /\ p EXP k <= n /\ k >= 1) /\ x = p EXP k)
+          ==> real_div (mangoldt x) (real_of_num x) = (real_of_num 0) [56]
+      proof
+        let x be num;
+        ~(?p k. (prime p /\ p EXP k <= n /\ k >= 1) /\ x = p EXP k)
+        ==> x <= n
+        ==> 1 <= x
+        ==> real_div (mangoldt x) (real_of_num x) = (real_of_num 0) [57]
+        proof
+          assume ~(?p k.
+                       (prime p /\ p EXP k <= n /\ k >= 1) /\
+                       x = p EXP k) [58];
+          assume x <= n [59];
+          assume 1 <= x [60];
+          (if ?p k. 1 <= k /\ prime p /\ x = p EXP k
+           then log (real_of_num (@p. prime p /\ num_divides p x))
+           else (real_of_num 0)) =
+          (real_of_num 0) [61]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [GE]),8,10,60,59,58;
+          mangoldt x = (real_of_num 0) [62]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [mangoldt]),8,10,60,59,58,61;
+          mangoldt x = (real_of_num 0) \/
+          real_inv (real_of_num x) = (real_of_num 0) [63]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISJ1_TAC),8,10,60,59,58,62;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_div; REAL_ENTIRE]),8,10,60,59,58,63;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),8,10,57;
+      (!x.
+           (?p k. (prime p /\ p EXP k <= n /\ k >= 1) /\ x = p EXP k)
+           ==> 1 <= x /\ x <= n) /\
+      (!x.
+           (1 <= x /\ x <= n) /\
+           ~(?p k. (prime p /\ p EXP k <= n /\ k >= 1) /\ x = p EXP k)
+           ==> real_div (mangoldt x) (real_of_num x) = (real_of_num 0)) [64]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,49,56;
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} SUBSET 1..n /\
+      (!x.
+           x IN 1..n /\
+           ~(x IN {p EXP k | prime p /\ p EXP k <= n /\ k >= 1})
+           ==> (\d. real_div (mangoldt d) (real_of_num d)) x =
+               (real_of_num 0)) [65]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [IN_ELIM_THM; SUBSET; IN_NUMSEG])),8,10,64;
+      sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)) =
+      sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 1}
+      (\d. real_div (mangoldt d) (real_of_num d)) [66]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_SUPERSET),8,10,65;
+      !x.
+          (?p k. (prime p /\ p EXP k <= n /\ k >= 1) /\ x = p EXP k)
+          ==> x <= n [67]
+        by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),8,10;
+      FINITE (0..n) /\
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} SUBSET 0..n [68]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET; IN_ELIM_THM; FINITE_NUMSEG; IN_NUMSEG; LE_0]),8,10,67;
+      ?t.
+          FINITE t /\
+          {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} SUBSET t [69]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "0..n")),8,10,68;
+      FINITE {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} [70]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),8,10,69;
+      !x.
+          ~((?p k. (prime p /\ p EXP k <= n /\ k >= 2) /\ x = p EXP k) /\
+            prime x /\
+            x <= n) [71]
+        by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [PRIME_EXP; ARITH_RULE (parse_term "~(1 >= 2)")]),8,10;
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} INTER
+      {p | prime p /\ p <= n} =
+      {} [72]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INTER; IN_ELIM_THM; NOT_IN_EMPTY]),8,10,71;
+      !x.
+          ((?p k. (prime p /\ p EXP k <= n /\ k >= 2) /\ x = p EXP k) \/
+           prime x /\ x <= n) =
+          (?p k.
+               (prime p /\ p EXP k <= n /\ (k >= 2 \/ k = 1)) /\
+               x = p EXP k) [73]
+        by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [EXP_1]),8,10;
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} UNION
+      {p | prime p /\ p <= n} =
+      {p EXP k | prime p /\ p EXP k <= n /\ (k >= 2 \/ k = 1)} [74]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_UNION; IN_ELIM_THM]),8,10,73;
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} UNION
+      {p | prime p /\ p <= n} =
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} [75]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "k >= 1 <=> k >= 2 \\/ k = 1")]),8,10,74;
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} INTER
+      {p | prime p /\ p <= n} =
+      {} /\
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} UNION
+      {p | prime p /\ p <= n} =
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} [76]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,72,75;
+      FINITE {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} /\
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} INTER
+      {p | prime p /\ p <= n} =
+      {} /\
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} UNION
+      {p | prime p /\ p <= n} =
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 1} [77]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,70,76;
+      real_add
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p <= n}
+      (\d. real_div (mangoldt d) (real_of_num d))) =
+      sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 1}
+      (\d. real_div (mangoldt d) (real_of_num d)) [78]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_UNION_EQ),8,10,77;
+      sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 1}
+      (\d. real_div (mangoldt d) (real_of_num d)) =
+      real_add
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p <= n}
+      (\d. real_div (mangoldt d) (real_of_num d))) [79]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC SYM_CONV),8,10,78;
+      sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)) =
+      sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 1}
+      (\d. real_div (mangoldt d) (real_of_num d)) /\
+      sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 1}
+      (\d. real_div (mangoldt d) (real_of_num d)) =
+      real_add
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p <= n}
+      (\d. real_div (mangoldt d) (real_of_num d))) [80]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,66,79;
+      ?y.
+          sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)) = y /\
+          y =
+          real_add
+          (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+          (\d. real_div (mangoldt d) (real_of_num d)))
+          (sum {p | prime p /\ p <= n}
+          (\d. real_div (mangoldt d) (real_of_num d))) [81]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "sum {p EXP k | prime p /\\ p EXP k <= n /\\ k >= 1}\n          (\\d. mangoldt d / &d)")),8,10,80;
+      sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)) =
+      real_add
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p <= n}
+      (\d. real_div (mangoldt d) (real_of_num d))) [82]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_TRANS),8,10,81;
+      real_sub (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p <= n}
+      (\d. real_div (mangoldt d) (real_of_num d))) =
+      sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)) [83]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_EQ_SUB_RADD]),8,10,82;
+      real_sub (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p <= n}
+      (\p. real_div (log (real_of_num p)) (real_of_num p))) =
+      sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)) [84] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "sum {p | prime p /\\ p <= n} (\\p. log (&p) / &p) =\n      sum {p | prime p /\\ p <= n} (\\d. mangoldt d / &d)")
+  SUBST1_TAC),8,10,48,83;
+      !x.
+          x IN {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+          ==> real_le (real_of_num 0)
+              ((\d. real_div (mangoldt d) (real_of_num d)) x) [85]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [REAL_LE_DIV; REAL_POS; MANGOLDT_POS_LE])),8,10;
+      real_le (real_of_num 0)
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d))) [86]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_POS_LE),8,10,85;
+      !x.
+          (?p k. (prime p /\ p EXP k <= n /\ k >= 2) /\ x = p EXP k)
+          ==> x <= n [87]
+        by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),8,10;
+      FINITE (0..n) /\
+      {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} SUBSET 0..n [88]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET; IN_ELIM_THM; FINITE_NUMSEG; IN_NUMSEG; LE_0]),8,10,87;
+      ?t.
+          FINITE t /\
+          {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} SUBSET t [89]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "0..n")),8,10,88;
+      FINITE {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} [90]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),8,10,89;
+      !x.
+          (?p k. (prime p /\ p EXP k <= n /\ k >= 2) /\ x = p EXP k)
+          ==> (?p1 p2.
+                   (((1 <= p1 /\ p1 <= n) /\ prime p1) /\
+                    2 <= p2 /\
+                    p2 <= n) /\
+                   p1 EXP p2 = x /\
+                   real_le (real_div (mangoldt x) (real_of_num x))
+                   (real_div (log (real_of_num p1))
+                   (real_pow (real_of_num p1) p2))) [91]
+      proof
+        let x be num;
+        !p.
+            (?k. (prime p /\ p EXP k <= n /\ k >= 2) /\ x = p EXP k)
+            ==> (?p2.
+                     (((1 <= p /\ p <= n) /\ prime p) /\
+                      2 <= p2 /\
+                      p2 <= n) /\
+                     p EXP p2 = x /\
+                     real_le (real_div (mangoldt x) (real_of_num x))
+                     (real_div (log (real_of_num p))
+                     (real_pow (real_of_num p) p2))) [92]
+        proof
+          let p be num;
+          !k.
+              (prime p /\ p EXP k <= n /\ k >= 2) /\ x = p EXP k
+              ==> (((1 <= p /\ p <= n) /\ prime p) /\ 2 <= k /\ k <= n) /\
+                  p EXP k = x /\
+                  real_le (real_div (mangoldt x) (real_of_num x))
+                  (real_div (log (real_of_num p))
+                  (real_pow (real_of_num p) k)) [93]
+          proof
+            let k be num;
+            x = p EXP k
+            ==> k >= 2
+            ==> p EXP k <= n
+            ==> prime p
+            ==> (((1 <= p /\ p <= n) /\ prime p) /\ 2 <= k /\ k <= n) /\
+                p EXP k = x /\
+                real_le (real_div (mangoldt x) (real_of_num x))
+                (real_div (log (real_of_num p))
+                (real_pow (real_of_num p) k)) [94]
+            proof
+              assume x = p EXP k [95];
+              assume k >= 2 [96];
+              assume p EXP k <= n [97];
+              assume prime p [98];
+              p = 1 \/ 1 <= k [99]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_ARITH_TAC),8,10,98,97,96;
+              p EXP 1 <= p EXP k [100]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [PRIME_IMP_NZ; LE_EXP]),8,10,98,97,96,99;
+              p <= p EXP k [101]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM EXP_1]),8,10,98,97,96,100;
+              p <= p EXP k /\ p EXP k <= n [102]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),8,10,98,97,96,101;
+              ?n'. p <= n' /\ n' <= n [103]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p EXP k")),8,10,98,97,96,102;
+              p <= n [104]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LE_TRANS),8,10,98,97,96,103;
+              k <= 2 EXP k /\ 2 EXP k <= p EXP k [105]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [LT_POW2_REFL; LT_IMP_LE; EXP_MONO_LE; PRIME_GE_2]),8,10,98,97,96;
+              ?n. k <= n /\ n <= p EXP k [106]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "2 EXP k")),8,10,98,97,96,105;
+              k <= p EXP k [107]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LE_TRANS),8,10,98,97,96,106;
+              k <= p EXP k /\ p EXP k <= n [108]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),8,10,98,97,96,107;
+              ?n'. k <= n' /\ n' <= n [109]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p EXP k")),8,10,98,97,96,108;
+              k <= n [110]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LE_TRANS),8,10,98,97,96,109;
+              p <= n /\ k <= n [111]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),8,10,98,97,96,104,110;
+              (1 <= p /\ p <= n) /\ k <= n [112]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [PRIME_IMP_NZ; ARITH_RULE (parse_term "1 <= k <=> ~(k = 0)")]),8,10,98,97,96,111;
+              (((1 <= p /\ p <= n) /\ prime p) /\ 2 <= k /\ k <= n) /\
+              p EXP k = p EXP k /\
+              real_le
+              (real_div (mangoldt (p EXP k)) (real_of_num (p EXP k)))
+              (real_div (log (real_of_num p))
+              (real_pow (real_of_num p) k)) [113]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [MANGOLDT_PRIMEPOW;
+  GSYM REAL_OF_NUM_POW;
+  REAL_LE_REFL;
+  ARITH_RULE (parse_term "k >= 2 ==> 1 <= k /\\ 2 <= k")]),8,10,98,97,96,112;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM SUBST_ALL_TAC),8,10,98,97,96,95,113;
+          qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),8,10,94;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),8,10,93;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),8,10,92;
+      (!p1 p2.
+           p1 IN {p | p IN 1..n /\ prime p} /\ p2 IN 2..n
+           ==> real_le (real_of_num 0)
+               (real_div (log (real_of_num p1))
+               (real_pow (real_of_num p1) p2))) /\
+      (!x.
+           x IN {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+           ==> (?p1 p2.
+                    (p1 IN {p | p IN 1..n /\ prime p} /\ p2 IN 2..n) /\
+                    p1 EXP p2 = x /\
+                    real_le (real_div (mangoldt x) (real_of_num x))
+                    (real_div (log (real_of_num p1))
+                    (real_pow (real_of_num p1) p2)))) [114] by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC
+  [IN_ELIM_THM;
+  IN_NUMSEG;
+  REAL_LE_DIV;
+  REAL_POW_LE;
+  REAL_POS;
+  LOG_POS;
+  REAL_OF_NUM_LE]),8,10,91;
+      (!y.
+           y IN {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n}
+           ==> real_le (real_of_num 0)
+               ((\(p,j).
+                     real_div (log (real_of_num p))
+                     (real_pow (real_of_num p) j))
+               y)) /\
+      (!x.
+           x IN {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+           ==> (?y.
+                    y IN
+                    {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n} /\
+                    (\(p,k). p EXP k) y = x /\
+                    real_le (real_div (mangoldt x) (real_of_num x))
+                    ((\(p,j).
+                          real_div (log (real_of_num p))
+                          (real_pow (real_of_num p) j))
+                    y))) [115]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_PAIR_THM; IN_ELIM_PAIR_THM; EXISTS_PAIR_THM]),8,10,114;
+      FINITE {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} /\
+      (!y.
+           y IN {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n}
+           ==> real_le (real_of_num 0)
+               ((\(p,j).
+                     real_div (log (real_of_num p))
+                     (real_pow (real_of_num p) j))
+               y)) /\
+      (!x.
+           x IN {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+           ==> (?y.
+                    y IN
+                    {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n} /\
+                    (\(p,k). p EXP k) y = x /\
+                    real_le (real_div (mangoldt x) (real_of_num x))
+                    ((\(p,j).
+                          real_div (log (real_of_num p))
+                          (real_pow (real_of_num p) j))
+                    y))) [116]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,90,115;
+      FINITE {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} /\
+      FINITE {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n} /\
+      (!y.
+           y IN {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n}
+           ==> real_le (real_of_num 0)
+               ((\(p,j).
+                     real_div (log (real_of_num p))
+                     (real_pow (real_of_num p) j))
+               y)) /\
+      (!x.
+           x IN {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+           ==> (?y.
+                    y IN
+                    {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n} /\
+                    (\(p,k). p EXP k) y = x /\
+                    real_le
+                    ((\d. real_div (mangoldt d) (real_of_num d)) x)
+                    ((\(p,j).
+                          real_div (log (real_of_num p))
+                          (real_pow (real_of_num p) j))
+                    y))) [117]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [FINITE_PRODUCT; FINITE_NUMSEG; FINITE_RESTRICT])),8,10,116;
+      ?i.
+          FINITE {p EXP k | prime p /\ p EXP k <= n /\ k >= 2} /\
+          FINITE {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n} /\
+          (!y.
+               y IN
+               {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n}
+               ==> real_le (real_of_num 0)
+                   ((\(p,j).
+                         real_div (log (real_of_num p))
+                         (real_pow (real_of_num p) j))
+                   y)) /\
+          (!x.
+               x IN {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+               ==> (?y.
+                        y IN
+                        {p,j | p IN {p | p IN 1..n /\ prime p} /\
+                               j IN 2..n} /\
+                        i y = x /\
+                        real_le
+                        ((\d. real_div (mangoldt d) (real_of_num d)) x)
+                        ((\(p,j).
+                              real_div (log (real_of_num p))
+                              (real_pow (real_of_num p) j))
+                        y))) [118]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "\\(p,k). p EXP k"))),8,10,117;
+      real_le
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p,j | p IN {p | p IN 1..n /\ prime p} /\ j IN 2..n}
+      (\(p,j).
+           real_div (log (real_of_num p)) (real_pow (real_of_num p) j))) [119]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_LE_INCLUDED),8,10,118;
+      real_le
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           sum (2..n)
+           (\k.
+                real_div (log (real_of_num p))
+                (real_pow (real_of_num p) k)))) [120]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [SUM_SUM_PRODUCT; FINITE_NUMSEG; FINITE_RESTRICT]),8,10,119;
+      !p.
+          p IN {p | p IN 1..n /\ prime p}
+          ==> real_le
+              (real_mul (log (real_of_num p))
+              (if n < 2
+               then (real_of_num 0)
+               else if real_inv (real_of_num p) = (real_of_num 1)
+                    then (real_of_num ((n + 1) - 2))
+                    else real_mul
+                         (real_sub
+                          (real_pow (real_inv (real_of_num p)) 2)
+                         (real_pow (real_inv (real_of_num p)) (SUC n)))
+                         (real_inv
+                         (real_sub (real_of_num 1)
+                         (real_inv (real_of_num p))))))
+              (real_div (log (real_of_num p))
+              (real_mul (real_of_num p)
+              (real_sub (real_of_num p) (real_of_num 1)))) [121]
+      proof
+        let p be num;
+        prime p
+        ==> p <= n
+        ==> 1 <= p
+        ==> real_le
+            (real_mul (log (real_of_num p))
+            (if n < 2
+             then (real_of_num 0)
+             else real_mul
+                  (real_sub (real_pow (real_inv (real_of_num p)) 2)
+                  (real_pow (real_inv (real_of_num p)) (SUC n)))
+                  (real_inv
+                  (real_sub (real_of_num 1) (real_inv (real_of_num p))))))
+            (real_div (log (real_of_num p))
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1)))) [122]
+        proof
+          assume prime p [123];
+          assume p <= n [124];
+          assume 1 <= p [125];
+          n < 2
+          ==> real_le (real_mul (log (real_of_num p)) (real_of_num 0))
+              (real_div (log (real_of_num p))
+              (real_mul (real_of_num p)
+              (real_sub (real_of_num p) (real_of_num 1)))) [126]
+          proof
+            assume n < 2 [127];
+          qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC
+  [REAL_MUL_RZERO;
+  REAL_LE_DIV;
+  REAL_LE_MUL;
+  REAL_SUB_LE;
+  REAL_OF_NUM_LE;
+  LOG_POS;
+  LE_0]),8,10,125,124,123,127;
+          ~(n < 2)
+          ==> real_le
+              (real_mul (log (real_of_num p))
+              (real_mul
+               (real_sub (real_pow (real_inv (real_of_num p)) 2)
+               (real_pow (real_inv (real_of_num p)) (SUC n)))
+              (real_inv
+              (real_sub (real_of_num 1) (real_inv (real_of_num p))))))
+              (real_div (log (real_of_num p))
+              (real_mul (real_of_num p)
+              (real_sub (real_of_num p) (real_of_num 1)))) [128]
+          proof
+            assume ~(n < 2) [129];
+            real_le (real_of_num 1) (real_of_num p) [130]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_OF_NUM_LE]),8,10,125,124,123,129;
+            real_le (real_inv (real_of_num p)) (real_of_num 1) [131]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_INV_LE_1),8,10,125,124,123,129,130;
+            real_le (real_of_num 0)
+            (real_pow (real_inv (real_of_num p)) (SUC n)) /\
+            real_le (real_of_num 0)
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p)))) [132]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_POW_LE; REAL_LE_INV_EQ; REAL_POS; REAL_SUB_LE]),8,10,125,124,123,129,131;
+            real_le (real_of_num 0)
+            (real_mul (real_pow (real_inv (real_of_num p)) (SUC n))
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p))))) [133]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),8,10,125,124,123,129,132;
+            real_le (real_of_num 2) (real_of_num p)
+            ==> real_mul (real_pow (real_inv (real_of_num p)) 2)
+                (real_inv
+                (real_sub (real_of_num 1) (real_inv (real_of_num p)))) =
+                real_inv
+                (real_mul (real_of_num p)
+                (real_sub (real_of_num p) (real_of_num 1))) [134]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (CONV_TAC REAL_FIELD),8,10,125,124,123,129;
+            2 <= p
+            ==> real_mul (real_pow (real_inv (real_of_num p)) 2)
+                (real_inv
+                (real_sub (real_of_num 1) (real_inv (real_of_num p)))) =
+                real_inv
+                (real_mul (real_of_num p)
+                (real_sub (real_of_num p) (real_of_num 1))) [135]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_LE]),8,10,125,124,123,129,134;
+            real_mul (real_pow (real_inv (real_of_num p)) 2)
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p)))) =
+            real_inv
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1))) [136]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP PRIME_GE_2))),8,10,125,124,123,129,135;
+            real_le
+            (real_mul (real_pow (real_inv (real_of_num p)) 2)
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p)))))
+            (real_inv
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1)))) [137]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_EQ_IMP_LE),8,10,125,124,123,129,136;
+            real_le (real_of_num 0)
+            (real_mul (real_pow (real_inv (real_of_num p)) (SUC n))
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p))))) /\
+            real_le
+            (real_mul (real_pow (real_inv (real_of_num p)) 2)
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p)))))
+            (real_inv
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1)))) [138]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,10,125,124,123,129,133,137;
+            real_le
+            (real_mul
+             (real_sub (real_pow (real_inv (real_of_num p)) 2)
+             (real_pow (real_inv (real_of_num p)) (SUC n)))
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p)))))
+            (real_inv
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1)))) [139]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "&0 <= y * z /\\ x * z <= a ==> (x - y) * z <= a"))),8,10,125,124,123,129,138;
+            real_le (real_of_num 0) (log (real_of_num p)) /\
+            real_le
+            (real_mul
+             (real_sub (real_pow (real_inv (real_of_num p)) 2)
+             (real_pow (real_inv (real_of_num p)) (SUC n)))
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p)))))
+            (real_inv
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1)))) [140]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LOG_POS; REAL_OF_NUM_LE]),8,10,125,124,123,129,139;
+            real_le
+            (real_mul (log (real_of_num p))
+            (real_mul
+             (real_sub (real_pow (real_inv (real_of_num p)) 2)
+             (real_pow (real_inv (real_of_num p)) (SUC n)))
+            (real_inv
+            (real_sub (real_of_num 1) (real_inv (real_of_num p))))))
+            (real_mul (log (real_of_num p))
+            (real_inv
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1))))) [141]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),8,10,125,124,123,129,140;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_div]),8,10,125,124,123,129,141;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,10,125,124,123,126,128;
+        (1 <= p /\ p <= n) /\ prime p
+        ==> real_le
+            (real_mul (log (real_of_num p))
+            (if n < 2
+             then (real_of_num 0)
+             else real_mul
+                  (real_sub (real_pow (real_inv (real_of_num p)) 2)
+                  (real_pow (real_inv (real_of_num p)) (SUC n)))
+                  (real_inv
+                  (real_sub (real_of_num 1) (real_inv (real_of_num p))))))
+            (real_div (log (real_of_num p))
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1)))) [142]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),8,10,122;
+        (1 <= p /\ p <= n) /\ prime p
+        ==> real_le
+            (real_mul (log (real_of_num p))
+            (if n < 2
+             then (real_of_num 0)
+             else if real_inv (real_of_num p) = (real_of_num 1)
+                  then (real_of_num ((n + 1) - 2))
+                  else real_mul
+                       (real_sub
+                        (real_pow (real_inv (real_of_num p)) 2)
+                       (real_pow (real_inv (real_of_num p)) (SUC n)))
+                       (real_inv
+                       (real_sub (real_of_num 1)
+                       (real_inv (real_of_num p))))))
+            (real_div (log (real_of_num p))
+            (real_mul (real_of_num p)
+            (real_sub (real_of_num p) (real_of_num 1)))) [143] by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
+  [REAL_INV_EQ_1;
+  REAL_OF_NUM_EQ;
+  PRIME_GE_2;
+  ARITH_RULE (parse_term "2 <= p ==> ~(p = 1)")]),8,10,142;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_NUMSEG]),8,10,143;
+      !x.
+          x IN {p | p IN 1..n /\ prime p}
+          ==> real_le
+              (real_mul (log (real_of_num x))
+              (if n < 2
+               then (real_of_num 0)
+               else if real_inv (real_of_num x) = (real_of_num 1)
+                    then (real_of_num ((n + 1) - 2))
+                    else real_mul
+                         (real_sub
+                          (real_pow (real_inv (real_of_num x)) 2)
+                         (real_pow (real_inv (real_of_num x)) (SUC n)))
+                         (real_inv
+                         (real_sub (real_of_num 1)
+                         (real_inv (real_of_num x))))))
+              (real_div (log (real_of_num x))
+              (real_mul (real_of_num x)
+              (real_sub (real_of_num x) (real_of_num 1)))) [144]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "p:num")),8,10,121;
+      FINITE {p | p IN 1..n /\ prime p} /\
+      (!x.
+           x IN {p | p IN 1..n /\ prime p}
+           ==> real_le
+               ((\p.
+                     real_mul (log (real_of_num p))
+                     (if n < 2
+                      then (real_of_num 0)
+                      else if real_inv (real_of_num p) =
+                              (real_of_num 1)
+                           then (real_of_num ((n + 1) - 2))
+                           else real_mul
+                                (real_sub
+                                 (real_pow (real_inv (real_of_num p))
+                                 2)
+                                (real_pow (real_inv (real_of_num p))
+                                (SUC n)))
+                                (real_inv
+                                (real_sub (real_of_num 1)
+                                (real_inv (real_of_num p))))))
+               x)
+               ((\p.
+                     real_div (log (real_of_num p))
+                     (real_mul (real_of_num p)
+                     (real_sub (real_of_num p) (real_of_num 1))))
+               x)) [145]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [FINITE_NUMSEG; FINITE_RESTRICT])),8,10,144;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_mul (log (real_of_num p))
+           (if n < 2
+            then (real_of_num 0)
+            else if real_inv (real_of_num p) = (real_of_num 1)
+                 then (real_of_num ((n + 1) - 2))
+                 else real_mul
+                      (real_sub (real_pow (real_inv (real_of_num p)) 2)
+                      (real_pow (real_inv (real_of_num p)) (SUC n)))
+                      (real_inv
+                      (real_sub (real_of_num 1)
+                      (real_inv (real_of_num p)))))))
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1))))) [146]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_LE),8,10,145;
+      !x.
+          ((1 <= x /\ x <= n) /\ prime x) /\ ~(2 <= x /\ x <= n)
+          ==> real_le
+              (real_div (log (real_of_num x))
+              (real_mul (real_of_num x)
+              (real_sub (real_of_num x) (real_of_num 1))))
+              (real_of_num 0) [147]
+        by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [PRIME_GE_2]),8,10;
+      !x.
+          (2 <= x /\ x <= n) /\ ~((1 <= x /\ x <= n) /\ prime x)
+          ==> real_le (real_of_num 0)
+              (real_div (log (real_of_num x))
+              (real_mul (real_of_num x)
+              (real_sub (real_of_num x) (real_of_num 1)))) [148] by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC
+  [LOG_POS;
+  REAL_OF_NUM_LE;
+  ARITH_RULE (parse_term "2 <= p ==> 1 <= p");
+  REAL_LE_MUL;
+  REAL_POS;
+  REAL_SUB_LE;
+  REAL_LE_DIV]),8,10;
+      (!x.
+           ((1 <= x /\ x <= n) /\ prime x) /\ ~(2 <= x /\ x <= n)
+           ==> real_le
+               (real_div (log (real_of_num x))
+               (real_mul (real_of_num x)
+               (real_sub (real_of_num x) (real_of_num 1))))
+               (real_of_num 0)) /\
+      (!x.
+           (2 <= x /\ x <= n) /\ ~((1 <= x /\ x <= n) /\ prime x)
+           ==> real_le (real_of_num 0)
+               (real_div (log (real_of_num x))
+               (real_mul (real_of_num x)
+               (real_sub (real_of_num x) (real_of_num 1))))) [149]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,147,148;
+      (!x.
+           x IN {p | p IN 1..n /\ prime p} DIFF (2..n)
+           ==> real_le
+               (real_div (log (real_of_num x))
+               (real_mul (real_of_num x)
+               (real_sub (real_of_num x) (real_of_num 1))))
+               (real_of_num 0)) /\
+      (!x.
+           x IN (2..n) DIFF {p | p IN 1..n /\ prime p}
+           ==> real_le (real_of_num 0)
+               (real_div (log (real_of_num x))
+               (real_mul (real_of_num x)
+               (real_sub (real_of_num x) (real_of_num 1))))) [150]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_DIFF; IN_NUMSEG; IN_ELIM_THM]),8,10,149;
+      FINITE {p | p IN 1..n /\ prime p} /\
+      FINITE (2..n) /\
+      (!x.
+           x IN {p | p IN 1..n /\ prime p} DIFF (2..n)
+           ==> real_le
+               ((\p.
+                     real_div (log (real_of_num p))
+                     (real_mul (real_of_num p)
+                     (real_sub (real_of_num p) (real_of_num 1))))
+               x)
+               (real_of_num 0)) /\
+      (!x.
+           x IN (2..n) DIFF {p | p IN 1..n /\ prime p}
+           ==> real_le (real_of_num 0)
+               ((\p.
+                     real_div (log (real_of_num p))
+                     (real_mul (real_of_num p)
+                     (real_sub (real_of_num p) (real_of_num 1))))
+               x)) [151]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [FINITE_NUMSEG; FINITE_RESTRICT])),8,10,150;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (sum (2..n)
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1))))) [152]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_SUBSET),8,10,151;
+      !i.
+          i <= n
+          ==> 2 <= i
+          ==> real_le
+              ((\p.
+                    real_div (log (real_of_num p))
+                    (real_mul (real_of_num p)
+                    (real_sub (real_of_num p) (real_of_num 1))))
+              i)
+              ((\m.
+                    real_div (log (real_of_num m))
+                    (real_pow
+                     (real_sub (real_of_num m) (real_of_num 1))
+                    2))
+              i) [153]
+      proof
+        let i be num;
+        assume i <= n [154];
+        assume 2 <= i [155];
+        real_lt (real_of_num 0)
+        (real_pow (real_sub (real_of_num i) (real_of_num 1)) 2) /\
+        real_le (real_pow (real_sub (real_of_num i) (real_of_num 1)) 2)
+        (real_mul (real_of_num i)
+        (real_sub (real_of_num i) (real_of_num 1))) [156] by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [REAL_POW_2;
+  REAL_LE_RMUL_EQ;
+  REAL_LT_MUL;
+  REAL_LT_IMP_LE;
+  REAL_SUB_LT;
+  REAL_OF_NUM_LT;
+  ARITH_RULE (parse_term "1 < p <=> 2 <= p");
+  REAL_ARITH (parse_term "x - &1 <= x")]),8,10,155,154;
+        real_le
+        (real_inv
+        (real_mul (real_of_num i)
+        (real_sub (real_of_num i) (real_of_num 1))))
+        (real_inv
+        (real_pow (real_sub (real_of_num i) (real_of_num 1)) 2)) [157]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_INV2),8,10,155,154,156;
+        real_le (real_of_num 0) (log (real_of_num i)) /\
+        real_le
+        (real_inv
+        (real_mul (real_of_num i)
+        (real_sub (real_of_num i) (real_of_num 1))))
+        (real_inv
+        (real_pow (real_sub (real_of_num i) (real_of_num 1)) 2)) [158]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [LOG_POS; REAL_OF_NUM_LE; ARITH_RULE (parse_term "2 <= p ==> 1 <= p")]),8,10,155,154,157;
+        real_le
+        (real_mul (log (real_of_num i))
+        (real_inv
+        (real_mul (real_of_num i)
+        (real_sub (real_of_num i) (real_of_num 1)))))
+        (real_mul (log (real_of_num i))
+        (real_inv
+        (real_pow (real_sub (real_of_num i) (real_of_num 1)) 2))) [159]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),8,10,155,154,158;
+      qed
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [real_div])),8,10,155,154,159;
+      !i.
+          2 <= i /\ i <= n
+          ==> real_le
+              ((\p.
+                    real_div (log (real_of_num p))
+                    (real_mul (real_of_num p)
+                    (real_sub (real_of_num p) (real_of_num 1))))
+              i)
+              ((\m.
+                    real_div (log (real_of_num m))
+                    (real_pow
+                     (real_sub (real_of_num m) (real_of_num 1))
+                    2))
+              i) [160]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC)),8,10,153;
+      real_le
+      (sum (2..n)
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (sum (2..n)
+      (\m.
+           real_div (log (real_of_num m))
+           (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2))) [161]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_LE_NUMSEG),8,10,160;
+      n < 2
+      ==> real_le
+          (sum (2..n)
+          (\m.
+               real_div (log (real_of_num m))
+               (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2)))
+          (real_of_num 3) [162]
+      proof
+        assume n < 2 [163];
+        2..n = {}
+        ==> real_le
+            (sum (2..n)
+            (\m.
+                 real_div (log (real_of_num m))
+                 (real_pow (real_sub (real_of_num m) (real_of_num 1))
+                 2)))
+            (real_of_num 3) [164]
+        proof
+          assume 2..n = {} [165];
+          real_le (real_of_num 0) (real_of_num 3) [166]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (CONV_TAC REAL_RAT_REDUCE_CONV),8,10,165;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [SUM_CLAUSES]),8,10,165,166;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM NUMSEG_EMPTY])),8,10,163,164;
+      ~(n < 2)
+      ==> real_le
+          (sum (2..n)
+          (\m.
+               real_div (log (real_of_num m))
+               (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2)))
+          (real_of_num 3) [167]
+      proof
+        assume ~(n < 2) [168];
+        2 <= n
+        ==> real_le
+            (sum (2..n)
+            (\m.
+                 real_div (log (real_of_num m))
+                 (real_pow (real_sub (real_of_num m) (real_of_num 1))
+                 2)))
+            (real_of_num 3) [169]
+        proof
+          assume 2 <= n [170];
+          real_le (real_div (real_of_num 1) (real_of_num 2))
+          (log (real_of_num 2)) /\
+          real_le (log (real_of_num 2)) (real_of_num 1)
+          ==> real_le
+              (real_div (log (real_of_num 2))
+              (real_pow (real_sub (real_of_num 2) (real_of_num 1)) 2))
+              (real_of_num 1) [171]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (REAL_ARITH_TAC),8,10,170;
+          real_le
+          (real_div (log (real_of_num 2))
+          (real_pow (real_sub (real_of_num 2) (real_of_num 1)) 2))
+          (real_of_num 1) [172]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC LOG_2_BOUNDS),8,10,170,171;
+          n < 3
+          ==> real_le
+              (sum (3..n)
+              (\m.
+                   real_div (log (real_of_num m))
+                   (real_pow (real_sub (real_of_num m) (real_of_num 1))
+                   2)))
+              (real_sub (real_of_num 3) (real_of_num 1)) [173]
+          proof
+            assume n < 3 [174];
+            3..n = {}
+            ==> real_le
+                (sum (3..n)
+                (\m.
+                     real_div (log (real_of_num m))
+                     (real_pow
+                      (real_sub (real_of_num m) (real_of_num 1))
+                     2)))
+                (real_sub (real_of_num 3) (real_of_num 1)) [175]
+            proof
+              assume 3..n = {} [176];
+              real_le (real_of_num 0)
+              (real_sub (real_of_num 3) (real_of_num 1)) [177]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (CONV_TAC REAL_RAT_REDUCE_CONV),8,10,170,176;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [SUM_CLAUSES]),8,10,170,176,177;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM NUMSEG_EMPTY])),8,10,170,174,175;
+          ~(n < 3)
+          ==> real_le
+              (sum (3..n)
+              (\m.
+                   real_div (log (real_of_num m))
+                   (real_pow (real_sub (real_of_num m) (real_of_num 1))
+                   2)))
+              (real_sub (real_of_num 3) (real_of_num 1)) [178]
+          proof
+            assume ~(n < 3) [179];
+            3 <= n
+            ==> real_le
+                (sum (3..n)
+                (\m.
+                     real_div (log (real_of_num m))
+                     (real_pow
+                      (real_sub (real_of_num m) (real_of_num 1))
+                     2)))
+                (real_sub (real_of_num 3) (real_of_num 1)) [180]
+            proof
+              assume 3 <= n [181];
+              !z.
+                  Im z = (real_of_num 0) /\
+                  (real_le (real_of_num 2) (Re z) /\
+                   real_le (Re z) (real_of_num n) \/
+                   real_le (real_of_num n) (Re z) /\
+                   real_le (Re z) (real_of_num 2))
+                  ==> ((\z.
+                            vector_sub
+                            (vector_sub
+                             (clog (vector_sub z (Cx (real_of_num 1))))
+                            (clog z))
+                            (complex_div (clog z)
+                            (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                       complex_div (clog z)
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2))
+                      (at z) [182]
+              proof
+                let z be real^2;
+                real_le (Re z) (real_of_num n)
+                ==> real_le (real_of_num 2) (Re z)
+                ==> Im z = (real_of_num 0)
+                ==> ((\z.
+                          vector_sub
+                          (vector_sub
+                           (clog (vector_sub z (Cx (real_of_num 1))))
+                          (clog z))
+                          (complex_div (clog z)
+                          (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                     complex_div (clog z)
+                     (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                     2))
+                    (at z) [183]
+                proof
+                  assume real_le (Re z) (real_of_num n) [184];
+                  assume real_le (real_of_num 2) (Re z) [185];
+                  assume Im z = (real_of_num 0) [186];
+                  z = Cx (real_of_num 0) ==> F [187]
+                  proof
+                    assume z = Cx (real_of_num 0) [188];
+                    ~real_le (real_of_num 2) (real_of_num 0) [189]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,10,170,181,186,184,188;
+                    real_le (real_of_num 2) (Re z) ==> F [190]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [RE_CX]),8,10,170,181,186,184,188,189;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&2 <= Re z")),8,10,170,181,186,185,184,188,190;
+                  z = Cx (real_of_num 1) ==> F [191]
+                  proof
+                    assume z = Cx (real_of_num 1) [192];
+                    ~real_le (real_of_num 2) (real_of_num 1) [193]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,10,170,181,186,184,192;
+                    real_le (real_of_num 2) (Re z) ==> F [194]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [RE_CX]),8,10,170,181,186,184,192,193;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&2 <= Re z")),8,10,170,181,186,185,184,192,194;
+                  ~(z = Cx (real_of_num 0)) /\
+                  ~(z = Cx (real_of_num 1)) [195]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (REPEAT STRIP_TAC),8,10,170,181,186,185,184,187,191;
+                  ~(z = Cx (real_of_num 0)) /\
+                  ~(z = Cx (real_of_num 1))
+                  ==> ~(vector_sub z (Cx (real_of_num 1)) =
+                        Cx (real_of_num 0)) /\
+                      vector_sub
+                      (vector_sub
+                       (complex_inv
+                       (vector_sub z (Cx (real_of_num 1))))
+                      (complex_inv z))
+                      (complex_div
+                       (vector_sub
+                        (complex_mul (complex_inv z)
+                        (vector_sub z (Cx (real_of_num 1))))
+                       (complex_mul (clog z) (Cx (real_of_num 1))))
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      2)) =
+                      complex_div (clog z)
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      2) [196]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (CONV_TAC COMPLEX_FIELD),8,10,170,181,186,185,184;
+                  ~(vector_sub z (Cx (real_of_num 1)) =
+                    Cx (real_of_num 0)) /\
+                  vector_sub
+                  (vector_sub
+                   (complex_inv (vector_sub z (Cx (real_of_num 1))))
+                  (complex_inv z))
+                  (complex_div
+                   (vector_sub
+                    (complex_mul (complex_inv z)
+                    (vector_sub z (Cx (real_of_num 1))))
+                   (complex_mul (clog z) (Cx (real_of_num 1))))
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2)) =
+                  complex_div (clog z)
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2) [197]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(z = Cx(&0)) /\\ ~(z = Cx(&1))") MP_TAC),8,10,170,181,186,185,184,195,196;
+                  (((Im (vector_sub z (Cx (real_of_num 1))) =
+                     (real_of_num 0)
+                     ==> real_lt (real_of_num 1) (Re z)) /\
+                    real_lt (real_of_num 0) (Re z)) /\
+                   ~(vector_sub z (Cx (real_of_num 1)) =
+                     Cx (real_of_num 0))) /\
+                  vector_sub
+                  (vector_sub
+                   (complex_inv (vector_sub z (Cx (real_of_num 1))))
+                  (complex_inv z))
+                  (complex_div
+                   (vector_sub
+                    (complex_mul (complex_inv z)
+                    (vector_sub z (Cx (real_of_num 1))))
+                   (complex_mul (clog z) (Cx (real_of_num 1))))
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2)) =
+                  complex_div (clog z)
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2) [198]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_ARITH (parse_term "&2 <= x ==> &1 < x /\\ &0 < x")]),8,10,170,181,186,185,184,197;
+                  (((Im (vector_sub z (Cx (real_of_num 1))) =
+                     (real_of_num 0)
+                     ==> real_lt (real_of_num 0)
+                         (Re (vector_sub z (Cx (real_of_num 1))))) /\
+                    (Im z = (real_of_num 0)
+                     ==> real_lt (real_of_num 0) (Re z))) /\
+                   ~(vector_sub z (Cx (real_of_num 1)) =
+                     Cx (real_of_num 0))) /\
+                  vector_sub
+                  (vector_sub
+                   (complex_inv (vector_sub z (Cx (real_of_num 1))))
+                  (complex_inv z))
+                  (complex_div
+                   (vector_sub
+                    (complex_mul (complex_inv z)
+                    (vector_sub z (Cx (real_of_num 1))))
+                   (complex_mul (clog z) (Cx (real_of_num 1))))
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2)) =
+                  complex_div (clog z)
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2) [199]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RE_SUB; RE_CX; REAL_SUB_LT]),8,10,170,181,186,185,184,198;
+                  (((Im (vector_sub z (Cx (real_of_num 1))) =
+                     (real_of_num 0)
+                     ==> real_lt (real_of_num 0)
+                         (Re (vector_sub z (Cx (real_of_num 1))))) /\
+                    (Im z = (real_of_num 0)
+                     ==> real_lt (real_of_num 0) (Re z))) /\
+                   ~(vector_sub z (Cx (real_of_num 1)) =
+                     Cx (real_of_num 0))) /\
+                  vector_sub
+                  (vector_sub
+                   (complex_mul
+                    (vector_sub (Cx (real_of_num 1))
+                    (Cx (real_of_num 0)))
+                   (complex_inv (vector_sub z (Cx (real_of_num 1)))))
+                  (complex_mul (Cx (real_of_num 1)) (complex_inv z)))
+                  (complex_div
+                   (vector_sub
+                    (complex_mul
+                     (complex_mul (Cx (real_of_num 1)) (complex_inv z))
+                    (vector_sub z (Cx (real_of_num 1))))
+                   (complex_mul (clog z)
+                   (vector_sub (Cx (real_of_num 1))
+                   (Cx (real_of_num 0)))))
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2)) =
+                  complex_div (clog z)
+                  (complex_pow (vector_sub z (Cx (real_of_num 1))) 2) [200]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [COMPLEX_SUB_RZERO; COMPLEX_MUL_LID]),8,10,170,181,186,185,184,199;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),8,10,170,181,186,185,184,200;
+                real_le (Re z) (real_of_num 2)
+                ==> real_le (real_of_num n) (Re z)
+                ==> Im z = (real_of_num 0)
+                ==> ((\z.
+                          vector_sub
+                          (vector_sub
+                           (clog (vector_sub z (Cx (real_of_num 1))))
+                          (clog z))
+                          (complex_div (clog z)
+                          (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                     complex_div (clog z)
+                     (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                     2))
+                    (at z) [201]
+                proof
+                  assume real_le (Re z) (real_of_num 2) [202];
+                  assume real_le (real_of_num n) (Re z) [203];
+                  assume Im z = (real_of_num 0) [204];
+                  real_le (Re z) (real_of_num 2)
+                  ==> real_le (real_of_num n) (Re z)
+                  ==> Im z = (real_of_num 0)
+                  ==> real_le (real_of_num 3) (real_of_num n)
+                  ==> real_le (real_of_num 2) (real_of_num n)
+                  ==> ((\z.
+                            vector_sub
+                            (vector_sub
+                             (clog (vector_sub z (Cx (real_of_num 1))))
+                            (clog z))
+                            (complex_div (clog z)
+                            (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                       complex_div (clog z)
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2))
+                      (at z) [205]
+                  proof
+                    assume real_le (Re z) (real_of_num 2) [206];
+                    assume real_le (real_of_num n) (Re z) [207];
+                    assume Im z = (real_of_num 0) [208];
+                    assume real_le (real_of_num 3) (real_of_num n) [209];
+                    assume real_le (real_of_num 2) (real_of_num n) [210];
+                  qed
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),8,10,210,209,208,207,206;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM REAL_OF_NUM_LE])),8,10,170,181,204,203,202,205;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (STRIP_TAC),8,10,170,181,183,201;
+              !x.
+                  Im x = (real_of_num 0) /\
+                  (real_le (real_of_num 2) (Re x) /\
+                   real_le (Re x) (real_of_num n) \/
+                   real_le (real_of_num n) (Re x) /\
+                   real_le (Re x) (real_of_num 2))
+                  ==> ((\z.
+                            vector_sub
+                            (vector_sub
+                             (clog (vector_sub z (Cx (real_of_num 1))))
+                            (clog z))
+                            (complex_div (clog z)
+                            (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                       complex_div (clog x)
+                       (complex_pow (vector_sub x (Cx (real_of_num 1)))
+                       2))
+                      (at x) [211]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:complex")),8,10,170,181,182;
+              !x.
+                  x IN
+                  closed_segment
+                  [Cx (real_of_num 2),Cx (real_of_num n)]
+                  ==> ((\z.
+                            vector_sub
+                            (vector_sub
+                             (clog (vector_sub z (Cx (real_of_num 1))))
+                            (clog z))
+                            (complex_div (clog z)
+                            (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                       complex_div (clog x)
+                       (complex_pow (vector_sub x (Cx (real_of_num 1)))
+                       2))
+                      (at x) [212]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_SEGMENT_CX_GEN]),8,10,170,181,211;
+              !y x.
+                  real_le (real_of_num 2) x /\
+                  real_le x y /\
+                  real_le y (real_of_num n)
+                  ==> real_le
+                      (Re
+                      (complex_div (clog (Cx y))
+                      (complex_pow
+                       (vector_sub (Cx y) (Cx (real_of_num 1)))
+                      2)))
+                      (Re
+                      (complex_div (clog (Cx x))
+                      (complex_pow
+                       (vector_sub (Cx x) (Cx (real_of_num 1)))
+                      2))) [213]
+              proof
+                let y x be real;
+                real_le y (real_of_num n)
+                ==> real_le x y
+                ==> real_le (real_of_num 2) x
+                ==> real_le
+                    (Re
+                    (complex_div (clog (Cx y))
+                    (complex_pow
+                     (vector_sub (Cx y) (Cx (real_of_num 1)))
+                    2)))
+                    (Re
+                    (complex_div (clog (Cx x))
+                    (complex_pow
+                     (vector_sub (Cx x) (Cx (real_of_num 1)))
+                    2))) [214]
+                proof
+                  assume real_le y (real_of_num n) [215];
+                  assume real_le x y [216];
+                  assume real_le (real_of_num 2) x [217];
+                  !z.
+                      Im z = (real_of_num 0) /\
+                      (real_le x (Re z) /\ real_le (Re z) y \/
+                       real_le y (Re z) /\ real_le (Re z) x)
+                      ==> ((\z.
+                                complex_div (clog z)
+                                (complex_pow
+                                 (vector_sub z (Cx (real_of_num 1)))
+                                2)) has_complex_derivative
+                           vector_sub
+                           (complex_inv
+                           (complex_mul z
+                           (complex_pow
+                            (vector_sub z (Cx (real_of_num 1)))
+                           2)))
+                           (complex_mul (Cx (real_of_num 2))
+                           (complex_div (clog z)
+                           (complex_pow
+                            (vector_sub z (Cx (real_of_num 1)))
+                           3))))
+                          (at z) [218]
+                  proof
+                    let z be real^2;
+                    real_le (Re z) y
+                    ==> real_le x (Re z)
+                    ==> Im z = (real_of_num 0)
+                    ==> ((\z.
+                              complex_div (clog z)
+                              (complex_pow
+                               (vector_sub z (Cx (real_of_num 1)))
+                              2)) has_complex_derivative
+                         vector_sub
+                         (complex_inv
+                         (complex_mul z
+                         (complex_pow
+                          (vector_sub z (Cx (real_of_num 1)))
+                         2)))
+                         (complex_mul (Cx (real_of_num 2))
+                         (complex_div (clog z)
+                         (complex_pow
+                          (vector_sub z (Cx (real_of_num 1)))
+                         3))))
+                        (at z) [219]
+                    proof
+                      assume real_le (Re z) y [220];
+                      assume real_le x (Re z) [221];
+                      assume Im z = (real_of_num 0) [222];
+                      Im z = (real_of_num 0)
+                      ==> real_lt (real_of_num 0) (Re z) [223]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),8,10,170,181,217,216,215,222,221,220;
+                      real_le (Re (Cx (real_of_num 0))) y
+                      ==> real_le x (Re (Cx (real_of_num 0)))
+                      ==> Im (Cx (real_of_num 0)) = (real_of_num 0)
+                      ==> F [224]
+                      proof
+                        assume real_le (Re (Cx (real_of_num 0))) y [225];
+                        assume real_le x (Re (Cx (real_of_num 0))) [226];
+                        assume Im (Cx (real_of_num 0)) =
+                               (real_of_num 0) [227];
+                        ~(n = 0)
+                        ==> s SUBSET 1..n
+                        ==> 2 <= n
+                        ==> 3 <= n
+                        ==> real_le (real_of_num 2) x
+                        ==> real_le x y
+                        ==> real_le y (real_of_num n)
+                        ==> real_le x (real_of_num 0)
+                        ==> ~real_le (real_of_num 0) y [228]
+                          from REAL_ARITH_TAC;
+                        ~(n = 0)
+                        ==> s SUBSET 1..n
+                        ==> 2 <= n
+                        ==> 3 <= n
+                        ==> real_le (real_of_num 2) x
+                        ==> real_le x y
+                        ==> real_le y (real_of_num n)
+                        ==> Im (Cx (real_of_num 0)) = (real_of_num 0)
+                        ==> real_le x (Re (Cx (real_of_num 0)))
+                        ==> real_le (Re (Cx (real_of_num 0))) y
+                        ==> F [229]
+                          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RE_CX; IM_CX]),228;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),8,10,170,181,217,216,215,227,226,225,229;
+                      ~(z = Cx (real_of_num 0)) [230]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),8,10,170,181,217,216,215,222,221,220,224;
+                      real_le (Re (Cx (real_of_num 1))) y
+                      ==> real_le x (Re (Cx (real_of_num 1)))
+                      ==> Im (Cx (real_of_num 1)) = (real_of_num 0)
+                      ==> F [231]
+                      proof
+                        assume real_le (Re (Cx (real_of_num 1))) y [232];
+                        assume real_le x (Re (Cx (real_of_num 1))) [233];
+                        assume Im (Cx (real_of_num 1)) =
+                               (real_of_num 0) [234];
+                        ~(n = 0)
+                        ==> s SUBSET 1..n
+                        ==> 2 <= n
+                        ==> 3 <= n
+                        ==> real_le (real_of_num 2) x
+                        ==> real_le x y
+                        ==> real_le y (real_of_num n)
+                        ==> real_le x (real_of_num 1)
+                        ==> ~real_le (real_of_num 1) y [235]
+                          from REAL_ARITH_TAC;
+                        ~(n = 0)
+                        ==> s SUBSET 1..n
+                        ==> 2 <= n
+                        ==> 3 <= n
+                        ==> real_le (real_of_num 2) x
+                        ==> real_le x y
+                        ==> real_le y (real_of_num n)
+                        ==> Im (Cx (real_of_num 1)) = (real_of_num 0)
+                        ==> real_le x (Re (Cx (real_of_num 1)))
+                        ==> real_le (Re (Cx (real_of_num 1))) y
+                        ==> F [236]
+                          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RE_CX; IM_CX]),235;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),8,10,170,181,217,216,215,234,233,232,236;
+                      ~(z = Cx (real_of_num 1)) [237]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),8,10,170,181,217,216,215,222,221,220,231;
+                      ~(z = Cx (real_of_num 0)) /\
+                      ~(z = Cx (real_of_num 1)) [238]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,10,170,181,217,216,215,222,221,220,230,237;
+                      ~(z = Cx (real_of_num 0)) /\
+                      ~(z = Cx (real_of_num 1))
+                      ==> ~(complex_pow
+                            (vector_sub z (Cx (real_of_num 1)))
+                            2 =
+                            Cx (real_of_num 0)) /\
+                          complex_div
+                          (vector_sub
+                           (complex_mul
+                            (complex_mul (Cx (real_of_num 1))
+                            (complex_inv z))
+                           (complex_pow
+                            (vector_sub z (Cx (real_of_num 1)))
+                           2))
+                          (complex_mul (clog z)
+                          (complex_mul (Cx (real_of_num 2))
+                          (complex_mul
+                           (complex_pow
+                            (vector_sub z (Cx (real_of_num 1)))
+                           1)
+                          (vector_sub (Cx (real_of_num 1))
+                          (Cx (real_of_num 0)))))))
+                          (complex_pow
+                           (complex_pow
+                            (vector_sub z (Cx (real_of_num 1)))
+                           2)
+                          2) =
+                          vector_sub
+                          (complex_inv
+                          (complex_mul z
+                          (complex_pow
+                           (vector_sub z (Cx (real_of_num 1)))
+                          2)))
+                          (complex_mul (Cx (real_of_num 2))
+                          (complex_div (clog z)
+                          (complex_pow
+                           (vector_sub z (Cx (real_of_num 1)))
+                          3))) [239]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC COMPLEX_FIELD),8,10,170,181,217,216,215,222,221,220;
+                      ~(complex_pow (vector_sub z (Cx (real_of_num 1)))
+                        2 =
+                        Cx (real_of_num 0)) /\
+                      complex_div
+                      (vector_sub
+                       (complex_mul
+                        (complex_mul (Cx (real_of_num 1))
+                        (complex_inv z))
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2))
+                      (complex_mul (clog z)
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       1)
+                      (vector_sub (Cx (real_of_num 1))
+                      (Cx (real_of_num 0)))))))
+                      (complex_pow
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2)
+                      2) =
+                      vector_sub
+                      (complex_inv
+                      (complex_mul z
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      2)))
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_div (clog z)
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      3))) [240]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(z = Cx(&0)) /\\ ~(z = Cx(&1))") MP_TAC),8,10,170,181,217,216,215,222,221,220,238,239;
+                      ~(complex_pow (vector_sub z (Cx (real_of_num 1)))
+                        2 =
+                        Cx (real_of_num 0)) /\
+                      complex_div
+                      (vector_sub
+                       (complex_mul
+                        (complex_mul (Cx (real_of_num 1))
+                        (complex_inv z))
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2))
+                      (complex_mul (clog z)
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       (2 - 1))
+                      (vector_sub (Cx (real_of_num 1))
+                      (Cx (real_of_num 0)))))))
+                      (complex_pow
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2)
+                      2) =
+                      vector_sub
+                      (complex_inv
+                      (complex_mul z
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      2)))
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_div (clog z)
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      3))) [241]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),8,10,170,181,217,216,215,222,221,220,240;
+                      (Im z = (real_of_num 0)
+                       ==> real_lt (real_of_num 0) (Re z)) /\
+                      ~(complex_pow (vector_sub z (Cx (real_of_num 1)))
+                        2 =
+                        Cx (real_of_num 0)) /\
+                      complex_div
+                      (vector_sub
+                       (complex_mul
+                        (complex_mul (Cx (real_of_num 1))
+                        (complex_inv z))
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2))
+                      (complex_mul (clog z)
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       (2 - 1))
+                      (vector_sub (Cx (real_of_num 1))
+                      (Cx (real_of_num 0)))))))
+                      (complex_pow
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2)
+                      2) =
+                      vector_sub
+                      (complex_inv
+                      (complex_mul z
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      2)))
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_div (clog z)
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      3))) [242]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,10,170,181,217,216,215,222,221,220,223,241;
+                      ((Im z = (real_of_num 0)
+                        ==> real_lt (real_of_num 0) (Re z)) /\
+                       ~(complex_pow
+                         (vector_sub z (Cx (real_of_num 1)))
+                         2 =
+                         Cx (real_of_num 0))) /\
+                      complex_div
+                      (vector_sub
+                       (complex_mul
+                        (complex_mul (Cx (real_of_num 1))
+                        (complex_inv z))
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2))
+                      (complex_mul (clog z)
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       (2 - 1))
+                      (vector_sub (Cx (real_of_num 1))
+                      (Cx (real_of_num 0)))))))
+                      (complex_pow
+                       (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                       2)
+                      2) =
+                      vector_sub
+                      (complex_inv
+                      (complex_mul z
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      2)))
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_div (clog z)
+                      (complex_pow (vector_sub z (Cx (real_of_num 1)))
+                      3))) [243]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM CONJ_ASSOC]),8,10,170,181,217,216,215,222,221,220,242;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),8,10,170,181,217,216,215,222,221,220,243;
+                    real_le (Re z) x
+                    ==> real_le y (Re z)
+                    ==> real_lt y x
+                    ==> Im z = (real_of_num 0)
+                    ==> ((\z.
+                              complex_div (clog z)
+                              (complex_pow
+                               (vector_sub z (Cx (real_of_num 1)))
+                              2)) has_complex_derivative
+                         vector_sub
+                         (complex_inv
+                         (complex_mul z
+                         (complex_pow
+                          (vector_sub z (Cx (real_of_num 1)))
+                         2)))
+                         (complex_mul (Cx (real_of_num 2))
+                         (complex_div (clog z)
+                         (complex_pow
+                          (vector_sub z (Cx (real_of_num 1)))
+                         3))))
+                        (at z) [244]
+                    proof
+                      assume real_le (Re z) x [245];
+                      assume real_le y (Re z) [246];
+                      assume real_lt y x [247];
+                      assume Im z = (real_of_num 0) [248];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),8,10,170,181,217,216,215,248,247,246,245;
+                    Im z = (real_of_num 0) /\
+                    (real_le x (Re z) /\ real_le (Re z) y \/
+                     real_lt y x /\
+                     real_le y (Re z) /\
+                     real_le (Re z) x)
+                    ==> ((\z.
+                              complex_div (clog z)
+                              (complex_pow
+                               (vector_sub z (Cx (real_of_num 1)))
+                              2)) has_complex_derivative
+                         vector_sub
+                         (complex_inv
+                         (complex_mul z
+                         (complex_pow
+                          (vector_sub z (Cx (real_of_num 1)))
+                         2)))
+                         (complex_mul (Cx (real_of_num 2))
+                         (complex_div (clog z)
+                         (complex_pow
+                          (vector_sub z (Cx (real_of_num 1)))
+                         3))))
+                        (at z) [249]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (STRIP_TAC),8,10,170,181,217,216,215,219,244;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_ARITH
+     (parse_term
+        "a <= x /\\ x <= b \\/ b <= x /\\ x <= a <=>\n                         a <= x /\\ x <= b \\/ b < a /\\ b <= x /\\ x <= a")]),8,10,170,181,217,216,215,249;
+                  !u.
+                      Im u = (real_of_num 0) /\
+                      (real_le x (Re u) /\ real_le (Re u) y \/
+                       real_le y (Re u) /\ real_le (Re u) x)
+                      ==> ((\z.
+                                complex_div (clog z)
+                                (complex_pow
+                                 (vector_sub z (Cx (real_of_num 1)))
+                                2)) has_complex_derivative
+                           vector_sub
+                           (complex_inv
+                           (complex_mul u
+                           (complex_pow
+                            (vector_sub u (Cx (real_of_num 1)))
+                           2)))
+                           (complex_mul (Cx (real_of_num 2))
+                           (complex_div (clog u)
+                           (complex_pow
+                            (vector_sub u (Cx (real_of_num 1)))
+                           3))))
+                          (at u) [250]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:complex")),8,10,170,181,217,216,215,218;
+                  !u.
+                      u IN closed_segment [Cx x,Cx y]
+                      ==> ((\z.
+                                complex_div (clog z)
+                                (complex_pow
+                                 (vector_sub z (Cx (real_of_num 1)))
+                                2)) has_complex_derivative
+                           vector_sub
+                           (complex_inv
+                           (complex_mul u
+                           (complex_pow
+                            (vector_sub u (Cx (real_of_num 1)))
+                           2)))
+                           (complex_mul (Cx (real_of_num 2))
+                           (complex_div (clog u)
+                           (complex_pow
+                            (vector_sub u (Cx (real_of_num 1)))
+                           3))))
+                          (at u) [251]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_SEGMENT_CX_GEN]),8,10,170,181,217,216,215,250;
+                  !w.
+                      w IN closed_segment [Cx x,Cx y]
+                      ==> real_le
+                          (Re
+                          (complex_mul
+                           (vector_sub
+                            (complex_inv
+                            (complex_mul w
+                            (complex_pow
+                             (vector_sub w (Cx (real_of_num 1)))
+                            2)))
+                           (complex_mul (Cx (real_of_num 2))
+                           (complex_div (clog w)
+                           (complex_pow
+                            (vector_sub w (Cx (real_of_num 1)))
+                           3))))
+                          (vector_sub (Cx y) (Cx x))))
+                          (real_of_num 0) [252]
+                  proof
+                    let w be real^2;
+                    assume (w IN closed_segment [Cx x,Cx y]) [253];
+                    real w [254]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_SEGMENT; REAL_CX]),8,10,170,181,217,216,215,253;
+                    real w
+                    ==> real_le
+                        (Re
+                        (complex_inv
+                        (complex_mul w
+                        (complex_pow
+                         (vector_sub w (Cx (real_of_num 1)))
+                        2))))
+                        (Re
+                        (complex_mul (Cx (real_of_num 2))
+                        (complex_div (clog w)
+                        (complex_pow
+                         (vector_sub w (Cx (real_of_num 1)))
+                        3)))) [255]
+                    proof
+                      assume real w [256];
+                      Cx (Re w) IN closed_segment [Cx x,Cx y]
+                      ==> real_le
+                          (Re
+                          (complex_inv
+                          (complex_mul (Cx (Re w))
+                          (complex_pow
+                           (vector_sub (Cx (Re w))
+                           (Cx (real_of_num 1)))
+                          2))))
+                          (Re
+                          (complex_mul (Cx (real_of_num 2))
+                          (complex_div (clog (Cx (Re w)))
+                          (complex_pow
+                           (vector_sub (Cx (Re w))
+                           (Cx (real_of_num 1)))
+                          3)))) [257]
+                      proof
+                        assume (Cx (Re w) IN closed_segment [Cx x,Cx y]) [258];
+                        !u.
+                            Re w = u
+                            ==> Cx u IN closed_segment [Cx x,Cx y]
+                            ==> real_le
+                                (Re
+                                (complex_inv
+                                (complex_mul (Cx u)
+                                (complex_pow
+                                 (vector_sub (Cx u)
+                                 (Cx (real_of_num 1)))
+                                2))))
+                                (Re
+                                (complex_mul (Cx (real_of_num 2))
+                                (complex_div (clog (Cx u))
+                                (complex_pow
+                                 (vector_sub (Cx u)
+                                 (Cx (real_of_num 1)))
+                                3)))) [259]
+                        proof
+                          let u be real;
+                          assume Re w = u [260];
+                          assume (Cx u IN closed_segment [Cx x,Cx y]) [261];
+                          real_le u y
+                          ==> real_le x u
+                          ==> real_le
+                              (Re
+                              (complex_inv
+                              (complex_mul (Cx u)
+                              (complex_pow
+                               (vector_sub (Cx u) (Cx (real_of_num 1)))
+                              2))))
+                              (Re
+                              (complex_mul (Cx (real_of_num 2))
+                              (complex_div (clog (Cx u))
+                              (complex_pow
+                               (vector_sub (Cx u) (Cx (real_of_num 1)))
+                              3)))) [262]
+                          proof
+                            assume real_le u y [263];
+                            assume real_le x u [264];
+                            real_lt (real_of_num 0) u /\
+                            real_lt (real_of_num 1) u /\
+                            real_le (real_of_num 2) u [265]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),8,10,170,181,217,216,215,260,264,263;
+                            real_le (real_of_num 2) u
+                            ==> real_lt (real_of_num 1) u
+                            ==> real_lt (real_of_num 0) u
+                            ==> real_le
+                                (Re
+                                (complex_inv
+                                (complex_mul (Cx u)
+                                (complex_pow
+                                 (vector_sub (Cx u)
+                                 (Cx (real_of_num 1)))
+                                2))))
+                                (Re
+                                (complex_mul (Cx (real_of_num 2))
+                                (complex_div (clog (Cx u))
+                                (complex_pow
+                                 (vector_sub (Cx u)
+                                 (Cx (real_of_num 1)))
+                                3)))) [266]
+                            proof
+                              assume real_le (real_of_num 2) u [267];
+                              assume real_lt (real_of_num 1) u [268];
+                              assume real_lt (real_of_num 0) u [269];
+                              real_le (real_sub u (real_of_num 1))
+                              (real_mul (real_of_num 1) u) [270]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),8,10,170,181,217,216,215,260,264,263,269,268,267;
+                              real_lt (real_of_num 0) (real_of_num 2) /\
+                              real_le (real_of_num 2) u [271]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),8,10,170,181,217,216,215,260,264,263,269,268,267;
+                              real_le (log (real_of_num 2)) (log u) [272]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LOG_MONO_LE_IMP),8,10,170,181,217,216,215,260,264,263,269,268,267,271;
+                              real_le
+                              (real_div (real_of_num 1)
+                              (real_of_num 2))
+                              (log (real_of_num 2)) /\
+                              real_le (log (real_of_num 2)) (log u) [273]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LOG_2_BOUNDS]),8,10,170,181,217,216,215,260,264,263,269,268,267,272;
+                              ?y.
+                                  real_le
+                                  (real_div (real_of_num 1)
+                                  (real_of_num 2))
+                                  y /\
+                                  real_le y (log u) [274]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "log(&2)")),8,10,170,181,217,216,215,260,264,263,269,268,267,273;
+                              real_le
+                              (real_div (real_of_num 1)
+                              (real_of_num 2))
+                              (log u) [275]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,10,170,181,217,216,215,260,264,263,269,268,267,274;
+                              real_le (real_sub u (real_of_num 1))
+                              (real_mul (real_of_num 1) u) /\
+                              real_le
+                              (real_div (real_of_num 1)
+                              (real_of_num 2))
+                              (log u) [276]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,10,170,181,217,216,215,260,264,263,269,268,267,270,275;
+                              real_le
+                              (real_mul (real_sub u (real_of_num 1))
+                              (real_inv u))
+                              (real_of_num 1) /\
+                              real_le
+                              (real_div (real_of_num 1)
+                              (real_of_num 2))
+                              (log u) [277]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM real_div; REAL_LE_LDIV_EQ]),8,10,170,181,217,216,215,260,264,263,269,268,267,276;
+                              real_le
+                              (real_mul (real_inv u)
+                              (real_sub u (real_of_num 1)))
+                              (real_mul (real_of_num 2) (log u)) [278]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "a * b <= &1 /\\ &1 / &2 <= c ==> b * a <= &2 * c"))),8,10,170,181,217,216,215,260,264,263,269,268,267,277;
+                              real_le (real_inv u)
+                              (real_mul
+                               (real_mul (real_of_num 2) (log u))
+                              (real_inv (real_sub u (real_of_num 1)))) [279]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM real_div; REAL_LE_RDIV_EQ; REAL_SUB_LT]),8,10,170,181,217,216,215,260,264,263,269,268,267,278;
+                              real_le
+                              (real_mul
+                               (real_mul (real_inv u)
+                               (real_inv (real_sub u (real_of_num 1))))
+                              (real_inv (real_sub u (real_of_num 1))))
+                              (real_mul
+                               (real_mul
+                                (real_mul
+                                 (real_mul (real_of_num 2) (log u))
+                                (real_inv (real_sub u (real_of_num 1))))
+                               (real_inv (real_sub u (real_of_num 1))))
+                              (real_inv (real_sub u (real_of_num 1)))) [280]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LE_RMUL_EQ; REAL_LT_INV_EQ; REAL_SUB_LT]),8,10,170,181,217,216,215,260,264,263,269,268,267,279;
+                              real_le
+                              (real_inv
+                              (real_mul u
+                              (real_pow (real_sub u (real_of_num 1)) 2)))
+                              (real_mul (real_of_num 2)
+                              (real_div (log u)
+                              (real_pow (real_sub u (real_of_num 1)) 3))) [281]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_POW_2;
+  real_div;
+  REAL_INV_MUL;
+  REAL_MUL_ASSOC;
+  REAL_RING (parse_term "(x:real) pow 3 = x * x pow 2")]),8,10,170,181,217,216,215,260,264,263,269,268,267,280;
+                            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [GSYM CX_LOG;
+  GSYM CX_SUB;
+  GSYM CX_POW;
+  GSYM CX_DIV;
+  GSYM CX_MUL;
+  GSYM CX_INV;
+  RE_CX]),8,10,170,181,217,216,215,260,264,263,269,268,267,281;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&0 < u /\\ &1 < u /\\ &2 <= u") STRIP_ASSUME_TAC),8,10,170,181,217,216,215,260,264,263,265,266;
+                          real_le x u /\ real_le u y
+                          ==> real_le
+                              (Re
+                              (complex_inv
+                              (complex_mul (Cx u)
+                              (complex_pow
+                               (vector_sub (Cx u) (Cx (real_of_num 1)))
+                              2))))
+                              (Re
+                              (complex_mul (Cx (real_of_num 2))
+                              (complex_div (clog (Cx u))
+                              (complex_pow
+                               (vector_sub (Cx u) (Cx (real_of_num 1)))
+                              3)))) [282]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),8,10,170,181,217,216,215,260,262;
+                          real_le x u /\ real_le u y \/
+                          real_le y u /\ real_le u x
+                          ==> real_le
+                              (Re
+                              (complex_inv
+                              (complex_mul (Cx u)
+                              (complex_pow
+                               (vector_sub (Cx u) (Cx (real_of_num 1)))
+                              2))))
+                              (Re
+                              (complex_mul (Cx (real_of_num 2))
+                              (complex_div (clog (Cx u))
+                              (complex_pow
+                               (vector_sub (Cx u) (Cx (real_of_num 1)))
+                              3)))) [283]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_ARITH
+     (parse_term
+        "x <= y\n      ==> (x <= u /\\ u <= y \\/ y <= u /\\ u <= x <=> x <= u /\\ u <= y)")]),8,10,170,181,217,216,215,260,282;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [IN_SEGMENT_CX]))),8,10,170,181,217,216,215,261,260,283;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "u = Re w")),8,10,170,181,217,216,215,258,259;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) ((o) SUBST_ALL_TAC SYM) (GEN_REWRITE_RULE I [REAL]))),8,10,170,181,217,216,215,253,256,257;
+                    real_le
+                    (Re
+                    (complex_inv
+                    (complex_mul w
+                    (complex_pow (vector_sub w (Cx (real_of_num 1))) 2))))
+                    (Re
+                    (complex_mul (Cx (real_of_num 2))
+                    (complex_div (clog w)
+                    (complex_pow (vector_sub w (Cx (real_of_num 1))) 3)))) [284]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "real w") ASSUME_TAC),8,10,170,181,217,216,215,253,254,255;
+                    real_le (real_of_num 0)
+                    (real_neg
+                    (Re
+                    (vector_sub
+                     (complex_inv
+                     (complex_mul w
+                     (complex_pow (vector_sub w (Cx (real_of_num 1)))
+                     2)))
+                    (complex_mul (Cx (real_of_num 2))
+                    (complex_div (clog w)
+                    (complex_pow (vector_sub w (Cx (real_of_num 1))) 3)))))) [285]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [RE_SUB; REAL_NEG_SUB; REAL_SUB_LE]),8,10,170,181,217,216,215,253,284;
+                    real_le (real_of_num 0)
+                    (real_neg
+                    (Re
+                    (vector_sub
+                     (complex_inv
+                     (complex_mul w
+                     (complex_pow (vector_sub w (Cx (real_of_num 1)))
+                     2)))
+                    (complex_mul (Cx (real_of_num 2))
+                    (complex_div (clog w)
+                    (complex_pow (vector_sub w (Cx (real_of_num 1))) 3)))))) /\
+                    real_le (real_of_num 0) (real_sub y x) [286]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_SUB_LE]),8,10,170,181,217,216,215,253,285;
+                    real_le (real_of_num 0)
+                    (real_mul
+                     (real_neg
+                     (Re
+                     (vector_sub
+                      (complex_inv
+                      (complex_mul w
+                      (complex_pow (vector_sub w (Cx (real_of_num 1)))
+                      2)))
+                     (complex_mul (Cx (real_of_num 2))
+                     (complex_div (clog w)
+                     (complex_pow (vector_sub w (Cx (real_of_num 1)))
+                     3))))))
+                    (real_sub y x)) [287]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),8,10,170,181,217,216,215,253,286;
+                    real_le
+                    (real_mul
+                     (Re
+                     (vector_sub
+                      (complex_inv
+                      (complex_mul w
+                      (complex_pow (vector_sub w (Cx (real_of_num 1)))
+                      2)))
+                     (complex_mul (Cx (real_of_num 2))
+                     (complex_div (clog w)
+                     (complex_pow (vector_sub w (Cx (real_of_num 1)))
+                     3)))))
+                    (real_sub y x))
+                    (real_of_num 0) [288]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_ARITH (parse_term "a * (y - x) <= &0 <=> &0 <= --a * (y - x)")]),8,10,170,181,217,216,215,253,287;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM CX_SUB; RE_MUL_CX]),8,10,170,181,217,216,215,253,288;
+                  (?u.
+                       u IN closed_segment [Cx x,Cx y] /\
+                       real_sub
+                       (Re
+                       (complex_div (clog (Cx y))
+                       (complex_pow
+                        (vector_sub (Cx y) (Cx (real_of_num 1)))
+                       2)))
+                       (Re
+                       (complex_div (clog (Cx x))
+                       (complex_pow
+                        (vector_sub (Cx x) (Cx (real_of_num 1)))
+                       2))) =
+                       Re
+                       (complex_mul
+                        (vector_sub
+                         (complex_inv
+                         (complex_mul u
+                         (complex_pow
+                          (vector_sub u (Cx (real_of_num 1)))
+                         2)))
+                        (complex_mul (Cx (real_of_num 2))
+                        (complex_div (clog u)
+                        (complex_pow
+                         (vector_sub u (Cx (real_of_num 1)))
+                        3))))
+                       (vector_sub (Cx y) (Cx x))))
+                  ==> real_le
+                      (real_sub
+                       (Re
+                       (complex_div (clog (Cx y))
+                       (complex_pow
+                        (vector_sub (Cx y) (Cx (real_of_num 1)))
+                       2)))
+                      (Re
+                      (complex_div (clog (Cx x))
+                      (complex_pow
+                       (vector_sub (Cx x) (Cx (real_of_num 1)))
+                      2))))
+                      (real_of_num 0) [289]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "w:complex")
+     (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC))),8,10,170,181,217,216,215,252;
+                  (?u.
+                       u IN closed_segment [Cx x,Cx y] /\
+                       real_sub
+                       (Re
+                       (complex_div (clog (Cx y))
+                       (complex_pow
+                        (vector_sub (Cx y) (Cx (real_of_num 1)))
+                       2)))
+                       (Re
+                       (complex_div (clog (Cx x))
+                       (complex_pow
+                        (vector_sub (Cx x) (Cx (real_of_num 1)))
+                       2))) =
+                       Re
+                       (complex_mul
+                        (vector_sub
+                         (complex_inv
+                         (complex_mul u
+                         (complex_pow
+                          (vector_sub u (Cx (real_of_num 1)))
+                         2)))
+                        (complex_mul (Cx (real_of_num 2))
+                        (complex_div (clog u)
+                        (complex_pow
+                         (vector_sub u (Cx (real_of_num 1)))
+                        3))))
+                       (vector_sub (Cx y) (Cx x))))
+                  ==> real_le
+                      (Re
+                      (complex_div (clog (Cx y))
+                      (complex_pow
+                       (vector_sub (Cx y) (Cx (real_of_num 1)))
+                      2)))
+                      (Re
+                      (complex_div (clog (Cx x))
+                      (complex_pow
+                       (vector_sub (Cx x) (Cx (real_of_num 1)))
+                      2))) [290]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC RAND_CONV [REAL_ARITH (parse_term "x <= y <=> x - y <= &0")]),8,10,170,181,217,216,215,289;
+                  ((!u.
+                        u IN closed_segment [Cx x,Cx y]
+                        ==> ((\z.
+                                  complex_div (clog z)
+                                  (complex_pow
+                                   (vector_sub z (Cx (real_of_num 1)))
+                                  2)) has_complex_derivative
+                             vector_sub
+                             (complex_inv
+                             (complex_mul u
+                             (complex_pow
+                              (vector_sub u (Cx (real_of_num 1)))
+                             2)))
+                             (complex_mul (Cx (real_of_num 2))
+                             (complex_div (clog u)
+                             (complex_pow
+                              (vector_sub u (Cx (real_of_num 1)))
+                             3))))
+                            (at u))
+                   ==> (?u.
+                            u IN closed_segment [Cx x,Cx y] /\
+                            real_sub
+                            (Re
+                            (complex_div (clog (Cx y))
+                            (complex_pow
+                             (vector_sub (Cx y) (Cx (real_of_num 1)))
+                            2)))
+                            (Re
+                            (complex_div (clog (Cx x))
+                            (complex_pow
+                             (vector_sub (Cx x) (Cx (real_of_num 1)))
+                            2))) =
+                            Re
+                            (complex_mul
+                             (vector_sub
+                              (complex_inv
+                              (complex_mul u
+                              (complex_pow
+                               (vector_sub u (Cx (real_of_num 1)))
+                              2)))
+                             (complex_mul (Cx (real_of_num 2))
+                             (complex_div (clog u)
+                             (complex_pow
+                              (vector_sub u (Cx (real_of_num 1)))
+                             3))))
+                            (vector_sub (Cx y) (Cx x)))))
+                  ==> real_le
+                      (Re
+                      (complex_div (clog (Cx y))
+                      (complex_pow
+                       (vector_sub (Cx y) (Cx (real_of_num 1)))
+                      2)))
+                      (Re
+                      (complex_div (clog (Cx x))
+                      (complex_pow
+                       (vector_sub (Cx x) (Cx (real_of_num 1)))
+                      2))) [291]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),8,10,170,181,217,216,215,251,290;
+                  ((!u.
+                        u IN closed_segment [Cx x,Cx y]
+                        ==> ((\z.
+                                  complex_div (clog z)
+                                  (complex_pow
+                                   (vector_sub z (Cx (real_of_num 1)))
+                                  2)) has_complex_derivative
+                             (\z.
+                                  vector_sub
+                                  (complex_inv
+                                  (complex_mul z
+                                  (complex_pow
+                                   (vector_sub z (Cx (real_of_num 1)))
+                                  2)))
+                                  (complex_mul (Cx (real_of_num 2))
+                                  (complex_div (clog z)
+                                  (complex_pow
+                                   (vector_sub z (Cx (real_of_num 1)))
+                                  3))))
+                             u)
+                            (at u))
+                   ==> (?u.
+                            u IN closed_segment [Cx x,Cx y] /\
+                            real_sub
+                            (Re
+                            ((\z.
+                                  complex_div (clog z)
+                                  (complex_pow
+                                   (vector_sub z (Cx (real_of_num 1)))
+                                  2))
+                            (Cx y)))
+                            (Re
+                            ((\z.
+                                  complex_div (clog z)
+                                  (complex_pow
+                                   (vector_sub z (Cx (real_of_num 1)))
+                                  2))
+                            (Cx x))) =
+                            Re
+                            (complex_mul
+                             ((\z.
+                                   vector_sub
+                                   (complex_inv
+                                   (complex_mul z
+                                   (complex_pow
+                                    (vector_sub z (Cx (real_of_num 1)))
+                                   2)))
+                                   (complex_mul (Cx (real_of_num 2))
+                                   (complex_div (clog z)
+                                   (complex_pow
+                                    (vector_sub z (Cx (real_of_num 1)))
+                                   3))))
+                             u)
+                            (vector_sub (Cx y) (Cx x)))))
+                  ==> real_le
+                      (Re
+                      (complex_div (clog (Cx y))
+                      (complex_pow
+                       (vector_sub (Cx y) (Cx (real_of_num 1)))
+                      2)))
+                      (Re
+                      (complex_div (clog (Cx x))
+                      (complex_pow
+                       (vector_sub (Cx x) (Cx (real_of_num 1)))
+                      2))) [292]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),8,10,170,181,217,216,215,291;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "\\z. clog(z) / (z - Cx(&1)) pow 2";
+     parse_term
+       "\\z. inv(z * (z - Cx(&1)) pow 2) -\n                       Cx(&2) * clog(z) / (z - Cx(&1)) pow 3";
+     parse_term "Cx(x)";
+     parse_term "Cx(y)"] COMPLEX_MVT_LINE)),8,10,170,181,217,216,215,292;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),8,10,170,181,214;
+              !x y.
+                  real_le (real_of_num 2) x /\
+                  real_le x y /\
+                  real_le y (real_of_num n)
+                  ==> real_le
+                      (Re
+                      (complex_div (clog (Cx y))
+                      (complex_pow
+                       (vector_sub (Cx y) (Cx (real_of_num 1)))
+                      2)))
+                      (Re
+                      (complex_div (clog (Cx x))
+                      (complex_pow
+                       (vector_sub (Cx x) (Cx (real_of_num 1)))
+                      2))) [293]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:real"; parse_term "y:real"]),8,10,170,181,213;
+              (!x.
+                   x IN
+                   closed_segment
+                   [Cx (real_of_num 2),Cx (real_of_num n)]
+                   ==> ((\z.
+                             vector_sub
+                             (vector_sub
+                              (clog
+                              (vector_sub z (Cx (real_of_num 1))))
+                             (clog z))
+                             (complex_div (clog z)
+                             (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                        complex_div (clog x)
+                        (complex_pow
+                         (vector_sub x (Cx (real_of_num 1)))
+                        2))
+                       (at x)) /\
+              (!x y.
+                   real_le (real_of_num 2) x /\
+                   real_le x y /\
+                   real_le y (real_of_num n)
+                   ==> real_le
+                       (Re
+                       (complex_div (clog (Cx y))
+                       (complex_pow
+                        (vector_sub (Cx y) (Cx (real_of_num 1)))
+                       2)))
+                       (Re
+                       (complex_div (clog (Cx x))
+                       (complex_pow
+                        (vector_sub (Cx x) (Cx (real_of_num 1)))
+                       2)))) [294]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),8,10,170,181,212,293;
+              !i.
+                  3 <= i /\ i <= n
+                  ==> (\k.
+                           Re
+                           (complex_div (clog (Cx (real_of_num k)))
+                           (complex_pow
+                            (vector_sub (Cx (real_of_num k))
+                            (Cx (real_of_num 1)))
+                           2)))
+                      i =
+                      (\m.
+                           real_div (log (real_of_num m))
+                           (real_pow
+                            (real_sub (real_of_num m) (real_of_num 1))
+                           2))
+                      i [295] by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [GSYM CX_SUB;
+  GSYM CX_LOG;
+  GSYM CX_DIV;
+  REAL_SUB_LT;
+  ARITH;
+  RE_CX;
+  REAL_OF_NUM_LT;
+  ARITH_RULE (parse_term "3 <= n ==> 0 < n /\\ 1 < n");
+  GSYM CX_POW])),8,10,170,181;
+              sum (3..n)
+              (\k.
+                   Re
+                   (complex_div (clog (Cx (real_of_num k)))
+                   (complex_pow
+                    (vector_sub (Cx (real_of_num k))
+                    (Cx (real_of_num 1)))
+                   2))) =
+              sum (3..n)
+              (\m.
+                   real_div (log (real_of_num m))
+                   (real_pow (real_sub (real_of_num m) (real_of_num 1))
+                   2)) [296]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_EQ_NUMSEG),8,10,170,181,295;
+              real_le (log (real_sub (real_of_num n) (real_of_num 1)))
+              (log (real_of_num n)) /\
+              real_le (real_of_num 0)
+              (real_div (log (real_of_num n))
+              (real_sub (real_of_num n) (real_of_num 1))) [297] by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [REAL_LE_DIV;
+  REAL_SUB_LE;
+  LOG_POS;
+  REAL_OF_NUM_LE;
+  REAL_OF_NUM_LT;
+  LOG_MONO_LE_IMP;
+  REAL_ARITH (parse_term "x - &1 <= x");
+  REAL_SUB_LT;
+  LE_0;
+  ARITH_RULE (parse_term "3 <= n ==> 1 <= n /\\ 1 < n")]),8,10,170,181;
+              real_le (log (real_sub (real_of_num n) (real_of_num 1)))
+              (log (real_of_num n)) /\
+              real_le
+              (real_neg
+              (real_div (log (real_of_num n))
+              (real_sub (real_of_num n) (real_of_num 1))))
+              (real_sub (real_of_num 2) (real_of_num 2)) [298]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_SUB_REFL; REAL_ARITH (parse_term "--x <= &0 <=> &0 <= x")]),8,10,170,181,297;
+              real_le
+              (real_sub
+               (real_sub
+                (log (real_sub (real_of_num n) (real_of_num 1)))
+               (log (real_of_num n)))
+              (real_div (log (real_of_num n))
+              (real_sub (real_of_num n) (real_of_num 1))))
+              (real_sub (real_of_num 2) (real_of_num 2)) [299]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "a <= b /\\ --c <= e ==> a - b - c <= e"))),8,10,170,181,298;
+              real_le
+              (real_sub
+               (real_sub
+                (log (real_sub (real_of_num n) (real_of_num 1)))
+               (log (real_of_num n)))
+              (real_div (log (real_of_num n))
+              (real_sub (real_of_num n) (real_of_num 1))))
+              (real_sub (real_of_num 2) (real_of_num 2)) /\
+              real_le (log (real_of_num 2)) (real_of_num 1) [300]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [LOG_2_BOUNDS]),8,10,170,181,299;
+              real_le
+              (real_add
+               (real_sub
+                (real_sub
+                 (log (real_sub (real_of_num n) (real_of_num 1)))
+                (log (real_of_num n)))
+               (real_div (log (real_of_num n))
+               (real_sub (real_of_num n) (real_of_num 1))))
+              (real_mul (real_of_num 2) (log (real_of_num 2))))
+              (real_of_num 2) [301]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "a <= e - &2 /\\ x <= &1 ==> a + &2 * x <= e"))),8,10,170,181,300;
+              real_le
+              (real_sub
+               (real_sub
+                (real_sub
+                 (log (real_sub (real_of_num n) (real_of_num 1)))
+                (log (real_of_num n)))
+               (real_div (log (real_of_num n))
+               (real_sub (real_of_num n) (real_of_num 1))))
+              (real_sub
+               (real_sub (log (real_of_num 1)) (log (real_of_num 2)))
+              (real_div (log (real_of_num 2)) (real_of_num 1))))
+              (real_of_num 2) [302]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
+  [LOG_1; REAL_ARITH (parse_term "a - (&0 - x - x / &1) = a + &2 * x")]),8,10,170,181,301;
+              real_le
+              (real_sub
+               (real_sub
+                (real_sub
+                 (log (real_sub (real_of_num n) (real_of_num 1)))
+                (log (real_of_num n)))
+               (real_div (log (real_of_num n))
+               (real_sub (real_of_num n) (real_of_num 1))))
+              (real_sub
+               (real_sub
+                (log (real_sub (real_of_num 2) (real_of_num 1)))
+               (log (real_of_num 2)))
+              (real_div (log (real_of_num 2))
+              (real_sub (real_of_num 2) (real_of_num 1)))))
+              (real_of_num 2) [303]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),8,10,170,181,302;
+              real_le
+              (Re
+              (vector_sub
+               (vector_sub
+                (vector_sub
+                 (clog
+                 (vector_sub (Cx (real_of_num n)) (Cx (real_of_num 1))))
+                (clog (Cx (real_of_num n))))
+               (complex_div (clog (Cx (real_of_num n)))
+               (vector_sub (Cx (real_of_num n)) (Cx (real_of_num 1)))))
+              (vector_sub
+               (vector_sub
+                (clog
+                (vector_sub (Cx (real_of_num 2)) (Cx (real_of_num 1))))
+               (clog (Cx (real_of_num 2))))
+              (complex_div (clog (Cx (real_of_num 2)))
+              (vector_sub (Cx (real_of_num 2)) (Cx (real_of_num 1)))))))
+              (real_of_num 2) [304] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [GSYM CX_SUB;
+  GSYM CX_LOG;
+  GSYM CX_DIV;
+  REAL_SUB_LT;
+  ARITH;
+  RE_CX;
+  REAL_OF_NUM_LT;
+  ARITH_RULE (parse_term "3 <= n ==> 0 < n /\\ 1 < n");
+  GSYM CX_POW]),8,10,170,181,303;
+              sum (3..n)
+              (\k.
+                   Re
+                   (complex_div (clog (Cx (real_of_num k)))
+                   (complex_pow
+                    (vector_sub (Cx (real_of_num k))
+                    (Cx (real_of_num 1)))
+                   2))) =
+              sum (3..n)
+              (\m.
+                   real_div (log (real_of_num m))
+                   (real_pow (real_sub (real_of_num m) (real_of_num 1))
+                   2)) /\
+              real_le
+              (Re
+              (vector_sub
+               (vector_sub
+                (vector_sub
+                 (clog
+                 (vector_sub (Cx (real_of_num n)) (Cx (real_of_num 1))))
+                (clog (Cx (real_of_num n))))
+               (complex_div (clog (Cx (real_of_num n)))
+               (vector_sub (Cx (real_of_num n)) (Cx (real_of_num 1)))))
+              (vector_sub
+               (vector_sub
+                (clog
+                (vector_sub (Cx (real_of_num 2)) (Cx (real_of_num 1))))
+               (clog (Cx (real_of_num 2))))
+              (complex_div (clog (Cx (real_of_num 2)))
+              (vector_sub (Cx (real_of_num 2)) (Cx (real_of_num 1)))))))
+              (real_of_num 2) [305]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),8,10,170,181,296,304;
+              real_le
+              (sum (3..n)
+              (\k.
+                   Re
+                   (complex_div (clog (Cx (real_of_num k)))
+                   (complex_pow
+                    (vector_sub (Cx (real_of_num k))
+                    (Cx (real_of_num 1)))
+                   2))))
+              (Re
+              (vector_sub
+               (vector_sub
+                (vector_sub
+                 (clog
+                 (vector_sub (Cx (real_of_num n)) (Cx (real_of_num 1))))
+                (clog (Cx (real_of_num n))))
+               (complex_div (clog (Cx (real_of_num n)))
+               (vector_sub (Cx (real_of_num n)) (Cx (real_of_num 1)))))
+              (vector_sub
+               (vector_sub
+                (clog
+                (vector_sub (Cx (real_of_num 2)) (Cx (real_of_num 1))))
+               (clog (Cx (real_of_num 2))))
+              (complex_div (clog (Cx (real_of_num 2)))
+              (vector_sub (Cx (real_of_num 2)) (Cx (real_of_num 1)))))))
+              ==> real_le
+                  (sum (3..n)
+                  (\m.
+                       real_div (log (real_of_num m))
+                       (real_pow
+                        (real_sub (real_of_num m) (real_of_num 1))
+                       2)))
+                  (real_of_num 2) [306]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "x = y /\\ a <= b ==> x <= a ==> y <= b"))),8,10,170,181,305;
+              ((!x.
+                    x IN
+                    closed_segment
+                    [Cx (real_of_num 2),Cx (real_of_num n)]
+                    ==> ((\z.
+                              vector_sub
+                              (vector_sub
+                               (clog
+                               (vector_sub z (Cx (real_of_num 1))))
+                              (clog z))
+                              (complex_div (clog z)
+                              (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                         complex_div (clog x)
+                         (complex_pow
+                          (vector_sub x (Cx (real_of_num 1)))
+                         2))
+                        (at x)) /\
+               (!x y.
+                    real_le (real_of_num 2) x /\
+                    real_le x y /\
+                    real_le y (real_of_num n)
+                    ==> real_le
+                        (Re
+                        (complex_div (clog (Cx y))
+                        (complex_pow
+                         (vector_sub (Cx y) (Cx (real_of_num 1)))
+                        2)))
+                        (Re
+                        (complex_div (clog (Cx x))
+                        (complex_pow
+                         (vector_sub (Cx x) (Cx (real_of_num 1)))
+                        2))))
+               ==> real_le
+                   (sum (3..n)
+                   (\k.
+                        Re
+                        (complex_div (clog (Cx (real_of_num k)))
+                        (complex_pow
+                         (vector_sub (Cx (real_of_num k))
+                         (Cx (real_of_num 1)))
+                        2))))
+                   (Re
+                   (vector_sub
+                    (vector_sub
+                     (vector_sub
+                      (clog
+                      (vector_sub (Cx (real_of_num n))
+                      (Cx (real_of_num 1))))
+                     (clog (Cx (real_of_num n))))
+                    (complex_div (clog (Cx (real_of_num n)))
+                    (vector_sub (Cx (real_of_num n))
+                    (Cx (real_of_num 1)))))
+                   (vector_sub
+                    (vector_sub
+                     (clog
+                     (vector_sub (Cx (real_of_num 2))
+                     (Cx (real_of_num 1))))
+                    (clog (Cx (real_of_num 2))))
+                   (complex_div (clog (Cx (real_of_num 2)))
+                   (vector_sub (Cx (real_of_num 2))
+                   (Cx (real_of_num 1))))))))
+              ==> real_le
+                  (sum (3..n)
+                  (\m.
+                       real_div (log (real_of_num m))
+                       (real_pow
+                        (real_sub (real_of_num m) (real_of_num 1))
+                       2)))
+                  (real_of_num 2) [307]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ANTS_TAC),8,10,170,181,294,306;
+              ((!x.
+                    x IN
+                    closed_segment
+                    [Cx (real_sub (real_of_num 3) (real_of_num 1)),
+                     Cx (real_of_num n)]
+                    ==> ((\z.
+                              vector_sub
+                              (vector_sub
+                               (clog
+                               (vector_sub z (Cx (real_of_num 1))))
+                              (clog z))
+                              (complex_div (clog z)
+                              (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                         complex_div (clog x)
+                         (complex_pow
+                          (vector_sub x (Cx (real_of_num 1)))
+                         2))
+                        (at x)) /\
+               (!x y.
+                    real_le (real_sub (real_of_num 3) (real_of_num 1))
+                    x /\
+                    real_le x y /\
+                    real_le y (real_of_num n)
+                    ==> real_le
+                        (Re
+                        (complex_div (clog (Cx y))
+                        (complex_pow
+                         (vector_sub (Cx y) (Cx (real_of_num 1)))
+                        2)))
+                        (Re
+                        (complex_div (clog (Cx x))
+                        (complex_pow
+                         (vector_sub (Cx x) (Cx (real_of_num 1)))
+                        2))))
+               ==> real_le
+                   (sum (3..n)
+                   (\k.
+                        Re
+                        (complex_div (clog (Cx (real_of_num k)))
+                        (complex_pow
+                         (vector_sub (Cx (real_of_num k))
+                         (Cx (real_of_num 1)))
+                        2))))
+                   (Re
+                   (vector_sub
+                    (vector_sub
+                     (vector_sub
+                      (clog
+                      (vector_sub (Cx (real_of_num n))
+                      (Cx (real_of_num 1))))
+                     (clog (Cx (real_of_num n))))
+                    (complex_div (clog (Cx (real_of_num n)))
+                    (vector_sub (Cx (real_of_num n))
+                    (Cx (real_of_num 1)))))
+                   (vector_sub
+                    (vector_sub
+                     (clog
+                     (vector_sub
+                      (Cx (real_sub (real_of_num 3) (real_of_num 1)))
+                     (Cx (real_of_num 1))))
+                    (clog
+                    (Cx (real_sub (real_of_num 3) (real_of_num 1)))))
+                   (complex_div
+                    (clog
+                    (Cx (real_sub (real_of_num 3) (real_of_num 1))))
+                   (vector_sub
+                    (Cx (real_sub (real_of_num 3) (real_of_num 1)))
+                   (Cx (real_of_num 1))))))))
+              ==> real_le
+                  (sum (3..n)
+                  (\m.
+                       real_div (log (real_of_num m))
+                       (real_pow
+                        (real_sub (real_of_num m) (real_of_num 1))
+                       2)))
+                  (real_of_num 2) [308]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),8,10,170,181,307;
+              (3 <= n /\
+               (!x.
+                    x IN
+                    closed_segment
+                    [Cx (real_sub (real_of_num 3) (real_of_num 1)),
+                     Cx (real_of_num n)]
+                    ==> ((\z.
+                              vector_sub
+                              (vector_sub
+                               (clog
+                               (vector_sub z (Cx (real_of_num 1))))
+                              (clog z))
+                              (complex_div (clog z)
+                              (vector_sub z (Cx (real_of_num 1))))) has_complex_derivative
+                         (\z.
+                              complex_div (clog z)
+                              (complex_pow
+                               (vector_sub z (Cx (real_of_num 1)))
+                              2))
+                         x)
+                        (at x)) /\
+               (!x y.
+                    real_le (real_sub (real_of_num 3) (real_of_num 1))
+                    x /\
+                    real_le x y /\
+                    real_le y (real_of_num n)
+                    ==> real_le
+                        (Re
+                        ((\z.
+                              complex_div (clog z)
+                              (complex_pow
+                               (vector_sub z (Cx (real_of_num 1)))
+                              2))
+                        (Cx y)))
+                        (Re
+                        ((\z.
+                              complex_div (clog z)
+                              (complex_pow
+                               (vector_sub z (Cx (real_of_num 1)))
+                              2))
+                        (Cx x))))
+               ==> real_le
+                   (sum (3..n)
+                   (\k.
+                        Re
+                        ((\z.
+                              complex_div (clog z)
+                              (complex_pow
+                               (vector_sub z (Cx (real_of_num 1)))
+                              2))
+                        (Cx (real_of_num k)))))
+                   (Re
+                   (vector_sub
+                    ((\z.
+                          vector_sub
+                          (vector_sub
+                           (clog (vector_sub z (Cx (real_of_num 1))))
+                          (clog z))
+                          (complex_div (clog z)
+                          (vector_sub z (Cx (real_of_num 1)))))
+                    (Cx (real_of_num n)))
+                   ((\z.
+                         vector_sub
+                         (vector_sub
+                          (clog (vector_sub z (Cx (real_of_num 1))))
+                         (clog z))
+                         (complex_div (clog z)
+                         (vector_sub z (Cx (real_of_num 1)))))
+                   (Cx (real_sub (real_of_num 3) (real_of_num 1)))))))
+              ==> real_le
+                  (sum (3..n)
+                  (\m.
+                       real_div (log (real_of_num m))
+                       (real_pow
+                        (real_sub (real_of_num m) (real_of_num 1))
+                       2)))
+                  (real_of_num 2) [309]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),8,10,170,181,308;
+              real_le
+              (sum (3..n)
+              (\m.
+                   real_div (log (real_of_num m))
+                   (real_pow (real_sub (real_of_num m) (real_of_num 1))
+                   2)))
+              (real_of_num 2) [310]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\z. clog(z) / (z - Cx(&1)) pow 2";
+     parse_term "\\z. clog(z - Cx(&1)) - clog(z) - clog(z) / (z - Cx(&1))";
+     parse_term "3";
+     parse_term "n:num"] SUM_INTEGRAL_UBOUND_DECREASING)),8,10,170,181,309;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),8,10,170,181,310;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT])),8,10,170,179,180;
+          real_le
+          (sum (3..n)
+          (\m.
+               real_div (log (real_of_num m))
+               (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2)))
+          (real_sub (real_of_num 3) (real_of_num 1)) [311]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "n < 3")),8,10,170,173,178;
+          real_le
+          (real_div (log (real_of_num 2))
+          (real_pow (real_sub (real_of_num 2) (real_of_num 1)) 2))
+          (real_of_num 1) /\
+          real_le
+          (sum (3..n)
+          (\m.
+               real_div (log (real_of_num m))
+               (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2)))
+          (real_sub (real_of_num 3) (real_of_num 1)) [312]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),8,10,170,172,311;
+          real_le
+          (real_add
+           (real_div (log (real_of_num 2))
+           (real_pow (real_sub (real_of_num 2) (real_of_num 1)) 2))
+          (sum (3..n)
+          (\m.
+               real_div (log (real_of_num m))
+               (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2))))
+          (real_of_num 3) [313]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "x <= &1 /\\ y <= e - &1 ==> x + y <= e"))),8,10,170,312;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [SUM_CLAUSES_LEFT; ARITH]),8,10,170,313;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT])),8,10,168,169;
+      real_le
+      (sum (2..n)
+      (\m.
+           real_div (log (real_of_num m))
+           (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2)))
+      (real_of_num 3) [314]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "n < 2")),8,10,162,167;
+      real_le
+      (sum (2..n)
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (sum (2..n)
+      (\m.
+           real_div (log (real_of_num m))
+           (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2))) /\
+      real_le
+      (sum (2..n)
+      (\m.
+           real_div (log (real_of_num m))
+           (real_pow (real_sub (real_of_num m) (real_of_num 1)) 2)))
+      (real_of_num 3) [315]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,161,314;
+      ?y.
+          real_le
+          (sum (2..n)
+          (\p.
+               real_div (log (real_of_num p))
+               (real_mul (real_of_num p)
+               (real_sub (real_of_num p) (real_of_num 1)))))
+          y /\
+          real_le y (real_of_num 3) [316]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "sum (2..n) (\\m. log(&m) / (&m - &1) pow 2)")),8,10,315;
+      real_le
+      (sum (2..n)
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (real_of_num 3) [317]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,10,316;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (sum (2..n)
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1))))) /\
+      real_le
+      (sum (2..n)
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (real_of_num 3) [318]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,152,317;
+      ?y.
+          real_le
+          (sum {p | p IN 1..n /\ prime p}
+          (\p.
+               real_div (log (real_of_num p))
+               (real_mul (real_of_num p)
+               (real_sub (real_of_num p) (real_of_num 1)))))
+          y /\
+          real_le y (real_of_num 3) [319]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "sum (2..n)  (\\p. log(&p) / (&p * (&p - &1)))")),8,10,318;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (real_of_num 3) [320]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,10,319;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_mul (log (real_of_num p))
+           (if n < 2
+            then (real_of_num 0)
+            else if real_inv (real_of_num p) = (real_of_num 1)
+                 then (real_of_num ((n + 1) - 2))
+                 else real_mul
+                      (real_sub (real_pow (real_inv (real_of_num p)) 2)
+                      (real_pow (real_inv (real_of_num p)) (SUC n)))
+                      (real_inv
+                      (real_sub (real_of_num 1)
+                      (real_inv (real_of_num p)))))))
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1))))) /\
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_div (log (real_of_num p))
+           (real_mul (real_of_num p)
+           (real_sub (real_of_num p) (real_of_num 1)))))
+      (real_of_num 3) [321]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,146,320;
+      ?y.
+          real_le
+          (sum {p | p IN 1..n /\ prime p}
+          (\p.
+               real_mul (log (real_of_num p))
+               (if n < 2
+                then (real_of_num 0)
+                else if real_inv (real_of_num p) = (real_of_num 1)
+                     then (real_of_num ((n + 1) - 2))
+                     else real_mul
+                          (real_sub
+                           (real_pow (real_inv (real_of_num p)) 2)
+                          (real_pow (real_inv (real_of_num p)) (SUC n)))
+                          (real_inv
+                          (real_sub (real_of_num 1)
+                          (real_inv (real_of_num p)))))))
+          y /\
+          real_le y (real_of_num 3) [322]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "sum {p | p IN 1..n /\\ prime p}\n                  (\\p. log(&p) / (&p * (&p - &1)))")),8,10,321;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           real_mul (log (real_of_num p))
+           (if n < 2
+            then (real_of_num 0)
+            else if real_inv (real_of_num p) = (real_of_num 1)
+                 then (real_of_num ((n + 1) - 2))
+                 else real_mul
+                      (real_sub (real_pow (real_inv (real_of_num p)) 2)
+                      (real_pow (real_inv (real_of_num p)) (SUC n)))
+                      (real_inv
+                      (real_sub (real_of_num 1)
+                      (real_inv (real_of_num p)))))))
+      (real_of_num 3) [323]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,10,322;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           sum (2..n)
+           (\k.
+                real_div (log (real_of_num p))
+                (real_pow (real_of_num p) k))))
+      (real_of_num 3) [324]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_div; SUM_LMUL; GSYM REAL_POW_INV; SUM_GP]),8,10,323;
+      real_le
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           sum (2..n)
+           (\k.
+                real_div (log (real_of_num p))
+                (real_pow (real_of_num p) k)))) /\
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\p.
+           sum (2..n)
+           (\k.
+                real_div (log (real_of_num p))
+                (real_pow (real_of_num p) k))))
+      (real_of_num 3) [325]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,120,324;
+      ?y.
+          real_le
+          (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+          (\d. real_div (mangoldt d) (real_of_num d)))
+          y /\
+          real_le y (real_of_num 3) [326]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "sum {p | p IN 1..n /\\ prime p}\n        (\\p. sum (2..n) (\\k. log(&p) / &p pow k))")),8,10,325;
+      real_le
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (real_of_num 3) [327]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,10,326;
+      real_le (real_of_num 0)
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d))) /\
+      real_le
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d)))
+      (real_of_num 3) [328]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,86,327;
+      real_le
+      (real_abs
+      (sum {p EXP k | prime p /\ p EXP k <= n /\ k >= 2}
+      (\d. real_div (mangoldt d) (real_of_num d))))
+      (real_of_num 3) [329]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "&0 <= x /\\ x <= y ==> abs(x) <= y"))),8,10,328;
+      real_le
+      (real_abs
+      (real_sub
+       (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p <= n}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+      (real_of_num 3) [330] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "sum(1..n) (\\d. mangoldt d / &d) -\n    sum {p | prime p /\\ p <= n} (\\p. log (&p) / &p) =\n    sum {p EXP k | prime p /\\ p EXP k <= n /\\ k >= 2} (\\d. mangoldt d / &d)")
+  SUBST1_TAC),8,10,84,329;
+      real_le
+      (real_abs
+      (real_sub
+       (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN 1..n}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+      (real_of_num 3) [331] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term "{p | prime p /\\ p IN 1..n} = {p | prime p /\\ p <= n}")
+  SUBST1_TAC),8,10,41,330;
+      real_le
+      (real_abs
+      (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN s}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+      (real_abs
+      (real_sub
+       (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN 1..n}
+      (\p. real_div (log (real_of_num p)) (real_of_num p))))) /\
+      real_le
+      (real_abs
+      (real_sub
+       (sum (1..n) (\d. real_div (mangoldt d) (real_of_num d)))
+      (sum {p | prime p /\ p IN 1..n}
+      (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+      (real_of_num 3) [332]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),8,10,39,331;
+      ?y.
+          real_le
+          (real_abs
+          (real_sub (sum s (\d. real_div (mangoldt d) (real_of_num d)))
+          (sum {p | prime p /\ p IN s}
+          (\p. real_div (log (real_of_num p)) (real_of_num p)))))
+          y /\
+          real_le y (real_of_num 3) [333]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "abs(sum (1..n) (\\d. mangoldt d / &d) -\n                  sum {p | prime p /\\ p IN 1..n} (\\p. log (&p) / &p))")),8,10,332;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,10,333;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),8,9;
+qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,7;
+|miz}));;
 
 let MERTENS = Miz3_inline.prove
  (`!n. ~(n = 0)
