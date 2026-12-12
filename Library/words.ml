@@ -2294,7 +2294,8 @@ let BINARY_DIGITSUM_MOD = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let word_tybij =
-  let th = prove (`?x:bool^N. T`,REWRITE_TAC[]) in
+  let th = Miz3_inline.prove (`?x:bool^N. T`,("@binding:Library/words.ml:409:11:__miz3_local_17287:0", {miz|exists (x :bool^N). true by REWRITE_TAC [];
+|miz})) in
   REWRITE_RULE[]
    (new_type_definition "word" ("mk_word","bitvector") th);;
 
@@ -48009,7 +48010,7 @@ qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [word_jshl]),2,9;
 (* ------------------------------------------------------------------------- *)
 
 let WORD_WORD_OPERATION_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jshl (x:N word) (word n) =
      word_shl x (n MOD (2 EXP dimindex(:N)) MOD dimindex(:N)) /\
      word_jshr x (word n) =
@@ -48020,8 +48021,19 @@ let WORD_WORD_OPERATION_CONV =
      word_rol x (n MOD (2 EXP dimindex(:N)) MOD dimindex(:N)) /\
      word_jror x (word n) =
      word_ror x (n MOD (2 EXP dimindex(:N)) MOD dimindex(:N))`,
-    REWRITE_TAC[word_jshl; word_jshr; word_jushr; word_jrol; word_jror] THEN
-    REWRITE_TAC[VAL_WORD; GSYM WORD_ROL_MOD; GSYM WORD_ROR_MOD]) in
+    ("@binding:Library/words.ml:6536:12:__miz3_local_274169:0", {miz|parameter x be (N)word;
+parameter n be num;
+word_jshl x (word n) =
+word_shl x (n MOD 2 EXP dimindex (:N) MOD dimindex (:N)) /\
+word_jshr x (word n) =
+word_ishr x (n MOD 2 EXP dimindex (:N) MOD dimindex (:N)) /\
+word_jushr x (word n) =
+word_ushr x (n MOD 2 EXP dimindex (:N) MOD dimindex (:N)) /\
+word_jrol x (word n) =
+word_rol x (n MOD 2 EXP dimindex (:N) MOD dimindex (:N)) /\
+word_jror x (word n) =
+word_ror x (n MOD 2 EXP dimindex (:N) MOD dimindex (:N)) by REWRITE_TAC [word_jshl; word_jshr; word_jushr; word_jrol; word_jror; VAL_WORD; GSYM WORD_ROL_MOD; GSYM WORD_ROR_MOD];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV
    (BINOP2_CONV (RAND_CONV (!word_POW2SIZE_CONV) THENC NUM_MOD_CONV)
@@ -51784,95 +51796,167 @@ let BIT_WORD_PMUL_CONV =
 
 
 let WORD_EQ_CONV =
-   let pth = prove
+   let pth = Miz3_inline.prove
    (`word(NUMERAL m):N word = (word(NUMERAL n):N word) <=>
      val(word(NUMERAL m):N word) = val(word(NUMERAL n):N word)`,
-    REWRITE_TAC[VAL_EQ]) in
+    ("@binding:Library/words.ml:7274:13:__miz3_local_306097:0", {miz|parameter m n be num;
+(word :num->(N)word) (NUMERAL m) = (word :num->(N)word) (NUMERAL n) <=>
+val ((word :num->(N)word) (NUMERAL m)) =
+val ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [VAL_EQ];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_VAL_CONV THENC NUM_EQ_CONV;;
 
 let WORD_ULT_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ult (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      val(word(NUMERAL m):N word) < val(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_ult; relational2]) in
+    ("@binding:Library/words.ml:7281:12:__miz3_local_306366:0", {miz|parameter m n be num;
+word_ult ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+val ((word :num->(N)word) (NUMERAL m)) <
+val ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_ult; relational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_VAL_CONV THENC NUM_LT_CONV;;
 
 let WORD_ULE_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ule (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      val(word(NUMERAL m):N word) <= val(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_ule; relational2]) in
+    ("@binding:Library/words.ml:7288:12:__miz3_local_306659:0", {miz|parameter m n be num;
+word_ule ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+val ((word :num->(N)word) (NUMERAL m)) <=
+val ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_ule; relational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_VAL_CONV THENC NUM_LE_CONV;;
 
 let WORD_UGT_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ugt (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      val(word(NUMERAL m):N word) > val(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_ugt; relational2]) in
+    ("@binding:Library/words.ml:7295:12:__miz3_local_306953:0", {miz|parameter m n be num;
+word_ugt ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+val ((word :num->(N)word) (NUMERAL m)) >
+val ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_ugt; relational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_VAL_CONV THENC NUM_GT_CONV;;
 
 let WORD_UGE_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_uge (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      val(word(NUMERAL m):N word) >= val(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_uge; relational2]) in
+    ("@binding:Library/words.ml:7302:12:__miz3_local_307246:0", {miz|parameter m n be num;
+word_uge ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+val ((word :num->(N)word) (NUMERAL m)) >=
+val ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_uge; relational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_VAL_CONV THENC NUM_GE_CONV;;
 
 let WORD_ILT_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ilt (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      ival(word(NUMERAL m):N word) < ival(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_ilt; irelational2]) in
+    ("@binding:Library/words.ml:7309:12:__miz3_local_307540:0", {miz|parameter m n be num;
+word_ilt ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+ival ((word :num->(N)word) (NUMERAL m)) <
+ival ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_ilt; irelational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_IVAL_CONV THENC INT_LT_CONV;;
 
 let WORD_ILE_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ile (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      ival(word(NUMERAL m):N word) <= ival(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_ile; irelational2]) in
+    ("@binding:Library/words.ml:7316:12:__miz3_local_307837:0", {miz|parameter m n be num;
+word_ile ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+ival ((word :num->(N)word) (NUMERAL m)) <=
+ival ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_ile; irelational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_IVAL_CONV THENC INT_LE_CONV;;
 
 let WORD_IGT_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_igt (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      ival(word(NUMERAL m):N word) > ival(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_igt; irelational2]) in
+    ("@binding:Library/words.ml:7323:12:__miz3_local_308135:0", {miz|parameter m n be num;
+word_igt ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+ival ((word :num->(N)word) (NUMERAL m)) >
+ival ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_igt; irelational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_IVAL_CONV THENC INT_GT_CONV;;
 
 let WORD_IGE_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ige (word(NUMERAL m):N word) (word(NUMERAL n):N word) <=>
      ival(word(NUMERAL m):N word) >= ival(word(NUMERAL n):N word)`,
-    REWRITE_TAC[word_ige; irelational2]) in
+    ("@binding:Library/words.ml:7330:12:__miz3_local_308432:0", {miz|parameter m n be num;
+word_ige ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) <=>
+ival ((word :num->(N)word) (NUMERAL m)) >=
+ival ((word :num->(N)word) (NUMERAL n)) by REWRITE_TAC [word_ige; irelational2];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC BINOP_CONV WORD_IVAL_CONV THENC INT_GE_CONV;;
 
 let WORD_ADD_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_add (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word((NUMERAL m + NUMERAL n) MOD (2 EXP dimindex(:N)))`,
-    REWRITE_TAC[word_add; modular; VAL_WORD; WORD_EQ; CONG] THEN
-    CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC[]) in
+    ("@binding:Library/words.ml:7337:12:__miz3_local_308730:0", {miz|parameter m n be num;
+(word_add :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+word ((NUMERAL m + NUMERAL n) MOD 2 EXP dimindex (:N))
+proof
+  (NUMERAL m MOD 2 EXP dimindex (:N) + NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) =
+  (NUMERAL m + NUMERAL n) MOD 2 EXP dimindex (:N) MOD 2 EXP dimindex (:N) [sufficient] by (CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [word_add; modular; VAL_WORD; WORD_EQ; CONG], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV
    (BINOP2_CONV NUM_ADD_CONV (!word_POW2SIZE_CONV) THENC NUM_MOD_CONV);;
 
 let WORD_MUL_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_mul (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word((NUMERAL m * NUMERAL n) MOD (2 EXP dimindex(:N)))`,
-    REWRITE_TAC[word_mul; modular; VAL_WORD; WORD_EQ; CONG] THEN
-    CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC[]) in
+    ("@binding:Library/words.ml:7347:12:__miz3_local_309130:0", {miz|parameter m n be num;
+(word_mul :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+word ((NUMERAL m * NUMERAL n) MOD 2 EXP dimindex (:N))
+proof
+  (NUMERAL m MOD 2 EXP dimindex (:N) * NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) =
+  (NUMERAL m * NUMERAL n) MOD 2 EXP dimindex (:N) MOD 2 EXP dimindex (:N) [sufficient] by (CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [word_mul; modular; VAL_WORD; WORD_EQ; CONG], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV
    (BINOP2_CONV NUM_MULT_CONV (!word_POW2SIZE_CONV) THENC NUM_MOD_CONV);;
 
 let WORD_SUB_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_sub (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      (\p. word((NUMERAL m + (p - NUMERAL n MOD p)) MOD p))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[word_sub; modular; VAL_WORD; WORD_EQ; CONG] THEN
-    CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC[]) in
+    ("@binding:Library/words.ml:7357:12:__miz3_local_309531:0", {miz|parameter m n be num;
+(word_sub :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+(\p. word ((NUMERAL m + p - NUMERAL n MOD p) MOD p))
+(2 EXP dimindex (:N))
+proof
+  (NUMERAL m MOD 2 EXP dimindex (:N) +
+   2 EXP dimindex (:N) - NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) =
+  (NUMERAL m + 2 EXP dimindex (:N) - NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) MOD
+  2 EXP dimindex (:N) [sufficient] by (CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [word_sub; modular; VAL_WORD; WORD_EQ; CONG], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV
@@ -51882,12 +51966,22 @@ let WORD_SUB_CONV =
     NUM_MOD_CONV);;
 
 let WORD_NEG_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_neg (word(NUMERAL n):N word) =
      (\p. word((p - NUMERAL n MOD p) MOD p))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[word_neg; word_sub; modular; VAL_WORD; WORD_EQ; CONG] THEN
-    CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC[ADD_CLAUSES]) in
+    ("@binding:Library/words.ml:7372:12:__miz3_local_310061:0", {miz|parameter n be num;
+(word_neg :(N)word->(N)word) (word (NUMERAL n)) =
+(\p. word ((p - NUMERAL n MOD p) MOD p)) (2 EXP dimindex (:N))
+proof
+  (0 MOD 2 EXP dimindex (:N) +
+   2 EXP dimindex (:N) - NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) =
+  (2 EXP dimindex (:N) - NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) MOD
+  2 EXP dimindex (:N) [sufficient] by (CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC [ADD_CLAUSES]);
+qed by REWRITE_TAC [word_neg; word_sub; modular; VAL_WORD; WORD_EQ; CONG], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV
@@ -51896,92 +51990,255 @@ let WORD_NEG_CONV =
     NUM_MOD_CONV);;
 
 let WORD_UDIV_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_udiv (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      (\p. word((NUMERAL m MOD p) DIV (NUMERAL n MOD p)))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_UDIV; VAL_WORD] THEN
-    CONV_TAC SYM_CONV THEN MATCH_MP_TAC MOD_LT THEN MATCH_MP_TAC(ARITH_RULE
-     `m DIV n <= m /\ m < p ==> m DIV n < p`) THEN
-    SIMP_TAC[DIV_LE; DIVISION; EXP_EQ_0; ARITH_EQ]) in
+    ("@binding:Library/words.ml:7386:12:__miz3_local_310539:0", {miz|parameter m n be num;
+(word_udiv :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+(\p. word ((NUMERAL m MOD p) DIV (NUMERAL n MOD p)))
+(2 EXP dimindex (:N))
+proof
+  (NUMERAL m MOD 2 EXP dimindex (:N)) DIV
+  (NUMERAL n MOD 2 EXP dimindex (:N)) <=
+  NUMERAL m MOD 2 EXP dimindex (:N) /\
+  NUMERAL m MOD 2 EXP dimindex (:N) < 2 EXP dimindex (:N) [sufficient4] by SIMP_TAC [DIV_LE; DIVISION; EXP_EQ_0; ARITH_EQ];
+  (NUMERAL m MOD 2 EXP dimindex (:N)) DIV
+  (NUMERAL n MOD 2 EXP dimindex (:N)) <
+  2 EXP dimindex (:N) [sufficient3] by MATCH_MP_TAC
+    (ARITH_RULE `m DIV n <= m /\ m < p ==> m DIV n < p`), sufficient4;
+  ((NUMERAL m MOD 2 EXP dimindex (:N)) DIV
+   (NUMERAL n MOD 2 EXP dimindex (:N))) MOD
+  2 EXP dimindex (:N) =
+  (NUMERAL m MOD 2 EXP dimindex (:N)) DIV
+  (NUMERAL n MOD 2 EXP dimindex (:N)) [sufficient2] by MATCH_MP_TAC MOD_LT, sufficient3;
+  (NUMERAL m MOD 2 EXP dimindex (:N)) DIV
+  (NUMERAL n MOD 2 EXP dimindex (:N)) =
+  ((NUMERAL m MOD 2 EXP dimindex (:N)) DIV
+   (NUMERAL n MOD 2 EXP dimindex (:N))) MOD
+  2 EXP dimindex (:N) [sufficient] by CONV_TAC SYM_CONV, sufficient2;
+qed by REWRITE_TAC [GSYM VAL_EQ; VAL_WORD_UDIV; VAL_WORD], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV(BINOP_CONV NUM_MOD_CONV THENC NUM_DIV_CONV);;
 
 let WORD_UMOD_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_umod (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      (\p. word((NUMERAL m MOD p) MOD (NUMERAL n MOD p)))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_UMOD; VAL_WORD] THEN
-    CONV_TAC SYM_CONV THEN MATCH_MP_TAC MOD_LT THEN MATCH_MP_TAC(ARITH_RULE
-     `m MOD n <= m /\ m < p ==> m MOD n < p`) THEN
-    SIMP_TAC[MOD_LE; DIVISION; EXP_EQ_0; ARITH_EQ]) in
+    ("@binding:Library/words.ml:7399:12:__miz3_local_311118:0", {miz|parameter m n be num;
+(word_umod :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+(\p. word (NUMERAL m MOD p MOD (NUMERAL n MOD p)))
+(2 EXP dimindex (:N))
+proof
+  NUMERAL m MOD
+  2 EXP dimindex (:N) MOD
+  (NUMERAL n MOD 2 EXP dimindex (:N)) <=
+  NUMERAL m MOD 2 EXP dimindex (:N) /\
+  NUMERAL m MOD 2 EXP dimindex (:N) < 2 EXP dimindex (:N) [sufficient4] by SIMP_TAC [MOD_LE; DIVISION; EXP_EQ_0; ARITH_EQ];
+  NUMERAL m MOD
+  2 EXP dimindex (:N) MOD
+  (NUMERAL n MOD 2 EXP dimindex (:N)) <
+  2 EXP dimindex (:N) [sufficient3] by MATCH_MP_TAC
+    (ARITH_RULE `m MOD n <= m /\ m < p ==> m MOD n < p`), sufficient4;
+  NUMERAL m MOD
+  2 EXP dimindex (:N) MOD
+  (NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) =
+  NUMERAL m MOD
+  2 EXP dimindex (:N) MOD
+  (NUMERAL n MOD 2 EXP dimindex (:N)) [sufficient2] by MATCH_MP_TAC MOD_LT, sufficient3;
+  NUMERAL m MOD
+  2 EXP dimindex (:N) MOD
+  (NUMERAL n MOD 2 EXP dimindex (:N)) =
+  NUMERAL m MOD
+  2 EXP dimindex (:N) MOD
+  (NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) [sufficient] by CONV_TAC SYM_CONV, sufficient2;
+qed by REWRITE_TAC [GSYM VAL_EQ; VAL_WORD_UMOD; VAL_WORD], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV(BINOP_CONV NUM_MOD_CONV THENC NUM_MOD_CONV);;
 
 let WORD_UMAX_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_umax (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      (\p. word(MAX (NUMERAL m MOD p) (NUMERAL n MOD p)))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_UMAX; VAL_WORD] THEN
-    CONV_TAC SYM_CONV THEN MATCH_MP_TAC MOD_LT THEN
-    REWRITE_TAC[ARITH_RULE `MAX a b < n <=> a < n /\ b < n`] THEN
-    SIMP_TAC[DIVISION; EXP_EQ_0; ARITH_EQ]) in
+    ("@binding:Library/words.ml:7412:12:__miz3_local_311697:0", {miz|parameter m n be num;
+(word_umax :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+(\p. word (MAX (NUMERAL m MOD p) (NUMERAL n MOD p)))
+(2 EXP dimindex (:N))
+proof
+  MAX (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) <
+  2 EXP dimindex (:N) [sufficient3] by (REWRITE_TAC [ARITH_RULE `MAX a b < n <=> a < n /\ b < n`] THEN SIMP_TAC [DIVISION; EXP_EQ_0; ARITH_EQ]);
+  MAX (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) =
+  MAX (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) [sufficient2] by MATCH_MP_TAC MOD_LT, sufficient3;
+  MAX (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) =
+  MAX (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) [sufficient] by CONV_TAC SYM_CONV, sufficient2;
+qed by REWRITE_TAC [GSYM VAL_EQ; VAL_WORD_UMAX; VAL_WORD], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV(BINOP_CONV NUM_MOD_CONV THENC NUM_MAX_CONV);;
 
 let WORD_UMIN_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_umin (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      (\p. word(MIN (NUMERAL m MOD p) (NUMERAL n MOD p)))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_UMIN; VAL_WORD] THEN
-    CONV_TAC SYM_CONV THEN MATCH_MP_TAC MOD_LT THEN
-    REWRITE_TAC[ARITH_RULE `MIN a b < n <=> a < n \/ b < n`] THEN
-    SIMP_TAC[DIVISION; EXP_EQ_0; ARITH_EQ]) in
+    ("@binding:Library/words.ml:7425:12:__miz3_local_312259:0", {miz|parameter m n be num;
+(word_umin :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+(\p. word (MIN (NUMERAL m MOD p) (NUMERAL n MOD p)))
+(2 EXP dimindex (:N))
+proof
+  MIN (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) <
+  2 EXP dimindex (:N) [sufficient3] by (REWRITE_TAC [ARITH_RULE `MIN a b < n <=> a < n \/ b < n`] THEN SIMP_TAC [DIVISION; EXP_EQ_0; ARITH_EQ]);
+  MIN (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) =
+  MIN (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) [sufficient2] by MATCH_MP_TAC MOD_LT, sufficient3;
+  MIN (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) =
+  MIN (NUMERAL m MOD 2 EXP dimindex (:N))
+  (NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+  2 EXP dimindex (:N) [sufficient] by CONV_TAC SYM_CONV, sufficient2;
+qed by REWRITE_TAC [GSYM VAL_EQ; VAL_WORD_UMIN; VAL_WORD], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV(BINOP_CONV NUM_MOD_CONV THENC NUM_MIN_CONV);;
 
 let WORD_IMAX_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_imax (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      if ival(word(NUMERAL m):N word) <= ival(word(NUMERAL n):N word)
      then word((NUMERAL n) MOD (2 EXP dimindex(:N)))
      else word((NUMERAL m) MOD (2 EXP dimindex(:N)))`,
-    COND_CASES_TAC THEN
-    REWRITE_TAC[GSYM IVAL_EQ; IVAL_WORD_IMAX; WORD_MOD_SIZE] THEN
-    ASM_REWRITE_TAC[INT_MAX]) in
+    ("@binding:Library/words.ml:7438:12:__miz3_local_312821:0", {miz|parameter n m be num;
+word_imax ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+(if int_le (ival ((word :num->(N)word) (NUMERAL m)))
+    (ival ((word :num->(N)word) (NUMERAL n)))
+ then (word :num->(N)word) (NUMERAL n MOD 2 EXP dimindex (:N))
+ else (word :num->(N)word) (NUMERAL m MOD 2 EXP dimindex (:N))) [1]
+proof
+  int_le (ival ((word :num->(N)word) (NUMERAL m)))
+  (ival ((word :num->(N)word) (NUMERAL n)))
+  ==> word_imax ((word :num->(N)word) (NUMERAL m))
+      ((word :num->(N)word) (NUMERAL n)) =
+      (word :num->(N)word) (NUMERAL n MOD 2 EXP dimindex (:N)) [2]
+  proof
+    assume int_le ((ival :(N)word->int) (word (NUMERAL m)))
+           ((ival :(N)word->int) (word (NUMERAL n))) [3];
+    int_max ((ival :(N)word->int) (word (NUMERAL m)))
+    ((ival :(N)word->int) (word (NUMERAL n))) =
+    (ival :(N)word->int) (word (NUMERAL n)) [4]
+      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_MAX]),3;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM IVAL_EQ; IVAL_WORD_IMAX; WORD_MOD_SIZE]),3,4;
+  ~int_le (ival ((word :num->(N)word) (NUMERAL m)))
+   (ival ((word :num->(N)word) (NUMERAL n)))
+  ==> word_imax ((word :num->(N)word) (NUMERAL m))
+      ((word :num->(N)word) (NUMERAL n)) =
+      (word :num->(N)word) (NUMERAL m MOD 2 EXP dimindex (:N)) [5]
+  proof
+    assume ~int_le ((ival :(N)word->int) (word (NUMERAL m)))
+            ((ival :(N)word->int) (word (NUMERAL n))) [6];
+    int_max ((ival :(N)word->int) (word (NUMERAL m)))
+    ((ival :(N)word->int) (word (NUMERAL n))) =
+    (ival :(N)word->int) (word (NUMERAL m)) [7]
+      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_MAX]),6;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM IVAL_EQ; IVAL_WORD_IMAX; WORD_MOD_SIZE]),6,7;
+qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,5;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RATOR_CONV(LAND_CONV(BINOP_CONV WORD_IVAL_CONV THENC INT_LE_CONV)) THENC
   GEN_REWRITE_CONV I [COND_CLAUSES] THENC
   funpow 2 RAND_CONV (!word_POW2SIZE_CONV) THENC RAND_CONV NUM_MOD_CONV;;
 
 let WORD_IMIN_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_imin (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      if ival(word(NUMERAL m):N word) <= ival(word(NUMERAL n):N word)
      then word((NUMERAL m) MOD (2 EXP dimindex(:N)))
      else word((NUMERAL n) MOD (2 EXP dimindex(:N)))`,
-    COND_CASES_TAC THEN
-    REWRITE_TAC[GSYM IVAL_EQ; IVAL_WORD_IMIN; WORD_MOD_SIZE] THEN
-    ASM_REWRITE_TAC[INT_MIN]) in
+    ("@binding:Library/words.ml:7452:12:__miz3_local_313452:0", {miz|parameter m n be num;
+word_imin ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+(if int_le (ival ((word :num->(N)word) (NUMERAL m)))
+    (ival ((word :num->(N)word) (NUMERAL n)))
+ then (word :num->(N)word) (NUMERAL m MOD 2 EXP dimindex (:N))
+ else (word :num->(N)word) (NUMERAL n MOD 2 EXP dimindex (:N))) [1]
+proof
+  int_le (ival ((word :num->(N)word) (NUMERAL m)))
+  (ival ((word :num->(N)word) (NUMERAL n)))
+  ==> word_imin ((word :num->(N)word) (NUMERAL m))
+      ((word :num->(N)word) (NUMERAL n)) =
+      (word :num->(N)word) (NUMERAL m MOD 2 EXP dimindex (:N)) [2]
+  proof
+    assume int_le ((ival :(N)word->int) (word (NUMERAL m)))
+           ((ival :(N)word->int) (word (NUMERAL n))) [3];
+    int_min ((ival :(N)word->int) (word (NUMERAL m)))
+    ((ival :(N)word->int) (word (NUMERAL n))) =
+    (ival :(N)word->int) (word (NUMERAL m)) [4]
+      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_MIN]),3;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM IVAL_EQ; IVAL_WORD_IMIN; WORD_MOD_SIZE]),3,4;
+  ~int_le (ival ((word :num->(N)word) (NUMERAL m)))
+   (ival ((word :num->(N)word) (NUMERAL n)))
+  ==> word_imin ((word :num->(N)word) (NUMERAL m))
+      ((word :num->(N)word) (NUMERAL n)) =
+      (word :num->(N)word) (NUMERAL n MOD 2 EXP dimindex (:N)) [5]
+  proof
+    assume ~int_le ((ival :(N)word->int) (word (NUMERAL m)))
+            ((ival :(N)word->int) (word (NUMERAL n))) [6];
+    int_min ((ival :(N)word->int) (word (NUMERAL m)))
+    ((ival :(N)word->int) (word (NUMERAL n))) =
+    (ival :(N)word->int) (word (NUMERAL n)) [7]
+      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_MIN]),6;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM IVAL_EQ; IVAL_WORD_IMIN; WORD_MOD_SIZE]),6,7;
+qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,5;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RATOR_CONV(LAND_CONV(BINOP_CONV WORD_IVAL_CONV THENC INT_LE_CONV)) THENC
   GEN_REWRITE_CONV I [COND_CLAUSES] THENC
   funpow 2 RAND_CONV (!word_POW2SIZE_CONV) THENC RAND_CONV NUM_MOD_CONV;;
 
 let WORD_SHL_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_shl (word(NUMERAL m):N word) (NUMERAL n) =
      (\p. word((NUMERAL m * 2 EXP (NUMERAL n)) MOD p))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[word_shl; WORD_EQ; VAL_WORD; CONG] THEN
-    CONV_TAC MOD_DOWN_CONV THEN REFL_TAC) in
+    ("@binding:Library/words.ml:7466:12:__miz3_local_314082:0", {miz|parameter m n be num;
+(word_shl :(N)word->num->(N)word) (word (NUMERAL m)) (NUMERAL n) =
+(\p. word ((NUMERAL m * 2 EXP NUMERAL n) MOD p)) (2 EXP dimindex (:N))
+proof
+  (NUMERAL m MOD 2 EXP dimindex (:N) * 2 EXP NUMERAL n) MOD
+  2 EXP dimindex (:N) =
+  (NUMERAL m * 2 EXP NUMERAL n) MOD
+  2 EXP dimindex (:N) MOD
+  2 EXP dimindex (:N) [sufficient] by (CONV_TAC MOD_DOWN_CONV THEN REFL_TAC);
+qed by REWRITE_TAC [word_shl; WORD_EQ; VAL_WORD; CONG], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV (!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV
@@ -51991,12 +52248,22 @@ let WORD_SHL_CONV =
     NUM_MOD_CONV);;
 
 let WORD_USHR_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ushr (word(NUMERAL m):N word) (NUMERAL n) =
      (\p. word((NUMERAL m MOD p) DIV (2 EXP NUMERAL n) MOD p))
      (2 EXP dimindex(:N))`,
-    REWRITE_TAC[word_ushr; WORD_EQ; VAL_WORD; CONG] THEN
-    CONV_TAC MOD_DOWN_CONV THEN REFL_TAC) in
+    ("@binding:Library/words.ml:7481:12:__miz3_local_314556:0", {miz|parameter m n be num;
+(word_ushr :(N)word->num->(N)word) (word (NUMERAL m)) (NUMERAL n) =
+(\p. word (((NUMERAL m MOD p) DIV 2 EXP NUMERAL n) MOD p))
+(2 EXP dimindex (:N))
+proof
+  ((NUMERAL m MOD 2 EXP dimindex (:N)) DIV 2 EXP NUMERAL n) MOD
+  2 EXP dimindex (:N) =
+  ((NUMERAL m MOD 2 EXP dimindex (:N)) DIV 2 EXP NUMERAL n) MOD
+  2 EXP dimindex (:N) MOD
+  2 EXP dimindex (:N) [sufficient] by (CONV_TAC MOD_DOWN_CONV THEN REFL_TAC);
+qed by REWRITE_TAC [word_ushr; WORD_EQ; VAL_WORD; CONG], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV (!word_POW2SIZE_CONV) THENC BETA_CONV THENC
   RAND_CONV
@@ -52005,10 +52272,13 @@ let WORD_USHR_CONV =
     NUM_MOD_CONV);;
 
 let WORD_ISHR_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ishr (word(NUMERAL m):N word) (NUMERAL n) =
      iword (ival(word(NUMERAL m):N word) div &2 pow (NUMERAL n))`,
-    REWRITE_TAC[word_ishr]) in
+    ("@binding:Library/words.ml:7495:12:__miz3_local_315048:0", {miz|parameter m n be num;
+word_ishr ((word :num->(N)word) (NUMERAL m)) (NUMERAL n) =
+iword (ival ((word :num->(N)word) (NUMERAL m)) div &2 pow NUMERAL n) by REWRITE_TAC [word_ishr];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(BINOP2_CONV WORD_IVAL_CONV INT_POW_CONV THENC INT_DIV_CONV) THENC
   WORD_IWORD_CONV;;
@@ -55960,14 +56230,23 @@ qed
      | _ -> failwith "WORD_XOR_CONV");;
 
 let WORD_ROL_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_rol (word(NUMERAL m):N word) n =
      (\n. word_or (word_shl (word(NUMERAL m):N word) n)
                   (word_ushr (word(NUMERAL m):N word) (dimindex (:N) - n)))
      (n MOD dimindex(:N))`,
-    REWRITE_TAC[] THEN
-    GEN_REWRITE_TAC LAND_CONV [WORD_ROL_MOD] THEN
-    SIMP_TAC[WORD_ROL_SHIFTS; DIMINDEX_NONZERO; DIVISION; LT_IMP_LE]) in
+    ("@binding:Library/words.ml:7751:12:__miz3_local_327090:0", {miz|parameter m n be num;
+(word_rol :(N)word->num->(N)word) (word (NUMERAL m)) n =
+(\n.
+     word_or (word_shl (word (NUMERAL m)) n)
+     (word_ushr (word (NUMERAL m)) (dimindex (:N) - n)))
+(n MOD dimindex (:N))
+proof
+  (word_rol :(N)word->num->(N)word) (word (NUMERAL m)) n =
+  word_or (word_shl (word (NUMERAL m)) (n MOD dimindex (:N)))
+  (word_ushr (word (NUMERAL m)) (dimindex (:N) - n MOD dimindex (:N))) [sufficient] by (GEN_REWRITE_TAC LAND_CONV [WORD_ROL_MOD] THEN SIMP_TAC [WORD_ROL_SHIFTS; DIMINDEX_NONZERO; DIVISION; LT_IMP_LE]);
+qed by REWRITE_TAC [], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   (RAND_CONV o RAND_CONV) (!word_SIZE_CONV) THENC
   RAND_CONV NUM_MOD_CONV THENC NUM_REDUCE_CONV THENC
@@ -55977,14 +56256,23 @@ let WORD_ROL_CONV =
   WORD_OR_CONV;;
 
 let WORD_ROR_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_ror (word(NUMERAL m):N word) n =
      (\n. word_or (word_ushr (word(NUMERAL m):N word) n)
                   (word_shl (word(NUMERAL m):N word) (dimindex (:N) - n)))
      (n MOD dimindex(:N))`,
-    REWRITE_TAC[] THEN
-    GEN_REWRITE_TAC LAND_CONV [WORD_ROR_MOD] THEN
-    SIMP_TAC[WORD_ROR_SHIFTS; DIMINDEX_NONZERO; DIVISION; LT_IMP_LE]) in
+    ("@binding:Library/words.ml:7768:12:__miz3_local_327788:0", {miz|parameter m n be num;
+(word_ror :(N)word->num->(N)word) (word (NUMERAL m)) n =
+(\n.
+     word_or (word_ushr (word (NUMERAL m)) n)
+     (word_shl (word (NUMERAL m)) (dimindex (:N) - n)))
+(n MOD dimindex (:N))
+proof
+  (word_ror :(N)word->num->(N)word) (word (NUMERAL m)) n =
+  word_or (word_ushr (word (NUMERAL m)) (n MOD dimindex (:N)))
+  (word_shl (word (NUMERAL m)) (dimindex (:N) - n MOD dimindex (:N))) [sufficient] by (GEN_REWRITE_TAC LAND_CONV [WORD_ROR_MOD] THEN SIMP_TAC [WORD_ROR_SHIFTS; DIMINDEX_NONZERO; DIVISION; LT_IMP_LE]);
+qed by REWRITE_TAC [], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   (RAND_CONV o RAND_CONV) (!word_SIZE_CONV) THENC
   RAND_CONV NUM_MOD_CONV THENC NUM_REDUCE_CONV THENC
@@ -55994,11 +56282,13 @@ let WORD_ROR_CONV =
   WORD_OR_CONV;;
 
 let WORD_ZX_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(word_zx:M word->N word) (word (NUMERAL n)) =
      word (NUMERAL n MOD (2 EXP (MIN (dimindex(:M)) (dimindex(:N)))))`,
-    REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_ZX_GEN; VAL_WORD] THEN
-    MESON_TAC[MOD_MOD_EXP_MIN; MOD_MOD_REFL]) in
+    ("@binding:Library/words.ml:7785:12:__miz3_local_328485:0", {miz|parameter n be num;
+(word_zx :(M)word->(N)word) (word (NUMERAL n)) =
+word (NUMERAL n MOD 2 EXP MIN (dimindex (:M)) (dimindex (:N))) by (REWRITE_TAC [GSYM VAL_EQ; VAL_WORD_ZX_GEN; VAL_WORD] THEN MESON_TAC [MOD_MOD_EXP_MIN; MOD_MOD_REFL]);
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV
    (RAND_CONV
@@ -56008,20 +56298,27 @@ let WORD_ZX_CONV =
     NUM_MOD_CONV);;
 
 let WORD_SX_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(word_sx:M word->N word) (word (NUMERAL n)) =
      iword(ival(word(NUMERAL n):M word))`,
-    REWRITE_TAC[word_sx]) in
+    ("@binding:Library/words.ml:7799:12:__miz3_local_328948:0", {miz|parameter n be num;
+(word_sx :(M)word->(N)word) ((word :num->(M)word) (NUMERAL n)) =
+iword (ival ((word :num->(M)word) (NUMERAL n))) by REWRITE_TAC [word_sx];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV WORD_IVAL_CONV THENC
   WORD_IWORD_CONV;;
 
 let WORD_SXFROM_CONV =
-   let pth = prove
+   let pth = Miz3_inline.prove
     (`word_sxfrom (NUMERAL n) (word(NUMERAL x):N word) =
       word_ishr (word_shl (word(NUMERAL x)) (dimindex (:N) - 1 - NUMERAL n))
                 (dimindex (:N) - 1 - NUMERAL n)`,
-     REWRITE_TAC[word_sxfrom]) in
+     ("@binding:Library/words.ml:7808:13:__miz3_local_329200:0", {miz|parameter x n be num;
+(word_sxfrom :num->(N)word->(N)word) (NUMERAL n) (word (NUMERAL x)) =
+word_ishr (word_shl (word (NUMERAL x)) (dimindex (:N) - 1 - NUMERAL n))
+(dimindex (:N) - 1 - NUMERAL n) by REWRITE_TAC [word_sxfrom];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   LAND_CONV (RAND_CONV
    (LAND_CONV(LAND_CONV(!word_SIZE_CONV) THENC NUM_SUB_CONV) THENC
@@ -56033,12 +56330,19 @@ let WORD_SXFROM_CONV =
   WORD_ISHR_CONV;;
 
 let WORD_CAND_CONV =
- let pth = prove
+ let pth = Miz3_inline.prove
   (`word_cand (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
     if word(NUMERAL m):N word = word 0 \/
        word(NUMERAL n):N word = word 0
     then word 0 else word 1`,
-   REWRITE_TAC[WORD_CAND]) in
+   ("@binding:Library/words.ml:7824:11:__miz3_local_329771:0", {miz|parameter m n be num;
+word_cand ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+(if (word :num->(N)word) (NUMERAL m) = (word :num->(N)word) 0 \/
+    (word :num->(N)word) (NUMERAL n) = (word :num->(N)word) 0
+ then (word :num->(N)word) 0
+ else (word :num->(N)word) 1) by REWRITE_TAC [WORD_CAND];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RATOR_CONV(LAND_CONV
    (BINOP_CONV WORD_EQ_CONV THENC
@@ -56046,12 +56350,19 @@ let WORD_CAND_CONV =
   GEN_REWRITE_CONV I [COND_CLAUSES];;
 
 let WORD_COR_CONV =
- let pth = prove
+ let pth = Miz3_inline.prove
   (`word_cor (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
     if word(NUMERAL m):N word = word 0 /\
        word(NUMERAL n):N word = word 0
     then word 0 else word 1`,
-   REWRITE_TAC[WORD_COR]) in
+   ("@binding:Library/words.ml:7837:11:__miz3_local_330188:0", {miz|parameter m n be num;
+word_cor ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+(if (word :num->(N)word) (NUMERAL m) = (word :num->(N)word) 0 /\
+    (word :num->(N)word) (NUMERAL n) = (word :num->(N)word) 0
+ then (word :num->(N)word) 0
+ else (word :num->(N)word) 1) by REWRITE_TAC [WORD_COR];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RATOR_CONV(LAND_CONV
    (BINOP_CONV WORD_EQ_CONV THENC
@@ -56059,13 +56370,20 @@ let WORD_COR_CONV =
   GEN_REWRITE_CONV I [COND_CLAUSES];;
 
 let WORD_JOIN_CONV =
- let pth = prove
+ let pth = Miz3_inline.prove
    (`(word_join:(M)word->(N)word->(P)word)
      (word(NUMERAL m)) (word(NUMERAL n)) =
      word((2 EXP dimindex(:N) * NUMERAL m MOD 2 EXP dimindex(:M) +
            NUMERAL n MOD 2 EXP dimindex(:N)) MOD
           2 EXP dimindex(:P))`,
-    REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_JOIN; VAL_WORD; MOD_MOD_REFL]) in
+    ("@binding:Library/words.ml:7850:11:__miz3_local_330605:0", {miz|parameter m n be num;
+(word_join :(M)word->(N)word->(P)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+word
+((2 EXP dimindex (:N) * NUMERAL m MOD 2 EXP dimindex (:M) +
+  NUMERAL n MOD 2 EXP dimindex (:N)) MOD
+ 2 EXP dimindex (:P)) by REWRITE_TAC [GSYM VAL_EQ; VAL_WORD_JOIN; VAL_WORD; MOD_MOD_REFL];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV
    (BINOP2_CONV
@@ -56080,12 +56398,18 @@ let WORD_JOIN_CONV =
     NUM_MOD_CONV);;
 
 let WORD_SUBWORD_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_subword (word(NUMERAL m):M word) (NUMERAL p,NUMERAL q):N word =
      word((val(word(NUMERAL m):M word) DIV 2 EXP NUMERAL p) MOD
            2 EXP MIN (NUMERAL q) (dimindex (:N)))`,
-    REWRITE_TAC[word_subword; GSYM MOD_MOD_EXP_MIN] THEN
-    REWRITE_TAC[WORD_EQ; CONG; MOD_MOD_REFL]) in
+    ("@binding:Library/words.ml:7871:12:__miz3_local_331326:0", {miz|parameter m p q be num;
+(word_subword :(M)word->num#num->(N)word)
+((word :num->(M)word) (NUMERAL m))
+(NUMERAL p,NUMERAL q) =
+word
+((val ((word :num->(M)word) (NUMERAL m)) DIV 2 EXP NUMERAL p) MOD
+ 2 EXP MIN (NUMERAL q) (dimindex (:N))) by REWRITE_TAC [word_subword; GSYM MOD_MOD_EXP_MIN; WORD_EQ; CONG; MOD_MOD_REFL];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV
    (BINOP2_CONV
@@ -56095,7 +56419,7 @@ let WORD_SUBWORD_CONV =
     NUM_MOD_CONV);;
 
 let WORD_INSERT_CONV =
- let pth = prove
+ let pth = Miz3_inline.prove
    (`(word_insert:(M)word->num#num->(N)word->(P)word)
      (word(NUMERAL m)) (NUMERAL pos,NUMERAL len) (word(NUMERAL n)) =
      word((2 EXP (NUMERAL pos + NUMERAL len) *
@@ -56104,7 +56428,20 @@ let WORD_INSERT_CONV =
            val(word(NUMERAL n):N word) MOD 2 EXP NUMERAL len +
            val(word(NUMERAL m):M word) MOD 2 EXP NUMERAL pos) MOD
           2 EXP dimindex(:P))`,
-    REWRITE_TAC[WORD_MOD_SIZE; word_insert]) in
+    ("@binding:Library/words.ml:7886:11:__miz3_local_331906:0", {miz|parameter n len m pos be num;
+(word_insert :(M)word->num#num->(N)word->(P)word)
+((word :num->(M)word) (NUMERAL m))
+(NUMERAL pos,NUMERAL len)
+((word :num->(N)word) (NUMERAL n)) =
+word
+((2 EXP (NUMERAL pos + NUMERAL len) *
+  val ((word :num->(M)word) (NUMERAL m)) DIV
+  2 EXP (NUMERAL pos + NUMERAL len) +
+  2 EXP NUMERAL pos *
+  val ((word :num->(N)word) (NUMERAL n)) MOD 2 EXP NUMERAL len +
+  val ((word :num->(M)word) (NUMERAL m)) MOD 2 EXP NUMERAL pos) MOD
+ 2 EXP dimindex (:P)) by REWRITE_TAC [WORD_MOD_SIZE; word_insert];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV
    (BINOP2_CONV
@@ -58348,22 +58685,138 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
   | _ -> failwith "WORD_CLZ_CONV";;
 
 let WORD_BYTEREVERSE_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`!n. word_bytereverse(word (NUMERAL n):((((N)tybit0)tybit0)tybit0)word) =
          word(nsum (0..8*dimindex(:N)-1)
                (\i. 2 EXP i *
                     bitval(ODD(NUMERAL n DIV
                         2 EXP (8 * (dimindex(:N) - 1 - i DIV 8) + i MOD 8)))))`,
-    GEN_TAC THEN GEN_REWRITE_TAC I [WORD_EQ_BITS_ALT] THEN
-    REWRITE_TAC[BIT_WORD_BYTEREVERSE; BIT_WORD] THEN
-    REWRITE_TAC[DIMINDEX_TYBIT0; ARITH_RULE `2 * 2 * 2 * n = 8 * n`] THEN
-    X_GEN_TAC `i:num` THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC(TAUT `p /\ (q <=> q') ==> (p /\ q <=> q')`) THEN
-    CONJ_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-    GEN_REWRITE_TAC RAND_CONV [ODD_MOD] THEN
-    SIMP_TAC[DIGITSUM_DIV_MOD; FINITE_NUMSEG; BITVAL_BOUND_ALT] THEN
-    ASM_SIMP_TAC[IN_NUMSEG; LE_0; ARITH_RULE `i < n ==> i <= n - 1`] THEN
-    REWRITE_TAC[BITVAL_EQ_1]) in
+    ("@binding:Library/words.ml:8197:12:__miz3_local_345114:0", {miz|!n. ((word_bytereverse :((((N)tybit0)tybit0)tybit0)word->((((N)tybit0)tybit0)tybit0)word)
+(word (NUMERAL n)) =
+word
+(nsum (0..8 * dimindex (:N) - 1)
+(\i.
+     2 EXP i *
+     bitval
+     (ODD
+     (NUMERAL n DIV
+      2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8))))))
+proof
+  let n be num;
+  forall i.
+      i < 8 * dimindex (:N)
+      ==> (i < 8 * dimindex (:N) /\
+           8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8 <
+           8 * dimindex (:N) /\
+           ODD
+           (NUMERAL n DIV
+            2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)) <=>
+           i < 8 * dimindex (:N) /\
+           ODD
+           (nsum (0..8 * dimindex (:N) - 1)
+            (\i.
+                 2 EXP i *
+                 bitval
+                 (ODD
+                 (NUMERAL n DIV
+                  2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)))) DIV
+            2 EXP i)) [sufficient3]
+  proof
+    let i be num;
+    assume i < 8 * dimindex (:N) [hyp];
+    8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8 < 8 * dimindex (:N) /\
+    (ODD
+     (NUMERAL n DIV 2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)) <=>
+     ODD
+     (nsum (0..8 * dimindex (:N) - 1)
+      (\i.
+           2 EXP i *
+           bitval
+           (ODD
+           (NUMERAL n DIV
+            2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)))) DIV
+      2 EXP i)) [sufficient5]
+    proof
+      thus 8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8 < 8 * dimindex (:N) by ASM_ARITH_TAC, hyp;
+      thus ODD (NUMERAL n DIV 2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)) <=>
+      ODD
+      (nsum (0..8 * dimindex (:N) - 1)
+       (\i.
+            2 EXP i *
+            bitval
+            (ODD
+            (NUMERAL n DIV
+             2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)))) DIV
+       2 EXP i)
+      proof
+        ODD (NUMERAL n DIV 2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)) <=>
+        (if i IN 0..8 * dimindex (:N) - 1
+         then bitval
+              (ODD
+              (NUMERAL n DIV
+               2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)))
+         else 0) =
+        1 [sufficient7] by (ASM_SIMP_TAC
+          [IN_NUMSEG; LE_0; ARITH_RULE `i < n ==> i <= n - 1`] THEN REWRITE_TAC [BITVAL_EQ_1]), hyp;
+        ODD (NUMERAL n DIV 2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)) <=>
+        (nsum (0..8 * dimindex (:N) - 1)
+         (\i.
+              2 EXP i *
+              bitval
+              (ODD
+              (NUMERAL n DIV
+               2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)))) DIV
+         2 EXP i) MOD
+        2 =
+        1 [sufficient6] by SIMP_TAC [DIGITSUM_DIV_MOD; FINITE_NUMSEG; BITVAL_BOUND_ALT], hyp, sufficient7;
+      qed by GEN_REWRITE_TAC RAND_CONV [ODD_MOD], hyp, sufficient6;
+    end;
+    8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8 < 8 * dimindex (:N) /\
+    ODD (NUMERAL n DIV 2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)) <=>
+    ODD
+    (nsum (0..8 * dimindex (:N) - 1)
+     (\i.
+          2 EXP i *
+          bitval
+          (ODD
+          (NUMERAL n DIV
+           2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)))) DIV
+     2 EXP i) [sufficient4] by MATCH_MP_TAC (TAUT `p /\ (q <=> q') ==> (p /\ q <=> q')`), sufficient5;
+  qed by ASM_REWRITE_TAC [], hyp, sufficient4;
+  forall i.
+      i < dimindex (:(((N)tybit0)tybit0)tybit0)
+      ==> (i < 8 * dimindex (:N) /\
+           8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8 <
+           dimindex (:(((N)tybit0)tybit0)tybit0) /\
+           ODD
+           (NUMERAL n DIV
+            2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)) <=>
+           i < dimindex (:(((N)tybit0)tybit0)tybit0) /\
+           ODD
+           (nsum (0..8 * dimindex (:N) - 1)
+            (\i.
+                 2 EXP i *
+                 bitval
+                 (ODD
+                 (NUMERAL n DIV
+                  2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8)))) DIV
+            2 EXP i)) [sufficient2] by REWRITE_TAC
+    [DIMINDEX_TYBIT0; ARITH_RULE `2 * 2 * 2 * n = 8 * n`], sufficient3;
+  forall i.
+      i < dimindex (:(((N)tybit0)tybit0)tybit0)
+      ==> ((bit :num->((((N)tybit0)tybit0)tybit0)word->bool) i
+           (word_bytereverse (word (NUMERAL n))) <=>
+           (bit :num->((((N)tybit0)tybit0)tybit0)word->bool) i
+           (word
+           (nsum (0..8 * dimindex (:N) - 1)
+           (\i.
+                2 EXP i *
+                bitval
+                (ODD
+                (NUMERAL n DIV
+                 2 EXP (8 * (dimindex (:N) - 1 - i DIV 8) + i MOD 8))))))) [sufficient] by REWRITE_TAC [BIT_WORD_BYTEREVERSE; BIT_WORD], sufficient2;
+qed by GEN_REWRITE_TAC I [WORD_EQ_BITS_ALT], sufficient;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   DEPTH_CONV
    ((!word_SIZE_CONV) ORELSEC NUM_MULT_CONV ORELSEC NUM_SUB_CONV) THENC
@@ -58427,60 +58880,91 @@ let WORD_PMUL_CONV =
   | _ -> failwith "WORD_PMUL_CONV";;
 
 let WORD_JSHL_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jshl (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word_shl (word(NUMERAL m):N word)
               (val(word(NUMERAL n):N word) MOD dimindex (:N))`,
-    REWRITE_TAC[word_jshl]) in
+    ("@binding:Library/words.ml:8276:12:__miz3_local_348557:0", {miz|parameter m n be num;
+word_jshl ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+word_shl ((word :num->(N)word) (NUMERAL m))
+(val ((word :num->(N)word) (NUMERAL n)) MOD dimindex (:N)) by REWRITE_TAC [word_jshl];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(BINOP2_CONV WORD_VAL_CONV (!word_SIZE_CONV) THENC
             NUM_MOD_CONV) THENC
   WORD_SHL_CONV;;
 
 let WORD_JSHR_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jshr (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word_ishr (word(NUMERAL m):N word)
                (val(word(NUMERAL n):N word) MOD dimindex (:N))`,
-    REWRITE_TAC[word_jshr]) in
+    ("@binding:Library/words.ml:8287:12:__miz3_local_348943:0", {miz|parameter m n be num;
+word_jshr ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+word_ishr ((word :num->(N)word) (NUMERAL m))
+(val ((word :num->(N)word) (NUMERAL n)) MOD dimindex (:N)) by REWRITE_TAC [word_jshr];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(BINOP2_CONV WORD_VAL_CONV (!word_SIZE_CONV) THENC
             NUM_MOD_CONV) THENC
   WORD_ISHR_CONV;;
 
 let WORD_JUSHR_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jushr (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word_ushr (word(NUMERAL m):N word)
                (val(word(NUMERAL n):N word) MOD dimindex (:N))`,
-    REWRITE_TAC[word_jushr]) in
+    ("@binding:Library/words.ml:8298:12:__miz3_local_349333:0", {miz|parameter m n be num;
+word_jushr ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+word_ushr ((word :num->(N)word) (NUMERAL m))
+(val ((word :num->(N)word) (NUMERAL n)) MOD dimindex (:N)) by REWRITE_TAC [word_jushr];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(BINOP2_CONV WORD_VAL_CONV (!word_SIZE_CONV) THENC
             NUM_MOD_CONV) THENC
   WORD_USHR_CONV;;
 
 let WORD_JROL_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jrol (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word_rol (word(NUMERAL m):N word) (val(word(NUMERAL n):N word))`,
-    REWRITE_TAC[word_jrol]) in
+    ("@binding:Library/words.ml:8309:12:__miz3_local_349724:0", {miz|parameter m n be num;
+word_jrol ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+word_rol ((word :num->(N)word) (NUMERAL m))
+(val ((word :num->(N)word) (NUMERAL n))) by REWRITE_TAC [word_jrol];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC RAND_CONV WORD_VAL_CONV THENC
   WORD_ROL_CONV;;
 
 let WORD_JROR_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jror (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word_ror (word(NUMERAL m):N word) (val(word(NUMERAL n):N word))`,
-    REWRITE_TAC[word_jror]) in
+    ("@binding:Library/words.ml:8317:12:__miz3_local_350014:0", {miz|parameter m n be num;
+word_jror ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+word_ror ((word :num->(N)word) (NUMERAL m))
+(val ((word :num->(N)word) (NUMERAL n))) by REWRITE_TAC [word_jror];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC RAND_CONV WORD_VAL_CONV THENC
   WORD_ROR_CONV;;
 
 let WORD_JDIV_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jdiv (word(NUMERAL m):N word) (word(NUMERAL n)) =
      (\a b. iword((int_sgn a * int_sgn b) * (abs a div abs b)))
      (ival(word(NUMERAL m):N word)) (ival(word(NUMERAL n):N word))`,
-    REWRITE_TAC[word_jdiv; imodular; GSYM INT_MUL_ASSOC]) in
+    ("@binding:Library/words.ml:8325:12:__miz3_local_350304:0", {miz|parameter m n be num;
+word_jdiv ((word :num->(N)word) (NUMERAL m))
+((word :num->(N)word) (NUMERAL n)) =
+(\a b. iword ((int_sgn a * int_sgn b) * abs a div abs b))
+(ival ((word :num->(N)word) (NUMERAL m)))
+(ival ((word :num->(N)word) (NUMERAL n))) by REWRITE_TAC [word_jdiv; imodular; GSYM INT_MUL_ASSOC];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RATOR_CONV(RAND_CONV WORD_IVAL_CONV THENC BETA_CONV) THENC
   RAND_CONV WORD_IVAL_CONV THENC BETA_CONV THENC
@@ -58491,12 +58975,18 @@ let WORD_JDIV_CONV =
   WORD_IWORD_CONV;;
 
 let WORD_JREM_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word_jrem (word(NUMERAL m):N word) (word(NUMERAL n):N word) =
      word_sub (word (NUMERAL m))
               (word_mul (word_jdiv (word (NUMERAL m)) (word (NUMERAL n)))
                         (word (NUMERAL n)))`,
-    REWRITE_TAC[word_jrem]) in
+    ("@binding:Library/words.ml:8340:12:__miz3_local_350950:0", {miz|parameter m n be num;
+(word_jrem :(N)word->(N)word->(N)word) (word (NUMERAL m))
+(word (NUMERAL n)) =
+word_sub (word (NUMERAL m))
+(word_mul (word_jdiv (word (NUMERAL m)) (word (NUMERAL n)))
+(word (NUMERAL n))) by REWRITE_TAC [word_jrem];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV (LAND_CONV WORD_JDIV_CONV THENC WORD_MUL_CONV) THENC
   WORD_SUB_CONV;;
@@ -58595,9 +59085,12 @@ let WORD_COMPUTE_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let WORD_TO_IWORD_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`word(NUMERAL n):N word = iword(ival(word(NUMERAL n):N word))`,
-    REWRITE_TAC[IWORD_IVAL]) in
+    ("@binding:Library/words.ml:8444:12:__miz3_local_356439:0", {miz|parameter n be num;
+(word :num->(N)word) (NUMERAL n) =
+iword (ival ((word :num->(N)word) (NUMERAL n))) by REWRITE_TAC [IWORD_IVAL];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC RAND_CONV WORD_IVAL_CONV;;
 
 let WORD_IREDUCE_CONV =

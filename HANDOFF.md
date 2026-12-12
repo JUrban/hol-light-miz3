@@ -2,6 +2,8 @@
 
 Start here on the new machine. The checked tree is for reading the exported proofs at their original file positions. Run the exporter against a separate checkout of John Harrison’s original source. Both trees and every byte offset in this handoff refer to HOL Light commit `433477862bb90b328a593e012e09390e99b2439b`.
 
+See the [migration report](handoff/REPORT.md) for audited coverage, proof automation, and typing measurements.
+
 ## Migration checkpoint
 
 Checkpoint part `native-105.zip` preserves 361 independent Jordan checks, 38 more Fifteen Theorem checks, and two original Apéry prefix attempt records. The Jordan archive includes the exact driver prefix and the recorded treatment of the historical refinement tactics.
@@ -52,7 +54,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 43,808 independently checked proofs across 432 original files and has 413 complete-file receipts. It adds 44 proofs. Original fresh HOL sessions returned the rewritten ranges with 44 sequents matched in `Examples/apery.ml`. [Download the 43,808-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43808).
+The latest source edition embeds 43,851 independently checked proofs across 432 original files and has 413 complete-file receipts. It adds 43 proofs. The original loading contexts returned the rewritten files after checking 853 embedded sequents in `Library/words.ml`. [Download the 43,851-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43851).
+
+The prior source edition embeds 43,808 independently checked proofs across 432 original files and has 413 complete-file receipts. It adds 44 proofs. Original fresh HOL sessions returned the rewritten ranges with 44 sequents matched in `Examples/apery.ml`. [Download the 43,808-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43808).
 
 The prior source edition embeds 43,764 independently checked proofs across 431 original files and has 413 complete-file receipts. It adds 357 proofs. The original loading contexts returned the rewritten files after checking 1,028 embedded sequents in `Jordan/jordan_curve_theorem.ml`. [Download the 43,764-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43764).
 

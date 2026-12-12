@@ -359,7 +359,7 @@ Library/tactician_light.ml	0	0	0	0	0	0	0	0
 Library/transc.ml	312	0	227	0	0	0	85	0
 Library/wo.ml	146	0	0	0	0	0	146	0
 Library/word_automata.ml	18	0	0	0	0	0	18	0
-Library/words.ml	810	0	0	0	0	0	810	0
+Library/words.ml	853	43	0	0	0	0	810	0
 Logic/birkhoff.ml	40	0	0	0	0	0	40	0
 Logic/canon.ml	28	0	0	0	0	0	28	0
 Logic/fol.ml	64	0	0	0	0	0	64	0

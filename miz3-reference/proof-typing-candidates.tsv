@@ -2507,6 +2507,8 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:10305:4:RING_MULTSYS_IDEMPO
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6129:4:RING_ISOMORPHISM_MONOMORPHISM_ALT:0	0	24	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6339:4:RING_MONOMORPHISM_TO_TRIVIAL_RING:0	0	24	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7351:4:RING_ISOMORPHISMS_PAIRED2:0	0	24	
+Library/words.ml	@binding:Library/words.ml:7438:12:__miz3_local_312821:0	0	24	
+Library/words.ml	@binding:Library/words.ml:7452:12:__miz3_local_313452:0	0	24	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14129:4:HADAMARD_THREE_CIRCLE:0	0	24	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1106:4:CONTRACTIBLE_SPHERE:0	0	24	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:8780:4:ACCESSIBLE_FRONTIER_ANR_INTER_COMPLEMENT_COMPONENT:0	0	24	

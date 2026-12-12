@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Library/words.ml": "91e8c017788109ffc57108e50a4412d206f34906a237a1dfeaea5ea0b89d36f8"
+  },
+  "loads": [
+    "Library/words.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/bdd.ml"
+  ]
+}

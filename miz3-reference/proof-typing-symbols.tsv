@@ -1,5 +1,5 @@
 symbol	count
-x	558126
+x	558127
 real_of_num	215119
 n	196962
 y	178416
@@ -122,7 +122,7 @@ i'	5757
 partition_line	5748
 holds	5741
 v'	5704
-bit	5660
+bit	5662
 euclidean	5629
 poly_ring	5617
 interpsigns	5591
@@ -324,6 +324,7 @@ ring_1	1715
 num_gcd	1705
 uv	1701
 order	1691
+word	1690
 partial	1686
 M'	1682
 RTC	1678
@@ -345,7 +346,6 @@ Atom	1606
 x6	1603
 derivative	1587
 rest	1569
-word	1569
 zs	1568
 args	1567
 euclid'closure	1567
@@ -521,6 +521,7 @@ Pred	818
 cl1	816
 box	805
 gterm	803
+ival	800
 met	800
 cl2	799
 n0	794
@@ -533,7 +534,6 @@ swap	783
 group_zpow	782
 |~	782
 fs	780
-ival	780
 subpath	778
 b0	777
 xminf	776
@@ -783,10 +783,10 @@ RESTRICTION	365
 tyin	365
 hreal_add	364
 set	363
+word_add	363
 ks	362
-word_add	362
+word_neg	362
 ring_powerseries	361
-word_neg	361
 current	360
 is_fixed	360
 variation	360
@@ -884,7 +884,7 @@ jordan'par_cell	298
 s0	298
 D2	297
 acs	297
-word_shl	296
+word_shl	297
 Box	293
 ITSET	293
 dest_frag	293
@@ -975,8 +975,8 @@ Zseq	245
 bitset	245
 surf	245
 u1	245
+word_sub	245
 l3	244
-word_sub	244
 dd	242
 inprod	242
 matan	242
@@ -1027,11 +1027,11 @@ isaresolvent	224
 finsat	223
 jordan'up	223
 termini	223
+word_ushr	223
 x_pow	223
 complex_root	222
 jordan'floor	222
 nc	222
-word_ushr	222
 DELETE	221
 SOME	221
 cfourier_coeff	221
@@ -1066,11 +1066,11 @@ word_popcount	212
 tile_upset	211
 pneg	210
 vv'	210
+word_sx	210
 xs	210
 df_bounds	209
 neg	209
 orthogonal_matrix	209
-word_sx	209
 conclusion	208
 nth_diff_strong_int	208
 nIs	207
@@ -1221,11 +1221,11 @@ init	159
 monic_vanishing_at	159
 localdegree	158
 m3	158
+word_subword	158
 yty	158
 gam0	157
 mc	157
 w0	157
-word_subword	157
 ++	156
 C5	156
 C6	156
@@ -1367,11 +1367,11 @@ G1	121
 gn	121
 len2	121
 nJt	121
+word_zx	121
 dd_bounds_list	120
 is_closest	120
 lis''	120
 locally_connected_space	120
-word_zx	120
 ap	119
 half	119
 int_lcm	119
@@ -1429,13 +1429,13 @@ gs	108
 homeomorphic_map	108
 homotopic_with	108
 psemresproof	108
+word_mul	108
 Wb	107
 _138031	107
 group_orbit	107
 invertible	107
 tanpoly	107
 twopow	107
-word_mul	107
 WFP	106
 modmul_group	106
 monomial_lt	106
@@ -1652,6 +1652,7 @@ interval_pos	71
 matroid_basis	71
 prob_carrier	71
 series_from_coeffs	71
+word_join	71
 I_SET	70
 arith_pair	70
 cumdays_before	70
@@ -1660,7 +1661,6 @@ df_lo	70
 jordan'other_end	70
 muI	70
 vertices	70
-word_join	70
 B0	69
 carleson_Ahat_trunc	69
 euclid'metric_space	69
@@ -1888,6 +1888,7 @@ IS_CLASH	45
 algebraic_span	45
 day_of_week	45
 integer_group	45
+word_ror	45
 Connected	44
 Tyvar	44
 _4313535	44
@@ -1909,7 +1910,6 @@ borel_measurable_on	43
 cvector_zero	43
 isagform	43
 ly	43
-word_ror	43
 B5	42
 MM	42
 carleson_Sinner	42
@@ -2021,6 +2021,7 @@ rowvector	35
 subun	35
 tile_yfull	35
 word_carryout	35
+word_rol	35
 Mn	34
 REVPERM	34
 Tp	34
@@ -2054,7 +2055,6 @@ t1'	33
 t2'	33
 taylor_interval	33
 vs	33
-word_rol	33
 _3720184	32
 a1a	32
 carleson_A	32
@@ -2504,6 +2504,8 @@ mono_unbounded	12
 nabs	12
 real_differentiable	12
 s'''	12
+word_bytereverse	12
+word_umax	12
 z''	12
 PERMUTATION	11
 PID	11
@@ -2532,9 +2534,8 @@ real_closed	11
 summery	11
 swappair	11
 transition	11
-word_bytereverse	11
 word_ule	11
-word_umax	11
+word_umin	11
 wty	11
 y_1	11
 y_2	11
@@ -2570,7 +2571,6 @@ sgn	10
 sup_int	10
 t0_space	10
 tm''	10
-word_umin	10
 A0	9
 BISIMIMULATION	9
 ConvexQuadrilateral	9
@@ -2656,6 +2656,7 @@ vap	8
 w'''	8
 word_igt	8
 word_ilt	8
+word_insert	8
 y_3	8
 y_4	8
 <_c	7
@@ -2693,7 +2694,6 @@ singleton_ring	7
 transpose	7
 u0'	7
 update	7
-word_insert	7
 word_jshl	7
 word_jushr	7
 xf	7
@@ -2844,6 +2844,7 @@ word_cand	5
 word_cor	5
 word_evenparity	5
 word_ige	5
+word_sxfrom	5
 ABORT	4
 AWHILE	4
 CONSTR	4
@@ -2926,7 +2927,6 @@ tm'	4
 u4	4
 uf	4
 word_UINT_MAX	4
-word_sxfrom	4
 word_ugt	4
 ycoord	4
 --	3
@@ -3205,6 +3205,8 @@ v_3	2
 vector_map	2
 vf	2
 weakly_valid_component	2
+word_udiv	2
+word_umod	2
 x64	2
 -->*	1
 -||->*	1
@@ -3314,9 +3316,8 @@ winding_number	1
 word1	1
 word_imax	1
 word_imin	1
+word_jrem	1
 word_saturate	1
-word_udiv	1
-word_umod	1
 x09	1
 x_pt	1
 xp	1

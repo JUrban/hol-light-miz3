@@ -248,7 +248,7 @@ Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	107	56	1407	1171	203798
 Library/word_automata.ml	18	16	4	122	2384	22686
-Library/words.ml	810	522	215	3010	919	75977
+Library/words.ml	853	524	217	3016	862	75977
 Logic/birkhoff.ml	40	29	16	735	3980	423209
 Logic/canon.ml	28	24	20	415	14103	242558
 Logic/fol.ml	64	56	39	642	3696	194773

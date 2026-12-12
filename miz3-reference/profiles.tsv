@@ -78,7 +78,7 @@ Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/arithmetic-ori
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
 Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/ranked-model-and-logic-proof-typing/model-checked-reprints/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/
-Library/words	checked	Library/words.ml	runs/corpus-main/16d6d56e9687b090bca4/|runs/eager-conversion-proofs/e1830d9bcaffde8ece12/|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/
+Library/words	partial	Library/words.ml	runs/corpus-main/16d6d56e9687b090bca4/|runs/eager-conversion-proofs/e1830d9bcaffde8ece12/|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/|runs/automatic-local-library-words-provenance-inferred-conversions-and-word-type/84eb8b882474d2cb70ac/
 GL/make	checked	GL/make.ml	runs/corpus-main/63852ef5d1180f787139/|runs/gl-typing-ranked-replay/4e7e5cbbb23d02310427/|runs/repair-wave-128-GL-inductive-set/be8954016bc4c5f7762e/|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/
 100/liouville	checked	100/liouville.ml	runs/corpus-main/c313a673ec656a34b10d/
 Library/primitive	checked	Library/primitive.ml	runs/corpus-main/48389512bb6ce2306e4d/|runs/repair-wave-74-Library-primitive/48389512bb6ce2306e4d/
@@ -183,7 +183,7 @@ WZ/make	pending	WZ/make.ml
 100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
 100/pnt	selected bindings partial	100/pnt.ml	runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/
 100/isoperimetric	selected bindings partial	100/isoperimetric.ml	runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/
-Library/apery	selected bindings partial	Examples/apery.ml	runs/corpus-long/4b0c25a89af09a541af7/|runs/corpus/4b0c25a89af09a541af7/|runs/apery-original-cauchy-descendant-context/6b81be3882bbadfabed7/|runs/apery-original-boundary-certificate-prefix/a7ff27ee294efb52b520/|runs/apery-original-through-sigma/9bd467b7987e441117c9/|runs/apery-original-through-sigma/ec64d6c423b77bb8a997/
+Library/apery	selected bindings partial	Examples/apery.ml	runs/apery-original-boundary-certificate-prefix/a7ff27ee294efb52b520/|runs/apery-original-cauchy-descendant-context/6b81be3882bbadfabed7/|runs/apery-original-through-sigma/9bd467b7987e441117c9/|runs/apery-original-through-sigma/ec64d6c423b77bb8a997/|runs/corpus-long/4b0c25a89af09a541af7/|runs/corpus/4b0c25a89af09a541af7/
 Formal_ineqs/make-ineqs	selected bindings partial	Formal_ineqs/make.ml|Formal_ineqs/examples.hl|Formal_ineqs/examples_poly.hl|Formal_ineqs/examples_flyspeck.hl	runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/|runs/taylor-original-driver/4b1475033ed031e5fa85/
 Multivariate/make_complex	pending	Multivariate/make_complex.ml	
 Autoformalization/carleson	selected bindings checked	Autoformalization/carleson.ml	runs/carleson-three-original-retries/3072a8f61661c2fca551/|runs/fourier-carleson/d661f31e1fb03b0a441d/
