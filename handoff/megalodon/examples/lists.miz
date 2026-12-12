@@ -1,0 +1,11 @@
+!(l:(A)list). (REVERSE (REVERSE l) = l)
+proof
+  set P = (\l:(A)list. REVERSE (REVERSE l) = l);
+  (P []) [empty] by SIMP_TAC, REVERSE;
+  now [step]
+    let h be A;
+    let t be (A)list;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, REVERSE, REVERSE_APPEND, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
