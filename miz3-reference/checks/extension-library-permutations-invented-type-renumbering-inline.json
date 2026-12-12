@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Library/permutations.ml": "768fbbacd48eb9a5e030b300f10d0707bf8104832a2ab7aaca7141a5bb5cb095"
+  },
+  "loads": [
+    "Library/permutations.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [],
+  "original_source_sha256": "0e0a25573ace9bcbf7ccb0d0343b4aa4ff2d9fa5c8998e239acde0666c1827e4"
+}

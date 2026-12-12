@@ -41,7 +41,7 @@ Examples/hol88	checked	Examples/hol88.ml	runs/corpus-main/4e99e47b970c4aa8f80a/|
 Library/products	checked	Library/products.ml	runs/corpus-main/a24eb0657e0c112c7f85/|runs/library-products-original-prerequisites-unknown-provenance-replay/72197c303bbe38f184b1/|runs/repair-wave-53-static-local-backfill/f91ffde08904955b04a9/
 Library/rstc-reduct	checked	Library/rstc.ml|Examples/reduct.ml	runs/corpus-main/9e3a084111e5188db069/
 Library/agm	checked	Library/agm.ml	runs/corpus-main/306b86dd2b440314069e/
-Library/integer	checked	Library/integer.ml	runs/corpus-main/5a260789206a0221003e/|runs/repair-wave-145-Library-integer-direct-rules/b7b5208dab86d7bc02ea/
+Library/integer	checked	Library/integer.ml	runs/corpus-main/5a260789206a0221003e/|runs/repair-wave-145-Library-integer-direct-rules/b7b5208dab86d7bc02ea/|runs/library-integer-original-prerequisites-unknown-provenance-replay/305a8c730ff83676f544/
 Examples/combin	checked	Examples/combin.ml	runs/corpus-main/eda4b8fcd5b1a22670ab/
 100/ramsey	checked	100/ramsey.ml	runs/corpus-main/49fb028fba13b5f657f2/|runs/repair-wave-144-100-ramsey-direct-rules/f2b921e2484525931bde/|runs/repair-wave-83-structured-developments/279b0503408c7915ecca/
 Ntrie/ntrie	checked	Ntrie/ntrie.ml	runs/corpus-main/fb0a96349e976a743b24/
@@ -49,9 +49,9 @@ RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read	checked	RichterHilbertAxiom
 100/inclusion_exclusion	checked	100/inclusion_exclusion.ml	runs/corpus-main/b0a23253bef45910dfa9/
 Examples/cooper	partial	Examples/cooper.ml	runs/automatic-local-examples-cooper-provenance-inferred-23582-26922-core-fixed/b40b1de026eeb5c99020/|runs/automatic-local-examples-cooper-provenance-inferred-52543-rewrite-conversion/31c81ea628c4c553608a/|runs/corpus-main/af52a617926c91731d44/|runs/repair-wave-08-anonymous/af52a617926c91731d44/|runs/repair-wave-53-static-local-backfill/99279ee3b3bf4c80631a/
 Mizarlight/make	checked	Mizarlight/make.ml	runs/corpus-main/4b1c52408ea731853684/|runs/repair-wave-14-mizarlight/4b1c52408ea731853684/|runs/repair-wave-193-mizarlight-original-source-inventory/4b1c52408ea731853684/
-Library/permutations	checked	Library/permutations.ml	runs/corpus-main/e6e9435cba4d274219b0/|runs/repair-wave-53-static-local-backfill/8cc9f22eaf24d5e9c422/
+Library/permutations	checked	Library/permutations.ml	runs/corpus-main/e6e9435cba4d274219b0/|runs/repair-wave-53-static-local-backfill/8cc9f22eaf24d5e9c422/|runs/library-permutations-original-prerequisites-unknown-provenance-replay/37e2e13d62869d5e5063/
 Examples/sos	checked	Examples/sos.ml	runs/corpus-main/5893ee6587c5f8fc349a/
-Library/wo	checked	Library/wo.ml	runs/corpus-main/24f8a39e30b540e03dd0/
+Library/wo	checked	Library/wo.ml	runs/corpus-main/24f8a39e30b540e03dd0/|runs/library-wo-original-prerequisites-unknown-provenance-replay/a409893f6c1a5ab4895f/
 QBF/make	checked	QBF/make.ml	runs/corpus-main/385f7560b3307769e3b1/|runs/repair-wave-17-QBF-make/385f7560b3307769e3b1/|runs/repair-wave-18-QBF-make/385f7560b3307769e3b1/|runs/repair-wave-192-qbf-original-source-inventory/385f7560b3307769e3b1/
 100/gcd	checked	100/gcd.ml	runs/corpus-main/732dd57e5b7ee8fa23fe/|runs/repair-wave-19-100-gcd/732dd57e5b7ee8fa23fe/|runs/repair-wave-83-structured-developments/baa55218353bdc813489/
 100/fta	checked	100/fta.ml	runs/corpus-main/a00bc3ba56b580a29c35/|runs/typing-prominent-articles/b95cb2a80a15779b2502/
@@ -178,7 +178,7 @@ Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fi
 100/buffon	selected bindings checked	100/buffon.ml	runs/100-buffon-original-prerequisites/0021fd0b0a3f12bb294f/
 100/independence	selected bindings partial	100/independence.ml	runs/100-independence-original-prerequisites/6828bc977d434f5e77d5/|runs/cauchy-descendants-original-context/a6218768371f04c7beca/
 Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/
-Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/|runs/gamma-saved-exports-independent/independent-checks-of-saved-exports/|runs/multivariate-gamma-original-prerequisites-fixed-local-proofs/ea3e307e7d89125e5ecf/|runs/multivariate-gamma-original-prerequisites-ranked-typing-current-exporter/0e1c2d750b517b0da589/|runs/multivariate-gamma-original-prerequisites-composed-proof-initializers/05f447e06f3b3cc3eb12/
+Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/|runs/gamma-saved-exports-independent/independent-checks-of-saved-exports/|runs/multivariate-gamma-original-prerequisites-composed-proof-initializers/05f447e06f3b3cc3eb12/|runs/multivariate-gamma-original-prerequisites-fixed-local-proofs/ea3e307e7d89125e5ecf/|runs/multivariate-gamma-original-prerequisites-ranked-typing-current-exporter/0e1c2d750b517b0da589/
 WZ/make	pending	WZ/make.ml	
 100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
 100/pnt	selected bindings partial	100/pnt.ml	runs/100-pnt-original-prerequisites-ranked-typing-current-exporter/95485042123b6a456b7b/|runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/|runs/pnt-saved-exports-independent/independent-checks-of-saved-exports/

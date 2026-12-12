@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Library/integer.ml": "e34337dc3cd57828f2f21164f6eab43aebb0669d49d7349d44892aebb99f9d6c"
+  },
+  "loads": [
+    "Library/integer.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [],
+  "original_source_sha256": "d58b730cd0deceb77ba19d452afe7b05f1c8505a1d76a4862515979587786e87"
+}

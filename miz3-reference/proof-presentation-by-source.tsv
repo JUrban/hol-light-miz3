@@ -247,14 +247,14 @@ Library/fieldtheory.ml	344	32	30	1670	790	737185
 Library/floor.ml	100	15	12	121	459	25741
 Library/frag.ml	39	33	12	195	1487	24447
 Library/grouptheory.ml	1207	76	64	2660	725	649923
-Library/integer.ml	218	89	41	381	327	31502
+Library/integer.ml	218	22	20	187	117	14641
 Library/isum.ml	96	10	8	37	448	11265
 Library/iter.ml	12	4	4	78	450	39394
 Library/jacobi.ml	57	4	4	167	1322	243852
 Library/matroids.ml	156	91	61	641	1118	61847
 Library/modmul_group.ml	13	2	2	29	1758	11927
 Library/multiplicative.ml	33	28	20	261	1848	72090
-Library/permutations.ml	140	79	59	684	1200	397133
+Library/permutations.ml	140	31	31	374	417	196403
 Library/pocklington.ml	201	145	110	1540	1729	38896
 Library/poly.ml	118	21	19	207	996	45333
 Library/pratt.ml	43	28	21	524	1850	109001
@@ -266,7 +266,7 @@ Library/ringtheory.ml	2062	164	148	5336	637	768805
 Library/rstc.ml	119	2	1	30	130	15590
 Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434
-Library/wo.ml	146	107	56	1407	1171	203798
+Library/wo.ml	146	26	24	1059	287	83490
 Library/word_automata.ml	18	16	4	122	2384	22686
 Library/words.ml	858	129	129	1283	339	45229
 Logic/birkhoff.ml	40	29	16	735	3980	423209

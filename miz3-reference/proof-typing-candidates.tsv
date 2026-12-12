@@ -104,7 +104,6 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9752:4:TAYLOR_CATN:0	282	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:4455:4:INDUCT_MATRIX_ELEMENTARY_ALT:0	279	578	1
 GL/completeness.ml	@binding:GL/completeness.ml:630:4:ACCESSIBILITY_LEMMA:0	276	2558	91
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10899:4:CONTINUOUS_ON_MEASURE_IN_PORTION:0	275	923	30
-Library/permutations.ml	@binding:Library/permutations.ml:364:4:HAS_SIZE_PERMUTATIONS:0	270	565	12
 Library/words.ml	@binding:Library/words.ml:3346:14:__miz3_local_137654:0	268	1097	1
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:244:4:CARD_SUBSETS_STEP:0	268	636	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:18992:4:HOMOTOPIC_LOOPS_SHIFTPATH:0	267	1098	101
@@ -129,7 +128,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42098:4:CAR
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:276:4:REAL_MULTIPLICATIVE_CONVOLUTION:0	227	622	535
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:95:4:MULTIPLICATIVE_CONVOLUTION:0	227	609	501
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:141:4:REAL_CONVEX_SUM_BOUND_LT:0	226	565	51
-Library/permutations.ml	@binding:Library/permutations.ml:1316:4:CARD_EVEN_PERMUTATIONS:0	225	641	134
 Library/pocklington.ml	@binding:Library/pocklington.ml:1888:4:PRIMITIVE_ROOT_IMAGE:0	225	558	74
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10389:4:UNIT_INTERVAL_CONVEX_HULL:0	219	778	352
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:414:4:MOBIUS_INVERSION:0	218	677	1
@@ -245,7 +243,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEA
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:38572:4:VZETA_SUPERLEVEL_OPEN:0	133	546	19
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5250:4:HAS_MEASURE_IMAGE_STD_SIMPLEX:0	133	519	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:979:4:CFOURIER_DIRICHLET_SUM:0	133	440	50
-Library/permutations.ml	@binding:Library/permutations.ml:1367:4:SIGN_INVOLUTION:0	133	351	22
 Logic/canon.ml	@binding:Logic/canon.ml:61:4:FINITE_SUBSET_SKOLEM:0	133	286	30
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11856:4:CLOSED_SLICE:0	132	434	24
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:1340:4:CFOURIER_PARTIAL_SPLIT:0	131	514	57
@@ -333,7 +330,6 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:254:4:EXIST_TRANSITION_thm7:0	1
 Probability/expectation.ml	@binding:Probability/expectation.ml:20459:4:SIGNED_MEASURE_DIFFERENCE:0	100	311	7
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:203:4:ATOM_EQ_FALSE:0	100	279	1
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:523:4:G1_TRAD:0	100	278	1
-Library/permutations.ml	@binding:Library/permutations.ml:1533:4:SUM_OVER_PERMUTATIONS_INSERT:0	100	275	108
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2132:4:LEADSTO2_thm1:0	100	253	1
 100/four_squares.ml	@binding:100/four_squares.ml:170:4:ZSET_FINITE:0	100	229	7
 Probability/distributions.ml	@binding:Probability/distributions.ml:4647:4:GEOMETRIC_CHAR_FN_IM:0	99	725	1
@@ -570,8 +566,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:6506:4:HL_B
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:6477:4:HL_FWD_LE_MAXIMAL:0	54	288	57
 sets.ml	@binding:sets.ml:2334:4:CARD_UNIONS_LE:0	54	138	40
 Library/primitive.ml	@binding:Library/primitive.ml:270:4:PRIMITIVE_ROOT_MODULO_PRIME:0	54	118	9
-Library/wo.ml	@binding:Library/wo.ml:570:14:QOSET_MAX:0	54	101	324
-Library/wo.ml	@binding:Library/wo.ml:570:4:QOSET_MIN:0	54	101	324
 Probability/independence.ml	@binding:Probability/independence.ml:534:4:FIRST_BOREL_CANTELLI:0	53	332	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28998:4:ALEXANDROFF_COMPACTIFICATION_UNIQUE:0	53	208	204
 Probability/clt.ml	@binding:Probability/clt.ml:8598:4:SUMMABLE_VARIANCE_FROM_CONVERGENCE_V2:0	53	182	1
@@ -581,7 +575,6 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:301:4:EXIST_TRANSITION_thm10:0	
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8488:4:DIM_SPECIAL_SUBSPACE:0	53	121	261
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:665:4:MILLER_RABIN_PSEUDOPRIME_BOUND_LT:0	53	113	4
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:548:4:LEADSTO_thm9:0	53	106	1
-Library/permutations.ml	@binding:Library/permutations.ml:232:4:PERMUTES_RESTRICT_SET:0	53	101	9
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:8810:4:NEGLIGIBLE_DIFFERENTIABLE_IMAGE_LOWDIM:0	52	330	17
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:228:4:ARITH_QDIAG:0	52	258	40
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:13093:4:LEBESGUE_DENSITY_THEOREM_LIFT_CBALL:0	52	167	15
@@ -596,8 +589,6 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:20898:4:ISOMORPHIC_RING_POL
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:834:4:OUTERGA_ASSOC:0	51	160	313
 Probability/clt.ml	@binding:Probability/clt.ml:8906:4:THREE_SERIES_CONDITION1:0	51	160	1
 Logic/canon.ml	@binding:Logic/canon.ml:488:4:LOWMOD_HOLDS:0	51	148	430
-Library/permutations.ml	@binding:Library/permutations.ml:1278:4:SUM_PERMUTATIONS_COMPOSE_L:0	51	142	1
-Library/permutations.ml	@binding:Library/permutations.ml:1297:4:SUM_PERMUTATIONS_COMPOSE_R:0	51	142	1
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:540:4:COMP_UNITY_cor14:0	51	138	1
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:355:4:MOBIUS_MULT:0	51	117	133
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526:0	50	342	156
@@ -641,7 +632,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11100:4:HAS_R
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:50:24:SCHNIRELMANN_LBOUND:0	47	134	152
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:50:4:SCHNIRELMANN_UBOUND:0	47	134	150
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1538:4:HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS_BOUNDED:0	47	130	1
-Library/permutations.ml	@binding:Library/permutations.ml:1266:4:SUM_PERMUTATIONS_INVERSE:0	47	124	1
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4395:4:JUNCTION_LEFT:0	47	123	29
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5238:4:INDEPENDENT_STDBASIS:0	47	118	102
 Probability/measure.ml	@binding:Probability/measure.ml:331:4:PROB_COUNTABLY_ADDITIVE:0	47	117	1
@@ -740,7 +730,6 @@ Logic/givensem.ml	@binding:Logic/givensem.ml:212:4:GIVEN_INVARIANT:0	37	139	1100
 Logic/given.ml	@binding:Logic/given.ml:841:4:GIVEN_INVARIANT:0	37	134	958
 Probability/expectation.ml	@binding:Probability/expectation.ml:863:4:NULL_EVENT_COUNTABLE_UNION:0	37	124	16
 Library/prime.ml	@binding:Library/prime.ml:535:4:COPRIME_NPRODUCT_EQ:0	37	77	1
-Library/permutations.ml	@binding:Library/permutations.ml:1410:4:PERMUTES_CYCLIC:0	37	76	55
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1506:4:ARBITRARY_INTERSECTION_OF_RELATIVE_TO:0	37	70	85
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1536:4:FINITE_INTERSECTION_OF_RELATIVE_TO:0	37	70	85
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1566:4:COUNTABLE_INTERSECTION_OF_RELATIVE_TO:0	37	70	85
@@ -1001,7 +990,6 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1770:4:DIAGON
 Library/prime.ml	@binding:Library/prime.ml:2158:4:ITERATE_LCM_DIVIDES_GEN:0	24	43	15
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:766:4:PROVES_MONO:0	24	41	1
 Complex/quelim.ml	@binding:Complex/quelim.ml:169:4:CONSTANT_DEGREE:0	24	41	21
-Library/integer.ml	@binding:Library/integer.ml:1022:4:INT_PRIMES_INFINITE:0	24	39	81
 Library/prime.ml	@binding:Library/prime.ml:2116:4:DIVIDES_ITERATE_GCD_GEN:0	24	39	15
 sets.ml	@binding:sets.ml:2613:4:INVOLUTION_EVEN_NOFIXPOINTS:0	24	39	54
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:357:4:INTERVAL_BOUNDS_NULL_1:0	24	36	8
@@ -1086,7 +1074,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:114:4:HAS_MEASURE_INTER
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:395:4:MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME:0	20	79	39
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:10093:4:INTERVAL_EQ_EMPTY:0	20	71	110
 int.ml	@binding:int.ml:134:4:int_mul_th:0	20	70	22
-Library/permutations.ml	@binding:Library/permutations.ml:1416:4:PERMUTES_CYCLIC_N:0	20	57	13
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:220:4:UNLESS_STMT_thm4:0	20	49	1
 100/ballot.ml	@binding:100/ballot.ml:122:4:NUMSEG_RESTRICT_SUC:0	20	42	3
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20845:4:HAS_BOUNDED_VARIATION_COUNTABLE_DISCONTINUITIES:0	20	40	23
@@ -1249,7 +1236,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:28654:4:FUBINI_TONELLI_
 Logic/skolem.ml	@binding:Logic/skolem.ml:999:4:SKOLEMIZE_SATISFIABLE:0	15	25	2
 Permutation/permuted.ml	@binding:Permutation/permuted.ml:33:4:PERMUTED_SYM:0	15	24	5
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:3241:4:BOUNDED_CLOSED_NEST:0	15	23	64
-Library/permutations.ml	@binding:Library/permutations.ml:933:4:PERMUTATION:0	15	22	17
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:27:4:DIM_HYPERPLANE:0	15	20	3
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:879:4:POLY_ROOTS_FINITE_SET:0	15	16	4
 Library/poly.ml	@binding:Library/poly.ml:1185:4:POLY_ROOTS_FINITE_SET:0	15	15	4
@@ -1315,7 +1301,6 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1411:4:GEOM_MVBASIS_RID:0	13	31	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24614:4:SETDIST_TRANSLATION:0	13	29	9
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15964:4:SETDIST_TRANSLATION:0	13	29	9
-Library/permutations.ml	@binding:Library/permutations.ml:892:4:PERMUTATION_FINITE_SUPPORT:0	13	26	40
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7436:4:VECTOR_IN_ORTHOGONAL_SPANNINGSET:0	13	26	73
 Library/primitive.ml	@binding:Library/primitive.ml:1457:4:POWER_RESIDUE_MODULO_ODD:0	13	25	201
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6271:4:MATRIX_LEFT_INVERTIBLE_INDEPENDENT_COLUMNS:0	13	23	78
@@ -1382,7 +1367,6 @@ Probability/measure.ml	@binding:Probability/measure.ml:988:4:PROB_IS_SIGNED_MEAS
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:466:4:DISJ_COMM_lemma:0	12	19	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:571:4:CONJ_COMM_lemma:0	12	19	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	12	18	3
-Library/permutations.ml	@binding:Library/permutations.ml:978:4:PERMUTATION_PERMUTES:0	12	18	17
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7291:4:SEPARATING_HYPERPLANE_COMPACT_COMPACT:0	12	18	10
 Library/poly.ml	@binding:Library/poly.ml:1481:4:POLY_ADD_IDENT:0	12	17	5
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:16791:4:EUCLIDEAN_INTEGER_RING:0	12	15	15
@@ -1523,7 +1507,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:10292:4:ABSOL
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23601:4:SERIES_BILINEAR_UNIQUE:0	9	19	1
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:597:4:ENSURES_cor2:0	9	18	1
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3412:4:Multivariate_taylor.partial_x:0	9	17	7
-Library/permutations.ml	@binding:Library/permutations.ml:1432:4:PERMUTATION_CYCLIC:0	9	17	9
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3847:4:OPEN_MEASURABLE_INNER_DIVISION:0	9	17	282
 GL/modal.ml	@binding:GL/modal.ml:193:4:SUBFORMULA_LIST:0	9	16	13
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28462:4:EMBEDDING_MAP_INL:0	9	16	4
@@ -1581,7 +1564,6 @@ Permutation/permutation.ml	@binding:Permutation/permutation.ml:95:4:MEM_PERMUTAT
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42326:4:CARLESON_FINITE_KSEG:0	8	17	4
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42541:4:GUARD_NSEG:0	8	17	7
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42552:4:CARLESON_FINITE_NSEG:0	8	17	4
-Library/permutations.ml	@binding:Library/permutations.ml:1438:4:PERMUTATION_CYCLIC_N:0	8	17	16
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:4517:4:NEGLIGIBLE_SUBSET:0	8	17	9
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1486:4:LEADSTO_thm29_lemma06:0	8	17	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:818:4:OR_AND_DISTR_lemma:0	8	17	1
@@ -2153,6 +2135,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:4837:4:INTEGRAL_DOMAIN_DIVI
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5232:4:HOMOLOGY_ADDITIVITY_AXIOM_GEN:0	0	71	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28895:4:LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT:0	0	71	
 EC/edwards.ml	@binding:EC/edwards.ml:216:4:EDWARDS_ADD_SYM:0	0	70	
+Library/wo.ml	@binding:Library/wo.ml:698:4:WQOSET_POINTWISE:0	0	70	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17:12:__miz3_local_841:0	0	69	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11099:4:OPEN_SEGMENT_DESCALE:0	0	69	
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:4934:4:INVERSE_FUNCTION_THEOREM_AFFINE:0	0	69	
@@ -2408,6 +2391,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:31404:4:BAIRE_COMPOSE
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:18217:4:graph_isomorphic_trans:0	0	32	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3528:4:continuous_sum:0	0	32	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16616:4:GROUP_EXACTNESS_ISOMORPHISM_EQ_MONO_EPI:0	0	32	
+Library/permutations.ml	@binding:Library/permutations.ml:364:4:HAS_SIZE_PERMUTATIONS:0	0	32	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18387:4:POWSER_MUL_0:0	0	32	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2959:4:SUBRING_GENERATED:0	0	32	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14388:4:RELATIVE_INTERIOR_SEGMENT:0	0	32	
@@ -2586,6 +2570,9 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:18768:4:POWSER_CLAUSES:0	0	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18797:4:POLY_CLAUSES:0	0	23	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6355:4:RING_EPIMORPHISM_TO_TRIVIAL_RING:0	0	23	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7830:4:CARTESIAN_PRODUCT_SUBRING_OF_PRODUCT_RING:0	0	23	
+Library/wo.ml	@binding:Library/wo.ml:347:19:WQOSET_NOBAD_SUBSEQ:0	0	23	
+Library/wo.ml	@binding:Library/wo.ml:347:40:WQOSET_ANTICHAIN:0	0	23	
+Library/wo.ml	@binding:Library/wo.ml:347:5:WQOSET_NOBAD:0	0	23	
 Library/words.ml	@binding:Library/words.ml:2631:4:IVAL_WORD_IMAX:0	0	23	
 Library/words.ml	@binding:Library/words.ml:2665:4:IVAL_WORD_IMIN:0	0	23	
 Library/words.ml	@binding:Library/words.ml:751:4:DIVIDES_VAL_WORD_EQ:0	0	23	
@@ -2619,11 +2606,14 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:5346:4:GROUP_ORBIT:0	0	22
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5435:4:CLOSED_GROUP_ORBIT:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5469:4:GROUP_ACTION_INVARIANT_SUBSET:0	0	22	
 Library/jacobi.ml	@binding:Library/jacobi.ml:890:4:INT_JACOBI_RMUL:0	0	22	
+Library/permutations.ml	@binding:Library/permutations.ml:244:4:PERMUTES_CARTESIAN_PRODUCT:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3254:4:SUBRING_GENERATED_INSERT_ZERO:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6024:4:SUBRING_OF_HOMOMORPHIC_PREIMAGE:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6780:4:SUBRING_RING_IMAGE:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7449:4:RING_ISOMORPHISMS_PROD_RING_SWAP:0	0	22	
+Library/wo.ml	@binding:Library/wo.ml:598:14:TOSET_MAX:0	0	22	
+Library/wo.ml	@binding:Library/wo.ml:598:4:TOSET_MIN:0	0	22	
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2316:4:HOLOMORPHIC_CONSTANT_RE:0	0	22	
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2353:4:HOLOMORPHIC_CONSTANT_IM:0	0	22	
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:2106:4:CPRODUCT_CLAUSES:0	0	22	
@@ -2747,6 +2737,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:1591:4:RING_PRODUCT_CLAUSES
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7866:4:RING_IDEAL_CARTESIAN_PRODUCT:0	0	19	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:810:4:RING_OF_NUM_CLAUSES:0	0	19	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:939:4:RING_SUM_CLAUSES_NUMSEG_ALT:0	0	19	
+Library/wo.ml	@binding:Library/wo.ml:1218:4:WO_ORDINAL:0	0	19	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:540:4:VALID_PATH_JOIN_EQ:0	0	19	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:6224:4:NULLHOMOTOPIC_INTO_SPHERE_EXTENSION:0	0	19	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5517:4:GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP:0	0	19	
@@ -3026,6 +3017,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:3494:4:SUBGROUP_OF_HOMOMO
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:4126:4:ABELIAN_GROUP_HOMOMORPHISM_GROUP_MUL:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8111:4:SUBGROUP_GROUP_IMAGE:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8995:4:GROUP_ELEMENT_ORDER_POW:0	0	14	
+Library/permutations.ml	@binding:Library/permutations.ml:892:4:PERMUTATION_FINITE_SUPPORT:0	0	14	
 Library/products.ml	@binding:Library/products.ml:170:4:NPRODUCT_RELATED:0	0	14	
 Library/products.ml	@binding:Library/products.ml:557:4:IPRODUCT_RELATED:0	0	14	
 Library/products.ml	@binding:Library/products.ml:876:4:PRODUCT_RELATED:0	0	14	
@@ -3211,6 +3203,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:2875:4:SUM_GROUP_CLAUSES:
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5262:4:SUBGROUP_OF_GROUP_STABILIZER:0	0	12	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:530:4:GROUP_ZPOW_POW:0	0	12	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8080:4:GROUP_ISOMORPHISM_GROUP_KERNEL_GROUP_IMAGE:0	0	12	
+Library/permutations.ml	@binding:Library/permutations.ml:461:4:RESTRICT_COMPOSE:0	0	12	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:15246:4:BEZOUT_RING_IMP_BEZOUT:0	0	12	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:16450:4:VNREGULAR_PROD_RING:0	0	12	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:26168:4:POLY_VARPOW_RECIP_RECIP:0	0	12	

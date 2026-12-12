@@ -22,7 +22,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	64668	149
 Multivariate/paracompact.ml	35	64185	189
 Logic/unif.ml	66	63820	179
-Library/wo.ml	146	60490	93
 Multivariate/misc.ml	180	51250	170
 Logic/given.ml	73	47024	169
 Examples/pell.ml	69	44349	119
@@ -30,7 +29,6 @@ Examples/pell.ml	69	44349	119
 Library/analysis.ml	483	43918	113
 Multivariate/determinants.ml	319	42543	165
 Library/primitive.ml	57	40733	114
-Library/permutations.ml	140	37135	100
 Autoformalization/fifteen_theorem.ml	961	36869	65
 Logic/skolem.ml	31	34434	131
 Geometric_Algebra/geometricalgebra.ml	216	34315	125
@@ -94,7 +92,6 @@ Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	62	11203	93
 Library/calc_real.ml	66	11005	39
 Examples/cooper.ml	117	10970	63
-Library/integer.ml	218	10861	61
 Unity/mk_unless.ml	54	10606	49
 Arithmetic/definability.ml	35	9496	81
 Logic/fole.ml	49	9308	100
@@ -250,10 +247,10 @@ Tutorial/Number_theory.ml	23	849	26
 Rqe/dedmatrix_thms.ml	13	847	29
 Formal_ineqs/trig/atn.hl	31	842	32
 Examples/dlo.ml	14	799	31
-Library/products.ml	150	798	45
 ind_types.ml	30	797	33
 100/circle.ml	5	791	50
 EC/jacobian.ml	25	761	2
+Library/products.ml	150	759	45
 Rqe/poly_ext.ml	11	755	14
 grobner.ml	4	754	17
 EC/montwe.ml	12	727	4
@@ -290,8 +287,10 @@ Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
 Examples/safetyliveness.ml	3	454	17
 Probability/martingales.ml	82	439	11
+Library/wo.ml	146	436	20
 Multivariate/msum.ml	83	392	41
 Autoformalization/sarkovskii.ml	157	389	20
+Library/permutations.ml	140	387	24
 Multivariate/wlog_examples.ml	27	376	23
 Rqe/pdivides_thms.ml	2	362	18
 miz3/Samples/icms.ml	7	361	13
@@ -395,6 +394,7 @@ Examples/complexpolygon.ml	7	7	1
 Rqe/lift_qelim.ml	3	7	4
 Functionspaces/utils.ml	3	6	2
 Rqe/rqe_tactics_ext.ml	1	6	2
+Library/integer.ml	218	5	4
 EC/excluderoots.ml	9	4	3
 Formal_ineqs/arith/arith_num.hl	62	4	3
 Tutorial/Custom_tactics.ml	3	3	1
