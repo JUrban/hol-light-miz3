@@ -1,0 +1,23 @@
+{
+  "archive": "automatic-local-library-calc_real-provenance-inferred-87409-87990-91032-91879-94942-eager-rule-lists/archives/f35469a9560a003ed5bf.zip",
+  "archive_sha256": "19bfb0eeadea99d1c22cea4bcbed372e285b15c012b5a513fa183be048a650f6",
+  "corpus_transcript": "runs/automatic-local-library-calc_real-provenance-inferred-87409-87990-91032-91879-94942-eager-rule-lists/f35469a9560a003ed5bf/independent.log",
+  "enclosing_binding": "REALCALC_SQRT_CONV/PROVE_1_LE_SQRT",
+  "file": "Library/calc_real.ml",
+  "literal_call": "prove(tm,tac)",
+  "ordinary_signature": "val REALCALC_CONV :\n  term -> ((num * num) ref * (num -> num)) * ((num * thm) ref * (num -> thm)) =\n  <fun>",
+  "original_range": [
+    95585,
+    95598
+  ],
+  "original_sha256": "53e9bf9a126419fbf5d3c24e8408b72d712fac10b6a04d160ea0bd9fad9a5385",
+  "reason": "The local square-root proof function receives the proposition from the operand and precision of the caller\u2019s REALCALC_CONV evaluation. It builds a theorem for that invocation.",
+  "reproduction_phrases": [
+    "needs \"Library/calc_real.ml\";;",
+    "REALCALC_CONV;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 370,
+  "transcript_member": "independent.log",
+  "transcript_sha256": "b1386ebbbfb6cfd4eb9917d6e045aa76f1b7d98365c146718c09df287590131e"
+}

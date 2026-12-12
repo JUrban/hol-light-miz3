@@ -315,7 +315,7 @@ Jordan/parse_ext_override_interface.ml	0	0	0	0	0	0	0	0
 Jordan/real_ext.ml	77	0	0	0	0	0	77	0
 Jordan/real_ext_geom_series.ml	2	0	0	0	0	0	2	0
 Jordan/tactics_ext.ml	0	0	0	0	0	0	0	0
-Jordan/tactics_ext2.ml	59	0	0	0	0	0	59	0
+Jordan/tactics_ext2.ml	74	15	0	0	0	0	59	0
 Jordan/tactics_fix.ml	0	0	0	0	0	0	0	0
 Jordan/tactics_refine.ml	0	0	0	0	0	0	0	0
 LP_arith/lp_arith.ml	0	0	0	0	0	0	0	0

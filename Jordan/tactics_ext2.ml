@@ -166,8 +166,9 @@ let SELECT_TAC  =
   (* explicitly pull apart the clause Q((@) P),
      because MATCH_MP_TAC isn't powerful
      enough to do this by itself. *)
-  let unbeta = prove(
-  `!(P:A->bool) (Q:A->bool). (Q ((@) P)) <=> (\t. Q t) ((@) P)`,MESON_TAC[]) in
+  let unbeta = Miz3_inline.prove(
+  `!(P:A->bool) (Q:A->bool). (Q ((@) P)) <=> (\t. Q t) ((@) P)`,("@binding:Jordan/tactics_ext2.ml:163:15:__miz3_local_5035:0", {miz|!(P:A->bool) Q. (Q ((@) P) <=> (\t. Q t) ((@) P)) by MESON_TAC [];
+|miz})) in
   let unbeta_tac = CONV_TAC (HIGHER_REWRITE_CONV[unbeta] true) in
   unbeta_tac THEN (MATCH_MP_TAC SELECT_THM) THEN BETA_TAC THEN CONJ_TAC
    THENL[
@@ -1161,25 +1162,51 @@ let (REDUCE_CONV,REDUCE_TAC) =
    REAL_LT_INV_EQ;
    REAL_POW_1;
    REAL_INV2;
-   prove (`(--. (&.n) < (&.m)) <=> (&.0 < (&.n) + (&.m))`,REAL_ARITH_TAC);
-   prove (`(--. (&.n) <= (&.m)) <=> (&.0 <= (&.n) + (&.m))`,REAL_ARITH_TAC);
-   prove (`(--. (&.n) = (&.m)) <=> ((&.n) + (&.m) = (&.0))`,REAL_ARITH_TAC);
-   prove (`((&.n) < --.(&.m)) <=> ((&.n) + (&.m) <. (&.0))`,REAL_ARITH_TAC);
-   prove (`((&.n) <= --.(&.m)) <=> ((&.n) + (&.m) <=. (&.0))`,REAL_ARITH_TAC);
-   prove (`((&.n) = --.(&.m)) <=> ((&.n) + (&.m) = (&.0))`,REAL_ARITH_TAC);
-   prove (`((&.n) < --.(&.m) + &.r) <=> ((&.n) + (&.m) < (&.r))`,REAL_ARITH_TAC);
-   prove (`(--. x = --. y) <=> (x = y)`,REAL_ARITH_TAC);
-   prove (`(--(&.n) < --.(&.m) + &.r) <=> ( (&.m) < &.n + (&.r))`,REAL_ARITH_TAC);
-   prove (`(--. x = --. y) <=> (x = y)`,REAL_ARITH_TAC);
-   prove (`((--. (&.1))*  x < --. y <=> y < x)`,REAL_ARITH_TAC );
-   prove (`((--. (&.1))*  x <= --. y <=> y <= x)`,REAL_ARITH_TAC );
+   Miz3_inline.prove (`(--. (&.n) < (&.m)) <=> (&.0 < (&.n) + (&.m))`,("@binding:Jordan/tactics_ext2.ml:1099:3:__miz3_local_37149:0", {miz|parameter n m be num;
+-- &n < &m <=> &0 < &n + &m by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`(--. (&.n) <= (&.m)) <=> (&.0 <= (&.n) + (&.m))`,("@binding:Jordan/tactics_ext2.ml:1100:3:__miz3_local_37224:0", {miz|parameter n m be num;
+-- &n <= &m <=> &0 <= &n + &m by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`(--. (&.n) = (&.m)) <=> ((&.n) + (&.m) = (&.0))`,("@binding:Jordan/tactics_ext2.ml:1101:3:__miz3_local_37301:0", {miz|parameter n m be num;
+-- &n = &m <=> &n + &m = &0 by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`((&.n) < --.(&.m)) <=> ((&.n) + (&.m) <. (&.0))`,("@binding:Jordan/tactics_ext2.ml:1102:3:__miz3_local_37378:0", {miz|parameter n m be num;
+&n < -- &m <=> &n + &m < &0 by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`((&.n) <= --.(&.m)) <=> ((&.n) + (&.m) <=. (&.0))`,("@binding:Jordan/tactics_ext2.ml:1103:3:__miz3_local_37455:0", {miz|parameter n m be num;
+&n <= -- &m <=> &n + &m <= &0 by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`((&.n) = --.(&.m)) <=> ((&.n) + (&.m) = (&.0))`,("@binding:Jordan/tactics_ext2.ml:1104:3:__miz3_local_37534:0", {miz|parameter n m be num;
+&n = -- &m <=> &n + &m = &0 by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`((&.n) < --.(&.m) + &.r) <=> ((&.n) + (&.m) < (&.r))`,("@binding:Jordan/tactics_ext2.ml:1105:3:__miz3_local_37610:0", {miz|parameter n m r be num;
+&n < -- &m + &r <=> &n + &m < &r by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`(--. x = --. y) <=> (x = y)`,("@binding:Jordan/tactics_ext2.ml:1106:3:__miz3_local_37692:0", {miz|parameter x y be real;
+--x = --y <=> x = y by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`(--(&.n) < --.(&.m) + &.r) <=> ( (&.m) < &.n + (&.r))`,("@binding:Jordan/tactics_ext2.ml:1107:3:__miz3_local_37749:0", {miz|parameter m n r be num;
+-- &n < -- &m + &r <=> &m < &n + &r by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`(--. x = --. y) <=> (x = y)`,("@binding:Jordan/tactics_ext2.ml:1108:3:__miz3_local_37832:0", {miz|parameter x y be real;
+--x = --y <=> x = y by REAL_ARITH_TAC;
+|miz}));
+   Miz3_inline.prove (`((--. (&.1))*  x < --. y <=> y < x)`,("@binding:Jordan/tactics_ext2.ml:1109:3:__miz3_local_37889:0", {miz|parameter y x be real;
+-- &1 * x < --y <=> y < x by REAL_ARITH_TAC;
+|miz}) );
+   Miz3_inline.prove (`((--. (&.1))*  x <= --. y <=> y <= x)`,("@binding:Jordan/tactics_ext2.ml:1110:3:__miz3_local_37955:0", {miz|parameter y x be real;
+-- &1 * x <= --y <=> y <= x by REAL_ARITH_TAC;
+|miz}) );
    (* num *)
    EXP_1;
    EXP_LT_0;
    ADD_0;
    ARITH_RULE `0+| m  = m`;
    ADD_EQ_0;
-   prove (`(0 = m +|n) <=> (m = 0)/\ (n=0)`,MESON_TAC[ADD_EQ_0]);
+   Miz3_inline.prove (`(0 = m +|n) <=> (m = 0)/\ (n=0)`,("@binding:Jordan/tactics_ext2.ml:1117:3:__miz3_local_38110:0", {miz|parameter m n be num;
+0 = m + n <=> m = 0 /\ n = 0 by MESON_TAC [ADD_EQ_0];
+|miz}));
    EQ_ADD_LCANCEL_0;
    EQ_ADD_RCANCEL_0;
    LT_ADD;
@@ -1199,9 +1226,13 @@ let (REDUCE_CONV,REDUCE_TAC) =
    LE; LT;
    ARITH_RULE `SUC b -| 1 = b`;
    ARITH_RULE `SUC b -| b = 1`;
-   prove(`&.(SUC x) - &.x = &.1`,
-      REWRITE_TAC [REAL_ARITH `(a -. b=c) <=> (a  = b+.c)`;
-      REAL_OF_NUM_ADD;REAL_OF_NUM_EQ] THEN ARITH_TAC);
+   Miz3_inline.prove(`&.(SUC x) - &.x = &.1`,
+      ("@binding:Jordan/tactics_ext2.ml:1137:3:__miz3_local_38594:0", {miz|parameter x be num;
+&(SUC x) - &x = &1 by (REWRITE_TAC
+  [REAL_ARITH `(a -. b=c) <=> (a  = b+.c)`;
+  REAL_OF_NUM_ADD;
+  REAL_OF_NUM_EQ] THEN ARITH_TAC);
+|miz}));
    (* (o) *)
    o_DEF;
    (* I *)

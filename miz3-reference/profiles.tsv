@@ -147,7 +147,7 @@ Multivariate/cvectors	selected bindings checked	Multivariate/cvectors.ml	runs/cv
 100/platonic	selected bindings partial	100/platonic.ml	runs/polyhedral-original-context/e7bcc933454599032d48/
 Quaternions/make	selected bindings checked	Quaternions/make.ml	runs/quaternions/1281530de4b439e6b1bf/
 Geometric_Algebra/make	selected bindings partial	Geometric_Algebra/make.ml	runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/
-100/cubedissection	pending	100/cubedissection.ml	
+100/cubedissection	import interrupted after source load	100/cubedissection.ml	runs/100-cubedissection-original-prerequisites-coherent-runtime/37e6af77707ea87b505e/
 100/heron	selected bindings checked	100/heron.ml	runs/geometry-measure/55a0a7b2adb5d03a3fe1/
 100/minkowski	selected bindings checked	100/minkowski.ml	runs/geometry-measure/f535b1d5c48adb36b40b/
 100/ptolemy	selected bindings checked	100/ptolemy.ml	runs/inputs/2e6d8e450ce1c09370aa/
@@ -165,7 +165,7 @@ Examples/digit_serial_methods	selected bindings checked	Examples/digit_serial_me
 Multivariate/geom	selected bindings partial	Multivariate/geom.ml	runs/repair-wave-264-parameterized-theorem-rules/b66a354765c31c6e69bc/
 100/isosceles	selected bindings checked	100/isosceles.ml	runs/isosceles-original-context/d791ab785f4168a49037/
 Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
-100/morley	pending	100/morley.ml	
+100/morley	selected bindings checked	100/morley.ml	runs/morley-original-postload-independent-restores-compact-plain-ocaml/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first-typed-values/original-direct-restores/
 Multivariate/lpspaces	selected bindings checked	Multivariate/lpspaces.ml	runs/lpspaces-dominated-convergence-repair/lspace-dominated-convergence/|runs/lpspaces-original-retry/a830ea5f5be121f6b703/|runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/
 Functionspaces/make	selected bindings partial	Functionspaces/make.ml	runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/|runs/functionspaces-resumed-edition-inputs/source-position/
 Autoformalization/sarkovskii	selected bindings checked	Autoformalization/sarkovskii.ml	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/|runs/sarkovskii-original-context/cbb9cda859fd68010eba/
@@ -414,7 +414,7 @@ source/Logic/givensem.ml	loaded as dependency	Logic/givensem.ml
 source/Quaternions/quaternion.hl	loaded as dependency	Quaternions/quaternion.hl	
 source/GL/completeness.ml	loaded as dependency	GL/completeness.ml	
 source/Logic/fol.ml	source load observed; binding coverage pending	Logic/fol.ml	
-source/Jordan/tactics_ext2.ml	source load observed; binding coverage pending	Jordan/tactics_ext2.ml	
+source/Jordan/tactics_ext2.ml	selected bindings partial	Jordan/tactics_ext2.ml	runs/jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/0d0389b97c4258bd5c66/
 source/Logic/fole.ml	loaded as dependency	Logic/fole.ml	
 source/Model/semantics.ml	loaded as dependency	Model/semantics.ml	
 source/IsabelleLight/meta_rules.ml	loaded as dependency	IsabelleLight/meta_rules.ml	
