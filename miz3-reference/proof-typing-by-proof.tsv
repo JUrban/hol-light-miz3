@@ -32765,6 +32765,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:3041:4:ANALYTIC_ZETA_DERIVDIFF:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3104:4:ANALYTIC_NEWMAN_VARIANT:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3373:4:SUM_GOESTOZERO_LEMMA:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:3456:14:__miz3_local_172604:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3582:4:PNT_PARTIAL_SUMMATION:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3605:4:SUM_PARTIAL_LIMIT:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3686:4:SUM_PARTIAL_LIMIT_ALT:0	0	0
@@ -32785,6 +32786,8 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:737:4:EULER_PRODUCT:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:757:4:SUMS_GAMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:772:4:ZETA_1_NZ:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:813:15:__miz3_local_40371:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:825:15:__miz3_local_40932:0	0	0
 100/polyhedron.ml	@binding:100/polyhedron.ml:107:4:HYPERPLANE_CELL_SING:0	0	0
 100/polyhedron.ml	@binding:100/polyhedron.ml:349:4:HYPERPLANE_CELLCOMPLEX_UNIV:0	0	0
 100/polyhedron.ml	@binding:100/polyhedron.ml:388:4:HYPERPLANE_CELLCOMPLEX_COMPL:0	0	0

@@ -3617,26 +3617,47 @@ let ZETA_MULTIPLE_BOUND = prove
        ==> &1 <= norm(zeta(x) pow 3 *
                       zeta(x + ii * y) pow 4 *
                       zeta(x + Cx(&2) * ii * y) pow 2)`,
-  let lemma1 = prove
+  let lemma1 = Miz3_inline.prove
    (`&0 <= a /\ &0 <= b /\ &0 <= c /\
      c * (&2 * a + b) pow 3 / &27 <= x
      ==> c * a pow 2 * b <= x`,
-    REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-    MATCH_MP_TAC(REAL_ARITH `a <= b ==> b <= x ==> a <= x`) THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[REAL_ARITH
-     `a pow 2 * b <= (&2 * a + b) pow 3 / &27 <=>
-      &0 <= (&8 / &27 * a + &1 / &27 * b) * (a - b) pow 2`] THEN
-    MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POW_2; REAL_LE_SQUARE] THEN
-    ASM_REAL_ARITH_TAC)
-  and lemma2 = prove
+    ("@binding:100/pnt.ml:813:15:__miz3_local_40371:0", {miz|parameter c a b x be real;
+&0 <= a /\ &0 <= b /\ &0 <= c /\ c * (&2 * a + b) pow 3 / &27 <= x
+==> c * a pow 2 * b <= x
+proof
+  now [sufficient]
+    assume &0 <= a [hyp];
+    assume &0 <= b [hyp2];
+    assume &0 <= c [hyp3];
+    thus c * (&2 * a + b) pow 3 / &27 <= x ==> c * a pow 2 * b <= x
+    proof
+      &0 <= &8 / &27 * a + &1 / &27 * b /\ &0 <= (a - b) pow 2 [sufficient6] by (REWRITE_TAC [REAL_POW_2; REAL_LE_SQUARE] THEN ASM_REAL_ARITH_TAC), hyp, hyp2, hyp3;
+      &0 <= (&8 / &27 * a + &1 / &27 * b) * (a - b) pow 2 [sufficient5] by MATCH_MP_TAC REAL_LE_MUL, sufficient6;
+      a pow 2 * b <= (&2 * a + b) pow 3 / &27 [sufficient4] by REWRITE_TAC
+        [REAL_ARITH
+           `a pow 2 * b <= (&2 * a + b) pow 3 / &27 <=>
+            &0 <= (&8 / &27 * a + &1 / &27 * b) * (a - b) pow 2`], sufficient5;
+      &0 <= c /\ a pow 2 * b <= (&2 * a + b) pow 3 / &27 [sufficient3] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, sufficient4;
+      c * a pow 2 * b <= c * (&2 * a + b) pow 3 / &27 [sufficient2] by MATCH_MP_TAC REAL_LE_LMUL, sufficient3;
+    qed by MATCH_MP_TAC (REAL_ARITH `a <= b ==> b <= x ==> a <= x`), sufficient2;
+  end;
+qed by REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)), sufficient;
+|miz}))
+  and lemma2 = Miz3_inline.prove
    (`-- &1 <= t /\ t <= &1
      ==> &0 <= &1 + r pow 2 - &2 * r * t`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH
+    ("@binding:100/pnt.ml:825:15:__miz3_local_40932:0", {miz|parameter r t be real;
+-- &1 <= t /\ t <= &1 ==> &0 <= &1 + r pow 2 - &2 * r * t
+proof
+  assume -- &1 <= t /\ t <= &1 [hyp];
+  &0 <= &1 - t /\ &0 <= &1 + t [sufficient3] by ASM_REAL_ARITH_TAC, hyp;
+  &0 <= (&1 - t) * (&1 + t) [sufficient2] by MATCH_MP_TAC REAL_LE_MUL, sufficient3;
+  &0 <= (&1 - t) * (&1 + t) /\ &0 <= (r - t) pow 2 [sufficient] by REWRITE_TAC [REAL_POW_2; REAL_LE_SQUARE], sufficient2;
+qed by MATCH_MP_TAC
+  (REAL_ARITH
      `&0 <= (&1 - t) * (&1 + t) /\ &0 <= (r - t) pow 2
-      ==> &0 <= &1 + r pow 2 - &2 * r * t`) THEN
-    REWRITE_TAC[REAL_POW_2; REAL_LE_SQUARE] THEN
-    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REAL_ARITH_TAC) in
+      ==> &0 <= &1 + r pow 2 - &2 * r * t`), sufficient;
+|miz})) in
   REPEAT STRIP_TAC THEN MATCH_MP_TAC(ISPEC `sequentially` LIM_NORM_LBOUND) THEN
   EXISTS_TAC
    `\n. cproduct {p | prime p /\ p <= n}
@@ -24706,13 +24727,28 @@ let SUM_GOESTOZERO_THEOREM = prove
  (`!a c. ((\i. a(i) / &i) real_sums c) (from 1) /\
          (!n. a(n) + log(&n) <= a(n + 1) + log(&n + &1))
          ==> (a ---> &0) sequentially`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`(!e. &0 < e /\ e < &1 / &4 ==> ?N:num. !n. N <= n ==> f(n) < e)
      ==> (!e. &0 < e ==> ?N. !n. N <= n ==> f(n) < e)`,
-    REPEAT STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `min e (&1 / &5)`) THEN
-    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MESON_TAC[REAL_LT_MIN]) in
+    ("@binding:100/pnt.ml:3456:14:__miz3_local_172604:0", {miz|parameter f be num->real;
+(forall e.
+     &0 < e /\ e < &1 / &4 ==> (exists N. forall n. N <= n ==> f n < e))
+==> (forall e. &0 < e ==> (exists N. forall n. N <= n ==> f n < e))
+proof
+  assume forall e.
+      &0 < e /\ e < &1 / &4 ==> (exists N. forall n. N <= n ==> f n < e) [hyp];
+  let e be real;
+  assume &0 < e [hyp2];
+  &0 < min e (&1 / &5) /\ min e (&1 / &5) < &1 / &4
+  ==> (exists N. forall n. N <= n ==> f n < min e (&1 / &5)) [fact] by SPEC `min e (&1 / &5)`, hyp;
+  &0 < min e (&1 / &5) /\ min e (&1 / &5) < &1 / &4 [first] by ASM_REAL_ARITH_TAC, hyp2;
+  (exists N. forall n. N <= n ==> f n < min e (&1 / &5))
+  ==> (exists N. forall n. N <= n ==> f n < e) [second] by MESON_TAC [REAL_LT_MIN], hyp2;
+  (&0 < min e (&1 / &5) /\ min e (&1 / &5) < &1 / &4
+   ==> (exists N. forall n. N <= n ==> f n < min e (&1 / &5)))
+  ==> (exists N. forall n. N <= n ==> f n < e) [sufficient] by ANTS_TAC, hyp2, first, second;
+qed by MATCH_MP_TAC, sufficient, fact;
+|miz})) in
   REWRITE_TAC[LEFT_FORALL_IMP_THM; LEFT_EXISTS_AND_THM] THEN
   REWRITE_TAC[REAL_SERIES_CAUCHY] THEN REPEAT STRIP_TAC THEN
   REWRITE_TAC[REALLIM_SEQUENTIALLY] THEN

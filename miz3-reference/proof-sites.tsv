@@ -1276,9 +1276,9 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pnt.ml	36429	37149	EULER_PRODUCT	checked call	@binding:100/pnt.ml:737:4:EULER_PRODUCT:0	113073764428a18b8f0cfc4edeb4e364c2b8024c11e2bd649818a5a1811a309d
 100/pnt.ml	37411	38259	SUMS_GAMMA	checked call	@binding:100/pnt.ml:757:4:SUMS_GAMMA:0	a5d11bf72db62eb2add18632b3f9fe502a34036d856c05cd95203e6266884540
 100/pnt.ml	38279	39898	ZETA_1_NZ	checked call	@binding:100/pnt.ml:772:4:ZETA_1_NZ:0	8bef38e24d31720ab0830af68c5869ca22fdc0bc4908f3fda60ba9f48e680d93
-100/pnt.ml	40169	47661	ZETA_MULTIPLE_BOUND	original call retained		10d7e356183bcf082099b4fe41a8ae73d09ff0369e7e43481d79ae014c32345b
-100/pnt.ml	40371	40916	ZETA_MULTIPLE_BOUND/lemma1	original call retained		a51efe406e08bb8810d646b52b77e7da3663546ff6b9f34cca4caf169105c474
-100/pnt.ml	40932	41264	ZETA_MULTIPLE_BOUND/lemma2	original call retained		14e0f3e7979d7f8d9bdb3671de77b63f7368a0fcde198a5ba4ae70b47f212da7
+100/pnt.ml	40169	47661	ZETA_MULTIPLE_BOUND	overlaps a checked replacement	@binding:100/pnt.ml:813:15:__miz3_local_40371:0|@binding:100/pnt.ml:825:15:__miz3_local_40932:0	10d7e356183bcf082099b4fe41a8ae73d09ff0369e7e43481d79ae014c32345b
+100/pnt.ml	40371	40916	ZETA_MULTIPLE_BOUND/lemma1	checked call	@binding:100/pnt.ml:813:15:__miz3_local_40371:0	a51efe406e08bb8810d646b52b77e7da3663546ff6b9f34cca4caf169105c474
+100/pnt.ml	40932	41264	ZETA_MULTIPLE_BOUND/lemma2	checked call	@binding:100/pnt.ml:825:15:__miz3_local_40932:0	14e0f3e7979d7f8d9bdb3671de77b63f7368a0fcde198a5ba4ae70b47f212da7
 100/pnt.ml	47684	52436	ZETA_NONZERO	checked call	@binding:100/pnt.ml:952:4:ZETA_NONZERO:0	284f73485f86992e028f42341fe975b942b43a62faaf9f25c70d9d004e794382
 100/pnt.ml	52463	52772	NEARZETA_NONZERO	checked call	@binding:100/pnt.ml:1050:4:NEARZETA_NONZERO:0	745bb1af26368e633e60db840eb6a2d792af0ebc2c743f9a3071543d73ff5a89
 100/pnt.ml	53039	54279	NORM_CLOG_BOUND	checked call	@binding:100/pnt.ml:1062:4:NORM_CLOG_BOUND:0	d36a01e12422d7cc553f5e7ad7c352700f5778fde7567845d94193580bb08343
@@ -1319,8 +1319,8 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pnt.ml	159578	160116	NEWMAN_CONVERGES/lemma	within a checked replacement	@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	247f9939bf262006bb527edd5e5ab125b34b27dcff239806e59dae8f28e4390b
 100/pnt.ml	165522	167923	MAIN_RESULT	original call retained		fbc7568e7009bbc625a96e82123b722e1c41fb5af97bfdda28b6060972063104
 100/pnt.ml	168195	172403	SUM_GOESTOZERO_LEMMA	checked call	@binding:100/pnt.ml:3373:4:SUM_GOESTOZERO_LEMMA:0	28f0a7fc61d4d9e016397ba8081753575b1570a9182b6c3f7f10ee9e3d4b7687
-100/pnt.ml	172436	177043	SUM_GOESTOZERO_THEOREM	original call retained		eb237ab3bb0bef9a3bf22cc4d9ae1a42a50f313ea95e1426a96f9e7cbf9fb707
-100/pnt.ml	172604	172898	SUM_GOESTOZERO_THEOREM/lemma	original call retained		02455c1c16d81a4d29d2acd2172ffe3a904a8c4594744a739d5d2fa262a0451c
+100/pnt.ml	172436	177043	SUM_GOESTOZERO_THEOREM	overlaps a checked replacement	@binding:100/pnt.ml:3456:14:__miz3_local_172604:0	eb237ab3bb0bef9a3bf22cc4d9ae1a42a50f313ea95e1426a96f9e7cbf9fb707
+100/pnt.ml	172604	172898	SUM_GOESTOZERO_THEOREM/lemma	checked call	@binding:100/pnt.ml:3456:14:__miz3_local_172604:0	02455c1c16d81a4d29d2acd2172ffe3a904a8c4594744a739d5d2fa262a0451c
 100/pnt.ml	177308	178917	MERTENS_LIMIT	original call retained		f8eb880f70b7839c6ecd3616fbec1242e7144bd24c2c3d8bfe2a7d1ebff5f93d
 100/pnt.ml	179190	180264	PNT_PARTIAL_SUMMATION	checked call	@binding:100/pnt.ml:3582:4:PNT_PARTIAL_SUMMATION:0	073943a0989784df213ea62d3e18b08e2982c3071b8cb607048a7e144dbd6441
 100/pnt.ml	180292	184407	SUM_PARTIAL_LIMIT	checked call	@binding:100/pnt.ml:3605:4:SUM_PARTIAL_LIMIT:0	2bc0948a577c56303b75f9eec408184f198c6c7ed9594f407d176488207f12c6

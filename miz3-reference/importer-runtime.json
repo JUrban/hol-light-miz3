@@ -28,7 +28,7 @@
     "miz3_source_expression.ml": "41f925e6b75f9c3c8d15e400a03467bbeb118f9a67d86bb3eeca00d4493b0023",
     "miz3_source_inventory.ml": "03487002757f8ae5a7f0f427fc3f953b0a4dcf51f5434a1e3068034d9fd3c45a",
     "miz3_source_scope.ml": "379bc2342ff9cd7bfb5aebe72713fd306a98c46cb4133fe625d9024150e3ea10",
-    "miz3_source_spans.ml": "647385c2877427d62225e31967f0fc5b2ca1af1c4da4a49887cf10c4dd9ce86d",
+    "miz3_source_spans.ml": "e143d86b94165c5f98f3e357dbd5faf4be2202812ec703a5706a1ef24e3c4616",
     "miz3_typing_stats.py": "b057d8fd48790d86505becb5e207f842d1fd37ab7da7d3667cec932be19aad65",
     "miz3_warm_worker.ml": "8399ac9dbe4c9680a32e2dcf76046124e4aa8cc0b804b6f09cb7415911e8d804",
     "package_hol_miz3_corpus.py": "a93d960b2345ec885ab26b85002b3602d751b1f0b2d9eb2f7c4f57fdea7fa9d1",
@@ -36,7 +36,7 @@
     "run_hol_miz3.py": "b8ef7e16bb103ccbcb1e9bb073f0328002e4aba772a914c77ff3f7270208b6ee",
     "run_hol_miz3_batches.py": "c53ed30f951cadbac76fd627dc2489affc76b5d1b184af544a556dac1baf9ba1",
     "run_hol_miz3_corpus.py": "9f9c362bd4d13ed2bd980646fe6419811706fddbab3652ea89f20ce8efc7195e",
-    "test_hol_import.ml": "33d9bf219ff4dd6db67cd47d36a82ce47bdb11d26c83d7262f8f636a9d5c48c8",
+    "test_hol_import.ml": "1fde0aa9a52dbc2f4d66ef28b08f3b9018a0b56a433d0e6f6eecc49ad48550ff",
     "test_partial_producer.py": "dae30138b693c436b20ed581ca107bfa2b793c60c75f9eb066a2bdc9889e0417",
     "test_partial_reader.py": "474508620fb902b2f9da1bfcc9ec49b218c8ee71a065a66cb3475e676ede0cad",
     "test_proof_provenance.py": "5463d7d9692309f7b70378435070f79bd89262b973078837f35ccd1fa28840e5",
@@ -45,8 +45,8 @@
     "verify_miz3_corpus.py": "ae6cc0fcad9f26e7ced062ac0d44ecd0b6c717bf91615e3463b830a9cb487f1e",
     "verify_miz3_sources.py": "2565bf09f25daa44e08dac0203add2e5e4aef4e0f989c48a3d73ccd7ccafc375"
   },
-  "importer_commit": "a5e63101a84f61fb8ffb44fb54a8752333c2992c",
+  "importer_commit": "25d2391d264ebe8b25e5fa6147e7c3f189268b0b",
   "native_import_regression": "passed",
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
-  "transcript_sha256": "6ef173d95f9e4afb3b413b4a6b069366021daaecc0735431de281c18817f9ac3"
+  "transcript_sha256": "ce03536fb9f95be477f7382f6f105f3f5897a32aa94a845e2699d5f8d1434af0"
 }
