@@ -45,6 +45,10 @@ class WarmHOL:
         args += ["-init", str(self.root/"hol.ml")]
         self.dmtcp = None
         cache = os.getenv('MIZ3_DMTCP_CACHE')
+        reuse_only = os.getenv('MIZ3_DMTCP_REUSE_ONLY') == '1'
+        if reuse_only and checkpoint_preparation is not None and not observed and not cache:
+            self.temp.cleanup()
+            raise RuntimeError('MIZ3_DMTCP_REUSE_ONLY requires MIZ3_DMTCP_CACHE')
         if cache and checkpoint_preparation is not None and not observed:
             try:
                 for module in ('miz3_shared_context.ml', 'miz3_source_expression.ml'):
@@ -52,6 +56,9 @@ class WarmHOL:
                         raise RuntimeError(f'The staged {module} differs from the original warm loader')
                 self.dmtcp = DmtcpHOL(root, Path(cache).resolve(), shared_needs, prefixes or (), checkpoint_preparation)
             except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as error:
+                if reuse_only:
+                    self.temp.cleanup()
+                    raise
                 print(f'DMTCP context unavailable, loading HOL normally ({error})', file=sys.stderr, flush=True)
         if self.dmtcp is None:
             self.log = (work/("observer.log" if observed else "reader.log")).open("wb")

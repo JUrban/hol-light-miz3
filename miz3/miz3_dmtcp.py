@@ -68,6 +68,13 @@ class DmtcpHOL:
         key = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
         stage = Path(needs[-1]).stem if needs else 'core'
         self.context = cache / f'{stage}-{key}'
+        record = self.context / 'checkpoint.json'
+        reuse_only = os.environ.get('MIZ3_DMTCP_REUSE_ONLY') == '1'
+        rebuild = os.environ.get('MIZ3_DMTCP_REBUILD') == '1'
+        if reuse_only and rebuild:
+            raise RuntimeError('MIZ3_DMTCP_REUSE_ONLY and MIZ3_DMTCP_REBUILD conflict')
+        if reuse_only and not record.is_file():
+            raise RuntimeError(f'No compatible saved DMTCP checkpoint at {record}')
         self.context.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.lock = (self.context / 'context.lock').open('a')
         fcntl.flock(self.lock, fcntl.LOCK_EX)
@@ -79,9 +86,10 @@ class DmtcpHOL:
                         HOLLIGHT_USE_MODULE='0', MIZ3_BATCH='1')
         for name in ('tmp', 'scratch'):
             (self.context / name).mkdir(mode=0o700, exist_ok=True)
-        record = self.context / 'checkpoint.json'
         try:
-            if not record.is_file() or os.environ.get('MIZ3_DMTCP_REBUILD') == '1':
+            if not record.is_file() or rebuild:
+                if reuse_only:
+                    raise RuntimeError(f'No compatible saved DMTCP checkpoint at {record}')
                 if tracked is not None:
                     inventory = self.context / 'tracked-sources.txt'
                     inventory.write_bytes(tracked)
