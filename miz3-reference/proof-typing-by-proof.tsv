@@ -10406,7 +10406,6 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:459:4:NOT_NOT_lemma:0	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:854:4:NOT_IMPLIES_False_lemma:0	10	4
 WZ/wz.ml	@binding:WZ/wz.ml:673:4:DENSE_MAGICAL_SET:0	10	1
 class.ml	@binding:class.ml:185:4:DE_MORGAN_THM:0	10	2
-class.ml	@binding:class.ml:60:4:EXISTS_THM:0	10	2
 iterate.ml	@binding:iterate.ml:2459:4:SUM_EQ_GENERAL_INVERSES:0	10	5
 lists.ml	@binding:lists.ml:323:4:MEM_REPLICATE:0	10	1
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:71:4:num_INDUCTION':0	10	2
@@ -15821,6 +15820,7 @@ cart.ml	@binding:cart.ml:113:3:__miz3_local_4512:0	3	3
 cart.ml	@binding:cart.ml:157:4:FINITE_INDEX_INRANGE:0	3	1
 cart.ml	@binding:cart.ml:199:4:DIMINDEX_HAS_SIZE_FINITE_SUM:0	3	2
 cart.ml	@binding:cart.ml:325:4:DIMINDEX_HAS_SIZE_FINITE_PROD:0	3	2
+class.ml	@binding:class.ml:60:4:EXISTS_THM:0	3	1
 ind_types.ml	@binding:ind_types.ml:195:4:CONSTR_BOT:0	3	2
 ind_types.ml	@binding:ind_types.ml:244:4:CONSTR_REC:0	3	2
 iterate.ml	@binding:iterate.ml:1078:4:ITERATO_INDUCT:0	3	3

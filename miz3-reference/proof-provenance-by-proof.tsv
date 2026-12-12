@@ -45078,8 +45078,8 @@ cart.ml	@binding:cart.ml:90:4:FINITE_INDEX_WORKS:0	8ad3238bfcfbd7a01a5d0fe80b85b
 cart.ml	@binding:cart.ml:95:4:FINITE_INDEX_INJ:0	d49c10c56736c193e7a1f5108b38ab16e6e05d133dd2968205ac1131b78ac0c0	archived_automatic	0	runs/repair-wave-110-bootstrap-presentations/53d2429864752a9416a3/profile.json
 class.ml	@binding:class.ml:102:4:SELECT_REFL:0	f473b4f4dd2ab2638ac88ce1c5c6ed7eb22981bed2345969b49906f36c40934a	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
 class.ml	@binding:class.ml:107:4:SELECT_UNIQUE:0	0dcd65e9eb6a8083ff7db4e375d0baaf6ca28711fe7a5cc005c05b85b132fcd1	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
-class.ml	@binding:class.ml:140:4:EXCLUDED_MIDDLE:0	ae829b0755f369fa02b71573a283b690619ad1bdd49f5c5fd623899999a85ace	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
-class.ml	@binding:class.ml:154:4:BOOL_CASES_AX:0	5edc93868ccd6ac52f4f841f020136d1c1ede02327831482dbc1bf458ba6df2e	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
+class.ml	@binding:class.ml:140:4:EXCLUDED_MIDDLE:0	730fc4ed1884cad563569d6c40c18e9e1db1ba8e23734e0d2ae8e9cb751c3814	exporter_recorded	0	runs/class-original-checked-compact-tactics/class/proofs/7a220c948abd73a817c6f335a2a77494.exported.tsv
+class.ml	@binding:class.ml:154:4:BOOL_CASES_AX:0	8c890618ac78c9c17f5fb753d24dc1505b1e69692943180c15c007aeac2286f6	exporter_recorded	0	runs/class-original-checked-compact-tactics/class/proofs/a4f56dfd46eea28d3cc6fcc7e68d3cb5.exported.tsv
 class.ml	@binding:class.ml:185:4:DE_MORGAN_THM:0	b9b6daf13ea909b882bfd4772a98348950729dfa2f06eb508328b31f61eb381e	unknown	0	
 class.ml	@binding:class.ml:188:4:NOT_CLAUSES:0	c092aaf11e5ebb5ee9cd0adba903e0f5f504a0258fa1d0b8e95a75f136c80fb8	unknown	0	
 class.ml	@binding:class.ml:191:4:NOT_IMP:0	291e1d152a00eb2f279fb40260dfd9c2c083a07fdc8f73553de86aedced794c8	unknown	0	
@@ -45117,7 +45117,7 @@ class.ml	@binding:class.ml:442:4:UNIQUE_SKOLEM_THM:0	25e60da5db4169ca879d871a907
 class.ml	@binding:class.ml:470:21:__miz3_local_19430:0	f3d5181cea51cfca4dbbed10ba562f08f42c8ac13909b9a5c5a81fcf8b32f6f5	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
 class.ml	@binding:class.ml:479:4:bool_INDUCT:0	06a06afe9aba2885dd29a88729dc7e8bd01314f7788575c602f07c885b1e354d	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
 class.ml	@binding:class.ml:484:4:bool_RECURSION:0	7c6f474f2a45b3cc18bbb1c6a6ca5fe3d9f4ec2ee38e4560d5d91e9a4578ec93	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
-class.ml	@binding:class.ml:60:4:EXISTS_THM:0	1ec94740d8d821ec788917cd22e2a4b8d51d374a86b0ec8dc650e73482ec19a6	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
+class.ml	@binding:class.ml:60:4:EXISTS_THM:0	ed986e9f7d10410fcc03768c8e1aa540250b0d222fe7f43ac30290eaced2afaa	exporter_recorded	0	runs/class-original-checked-compact-tactics/class/proofs/198dd74f9bbeb29168ea7f6e56004319.exported.tsv
 class.ml	@binding:class.ml:74:12:__miz3_local_3024:0	1e92f43490a17c8da4eeca48a42970e5a51d8e92cc01f5c122466de993210eac	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
 class.ml	@binding:class.ml:85:12:__miz3_local_3358:0	a20ffd320020083b2da4d78aeb4c9e63f8cac63d8f227a4607983690196eddfa	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/profile.json
 define.ml	@binding:define.ml:104:4:ADMISSIBLE_LAMBDA:0	fc85e8f242f6a8e7ccdd34f0f652210e38a30a15affe8baf029314bbee4ab72e	unknown	0	

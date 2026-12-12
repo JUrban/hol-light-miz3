@@ -158572,7 +158572,6 @@ class.ml	@binding:class.ml:442:4:UNIQUE_SKOLEM_THM:0	y1	16
 class.ml	@binding:class.ml:442:4:UNIQUE_SKOLEM_THM:0	y2	16
 class.ml	@binding:class.ml:442:4:UNIQUE_SKOLEM_THM:0	x''	3
 class.ml	@binding:class.ml:484:4:bool_RECURSION:0	a	1
-class.ml	@binding:class.ml:60:4:EXISTS_THM:0	x	7
 class.ml	@binding:class.ml:60:4:EXISTS_THM:0	P	3
 define.ml	@binding:define.ml:104:4:ADMISSIBLE_LAMBDA:0	f	14
 define.ml	@binding:define.ml:104:4:ADMISSIBLE_LAMBDA:0	x	11

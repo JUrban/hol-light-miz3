@@ -585,7 +585,7 @@ calc_num.ml	28	2	20	0	0	0	6	0
 calc_rat.ml	32	2	0	0	0	0	30	0
 canon.ml	7	3	0	0	0	0	4	0
 cart.ml	92	0	74	0	0	0	18	0
-class.ml	44	0	39	0	0	0	5	0
+class.ml	44	3	36	0	0	0	5	0
 compute.ml	0	0	0	0	0	0	0	0
 database.ml	0	0	0	0	0	0	0	0
 define.ml	40	7	0	0	0	0	33	0

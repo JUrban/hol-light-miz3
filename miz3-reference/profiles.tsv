@@ -576,7 +576,7 @@ source/Formal_ineqs/trig/matan_eval.hl	loaded as dependency	Formal_ineqs/trig/ma
 source/Formal_ineqs/informal/informal_exp.hl	loaded as dependency	Formal_ineqs/informal/informal_exp.hl	
 source/Formal_ineqs/informal/informal_log.hl	loaded as dependency	Formal_ineqs/informal/informal_log.hl	
 source/Formal_ineqs/trig/cos_eval.hl	selected bindings checked	Formal_ineqs/trig/cos_eval.hl	runs/trig-cos-sin/9f7c709b56dcf10a83f0/
-source/Formal_ineqs/trig/sin_eval.hl	selected bindings partial	Formal_ineqs/trig/sin_eval.hl	runs/trig-cos-sin/c63c1a49c15901b4fe57/|runs/formal-trig-original-evaluation-retained-proofs/54adbb9c97f2b37093ec/
+source/Formal_ineqs/trig/sin_eval.hl	selected bindings partial	Formal_ineqs/trig/sin_eval.hl	runs/formal-trig-original-evaluation-retained-proofs/54adbb9c97f2b37093ec/|runs/trig-cos-sin/c63c1a49c15901b4fe57/
 source/Formal_ineqs/informal/informal_asn_acs.hl	loaded as dependency	Formal_ineqs/informal/informal_asn_acs.hl	
 source/Formal_ineqs/informal/informal_eval_interval.hl	loaded as dependency	Formal_ineqs/informal/informal_eval_interval.hl	
 source/Formal_ineqs/informal/informal_taylor.hl	loaded as dependency	Formal_ineqs/informal/informal_taylor.hl	

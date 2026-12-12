@@ -269,10 +269,10 @@ Autoformalization/three_squares.ml	88	581	54
 Quaternions/qderivative.hl	6	572	18
 100/pascal.ml	44	571	22
 Tutorial/Tactics_and_tacticals.ml	9	561	12
-class.ml	44	534	17
 Mizarlight/duality_holby.ml	17	531	29
 Tutorial/all.ml	198	530	23
 Probability/ergodic.ml	87	528	17
+class.ml	44	527	17
 Examples/polylog.ml	5	514	15
 Examples/prover9.ml	11	509	18
 quot.ml	2	507	11

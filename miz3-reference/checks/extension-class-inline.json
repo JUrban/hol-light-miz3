@@ -1,0 +1,22 @@
+{
+  "files": {
+    "class.ml": "4c1da6636a877f0af5a2316f59362a193ad360f63d32ae8e649170315a0b062d"
+  },
+  "loads": [
+    "class.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "saved_hol_lib_prefix_sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205",
+    "original_hol_lib_prefix_sha256": "c73928b6c1d40cd720b4d8ae5fd5b64ca7561e8fadc1fa3a4340941f6ca680cf",
+    "following_original_loads": [
+      "itab.ml",
+      "simp.ml",
+      "theorems.ml",
+      "ind_defs.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "original_target_sha256": "c26adcc124c7e13a8285c083a1f8482f6c4497d16c60ad14f4f3aad9d69bdcd5"
+  }
+}

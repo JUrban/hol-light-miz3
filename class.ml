@@ -77,38 +77,7 @@ let EXISTS_THM = Miz3_inline.prove
  (`(?) = \P:A->bool. P ((@) P)`,
   ("@binding:class.ml:60:4:EXISTS_THM:0", {miz|(exists) = (\(P :A->bool). (P :A->bool) ((@) (P :A->bool)))
 proof
-  forall (x :A->bool).
-      (exists) (x :A->bool) <=> (\P. P ((@) P)) (x :A->bool) [sufficient]
-  proof
-    forall (x :A->bool).
-        (exists) (x :A->bool) <=> (x :A->bool) ((@) (x :A->bool)) [sufficient2]
-    proof
-      now [sufficient3]
-        let P be A->bool;
-        thus (exists) P <=> P ((@) P)
-        proof
-          (exists x. P x) <=> P ((@) P) [sufficient4]
-          proof
-            (exists x. P x) ==> P ((@) P) [forward]
-            proof
-              now [sufficient5]
-                let x be A;
-                thus P x ==> P ((@) P) by MATCH_ACCEPT_TAC SELECT_AX;
-              end;
-            qed by DISCH_THEN (CHOOSE_THEN MP_TAC), sufficient5;
-            now [backward]
-              assume P ((@) P) [hyp];
-              thus exists x. P x
-              proof
-                take (@) P;
-              qed by POP_ASSUM ACCEPT_TAC, hyp;
-            end;
-          qed by EQ_TAC, forward, backward;
-        qed by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX], sufficient4;
-      end;
-    qed by X_GEN_TAC `P:A->bool`, sufficient3;
-  qed by BETA_TAC, sufficient2;
-qed by MATCH_MP_TAC EQ_EXT, sufficient;
+qed by exec_tactic "thenl_\n  (then_\n     (then_\n        (then_ (then_ (MATCH_MP_TAC EQ_EXT) BETA_TAC)\n           (X_GEN_TAC (parse_term \"P:A->bool\")))\n        (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX])) EQ_TAC)\n  [then_ (DISCH_THEN (CHOOSE_THEN MP_TAC)) (MATCH_ACCEPT_TAC SELECT_AX);\n  then_ (then_ DISCH_TAC (EXISTS_TAC (parse_term \"((@) P):A\")))\n    (POP_ASSUM ACCEPT_TAC)]";
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -202,79 +171,14 @@ let EXCLUDED_MIDDLE = Miz3_inline.prove
  (`!t. t \/ ~t`,
   ("@binding:class.ml:140:4:EXCLUDED_MIDDLE:0", {miz|forall t. t \/ ~t
 proof
-  let t be bool;
-  (((@x. (x <=> false) \/ t) <=> false) \/ t) /\
-  (((@x. (x <=> true) \/ t) <=> true) \/ t) [first]
-  proof
-    thus ((@x. (x <=> false) \/ t) <=> false) \/ t
-    proof
-      exists x. (x <=> false) \/ t [sufficient3]
-      proof
-        take false;
-        false <=> false [sufficient4] by REFL_TAC;
-      qed by DISJ1_TAC, sufficient4;
-    qed by CONV_TAC SELECT_CONV, sufficient3;
-    thus ((@x. (x <=> true) \/ t) <=> true) \/ t
-    proof
-      exists x. (x <=> true) \/ t [sufficient]
-      proof
-        take true;
-        true <=> true [sufficient2] by REFL_TAC;
-      qed by DISJ1_TAC, sufficient2;
-    qed by CONV_TAC SELECT_CONV, sufficient;
-  end;
-  (((@x. (x <=> false) \/ t) <=> false) \/ t) /\
-  (((@x. (x <=> true) \/ t) <=> true) \/ t)
-  ==> t \/ ~t [second]
-  proof
-    now [branch]
-      assume false <=> (@x. (x <=> false) \/ t) [hyp];
-      assume true <=> (@x. (x <=> true) \/ t) [hyp2];
-      thus t \/ ~t
-      proof
-        ~t [sufficient5]
-        proof
-          now [sufficient6]
-            assume t [hyp3];
-            thus false
-            proof
-              ~(true <=> false) ==> false [sufficient7] by (PURE_ONCE_ASM_REWRITE_TAC [] THEN ASM_REWRITE_TAC [ITAUT `p \/ T <=> T`]), hyp, hyp2, hyp3;
-            qed by MP_TAC (ITAUT `~(T <=> F)`), hyp, hyp2, hyp3, sufficient7;
-          end;
-        qed by DISCH_TAC, hyp, hyp2, sufficient6;
-      qed by DISJ2_TAC, hyp, hyp2, sufficient5;
-    end;
-    now [branch2]
-      assume false <=> (@x. (x <=> false) \/ t) [hyp4];
-      assume t [hyp5];
-      thus t \/ ~t by TRY (then_ DISJ1_TAC (FIRST_ASSUM ACCEPT_TAC)), hyp4, hyp5;
-    end;
-    now [branch3]
-      assume t [hyp6];
-      assume true <=> (@x. (x <=> true) \/ t) [hyp7];
-      thus t \/ ~t by TRY (then_ DISJ1_TAC (FIRST_ASSUM ACCEPT_TAC)), hyp6, hyp7;
-    end;
-    now [branch4]
-      assume t [hyp8];
-      thus t \/ ~t by TRY (then_ DISJ1_TAC (FIRST_ASSUM ACCEPT_TAC)), hyp8;
-    end;
-  qed by DISCH_THEN ((o) STRIP_ASSUME_TAC GSYM), branch, branch2, branch3, branch4;
-qed by SUBGOAL_THEN
-  `(((@x. (x <=> F) \/ t) <=> F) \/ t) /\ (((@x. (x <=> T) \/ t) <=> T) \/ t)`
-  MP_TAC, first, second;
+qed by exec_tactic "thenl_\n  (then_ GEN_TAC\n     (SUBGOAL_THEN\n        (parse_term\n           \"(((@x. (x <=> F) \\\\/ t) <=> F) \\\\/ t) /\\\\ (((@x. (x <=> T) \\\\/ t) <=> T) \\\\/ t)\")\n        MP_TAC))\n  [then_\n     (then_\n        (thenl_ (then_ CONJ_TAC (CONV_TAC SELECT_CONV))\n           [EXISTS_TAC (parse_term \"F\"); EXISTS_TAC (parse_term \"T\")])\n        DISJ1_TAC) REFL_TAC;\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_ (DISCH_THEN ((o) STRIP_ASSUME_TAC GSYM))\n                   (TRY (then_ DISJ1_TAC (FIRST_ASSUM ACCEPT_TAC))))\n                DISJ2_TAC) DISCH_TAC)\n          (MP_TAC (ITAUT (parse_term \"~(T <=> F)\"))))\n       (PURE_ONCE_ASM_REWRITE_TAC []))\n    (ASM_REWRITE_TAC [ITAUT (parse_term \"p \\\\/ T <=> T\")])]";
 |miz}));;
 
 let BOOL_CASES_AX = Miz3_inline.prove
  (`!t. (t <=> T) \/ (t <=> F)`,
   ("@binding:class.ml:154:4:BOOL_CASES_AX:0", {miz|forall t. (t <=> true) \/ (t <=> false)
 proof
-  let t be bool;
-  cases;
-  suppose t [case_hyp];
-  qed by ASM_REWRITE_TAC [], case_hyp;
-  suppose ~t [case_hyp2];
-  qed by ASM_REWRITE_TAC [], case_hyp2;
-end;
+qed by exec_tactic "then_\n  (then_ GEN_TAC\n     (DISJ_CASES_TAC (SPEC (parse_term \"t:bool\") EXCLUDED_MIDDLE)))\n  (ASM_REWRITE_TAC [])";
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
