@@ -1,0 +1,101 @@
+{
+  "checkpoint": "native-163.zip",
+  "files": [
+    {
+      "archive": "int-gcd-original-nested-closed-tactic/archives/e980cf6a2ff922867c1b.zip",
+      "exact_whole_file_sequents": 501,
+      "file": "int.ml",
+      "new_independent_proof_targets": [
+        "@binding:int.ml:2058:12:__miz3_local_89769:0"
+      ],
+      "original_replay": {
+        "files": {
+          "int.ml": "4e8d59874dc20637b5bd235d588f3abb21d59f7fcc4231acceccead9c85f504c"
+        },
+        "loads": [
+          "int.ml"
+        ],
+        "original_bootstrap": {
+          "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "original_target_offsets": [
+        [
+          "int.ml",
+          89769
+        ]
+      ],
+      "other_independent_attempts": []
+    },
+    {
+      "archive": "100-green-original-prerequisites-original-exact-retained-call-offsets/archives/a4cf5782a4697094b933.zip",
+      "exact_whole_file_sequents": 110,
+      "file": "100/green.ml",
+      "new_independent_proof_targets": [
+        "@binding:100/green.ml:4180:27:__miz3_local_195173:0"
+      ],
+      "original_replay": {
+        "files": {
+          "100/green.ml": "97793dacb13183ef9aa866ebdede0eb96bb8bc5013570efd90e4a424c7c8dd8a"
+        },
+        "loads": [
+          "100/green.ml"
+        ],
+        "original_source_sha256": "21defc70d80876d52ba62a6685343851a4281e4be504c3b71f98aac1635a6eeb",
+        "shared_needs_in_order": [
+          "Multivariate/cauchy.ml",
+          "Multivariate/lpspaces.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "original_target_offsets": [
+        [
+          "100/green.ml",
+          195173
+        ]
+      ],
+      "other_independent_attempts": []
+    },
+    {
+      "archive": "fourier-original-exact-retained-call-offsets/archives/b201ce09deb29f5bd2a1.zip",
+      "exact_whole_file_sequents": 158,
+      "file": "100/fourier.ml",
+      "new_independent_proof_targets": [
+        "@binding:100/fourier.ml:906:15:__miz3_local_42416:0",
+        "@binding:100/fourier.ml:947:15:__miz3_local_44476:0"
+      ],
+      "original_replay": {
+        "files": {
+          "100/fourier.ml": "200dd7a4d8274bcea5dbeac7eb025d085fb6f4e819be105b3a30015a381dca0e"
+        },
+        "loads": [
+          "100/fourier.ml"
+        ],
+        "original_source_sha256": "66657afda38fe46533e68f630f6d251e6ddbe588dd387eab0683372f86a54648",
+        "restored_original_first_need_chain": [
+          "Multivariate/lpspaces.ml",
+          "Multivariate/realanalysis.ml"
+        ],
+        "shared_needs_in_order": [
+          "Multivariate/lpspaces.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "original_target_offsets": [
+        [
+          "100/fourier.ml",
+          42416
+        ],
+        [
+          "100/fourier.ml",
+          44476
+        ]
+      ],
+      "other_independent_attempts": []
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47596",
+  "importer_commit": "75a04a15fcdfa071b1cec6cdad1881b314e6dc7b"
+}
