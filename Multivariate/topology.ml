@@ -2086,127 +2086,22 @@ let HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN = Miz3_inline.prove
  (`homeomorphic_maps (euclidean_space(dimindex(:N)),euclidean:(real^N)topology)
                  ((\x. lambda i. x i),
                   (\x i. if 1 <= i /\ i <= dimindex(:N) then x$i else &0))`,
-  ("@binding:Multivariate/topology.ml:929:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN:0", {miz|homeomorphic_maps (euclidean_space (dimindex (:N)),euclidean)
-((\x. lambda i. x i),
- (\(x :real^N) i.
-      if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0))
+  ("@binding:Multivariate/topology.ml:929:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN:0", {miz|homeomorphic_maps
+    (euclidean_space (dimindex (:N)),euclidean :(real^N)topology)
+    ((\x. lambda i. x i),
+     (\x i. if 1 <= i /\ i <= dimindex (:N) then x$i else &0))
 proof
-  euclidean_space (dimindex (:N)),(euclidean :(real^N)topology) =
-  euclidean_space (dimindex (:N)),(euclidean :(real^N)topology) [first] by REWRITE_TAC [PAIR_EQ];
-  ((((=) :((num->real)->real^N)#(real^N->num->real)->((num->real)->real^N)#(real^N->num->real)->bool)
-    ((((,) :((num->real)->real^N)->(real^N->num->real)->((num->real)->real^N)#(real^N->num->real))
-      (\(x :num->real).
-       (((lambda) :(num->real)->real^N)
-        (\(i :num).
-         ((((COND :bool->real->real->real)
-            ((((/\) :bool->bool->bool)
-              ((((<=) :num->num->bool)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-               (i :num)))
-             ((((<=) :num->num->bool) (i :num))
-              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-           ((x :num->real) (i :num)))
-          ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-     (\(x :real^N).
-      (\(i :num).
-       ((((COND :bool->real->real->real)
-          ((((/\) :bool->bool->bool)
-            ((((<=) :num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             (i :num)))
-           ((((<=) :num->num->bool) (i :num))
-            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-         (((($) :real^N->num->real) (x :real^N)) (i :num)))
-        ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-   ((((,) :((num->real)->real^N)->(real^N->num->real)->((num->real)->real^N)#(real^N->num->real))
-     (\(x :num->real).
-      (((lambda) :(num->real)->real^N)
-       (\(i :num). ((x :num->real) (i :num))))))
-    (\(x :real^N).
-     (\(i :num).
-      ((((COND :bool->real->real->real)
-         ((((/\) :bool->bool->bool)
-           ((((<=) :num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-            (i :num)))
-          ((((<=) :num->num->bool) (i :num))
-           ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-        (((($) :real^N->num->real) (x :real^N)) (i :num)))
-       ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))) [second]
-  proof
-    now [sufficient6]
-      let x be num->real;
-      thus ((((=) :real^N->real^N->bool)
-        (((lambda) :(num->real)->real^N)
-         (\(i :num).
-          ((((COND :bool->real->real->real)
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                (i :num)))
-              ((((<=) :num->num->bool) (i :num))
-               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-            ((x :num->real) (i :num)))
-           ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-       (((lambda) :(num->real)->real^N)
-        (\(i :num). ((x :num->real) (i :num))))) by SIMP_TAC [CART_EQ; LAMBDA_BETA];
-    end;
-    ((((=) :((num->real)->real^N)->((num->real)->real^N)->bool)
-      (\(x :num->real).
-       (((lambda) :(num->real)->real^N)
-        (\(i :num).
-         ((((COND :bool->real->real->real)
-            ((((/\) :bool->bool->bool)
-              ((((<=) :num->num->bool)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-               (i :num)))
-             ((((<=) :num->num->bool) (i :num))
-              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-           ((x :num->real) (i :num)))
-          ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-     (\(x :num->real).
-      (((lambda) :(num->real)->real^N)
-       (\(i :num). ((x :num->real) (i :num)))))) [sufficient5] by ABS_TAC, sufficient6;
-  qed by REWRITE_TAC [PAIR_EQ], sufficient5;
-  homeomorphic_maps (euclidean_space (dimindex (:N)),euclidean)
-  ((\x. lambda i. if 1 <= i /\ i <= dimindex (:N) then x i else &0),
-   (\(x :real^N) i.
-        if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0)) <=>
-  homeomorphic_maps (euclidean_space (dimindex (:N)),euclidean)
-  ((\x. lambda i. x i),
-   (\(x :real^N) i.
-        if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0)) [sufficient4] by BINOP_TAC, first, second;
-  homeomorphic_maps (euclidean_space (dimindex (:N)),euclidean)
-  ((\x. lambda i. if 1 <= i /\ i <= dimindex (:N) then x i else &0),
-   (\(x :real^N) i.
-        if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0))
-  ==> homeomorphic_maps (euclidean_space (dimindex (:N)),euclidean)
-      ((\x. lambda i. x i),
-       (\(x :real^N) i.
-            if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0)) [sufficient3] by MATCH_MP_TAC EQ_IMP, sufficient4;
   homeomorphic_maps
-  (euclidean_space (dimindex (:N)),subtopology euclidean (:real^N))
-  ((\x. lambda i. if 1 <= i /\ i <= dimindex (:N) then x i else &0),
-   (\(x :real^N) i.
-        if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0))
-  ==> homeomorphic_maps (euclidean_space (dimindex (:N)),euclidean)
-      ((\x. lambda i. x i),
-       (\(x :real^N) i.
-            if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0)) [sufficient2] by REWRITE_TAC [SUBTOPOLOGY_UNIV], sufficient3;
-  (dimindex (:N) <= dimindex (:N)
-   ==> homeomorphic_maps
-       (euclidean_space (dimindex (:N)),
-        subtopology euclidean (span (IMAGE basis (1..dimindex (:N)))))
-       ((\x. lambda i. if 1 <= i /\ i <= dimindex (:N) then x i else &0),
-        (\(x :real^N) i.
-             if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0)))
-  ==> homeomorphic_maps (euclidean_space (dimindex (:N)),euclidean)
-      ((\x. lambda i. x i),
-       (\(x :real^N) i.
-            if 1 <= i /\ i <= dimindex (:N) then (x :real^N)$i else &0)) [sufficient] by REWRITE_TAC [GSYM SIMPLE_IMAGE; IN_NUMSEG; SPAN_STDBASIS; LE_REFL], sufficient2;
-qed by MP_TAC
-  (SPEC `dimindex(:N)`
-     HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN), sufficient;
+      (euclidean_space (dimindex (:N)),euclidean :(real^N)topology)
+      ((\x. lambda i. if 1 <= i /\ i <= dimindex (:N) then x i else &0),
+       (\x i. if 1 <= i /\ i <= dimindex (:N) then x$i else &0)) [in_range]
+    by (MP_TAC (SPEC `dimindex(:N)` HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN) THEN
+        REWRITE_TAC [GSYM SIMPLE_IMAGE; IN_NUMSEG; SPAN_STDBASIS; LE_REFL;
+                     SUBTOPOLOGY_UNIV]);
+  (\x. lambda i. x i) =
+  (\x. (lambda i. if 1 <= i /\ i <= dimindex (:N) then x i else &0) :real^N)
+    [coordinate_map] by (REWRITE_TAC [FUN_EQ_THM] THEN SIMP_TAC [CART_EQ; LAMBDA_BETA]);
+qed by ASM_REWRITE_TAC [], coordinate_map, in_range;
 |miz}));;
 
 let HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE = Miz3_inline.prove

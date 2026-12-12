@@ -5,7 +5,7 @@ Library/ringtheory.ml	2062	319773	334
 Multivariate/paths.ml	1028	249837	274
 Multivariate/integration.ml	863	224039	271
 Autoformalization/carleson.ml	1800	185795	481
-Multivariate/topology.ml	2443	178270	302
+Multivariate/topology.ml	2443	178139	302
 Multivariate/vectors.ml	1166	128843	246
 Multivariate/convex.ml	913	123515	224
 Library/grouptheory.ml	1207	123317	211

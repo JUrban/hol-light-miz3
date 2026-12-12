@@ -899,7 +899,6 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 cart.ml	@binding:cart.ml:216:4:SNDCART_PASTECART:0	23	112	3
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:22173:4:COEFF_POLY_MUL:0	23	99	22
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1459:4:EXISTS_SUBARC_OF_ARC_NOENDS:0	23	94	182
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:929:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN:0	23	94	8
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1420:4:EXISTS_SUBPATH_OF_ARC_NOENDS:0	23	92	162
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4098:4:ALGEBRAICALLY_INDEPENDENT_EMPTY:0	23	89	11
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5223:4:HAS_REAL_DERIVATIVE_INVERSE_BASIC:0	23	80	33

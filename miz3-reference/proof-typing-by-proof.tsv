@@ -5046,7 +5046,6 @@ Library/words.ml	@binding:Library/words.ml:5497:4:IVAL_WORD_AND_MASK:0	131	25
 Library/words.ml	@binding:Library/words.ml:848:4:WORD_OF_BITS_AS_WORD:0	131	21
 Model/modelset.ml	@binding:Model/modelset.ml:741:4:ABSTRACT_IN_FUNSPACE:0	131	10
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1201:4:IRRATIONAL_BETWEEN:0	131	11
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:929:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN:0	131	15
 100/birthday.ml	@binding:100/birthday.ml:167:4:HAS_SIZE_DIFF:0	130	6
 100/minkowski.ml	@binding:100/minkowski.ml:11:4:LEMMA:0	130	24
 100/quartic.ml	@binding:100/quartic.ml:104:4:QUARTIC_1:0	130	16
@@ -36761,6 +36760,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:6678:4:UNIFORMLY_CONT
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:6684:4:UNIFORMLY_CONTINUOUS_MAP_DROP:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:83:4:OPEN_UNIV:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:91:4:OPEN_UNIONS:0	0	0
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:929:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9467:4:CONTINUOUS_ON_LIFT_DOT:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9995:4:SUP_CLOSURE:0	0	0
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:241:4:QUANTIFY_PAD2D3D_THM:0	0	0
