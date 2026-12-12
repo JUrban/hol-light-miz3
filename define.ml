@@ -8490,7 +8490,7 @@ let RECURSION_SUPERADMISSIBLE = (Miz3_inline.theorem "@binding:define.ml:460:4:R
                       (t:(?142033->?142049)->?142053->?142049)
                       (f:?142033->?142049)
                       (x:?142053))
-             (clauses:((?142053->?142033)#((?142033->?142049)->?142053->?142049))list)) [1] by ACCEPT_TAC (REWRITE_RULE [GSYM SUPERADMISSIBLE_T] RECURSION_CASEWISE_PAIRWISE);
+             (clauses:((?142053->?142033)#((?142033->?142049)->?142053->?142049))list)) [1] by (REWRITE_TAC [SUPERADMISSIBLE_T] THEN MATCH_ACCEPT_TAC RECURSION_CASEWISE_PAIRWISE);
 |miz});;
 
 (* ------------------------------------------------------------------------- *)
