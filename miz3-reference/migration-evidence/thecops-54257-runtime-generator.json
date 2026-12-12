@@ -1,0 +1,38 @@
+{
+  "archive": "early-bootstrap-original-generator-receipts/archives/thecops.zip",
+  "archive_sha256": "df32d7b52e50180143619fbefe54d2b130dc2264e04841dfe2cdce600144cd96",
+  "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/thecops/original.log",
+  "enclosing_binding": "NANOCOP",
+  "file": "thecops.ml",
+  "literal_call": "prove(tm, NANOCOP_TAC ths)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tthecops.ml\tNanocop.NANOCOP\t54248\t54283\tthm list -> term -> thm",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 4521,
+    "corpus_member": "runs/early-bootstrap-original-generator-receipts/thecops/source-prefix.ml",
+    "driver": "hol_lib.ml",
+    "sha256": "7f25cf1ce73951c50ccef2a1975a62a757a6172b15baca89e6f0944914640200"
+  },
+  "original_range": [
+    54257,
+    54283
+  ],
+  "original_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+  "reason": "The nanoCoP rule takes both its premises and target HOL term from the caller.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"thecops.ml\" [\"Leancop.LEANCOP\";\"Nanocop.NANOCOP\"];;",
+    "loads \"thecops.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/early-bootstrap-original-generator-receipts/thecops/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 5012,
+  "transcript_member": "original.log",
+  "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+  "typed_binding_range": [
+    54248,
+    54283
+  ]
+}

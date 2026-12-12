@@ -3647,9 +3647,10 @@ let INDSET_INHABITED = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let ch =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?ch. !s. (?x. x <: s) ==> ch(s) <: s`,
-    REWRITE_TAC[GSYM SKOLEM_THM] THEN MESON_TAC[]) in
+    ("@binding:Model/modelset.ml:688:11:__miz3_local_29626:0", {miz|exists ch. forall s. (exists x. x <: s) ==> ch s <: s by (REWRITE_TAC [GSYM SKOLEM_THM] THEN MESON_TAC []);
+|miz})) in
   new_specification ["ch"] th;;
 
 (* ------------------------------------------------------------------------- *)

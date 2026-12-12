@@ -1,0 +1,38 @@
+{
+  "archive": "early-bootstrap-original-generator-receipts/archives/metis.zip",
+  "archive_sha256": "aedb178edc83af6c6be257ac9c465c27199b2c9c8cfd213f943292c0d1ba35e7",
+  "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/metis/original.log",
+  "enclosing_binding": "METIS",
+  "file": "metis.ml",
+  "literal_call": "prove(tm,METIS_TAC ths)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tmetis.ml\tMETIS\t333596\t333628\tthm list -> term -> thm",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 4441,
+    "corpus_member": "runs/early-bootstrap-original-generator-receipts/metis/source-prefix.ml",
+    "driver": "hol_lib.ml",
+    "sha256": "54f8845601c966a95d0f06037ee6a2f6d987e4e1a9b569c90a1cce2db2c51479"
+  },
+  "original_range": [
+    333605,
+    333628
+  ],
+  "original_sha256": "aba66d246b266f10a02c67faba0b05a460487bc160fd6631dc646ba3b1ae66e6",
+  "reason": "The rule takes both its premises and target HOL term from the caller.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"metis.ml\" [\"METIS\"];;",
+    "loads \"metis.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/early-bootstrap-original-generator-receipts/metis/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 4446,
+  "transcript_member": "original.log",
+  "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+  "typed_binding_range": [
+    333596,
+    333628
+  ]
+}

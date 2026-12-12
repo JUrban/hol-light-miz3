@@ -1,0 +1,38 @@
+{
+  "archive": "early-bootstrap-original-generator-receipts/archives/class.zip",
+  "archive_sha256": "7027113b803d22dc4cf47c4fd01ed0fa7950bb68842e6acf72b6a23221c12095",
+  "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/class/original.log",
+  "enclosing_binding": "TAUT",
+  "file": "class.ml",
+  "literal_call": "prove(tm,TAUT_TAC)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tclass.ml\tTAUT\t7085\t7491\tterm -> thm",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 4041,
+    "corpus_member": "runs/early-bootstrap-original-generator-receipts/class/source-prefix.ml",
+    "driver": "hol_lib.ml",
+    "sha256": "c73928b6c1d40cd720b4d8ae5fd5b64ca7561e8fadc1fa3a4340941f6ca680cf"
+  },
+  "original_range": [
+    7473,
+    7491
+  ],
+  "original_sha256": "c26adcc124c7e13a8285c083a1f8482f6c4497d16c60ad14f4f3aad9d69bdcd5",
+  "reason": "The earlier tautology checker proves the supplied HOL term using its lexical rewrite table.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"class.ml\" [\"TAUT\"];;",
+    "loads \"class.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/early-bootstrap-original-generator-receipts/class/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 474,
+  "transcript_member": "original.log",
+  "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+  "typed_binding_range": [
+    7085,
+    7491
+  ]
+}

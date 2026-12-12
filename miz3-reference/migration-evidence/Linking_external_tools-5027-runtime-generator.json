@@ -1,0 +1,40 @@
+{
+  "archive": "standalone-original-generator-types/archives/Linking_external_tools.zip",
+  "archive_sha256": "3a33da9a7d0e0a0dfa5065e0b9b3f373864bb4543289179f136033133e63640e",
+  "corpus_transcript": "runs/standalone-original-generator-types/Linking_external_tools/original.log",
+  "enclosing_binding": "ANTIDERIV_CONV/th2",
+  "external_tool": {
+    "distribution": "Ubuntu 24.04 noble",
+    "maxima_version": "5.46.0-11build3",
+    "packages": {
+      "maxima-share_5.46.0-11build3_all.deb": "9ff056b57b89dcb0bd4ebb1056220d51aff593fcdbe719b69f3c0b69db3a374d",
+      "maxima_5.46.0-11build3_amd64.deb": "6a60a4a5f3b0f9bca8950852808aca0aca529c789169258f47d1051e44dea608"
+    },
+    "wrapper_sha256": "bef7c6adf233662b89c09a547aaa80e49bedaf3c47cc738df08c71f98abfaec0"
+  },
+  "file": "Tutorial/Linking_external_tools.ml",
+  "literal_call": "prove(mk_eq(lhand(concl th1),bod),TRIG_IDENT_TAC x)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tTutorial/Linking_external_tools.ml\tANTIDERIV_CONV\t4738\t5128\tterm -> thm",
+  "original_range": [
+    5027,
+    5078
+  ],
+  "original_sha256": "72351e872bfe22a1bc97b553d324b1104001e83f7a06810009e09d45aacf8885",
+  "reason": "The conversion synthesizes the equality proof after computing an antiderivative with Maxima.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"Tutorial/Linking_external_tools.ml\" [\"ANTIDERIV_CONV\"];;",
+    "loadt \"Tutorial/Linking_external_tools.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/standalone-original-generator-types/Linking_external_tools/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 2767,
+  "transcript_member": "original.log",
+  "transcript_sha256": "c94f20f59e55bdf14108aa7b6c1652e2d8ab009fe52901718ac25f661f44b01f",
+  "typed_binding_range": [
+    4738,
+    5128
+  ]
+}

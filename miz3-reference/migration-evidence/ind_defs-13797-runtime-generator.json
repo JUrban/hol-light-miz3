@@ -1,0 +1,38 @@
+{
+  "archive": "early-bootstrap-original-generator-receipts/archives/ind_defs.zip",
+  "archive_sha256": "7a77971b5a4385fb694c14f0ba8faeb0bec1ab0a08c46297f7d70088b8ad8ce1",
+  "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/ind_defs/original.log",
+  "enclosing_binding": "prove_monotonicity_hyps/prove_mth",
+  "file": "ind_defs.ml",
+  "literal_call": "prove(t,tac)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tind_defs.ml\tprove_monotonicity_hyps\t13652\t13923\tthm -> thm",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 3961,
+    "corpus_member": "runs/early-bootstrap-original-generator-receipts/ind_defs/source-prefix.ml",
+    "driver": "hol_lib.ml",
+    "sha256": "3b5c702dd242a33fd14b4a859be60e689b75dff5c1253eefccf92a14f2106bec"
+  },
+  "original_range": [
+    13797,
+    13809
+  ],
+  "original_sha256": "99d136e17b8401b5662aaa1b4f0a94b9998340d52ae972438276b0eaead710d1",
+  "reason": "The rule proves monotonicity hypotheses of the supplied theorem.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"ind_defs.ml\" [\"prove_monotonicity_hyps\"];;",
+    "loads \"ind_defs.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/early-bootstrap-original-generator-receipts/ind_defs/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 436,
+  "transcript_member": "original.log",
+  "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+  "typed_binding_range": [
+    13652,
+    13923
+  ]
+}

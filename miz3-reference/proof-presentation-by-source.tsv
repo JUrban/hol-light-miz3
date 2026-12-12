@@ -147,7 +147,7 @@ Examples/forster.ml	5	5	5	62	5527	6931
 Examples/gcdrecurrence.ml	15	15	8	144	3207	47479
 Examples/harmonicsum.ml	2	2	2	99	32731	41916
 Examples/hol88.ml	81	0	0	0	126	544
-Examples/holby.ml	46	0	0	0	202	1478
+Examples/holby.ml	47	0	0	0	202	1478
 Examples/inverse_bug_puzzle_tac.ml	28	14	14	81	678	31392
 Examples/lagrange_lemma.ml	6	0	0	0	2514	7356
 Examples/lucas_lehmer.ml	18	1	1	161	80	326738
@@ -291,7 +291,7 @@ Minisat/sat_script.ml	12	0	0	0	109	146
 Minisat/sat_tools.ml	3	0	0	0	103	107
 Mizarlight/duality.ml	4	0	0	0	1137	4506
 Mizarlight/duality_holby.ml	17	4	0	4	764	2454
-Model/modelset.ml	63	42	20	241	769	23292
+Model/modelset.ml	64	42	20	241	767	23292
 Model/semantics.ml	30	28	24	800	13698	1192502
 Model/syntax.ml	33	25	11	285	4135	162395
 Multivariate/canal.ml	336	16	15	651	283	85739
@@ -327,7 +327,7 @@ Multivariate/vectors.ml	1166	99	96	1555	228	59746
 Multivariate/wlog.ml	19	0	0	0	972	16279
 Multivariate/wlog_examples.ml	27	2	2	204	320	166544
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
-Permutation/morelist.ml	28	25	21	114	3473	12439
+Permutation/morelist.ml	29	25	21	114	3473	12439
 Permutation/nummax.ml	12	1	1	13	333	4411
 Permutation/permutation.ml	15	12	9	27	937	3879
 Permutation/permuted.ml	24	14	8	47	1011	11266

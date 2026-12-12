@@ -1,0 +1,50 @@
+{
+  "tag": "miz3-migration-47480-bootstrap-generators-and-fixed-original-replays",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47480,
+  "files_with_proofs": 459,
+  "complete_file_receipts": 448,
+  "positions_with_original_inventory": 47143,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "proof_provenance": {
+    "proofs": 47480,
+    "exporter_recorded": 6553,
+    "archived_automatic": 30724,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 9980,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "1d1dbd1610b4d24bded0df361bfe2a8ce6a76a29",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Model/modelset.ml": 64,
+    "Multivariate/determinants.ml": 321,
+    "Permutation/morelist.ml": 29,
+    "Examples/holby.ml": 47
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75647521,
+      "sha256": "db766eb6809b17f2ad0741a9b1e24b24891ff4cbce4623513716250efcced728"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 233319137,
+      "sha256": "8b74796326076f38ef90f94eb0481c8c451dc26c4e2514f9222d4514fa8a1077"
+    },
+    "hol-light-miz3-original-file-coverage-47480.csv": {
+      "bytes": 79411,
+      "sha256": "7b79eaac935c03113f835e2b146018d351d0c19538a09529725ceeaea5c48130"
+    },
+    "hol-light-miz3-file-evidence-47480.jsonl.gz": {
+      "bytes": 3310402,
+      "sha256": "c28f3aeee65a8003dac672ea67ef9bc14224a0284358a1dcd22504e98e970ad8"
+    }
+  }
+}

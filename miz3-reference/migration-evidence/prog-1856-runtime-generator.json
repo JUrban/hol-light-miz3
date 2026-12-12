@@ -1,0 +1,31 @@
+{
+  "archive": "standalone-original-generator-types/archives/prog.zip",
+  "archive_sha256": "a3734a8ddf7353e26f3df6018f5358f05df85563fcc2598eb780fe7c769a7c56",
+  "corpus_transcript": "runs/standalone-original-generator-types/prog/original.log",
+  "enclosing_binding": "PRED_TAUT",
+  "file": "Examples/prog.ml",
+  "literal_call": "prove(tm,tac)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tExamples/prog.ml\tPRED_TAUT\t1718\t1869\tterm -> thm",
+  "original_range": [
+    1856,
+    1869
+  ],
+  "original_sha256": "1d1181c43aa728fcdaf8ff2fe8688e0cd261dddad83a8b192add9c9147116a12",
+  "reason": "The predicate tautology rule builds a theorem for the proposition supplied by its caller.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"Examples/prog.ml\" [\"PRED_TAUT\"];;",
+    "loadt \"Examples/prog.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/standalone-original-generator-types/prog/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 29,
+  "transcript_member": "original.log",
+  "transcript_sha256": "c6f69aba7ac30de9ee33718e66ab886d239737bf41051d44280cd4f5316973e0",
+  "typed_binding_range": [
+    1718,
+    1869
+  ]
+}

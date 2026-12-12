@@ -21,9 +21,18 @@ let SUFFICE_TAC thl tm =
   SUBGOAL_THEN tm (fun th -> MESON_TAC (th :: thl));;
 
 let LIST_CASES_TAC =
-  let th = prove (`!P. P [] /\ (!h t. P (h :: t)) ==> !l. P l`,
-                  GEN_TAC THEN STRIP_TAC THEN
-                  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC [])
+  let th = Miz3_inline.prove (`!P. P [] /\ (!h t. P (h :: t)) ==> !l. P l`,
+                  ("@binding:Permutation/morelist.ml:24:11:__miz3_local_1196:0", {miz|!(P:(?142955)list->bool). (P [] /\ (forall h t. P (CONS h t)) ==> (forall l. P l))
+proof
+  let P be (?142955)list->bool;
+  assume P [] /\ (forall h t. P (CONS h t)) [hyp];
+  now [step]
+    let h be ?142955;
+    let t be (?142955)list;
+    thus P (CONS h t) by ASM_REWRITE_TAC [], hyp;
+  end;
+qed by LIST_INDUCT_TAC, hyp, step;
+|miz}))
   in
   MATCH_MP_TAC th THEN CONJ_TAC THENL
   [ALL_TAC; GEN_TAC THEN GEN_TAC];;

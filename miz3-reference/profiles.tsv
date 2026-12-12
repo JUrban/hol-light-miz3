@@ -31,13 +31,13 @@ Examples/prover9	checked	Examples/prover9.ml	runs/corpus-prover9/621f15f681dd1f1
 100/euler	checked	100/euler.ml	runs/corpus-wide/cf4cb2fa59465270997c/
 Examples/mizar	checked	Examples/mizar.ml	runs/corpus-main/f6698f0ba6850838c440/|runs/corpus-wide/f6698f0ba6850838c440/|runs/mizar-eager-choice-original-context-repair/07d74c66f9adc5ab011edfcc722120fe/|runs/mizar-eager-choice-original-context/554ef119516a88cb8029/
 Permutation/make	checked	Permutation/make.ml	runs/corpus-wide/77065218b0b586051c82/|runs/repair-wave-01-boyer-permutation/77065218b0b586051c82/
-Examples/prog	checked	Examples/prog.ml	runs/corpus-main/7bb4488dfeebe79f482e/|runs/repair-wave-02-prog/7bb4488dfeebe79f482e/
+Examples/prog	checked	Examples/prog.ml	runs/corpus-main/7bb4488dfeebe79f482e/|runs/repair-wave-02-prog/7bb4488dfeebe79f482e/|runs/standalone-original-generator-types/prog/
 Examples/bdd_examples	checked	Examples/bdd_examples.ml	runs/corpus-main/a3dc127c678091a6f875/|runs/repair-wave-04b-expression-pilots/a3dc127c678091a6f875/|runs/repair-wave-09-Examples-bdd_examples/a3dc127c678091a6f875/
 Examples/doomsday	checked	Examples/doomsday.ml	runs/corpus-main/3fc363881db684ae1b87/|runs/repair-wave-03-doomsday/3fc363881db684ae1b87/
 100/ballot	checked	100/ballot.ml	runs/corpus-main/3d59832934c6a0ece937/|runs/repair-wave-04-ballot-hol88/3d59832934c6a0ece937/|runs/repair-wave-12-100-ballot/3d59832934c6a0ece937/|runs/typing-prominent-articles/56a7b862ef7fd6dd0a3e/
-Examples/holby	checked	Examples/holby.ml	runs/corpus-main/e8f8dcd85aa21bfba752/|runs/repair-wave-04b-expression-pilots/e8f8dcd85aa21bfba752/|runs/repair-wave-06-anonymous/e8f8dcd85aa21bfba752/|runs/repair-wave-09-Examples-holby/e8f8dcd85aa21bfba752/
+Examples/holby	checked	Examples/holby.ml	runs/corpus-main/e8f8dcd85aa21bfba752/|runs/repair-wave-04b-expression-pilots/e8f8dcd85aa21bfba752/|runs/repair-wave-06-anonymous/e8f8dcd85aa21bfba752/|runs/repair-wave-09-Examples-holby/e8f8dcd85aa21bfba752/|runs/examples-holby-original-prerequisites-original-correlate-rewrite-initializer/1200afa5b975654625d7/
 Library/floor	checked	Library/floor.ml	runs/corpus-main/27dc14d59d570667fdef/|runs/repair-wave-83-structured-developments/002791ff7df832273f85/
-Examples/hol88	checked	Examples/hol88.ml	runs/corpus-main/4e99e47b970c4aa8f80a/|runs/repair-wave-04-ballot-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-09-Examples-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-10-Examples-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-68-source-Examples-hol88.ml/6b47bdab4e7b377e9d3e/
+Examples/hol88	checked	Examples/hol88.ml	runs/corpus-main/4e99e47b970c4aa8f80a/|runs/repair-wave-04-ballot-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-09-Examples-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-10-Examples-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-68-source-Examples-hol88.ml/6b47bdab4e7b377e9d3e/|runs/standalone-original-generator-types/hol88/
 Library/products	checked	Library/products.ml	runs/corpus-main/a24eb0657e0c112c7f85/|runs/library-products-original-prerequisites-unknown-provenance-replay/72197c303bbe38f184b1/|runs/repair-wave-53-static-local-backfill/f91ffde08904955b04a9/
 Library/rstc-reduct	checked	Library/rstc.ml|Examples/reduct.ml	runs/corpus-main/9e3a084111e5188db069/
 Library/agm	checked	Library/agm.ml	runs/corpus-main/306b86dd2b440314069e/
@@ -315,7 +315,7 @@ source/Boyer_Moore/counterexample.ml	loaded as dependency	Boyer_Moore/counterexa
 source/Mizarlight/duality_holby.ml	loaded as dependency	Mizarlight/duality_holby.ml	
 source/GL/misc.ml	loaded as dependency	GL/misc.ml	
 source/ProofTrace/proofs.ml	HOL implementation or alternate kernel	ProofTrace/proofs.ml	
-source/Permutation/morelist.ml	loaded as dependency	Permutation/morelist.ml	
+source/Permutation/morelist.ml	selected bindings checked	Permutation/morelist.ml	runs/permutation-morelist-original-prerequisites-original-list-case-initializer/6e1750f24ea25a8edfbb/
 source/Boyer_Moore/equalities.ml	loaded as dependency	Boyer_Moore/equalities.ml	
 source/TacticTrace/exportTrace.ml	separate upstream test or trace driver	TacticTrace/exportTrace.ml	
 source/Formal_ineqs/arith/interval_arith.hl	selected bindings checked	Formal_ineqs/arith/interval_arith.hl	runs/repair-wave-210-formal-arithmetic-and-sections/2949e5a2844c05085674/|runs/repair-wave-221-quantified-original-proofs/c9ce83784124e947c92d/
@@ -385,7 +385,7 @@ source/Formal_ineqs/informal/informal_float.hl	loaded as dependency	Formal_ineqs
 source/Logic/canon.ml	loaded as dependency	Logic/canon.ml	
 source/Proofrecording/diffs/proofobjects_trt.ml	HOL implementation or alternate kernel	Proofrecording/diffs/proofobjects_trt.ml	
 source/Arithmetic/sigmacomplete.ml	loaded as dependency	Arithmetic/sigmacomplete.ml	
-source/Model/modelset.ml	loaded as dependency	Model/modelset.ml	
+source/Model/modelset.ml	selected bindings checked	Model/modelset.ml	runs/modelset-exact-original-driver-choice-initializer/707a01d29bbec0fe8193/
 source/Proofrecording/diffs/tactics.ml	HOL implementation or alternate kernel	Proofrecording/diffs/tactics.ml	
 source/Unity/mk_state_logic.ml	loaded as dependency	Unity/mk_state_logic.ml	
 source/Formal_ineqs/lib/ssreflect/ssreflect.hl	selected bindings checked	Formal_ineqs/lib/ssreflect/ssreflect.hl	runs/repair-wave-209-formal-inequality-foundations/498abb83d3c65db46b32/
@@ -485,7 +485,7 @@ source/Formal_ineqs/trig/cos_bounds_eval.hl	loaded as dependency	Formal_ineqs/tr
 source/Multivariate/misc.ml	selected bindings checked	Multivariate/misc.ml	runs/multivariate-misc-original-prerequisites-typing/339136a99b40842e0af7/
 source/GL/tests.ml	upstream source error reproduced	GL/make.ml|GL/tests.ml	runs/repair-wave-231-peano-and-modal-sources/8d0eea610942be29f53d/|runs/repair-wave-237-modal-counterexample/8d0eea610942be29f53d/|runs/repair-wave-243-modal-interactive-phrases/8d0eea610942be29f53d/
 source/Tutorial/Real_analysis.ml	selected bindings checked	Tutorial/Real_analysis.ml	runs/repair-wave-245-nested-initial-needs/59aec7d9729a894c602f/
-source/Tutorial/Linking_external_tools.ml	selected bindings checked	Tutorial/Linking_external_tools.ml	runs/repair-wave-157-remaining-tutorial/0ef32db26b0f8472360b/|runs/repair-wave-245-nested-initial-needs/07414b0c523d17169dc4/
+source/Tutorial/Linking_external_tools.ml	checked	Tutorial/Linking_external_tools.ml	runs/repair-wave-157-remaining-tutorial/0ef32db26b0f8472360b/|runs/repair-wave-245-nested-initial-needs/07414b0c523d17169dc4/|runs/standalone-original-generator-types/Linking_external_tools/
 source/Complex/complexnumbers.ml	selected bindings checked	Complex/complexnumbers.ml	runs/complex-complexnumbers-original-prerequisites-retained-complex-ring-initializers/d6d1f35d4cccda55ba2b/|runs/repair-wave-356-classical-analysis-witnesses/witnesses/
 source/Complex/cpoly.ml	loaded as dependency	Complex/cpoly.ml	
 source/Complex/complex_transc.ml	loaded as dependency	Complex/complex_transc.ml	

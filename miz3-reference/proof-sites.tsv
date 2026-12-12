@@ -8203,7 +8203,7 @@ Examples/hol88.ml	38906	38977	LESS_MULT2	checked call	@binding:Examples/hol88.ml
 Examples/hol88.ml	39001	39086	SUBSET_FINITE	checked call	@binding:Examples/hol88.ml:1049:4:SUBSET_FINITE:0	48d5ca3c9d81a9fecb7ce9abfc1844428009572bcd06fdb873c254460c167ec1
 Examples/hol88.ml	39108	39178	LESS_EQ_SUC	checked call	@binding:Examples/hol88.ml:1053:4:LESS_EQ_SUC:0	640934df006aef11caec7f438165f7049acb3986acc41099c15c549de31083fe
 Examples/holby.ml	4353	4376	SPLIT_FOL_THEN/action_fol/pfun	original call retained		657d68327e5f164500605e68a4ffda57f6996cce3b7704a21288ff45a05bcd12
-Examples/holby.ml	5998	6046	CORRELATE_RULE	original call retained		5fe5421e8d4f39ea20dd8d3ccbc9484bcb8dd6ddde95a260c6f0710fb97280a2
+Examples/holby.ml	5998	6046	CORRELATE_RULE	checked call	@binding:Examples/holby.ml:150:4:__miz3_local_5998:0	5fe5421e8d4f39ea20dd8d3ccbc9484bcb8dd6ddde95a260c6f0710fb97280a2
 Examples/inverse_bug_puzzle_tac.ml	4115	4248	COLLINEAR_3_2Dzero	checked call	@binding:Examples/inverse_bug_puzzle_tac.ml:87:4:COLLINEAR_3_2Dzero:0	951e6f7ea52178e373e3070869d57ffe54c371f3072dfd812a610a0483585c73
 Examples/inverse_bug_puzzle_tac.ml	4288	4409	Noncollinear_3ImpliesDistinct	checked call	@binding:Examples/inverse_bug_puzzle_tac.ml:92:4:Noncollinear_3ImpliesDistinct:0	ff18d3538c065e2693bdabd9bacc32b7af7496402552fa9a95428b928b4e2d7a
 Examples/inverse_bug_puzzle_tac.ml	4437	4769	collinearSymmetry	checked call	@binding:Examples/inverse_bug_puzzle_tac.ml:96:4:collinearSymmetry:0	ca33a07679d54abb7e8ae1759296043244eabd6f655dc75f885223f36c6bbbcb
@@ -18853,7 +18853,7 @@ Model/modelset.ml	28029	28318	TRUE_NE_FALSE	checked call	@binding:Model/modelset
 Model/modelset.ml	28339	28482	BOOLEAN_EQ	checked call	@binding:Model/modelset.ml:658:4:BOOLEAN_EQ:0	2971142837926fc41fa9670ec4dbd3ae007e12ecba9a0228a0d17aca06c429b0
 Model/modelset.ml	28857	29277	INDSET_IND_MODEL	checked call	@binding:Model/modelset.ml:671:4:INDSET_IND_MODEL:0	e94f764b936dd389d88ef86dae28141eefc4d1de785340e4f0a4eecf4e79dd9d
 Model/modelset.ml	29304	29361	INDSET_INHABITED	checked call	@binding:Model/modelset.ml:679:4:INDSET_INHABITED:0	92a50473c6a663e95a49182795dec4c0a04c506d8ce2431bd48f69009f205492
-Model/modelset.ml	29626	29726	ch/th	original call retained		556fa5d718c29ccbeda771642064d69f621a8623cc2f3a116b423b71161c22ab
+Model/modelset.ml	29626	29726	ch/th	checked call	@binding:Model/modelset.ml:688:11:__miz3_local_29626:0	556fa5d718c29ccbeda771642064d69f621a8623cc2f3a116b423b71161c22ab
 Model/modelset.ml	30022	30089	IN_POWERSET	checked call	@binding:Model/modelset.ml:697:4:IN_POWERSET:0	3b414623f0bb3a53a679e572054aedc8322ee979320ca41178427ab802373632
 Model/modelset.ml	30114	30224	IN_CARTPRODUCT	checked call	@binding:Model/modelset.ml:701:4:IN_CARTPRODUCT:0	d55cfeae70e0edbffa47de51eda9f1135513fea4db7ef31fd0e787dc1a7b4fde
 Model/modelset.ml	30251	30328	IN_COMPREHENSION	checked call	@binding:Model/modelset.ml:705:4:IN_COMPREHENSION:0	d95aefbce67dc21f2e85f744d4dbdd6a498559f28045acc671cbcf34bd5cc8a4
@@ -34999,7 +34999,7 @@ Ntrie/ntrie.ml	9503	9986	NTRIE_DISJOINT	checked call	@binding:Ntrie/ntrie.ml:180
 Ntrie/ntrie.ml	10248	10683	NTRIE_DIFF	checked call	@binding:Ntrie/ntrie.ml:196:4:NTRIE_DIFF:0	b456a95d7e728d1febad9b4b9bd3f1044e2aa0783525c40d457b30e35cf29747
 Ntrie/ntrie.ml	11049	11387	NTRIE_IMAGE	checked call	@binding:Ntrie/ntrie.ml:214:4:NTRIE_IMAGE:0	435723472ecd9c84d50349782dc02d11fd3a867305307ada28cb0bec45b7bf88
 Ntrie/ntrie.ml	11418	11570	IMAGE_EQ_NTRIE_IMAGE	checked call	@binding:Ntrie/ntrie.ml:222:4:IMAGE_EQ_NTRIE_IMAGE:0	9f7eb3b6ba6a0a9cc0fbbc84d113a4b47de956d3a7bec5585e3dfca95021c544
-Permutation/morelist.ml	1196	1353	LIST_CASES_TAC/th	original call retained		7e0dc6a3ce4cf6ec899d2bfa92fb414b39811722671d246c0c6022eb64167a22
+Permutation/morelist.ml	1196	1353	LIST_CASES_TAC/th	checked call	@binding:Permutation/morelist.ml:24:11:__miz3_local_1196:0	7e0dc6a3ce4cf6ec899d2bfa92fb414b39811722671d246c0c6022eb64167a22
 Permutation/morelist.ml	1693	1783	NULL_EQ_NIL	checked call	@binding:Permutation/morelist.ml:35:4:NULL_EQ_NIL:0	86e01bded303cd92f558e70afe315b53b905a7610610ee34a8604f2975fa625d
 Permutation/morelist.ml	1805	1904	NULL_LENGTH	checked call	@binding:Permutation/morelist.ml:39:4:NULL_LENGTH:0	74cd7e08bd84d0d95878b91191b5bdf3d18f7a84433902b63951a96143266a26
 Permutation/morelist.ml	1931	2154	LENGTH_FILTER_LE	checked call	@binding:Permutation/morelist.ml:43:4:LENGTH_FILTER_LE:0	18c0601b8c95dc56e744954c89706fb72ebdaa6eb2efe3bfc5a71d362cedcbc8

@@ -147,7 +147,9 @@ let CORRELATE_RULE =
     TAUT `F \/ p <=> p`;
     TAUT `p \/ F <=> p`;
     GSYM CONJ_ASSOC; GSYM DISJ_ASSOC;
-    prove(`(?x. P x) <=> ~(!x. ~(P x))`,MESON_TAC[])];;
+    Miz3_inline.prove(`(?x. P x) <=> ~(!x. ~(P x))`,("@binding:Examples/holby.ml:150:4:__miz3_local_5998:0", {miz|parameter P be ?143148->bool;
+(exists x. P x) <=> ~(forall x. ~P x) by MESON_TAC [];
+|miz}))];;
 
 (* ------------------------------------------------------------------------- *)
 (* Look for an immediate contradictory pair of theorems. This is quadratic,  *)
