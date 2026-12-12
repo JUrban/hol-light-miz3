@@ -1216,11 +1216,6 @@ Examples/misiurewicz	@binding:Examples/misiurewicz.ml:723:4:LEMMA_6:0	f76a3cacef
 Examples/misiurewicz	@binding:Examples/misiurewicz.ml:926:4:THEOREM:0	23b2ac718de5fb16e7f86147d275053d
 Multivariate/gamma	@binding:Multivariate/gamma.ml:2800:36:LGAMMA_STIRLING:0	d48d887c331018a24eded1dec4c4566c
 Multivariate/gamma	@binding:Multivariate/gamma.ml:2800:4:LGAMMA_STIRLING_INTEGRALS_EXIST:0	d6b2435617a2d8a086159bf4f09d4aac
-100/isoperimetric	@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0	7b2e049b9b237039d7abbeddf415e4f4
-100/isoperimetric	@binding:100/isoperimetric.ml:1730:4:STEP_LEMMA:0	30769fc77cdefca829de1c40663113e3
-100/isoperimetric	@binding:100/isoperimetric.ml:2535:4:ISOPERIMETRIC_CONVEXIFICATION:0	abea61d1167360290c086f4c41baa529
-100/isoperimetric	@binding:100/isoperimetric.ml:80:4:WIRTINGER_INEQUALITY:0	b9ac964c29e04d515297f02c94847f09
-100/isoperimetric	@binding:100/isoperimetric.ml:990:4:SCALED_WIRTINGER_INEQUALITY:0	8729f0e4f4a627e57b59fd7f852e98f4
 Library/apery	@binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	d9747eefe07c1860169d2f10a6d5ff00
 Library/apery	@binding:Examples/apery.ml:1201:4:V_SN2:0	681a195f63947402c571845abf2908de
 Library/apery	@binding:Examples/apery.ml:1237:4:V_SN2_CL:0	1db46c2923ea198b0fb2696361018622

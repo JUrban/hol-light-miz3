@@ -34,7 +34,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/heron.ml	1	0	1	0	0	0	0	0
 100/inclusion_exclusion.ml	15	0	0	0	0	0	15	0
 100/independence.ml	40	1	39	0	0	0	0	0
-100/isoperimetric.ml	7	0	7	0	0	0	0	0
+100/isoperimetric.ml	12	5	7	0	0	0	0	0
 100/isosceles.ml	9	0	9	0	0	0	0	0
 100/konigsberg.ml	8	0	0	0	0	0	8	0
 100/lagrange.ml	2	0	0	0	0	0	2	0

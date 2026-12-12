@@ -4847,6 +4847,7 @@ iterate.ml	@binding:iterate.ml:256:4:FINITE_INT_SEG:0	58	17
 100/cantor.ml	@binding:100/cantor.ml:80:4:INJECTIVE_SURJECTIVE_PREIMAGE:0	57	7
 100/desargues.ml	@binding:100/desargues.ml:42:5:PARDIR_REFL:0	57	4
 100/friendship.ml	@binding:100/friendship.ml:160:4:PATHS_MONO:0	57	8
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:1730:4:STEP_LEMMA:0	57	5
 100/pascal.ml	@binding:100/pascal.ml:42:5:PARDIR_REFL:0	57	4
 100/transcendence.ml	@binding:100/transcendence.ml:1344:4:finite_ordering:0	57	16
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:303:4:UNWINDING_2PI:0	57	13
@@ -5360,6 +5361,7 @@ Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:341:4:COMP_UNITY_cor5:0	4
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:351:4:COMP_UNITY_cor6:0	41	9
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2132:4:LEADSTO2_thm1:0	41	1
 100/cubedissection.ml	@binding:100/cubedissection.ml:1242:4:VALLEY_FACE_EXISTS_ANOTHER:0	40	6
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:2535:4:ISOPERIMETRIC_CONVEXIFICATION:0	40	10
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:356:4:subspec:0	40	17
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:25:4:term_INJ:0	40	8
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53930:4:SINC_REP_EQUALITY:0	40	9
@@ -5473,6 +5475,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 cart.ml	@binding:cart.ml:347:4:HAS_SIZE_TYBIT0:0	38	5
 cart.ml	@binding:cart.ml:360:4:HAS_SIZE_TYBIT1:0	38	5
 100/bernoulli.ml	@binding:100/bernoulli.ml:257:0:__miz3_expression_257_0:0	37	9
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0	37	8
 100/two_squares.ml	@binding:100/two_squares.ml:37:4:INVOLUTION_EVEN:0	37	7
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:186:4:CSIN_DOUBLE:0	37	7
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:471:4:POLY_DIVIDES_ZERO:0	37	6
@@ -7651,6 +7654,7 @@ theorems.ml	@binding:theorems.ml:181:4:EXISTS_UNIQUE_THM:0	15	3
 100/buffon.ml	@binding:100/buffon.ml:217:4:INDEP_RECT_PROB:0	14	1
 100/friendship.ml	@binding:100/friendship.ml:156:4:CYCLE_MOD:0	14	5
 100/independence.ml	@binding:100/independence.ml:112:4:BETWEEN_COLLINEAR_DDIST_EQ:0	14	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:80:4:WIRTINGER_INEQUALITY:0	14	3
 100/transcendence.ml	@binding:100/transcendence.ml:1742:4:num_in_subring:0	14	2
 100/transcendence.ml	@binding:100/transcendence.ml:18936:4:polynomial_elementary_sympoly_range:0	14	2
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:429:4:PROV_THM:0	14	8
@@ -17678,6 +17682,7 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/isoperimetric.ml	@binding:100/isoperimetric.ml:13:4:lemma1:0	1	1
 100/isoperimetric.ml	@binding:100/isoperimetric.ml:28:4:lemma2:0	1	1
 100/isoperimetric.ml	@binding:100/isoperimetric.ml:36:4:lemma3:0	1	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:990:4:SCALED_WIRTINGER_INEQUALITY:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:11:4:ISOSCELES_TRIANGLE_THEOREM:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:138:4:ISOSCELES_TRIANGLE_4:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:148:4:ISOSCELES_TRIANGLE_5:0	1	1

@@ -1,0 +1,15 @@
+{
+  "files": {
+    "100/isoperimetric.ml": "8aa024a6ba069f8a922d8dc2f1500fecbb176d9de388861f0f2f118ec08146ac"
+  },
+  "loads": [
+    "100/isoperimetric.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "Multivariate/lpspaces.ml",
+    "100/green.ml"
+  ],
+  "original_source_sha256": "ac4823128eb53db23d90e624ba27630b587247b01322ef74d87bbb5e820bb246"
+}

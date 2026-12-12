@@ -1,0 +1,12 @@
+@binding:100/isoperimetric.ml:13:4:lemma1:0	checked
+@binding:100/isoperimetric.ml:28:4:lemma2:0	checked
+@binding:100/isoperimetric.ml:36:4:lemma3:0	checked
+@binding:100/isoperimetric.ml:54:4:REAL_HOELDER_BOUND_2:0	checked
+@binding:100/isoperimetric.ml:80:4:WIRTINGER_INEQUALITY:0	checked
+@binding:100/isoperimetric.ml:990:4:SCALED_WIRTINGER_INEQUALITY:0	checked
+@binding:100/isoperimetric.ml:1113:4:GREEN_AREA_THEOREM:0	checked
+@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0	checked
+@binding:100/isoperimetric.ml:1730:4:STEP_LEMMA:0	checked
+@binding:100/isoperimetric.ml:2535:4:ISOPERIMETRIC_CONVEXIFICATION:0	checked
+@binding:100/isoperimetric.ml:3063:4:ISOPERIMETRIC_CONVEXIFICATION_1:0	checked
+@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0	checked

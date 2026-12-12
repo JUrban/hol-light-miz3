@@ -2,11 +2,6 @@ selector	producer	independent_checker	run	detail
 @binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	timeout		runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/	400s
 @binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	timeout		runs/fourier-series-original-context/b924ba577112a5ef0a46/	240s
 @binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	worker_failed		runs/cauchy-descendants-original-context/a6218768371f04c7beca/	worker received OCaml signal -10
-@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
-@binding:100/isoperimetric.ml:1730:4:STEP_LEMMA:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
-@binding:100/isoperimetric.ml:2535:4:ISOPERIMETRIC_CONVEXIFICATION:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
-@binding:100/isoperimetric.ml:80:4:WIRTINGER_INEQUALITY:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
-@binding:100/isoperimetric.ml:990:4:SCALED_WIRTINGER_INEQUALITY:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	420s
