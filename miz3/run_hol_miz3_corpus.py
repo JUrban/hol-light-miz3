@@ -494,6 +494,11 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     archives=out/'archives'; archives.mkdir(exist_ok=True)
     known=set(); reached=set()
     refresh=getattr(args,'refresh_presentations',False)
+    prefer_original=getattr(args,'prefer_original_tactic',False)
+    def same_tactic_preference(archive, member):
+        present=member in archive.NameToInfo
+        return (present and bool(json.loads(archive.read(member)).get('prefer_original_tactic')))==prefer_original
+
     # Hash the same bytes the two ordinary workers will load. A seed can
     # already have a structured proof from an older, more verbose exporter.
     runtime_dir = getattr(args, 'runtime_dir', None)
@@ -516,6 +521,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                 if not item.endswith('proofs/checked.tsv'): continue
                 prefix=item.removesuffix('proofs/checked.tsv')
                 if prefix+'disk.tsv' not in members: continue
+                if not same_tactic_preference(z,prefix+'profile.json'):continue
                 disk=dict(r.split('\t',1) for r in read_rows(z,prefix+'disk.tsv'))
                 current=refresh and same_presentation_runtime(z,members,prefix,digests)
                 for row in read_rows(z,item):
@@ -533,6 +539,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                                  if row.split('\t',1)[0] in declarations)
     for archive in sorted(archives.glob('*.zip')):
         with ZipFile(archive) as z:
+            if not same_tactic_preference(z,'profile.json'):continue
             if refresh and json.loads(z.read('profile.json')).get('presentation_renderer')!=renderer:
                 continue
             learn(z,known,reached)
@@ -637,6 +644,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml','100/chords.ml',
                   '100/e_is_transcendental.ml') for f in roots)
         if early_checker:cache_name+='\0checker-before-source' 
+        if prefer_original:cache_name+='\0prefer-original-tactic'
         if refresh:cache_name+='\0presentation-renderer\0'+renderer
         if prefixes:cache_name+='\0source-prefix\0'+json.dumps(prefix_receipt,sort_keys=True)
         if window_context:cache_name+='\0source-window-context\0'+json.dumps(context_receipt,sort_keys=True)
@@ -649,6 +657,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         bootstrap=name.startswith('core/') and roots[0] in core_files
         meta=dict(profile=name,roots=roots)
         if early_checker:meta['checker_before_source']=True
+        if prefer_original:meta['prefer_original_tactic']=True
         if bootstrap:meta['source_mode']='original hol_lib.ml bootstrap' 
         if refresh:meta['presentation_renderer']=renderer
         if selected:meta['selected_target_positions']=selected
@@ -808,6 +817,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             if native_sources:
                 source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
+            if prefer_original:
+                source+='Miz3_hol_input.prefer_original_tactic := true;;\n'
             inventory_arg='miz3_original_inventory'
             if selected:
                 targets=ml_list(selected)
@@ -992,6 +1003,8 @@ if __name__=='__main__':
                    help='also observe typed theorems inside modules in this included source')
     p.add_argument('--refresh-presentations',action='store_true',
                    help='re-export earlier tactic traces and outdated presentations; reuse native proofs and current checked presentations')
+    p.add_argument('--prefer-original-tactic',action='store_true',
+                   help='try the original compound tactic before rendering its intermediate steps')
     p.add_argument('--profiles-at-once',type=int,default=2)
     p.add_argument('--load-seconds',type=int,default=1800,help='wall-clock budget for each ordinary source load')
     p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')

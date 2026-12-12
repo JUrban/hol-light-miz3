@@ -515,6 +515,7 @@ module Miz3_hol_input = struct
       (fun () -> step_of_prooftree "" 1 [] t)
   let on_structured_fallback = ref (fun (_:string) -> ())
   let on_compact_trace = ref (fun (_:step) -> ())
+  let prefer_original_tactic = ref false
   (* Retain the source theorem's name when the claim itself determines
      the specialization. Parse the source expression without executing it. *)
   let source_ast source =
@@ -740,27 +741,31 @@ module Miz3_hol_input = struct
         let candidate=Prooftree(([],tm),(label,apply),[]) in
         tactic_sketch ~replay:(fun () -> tree tm steps) candidate
     | _ ->
-        let traced=tree tm steps in
-        let ordinary=tactic_sketch traced in
-        match ordinary with
-        | Sketch("tactic",step) ->
-            let written=string_of_miz3_theorem step in
-            let size=String.length written in
-            (* The ordinary renderer can fall back to a trace with explicit
-               claims. Prefer that trace when it checks in both scopes.
-               Keep the original compound tactic available for traces that
-               lose assumptions or are too large for a speculative check. *)
-            (try
-              let code=protected_tactic (quoted_tactic (text (printed tactic))) in
-              if String.length code > 4096 then ordinary else
-              let compact=Prooftree(([],tm),(code,exec_tactic code),[]) in
-              match Miz3_readable.checked !check_reader Miz3_readable.generate compact with
-              | Ok compact_step when String.length(string_of_miz3_theorem compact_step) <= size/2 ->
-                  if size <= 131_072 then !on_compact_trace step;
-                  Sketch("readable-direct",compact_step)
-              | _ -> ordinary
-            with Failure _ | Noparse | Timeout -> ordinary)
-        | _ -> ordinary
+        let compact = lazy (
+          try
+            let code=protected_tactic (quoted_tactic (text (printed tactic))) in
+            if String.length code > 4096 then None else
+            let proof=Prooftree(([],tm),(code,exec_tactic code),[]) in
+            match Miz3_readable.checked !check_reader Miz3_readable.generate proof with
+            | Ok step -> Some step
+            | Result.Error _ -> None
+          with Failure _ | Noparse | Timeout -> None) in
+        match (if !prefer_original_tactic then Lazy.force compact else None) with
+        | Some step -> Sketch("readable-direct",step)
+        | None ->
+            let ordinary=tactic_sketch (tree tm steps) in
+            match ordinary with
+            | Sketch("tactic",step) ->
+                let size=String.length(string_of_miz3_theorem step) in
+                (* Keep both renderings available when the original tactic
+                   substantially shortens the proof produced from its trace. *)
+                (try match Lazy.force compact with
+                 | Some candidate when String.length(string_of_miz3_theorem candidate) <= size/2 ->
+                     if size <= 131_072 then !on_compact_trace step;
+                     Sketch("readable-direct",candidate)
+                 | _ -> ordinary
+                 with Failure _ | Noparse | Timeout -> ordinary)
+            | _ -> ordinary
 
   let shared = Hashtbl.create 16
 

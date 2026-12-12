@@ -49,7 +49,7 @@ def corpus_binding_flags(profile, selector, loaded_files=()):
     if requested and selector not in requested:
         return None
     flags = ['--profile', profile['profile'], '--entry-bindings-only', '--binding', selector]
-    for key in ('ordinary_shared_parent', 'follow_first_needs', 'checker_before_source'):
+    for key in ('ordinary_shared_parent', 'follow_first_needs', 'checker_before_source', 'prefer_original_tactic'):
         if profile.get(key):
             flags.append('--' + key.replace('_', '-'))
     first = profile.get('shared_first_need')
@@ -74,7 +74,7 @@ def binding_replay(state, failure, context, runtimes):
     selector = failure['selector']
     if (not profile.get('source_commit') or not profile.get('ordinary_shared_parent') or
             len(profile.get('roots', [])) != 1 or not profile.get('shared_needs_in_order') or
-            profile.get('ordinary_source_prefixes') or profile.get('original_driver') or
+            profile.get('ordinary_source_prefixes') or profile.get('original_driver') or profile.get('prefer_original_tactic') or
             selector not in profile.get('selected_target_positions', []) or
             any(runtime['status'] != 'verified' for runtime in runtimes.values())):
         return None

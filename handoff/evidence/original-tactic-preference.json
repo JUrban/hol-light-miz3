@@ -1,0 +1,26 @@
+{
+  "archive": "multivariate-flyspeck-original-prerequisites-original-conv0-preference-option/archives/4032827bf6228b7cf9ba.zip",
+  "checkpoint": "native-176.zip",
+  "default_regression_sha256": "0d3257ab30b90aaffe96867ec69735657b2ec55a1ba5c169c563d7230a0500b7",
+  "original_replay": {
+    "files": {
+      "Multivariate/flyspeck.ml": "677e2beafacb3c5948890ead8f73f6ca945228f13cce0659f7d04e56756962ce"
+    },
+    "loads": [
+      "Multivariate/flyspeck.ml"
+    ],
+    "original_source_sha256": "fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555",
+    "shared_needs_in_order": [
+      "Multivariate/polytope.ml",
+      "Multivariate/realanalysis.ml",
+      "Multivariate/geom.ml",
+      "Multivariate/cross.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "preference": "--prefer-original-tactic",
+  "proof_sha256": "27eade62cec30c6f40602fb4afcb224c1861f5b22baed959a4d2316d9c3dcd4b",
+  "selector": "@binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0",
+  "sequent_sha256": "0bf68a669c5eb738106157af2d8734762d79c3dea76a645583df973ac940e283",
+  "whole_file_sequents": 286
+}
