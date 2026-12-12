@@ -73,7 +73,7 @@ Minisat/make-test	checked	Minisat/make.ml|Minisat/taut.ml|Minisat/test.ml	runs/c
 Library/multiplicative	checked	Library/multiplicative.ml	runs/corpus-main/c757c18b06b41b66ad82/
 100/reciprocity	checked	100/reciprocity.ml	runs/corpus-main/1d75e53daf95ac5a63fd/|runs/repair-wave-59-reciprocity-definition/1d75e53daf95ac5a63fd/
 Library/matroids	loaded as dependency	Library/matroids.ml	
-Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/|runs/corpus-main/88945f06b460702ae648/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/|runs/repair-wave-125-Arithmetic-OBJECTIFY_RTC/994dc29d643dba317d2b/|runs/repair-wave-139-Arithmetic-arithprov-first-pair/f5318ba34084937fab61/|runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-198-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-200-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/
+Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/|runs/corpus-main/88945f06b460702ae648/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/|runs/repair-wave-125-Arithmetic-OBJECTIFY_RTC/994dc29d643dba317d2b/|runs/repair-wave-139-Arithmetic-arithprov-first-pair/f5318ba34084937fab61/|runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-198-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-200-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/|runs/arithmetic-original-driver-inventory/a99cde5a931433016539/
 RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/make.ml	runs/corpus-main/8cb936dd1f3b275a154f/|runs/repair-wave-56-native-hilbert/82d1def9d568c9a2b46c/|runs/repair-wave-56-native-hilbert/8823da73df0f9a613d6d/|runs/repair-wave-56-native-hilbert/95db4acad481971cf973/|runs/repair-wave-57-stock-native-hilbert/4c1c4aa5f62528687b3d/|runs/repair-wave-57-stock-native-hilbert/628c97c981be5c69ca34/|runs/repair-wave-57-stock-native-hilbert/8c71526882daf50fca67/|runs/repair-wave-57-stock-native-hilbert/a18b869b2e81c0c52955/|runs/repair-wave-62-fixed-native-hilbert/a18b869b2e81c0c52955/
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
@@ -131,7 +131,7 @@ Multivariate/specialtopologies	selected bindings checked	Multivariate/specialtop
 Examples/padics	selected bindings checked	Examples/padics.ml	runs/padics-progressive/3106fc478aae318f63a8/|runs/padics-progressive/40cf9a1686ff0768f20f/|runs/padics-progressive/85e349ba6ca0da2cac89/|runs/padics-progressive/d845eea2f7da7b0e850f/
 Multivariate/paracompact	selected bindings partial	Multivariate/paracompact.ml	runs/geometry-metric/0115bf33c563a10a653e/
 EC/make	selected bindings partial	EC/make.ml	runs/ec-structural-driver-prefix/3418b702d3329fbfa483/
-Multivariate/homology	partial	Multivariate/homology.ml	runs/homology-progressive/06f2115224bb49eaf307/|runs/homology-progressive/0d5ea74425877f31dd9e/|runs/homology-progressive/258bf44d7575b587c7be/|runs/homology-progressive/5f9b41d44da2f05eff35/|runs/homology-progressive/682d06c6d16515f7807d/|runs/homology-progressive/7303dd53024763ddb40f/|runs/homology-progressive/7aa619b5307bed632b34/|runs/homology-progressive/b136dd9aa13a98d0ed4d/|runs/homology-progressive/bd670998a54bde80e4d6/|runs/homology-progressive/dff413d1b259abacdc8e/|runs/homology-progressive/e810a30ae0f1d88373c4/|runs/homology-progressive/fd7d51d51e098bd6f426/|runs/homology-timeout-retry/7a5b570bf069e76c471e/|runs/homology-local-meson-repair/checked-original-prefix/
+Multivariate/homology	partial	Multivariate/homology.ml	runs/homology-local-meson-repair/checked-original-prefix/|runs/homology-progressive/06f2115224bb49eaf307/|runs/homology-progressive/0d5ea74425877f31dd9e/|runs/homology-progressive/258bf44d7575b587c7be/|runs/homology-progressive/5f9b41d44da2f05eff35/|runs/homology-progressive/682d06c6d16515f7807d/|runs/homology-progressive/7303dd53024763ddb40f/|runs/homology-progressive/7aa619b5307bed632b34/|runs/homology-progressive/b136dd9aa13a98d0ed4d/|runs/homology-progressive/bd670998a54bde80e4d6/|runs/homology-progressive/dff413d1b259abacdc8e/|runs/homology-progressive/e810a30ae0f1d88373c4/|runs/homology-progressive/fd7d51d51e098bd6f426/|runs/homology-timeout-retry/7a5b570bf069e76c471e/
 Multivariate/cross	selected bindings checked	Multivariate/cross.ml	runs/cross-and-complexes/401ae495245538a40aa7/
 100/desargues	selected bindings checked	100/desargues.ml	runs/cross-archives/e81f9b2bf8153610c29e/
 100/pascal	selected bindings partial	100/pascal.ml	runs/cross-archives/c076288c82f78b8db20e/
@@ -339,7 +339,7 @@ source/UnitTests/printer_tests.ml	checked	UnitTests/printer_tests.ml	runs/repair
 source/Proofrecording/diffs/thm.ml	HOL implementation or alternate kernel	Proofrecording/diffs/thm.ml	
 source/Boyer_Moore/environment.ml	loaded as dependency	Boyer_Moore/environment.ml	
 source/Permutation/nummax.ml	checked	Permutation/nummax.ml	runs/corpus-main/fa22e06196abe94f9068/|runs/repair-wave-195-source-Permutation-nummax.ml/fa22e06196abe94f9068/
-source/Arithmetic/tarski.ml	source load observed; binding coverage pending	Arithmetic/tarski.ml	
+source/Arithmetic/tarski.ml	loaded as dependency	Arithmetic/tarski.ml	
 source/GL/decid.ml	loaded as dependency	GL/decid.ml	
 source/Boyer_Moore/irrelevance.ml	loaded as dependency	Boyer_Moore/irrelevance.ml	
 source/Logic/fol_prop.ml	loaded as dependency	Logic/fol_prop.ml	
@@ -363,15 +363,15 @@ source/Boyer_Moore/struct_equal.ml	loaded as dependency	Boyer_Moore/struct_equal
 source/IEEE/ieee_thms.hl	loaded as dependency	IEEE/ieee_thms.hl	
 source/Quaternions/qanal.hl	loaded as dependency	Quaternions/qanal.hl	
 source/miz3/Samples/other_mizs.ml	checked	miz3/Samples/other_mizs.ml	runs/repair-wave-37-native-samples/91698f8bfcf13706f880/|runs/repair-wave-67-native-samples-retest/91698f8bfcf13706f880/|runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/|runs/repair-wave-73-native-original-witnesses/91698f8bfcf13706f880/
-source/Arithmetic/fol.ml	source load observed; binding coverage pending	Arithmetic/fol.ml	
+source/Arithmetic/fol.ml	loaded as dependency	Arithmetic/fol.ml	
 source/Permutation/qsort.ml	loaded as dependency	Permutation/qsort.ml	
 source/Permutation/permutation.ml	loaded as dependency	Permutation/permutation.ml	
 source/Rqe/rqe_main.ml	loaded as dependency	Rqe/rqe_main.ml	
 source/Unity/mk_ensures.ml	loaded as dependency	Unity/mk_ensures.ml	
-source/Arithmetic/arithprov.ml	source load observed; binding coverage pending	Arithmetic/arithprov.ml	
+source/Arithmetic/arithprov.ml	loaded as dependency	Arithmetic/arithprov.ml	
 source/Complex/grobner_examples.ml	loaded as dependency	Complex/grobner_examples.ml	
-source/Arithmetic/godel.ml	source load observed; binding coverage pending	Arithmetic/godel.ml	
-source/Arithmetic/definability.ml	source load observed; binding coverage pending	Arithmetic/definability.ml	
+source/Arithmetic/godel.ml	loaded as dependency	Arithmetic/godel.ml	
+source/Arithmetic/definability.ml	loaded as dependency	Arithmetic/definability.ml	
 source/Rqe/poly_ext.ml	loaded as dependency	Rqe/poly_ext.ml	
 source/Rqe/inferisign_thms.ml	loaded as dependency	Rqe/inferisign_thms.ml	
 source/Formal_ineqs/trig/poly.hl	selected bindings checked	Formal_ineqs/trig/poly.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/7d29edf44dfc6ab37f84/
@@ -383,7 +383,7 @@ source/Logic/prenex.ml	loaded as dependency	Logic/prenex.ml
 source/Formal_ineqs/informal/informal_float.hl	loaded as dependency	Formal_ineqs/informal/informal_float.hl	
 source/Logic/canon.ml	loaded as dependency	Logic/canon.ml	
 source/Proofrecording/diffs/proofobjects_trt.ml	HOL implementation or alternate kernel	Proofrecording/diffs/proofobjects_trt.ml	
-source/Arithmetic/sigmacomplete.ml	source load observed; binding coverage pending	Arithmetic/sigmacomplete.ml	
+source/Arithmetic/sigmacomplete.ml	loaded as dependency	Arithmetic/sigmacomplete.ml	
 source/Model/modelset.ml	loaded as dependency	Model/modelset.ml	
 source/Proofrecording/diffs/tactics.ml	HOL implementation or alternate kernel	Proofrecording/diffs/tactics.ml	
 source/Unity/mk_state_logic.ml	loaded as dependency	Unity/mk_state_logic.ml	
@@ -400,7 +400,7 @@ source/QBF/qbf.ml	loaded as dependency	QBF/qbf.ml
 source/Boyer_Moore/waterfall.ml	loaded as dependency	Boyer_Moore/waterfall.ml	
 source/Logic/prolog.ml	loaded as dependency	Logic/prolog.ml	
 source/Unity/mk_unity_prog.ml	loaded as dependency	Unity/mk_unity_prog.ml	
-source/Arithmetic/derived.ml	source load observed; binding coverage pending	Arithmetic/derived.ml	
+source/Arithmetic/derived.ml	loaded as dependency	Arithmetic/derived.ml	
 source/Logic/lpo.ml	source load observed; binding coverage pending	Logic/lpo.ml	
 source/GL/gl.ml	loaded as dependency	GL/gl.ml	
 source/TacticTrace/tracer.ml	separate upstream test or trace driver	TacticTrace/tracer.ml	
@@ -552,7 +552,7 @@ source/Multivariate/derivatives.ml	source load observed; binding coverage pendin
 source/Geometric_Algebra/quaternions.ml	loaded as dependency	Geometric_Algebra/quaternions.ml	
 source/Multivariate/integration.ml	selected bindings partial	Multivariate/integration.ml	runs/integration-progressive/0d4cd77b6151c1482d0c/|runs/integration-progressive/1b57894862bb5dcffe8c/|runs/integration-progressive/2bb1dcfede6a7e5b4040/|runs/integration-progressive/3c05c9d9c17f475d6cf1/|runs/integration-progressive/4477cf74575da005743f/|runs/integration-progressive/4f4341c61ebe015aedfe/|runs/integration-progressive/55376aa5ace9f6a647e8/|runs/integration-progressive/561a2741974e95db1639/|runs/integration-progressive/5dca69dc68cf2fd7b716/|runs/integration-progressive/6bcd27838322a53f4b39/|runs/integration-progressive/701ea46e11457c55531c/|runs/integration-progressive/79a7a0a4b54123487913/|runs/integration-progressive/7a6822df747772b728ca/|runs/integration-progressive/8cf7f582b3a1a2ac8070/|runs/integration-progressive/cedffb0fa56b025513b9/|runs/integration-progressive/d36435c7b84afa7a8e20/|runs/integration-progressive/d4acb74d5306b2fb0107/|runs/integration-progressive/dd84b5a4da4020fd7095/|runs/integration-progressive/f3a79084d97af2fef2e4/|runs/integration-progressive/f844dac7745c521ccbe4/
 source/Multivariate/canal.ml	source load observed; binding coverage pending	Multivariate/canal.ml	
-source/Multivariate/measure.ml	source load observed; binding coverage pending	Multivariate/measure.ml	
+source/Multivariate/measure.ml	selected bindings partial	Multivariate/measure.ml	runs/measure-progressive/298b91fde7b514a21c00/|runs/measure-progressive/41ed955422fbb6873cd1/|runs/measure-progressive/6fdce1d06ce162d10fa9/|runs/measure-progressive/75f826b099ee3894cb57/|runs/measure-progressive/76146602f293b6964c50/|runs/measure-progressive/823e0e5fcad8ed1b0737/|runs/measure-progressive/8360e684044aa31f8d3b/|runs/measure-progressive/846cd9bfb4f0b6195427/|runs/measure-progressive/84b9e095a61dbf62426b/|runs/measure-progressive/91ade2219fce8faff84c/|runs/measure-progressive/a1e05c4aad2e56bbb205/|runs/measure-progressive/c9030eabb94e2d276010/|runs/measure-progressive/c98e9547772af1181b92/|runs/measure-progressive/df0567cfbe0f7fc8fde1/|runs/measure-progressive/e7d1aa15b2ecf9b03aa7/|runs/measure-progressive/ed88df5d97f70513797e/
 source/Multivariate/transcendentals.ml	source load observed; binding coverage pending	Multivariate/transcendentals.ml	
 source/Multivariate/realanalysis.ml	selected bindings partial	Multivariate/realanalysis.ml	runs/realanalysis-progressive/0d96b8362b522754f5e9/|runs/realanalysis-progressive/0eadff20d037311d9f4e/|runs/realanalysis-progressive/10a1ecd0f3b3a50a10bf/|runs/realanalysis-progressive/12806b5e461da07ad9dc/|runs/realanalysis-progressive/1b9ba85ce1c398231b24/|runs/realanalysis-progressive/206aafcc685e838ca220/|runs/realanalysis-progressive/33a34ad5126f490dffdd/|runs/realanalysis-progressive/47c84a8c9fe07cbe5b65/|runs/realanalysis-progressive/4dfc7b8bcd1f23415d01/|runs/realanalysis-progressive/52db4c73f34d8f1f93db/|runs/realanalysis-progressive/547683fcd3b0d4f256ea/|runs/realanalysis-progressive/6cbefd8b391633be3528/|runs/realanalysis-progressive/793981dafc2c748bda6b/|runs/realanalysis-progressive/89cebbe45d6d3108a53d/|runs/realanalysis-progressive/8e6ddd301b14d53559a7/|runs/realanalysis-progressive/8ef067397f561efa7fda/|runs/realanalysis-progressive/a28e53001fdc286e4e97/|runs/realanalysis-progressive/a63166c2011fc61736e8/|runs/realanalysis-progressive/ae24365f5600f3bb1d1a/|runs/realanalysis-progressive/b50a10ca574ea35b4867/|runs/realanalysis-progressive/ba2431d8e4e6dfe03f69/|runs/realanalysis-progressive/ba7f66d7fa54a70b721a/|runs/realanalysis-progressive/baf315d863174c0e9338/|runs/realanalysis-progressive/bfdb8591a0d6f7a1a490/|runs/realanalysis-progressive/c4bab1e92471044d7791/|runs/realanalysis-progressive/e3152da2389a2f30d4bf/|runs/realanalysis-progressive/e6b799aa99f08f00920e/|runs/realanalysis-progressive/e909d0f0e4db05067f0c/|runs/realanalysis-progressive/f55c4bd5ea427d7a3ebc/
 source/Formal_ineqs/trig/series.hl	source load observed; binding coverage pending	Formal_ineqs/trig/series.hl	
