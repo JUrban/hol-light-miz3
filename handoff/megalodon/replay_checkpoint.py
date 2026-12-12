@@ -22,8 +22,9 @@ from warm_replay import measure
 def export_profile(args, record):
     ir = args.out / "hol2mg-source.jsonl"
     pending = ir.with_suffix(".jsonl.partial")
+    profile = Path(args.load[-1] if args.load else record["entry"]).stem
     return [
-        f"Unix.putenv \"HOL2MG_PROFILE\" {ml_string(Path(record['entry']).stem)};;",
+        f"Unix.putenv \"HOL2MG_PROFILE\" {ml_string(profile)};;",
         f"Unix.putenv \"HOL2MG_HOL_COMMIT\" {ml_string(record['revision'])};;",
         f"loadt {ml_string(args.hol2mg / 'hol_export/export.ml')};;",
         f"let () = Hol2mg.export {ml_string(pending)}; Sys.rename {ml_string(pending)} {ml_string(ir)};;",
@@ -120,7 +121,7 @@ def run(args):
         raise ValueError("checkpoint does not have the requested ordered dependency loads")
     original = (root / source).read_bytes()
     driver_hash = sha256(original).hexdigest()
-    for path in dict.fromkeys([source, *record["needs"], *args.source_file]):
+    for path in dict.fromkeys([source, *record["needs"], *args.source_file, *args.load]):
         if Path(path).is_absolute() or ".." in Path(path).parts:
             raise ValueError(f"invalid pinned source path {path}")
         pinned = subprocess.check_output(["git", "-C", root, "show", f"{pin}:{path}"])
@@ -147,7 +148,9 @@ def run(args):
         script = args.out / "export.ml"
         statements = ["use_file_raise_failure := true;;",
                       f"temp_path := {ml_string(scratch)};;",
-                      f"Unix.putenv \"TMPDIR\" {ml_string(scratch)};;", *export_profile(args, record)]
+                      f"Unix.putenv \"TMPDIR\" {ml_string(scratch)};;"]
+        statements += [f"needs {ml_string(path)};;" for path in args.load]
+        statements += export_profile(args, record)
         write(script, ("\n".join(statements) + "\n").encode())
     else:
         runtime = freeze_reader(args.out)
@@ -155,7 +158,7 @@ def run(args):
         script = setup(args, record, runtime)
     write(args.out / "borrowed-checkpoint.json", (json.dumps(dict(
         path=str(args.checkpoint), receipt_sha256=digest(receipt), driver_sha256=driver_hash,
-        needs=record["needs"], source_files=args.source_file or [source],
+        needs=record["needs"], source_files=args.source_file or [source], additional_loads=args.load,
         image_bytes=record["bytes"], reader=reader), indent=2) + "\n").encode())
 
     binary_dir = origin.parent.parent / "tool/bin"
@@ -240,6 +243,7 @@ def main():
     p.add_argument("--edition", type=Path, required=True)
     p.add_argument("--input", type=Path)
     p.add_argument("--source-file", action="append", default=[], help="select a source file loaded by the original entry driver")
+    p.add_argument("--load", action="append", default=[], help="load a pinned original file before exporting the restored context")
     p.add_argument("--selectors", type=Path, help="restrict reader replay to the given original selectors")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--hol2mg", type=Path)
@@ -255,6 +259,8 @@ def main():
         p.error("worker counts and time limits must be positive")
     if args.export_loaded and not args.hol2mg:
         p.error("--export-loaded requires --hol2mg")
+    if args.load and not args.export_loaded:
+        p.error("--load requires --export-loaded")
     if not args.export_loaded and not args.input:
         p.error("native replay requires --input")
     for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg", "selectors"):
