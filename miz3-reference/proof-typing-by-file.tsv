@@ -88,6 +88,7 @@ Examples/miller_rabin.ml	19	13361	70
 Rqe/inferisign_thms.ml	16	13192	29
 Examples/pseudoprime.ml	42	13099	78
 iterate.ml	319	12998	77
+EC/x25519.ml	27	12535	93
 Library/pratt.ml	43	12138	75
 int.ml	495	11544	76
 Examples/division_algebras.ml	6	11342	72
@@ -258,6 +259,7 @@ Rqe/rqe_list.ml	18	673	17
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	664	21
 Examples/apery.ml	44	660	42
 Jordan/real_ext.ml	77	652	24
+EC/family25519.ml	16	648	36
 Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
 100/cantor.ml	10	609	25
@@ -361,6 +363,7 @@ Tutorial/Sets_and_functions.ml	6	31	6
 EC/formulary_projective.ml	5	29	1
 EC/formulary_xzprojective.ml	2	29	3
 Boyer_Moore/equalities.ml	1	28	4
+EC/wei25519.ml	14	28	9
 trivia.ml	13	27	5
 100/isoperimetric.ml	7	26	2
 Formal_ineqs/trig/exp_log.hl	10	24	15
@@ -429,15 +432,12 @@ Complex/complex_real.ml	0	0	0
 Complex/make.ml	0	0	0
 Divstep/make.ml	0	0	0
 EC/computegroup.ml	0	0	0
-EC/curve25519.ml	0	0	0
+EC/curve25519.ml	5	0	0
 EC/edwards25519.ml	5	0	0
 EC/edwards448.ml	0	0	0
-EC/family25519.ml	0	0	0
 EC/make.ml	0	0	0
 EC/nistp384.ml	13	0	0
 EC/nistp521.ml	13	0	0
-EC/wei25519.ml	0	0	0
-EC/x25519.ml	0	0	0
 Examples/inverse_bug_puzzle_miz3.ml	0	0	0
 Examples/kb.ml	0	0	0
 Examples/mangoldt.ml	0	0	0

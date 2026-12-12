@@ -291,6 +291,7 @@ Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:673:4:OUTER_MBASIS_SI
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:20559:4:CONTRACTIBLE_IMP_SIMPLY_CONNECTED:0	120	466	104
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:47612:4:CARLESON_WSEL_TILE_REGROUP:0	120	428	635
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11760:4:SLICE_INTERVAL:0	120	399	1
+EC/family25519.ml	@binding:EC/family25519.ml:41:4:GROUP_ISOMORPHISMS_EDWARDS25519_CURVE25519:0	120	369	4
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2916:4:SUFFICIENT_ITERATED_SINGULAR_SUBDIVISION_EXISTS:0	119	575	751
 Library/primitive.ml	@binding:Library/primitive.ml:59:4:INT_POLY_LAGRANGE:0	119	435	302
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23064:4:SERIES_DIRICHLET:0	118	541	1
@@ -906,6 +907,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:17207:39:MEASURE_LOCALL
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17207:4:MEASURABLE_LOCALLY_LIPSCHITZ_IMAGE:0	27	72	3135
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7742:4:REAL_CONVEX_ON_REAL_POW:0	27	70	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7726:4:CONVEX_ON_REAL_POW:0	27	69	15
+EC/family25519.ml	@binding:EC/family25519.ml:116:4:GROUP_ISOMORPHISMS_CURVE25519_WEI25519:0	27	64	4
 Logic/resolution.ml	@binding:Logic/resolution.ml:165:4:PRESPROOF_REFUTATION_COMPLETE_FINITE:0	27	61	1019
 100/transcendence.ml	@binding:100/transcendence.ml:8229:4:deg_monic_vanishing_at:0	27	59	135
 Probability/measure.ml	@binding:Probability/measure.ml:310:4:PROB_POSITIVE:0	27	59	4
@@ -1379,6 +1381,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8064:4:DIM_SPECIAL_HYPE
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19150:4:MATRIX_WLOG_INVERTIBLE:0	12	23	91
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13489:4:MATRIX_WLOG_INVERTIBLE:0	12	23	91
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1576:4:REAL_SUMMABLE_ALTERNATING_SERIES:0	12	22	1
+EC/x25519.ml	@binding:EC/x25519.ml:587:4:PUREX25519_UNIQUE_IMP:0	12	21	1
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:361:4:COMP_UNITY_cor7:0	12	21	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:29100:4:INTEGRABLE_IFF_MEASURABLE_UNDER_CURVE:0	12	20	26
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5394:4:INDEPENDENT_BOUND:0	12	19	14
@@ -2217,6 +2220,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 EC/montwe.ml	@binding:EC/montwe.ml:28:4:WCURVE_OF_MCURVE_NONSINGULAR_EQ:0	0	55	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:836:4:RETRACT_OF_CONTRACTIBLE:0	0	55	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2720:4:PASTING_LEMMA_EXISTS_CLOSED:0	0	55	
+EC/x25519.ml	@binding:EC/x25519.ml:172:4:QUADRATIC_EXTENSION:0	0	54	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:15972:4:LUZIN_SIGMA:0	0	54	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4891:29:HOMOTOPIC_CIRCLEMAPS_DIV_1:0	0	54	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4891:4:HOMOTOPIC_CIRCLEMAPS_DIV:0	0	54	
@@ -2735,6 +2739,7 @@ sets.ml	@binding:sets.ml:3767:4:INFINITE_ENUMERATE_SUBSET:0	0	19
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:310:4:CAYLEY_HAMILTON:0	0	18	
 100/platonic.ml	@binding:100/platonic.ml:1626:4:PLATONIC_SOLIDS_LIMITS:0	0	18	
 EC/jacobian.ml	@binding:EC/jacobian.ml:197:4:WEIERSTRASS_OF_JACOBIAN_NEG:0	0	18	
+EC/x25519.ml	@binding:EC/x25519.ml:200:4:RING_HOMOMORPHISM_INTO_QUADRATIC_EXTENSION:0	0	18	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:145:4:MONTGOMERY_XZ_XMAP:0	0	18	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3634:4:converge_cauchy:0	0	18	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5328:4:closed_compact:0	0	18	

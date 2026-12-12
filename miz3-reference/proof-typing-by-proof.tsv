@@ -81,6 +81,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:17494:4:MEASURE_BOUNDED
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17493:4:MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE:0	8389	67
 100/polyhedron.ml	@binding:100/polyhedron.ml:1664:4:EULER_POINCARE_LEMMA:0	8307	71
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:38387:4:CARD_GE_PERFECT_SET:0	8271	63
+EC/x25519.ml	@binding:EC/x25519.ml:358:4:PUREX25519_LADDER:0	8187	57
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0	8012	58
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0	7962	43
 Examples/polylog.ml	@binding:Examples/polylog.ml:247:4:POLYLOG_DERIVATIVE:0	7960	31
@@ -425,6 +426,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:18042:4:NEGLIGIBLE_DIFF
 Logic/resolution.ml	@binding:Logic/resolution.ml:486:4:LIFTING_LEMMA:0	2730	51
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5977:4:LINEAR_INDEPENDENT_EXTEND_LEMMA:0	2709	23
 Logic/prenex.ml	@binding:Logic/prenex.ml:614:4:PRENEX_LEFT_THM:0	2707	24
+EC/x25519.ml	@binding:EC/x25519.ml:448:4:PUREX25519:0	2706	54
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:8342:4:INTEGRAL_NORM_BOUND_INTEGRAL:0	2706	43
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:19114:5:EVENTUALLY_ATPOINTOF_WITHIN_SEQUENTIALLY_DECREASING:0	2702	34
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:17897:4:CONVEX_IMP_LOCALLY_BOUNDED:0	2701	40
@@ -1573,6 +1575,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:18787:4:HAS_BOU
 Examples/cooper.ml	@binding:Examples/cooper.ml:1438:0:__miz3_expression_1438_0:0	845	9
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2565:4:Multivariate_taylor.diff2c_asn_compose:0	845	28
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2281:4:Multivariate_taylor.real_cont_at_local:0	844	21
+EC/x25519.ml	@binding:EC/x25519.ml:234:4:FIELD_QUADRATIC_EXTENSION:0	843	25
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28293:4:OPEN_IN_ALEXANDROFF_COMPACTIFICATION:0	842	36
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1011:4:HOMOMORPHISM_REAL_TO_REAL:0	842	22
 Examples/harmonicsum.ml	@binding:Examples/harmonicsum.ml:13:4:NUMSEG_MAXIMAL_INDEX_2:0	841	18
@@ -2224,6 +2227,7 @@ Logic/unif.ml	@binding:Logic/unif.ml:154:4:WF_MEASURE_OR_NONINC:0	555	11
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:360:4:UNLESS_thm5:0	555	18
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19964:4:RING_HOMOMORPHISM_POWSER_EXTEND_AT_0:0	554	22
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12345:4:LIOUVILLE_POLYNOMIAL:0	554	30
+EC/family25519.ml	@binding:EC/family25519.ml:41:4:GROUP_ISOMORPHISMS_EDWARDS25519_CURVE25519:0	553	33
 Examples/pell.ml	@binding:Examples/pell.ml:308:4:XY_ARE_SOLUTIONS:0	553	11
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:12482:4:DOUBLE_LEBESGUE_MEASURABLE_ON:0	553	15
 100/stirling.ml	@binding:100/stirling.ml:71:4:POSITIVE_DIFF_LEMMA:0	552	19
@@ -3475,6 +3479,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:27203:4:OPEN_COUNTABL
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6271:4:MATRIX_LEFT_INVERTIBLE_INDEPENDENT_COLUMNS:0	286	25
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17305:4:OPEN_COUNTABLE_UNION_OPEN_INTERVALS:0	286	14
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17306:4:OPEN_COUNTABLE_UNION_CLOSED_INTERVALS:0	286	14
+EC/x25519.ml	@binding:EC/x25519.ml:24:4:MONTGOMERY_NONSINGULAR_CURVE25519X_GEN:0	285	20
 Library/analysis.ml	@binding:Library/analysis.ml:5059:4:IVT2:0	285	7
 Library/card.ml	@binding:Library/card.ml:2013:4:COUNTABLE_UNION_OF_EXPLICIT:0	285	11
 Logic/lpo.ml	@binding:Logic/lpo.ml:555:4:LPO_SUBTERM_LEMMA:0	285	18
@@ -3566,6 +3571,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1315:4:LEADSTO_thm29_lemma05_1:
 calc_rat.ml	@binding:calc_rat.ml:50:4:RAT_LEMMA4:0	273	12
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:512:4:COMPLETE_SOUND_SENTENCE:0	272	22
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:20992:4:QUADRATIC_NONNEG_DISC:0	272	15
+EC/x25519.ml	@binding:EC/x25519.ml:63:4:SPECIALLY_NONSINGULAR_CURVE25519X:0	272	29
 Library/floor.ml	@binding:Library/floor.ml:203:4:RATIONAL_ADD:0	272	16
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:14013:4:LOCALLY_LEBESGUE_MEASURABLE:0	272	10
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2508:4:SUSLIN_UNIONS:0	272	17
@@ -5984,6 +5990,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4705:4:SUBSPACE_UNION_C
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:540:4:IMPLY_WEAK_AND_lemma:0	96	7
 int.ml	@binding:int.ml:134:4:int_mul_th:0	96	9
 100/bernoulli.ml	@binding:100/bernoulli.ml:272:0:__miz3_expression_272_0:0	95	9
+EC/family25519.ml	@binding:EC/family25519.ml:116:4:GROUP_ISOMORPHISMS_CURVE25519_WEI25519:0	95	15
 GL/completeness.ml	@binding:GL/completeness.ml:174:4:CONSISTENT_CONS:0	95	7
 Library/binomial.ml	@binding:Library/binomial.ml:265:4:DIVIDES_GCD_BINOM:0	95	5
 Library/pocklington.ml	@binding:Library/pocklington.ml:1494:4:LUCAS_WEAK:0	95	7
@@ -6286,6 +6293,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9769:4:ORTHOGONAL_TO_OR
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:524:4:COMP_UNITY_cor13:0	85	10
 pair.ml	@binding:pair.ml:92:4:FST:0	85	6
 100/green.ml	@binding:100/green.ml:196:4:WIRTINGER_DBAR_FRECHET:0	84	1
+EC/x25519.ml	@binding:EC/x25519.ml:259:4:FIELD_SQINTMOD_FIELD:0	84	13
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:159:4:FIB_INCREASES_LT:0	84	4
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1543:4:Ssrnat.ltn_pexp2l:0	84	5
 Library/prime.ml	@binding:Library/prime.ml:2158:4:ITERATE_LCM_DIVIDES_GEN:0	84	25
@@ -7256,6 +7264,7 @@ WZ/wz.ml	@binding:WZ/wz.ml:190:4:REALLIM_SPOW:0	56	10
 100/piseries.ml	@binding:100/piseries.ml:610:4:NOT_INTEGER_LEMMA:0	55	6
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:487:4:RTCP_SIGMA:0	55	14
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:206:4:EQ_EQ:0	55	5
+EC/x25519.ml	@binding:EC/x25519.ml:172:4:QUADRATIC_EXTENSION:0	55	1
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:234:4:Ssrfun.bij_can_eq:0	55	5
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2513:4:Multivariate_taylor.diff2c_exp_compose:0	55	8
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:42:4:QUAT_PRODUCT_GA020:0	55	3
@@ -7517,6 +7526,7 @@ nums.ml	@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0	50	10
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1158:4:Pm_eqn4_rhs.RHS_4_BOUND_PRE:0	49	16
 100/konigsberg.ml	@binding:100/konigsberg.ml:24:4:TERMINI_IN_VERTICES:0	49	11
 EC/montwe.ml	@binding:EC/montwe.ml:113:4:WEIERSTRASS_OF_MONTGOMERY_NEG:0	49	1
+EC/x25519.ml	@binding:EC/x25519.ml:587:4:PUREX25519_UNIQUE_IMP:0	49	20
 Examples/prog.ml	@binding:Examples/prog.ml:221:4:WP_CONJUNCTIVE:0	49	7
 Examples/prog.ml	@binding:Examples/prog.ml:225:4:WP_DISJUNCTIVE:0	49	7
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1683:4:Ssrnat.addnn:0	49	3
@@ -8833,6 +8843,7 @@ EC/nistp256.ml	@binding:EC/nistp256.ml:111:4:GROUP_ELEMENT_ORDER_G256:0	28	9
 EC/secp192k1.ml	@binding:EC/secp192k1.ml:89:4:GROUP_ELEMENT_ORDER_G192K1:0	28	9
 EC/secp224k1.ml	@binding:EC/secp224k1.ml:94:4:GROUP_ELEMENT_ORDER_G224K1:0	28	9
 EC/secp256k1.ml	@binding:EC/secp256k1.ml:102:4:GROUP_ELEMENT_ORDER_G256K1:0	28	9
+EC/wei25519.ml	@binding:EC/wei25519.ml:104:4:GROUP_ELEMENT_ORDER_WEI25519_G25519:0	28	9
 Examples/cooper.ml	@binding:Examples/cooper.ml:1398:0:__miz3_expression_1398_0:0	28	6
 Examples/prog.ml	@binding:Examples/prog.ml:285:4:CORRECT_POSTWEAK:0	28	6
 Examples/prog.ml	@binding:Examples/prog.ml:402:4:VC_AWHILE_VARIANT:0	28	12
@@ -9907,6 +9918,7 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:770:4:COMPLEX_MUL_R
 Complex/quelim.ml	@binding:Complex/quelim.ml:396:14:__miz3_local_18454:0	20	8
 EC/jacobian.ml	@binding:EC/jacobian.ml:197:4:WEIERSTRASS_OF_JACOBIAN_NEG:0	20	1
 EC/montgomery.ml	@binding:EC/montgomery.ml:198:4:MONTGOMERY_CURVE_ADD:0	20	1
+EC/x25519.ml	@binding:EC/x25519.ml:200:4:RING_HOMOMORPHISM_INTO_QUADRATIC_EXTENSION:0	20	2
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:145:4:MONTGOMERY_XZ_XMAP:0	20	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:189:0:__miz3_expression_189_0:0	20	7
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:194:0:__miz3_expression_194_0:0	20	9
@@ -12666,6 +12678,7 @@ EC/edmont.ml	@binding:EC/edmont.ml:75:4:ECURVE_OF_MCURVE_OF_ECURVE:0	10	1
 EC/misc.ml	@binding:EC/misc.ml:94:4:GROUP_ADHOC_ORDER_UNIQUE_LEMMA:0	10	1
 EC/montgomery.ml	@binding:EC/montgomery.ml:117:4:MONTGOMERY_STRONGLY_NONSINGULAR:0	10	1
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:137:4:WEIERSTRASS_CURVE_ADD:0	10	1
+EC/x25519.ml	@binding:EC/x25519.ml:221:4:RING_OF_INT_QUADRATIC_EXTENSION:0	10	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:138:0:__miz3_expression_138_0:0	10	3
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:141:0:__miz3_expression_141_0:0	10	3
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:229:0:__miz3_expression_229_0:0	10	5
@@ -13187,6 +13200,8 @@ EC/secp192k1.ml	@binding:EC/secp192k1.ml:81:4:NO_ROOTS_192K1:0	9	6
 EC/secp224k1.ml	@binding:EC/secp224k1.ml:86:4:NO_ROOTS_224K1:0	9	6
 EC/secp256k1.ml	@binding:EC/secp256k1.ml:94:4:NO_ROOTS_256K1:0	9	6
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:162:4:WEIERSTRASS_ADD_LNEG:0	9	1
+EC/x25519.ml	@binding:EC/x25519.ml:143:4:GROUP_POW_CURVE25519X_TORSION:0	9	1
+EC/x25519.ml	@binding:EC/x25519.ml:207:4:RING_MONOMORPHISM_INTO_QUADRATIC_EXTENSION:0	9	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:272:0:__miz3_expression_272_0:0	9	5
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:113:0:__miz3_expression_113_0:0	9	4
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:168:0:__miz3_expression_168_0:0	9	5
@@ -21793,6 +21808,12 @@ EC/weierstrass.ml	@binding:EC/weierstrass.ml:101:4:WEIERSTRASS_CURVE_IMP_POINT:0
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:106:4:WEIERSTRASS_POINT_NEG:0	1	1
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:124:4:WEIERSTRASS_CURVE_0:0	1	1
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:263:4:WEIERSTRASS_GROUP:0	1	1
+EC/x25519.ml	@binding:EC/x25519.ml:110:4:CURVE25519X_GROUP_GEN:0	1	1
+EC/x25519.ml	@binding:EC/x25519.ml:128:4:CURVE25519X_GROUP:0	1	1
+EC/x25519.ml	@binding:EC/x25519.ml:214:4:RING_OF_NUM_QUADRATIC_EXTENSION:0	1	1
+EC/x25519.ml	@binding:EC/x25519.ml:228:4:RING_CHAR_QUADRATIC_EXTENSION:0	1	1
+EC/x25519.ml	@binding:EC/x25519.ml:49:4:MONTGOMERY_NONSINGULAR_CURVE25519X:0	1	1
+EC/x25519.ml	@binding:EC/x25519.ml:628:4:RFCX25519_BASE_NONZERO:0	1	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:110:4:MONTGOMERY_XZDIFFADD_GROUP:0	1	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:174:4:MONTGOMERY_XMAP_EQ_0_POW:0	1	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:95:4:MONTGOMERY_XZDOUBLE_GROUP:0	1	1
@@ -35610,6 +35631,11 @@ EC/ccsm2.ml	@binding:EC/ccsm2.ml:37:4:P_SM2:0	0	0
 EC/ccsm2.ml	@binding:EC/ccsm2.ml:41:4:PRIME_PSM2:0	0	0
 EC/ccsm2.ml	@binding:EC/ccsm2.ml:54:4:PRIME_NSM2:0	0	0
 EC/ccsm2.ml	@binding:EC/ccsm2.ml:79:4:SM2_GROUP:0	0	0
+EC/curve25519.ml	@binding:EC/curve25519.ml:125:4:GENERATOR_IN_GROUP_CARRIER_CURVE25519:0	0	0
+EC/curve25519.ml	@binding:EC/curve25519.ml:138:4:FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519:0	0	0
+EC/curve25519.ml	@binding:EC/curve25519.ml:202:4:GENERATED_CURVE25519_GROUP:0	0	0
+EC/curve25519.ml	@binding:EC/curve25519.ml:210:4:CYCLIC_CURVE25519_GROUP:0	0	0
+EC/curve25519.ml	@binding:EC/curve25519.ml:214:4:ABELIAN_CURVE25519_GROUP:0	0	0
 EC/edwards25519.ml	@binding:EC/edwards25519.ml:116:4:GENERATOR_IN_GROUP_CARRIER_EDWARDS25519:0	0	0
 EC/edwards25519.ml	@binding:EC/edwards25519.ml:129:4:FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519:0	0	0
 EC/edwards25519.ml	@binding:EC/edwards25519.ml:196:4:GENERATED_EDWARDS25519_GROUP:0	0	0
@@ -35622,6 +35648,20 @@ EC/excluderoots.ml	@binding:EC/excluderoots.ml:70:20:__miz3_local_3744:0	0	0
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:76:22:__miz3_local_3987:0	0	0
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:81:18:__miz3_local_4179:0	0	0
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:86:18:__miz3_local_4410:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:108:4:WCURVE_OF_MCURVE_25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:132:4:ISOMORPHIC_GROUPS_CURVE25519_WEI25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:137:4:ISOMORPHIC_GROUPS_WEI25519_CURVE25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:142:4:WEI25519_OF_CURVE25519_C25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:149:4:WEI25519_OF_CURVE25519_CC25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:156:4:CURVE25519_OF_WEI25519_G25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:163:4:CURVE25519_OF_WEI25519_GG25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:34:4:MCURVE_OF_ECURVE_25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:58:4:ISOMORPHIC_GROUPS_EDWARDS25519_CURVE25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:63:4:ISOMORPHIC_GROUPS_CURVE25519_EDWARDS25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:68:4:CURVE25519_OF_EDWARDS25519_E25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:75:4:CURVE25519_OF_EDWARDS25519_EE25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:82:4:EDWARDS25519_OF_CURVE25519_C25519:0	0	0
+EC/family25519.ml	@binding:EC/family25519.ml:89:4:EDWARDS25519_OF_CURVE25519_CC25519:0	0	0
 EC/nistp192.ml	@binding:EC/nistp192.ml:100:4:GENERATOR_IN_GROUP_CARRIER_192:0	0	0
 EC/nistp192.ml	@binding:EC/nistp192.ml:112:4:FINITE_GROUP_CARRIER_P192:0	0	0
 EC/nistp192.ml	@binding:EC/nistp192.ml:118:4:SIZE_P192_GROUP:0	0	0
@@ -35727,6 +35767,28 @@ EC/secp256k1.ml	@binding:EC/secp256k1.ml:45:4:PRIME_P256K1:0	0	0
 EC/secp256k1.ml	@binding:EC/secp256k1.ml:57:4:PRIME_N256K1:0	0	0
 EC/secp256k1.ml	@binding:EC/secp256k1.ml:76:4:P256K1_GROUP:0	0	0
 EC/secp256k1.ml	@binding:EC/secp256k1.ml:98:4:GENERATOR_IN_GROUP_CARRIER_256K1:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:100:4:GENERATOR_IN_GROUP_CARRIER_WEI25519:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:113:4:FULLGENERATOR_IN_GROUP_CARRIER_WEI25519:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:117:4:GROUP_ELEMENT_ORDER_WEI25519_GG25519:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:152:4:SIZE_WEI25519_GROUP:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:176:4:GENERATED_WEI25519_GROUP:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:184:4:CYCLIC_WEI25519_GROUP:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:188:4:ABELIAN_WEI25519_GROUP:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:33:4:P_25519:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:37:4:N_25519:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:41:4:PRIME_P25519:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:53:4:PRIME_N25519:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:75:4:WEI25519_GROUP:0	0	0
+EC/wei25519.ml	@binding:EC/wei25519.ml:93:4:FINITE_GROUP_CARRIER_WEI25519:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:104:4:CURVE25519X_CURVE25519_GROUP:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:15:4:curve25519x_curve25519:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:274:4:RING_CHAR_SQINTMOD_FIELD:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:279:4:SQUARE_ROOTS_SQINTMOD_FIELD:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:440:4:PUREX25519_BOUND:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:525:4:PUREX25519_UNIQUE:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:570:4:purex25519:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:583:4:PUREX25519_MOD:0	0	0
+EC/x25519.ml	@binding:EC/x25519.ml:613:4:RFCX25519_PUREX25519:0	0	0
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:19:4:MONTGOMERY_XZ_IN_CARRIER:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:195:4:BB_ALT:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:221:4:DIVIDES_NPRODUCT_FROM_MEMBER:0	0	0
