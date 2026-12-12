@@ -2,7 +2,7 @@
 
 This worker reads the checked Miz3 edition `miz3-migration-47317`. It verifies each selected proof and sequent hash before replay. A successful replay records the typed goal before and after each native step, local assumptions, lexical scope, theorem citations and unresolved tactic text. The renderer uses hol2mg's mapping registry, generated definitions, statement elaborator and Megalodon printer. The output preserves admitted intermediate claims and the outer theorem admission.
 
-The consolidated index covers all 47,317 checked positions. It records 34,280 checker-accepted positions, including 17,371 proof bodies and 16,909 admitted headers. It includes a mapping diagnostic for each remaining position. [Coverage index v5](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v5).
+The consolidated index covers all 47,317 checked positions. It records 34,295 checker-accepted positions, including 17,732 proof bodies and 16,563 admitted headers. It includes a mapping diagnostic for each remaining position. [Coverage index v6](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v6).
 
 The [automated example sketches](generated-examples/) passed the pinned Megalodon checker. The four examples retain all 16 observed argument steps, with 14 local admissions and four outer admissions. The arithmetic proof keeps two existential eliminations and the witness `a + b`. The list proof keeps the predicate definition, empty case and induction step. The singleton proof keeps all five local claims. The `DIV_MONO` output keeps both branches and the sufficient claim in the nonzero branch. Each of the original three examples has a diff against its hand-written reference. Replacing the list induction conclusion with `P seq_nil` fails at `prove`.
 
@@ -65,6 +65,10 @@ The witness refinement release checks 97 updated structured proofs and retains a
 Fieldtheory contains all 343 checker-accepted positions, with 146 structured bodies, 108 direct bodies and 89 admitted headers. Its structured sketches retain all 2,214 observed steps. [Fieldtheory sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-fieldtheory-47317-v1).
 
 The warm HOL Light captures add 572 proof bodies to positions previously published as headers. The two archives include the original typed proof sidecars and actual checker inputs and logs. [Native proof-body supplement](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-native-proof-bodies-47317-v1).
+
+Carleson's final snapshot checks all 279 newly captured bodies. All 497 captured proof trees now have checked Megalodon bodies across the three releases. Its archive includes the exact typed context and the native reader's elapsed time-limit record. [Final Carleson reader snapshot](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-carleson-captured-47317-v1).
+
+The final Fieldtheory snapshot adds 78 checked bodies, with all 1,063 observed steps retained. The companion Ringtheory archive restores six steps involving partially applied conditionals. [Fieldtheory and Ringtheory proof-body supplement](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-fieldtheory-captured-47317-v1).
 
 ## Reproduce the examples and Core run
 
