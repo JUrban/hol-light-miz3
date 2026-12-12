@@ -528,7 +528,7 @@ Rqe/testform.ml	0	0	0	0	0	0	0	0
 Rqe/testform_thms.ml	32	0	0	0	0	0	32	0
 Rqe/timers.ml	0	0	0	0	0	0	0	0
 Rqe/util.ml	0	0	0	0	0	0	0	0
-Rqe/work_thms.ml	145	0	10	0	0	0	135	0
+Rqe/work_thms.ml	145	0	124	0	0	0	21	0
 TacticTrace/examples/conv.ml	3	0	0	0	0	0	3	0
 TacticTrace/examples/tactic.ml	1	0	0	0	0	0	1	0
 TacticTrace/exportTrace.ml	0	0	0	0	0	0	0	0

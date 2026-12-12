@@ -1154,7 +1154,6 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:7291:4:SEPARATING_HYPERPL
 Library/poly.ml	@binding:Library/poly.ml:1481:4:POLY_ADD_IDENT:0	12	17	5
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:16791:4:EUCLIDEAN_INTEGER_RING:0	12	15	15
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	12	15	1
-Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4383:4:BUTLAST_NIL:0	12	15	6
 100/transcendence.ml	@binding:100/transcendence.ml:4083:4:x_monomial_factorizations:0	12	14	5
 100/transcendence.ml	@binding:100/transcendence.ml:5495:4:x_monomial_shift_eq_x_monomial:0	12	12	5
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3861:4:LIM_MIN:0	11	244	1
@@ -1564,7 +1563,6 @@ IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:65:4:FFORMAT_PREC_MINUS_1:0	4	13	
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:87:4:FLFORMAT_PREC_MINUS_1:0	4	13	2
 IEEE/ieee_thms.hl	@binding:IEEE/ieee_thms.hl:118:4:IEEE_FORMAT_PREC_MINUS_1:0	4	13	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9393:4:ANALYTIC_IFF_POWER_SERIES:0	4	13	1
-Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:882:4:PARTITION_LINE_APPEND:0	4	13	40
 100/pnt.ml	@binding:100/pnt.ml:292:4:ZETA_CONVERGES:0	4	12	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53600:4:CHEBYSHEV_L2_MEASURE:0	4	10	26
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2713:4:CFUN_SUMMABLE_OFFSET:0	4	10	2
@@ -1851,6 +1849,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54408:4:k
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6820:4:POLYHEDRON_COLLINEAR_FACES_STRONG:0	0	85	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:29186:4:MEASURABLE_ON_COMPOSE_SUB:0	0	85	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6350:4:HOMOLOGY_EXACTNESS_TRIPLE_2:0	0	84	
+Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:5678:4:INSERTAT_EL:0	0	84	
 100/green.ml	@binding:100/green.ml:196:4:WIRTINGER_DBAR_FRECHET:0	0	83	
 100/morley.ml	@binding:100/morley.ml:301:4:MORLEY:0	0	83	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28335:4:FUBINI_MEASURE_ALT:0	0	83	
@@ -1913,6 +1912,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:4552:4:HOM_INDUCED_ID
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34139:19:LOCALLY_BAIRE_ALT:0	0	62	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34139:37:LOCALLY_BAIRE_EXPLICIT:0	0	62	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34139:5:LOCALLY_BAIRE:0	0	62	
+Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:5301:4:ALL2_EL_LEM:0	0	62	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9558:4:RING_PRIME_DIVIDES_PRODUCT:0	0	61	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18554:4:DIM_SUBSTANDARD:0	0	61	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:33552:4:BAIRE_LAVRENTIEV:0	0	61	
@@ -2230,6 +2230,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:4244:4:LIM_BILINEAR:0
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:5656:4:INTEGRABLE_SUM_FINITE:0	0	29	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12864:4:CLOSED_SUBSTANDARD:0	0	29	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1425:4:LIM_BILINEAR:0	0	29	
+Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:5249:4:ALL2_EL_LT_LEM:0	0	29	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2948:4:PRIME_SUBRING:0	0	28	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3886:4:RING_SETADD_LSUBSET:0	0	28	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:824:4:RING_OF_INT_CLAUSES:0	0	28	
@@ -2368,6 +2369,7 @@ Probability/measure.ml	@binding:Probability/measure.ml:1025:4:POSITIVE_SET_UNION
 Probability/measure.ml	@binding:Probability/measure.ml:1052:4:NEGATIVE_SET_UNION:0	0	23	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15875:4:SETDIST_CLOSURE:0	0	23	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:8010:4:LIM_MUL:0	0	23	
+Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:391:4:SUBLIST_TRANS:0	0	23	
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:16731:4:GREEDY_CAPTURE_N:0	0	22	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2017:4:II_COMMUTATOR_UNBOUNDED_HERM:0	0	22	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:17263:4:pconn_trans:0	0	22	
@@ -2545,6 +2547,7 @@ Probability/expectation.ml	@binding:Probability/expectation.ml:21045:4:MCT_SIMPL
 Probability/expectation.ml	@binding:Probability/expectation.ml:4227:4:SIMPLE_EXPECTATION_GE_ON_EVENT:0	0	19	
 Probability/expectation.ml	@binding:Probability/expectation.ml:5081:4:INDEP_RV_POINT_MASS:0	0	19	
 Probability/expectation.ml	@binding:Probability/expectation.ml:6985:4:NN_EXPECTATION_ADD:0	0	19	
+Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:719:4:SUBLIST_APPEND:0	0	19	
 Tutorial/Semantics_of_programming_languages_shallow.ml	@binding:Tutorial/Semantics_of_programming_languages_shallow.ml:46:4:WHILE_THM:0	0	19	
 Tutorial/all.ml	@binding:Tutorial/all.ml:800:4:WHILE_THM:0	0	19	
 iterate.ml	@binding:iterate.ml:1228:4:IPRODUCT_CLAUSES:0	0	19	
@@ -2647,6 +2650,8 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11358:4:HOMEOMORPHIC_SCALING_RIGHT:0	0	17	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13098:4:AFFINITY_INVERSES:0	0	17	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6104:4:UNBOUNDED_HALFSPACE_COMPONENT_LE:0	0	17	
+Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:5916:4:EL_REPLICATE:0	0	17	
+Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:6616:4:SPLIT_LIST_THM:0	0	17	
 iterate.ml	@binding:iterate.ml:1776:4:NSUM_RELATED_NONEMPTY:0	0	17	
 iterate.ml	@binding:iterate.ml:2579:4:SUM_RELATED_NONEMPTY:0	0	17	
 sets.ml	@binding:sets.ml:3269:4:SUBSET_DISJOINT_UNION:0	0	17	

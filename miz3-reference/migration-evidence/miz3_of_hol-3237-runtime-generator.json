@@ -1,0 +1,39 @@
+{
+  "archive": "upstream-miz3-original-run-script-generator-loader-path/archives/miz3_of_hol.zip",
+  "archive_sha256": "fc0d46d147c1d6c7e3b2acbc741a475fe06b6cf48c5cf54fab9c67303f4dee8b",
+  "corpus_transcript": "runs/upstream-miz3-original-run-script-generator-loader-path/miz3_of_hol/original.log",
+  "enclosing_binding": "run_script",
+  "file": "miz3/miz3_of_hol.ml",
+  "literal_call": "prove(tm,tactic_of_script l)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tmiz3/miz3_of_hol.ml\trun_script\t3228\t3265\tterm * script_step list -> thm",
+  "original_checker": {
+    "archive_member": "source-prefix.ml",
+    "corpus_member": "runs/upstream-miz3-original-run-script-generator-loader-path/miz3_of_hol/source-prefix.ml",
+    "file": "miz3/miz3.ml",
+    "sha256": "f8956c735f2427e1dc5cafa84029aeb34ccf1278e4b0e18b369a276cae4b74ae",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "original_range": [
+    3237,
+    3265
+  ],
+  "original_sha256": "19ee50771aae5a97e2a1d33d8af68cd61c7e1ba006ea79894bda8d645d08d270",
+  "reason": "The original Miz3 implementation calls prove on the goal and tactic script supplied by its caller.",
+  "reproduction_phrases": [
+    "load_path := Filename.concat !hol_dir \"miz3\" :: !load_path;;",
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"miz3/miz3_of_hol.ml\" [\"run_script\"];;",
+    "loadt \"miz3/miz3_of_hol.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/upstream-miz3-original-run-script-generator-loader-path/miz3_of_hol/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 709,
+  "transcript_member": "original.log",
+  "transcript_sha256": "dd80c48ca2ab0e01d11bab71f77802612cb788e830f7133e92455e612c59208e",
+  "typed_binding_range": [
+    3228,
+    3265
+  ]
+}
