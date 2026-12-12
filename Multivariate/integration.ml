@@ -172895,7 +172895,7 @@ let SUM_CONTENT_AREA_OVER_THIN_DIVISION = prove
             sum d (\k. content k /
                        (interval_upperbound k$i - interval_lowerbound k$i))
             <= &2 * content(interval[a,b])`,
-  let lemma0 = prove
+  let lemma0 = Miz3_inline.prove
    (`!k:real^M->bool i.
           1 <= i /\ i <= dimindex(:M)
           ==> content k / (interval_upperbound k$i - interval_lowerbound k$i) =
@@ -172903,23 +172903,51 @@ let SUM_CONTENT_AREA_OVER_THIN_DIVISION = prove
               else product ((1..dimindex(:M)) DELETE i)
                            (\j. interval_upperbound k$j -
                                 interval_lowerbound k$j)`,
-    REPEAT STRIP_TAC THEN COND_CASES_TAC THEN
-    ASM_REWRITE_TAC[real_div; REAL_MUL_LZERO] THEN
-    REWRITE_TAC[content] THEN
-    COND_CASES_TAC THENL [ASM_MESON_TAC[CONTENT_EMPTY]; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `1..dimindex(:M) = i INSERT ((1..dimindex(:M)) DELETE i)`
-    MP_TAC THENL
-     [REWRITE_TAC[SET_RULE `s = x INSERT (s DELETE x) <=> x IN s`] THEN
-      ASM_REWRITE_TAC[IN_NUMSEG];
-      DISCH_THEN(fun th -> GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)
-       [th])] THEN
-    ASM_SIMP_TAC[PRODUCT_CLAUSES; IN_NUMSEG; FINITE_DELETE; FINITE_NUMSEG;
-                 IN_DELETE] THEN
-    MATCH_MP_TAC(REAL_FIELD `~(y = &0) ==> (y * x) * inv y = x`) THEN
-    DISCH_TAC THEN
-    UNDISCH_TAC `~(content(k:real^M->bool) = &0)` THEN
-    ASM_REWRITE_TAC[content; PRODUCT_EQ_0_NUMSEG] THEN ASM_MESON_TAC[])
+    ("@binding:Multivariate/integration.ml:14363:15:__miz3_local_695039:0", {miz|!(k:real^M->bool) i. (1 <= i /\ i <= dimindex (:M)
+==> content k / (interval_upperbound k$i - interval_lowerbound k$i) =
+    (if content k = &0
+     then &0
+     else product ((1..dimindex (:M)) DELETE i)
+          (\j. interval_upperbound k$j - interval_lowerbound k$j))) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (thenl_
+                    (then_
+                       (thenl_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_ (REPEAT STRIP_TAC) COND_CASES_TAC)
+                                   (ASM_REWRITE_TAC
+                                      [real_div; REAL_MUL_LZERO]))
+                                (REWRITE_TAC [content])) COND_CASES_TAC)
+                          [ASM_MESON_TAC [CONTENT_EMPTY]; ALL_TAC])
+                       (SUBGOAL_THEN
+                          `1..dimindex(:M) = i INSERT ((1..dimindex(:M)) DELETE i)`
+                          MP_TAC))
+                    [then_
+                       (REWRITE_TAC
+                          [SET_RULE
+                             `s = x INSERT (s DELETE x) <=> x IN s`])
+                       (ASM_REWRITE_TAC [IN_NUMSEG]);
+                    DISCH_THEN
+                      (fun th ->
+                         GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th])])
+                 (ASM_SIMP_TAC
+                    [PRODUCT_CLAUSES;
+                    IN_NUMSEG;
+                    FINITE_DELETE;
+                    FINITE_NUMSEG;
+                    IN_DELETE]))
+              (MATCH_MP_TAC
+                 (REAL_FIELD `~(y = &0) ==> (y * x) * inv y = x`)))
+           DISCH_TAC)
+        (UNDISCH_TAC `~(content(k:real^M->bool) = &0)`))
+     (ASM_REWRITE_TAC [content; PRODUCT_EQ_0_NUMSEG])) (ASM_MESON_TAC []);
+|miz}))
   and lemma1 = prove
    (`!d a b:real^M s i.
           d division_of s /\ s SUBSET interval[a,b] /\
@@ -195441,87 +195469,631 @@ let SECOND_MEAN_VALUE_THEOREM_FULL = prove
                 ((\x. g x % f x) has_integral
                  (g(a) % integral (interval[a,c]) f +
                   g(b) % integral (interval[c,b]) f)) (interval[a,b])`,
-  let lemma1 = prove
+  let lemma1 = Miz3_inline.prove
    (`!f:real->real s.
       (!x. x IN s ==> &0 <= f x /\ f x <= &1)
       ==> (!n x. x IN s /\ ~(n = 0)
                  ==> abs(f x -
                          sum(1..n) (\k. if &k / &n <= f(x)
                                         then inv(&n) else &0)) < inv(&n))`,
-    REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN `?m. floor(&n * (f:real->real) x) = &m` CHOOSE_TAC THENL
-     [MATCH_MP_TAC FLOOR_POS THEN ASM_SIMP_TAC[REAL_LE_MUL; REAL_POS];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `!k. &k / &n <= (f:real->real) x <=> k <= m` ASSUME_TAC THENL
-     [REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN
-      FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN
-      ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_OF_NUM_LT; LE_1] THEN
-      SIMP_TAC[REAL_LE_FLOOR; INTEGER_CLOSED; REAL_MUL_SYM];
-      ALL_TAC] THEN
-    ASM_REWRITE_TAC[GSYM SUM_RESTRICT_SET] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `n + 1`) THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_ADD; real_div; REAL_ADD_RDISTRIB] THEN
-    ASM_SIMP_TAC[REAL_MUL_RINV; REAL_MUL_LID; REAL_OF_NUM_EQ] THEN
-    ASM_SIMP_TAC[REAL_ARITH `y <= &1 /\ &0 < i ==> ~(&1 + i <= y)`;
-                 REAL_LT_INV_EQ; REAL_OF_NUM_LT; LE_1; NOT_LE] THEN
-    SIMP_TAC[IN_NUMSEG; ARITH_RULE
-     `m < n + 1 ==> ((1 <= k /\ k <= n) /\ k <= m <=> 1 <= k /\ k <= m)`] THEN
-    DISCH_TAC THEN REWRITE_TAC[GSYM numseg; SUM_CONST_NUMSEG; ADD_SUB] THEN
-    MATCH_MP_TAC REAL_LT_LCANCEL_IMP THEN EXISTS_TAC `abs(&n)` THEN
-    REWRITE_TAC[GSYM REAL_ABS_MUL] THEN
-    ASM_SIMP_TAC[REAL_ABS_NUM; REAL_MUL_RINV; REAL_OF_NUM_EQ] THEN
-    ASM_SIMP_TAC[REAL_OF_NUM_LT; LE_1; REAL_SUB_LDISTRIB; GSYM real_div] THEN
-    ASM_SIMP_TAC[REAL_DIV_LMUL; REAL_OF_NUM_EQ] THEN
-    MATCH_MP_TAC(REAL_ARITH `f <= x /\ x < f + &1 ==> abs(x - f) < &1`) THEN
-    FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN REWRITE_TAC[FLOOR]) in
-  let lemma2 = prove
+    ("@binding:Multivariate/integration.ml:15901:15:__miz3_local_773082:0", {miz|!f s.
+    (!(x :real).
+         (x :real) IN s
+         ==> real_le (real_of_num 0) (f (x :real)) /\
+             real_le (f (x :real)) (real_of_num 1))
+    ==> (!n (x :real).
+             (x :real) IN s /\ ~(n = 0)
+             ==> real_lt
+                 (real_abs
+                 (real_sub (f (x :real))
+                 (sum (1..n)
+                 (\k.
+                      if real_le
+                         (real_div (real_of_num k) (real_of_num n))
+                         (f (x :real))
+                      then real_inv (real_of_num n)
+                      else (real_of_num 0)))))
+                 (real_inv (real_of_num n))) [1]
+proof
+  !s f (x :real) n.
+      ~(n = 0)
+      ==> (x :real) IN s
+      ==> (!(x :real).
+               (x :real) IN s
+               ==> real_le (real_of_num 0) (f (x :real)) /\
+                   real_le (f (x :real)) (real_of_num 1))
+      ==> real_lt
+          (real_abs
+          (real_sub (f (x :real))
+          (sum (1..n)
+          (\k.
+               if real_le (real_div (real_of_num k) (real_of_num n))
+                  (f (x :real))
+               then real_inv (real_of_num n)
+               else (real_of_num 0)))))
+          (real_inv (real_of_num n)) [2]
+  proof
+    let s be real->bool;
+    let f be real->real;
+    let x be real;
+    let n be num;
+    assume ~(n = 0) [3];
+    assume x IN s [4];
+    assume !x.
+               x IN s
+               ==> real_le (real_of_num 0) (f x) /\
+                   real_le (f x) (real_of_num 1) [5];
+    real_le (real_of_num 0) (real_mul (real_of_num n) (f x)) [6]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [REAL_LE_MUL; REAL_POS]),5,4,3;
+    ?m. floor (real_mul (real_of_num n) (f x)) = (real_of_num m) [7]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC FLOOR_POS),5,4,3,6;
+    !m.
+    floor (real_mul (real_of_num n) (f x)) = (real_of_num m)
+    ==> real_lt
+    (real_abs
+    (real_sub (f x)
+    (sum (1..n)
+    (\k.
+       if real_le (real_div (real_of_num k) (real_of_num n)) (f x)
+       then real_inv (real_of_num n)
+       else (real_of_num 0)))))
+    (real_inv (real_of_num n)) [8]
+    proof
+      let m be num;
+      assume floor (real_mul (real_of_num n) (f x)) = (real_of_num m) [9];
+      !k.
+          real_le (real_of_num k) (real_mul (f x) (real_of_num n)) =
+          real_le (real_of_num k)
+          (floor (real_mul (real_of_num n) (f x))) [10]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (SIMP_TAC [REAL_LE_FLOOR; INTEGER_CLOSED; REAL_MUL_SYM]),5,4,3;
+      !k.
+          real_le (real_div (real_of_num k) (real_of_num n)) (f x) =
+          real_le (real_of_num k)
+          (floor (real_mul (real_of_num n) (f x))) [11]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LE_LDIV_EQ; REAL_OF_NUM_LT; LE_1]),5,4,3,10;
+      !k.
+          real_le (real_div (real_of_num k) (real_of_num n)) (f x) =
+          real_le (real_of_num k) (real_of_num m) [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) SUBST1_TAC SYM)),5,4,3,9,11;
+      !k.
+          real_le (real_div (real_of_num k) (real_of_num n)) (f x) =
+          (k <= m) [13]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_LE]),5,4,3,9,12;
+      (!k.
+           real_le (real_div (real_of_num k) (real_of_num n)) (f x) =
+           (k <= m))
+      ==> real_lt
+          (real_abs
+          (real_sub (f x)
+          (sum (1..n)
+          (\k.
+               if real_le (real_div (real_of_num k) (real_of_num n))
+                  (f x)
+               then real_inv (real_of_num n)
+               else (real_of_num 0)))))
+          (real_inv (real_of_num n)) [14]
+      proof
+        assume !k.
+                   real_le (real_div (real_of_num k) (real_of_num n))
+                   (f x) =
+                   (k <= m) [15];
+        m < n + 1
+        ==> real_lt
+            (real_abs
+            (real_sub (f x)
+            (sum {k | 1 <= k /\ k <= m} (\k. real_inv (real_of_num n)))))
+            (real_inv (real_of_num n)) [16]
+        proof
+          assume m < n + 1 [17];
+          real_le (floor (real_mul (real_of_num n) (f x)))
+          (real_mul (real_of_num n) (f x)) /\
+          real_lt (real_mul (real_of_num n) (f x))
+          (real_add (floor (real_mul (real_of_num n) (f x)))
+          (real_of_num 1)) [18]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REWRITE_TAC [FLOOR]),5,4,3,17;
+          real_le (real_of_num m) (real_mul (real_of_num n) (f x)) /\
+          real_lt (real_mul (real_of_num n) (f x))
+          (real_add (real_of_num m) (real_of_num 1)) [19]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) SUBST1_TAC SYM)),5,4,3,9,17,18;
+          real_lt
+          (real_abs
+          (real_sub (real_mul (real_of_num n) (f x)) (real_of_num m)))
+          (real_of_num 1) [20]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "f <= x /\\ x < f + &1 ==> abs(x - f) < &1"))),5,4,3,9,17,19;
+          real_lt
+          (real_abs
+          (real_sub (real_mul (real_of_num n) (f x))
+          (real_mul (real_of_num n)
+          (real_div (real_of_num m) (real_of_num n)))))
+          (real_of_num 1) [21]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_DIV_LMUL; REAL_OF_NUM_EQ]),5,4,3,9,17,20;
+          real_lt (real_of_num 0) (real_of_num n) /\
+          real_lt
+          (real_abs
+          (real_mul (real_of_num n)
+          (real_sub (f x)
+          (real_mul (real_of_num m) (real_inv (real_of_num n))))))
+          (real_of_num 1) [22]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_OF_NUM_LT; LE_1; REAL_SUB_LDISTRIB; GSYM real_div]),5,4,3,9,17,21;
+          real_lt (real_of_num 0) (real_abs (real_of_num n)) /\
+          real_lt
+          (real_abs
+          (real_mul (real_of_num n)
+          (real_sub (f x)
+          (real_mul (real_of_num m) (real_inv (real_of_num n))))))
+          (real_mul (real_abs (real_of_num n))
+          (real_inv (real_of_num n))) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_ABS_NUM; REAL_MUL_RINV; REAL_OF_NUM_EQ]),5,4,3,9,17,22;
+          real_lt (real_of_num 0) (real_abs (real_of_num n)) /\
+          real_lt
+          (real_mul (real_abs (real_of_num n))
+          (real_abs
+          (real_sub (f x)
+          (real_mul (real_of_num m) (real_inv (real_of_num n))))))
+          (real_mul (real_abs (real_of_num n))
+          (real_inv (real_of_num n))) [24]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_ABS_MUL]),5,4,3,9,17,23;
+          ?x'.
+              real_lt (real_of_num 0) x' /\
+              real_lt
+              (real_mul x'
+              (real_abs
+              (real_sub (f x)
+              (real_mul (real_of_num m) (real_inv (real_of_num n))))))
+              (real_mul x' (real_inv (real_of_num n))) [25]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(&n)")),5,4,3,9,17,24;
+          real_lt
+          (real_abs
+          (real_sub (f x)
+          (real_mul (real_of_num m) (real_inv (real_of_num n)))))
+          (real_inv (real_of_num n)) [26]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),5,4,3,9,17,25;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM numseg; SUM_CONST_NUMSEG; ADD_SUB]),5,4,3,9,17,26;
+        m < n + 1
+        ==> real_lt
+            (real_abs
+            (real_sub (f x)
+            (sum {k | k IN 1..n /\ k <= m}
+            (\k. real_inv (real_of_num n)))))
+            (real_inv (real_of_num n)) [27]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC
+  [IN_NUMSEG;
+  ARITH_RULE
+    (parse_term
+       "m < n + 1 ==> ((1 <= k /\\ k <= n) /\\ k <= m <=> 1 <= k /\\ k <= m)")]),5,4,3,9,16;
+        real_le (real_add (real_of_num 1) (real_inv (real_of_num n)))
+        (f x) =
+        (n + 1 <= m)
+        ==> real_lt
+            (real_abs
+            (real_sub (f x)
+            (sum {k | k IN 1..n /\ k <= m}
+            (\k. real_inv (real_of_num n)))))
+            (real_inv (real_of_num n)) [28] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_ARITH (parse_term "y <= &1 /\\ &0 < i ==> ~(&1 + i <= y)");
+  REAL_LT_INV_EQ;
+  REAL_OF_NUM_LT;
+  LE_1;
+  NOT_LE]),5,4,3,9,27;
+        real_le
+        (real_add (real_mul (real_of_num n) (real_inv (real_of_num n)))
+        (real_mul (real_of_num 1) (real_inv (real_of_num n))))
+        (f x) =
+        (n + 1 <= m)
+        ==> real_lt
+            (real_abs
+            (real_sub (f x)
+            (sum {k | k IN 1..n /\ k <= m}
+            (\k. real_inv (real_of_num n)))))
+            (real_inv (real_of_num n)) [29]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_MUL_RINV; REAL_MUL_LID; REAL_OF_NUM_EQ]),5,4,3,9,28;
+        real_le (real_div (real_of_num (n + 1)) (real_of_num n)) (f x) =
+        (n + 1 <= m)
+        ==> real_lt
+            (real_abs
+            (real_sub (f x)
+            (sum {k | k IN 1..n /\ k <= m}
+            (\k. real_inv (real_of_num n)))))
+            (real_inv (real_of_num n)) [30]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_ADD; real_div; REAL_ADD_RDISTRIB]),5,4,3,9,29;
+        real_lt
+        (real_abs
+        (real_sub (f x)
+        (sum {k | k IN 1..n /\ k <= m} (\k. real_inv (real_of_num n)))))
+        (real_inv (real_of_num n)) [31]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n + 1")))),5,4,3,9,15,30;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM SUM_RESTRICT_SET]),5,4,3,9,15,31;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!k. &k / &n <= (f:real->real) x <=> k <= m")
+  ASSUME_TAC),5,4,3,9,13,14;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?m. floor(&n * (f:real->real) x) = &m") CHOOSE_TAC),5,4,3,7,8;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
    (`!f:real^1->real^N g a b.
           f integrable_on interval[a,b] /\
           (!x y. drop x <= drop y ==> g(x) <= g(y))
           ==> {(\x. if c <= g(x) then f x else vec 0) | c IN (:real)}
               equiintegrable_on interval[a,b]`,
-    REPEAT STRIP_TAC THEN
-    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM EQUIINTEGRABLE_ON_SING]) THEN
-    DISCH_THEN(fun th ->
-     MP_TAC(SPEC `f:real^1->real^N` (MATCH_MP (REWRITE_RULE[IMP_CONJ]
-       EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GE) th)) THEN
-     MP_TAC(SPEC `f:real^1->real^N` (MATCH_MP (REWRITE_RULE[IMP_CONJ]
-       EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GT) th)) THEN
-      MP_TAC th) THEN
-    SIMP_TAC[IN_SING; REAL_LE_REFL] THEN
-    SUBGOAL_THEN `{(\x. vec 0):real^1->real^N} equiintegrable_on interval[a,b]`
-    MP_TAC THENL
-     [REWRITE_TAC[EQUIINTEGRABLE_ON_SING; INTEGRABLE_CONST]; ALL_TAC] THEN
-    REPEAT(ONCE_REWRITE_TAC[IMP_IMP] THEN
-           DISCH_THEN(MP_TAC o MATCH_MP EQUIINTEGRABLE_UNION)) THEN
-    REWRITE_TAC[NUMSEG_SING; DIMINDEX_1; IN_SING] THEN
-    REWRITE_TAC[SET_RULE `{m i c h | i = 1 /\ c IN (:real) /\ h = f} =
-                          {m 1 c f | c IN (:real)}`] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] EQUIINTEGRABLE_SUBSET) THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_GSPEC; IN_UNIV] THEN
-    X_GEN_TAC `y:real` THEN
-    ASM_CASES_TAC `!x. y <= (g:real^1->real) x` THENL
-     [ASM_REWRITE_TAC[ETA_AX; IN_UNION; IN_SING]; ALL_TAC] THEN
-    ASM_CASES_TAC `!x. ~(y <= (g:real^1->real) x)` THENL
-     [ASM_REWRITE_TAC[ETA_AX; IN_UNION; IN_SING]; ALL_TAC] THEN
-    MP_TAC(ISPEC `IMAGE drop {x | y <= (g:real^1->real) x}` INF) THEN
-    REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM; IMAGE_EQ_EMPTY] THEN
-    ANTS_TAC THENL
-     [ASM_REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN
-      ASM_MESON_TAC[REAL_LE_TRANS; REAL_LE_TOTAL];
-      STRIP_TAC THEN REWRITE_TAC[real_gt; real_ge]] THEN
-    REWRITE_TAC[IN_UNION; GSYM DISJ_ASSOC] THEN
-    ASM_CASES_TAC `y <= g(lift(inf(IMAGE drop {x | y <= g x})))` THENL
-     [REPEAT DISJ2_TAC; REPLICATE_TAC 2 DISJ2_TAC THEN DISJ1_TAC] THEN
-    REWRITE_TAC[IN_ELIM_THM] THEN
-    EXISTS_TAC `inf(IMAGE drop {x | y <= g x})` THEN
-    REWRITE_TAC[FUN_EQ_THM] THEN
-    MATCH_MP_TAC(MESON[]
-     `(!x. P x <=> Q x)
-      ==> !x. (if P x then f x else b) = (if Q x then f x else b)`) THEN
-    X_GEN_TAC `x:real^1` THEN REWRITE_TAC[GSYM REAL_NOT_LE; GSYM drop] THEN
-    ASM_MESON_TAC[REAL_LE_TOTAL; REAL_LT_ANTISYM; REAL_LE_TRANS; LIFT_DROP]) in
-  let lemma3 = prove
+    ("@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0", {miz|(!(f :real^1->real^N).
+ !g a b.
+     f integrable_on closed_interval [a,b] /\
+     (!x y. real_le (drop x) (drop y) ==> real_le (g x) (g y))
+     ==> {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} equiintegrable_on
+         closed_interval [a,b]) [1]
+proof
+  (!g (f :real^1->real^N) a b.
+      (!x y. real_le (drop x) (drop y) ==> real_le (g x) (g y))
+      ==> (f :real^1->real^N) integrable_on closed_interval [a,b]
+      ==> {\x. if real_le c (g x) then (f :real^1->real^N) x else vec 0 | 
+          c IN
+          (:real)} equiintegrable_on
+          closed_interval [a,b]) [2]
+  proof
+    let g be real^1->real;
+    let f be real^1->real^N;
+    let a b be real^1;
+    assume !x y. real_le (drop x) (drop y) ==> real_le (g x) (g y) [3];
+    assume (f integrable_on closed_interval [a,b]) [4];
+    ({(\x. (vec :num->real^N) 0)} equiintegrable_on closed_interval [a,b]) [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [EQUIINTEGRABLE_ON_SING; INTEGRABLE_CONST]),4,3;
+    !y.
+    (\x. if real_le y (g x) then f x else vec 0) IN
+    (({(\x. vec 0)} UNION {f}) UNION
+    {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+    {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [6]
+    proof
+      let y be real;
+      (!x. real_le y (g x))
+      ==> (\x. if real_le y (g x) then f x else vec 0) IN
+          (({(\x. vec 0)} UNION {f}) UNION
+           {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+          {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [7]
+      proof
+        assume !x. real_le y (g x) [8];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [ETA_AX; IN_UNION; IN_SING]),4,3,8;
+      ~(!x. real_le y (g x))
+      ==> (\x. if real_le y (g x) then f x else vec 0) IN
+          (({(\x. vec 0)} UNION {f}) UNION
+           {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+          {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [9]
+      proof
+        assume ~(!x. real_le y (g x)) [10];
+        (!x. ~real_le y (g x))
+        ==> (\x. if real_le y (g x) then f x else vec 0) IN
+            (({(\x. vec 0)} UNION {f}) UNION
+             {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+            {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [11]
+        proof
+          assume !x. ~real_le y (g x) [12];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [ETA_AX; IN_UNION; IN_SING]),4,3,10,12;
+        ~(!x. ~real_le y (g x))
+        ==> (\x. if real_le y (g x) then f x else vec 0) IN
+            (({(\x. vec 0)} UNION {f}) UNION
+             {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+            {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [13]
+        proof
+          assume ~(!x. ~real_le y (g x)) [14];
+          ?b. !x. real_le y (g x) ==> real_le b (drop x) [15]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_TRANS; REAL_LE_TOTAL]),4,3,10,14;
+          ~({x | real_le y (g x)} = {}) /\
+          (?b. !x. real_le y (g x) ==> real_le b (drop x)) [16]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY]),4,3,10,14,15;
+          (!b.
+               (!x. real_le y (g x) ==> real_le b (drop x))
+               ==> real_le b (inf (IMAGE drop {x | real_le y (g x)})))
+          ==> (!x.
+                   real_le y (g x)
+                   ==> real_le (inf (IMAGE drop {x | real_le y (g x)}))
+                       (drop x))
+          ==> (\x. if real_le y (g x) then f x else vec 0) IN
+              (({(\x. vec 0)} UNION {f}) UNION
+               {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+              {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [17]
+          proof
+            assume !b.
+                       (!x. real_le y (g x) ==> real_le b (drop x))
+                       ==> real_le b
+                           (inf (IMAGE drop {x | real_le y (g x)})) [18];
+            assume !x.
+                       real_le y (g x)
+                       ==> real_le
+                           (inf (IMAGE drop {x | real_le y (g x)}))
+                           (drop x) [19];
+            real_le y
+            (g (lift (inf (IMAGE drop {x | real_le y (g x)}))))
+            ==> (\x. if real_le y (g x) then f x else vec 0) IN
+                {(\x. vec 0)} \/
+                (\x. if real_le y (g x) then f x else vec 0) IN {f} \/
+                (\x. if real_le y (g x) then f x else vec 0) IN
+                {\x. if real_lt c (x$1) then f x else vec 0 | c | T} \/
+                (\x. if real_le y (g x) then f x else vec 0) IN
+                {\x. if real_le c (x$1) then f x else vec 0 | c | T} [20]
+            proof
+              assume real_le y
+                     (g
+                     (lift (inf (IMAGE drop {x | real_le y (g x)})))) [21];
+              !x.
+                  real_le y (g x) =
+                  real_le (inf (IMAGE drop {x | real_le y (g x)}))
+                  (x$1) [22]
+              proof
+                let x be real^1;
+                real_le y (g x) =
+                real_le (inf (IMAGE drop {x | real_le y (g x)}))
+                (drop x) [23]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_TOTAL; REAL_LT_ANTISYM; REAL_LE_TRANS; LIFT_DROP]),4,3,10,14,19,18,21;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_NOT_LE; GSYM drop]),4,3,10,14,19,18,21,23;
+              !x.
+                  (if real_le y (g x) then f x else vec 0) =
+                  (if real_le (inf (IMAGE drop {x | real_le y (g x)}))
+                      (x$1)
+                   then f x
+                   else vec 0) [24]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term
+        "(!x. P x <=> Q x)\n      ==> !x. (if P x then f x else b) = (if Q x then f x else b)"))),4,3,10,14,19,18,21,22;
+              (\x. if real_le y (g x) then f x else vec 0) =
+              (\x.
+                   if real_le (inf (IMAGE drop {x | real_le y (g x)}))
+                      (x$1)
+                   then f x
+                   else vec 0) [25]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),4,3,10,14,19,18,21,24;
+              ?c.
+                  (\x. if real_le y (g x) then f x else vec 0) =
+                  (\x. if real_le c (x$1) then f x else vec 0) [26]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inf(IMAGE drop {x | y <= g x})")),4,3,10,14,19,18,21,25;
+              (\x. if real_le y (g x) then f x else vec 0) IN
+              {\x. if real_le c (x$1) then f x else vec 0 | c | T} [27]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),4,3,10,14,19,18,21,26;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPEAT DISJ2_TAC),4,3,10,14,19,18,21,27;
+            ~real_le y
+             (g (lift (inf (IMAGE drop {x | real_le y (g x)}))))
+            ==> (\x. if real_le y (g x) then f x else vec 0) IN
+                {(\x. vec 0)} \/
+                (\x. if real_le y (g x) then f x else vec 0) IN {f} \/
+                (\x. if real_le y (g x) then f x else vec 0) IN
+                {\x. if real_lt c (x$1) then f x else vec 0 | c | T} \/
+                (\x. if real_le y (g x) then f x else vec 0) IN
+                {\x. if real_le c (x$1) then f x else vec 0 | c | T} [28]
+            proof
+              assume ~real_le y
+                      (g
+                      (lift (inf (IMAGE drop {x | real_le y (g x)})))) [29];
+              !x.
+                  real_le y (g x) =
+                  real_lt (inf (IMAGE drop {x | real_le y (g x)}))
+                  (x$1) [30]
+              proof
+                let x be real^1;
+                real_le y (g x) =
+                ~real_le (drop x)
+                 (inf (IMAGE drop {x | real_le y (g x)})) [31]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_TOTAL; REAL_LT_ANTISYM; REAL_LE_TRANS; LIFT_DROP]),4,3,10,14,19,18,29;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_NOT_LE; GSYM drop]),4,3,10,14,19,18,29,31;
+              !x.
+                  (if real_le y (g x) then f x else vec 0) =
+                  (if real_lt (inf (IMAGE drop {x | real_le y (g x)}))
+                      (x$1)
+                   then f x
+                   else vec 0) [32]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term
+        "(!x. P x <=> Q x)\n      ==> !x. (if P x then f x else b) = (if Q x then f x else b)"))),4,3,10,14,19,18,29,30;
+              (\x. if real_le y (g x) then f x else vec 0) =
+              (\x.
+                   if real_lt (inf (IMAGE drop {x | real_le y (g x)}))
+                      (x$1)
+                   then f x
+                   else vec 0) [33]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),4,3,10,14,19,18,29,32;
+              ?c.
+                  (\x. if real_le y (g x) then f x else vec 0) =
+                  (\x. if real_lt c (x$1) then f x else vec 0) [34]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inf(IMAGE drop {x | y <= g x})")),4,3,10,14,19,18,29,33;
+              (\x. if real_le y (g x) then f x else vec 0) IN
+              {\x. if real_lt c (x$1) then f x else vec 0 | c | T} [35]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),4,3,10,14,19,18,29,34;
+              (\x. if real_le y (g x) then f x else vec 0) IN
+              {\x. if real_lt c (x$1) then f x else vec 0 | c | T} \/
+              (\x. if real_le y (g x) then f x else vec 0) IN
+              {\x. if real_le c (x$1) then f x else vec 0 | c | T} [36]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISJ1_TAC),4,3,10,14,19,18,29,35;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 2 DISJ2_TAC),4,3,10,14,19,18,29,36;
+            (\x. if real_le y (g x) then f x else vec 0) IN
+            {(\x. vec 0)} \/
+            (\x. if real_le y (g x) then f x else vec 0) IN {f} \/
+            (\x. if real_le y (g x) then f x else vec 0) IN
+            {\x. if real_lt c (x$1) then f x else vec 0 | c | T} \/
+            (\x. if real_le y (g x) then f x else vec 0) IN
+            {\x. if real_le c (x$1) then f x else vec 0 | c | T} [37]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "y <= g(lift(inf(IMAGE drop {x | y <= g x})))")),4,3,10,14,19,18,20,28;
+            (\x. if real_le y (g x) then f x else vec 0) IN
+            (({(\x. vec 0)} UNION {f}) UNION
+             {\x. if real_lt c (x$1) then f x else vec 0 | c | T}) UNION
+            {\x. if real_le c (x$1) then f x else vec 0 | c | T} [38]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNION; GSYM DISJ_ASSOC]),4,3,10,14,19,18,37;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_gt; real_ge]),4,3,10,14,19,18,38;
+          (!x.
+               real_le y (g x)
+               ==> real_le (inf (IMAGE drop {x | real_le y (g x)}))
+                   (drop x)) /\
+          (!b.
+               (!x. real_le y (g x) ==> real_le b (drop x))
+               ==> real_le b (inf (IMAGE drop {x | real_le y (g x)})))
+          ==> (\x. if real_le y (g x) then f x else vec 0) IN
+              (({(\x. vec 0)} UNION {f}) UNION
+               {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+              {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [39]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),4,3,10,14,17;
+          (~({x | real_le y (g x)} = {}) /\
+           (?b. !x. real_le y (g x) ==> real_le b (drop x))
+           ==> (!x.
+                    real_le y (g x)
+                    ==> real_le
+                        (inf (IMAGE drop {x | real_le y (g x)}))
+                        (drop x)) /\
+               (!b.
+                    (!x. real_le y (g x) ==> real_le b (drop x))
+                    ==> real_le b
+                        (inf (IMAGE drop {x | real_le y (g x)}))))
+          ==> (\x. if real_le y (g x) then f x else vec 0) IN
+              (({(\x. vec 0)} UNION {f}) UNION
+               {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+              {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [40]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ANTS_TAC),4,3,10,14,16,39;
+          (~(IMAGE drop {x | real_le y (g x)} = {}) /\
+           (?b.
+                !x.
+                    x IN IMAGE drop {x | real_le y (g x)}
+                    ==> real_le b x)
+           ==> (!x.
+                    x IN IMAGE drop {x | real_le y (g x)}
+                    ==> real_le
+                        (inf (IMAGE drop {x | real_le y (g x)}))
+                        x) /\
+               (!b.
+                    (!x.
+                         x IN IMAGE drop {x | real_le y (g x)}
+                         ==> real_le b x)
+                    ==> real_le b
+                        (inf (IMAGE drop {x | real_le y (g x)}))))
+          ==> (\x. if real_le y (g x) then f x else vec 0) IN
+              (({(\x. vec 0)} UNION {f}) UNION
+               {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+              {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [41]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_IMAGE; IN_ELIM_THM; IMAGE_EQ_EMPTY]),4,3,10,14,40;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "IMAGE drop {x | y <= (g:real^1->real) x}") INF)),4,3,10,14,41;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "!x. ~(y <= (g:real^1->real) x)")),4,3,10,11,13;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "!x. y <= (g:real^1->real) x")),4,3,7,9;
+    !c.
+    (\x. if real_le c (g x) then f x else vec 0) IN
+    (({(\x. vec 0)} UNION {f}) UNION
+    {\x. if real_gt (x$1) c then f x else vec 0 | c | T}) UNION
+    {\x. if real_ge (x$1) c then f x else vec 0 | c | T} [42]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "y:real")),4,3,6;
+    {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} SUBSET
+    (({(\x. vec 0)} UNION {f}) UNION
+    {\x. if real_gt (x$1) c then f x else vec 0 | c IN (:real)}) UNION
+    {\x. if real_ge (x$1) c then f x else vec 0 | c IN (:real)} [43]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_GSPEC; IN_UNIV]),4,3,42;
+    ((({(\x. vec 0)} UNION {f}) UNION
+    {\x. if real_gt (x$1) c then f x else vec 0 | c IN (:real)}) UNION
+    {\x. if real_ge (x$1) c then f x else vec 0 | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]
+    ==> {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]) [44]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] EQUIINTEGRABLE_SUBSET)),4,3,43;
+    ((({(\x. vec 0)} UNION {f}) UNION
+    {\x. if real_gt (x$i) c then h x else vec 0 | i = 1 /\ c IN (:real) /\ h = f}) UNION
+    {\x. if real_ge (x$i) c then h x else vec 0 | i = 1 /\ c IN (:real) /\ h = f} equiintegrable_on
+    closed_interval [a,b]
+    ==> {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]) [45]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term
+        "{m i c h | i = 1 /\\ c IN (:real) /\\ h = f} =\n                          {m 1 c f | c IN (:real)}")]),4,3,44;
+    ((({(\x. vec 0)} UNION {f}) UNION
+    {\x. if real_gt (x$i) c then h x else vec 0 | i IN 1..dimindex (:1) /\
+                                         c IN (:real) /\
+                                         h = f}) UNION
+    {\x. if real_ge (x$i) c then h x else vec 0 | i IN 1..dimindex (:1) /\
+                                        c IN (:real) /\
+                                        h = f} equiintegrable_on
+    closed_interval [a,b]
+    ==> {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]) [46]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NUMSEG_SING; DIMINDEX_1; IN_SING]),4,3,45;
+    ({(\x. (vec 0 :real^N))} equiintegrable_on closed_interval [a,b]
+    ==> {f} equiintegrable_on closed_interval [a,b]
+    ==> {\x. if real_gt (x$i) c then h x else (vec 0 :real^N) | i IN
+                                                      1..dimindex (:1) /\
+                                                      c IN (:real) /\
+                                                      h = f} equiintegrable_on
+    closed_interval [a,b]
+    ==> {\x. if real_ge (x$i) c then h x else (vec 0 :real^N) | i IN
+                                                      1..dimindex (:1) /\
+                                                      c IN (:real) /\
+                                                      h = f} equiintegrable_on
+    closed_interval [a,b]
+    ==> {\x. if real_le c (g x) then f x else (vec 0 :real^N) | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]) [47] by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT
+  (then_ (ONCE_REWRITE_TAC [IMP_IMP])
+     (DISCH_THEN ((o) MP_TAC (MATCH_MP EQUIINTEGRABLE_UNION))))),4,3,46;
+    ({f} equiintegrable_on closed_interval [a,b]
+    ==> {\x. if real_gt (x$i) c then h x else vec 0 | i IN 1..dimindex (:1) /\
+                                            c IN (:real) /\
+                                            h = f} equiintegrable_on
+    closed_interval [a,b]
+    ==> {\x. if real_ge (x$i) c then h x else vec 0 | i IN 1..dimindex (:1) /\
+                                            c IN (:real) /\
+                                            h = f} equiintegrable_on
+    closed_interval [a,b]
+    ==> {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]) [48] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term "{(\\x. vec 0):real^1->real^N} equiintegrable_on interval[a,b]")
+  MP_TAC),4,3,5,47;
+    ({f} equiintegrable_on closed_interval [a,b]
+    ==> (f IN {f}
+    ==> (!h x.
+        h IN {f}
+        ==> x IN closed_interval [a,b]
+        ==> real_le (vector_norm (h x)) (vector_norm (f x)))
+    ==> {\x. if real_gt (x$i) c then h x else vec 0 | i IN 1..dimindex (:1) /\
+                                                 c IN (:real) /\
+                                                 h IN {f}} equiintegrable_on
+    closed_interval [a,b])
+    ==> (f IN {f}
+    ==> (!h x.
+        h IN {f}
+        ==> x IN closed_interval [a,b]
+        ==> real_le (vector_norm (h x)) (vector_norm (f x)))
+    ==> {\x. if real_ge (x$i) c then h x else vec 0 | i IN 1..dimindex (:1) /\
+                                                 c IN (:real) /\
+                                                 h IN {f}} equiintegrable_on
+    closed_interval [a,b])
+    ==> {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]) [49]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [IN_SING; REAL_LE_REFL]),4,3,48;
+    ({f} equiintegrable_on closed_interval [a,b]
+    ==> {\x. if real_le c (g x) then f x else vec 0 | c IN (:real)} equiintegrable_on
+    closed_interval [a,b]) [50] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_
+       (then_
+          (MP_TAC
+             (SPEC (parse_term "f:real^1->real^N")
+                (MATCH_MP
+                   (REWRITE_RULE [IMP_CONJ]
+                      EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GE) th)))
+          (MP_TAC
+             (SPEC (parse_term "f:real^1->real^N")
+                (MATCH_MP
+                   (REWRITE_RULE [IMP_CONJ]
+                      EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GT) th))))
+       (MP_TAC th))),4,3,49;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM EQUIINTEGRABLE_ON_SING]))),4,3,50;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  let lemma3 = Miz3_inline.prove
    (`!f:real^1->real^N g a b.
           f integrable_on interval[a,b] /\
           (!x y. drop x <= drop y ==> g(x) <= g(y))
@@ -195529,21 +196101,18 @@ let SECOND_MEAN_VALUE_THEOREM_FULL = prove
                      (\k. if &k / &n <= g x then inv(&n) % f(x) else vec 0)) |
                ~(n = 0)}
               equiintegrable_on interval[a,b]`,
-    REPEAT GEN_TAC THEN DISCH_THEN(MP_TAC o
-     MATCH_MP lemma2) THEN
-    DISCH_THEN(MP_TAC o MATCH_MP
-     (INST_TYPE [`:num`,`:A`] EQUIINTEGRABLE_SUM)) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] EQUIINTEGRABLE_SUBSET) THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_GSPEC; IN_UNIV] THEN X_GEN_TAC `n:num` THEN
-    DISCH_TAC THEN REWRITE_TAC[IN_ELIM_THM] THEN
-    MAP_EVERY EXISTS_TAC [`1..n`; `\k:num. inv(&n)`;
-     `\k x. if &k / &n <= g x then (f:real^1->real^N) x else vec 0`] THEN
-    ASM_SIMP_TAC[SUM_CONST_NUMSEG; ADD_SUB; REAL_MUL_RINV; REAL_OF_NUM_EQ] THEN
-    REWRITE_TAC[FINITE_NUMSEG; COND_RAND; COND_RATOR; VECTOR_MUL_RZERO] THEN
-    X_GEN_TAC `k:num` THEN
-    REWRITE_TAC[IN_NUMSEG; REAL_LE_INV_EQ; REAL_POS] THEN STRIP_TAC THEN
-    EXISTS_TAC `&k / &n` THEN REWRITE_TAC[]) in
-  let lemma4 = prove
+    ("@binding:Multivariate/integration.ml:15981:15:__miz3_local_777373:0", {miz|(!(f :real^1->real^N).
+ forall g a b.
+     f integrable_on interval [a,b] /\
+     (forall x y. drop x <= drop y ==> g x <= g y)
+     ==> {\x.
+              vsum (1..n)
+              (\k. if &k / &n <= g x then inv (&n) % f x else vec 0) | ~
+         (n =
+          0)} equiintegrable_on
+         interval [a,b]) by exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0\" in\nthen_\n  (then_\n     (then_\n        (then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (then_ (REPEAT GEN_TAC)\n                                            (DISCH_THEN\n                                               ((o) MP_TAC (MATCH_MP lemma2))))\n                                         (DISCH_THEN\n                                            ((o) MP_TAC\n                                               (MATCH_MP\n                                                  (INST_TYPE\n                                                     [((parse_type \"num\"),\n                                                        (parse_type \"A\"))]\n                                                     EQUIINTEGRABLE_SUM)))))\n                                      (MATCH_MP_TAC\n                                         (REWRITE_RULE [IMP_CONJ_ALT]\n                                            EQUIINTEGRABLE_SUBSET)))\n                                   (REWRITE_TAC\n                                      [SUBSET; FORALL_IN_GSPEC; IN_UNIV]))\n                                (X_GEN_TAC `n:num`)) DISCH_TAC)\n                          (REWRITE_TAC [IN_ELIM_THM]))\n                       (MAP_EVERY EXISTS_TAC\n                          [`1..n`;\n                          `\\k:num. inv(&n)`;\n                          `\\k x. if &k / &n <= g x then (f:real^1->real^N) x else vec 0`]))\n                    (ASM_SIMP_TAC\n                       [SUM_CONST_NUMSEG;\n                       ADD_SUB;\n                       REAL_MUL_RINV;\n                       REAL_OF_NUM_EQ]))\n                 (REWRITE_TAC\n                    [FINITE_NUMSEG; COND_RAND; COND_RATOR; VECTOR_MUL_RZERO]))\n              (X_GEN_TAC `k:num`))\n           (REWRITE_TAC [IN_NUMSEG; REAL_LE_INV_EQ; REAL_POS])) STRIP_TAC)\n     (EXISTS_TAC `&k / &n`)) (REWRITE_TAC [])";
+|miz})) in
+  let lemma4 = Miz3_inline.prove
    (`!f:real^1->real^1 g a b.
           ~(interval[a,b] = {}) /\
           f integrable_on interval[a,b] /\
@@ -195553,204 +196122,2627 @@ let SECOND_MEAN_VALUE_THEOREM_FULL = prove
               ?c. c IN interval[a,b] /\
                   integral (interval[a,b]) (\x. g(x) % f(x)) =
                   integral (interval[c,b]) f`,
-    REPEAT GEN_TAC THEN STRIP_TAC THEN
-    SUBGOAL_THEN
-     `?m M. IMAGE (\x. integral (interval[x,b]) (f:real^1->real^1))
-                  (interval[a,b]) = interval[m,M]`
-    STRIP_ASSUME_TAC THENL
-     [REWRITE_TAC[GSYM CONNECTED_COMPACT_INTERVAL_1] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC CONNECTED_CONTINUOUS_IMAGE;
-        MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE] THEN
-      ASM_SIMP_TAC[INDEFINITE_INTEGRAL_CONTINUOUS_LEFT; CONVEX_CONNECTED;
-                   CONVEX_INTERVAL; COMPACT_INTERVAL];
-      ALL_TAC] THEN
-    MP_TAC(ISPECL[`f:real^1->real^1`; `g:real^1->real`; `a:real^1`; `b:real^1`]
-          lemma3) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-    SUBGOAL_THEN
-     `!n. ?c. c IN interval[a,b] /\
-              integral (interval[c,b]) (f:real^1->real^1) =
-              integral (interval[a,b])
-                (\x. vsum (1..n)
-                    (\k. if &k / &n <= g x then inv(&n) % f x else vec 0))`
-    MP_TAC THENL
-     [X_GEN_TAC `n:num` THEN ASM_CASES_TAC `n = 0` THENL
-       [ASM_REWRITE_TAC[VSUM_CLAUSES_NUMSEG; ARITH_EQ; INTEGRAL_0] THEN
-        EXISTS_TAC `b:real^1` THEN ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN
-        SIMP_TAC[INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL];
-        ALL_TAC] THEN
-      MP_TAC(ISPECL [`f:real^1->real^1`; `g:real^1->real`;
-                     `a:real^1`; `b:real^1`] lemma2) THEN
-      ASM_REWRITE_TAC[equiintegrable_on; FORALL_IN_GSPEC; IN_UNIV] THEN
-      DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
-      REWRITE_TAC[MESON[VECTOR_MUL_RZERO]
-       `(if p then a % x else vec 0:real^1) =
-        a % (if p then x else vec 0)`] THEN
-      ASM_SIMP_TAC[VSUM_LMUL; INTEGRAL_CMUL; INTEGRABLE_VSUM; ETA_AX;
-                   FINITE_NUMSEG; INTEGRAL_VSUM] THEN
-      SUBGOAL_THEN
-       `!y:real. ?d:real^1.
-          d IN interval[a,b] /\
-          integral (interval[a,b]) (\x. if y <= g x then f x else vec 0) =
-          integral (interval[d,b]) (f:real^1->real^1)`
-      MP_TAC THENL
-       [X_GEN_TAC `y:real` THEN
-        SUBGOAL_THEN
-         `{x | y <= g x} = {} \/
-          {x | y <= g x} = (:real^1) \/
-          (?a. {x | y <= g x} = {x | a <= drop x}) \/
-          (?a. {x | y <= g x} = {x | a < drop x})`
-        MP_TAC THENL
-         [MATCH_MP_TAC(TAUT `(~a /\ ~b ==> c \/ d) ==> a \/ b \/ c \/ d`) THEN
-          DISCH_TAC THEN
-          MP_TAC(ISPEC `IMAGE drop {x | y <= (g:real^1->real) x}` INF) THEN
-          ASM_REWRITE_TAC[FORALL_IN_IMAGE; IN_ELIM_THM; IMAGE_EQ_EMPTY] THEN
-          ANTS_TAC THENL
-           [FIRST_ASSUM(MP_TAC o CONJUNCT2) THEN
-            REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_UNIV] THEN
-            ASM_MESON_TAC[REAL_LE_TRANS; REAL_LE_TOTAL];
-            STRIP_TAC] THEN
-          ASM_CASES_TAC `y <= g(lift(inf(IMAGE drop {x | y <= g x})))` THENL
-           [DISJ1_TAC; DISJ2_TAC] THEN
-          REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN
-          EXISTS_TAC `inf(IMAGE drop {x | y <= g x})` THEN
-          REWRITE_TAC[FUN_EQ_THM] THEN
-          X_GEN_TAC `x:real^1` THEN
-          REWRITE_TAC[GSYM REAL_NOT_LE; GSYM drop] THEN
-          ASM_MESON_TAC[REAL_LE_TOTAL; REAL_LT_ANTISYM;
-                        REAL_LE_TRANS; LIFT_DROP];
-          REWRITE_TAC[EXTENSION; IN_UNIV; NOT_IN_EMPTY; IN_ELIM_THM] THEN
-          DISCH_THEN(DISJ_CASES_THEN2 ASSUME_TAC MP_TAC) THENL
-           [EXISTS_TAC `b:real^1` THEN ASM_REWRITE_TAC[] THEN
-            SIMP_TAC[INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL] THEN
-            ASM_REWRITE_TAC[ENDS_IN_INTERVAL; INTEGRAL_0];
-            ALL_TAC] THEN
-          DISCH_THEN(DISJ_CASES_THEN2 ASSUME_TAC MP_TAC) THENL
-           [EXISTS_TAC `a:real^1` THEN
-            ASM_REWRITE_TAC[ETA_AX; ENDS_IN_INTERVAL];
-            ALL_TAC] THEN
-          GEN_REWRITE_TAC LAND_CONV [OR_EXISTS_THM] THEN
-          REWRITE_TAC[EXISTS_DROP] THEN
-          DISCH_THEN(X_CHOOSE_THEN `d:real^1` ASSUME_TAC) THEN
-          ASM_CASES_TAC `drop d < drop a` THENL
-           [EXISTS_TAC `a:real^1` THEN
-            ASM_REWRITE_TAC[ETA_AX; ENDS_IN_INTERVAL] THEN
-            MATCH_MP_TAC INTEGRAL_EQ THEN
-            REWRITE_TAC[IN_DIFF; IN_INTERVAL_1; NOT_IN_EMPTY] THEN
-            GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-            UNDISCH_TAC `~(y <= (g:real^1->real) x)` THEN
-            FIRST_X_ASSUM DISJ_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-            ASM_REAL_ARITH_TAC;
-            ALL_TAC] THEN
-          ASM_CASES_TAC `drop b < drop d` THENL
-           [EXISTS_TAC `b:real^1` THEN
-            SIMP_TAC[INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL] THEN
-            ASM_REWRITE_TAC[ENDS_IN_INTERVAL; INTEGRAL_0] THEN
-            MATCH_MP_TAC INTEGRAL_EQ_0 THEN REWRITE_TAC[IN_INTERVAL_1] THEN
-            REPEAT STRIP_TAC THEN
-            COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-            UNDISCH_TAC `y <= (g:real^1->real) x` THEN
-            FIRST_X_ASSUM DISJ_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-            ASM_REAL_ARITH_TAC;
-            ALL_TAC] THEN
-          EXISTS_TAC `d:real^1` THEN
-          ASM_REWRITE_TAC[IN_INTERVAL_1; GSYM REAL_NOT_LT] THEN
-          ONCE_REWRITE_TAC[SET_RULE
-            `~((g:real^1->real) x < y) <=> x IN {x | ~(g x < y)}`] THEN
-          REWRITE_TAC[INTEGRAL_RESTRICT_INTER] THEN
-          MATCH_MP_TAC INTEGRAL_SPIKE_SET THEN
-          MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN EXISTS_TAC `{d:real^1}` THEN
-          REWRITE_TAC[NEGLIGIBLE_SING; REAL_NOT_LT; SUBSET] THEN GEN_TAC THEN
-          REWRITE_TAC[SUBSET; IN_UNION; IN_INTER; IN_DIFF; IN_INTERVAL_1;
-                      IN_ELIM_THM; IN_SING; GSYM DROP_EQ] THEN
-          FIRST_X_ASSUM DISJ_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-          ASM_REAL_ARITH_TAC];
-        DISCH_THEN(MP_TAC o GEN `k:num` o SPEC `&k / &n`) THEN
-        REWRITE_TAC[SKOLEM_THM; FORALL_AND_THM; LEFT_IMP_EXISTS_THM] THEN
-        X_GEN_TAC `d:num->real^1` THEN STRIP_TAC THEN
-        FIRST_ASSUM(MP_TAC o MATCH_MP (SET_RULE
-         `IMAGE f s = t ==> !y. y IN t ==> ?x. x IN s /\ f x = y`)) THEN
-        REWRITE_TAC[GSYM VSUM_LMUL] THEN DISCH_THEN MATCH_MP_TAC THEN
-        MATCH_MP_TAC(REWRITE_RULE[CONVEX_INDEXED]
-         (CONJUNCT1(SPEC_ALL CONVEX_INTERVAL))) THEN
-        REWRITE_TAC[SUM_CONST_NUMSEG; ADD_SUB; REAL_LE_INV_EQ; REAL_POS] THEN
-        ASM_SIMP_TAC[REAL_MUL_RINV; REAL_OF_NUM_EQ] THEN ASM SET_TAC[]];
-      REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM; FORALL_AND_THM] THEN
-      X_GEN_TAC `c:num->real^1` THEN DISCH_THEN(STRIP_ASSUME_TAC o GSYM)] THEN
-    SUBGOAL_THEN `compact(interval[a:real^1,b])` MP_TAC THENL
-     [REWRITE_TAC[COMPACT_INTERVAL]; REWRITE_TAC[compact]] THEN
-    DISCH_THEN(MP_TAC o SPEC `c:num->real^1`) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN MAP_EVERY X_GEN_TAC
-     [`d:real^1`; `s:num->num`] THEN STRIP_TAC THEN
-    MP_TAC(ISPECL
-     [`\n:num x. vsum (1..(s n))
-                      (\k. if &k / &(s n) <= g x
-                           then inv(&(s n)) % (f:real^1->real^1) x
-                           else vec 0)`;
-      `\x. g x % (f:real^1->real^1) x`; `a:real^1`; `b:real^1`]
-     EQUIINTEGRABLE_LIMIT) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [CONJ_TAC THENL
-       [MATCH_MP_TAC EQUIINTEGRABLE_SUBSET THEN
-        EXISTS_TAC
-         `{\x. vsum(1..0) (\k. if &k / &0 <= g x
-                               then inv(&0) % (f:real^1->real^1) x else vec 0)}
-          UNION
-          {\x. vsum (1..n)
-                    (\k. if &k / &n <= g x then inv (&n) % f x else vec 0)
-           | ~(n = 0)}` THEN
-        CONJ_TAC THENL
-         [MATCH_MP_TAC EQUIINTEGRABLE_UNION THEN ASM_REWRITE_TAC[] THEN
-          REWRITE_TAC[EQUIINTEGRABLE_ON_SING; VSUM_CLAUSES_NUMSEG;
-                      ARITH_EQ] THEN
-          REWRITE_TAC[INTEGRABLE_0];
-          REWRITE_TAC[SUBSET; FORALL_IN_GSPEC; IN_UNIV; IN_UNION] THEN
-          REWRITE_TAC[IN_ELIM_THM; IN_SING] THEN
-          X_GEN_TAC `n:num` THEN ASM_CASES_TAC `(s:num->num) n = 0` THEN
-          ASM_REWRITE_TAC[] THEN DISJ2_TAC THEN
-          EXISTS_TAC `(s:num->num) n` THEN ASM_REWRITE_TAC[]];
-        X_GEN_TAC `x:real^1` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
-        ONCE_REWRITE_TAC[MESON[VECTOR_MUL_LZERO]
-         `(if p then a % x else vec 0) = (if p then a else &0) % x`] THEN
-        REWRITE_TAC[VSUM_RMUL] THEN MATCH_MP_TAC LIM_VMUL THEN
-        REWRITE_TAC[LIM_SEQUENTIALLY; o_DEF; DIST_LIFT] THEN
-        X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-        MP_TAC(ISPEC `e:real` REAL_ARCH_INV) THEN
-        ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
-        X_GEN_TAC `N:num` THEN STRIP_TAC THEN X_GEN_TAC `n:num` THEN
-        DISCH_TAC THEN
-        ONCE_REWRITE_TAC[REAL_ABS_SUB] THEN
-        MATCH_MP_TAC REAL_LT_TRANS THEN EXISTS_TAC `inv(&n)` THEN
-        CONJ_TAC THENL
-         [MP_TAC(ISPECL
-           [`(g:real^1->real) o lift`; `IMAGE drop (interval[a,b])`]
-            lemma1) THEN
-          ASM_REWRITE_TAC[FORALL_IN_IMAGE; o_DEF; LIFT_DROP; IMP_CONJ;
-                          RIGHT_FORALL_IMP_THM] THEN
-          REWRITE_TAC[IMP_IMP] THEN DISCH_TAC THEN
-          MATCH_MP_TAC REAL_LTE_TRANS THEN
-          EXISTS_TAC `inv(&((s:num->num) n))` THEN CONJ_TAC THENL
-           [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-            MATCH_MP_TAC REAL_LE_INV2 THEN
-            REWRITE_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_LT]] THEN
-          FIRST_ASSUM(MP_TAC o SPEC `n:num` o MATCH_MP MONOTONE_BIGGER) THEN
-          ASM_ARITH_TAC;
-          MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC `inv(&N)` THEN
-          ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_INV2 THEN
-          REWRITE_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_LT] THEN ASM_ARITH_TAC]];
-      STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-      EXISTS_TAC `d:real^1` THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC(ISPEC `sequentially` LIM_UNIQUE) THEN
-      EXISTS_TAC `\n. integral (interval [c((s:num->num) n),b])
-                               (f:real^1->real^1)` THEN
-      ASM_REWRITE_TAC[TRIVIAL_LIMIT_SEQUENTIALLY] THEN
-      MP_TAC(ISPECL [`f:real^1->real^1`; `a:real^1`; `b:real^1`]
-          INDEFINITE_INTEGRAL_CONTINUOUS_LEFT) THEN
-      ASM_REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
-      DISCH_THEN(MP_TAC o SPEC `d:real^1`) THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[CONTINUOUS_WITHIN_SEQUENTIALLY] THEN
-      DISCH_THEN(MP_TAC o SPEC `(c:num->real^1) o (s:num->num)`) THEN
-      ASM_REWRITE_TAC[] THEN ASM_REWRITE_TAC[o_DEF]]) in
+    ("@binding:Multivariate/integration.ml:16003:15:__miz3_local_778494:0", {miz|!f g a b.
+    ~(closed_interval [a,b] = {}) /\
+    f integrable_on closed_interval [a,b] /\
+    (!x y. real_le (drop x) (drop y) ==> real_le (g x) (g y)) /\
+    (!x.
+         x IN closed_interval [a,b]
+         ==> real_le (real_of_num 0) (g x) /\
+             real_le (g x) (real_of_num 1))
+    ==> (\x. g x % (f x :real^1)) integrable_on closed_interval [a,b] /\
+        (?c.
+             c IN closed_interval [a,b] /\
+             integral (closed_interval [a,b]) (\x. g x % (f x :real^1)) =
+             integral (closed_interval [c,b]) f) [1]
+proof
+  !a b g f.
+      ~(closed_interval [a,b] = {}) /\
+      f integrable_on closed_interval [a,b] /\
+      (!x y. real_le (drop x) (drop y) ==> real_le (g x) (g y)) /\
+      (!x.
+           x IN closed_interval [a,b]
+           ==> real_le (real_of_num 0) (g x) /\
+               real_le (g x) (real_of_num 1))
+      ==> (\x. g x % (f x :real^1)) integrable_on closed_interval [a,b] /\
+          (?c.
+               c IN closed_interval [a,b] /\
+               integral (closed_interval [a,b])
+               (\x. g x % (f x :real^1)) =
+               integral (closed_interval [c,b]) f) [2]
+  proof
+    let a b be real^1;
+    let g be real^1->real;
+    let f be real^1->real^1;
+    (!x.
+    x IN closed_interval [a,b]
+    ==> real_le (real_of_num 0) (g x) /\ real_le (g x) (real_of_num 1))
+    ==> (!x y. real_le (drop x) (drop y) ==> real_le (g x) (g y))
+    ==> f integrable_on closed_interval [a,b]
+    ==> ~(closed_interval [a,b] = {})
+    ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+    (?c.
+    c IN closed_interval [a,b] /\
+    integral (closed_interval [a,b]) (\x. g x % f x) =
+    integral (closed_interval [c,b]) f) [3]
+    proof
+      assume !x.
+                 x IN closed_interval [a,b]
+                 ==> real_le (real_of_num 0) (g x) /\
+                     real_le (g x) (real_of_num 1) [4];
+      assume !x y. real_le (drop x) (drop y) ==> real_le (g x) (g y) [5];
+      assume (f integrable_on closed_interval [a,b]) [6];
+      assume ~(closed_interval [a,b] = {}) [7];
+      (\x. integral (closed_interval [x,b]) f) continuous_on
+      closed_interval [a,b] /\
+      connected (closed_interval [a,b]) [8] by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [INDEFINITE_INTEGRAL_CONTINUOUS_LEFT;
+  CONVEX_CONNECTED;
+  CONVEX_INTERVAL;
+  COMPACT_INTERVAL]),7,6,5,4;
+      connected
+      (IMAGE (\x. integral (closed_interval [x,b]) f)
+      (closed_interval [a,b])) [9]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC CONNECTED_CONTINUOUS_IMAGE),7,6,5,4,8;
+      (\x. integral (closed_interval [x,b]) f) continuous_on
+      closed_interval [a,b] /\
+      compact (closed_interval [a,b]) [10] by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [INDEFINITE_INTEGRAL_CONTINUOUS_LEFT;
+  CONVEX_CONNECTED;
+  CONVEX_INTERVAL;
+  COMPACT_INTERVAL]),7,6,5,4;
+      compact
+      (IMAGE (\x. integral (closed_interval [x,b]) f)
+      (closed_interval [a,b])) [11]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE),7,6,5,4,10;
+      connected
+      (IMAGE (\x. integral (closed_interval [x,b]) f)
+      (closed_interval [a,b])) /\
+      compact
+      (IMAGE (\x. integral (closed_interval [x,b]) f)
+      (closed_interval [a,b])) [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,9,11;
+      (?m M.
+          IMAGE (\x. integral (closed_interval [x,b]) f)
+          (closed_interval [a,b]) =
+          closed_interval [m,M]) [13]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM CONNECTED_COMPACT_INTERVAL_1]),7,6,5,4,12;
+      !m M.
+          IMAGE (\x. integral (closed_interval [x,b]) f)
+          (closed_interval [a,b]) =
+          closed_interval [m,M]
+          ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+              (?c.
+                   c IN closed_interval [a,b] /\
+                   integral (closed_interval [a,b]) (\x. g x % f x) =
+                   integral (closed_interval [c,b]) f) [14]
+      proof
+        let m M be real^1;
+        assume (IMAGE (\x. integral (closed_interval [x,b]) f)
+               (closed_interval [a,b]) =
+               closed_interval [m,M]) [15];
+        {\x.
+             vsum (1..n)
+             (\k.
+                  if real_le (real_div (real_of_num k) (real_of_num n))
+                     (g x)
+                  then real_inv (real_of_num n) % f x
+                  else vec 0) | ~(n = 0)} equiintegrable_on
+        closed_interval [a,b]
+        ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+            (?c.
+                 c IN closed_interval [a,b] /\
+                 integral (closed_interval [a,b]) (\x. g x % f x) =
+                 integral (closed_interval [c,b]) f) [16]
+        proof
+          assume ({\x.
+                      vsum (1..n)
+                      (\k.
+                           if real_le
+                              (real_div (real_of_num k)
+                              (real_of_num n))
+                              (g x)
+                           then real_inv (real_of_num n) % f x
+                           else vec 0) | ~(n = 0)} equiintegrable_on
+                 closed_interval [a,b]) [17];
+          !n.
+              ?c.
+                  c IN closed_interval [a,b] /\
+                  integral (closed_interval [c,b]) f =
+                  integral (closed_interval [a,b])
+                  (\x.
+                       vsum (1..n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num n))
+                               (g x)
+                            then real_inv (real_of_num n) % f x
+                            else vec 0)) [18]
+          proof
+            let n be num;
+            n = 0
+            ==> (?c.
+                     c IN closed_interval [a,b] /\
+                     integral (closed_interval [c,b]) f =
+                     integral (closed_interval [a,b])
+                     (\x.
+                          vsum (1..n)
+                          (\k.
+                               if real_le
+                                  (real_div (real_of_num k)
+                                  (real_of_num n))
+                                  (g x)
+                               then real_inv (real_of_num n) % f x
+                               else vec 0))) [19]
+            proof
+              assume n = 0 [20];
+              integral (closed_interval [b,b]) f = vec 0 [21]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL]),7,6,5,4,15,17,20;
+              b IN closed_interval [a,b] /\
+              integral (closed_interval [b,b]) f = vec 0 [22]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ENDS_IN_INTERVAL]),7,6,5,4,15,17,20,21;
+              ?c.
+                  c IN closed_interval [a,b] /\
+                  integral (closed_interval [c,b]) f = vec 0 [23]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "b:real^1")),7,6,5,4,15,17,20,22;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [VSUM_CLAUSES_NUMSEG; ARITH_EQ; INTEGRAL_0]),7,6,5,4,15,17,20,23;
+            ~(n = 0)
+            ==> (?c.
+                     c IN closed_interval [a,b] /\
+                     integral (closed_interval [c,b]) f =
+                     integral (closed_interval [a,b])
+                     (\x.
+                          vsum (1..n)
+                          (\k.
+                               if real_le
+                                  (real_div (real_of_num k)
+                                  (real_of_num n))
+                                  (g x)
+                               then real_inv (real_of_num n) % f x
+                               else vec 0))) [24]
+            proof
+              assume ~(n = 0) [25];
+              (!c.
+                   (\x. if real_le c (g x) then f x else vec 0) integrable_on
+                   closed_interval [a,b])
+              ==> (?c.
+                       c IN closed_interval [a,b] /\
+                       integral (closed_interval [c,b]) f =
+                       integral (closed_interval [a,b])
+                       (\x.
+                            vsum (1..n)
+                            (\k.
+                                 if real_le
+                                    (real_div (real_of_num k)
+                                    (real_of_num n))
+                                    (g x)
+                                 then real_inv (real_of_num n) % f x
+                                 else vec 0))) [26]
+              proof
+                assume (!c.
+                           (\x. if real_le c (g x) then f x else vec 0) integrable_on
+                           closed_interval [a,b]) [27];
+                !y.
+                    ?d.
+                        d IN closed_interval [a,b] /\
+                        integral (closed_interval [a,b])
+                        (\x. if real_le y (g x) then f x else vec 0) =
+                        integral (closed_interval [d,b]) f [28]
+                proof
+                  let y be real;
+                  ~({x | real_le y (g x)} = {}) /\
+                  ~({x | real_le y (g x)} = (:real^1))
+                  ==> (?a.
+                           {x | real_le y (g x)} =
+                           {x | real_le a (drop x)}) \/
+                      (?a.
+                           {x | real_le y (g x)} =
+                           {x | real_lt a (drop x)}) [29]
+                  proof
+                    assume ~({x | real_le y (g x)} = {}) /\
+                           ~({x | real_le y (g x)} = (:real^1)) [30];
+                    ~(!x. real_le y (g x))
+                    ==> (?b.
+                             !x. real_le y (g x) ==> real_le b (drop x)) [31]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_TRANS; REAL_LE_TOTAL]),7,6,5,4,15,17,25,27,30;
+                    ~({x | real_le y (g x)} = (:real^1))
+                    ==> (?b.
+                             !x. real_le y (g x) ==> real_le b (drop x)) [32]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_UNIV]),7,6,5,4,15,17,25,27,30,31;
+                    ?b. !x. real_le y (g x) ==> real_le b (drop x) [33]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC CONJUNCT2)),7,6,5,4,15,17,25,27,30,32;
+                    (!b.
+                         (!x. real_le y (g x) ==> real_le b (drop x))
+                         ==> real_le b
+                             (inf (IMAGE drop {x | real_le y (g x)})))
+                    ==> (!x.
+                             real_le y (g x)
+                             ==> real_le
+                                 (inf
+                                 (IMAGE drop {x | real_le y (g x)}))
+                                 (drop x))
+                    ==> (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_le a (drop x)}) \/
+                        (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_lt a (drop x)}) [34]
+                    proof
+                      assume !b.
+                                 (!x.
+                                      real_le y (g x)
+                                      ==> real_le b (drop x))
+                                 ==> real_le b
+                                     (inf
+                                     (IMAGE drop {x | real_le y (g x)})) [35];
+                      assume !x.
+                                 real_le y (g x)
+                                 ==> real_le
+                                     (inf
+                                     (IMAGE drop {x | real_le y (g x)}))
+                                     (drop x) [36];
+                      real_le y
+                      (g
+                      (lift (inf (IMAGE drop {x | real_le y (g x)}))))
+                      ==> (?a.
+                               {x | real_le y (g x)} =
+                               {x | real_le a (drop x)}) \/
+                          (?a.
+                               {x | real_le y (g x)} =
+                               {x | real_lt a (drop x)}) [37]
+                      proof
+                        assume real_le y
+                               (g
+                               (lift
+                               (inf (IMAGE drop {x | real_le y (g x)})))) [38];
+                        !x.
+                            real_le y (g x) =
+                            real_le
+                            (inf (IMAGE drop {x | real_le y (g x)}))
+                            (drop x) [39]
+                        proof
+                          let x be real^1;
+                        qed
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_TOTAL; REAL_LT_ANTISYM; REAL_LE_TRANS; LIFT_DROP]),7,6,5,4,15,17,25,27,30,36,35,38;
+                        ?a. !x. real_le y (g x) = real_le a (drop x) [40]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inf(IMAGE drop {x | y <= g x})")),7,6,5,4,15,17,25,27,30,36,35,38,39;
+                        ?a.
+                            {x | real_le y (g x)} =
+                            {x | real_le a (drop x)} [41]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM]),7,6,5,4,15,17,25,27,30,36,35,38,40;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ1_TAC),7,6,5,4,15,17,25,27,30,36,35,38,41;
+                      ~real_le y
+                       (g
+                       (lift (inf (IMAGE drop {x | real_le y (g x)}))))
+                      ==> (?a.
+                               {x | real_le y (g x)} =
+                               {x | real_le a (drop x)}) \/
+                          (?a.
+                               {x | real_le y (g x)} =
+                               {x | real_lt a (drop x)}) [42]
+                      proof
+                        assume ~real_le y
+                                (g
+                                (lift
+                                (inf
+                                (IMAGE drop {x | real_le y (g x)})))) [43];
+                        !x.
+                            real_le y (g x) =
+                            real_lt
+                            (inf (IMAGE drop {x | real_le y (g x)}))
+                            (drop x) [44]
+                        proof
+                          let x be real^1;
+                          real_le y (g x) =
+                          ~real_le (drop x)
+                           (inf (IMAGE drop {x | real_le y (g x)})) [45]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_TOTAL; REAL_LT_ANTISYM; REAL_LE_TRANS; LIFT_DROP]),7,6,5,4,15,17,25,27,30,36,35,43;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_NOT_LE; GSYM drop]),7,6,5,4,15,17,25,27,30,36,35,43,45;
+                        ?a. !x. real_le y (g x) = real_lt a (drop x) [46]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inf(IMAGE drop {x | y <= g x})")),7,6,5,4,15,17,25,27,30,36,35,43,44;
+                        ?a.
+                            {x | real_le y (g x)} =
+                            {x | real_lt a (drop x)} [47]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM]),7,6,5,4,15,17,25,27,30,36,35,43,46;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ2_TAC),7,6,5,4,15,17,25,27,30,36,35,43,47;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "y <= g(lift(inf(IMAGE drop {x | y <= g x})))")),7,6,5,4,15,17,25,27,30,36,35,37,42;
+                    (!x.
+                         real_le y (g x)
+                         ==> real_le
+                             (inf (IMAGE drop {x | real_le y (g x)}))
+                             (drop x)) /\
+                    (!b.
+                         (!x. real_le y (g x) ==> real_le b (drop x))
+                         ==> real_le b
+                             (inf (IMAGE drop {x | real_le y (g x)})))
+                    ==> (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_le a (drop x)}) \/
+                        (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_lt a (drop x)}) [48]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,4,15,17,25,27,30,34;
+                    ((?b. !x. real_le y (g x) ==> real_le b (drop x))
+                     ==> (!x.
+                              real_le y (g x)
+                              ==> real_le
+                                  (inf
+                                  (IMAGE drop {x | real_le y (g x)}))
+                                  (drop x)) /\
+                         (!b.
+                              (!x.
+                                   real_le y (g x)
+                                   ==> real_le b (drop x))
+                              ==> real_le b
+                                  (inf
+                                  (IMAGE drop {x | real_le y (g x)}))))
+                    ==> (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_le a (drop x)}) \/
+                        (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_lt a (drop x)}) [49]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),7,6,5,4,15,17,25,27,30,33,48;
+                    (~(IMAGE drop {x | real_le y (g x)} = {}) /\
+                     (?b.
+                          !x.
+                              x IN IMAGE drop {x | real_le y (g x)}
+                              ==> real_le b x)
+                     ==> (!x.
+                              x IN IMAGE drop {x | real_le y (g x)}
+                              ==> real_le
+                                  (inf
+                                  (IMAGE drop {x | real_le y (g x)}))
+                                  x) /\
+                         (!b.
+                              (!x.
+                                   x IN
+                                   IMAGE drop {x | real_le y (g x)}
+                                   ==> real_le b x)
+                              ==> real_le b
+                                  (inf
+                                  (IMAGE drop {x | real_le y (g x)}))))
+                    ==> (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_le a (drop x)}) \/
+                        (?a.
+                             {x | real_le y (g x)} =
+                             {x | real_lt a (drop x)}) [50]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FORALL_IN_IMAGE; IN_ELIM_THM; IMAGE_EQ_EMPTY]),7,6,5,4,15,17,25,27,30,49;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "IMAGE drop {x | y <= (g:real^1->real) x}") INF)),7,6,5,4,15,17,25,27,30,50;
+                  {x | real_le y (g x)} = {} \/
+                  {x | real_le y (g x)} = (:real^1) \/
+                  (?a.
+                       {x | real_le y (g x)} = {x | real_le a (drop x)}) \/
+                  (?a.
+                       {x | real_le y (g x)} = {x | real_lt a (drop x)}) [51]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (TAUT (parse_term "(~a /\\ ~b ==> c \\/ d) ==> a \\/ b \\/ c \\/ d"))),7,6,5,4,15,17,25,27,29;
+                  (!x. ~real_le y (g x))
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [52]
+                  proof
+                    assume !x. ~real_le y (g x) [53];
+                    b IN closed_interval [a,b] /\
+                    (integral :(real^1->bool)->(real^1->real^1)->real^1)
+                    (closed_interval [a,b])
+                    (\x. vec 0) =
+                    vec 0 [54]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ENDS_IN_INTERVAL; INTEGRAL_0]),7,6,5,4,15,17,25,27,53;
+                    b IN closed_interval [a,b] /\
+                    integral (closed_interval [a,b]) (\x. vec 0) =
+                    integral (closed_interval [b,b]) f [55]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL]),7,6,5,4,15,17,25,27,53,54;
+                    b IN closed_interval [a,b] /\
+                    integral (closed_interval [a,b])
+                    (\x. if real_le y (g x) then f x else vec 0) =
+                    integral (closed_interval [b,b]) f [56]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,53,55;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "b:real^1")),7,6,5,4,15,17,25,27,53,56;
+                  (!x. real_le y (g x))
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [57]
+                  proof
+                    assume !x. real_le y (g x) [58];
+                    a IN closed_interval [a,b] /\
+                    integral (closed_interval [a,b])
+                    (\x. if real_le y (g x) then f x else vec 0) =
+                    integral (closed_interval [a,b]) f [59]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ETA_AX; ENDS_IN_INTERVAL]),7,6,5,4,15,17,25,27,58;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:real^1")),7,6,5,4,15,17,25,27,58,59;
+                  !d.
+                      (!x. real_le y (g x) = real_le (drop d) (drop x)) \/
+                      (!x. real_le y (g x) = real_lt (drop d) (drop x))
+                      ==> (?d.
+                               d IN closed_interval [a,b] /\
+                               integral (closed_interval [a,b])
+                               (\x.
+                                    if real_le y (g x)
+                                    then f x
+                                    else vec 0) =
+                               integral (closed_interval [d,b]) f) [60]
+                  proof
+                    let d be real^1;
+                    assume (!x.
+                                real_le y (g x) =
+                                real_le (drop d) (drop x)) \/
+                           (!x.
+                                real_le y (g x) =
+                                real_lt (drop d) (drop x)) [61];
+                    real_lt (drop d) (drop a)
+                    ==> (?d.
+                             d IN closed_interval [a,b] /\
+                             integral (closed_interval [a,b])
+                             (\x.
+                                  if real_le y (g x)
+                                  then f x
+                                  else vec 0) =
+                             integral (closed_interval [d,b]) f) [62]
+                    proof
+                      assume real_lt (drop d) (drop a) [63];
+                      !x.
+                          real_le (drop a) (drop x) /\
+                          real_le (drop x) (drop b)
+                          ==> (if real_le y (g x) then f x else vec 0) =
+                              f x [64]
+                      proof
+                        let x be real^1;
+                        real_le y (g x)
+                        ==> real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b)
+                        ==> f x = f x [65]
+                        proof
+                          assume real_le y (g x) [66];
+                        qed
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,61,63,66;
+                        ~real_le y (g x)
+                        ==> real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b)
+                        ==> vec 0 = f x [67]
+                        proof
+                          assume ~real_le y (g x) [68];
+                          (!x.
+                               real_le y (g x) =
+                               real_le (drop d) (drop x))
+                          ==> ~real_le y (g x)
+                          ==> real_le (drop a) (drop x) /\
+                              real_le (drop x) (drop b)
+                          ==> vec 0 = f x [69]
+                          proof
+                            assume !x.
+                                       real_le y (g x) =
+                                       real_le (drop d) (drop x) [70];
+                            ~real_le (drop d) (drop x)
+                            ==> real_le (drop a) (drop x) /\
+                                real_le (drop x) (drop b)
+                            ==> vec 0 = f x [71]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),7,6,5,4,15,17,25,27,63,70;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,63,70,71;
+                          (!x.
+                               real_le y (g x) =
+                               real_lt (drop d) (drop x))
+                          ==> ~real_le y (g x)
+                          ==> real_le (drop a) (drop x) /\
+                              real_le (drop x) (drop b)
+                          ==> vec 0 = f x [72]
+                          proof
+                            assume !x.
+                                       real_le y (g x) =
+                                       real_lt (drop d) (drop x) [73];
+                            ~real_lt (drop d) (drop x)
+                            ==> real_le (drop a) (drop x) /\
+                                real_le (drop x) (drop b)
+                            ==> vec 0 = f x [74]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),7,6,5,4,15,17,25,27,63,73;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,63,73,74;
+                          ~real_le y (g x)
+                          ==> real_le (drop a) (drop x) /\
+                              real_le (drop x) (drop b)
+                          ==> vec 0 = f x [75]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (FIRST_X_ASSUM DISJ_CASES_TAC),7,6,5,4,15,17,25,27,61,63,69,72;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(y <= (g:real^1->real) x)")),7,6,5,4,15,17,25,27,61,63,68,75;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),7,6,5,4,15,17,25,27,61,63,65,67;
+                      !x.
+                          x IN closed_interval [a,b]
+                          ==> (\x.
+                                   if real_le y (g x)
+                                   then f x
+                                   else vec 0)
+                              x =
+                              f x [76]
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF; IN_INTERVAL_1; NOT_IN_EMPTY])),7,6,5,4,15,17,25,27,61,63,64;
+                      integral (closed_interval [a,b])
+                      (\x. if real_le y (g x) then f x else vec 0) =
+                      integral (closed_interval [a,b]) f [77]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_EQ),7,6,5,4,15,17,25,27,61,63,76;
+                      a IN closed_interval [a,b] /\
+                      integral (closed_interval [a,b])
+                      (\x. if real_le y (g x) then f x else vec 0) =
+                      integral (closed_interval [a,b]) f [78]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ETA_AX; ENDS_IN_INTERVAL]),7,6,5,4,15,17,25,27,61,63,77;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:real^1")),7,6,5,4,15,17,25,27,61,63,78;
+                    ~real_lt (drop d) (drop a)
+                    ==> (?d.
+                             d IN closed_interval [a,b] /\
+                             integral (closed_interval [a,b])
+                             (\x.
+                                  if real_le y (g x)
+                                  then f x
+                                  else vec 0) =
+                             integral (closed_interval [d,b]) f) [79]
+                    proof
+                      assume ~real_lt (drop d) (drop a) [80];
+                      real_lt (drop b) (drop d)
+                      ==> (?d.
+                               d IN closed_interval [a,b] /\
+                               integral (closed_interval [a,b])
+                               (\x.
+                                    if real_le y (g x)
+                                    then f x
+                                    else vec 0) =
+                               integral (closed_interval [d,b]) f) [81]
+                      proof
+                        assume real_lt (drop b) (drop d) [82];
+                        !x.
+                            real_le (drop x) (drop b)
+                            ==> real_le (drop a) (drop x)
+                            ==> (if real_le y (g x) then f x else vec 0) =
+                                vec 0 [83]
+                        proof
+                          let x be real^1;
+                          assume real_le (drop x) (drop b) [84];
+                          assume real_le (drop a) (drop x) [85];
+                          real_le y (g x) ==> f x = vec 0 [86]
+                          proof
+                            assume real_le y (g x) [87];
+                            (!x.
+                                 real_le y (g x) =
+                                 real_le (drop d) (drop x))
+                            ==> real_le y (g x)
+                            ==> f x = vec 0 [88]
+                            proof
+                              assume !x.
+                                         real_le y (g x) =
+                                         real_le (drop d) (drop x) [89];
+                              real_le (drop d) (drop x) ==> f x = vec 0 [90]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),7,6,5,4,15,17,25,27,80,82,85,84,89;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,80,82,85,84,89,90;
+                            (!x.
+                                 real_le y (g x) =
+                                 real_lt (drop d) (drop x))
+                            ==> real_le y (g x)
+                            ==> f x = vec 0 [91]
+                            proof
+                              assume !x.
+                                         real_le y (g x) =
+                                         real_lt (drop d) (drop x) [92];
+                              real_lt (drop d) (drop x) ==> f x = vec 0 [93]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),7,6,5,4,15,17,25,27,80,82,85,84,92;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,80,82,85,84,92,93;
+                            real_le y (g x) ==> f x = vec 0 [94]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (FIRST_X_ASSUM DISJ_CASES_TAC),7,6,5,4,15,17,25,27,61,80,82,85,84,88,91;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "y <= (g:real^1->real) x")),7,6,5,4,15,17,25,27,61,80,82,85,84,87,94;
+                          ~real_le y (g x)
+                          ==> (vec :num->real^1) 0 =
+                              (vec :num->real^1) 0 [95]
+                          proof
+                            assume ~real_le y (g x) [96];
+                          qed
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,61,80,82,85,84,96;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),7,6,5,4,15,17,25,27,61,80,82,85,84,86,95;
+                        !x.
+                            real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b)
+                            ==> (if real_le y (g x) then f x else vec 0) =
+                                vec 0 [97]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),7,6,5,4,15,17,25,27,61,80,82,83;
+                        !x.
+                            x IN closed_interval [a,b]
+                            ==> (\x.
+                                     if real_le y (g x)
+                                     then f x
+                                     else vec 0)
+                                x =
+                                vec 0 [98]
+                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1])),7,6,5,4,15,17,25,27,61,80,82,97;
+                        integral (closed_interval [a,b])
+                        (\x. if real_le y (g x) then f x else vec 0) =
+                        vec 0 [99]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_EQ_0),7,6,5,4,15,17,25,27,61,80,82,98;
+                        b IN closed_interval [a,b] /\
+                        integral (closed_interval [a,b])
+                        (\x. if real_le y (g x) then f x else vec 0) =
+                        vec 0 [100]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ENDS_IN_INTERVAL; INTEGRAL_0]),7,6,5,4,15,17,25,27,61,80,82,99;
+                        b IN closed_interval [a,b] /\
+                        integral (closed_interval [a,b])
+                        (\x. if real_le y (g x) then f x else vec 0) =
+                        integral (closed_interval [b,b]) f [101]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL]),7,6,5,4,15,17,25,27,61,80,82,100;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "b:real^1")),7,6,5,4,15,17,25,27,61,80,82,101;
+                      ~real_lt (drop b) (drop d)
+                      ==> (?d.
+                               d IN closed_interval [a,b] /\
+                               integral (closed_interval [a,b])
+                               (\x.
+                                    if real_le y (g x)
+                                    then f x
+                                    else vec 0) =
+                               integral (closed_interval [d,b]) f) [102]
+                      proof
+                        assume ~real_lt (drop b) (drop d) [103];
+                        !x.
+                            x IN
+                            {x | real_le y (g x)} INTER
+                            closed_interval [a,b] DIFF
+                            closed_interval [d,b] UNION
+                            closed_interval [d,b] DIFF
+                            {x | real_le y (g x)} INTER
+                            closed_interval [a,b]
+                            ==> x IN {d} [104]
+                        proof
+                          let x be real^1;
+                          (!x.
+                               real_le y (g x) =
+                               real_le (drop d) (drop x))
+                          ==> (real_le y (g x) /\
+                               real_le (drop a) (drop x) /\
+                               real_le (drop x) (drop b)) /\
+                              ~(real_le (drop d) (drop x) /\
+                                real_le (drop x) (drop b)) \/
+                              (real_le (drop d) (drop x) /\
+                               real_le (drop x) (drop b)) /\
+                              ~(real_le y (g x) /\
+                                real_le (drop a) (drop x) /\
+                                real_le (drop x) (drop b))
+                          ==> drop x = drop d [105]
+                          proof
+                            assume !x.
+                                       real_le y (g x) =
+                                       real_le (drop d) (drop x) [106];
+                            (real_le (drop d) (drop x) /\
+                             real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop b)) /\
+                            ~(real_le (drop d) (drop x) /\
+                              real_le (drop x) (drop b)) \/
+                            (real_le (drop d) (drop x) /\
+                             real_le (drop x) (drop b)) /\
+                            ~(real_le (drop d) (drop x) /\
+                              real_le (drop a) (drop x) /\
+                              real_le (drop x) (drop b))
+                            ==> drop x = drop d [107]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),7,6,5,4,15,17,25,27,80,103,106;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,80,103,106,107;
+                          (!x.
+                               real_le y (g x) =
+                               real_lt (drop d) (drop x))
+                          ==> (real_le y (g x) /\
+                               real_le (drop a) (drop x) /\
+                               real_le (drop x) (drop b)) /\
+                              ~(real_le (drop d) (drop x) /\
+                                real_le (drop x) (drop b)) \/
+                              (real_le (drop d) (drop x) /\
+                               real_le (drop x) (drop b)) /\
+                              ~(real_le y (g x) /\
+                                real_le (drop a) (drop x) /\
+                                real_le (drop x) (drop b))
+                          ==> drop x = drop d [108]
+                          proof
+                            assume !x.
+                                       real_le y (g x) =
+                                       real_lt (drop d) (drop x) [109];
+                            (real_lt (drop d) (drop x) /\
+                             real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop b)) /\
+                            ~(real_le (drop d) (drop x) /\
+                              real_le (drop x) (drop b)) \/
+                            (real_le (drop d) (drop x) /\
+                             real_le (drop x) (drop b)) /\
+                            ~(real_lt (drop d) (drop x) /\
+                              real_le (drop a) (drop x) /\
+                              real_le (drop x) (drop b))
+                            ==> drop x = drop d [110]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),7,6,5,4,15,17,25,27,80,103,109;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,25,27,80,103,109,110;
+                          (real_le y (g x) /\
+                           real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop b)) /\
+                          ~(real_le (drop d) (drop x) /\
+                            real_le (drop x) (drop b)) \/
+                          (real_le (drop d) (drop x) /\
+                           real_le (drop x) (drop b)) /\
+                          ~(real_le y (g x) /\
+                            real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b))
+                          ==> drop x = drop d [111]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (FIRST_X_ASSUM DISJ_CASES_TAC),7,6,5,4,15,17,25,27,61,80,103,105,108;
+                        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SUBSET;
+  IN_UNION;
+  IN_INTER;
+  IN_DIFF;
+  IN_INTERVAL_1;
+  IN_ELIM_THM;
+  IN_SING;
+  GSYM DROP_EQ]),7,6,5,4,15,17,25,27,61,80,103,111;
+                        negligible {d} /\
+                        {x | ~real_lt (g x) y} INTER
+                        closed_interval [a,b] DIFF
+                        closed_interval [d,b] UNION
+                        closed_interval [d,b] DIFF
+                        {x | ~real_lt (g x) y} INTER
+                        closed_interval [a,b] SUBSET
+                        {d} [112]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NEGLIGIBLE_SING; REAL_NOT_LT; SUBSET]),7,6,5,4,15,17,25,27,61,80,103,104;
+                        ?s.
+                            negligible s /\
+                            {x | ~real_lt (g x) y} INTER
+                            closed_interval [a,b] DIFF
+                            closed_interval [d,b] UNION
+                            closed_interval [d,b] DIFF
+                            {x | ~real_lt (g x) y} INTER
+                            closed_interval [a,b] SUBSET
+                            s [113]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{d:real^1}")),7,6,5,4,15,17,25,27,61,80,103,112;
+                        negligible
+                        ({x | ~real_lt (g x) y} INTER
+                         closed_interval [a,b] DIFF
+                         closed_interval [d,b] UNION
+                         closed_interval [d,b] DIFF
+                         {x | ~real_lt (g x) y} INTER
+                         closed_interval [a,b]) [114]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NEGLIGIBLE_SUBSET),7,6,5,4,15,17,25,27,61,80,103,113;
+                        integral
+                        ({x | ~real_lt (g x) y} INTER
+                         closed_interval [a,b])
+                        f =
+                        integral (closed_interval [d,b]) f [115]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_SPIKE_SET),7,6,5,4,15,17,25,27,61,80,103,114;
+                        integral (closed_interval [a,b])
+                        (\x.
+                             if x IN {x | ~real_lt (g x) y}
+                             then f x
+                             else vec 0) =
+                        integral (closed_interval [d,b]) f [116]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTEGRAL_RESTRICT_INTER]),7,6,5,4,15,17,25,27,61,80,103,115;
+                        integral (closed_interval [a,b])
+                        (\x. if ~real_lt (g x) y then f x else vec 0) =
+                        integral (closed_interval [d,b]) f [117]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [SET_RULE
+     (parse_term "~((g:real^1->real) x < y) <=> x IN {x | ~(g x < y)}")]),7,6,5,4,15,17,25,27,61,80,103,116;
+                        d IN closed_interval [a,b] /\
+                        integral (closed_interval [a,b])
+                        (\x. if real_le y (g x) then f x else vec 0) =
+                        integral (closed_interval [d,b]) f [118]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_INTERVAL_1; GSYM REAL_NOT_LT]),7,6,5,4,15,17,25,27,61,80,103,117;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "d:real^1")),7,6,5,4,15,17,25,27,61,80,103,118;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "drop b < drop d")),7,6,5,4,15,17,25,27,61,80,81,102;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "drop d < drop a")),7,6,5,4,15,17,25,27,61,62,79;
+                  (?a.
+                       (!x.
+                            real_le y (g x) = real_le (drop a) (drop x)) \/
+                       (!x.
+                            real_le y (g x) = real_lt (drop a) (drop x)))
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [119]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d:real^1") ASSUME_TAC)),7,6,5,4,15,17,25,27,60;
+                  (?a.
+                       (!x. real_le y (g x) = real_le a (drop x)) \/
+                       (!x. real_le y (g x) = real_lt a (drop x)))
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [120]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXISTS_DROP]),7,6,5,4,15,17,25,27,119;
+                  (?a. !x. real_le y (g x) = real_le a (drop x)) \/
+                  (?a. !x. real_le y (g x) = real_lt a (drop x))
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [121]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [OR_EXISTS_THM]),7,6,5,4,15,17,25,27,120;
+                  (!x. real_le y (g x)) \/
+                  (?a. !x. real_le y (g x) = real_le a (drop x)) \/
+                  (?a. !x. real_le y (g x) = real_lt a (drop x))
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [122]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 ASSUME_TAC MP_TAC)),7,6,5,4,15,17,25,27,57,121;
+                  (!x. ~real_le y (g x)) \/
+                  (!x. real_le y (g x)) \/
+                  (?a. !x. real_le y (g x) = real_le a (drop x)) \/
+                  (?a. !x. real_le y (g x) = real_lt a (drop x))
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [123]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 ASSUME_TAC MP_TAC)),7,6,5,4,15,17,25,27,52,122;
+                  {x | real_le y (g x)} = {} \/
+                  {x | real_le y (g x)} = (:real^1) \/
+                  (?a.
+                       {x | real_le y (g x)} = {x | real_le a (drop x)}) \/
+                  (?a.
+                       {x | real_le y (g x)} = {x | real_lt a (drop x)})
+                  ==> (?d.
+                           d IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. if real_le y (g x) then f x else vec 0) =
+                           integral (closed_interval [d,b]) f) [124]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_UNIV; NOT_IN_EMPTY; IN_ELIM_THM]),7,6,5,4,15,17,25,27,123;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "{x | y <= g x} = {} \\/\n          {x | y <= g x} = (:real^1) \\/\n          (?a. {x | y <= g x} = {x | a <= drop x}) \\/\n          (?a. {x | y <= g x} = {x | a < drop x})")
+  MP_TAC),7,6,5,4,15,17,25,27,51,124;
+                !d.
+                    (!k. d k IN closed_interval [a,b]) /\
+                    (!k.
+                         integral (closed_interval [a,b])
+                         (\x.
+                              if real_le
+                                 (real_div (real_of_num k)
+                                 (real_of_num n))
+                                 (g x)
+                              then f x
+                              else vec 0) =
+                         integral (closed_interval [d k,b]) f)
+                    ==> (?c.
+                             c IN closed_interval [a,b] /\
+                             integral (closed_interval [c,b]) f =
+                             real_inv (real_of_num n) %
+                             vsum (1..n)
+                             (\k.
+                                  integral (closed_interval [a,b])
+                                  (\x.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num n))
+                                          (g x)
+                                       then f x
+                                       else vec 0))) [125]
+                proof
+                  let d be num->real^1;
+                  (!k.
+                       integral (closed_interval [a,b])
+                       (\x.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num n))
+                               (g x)
+                            then f x
+                            else vec 0) =
+                       integral (closed_interval [d k,b]) f)
+                  ==> (!k. d k IN closed_interval [a,b])
+                  ==> (?c.
+                           c IN closed_interval [a,b] /\
+                           integral (closed_interval [c,b]) f =
+                           real_inv (real_of_num n) %
+                           vsum (1..n)
+                           (\k.
+                                integral (closed_interval [a,b])
+                                (\x.
+                                     if real_le
+                                        (real_div (real_of_num k)
+                                        (real_of_num n))
+                                        (g x)
+                                     then f x
+                                     else vec 0))) [126]
+                  proof
+                    assume !k.
+                               integral (closed_interval [a,b])
+                               (\x.
+                                    if real_le
+                                       (real_div (real_of_num k)
+                                       (real_of_num n))
+                                       (g x)
+                                    then f x
+                                    else vec 0) =
+                               integral (closed_interval [d k,b]) f [127];
+                    assume (!k. d k IN closed_interval [a,b]) [128];
+                    (!x.
+                        1 <= x /\ x <= n
+                        ==> integral (closed_interval [d x,b]) f IN
+                            closed_interval [m,M]) [129]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),7,6,5,4,15,17,25,27,128,127;
+                    (!x.
+                         1 <= x /\ x <= n
+                         ==> integral (closed_interval [a,b])
+                             (\x'.
+                                  if real_le
+                                     (real_div (real_of_num x)
+                                     (real_of_num n))
+                                     (g x')
+                                  then f x'
+                                  else vec 0) IN
+                             closed_interval [m,M]) /\
+                    real_mul (real_of_num n) (real_inv (real_of_num n)) =
+                    (real_of_num 1) [130]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_MUL_RINV; REAL_OF_NUM_EQ]),7,6,5,4,15,17,25,27,128,127,129;
+                    (!x.
+                         1 <= x /\ x <= n
+                         ==> real_le (real_of_num 0)
+                             (real_inv (real_of_num n)) /\
+                             integral (closed_interval [a,b])
+                             (\x'.
+                                  if real_le
+                                     (real_div (real_of_num x)
+                                     (real_of_num n))
+                                     (g x')
+                                  then f x'
+                                  else vec 0) IN
+                             closed_interval [m,M]) /\
+                    sum (1..n) (\x. real_inv (real_of_num n)) =
+                    (real_of_num 1) [131]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUM_CONST_NUMSEG; ADD_SUB; REAL_LE_INV_EQ; REAL_POS]),7,6,5,4,15,17,25,27,128,127,130;
+                    (vsum (1..n)
+                    (\x.
+                         real_inv (real_of_num n) %
+                         integral (closed_interval [a,b])
+                         (\x'.
+                              if real_le
+                                 (real_div (real_of_num x)
+                                 (real_of_num n))
+                                 (g x')
+                              then f x'
+                              else vec 0)) IN
+                    closed_interval [m,M]) [132]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REWRITE_RULE [CONVEX_INDEXED] (CONJUNCT1 (SPEC_ALL CONVEX_INTERVAL)))),7,6,5,4,15,17,25,27,128,127,131;
+                    (!y.
+                         y IN closed_interval [m,M]
+                         ==> (?x.
+                                  x IN closed_interval [a,b] /\
+                                  integral (closed_interval [x,b]) f =
+                                  y))
+                    ==> (?c.
+                             c IN closed_interval [a,b] /\
+                             integral (closed_interval [c,b]) f =
+                             vsum (1..n)
+                             (\x.
+                                  real_inv (real_of_num n) %
+                                  integral (closed_interval [a,b])
+                                  (\x'.
+                                       if real_le
+                                          (real_div (real_of_num x)
+                                          (real_of_num n))
+                                          (g x')
+                                       then f x'
+                                       else vec 0))) [133]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),7,6,5,4,15,17,25,27,128,127,132;
+                    (!y.
+                         y IN closed_interval [m,M]
+                         ==> (?x.
+                                  x IN closed_interval [a,b] /\
+                                  (\x.
+                                       integral (closed_interval [x,b])
+                                       f)
+                                  x =
+                                  y))
+                    ==> (?c.
+                             c IN closed_interval [a,b] /\
+                             integral (closed_interval [c,b]) f =
+                             real_inv (real_of_num n) %
+                             vsum (1..n)
+                             (\k.
+                                  integral (closed_interval [a,b])
+                                  (\x.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num n))
+                                          (g x)
+                                       then f x
+                                       else vec 0))) [134]
+                      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM VSUM_LMUL])),7,6,5,4,15,17,25,27,128,127,133;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) MP_TAC
+     (MATCH_MP
+        (SET_RULE
+           (parse_term
+              "IMAGE f s = t ==> !y. y IN t ==> ?x. x IN s /\\ f x = y"))))),7,6,5,4,15,17,25,27,128,127,134;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,4,15,17,25,27,126;
+                (!k.
+                     ?d.
+                         d IN closed_interval [a,b] /\
+                         integral (closed_interval [a,b])
+                         (\x.
+                              if real_le
+                                 (real_div (real_of_num k)
+                                 (real_of_num n))
+                                 (g x)
+                              then f x
+                              else vec 0) =
+                         integral (closed_interval [d,b]) f)
+                ==> (?c.
+                         c IN closed_interval [a,b] /\
+                         integral (closed_interval [c,b]) f =
+                         real_inv (real_of_num n) %
+                         vsum (1..n)
+                         (\k.
+                              integral (closed_interval [a,b])
+                              (\x.
+                                   if real_le
+                                      (real_div (real_of_num k)
+                                      (real_of_num n))
+                                      (g x)
+                                   then f x
+                                   else vec 0))) [135]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; FORALL_AND_THM; LEFT_IMP_EXISTS_THM]),7,6,5,4,15,17,25,27,125;
+                (!y.
+                     ?d.
+                         d IN closed_interval [a,b] /\
+                         integral (closed_interval [a,b])
+                         (\x. if real_le y (g x) then f x else vec 0) =
+                         integral (closed_interval [d,b]) f)
+                ==> (?c.
+                         c IN closed_interval [a,b] /\
+                         integral (closed_interval [c,b]) f =
+                         real_inv (real_of_num n) %
+                         vsum (1..n)
+                         (\k.
+                              integral (closed_interval [a,b])
+                              (\x.
+                                   if real_le
+                                      (real_div (real_of_num k)
+                                      (real_of_num n))
+                                      (g x)
+                                   then f x
+                                   else vec 0))) [136]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (GEN (parse_term "k:num"))) (SPEC (parse_term "&k / &n")))),7,6,5,4,15,17,25,27,135;
+                ?c.
+                    c IN closed_interval [a,b] /\
+                    integral (closed_interval [c,b]) f =
+                    real_inv (real_of_num n) %
+                    vsum (1..n)
+                    (\k.
+                         integral (closed_interval [a,b])
+                         (\x.
+                              if real_le
+                                 (real_div (real_of_num k)
+                                 (real_of_num n))
+                                 (g x)
+                              then f x
+                              else vec 0)) [137] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!y:real. ?d:real^1.\n          d IN interval[a,b] /\\\n          integral (interval[a,b]) (\\x. if y <= g x then f x else vec 0) =\n          integral (interval[d,b]) (f:real^1->real^1)")
+  MP_TAC),7,6,5,4,15,17,25,27,28,136;
+                ?c.
+                    c IN closed_interval [a,b] /\
+                    integral (closed_interval [c,b]) f =
+                    integral (closed_interval [a,b])
+                    (\x.
+                         vsum (1..n)
+                         (\k.
+                              real_inv (real_of_num n) %
+                              (if real_le
+                                  (real_div (real_of_num k)
+                                  (real_of_num n))
+                                  (g x)
+                               then f x
+                               else vec 0))) [138] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [VSUM_LMUL;
+  INTEGRAL_CMUL;
+  INTEGRABLE_VSUM;
+  ETA_AX;
+  FINITE_NUMSEG;
+  INTEGRAL_VSUM]),7,6,5,4,15,17,25,27,137;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [MESON [VECTOR_MUL_RZERO]
+     (parse_term
+        "(if p then a % x else vec 0:real^1) =\n        a % (if p then x else vec 0)")]),7,6,5,4,15,17,25,27,138;
+              (!c.
+                   (\x. if real_le c (g x) then f x else vec 0) integrable_on
+                   closed_interval [a,b]) /\
+              (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?d.
+                            gauge d /\
+                            (!f' p.
+                                 f' IN
+                                 {\x.
+                                      if real_le c (g x)
+                                      then f x
+                                      else vec 0 | c | T} /\
+                                 p tagged_division_of
+                                 closed_interval [a,b] /\
+                                 d fine p
+                                 ==> real_lt
+                                     (vector_norm
+                                     (vector_sub
+                                      (vsum p
+                                      (\(x,k). content k % f' x))
+                                     (integral (closed_interval [a,b])
+                                     f')))
+                                     e)))
+              ==> (?c.
+                       c IN closed_interval [a,b] /\
+                       integral (closed_interval [c,b]) f =
+                       integral (closed_interval [a,b])
+                       (\x.
+                            vsum (1..n)
+                            (\k.
+                                 if real_le
+                                    (real_div (real_of_num k)
+                                    (real_of_num n))
+                                    (g x)
+                                 then real_inv (real_of_num n) % f x
+                                 else vec 0))) [139]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC CONJUNCT1)),7,6,5,4,15,17,25,26;
+              (f integrable_on closed_interval [a,b] /\
+               (!x y.
+                    real_le (drop x) (drop y) ==> real_le (g x) (g y))
+               ==> {\x. if real_le c (g x) then f x else vec 0 | 
+                   c IN
+                   (:real)} equiintegrable_on
+                   closed_interval [a,b])
+              ==> (?c.
+                       c IN closed_interval [a,b] /\
+                       integral (closed_interval [c,b]) f =
+                       integral (closed_interval [a,b])
+                       (\x.
+                            vsum (1..n)
+                            (\k.
+                                 if real_le
+                                    (real_div (real_of_num k)
+                                    (real_of_num n))
+                                    (g x)
+                                 then real_inv (real_of_num n) % f x
+                                 else vec 0))) [140]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [equiintegrable_on; FORALL_IN_GSPEC; IN_UNIV]),7,6,5,4,15,17,25,139;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"f:real^1->real^1\";\n     parse_term \"g:real^1->real\";\n     parse_term \"a:real^1\";\n     parse_term \"b:real^1\"] lemma2)"),7,6,5,4,15,17,25,140;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "n = 0")),7,6,5,4,15,17,19,24;
+          !c.
+              (!n. c n IN closed_interval [a,b]) /\
+              (!n.
+                   integral (closed_interval [c n,b]) f =
+                   integral (closed_interval [a,b])
+                   (\x.
+                        vsum (1..n)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num n))
+                                (g x)
+                             then real_inv (real_of_num n) % f x
+                             else vec 0)))
+              ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+                  (?c.
+                       c IN closed_interval [a,b] /\
+                       integral (closed_interval [a,b]) (\x. g x % f x) =
+                       integral (closed_interval [c,b]) f) [141]
+          proof
+            let c be num->real^1;
+            (!n.
+                 integral (closed_interval [a,b])
+                 (\x.
+                      vsum (1..n)
+                      (\k.
+                           if real_le
+                              (real_div (real_of_num k)
+                              (real_of_num n))
+                              (g x)
+                           then real_inv (real_of_num n) % f x
+                           else vec 0)) =
+                 integral (closed_interval [c n,b]) f)
+            ==> (!n. c n IN closed_interval [a,b])
+            ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+                (?c.
+                     c IN closed_interval [a,b] /\
+                     integral (closed_interval [a,b]) (\x. g x % f x) =
+                     integral (closed_interval [c,b]) f) [142]
+            proof
+              assume !n.
+                         integral (closed_interval [a,b])
+                         (\x.
+                              vsum (1..n)
+                              (\k.
+                                   if real_le
+                                      (real_div (real_of_num k)
+                                      (real_of_num n))
+                                      (g x)
+                                   then real_inv (real_of_num n) % f x
+                                   else vec 0)) =
+                         integral (closed_interval [c n,b]) f [143];
+              assume (!n. c n IN closed_interval [a,b]) [144];
+              compact (closed_interval [a,b]) [145]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [COMPACT_INTERVAL]),7,6,5,4,15,17,144,143;
+              !s d.
+                  d IN closed_interval [a,b] /\
+                  (!m n. m < n ==> s m < s n) /\
+                  (c o s --> d) sequentially
+                  ==> (\x. g x % f x) integrable_on
+                      closed_interval [a,b] /\
+                      (?c.
+                           c IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. g x % f x) =
+                           integral (closed_interval [c,b]) f) [146]
+              proof
+                let s be num->num;
+                let d be real^1;
+                (c o s --> d) sequentially
+                ==> (!m n. m < n ==> s m < s n)
+                ==> d IN closed_interval [a,b]
+                ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+                    (?c.
+                         c IN closed_interval [a,b] /\
+                         integral (closed_interval [a,b])
+                         (\x. g x % f x) =
+                         integral (closed_interval [c,b]) f) [147]
+                proof
+                  assume (c o s --> d) sequentially [148];
+                  assume !m n. m < n ==> s m < s n [149];
+                  assume (d IN closed_interval [a,b]) [150];
+                  ((\x. (vec :num->real^1) 0) integrable_on
+                  closed_interval [a,b]) [151]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [INTEGRABLE_0]),7,6,5,4,15,17,144,143,150,149,148;
+                  ({(\x.
+                        vsum (1..0)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num 0))
+                                (g x)
+                             then real_inv (real_of_num 0) % f x
+                             else vec 0))} equiintegrable_on
+                  closed_interval [a,b]) [152]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EQUIINTEGRABLE_ON_SING; VSUM_CLAUSES_NUMSEG; ARITH_EQ]),7,6,5,4,15,17,144,143,150,149,148,151;
+                  ({(\x.
+                        vsum (1..0)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num 0))
+                                (g x)
+                             then real_inv (real_of_num 0) % f x
+                             else vec 0))} equiintegrable_on
+                  closed_interval [a,b] /\
+                  {\x.
+                       vsum (1..n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num n))
+                               (g x)
+                            then real_inv (real_of_num n) % f x
+                            else vec 0) | ~(n = 0)} equiintegrable_on
+                  closed_interval [a,b]) [153]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,152;
+                  ({(\x.
+                        vsum (1..0)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num 0))
+                                (g x)
+                             then real_inv (real_of_num 0) % f x
+                             else vec 0))} UNION
+                  {\x.
+                       vsum (1..n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num n))
+                               (g x)
+                            then real_inv (real_of_num n) % f x
+                            else vec 0) | ~(n = 0)} equiintegrable_on
+                  closed_interval [a,b]) [154]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQUIINTEGRABLE_UNION),7,6,5,4,15,17,144,143,150,149,148,153;
+                  !n.
+                      (\x.
+                           vsum (1..s n)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num (s n)))
+                                   (g x)
+                                then real_inv (real_of_num (s n)) % f x
+                                else vec 0)) =
+                      (\x.
+                           vsum (1..0)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num 0))
+                                   (g x)
+                                then real_inv (real_of_num 0) % f x
+                                else vec 0)) \/
+                      (?n'.
+                           ~(n' = 0) /\
+                           (\x.
+                                vsum (1..s n)
+                                (\k.
+                                     if real_le
+                                        (real_div (real_of_num k)
+                                        (real_of_num (s n)))
+                                        (g x)
+                                     then real_inv (real_of_num (s n)) %
+                                          f x
+                                     else vec 0)) =
+                           (\x.
+                                vsum (1..n')
+                                (\k.
+                                     if real_le
+                                        (real_div (real_of_num k)
+                                        (real_of_num n'))
+                                        (g x)
+                                     then real_inv (real_of_num n') %
+                                          f x
+                                     else vec 0))) [155]
+                  proof
+                    let n be num;
+                    s n = 0
+                    ==> (\x.
+                             vsum (1..s n)
+                             (\k.
+                                  if real_le
+                                     (real_div (real_of_num k)
+                                     (real_of_num (s n)))
+                                     (g x)
+                                  then real_inv (real_of_num (s n)) %
+                                       f x
+                                  else vec 0)) =
+                        (\x.
+                             vsum (1..0)
+                             (\k.
+                                  if real_le
+                                     (real_div (real_of_num k)
+                                     (real_of_num 0))
+                                     (g x)
+                                  then real_inv (real_of_num 0) % f x
+                                  else vec 0)) \/
+                        (?n'.
+                             ~(n' = 0) /\
+                             (\x.
+                                  vsum (1..s n)
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num (s n)))
+                                          (g x)
+                                       then real_inv
+                                            (real_of_num (s n)) %
+                                            f x
+                                       else vec 0)) =
+                             (\x.
+                                  vsum (1..n')
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num n'))
+                                          (g x)
+                                       then real_inv (real_of_num n') %
+                                            f x
+                                       else vec 0))) [156]
+                    proof
+                      assume s n = 0 [157];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,157;
+                    ~(s n = 0)
+                    ==> (\x.
+                             vsum (1..s n)
+                             (\k.
+                                  if real_le
+                                     (real_div (real_of_num k)
+                                     (real_of_num (s n)))
+                                     (g x)
+                                  then real_inv (real_of_num (s n)) %
+                                       f x
+                                  else vec 0)) =
+                        (\x.
+                             vsum (1..0)
+                             (\k.
+                                  if real_le
+                                     (real_div (real_of_num k)
+                                     (real_of_num 0))
+                                     (g x)
+                                  then real_inv (real_of_num 0) % f x
+                                  else vec 0)) \/
+                        (?n'.
+                             ~(n' = 0) /\
+                             (\x.
+                                  vsum (1..s n)
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num (s n)))
+                                          (g x)
+                                       then real_inv
+                                            (real_of_num (s n)) %
+                                            f x
+                                       else vec 0)) =
+                             (\x.
+                                  vsum (1..n')
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num n'))
+                                          (g x)
+                                       then real_inv (real_of_num n') %
+                                            f x
+                                       else vec 0))) [158]
+                    proof
+                      assume ~(s n = 0) [159];
+                      ~(s n = 0) /\
+                      (\x.
+                           vsum (1..s n)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num (s n)))
+                                   (g x)
+                                then real_inv (real_of_num (s n)) % f x
+                                else vec 0)) =
+                      (\x.
+                           vsum (1..s n)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num (s n)))
+                                   (g x)
+                                then real_inv (real_of_num (s n)) % f x
+                                else vec 0)) [160]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,159;
+                      ?n'.
+                          ~(n' = 0) /\
+                          (\x.
+                               vsum (1..s n)
+                               (\k.
+                                    if real_le
+                                       (real_div (real_of_num k)
+                                       (real_of_num (s n)))
+                                       (g x)
+                                    then real_inv (real_of_num (s n)) %
+                                         f x
+                                    else vec 0)) =
+                          (\x.
+                               vsum (1..n')
+                               (\k.
+                                    if real_le
+                                       (real_div (real_of_num k)
+                                       (real_of_num n'))
+                                       (g x)
+                                    then real_inv (real_of_num n') %
+                                         f x
+                                    else vec 0)) [161]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(s:num->num) n")),7,6,5,4,15,17,144,143,150,149,148,159,160;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ2_TAC),7,6,5,4,15,17,144,143,150,149,148,159,161;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(s:num->num) n = 0")),7,6,5,4,15,17,144,143,150,149,148,156,158;
+                  !n.
+                      (\x.
+                           vsum (1..s n)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num (s n)))
+                                   (g x)
+                                then real_inv (real_of_num (s n)) % f x
+                                else vec 0)) IN
+                      {(\x.
+                            vsum (1..0)
+                            (\k.
+                                 if real_le
+                                    (real_div (real_of_num k)
+                                    (real_of_num 0))
+                                    (g x)
+                                 then real_inv (real_of_num 0) % f x
+                                 else vec 0))} \/
+                      (\x.
+                           vsum (1..s n)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num (s n)))
+                                   (g x)
+                                then real_inv (real_of_num (s n)) % f x
+                                else vec 0)) IN
+                      {\x.
+                           vsum (1..n)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num n))
+                                   (g x)
+                                then real_inv (real_of_num n) % f x
+                                else vec 0) | ~(n = 0)} [162]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_SING]),7,6,5,4,15,17,144,143,150,149,148,155;
+                  {\x.
+                       vsum (1..s n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num (s n)))
+                               (g x)
+                            then real_inv (real_of_num (s n)) % f x
+                            else vec 0) | n IN (:num)} SUBSET
+                  {(\x.
+                        vsum (1..0)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num 0))
+                                (g x)
+                             then real_inv (real_of_num 0) % f x
+                             else vec 0))} UNION
+                  {\x.
+                       vsum (1..n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num n))
+                               (g x)
+                            then real_inv (real_of_num n) % f x
+                            else vec 0) | ~(n = 0)} [163]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_GSPEC; IN_UNIV; IN_UNION]),7,6,5,4,15,17,144,143,150,149,148,162;
+                  {(\x.
+                        vsum (1..0)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num 0))
+                                (g x)
+                             then real_inv (real_of_num 0) % f x
+                             else vec 0))} UNION
+                  {\x.
+                       vsum (1..n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num n))
+                               (g x)
+                            then real_inv (real_of_num n) % f x
+                            else vec 0) | ~(n = 0)} equiintegrable_on
+                  closed_interval [a,b] /\
+                  {\x.
+                       vsum (1..s n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num (s n)))
+                               (g x)
+                            then real_inv (real_of_num (s n)) % f x
+                            else vec 0) | n IN (:num)} SUBSET
+                  {(\x.
+                        vsum (1..0)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num 0))
+                                (g x)
+                             then real_inv (real_of_num 0) % f x
+                             else vec 0))} UNION
+                  {\x.
+                       vsum (1..n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num n))
+                               (g x)
+                            then real_inv (real_of_num n) % f x
+                            else vec 0) | ~(n = 0)} [164]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,15,17,144,143,150,149,148,154,163;
+                  ?fs.
+                      fs equiintegrable_on closed_interval [a,b] /\
+                      {\x.
+                           vsum (1..s n)
+                           (\k.
+                                if real_le
+                                   (real_div (real_of_num k)
+                                   (real_of_num (s n)))
+                                   (g x)
+                                then real_inv (real_of_num (s n)) % f x
+                                else vec 0) | n IN (:num)} SUBSET
+                      fs [165]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "{\\x. vsum(1..0) (\\k. if &k / &0 <= g x\n                               then inv(&0) % (f:real^1->real^1) x else vec 0)}\n          UNION\n          {\\x. vsum (1..n)\n                    (\\k. if &k / &n <= g x then inv (&n) % f x else vec 0)\n           | ~(n = 0)}")),7,6,5,4,15,17,144,143,150,149,148,164;
+                  ({\x.
+                       vsum (1..s n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num (s n)))
+                               (g x)
+                            then real_inv (real_of_num (s n)) % f x
+                            else vec 0) | n IN (:num)} equiintegrable_on
+                  closed_interval [a,b]) [166]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQUIINTEGRABLE_SUBSET),7,6,5,4,15,17,144,143,150,149,148,165;
+                  !x.
+                      x IN closed_interval [a,b]
+                      ==> ((\n.
+                                vsum (1..s n)
+                                (\k.
+                                     if real_le
+                                        (real_div (real_of_num k)
+                                        (real_of_num (s n)))
+                                        (g x)
+                                     then real_inv (real_of_num (s n)) %
+                                          f x
+                                     else vec 0)) -->
+                           g x % f x)
+                          sequentially [167]
+                  proof
+                    let x be real^1;
+                    x IN closed_interval [a,b]
+                    ==> ((\n.
+                              vsum (1..s n)
+                              (\k.
+                                   if real_le
+                                      (real_div (real_of_num k)
+                                      (real_of_num (s n)))
+                                      (g x)
+                                   then real_inv (real_of_num (s n)) %
+                                        f x
+                                   else vec 0)) -->
+                         g x % f x)
+                        sequentially [168]
+                    proof
+                      assume (x IN closed_interval [a,b]) [169];
+                      !e.
+                          real_lt (real_of_num 0) e
+                          ==> (?N.
+                                   !n.
+                                       N <= n
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub
+                                            (sum (1..s n)
+                                            (\k.
+                                                 if real_le
+                                                    (real_div
+                                                     (real_of_num k)
+                                                    (real_of_num (
+                                                    s n)))
+                                                    (g x)
+                                                 then real_inv
+                                                      (real_of_num (
+                                                      s n))
+                                                 else (real_of_num 0)))
+                                           (g x)))
+                                           e) [170]
+                      proof
+                        let e be real;
+                        real_lt (real_of_num 0) e
+                        ==> (?N.
+                                 !n.
+                                     N <= n
+                                     ==> real_lt
+                                         (real_abs
+                                         (real_sub
+                                          (sum (1..s n)
+                                          (\k.
+                                               if real_le
+                                                  (real_div
+                                                   (real_of_num k)
+                                                  (real_of_num (
+                                                  s n)))
+                                                  (g x)
+                                               then real_inv
+                                                    (real_of_num (
+                                                    s n))
+                                               else (real_of_num 0)))
+                                         (g x)))
+                                         e) [171]
+                        proof
+                          assume real_lt (real_of_num 0) e [172];
+                          !N.
+                              ~(N = 0) /\
+                              real_lt (real_of_num 0)
+                              (real_inv (real_of_num N)) /\
+                              real_lt (real_inv (real_of_num N)) e
+                              ==> (!n'.
+                                       N <= n'
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub
+                                            (sum (1..s n')
+                                            (\k.
+                                                 if real_le
+                                                    (real_div
+                                                     (real_of_num k)
+                                                    (real_of_num (
+                                                    s n')))
+                                                    (g x)
+                                                 then real_inv
+                                                      (real_of_num (
+                                                      s
+                                                      n'))
+                                                 else (real_of_num 0)))
+                                           (g x)))
+                                           e) [173]
+                          proof
+                            let N be num;
+                            real_lt (real_inv (real_of_num N)) e
+                            ==> real_lt (real_of_num 0)
+                                (real_inv (real_of_num N))
+                            ==> ~(N = 0)
+                            ==> (!n'.
+                                     N <= n'
+                                     ==> real_lt
+                                         (real_abs
+                                         (real_sub
+                                          (sum (1..s n')
+                                          (\k.
+                                               if real_le
+                                                  (real_div
+                                                   (real_of_num k)
+                                                  (real_of_num (
+                                                  s n')))
+                                                  (g x)
+                                               then real_inv
+                                                    (real_of_num (
+                                                    s n'))
+                                               else (real_of_num 0)))
+                                         (g x)))
+                                         e) [174]
+                            proof
+                              assume real_lt (real_inv (real_of_num N))
+                                     e [175];
+                              assume real_lt (real_of_num 0)
+                                     (real_inv (real_of_num N)) [176];
+                              assume ~(N = 0) [177];
+                              !n.
+                                  N <= n
+                                  ==> real_lt
+                                      (real_abs
+                                      (real_sub
+                                       (sum (1..s n)
+                                       (\k.
+                                            if real_le
+                                               (real_div
+                                                (real_of_num k)
+                                               (real_of_num (s n)))
+                                               (g x)
+                                            then real_inv
+                                                 (real_of_num (
+                                                 s n))
+                                            else (real_of_num 0)))
+                                      (g x)))
+                                      e [178]
+                              proof
+                                let n be num;
+                                N <= n
+                                ==> real_lt
+                                    (real_abs
+                                    (real_sub
+                                     (sum (1..s n)
+                                     (\k.
+                                          if real_le
+                                             (real_div (real_of_num k)
+                                             (real_of_num (s n)))
+                                             (g x)
+                                          then real_inv
+                                               (real_of_num (s n))
+                                          else (real_of_num 0)))
+                                    (g x)))
+                                    e [179]
+                                proof
+                                  assume N <= n [180];
+                                  (!n x.
+                                       x IN closed_interval [a,b] /\
+                                       ~(n = 0)
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub (g x)
+                                           (sum (1..n)
+                                           (\k.
+                                                if real_le
+                                                   (real_div
+                                                    (real_of_num k)
+                                                   (real_of_num n))
+                                                   (g x)
+                                                then real_inv
+                                                     (real_of_num n)
+                                                else (real_of_num 0)))))
+                                           (real_inv (real_of_num n)))
+                                  ==> real_lt
+                                      (real_abs
+                                      (real_sub (g x)
+                                      (sum (1..s n)
+                                      (\k.
+                                           if real_le
+                                              (real_div (real_of_num k)
+                                              (real_of_num (s n)))
+                                              (g x)
+                                           then real_inv
+                                                (real_of_num (s n))
+                                           else (real_of_num 0)))))
+                                      (real_inv (real_of_num n)) [181]
+                                  proof
+                                    assume !n x.
+                                               x IN
+                                               closed_interval [a,b] /\
+                                               ~(n = 0)
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub (g x)
+                                                   (sum (1..n)
+                                                   (\k.
+                                                        if real_le
+                                                           (real_div
+                                                            (real_of_num k)
+                                                           (real_of_num n))
+                                                           (g x)
+                                                        then real_inv
+                                                             (real_of_num n)
+                                                        else (real_of_num 0)))))
+                                                   (real_inv
+                                                   (real_of_num n)) [182];
+                                    n <= s n ==> ~(s n = 0) [183]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180;
+                                    ~(s n = 0) [184]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (SPEC (parse_term "n:num"))) (MATCH_MP MONOTONE_BIGGER))),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,183;
+                                    x IN closed_interval [a,b] /\
+                                    ~(s n = 0) [185]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,184;
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (g x)
+                                    (sum (1..s n)
+                                    (\k.
+                                         if real_le
+                                            (real_div (real_of_num k)
+                                            (real_of_num (s n)))
+                                            (g x)
+                                         then real_inv
+                                              (real_of_num (s n))
+                                         else (real_of_num 0)))))
+                                    (real_inv (real_of_num (s n))) [186]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182,185;
+                                    n <= s n ==> 0 < n /\ n <= s n [187]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182;
+                                    0 < n /\ n <= s n [188]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (SPEC (parse_term "n:num"))) (MATCH_MP MONOTONE_BIGGER))),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182,187;
+                                    real_lt (real_of_num 0)
+                                    (real_of_num n) /\
+                                    real_le (real_of_num n)
+                                    (real_of_num (s n)) [189]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LE; REAL_OF_NUM_LT]),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182,188;
+                                    real_le
+                                    (real_inv (real_of_num (s n)))
+                                    (real_inv (real_of_num n)) [190]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_INV2),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182,189;
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (g x)
+                                    (sum (1..s n)
+                                    (\k.
+                                         if real_le
+                                            (real_div (real_of_num k)
+                                            (real_of_num (s n)))
+                                            (g x)
+                                         then real_inv
+                                              (real_of_num (s n))
+                                         else (real_of_num 0)))))
+                                    (real_inv (real_of_num (s n))) /\
+                                    real_le
+                                    (real_inv (real_of_num (s n)))
+                                    (real_inv (real_of_num n)) [191]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182,186,190;
+                                    ?y.
+                                        real_lt
+                                        (real_abs
+                                        (real_sub (g x)
+                                        (sum (1..s n)
+                                        (\k.
+                                             if real_le
+                                                (real_div
+                                                 (real_of_num k)
+                                                (real_of_num (s n)))
+                                                (g x)
+                                             then real_inv
+                                                  (real_of_num (
+                                                  s n))
+                                             else (real_of_num 0)))))
+                                        y /\
+                                        real_le y
+                                        (real_inv (real_of_num n)) [192]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inv(&((s:num->num) n))")),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182,191;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LTE_TRANS),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,182,192;
+                                  (!n x.
+                                       x IN closed_interval [a,b]
+                                       ==> ~(n = 0)
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub (g x)
+                                           (sum (1..n)
+                                           (\k.
+                                                if real_le
+                                                   (real_div
+                                                    (real_of_num k)
+                                                   (real_of_num n))
+                                                   (g x)
+                                                then real_inv
+                                                     (real_of_num n)
+                                                else (real_of_num 0)))))
+                                           (real_inv (real_of_num n)))
+                                  ==> real_lt
+                                      (real_abs
+                                      (real_sub (g x)
+                                      (sum (1..s n)
+                                      (\k.
+                                           if real_le
+                                              (real_div (real_of_num k)
+                                              (real_of_num (s n)))
+                                              (g x)
+                                           then real_inv
+                                                (real_of_num (s n))
+                                           else (real_of_num 0)))))
+                                      (real_inv (real_of_num n)) [193]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP]),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,181;
+                                  ((!x.
+                                        x IN
+                                        IMAGE drop
+                                        (closed_interval [a,b])
+                                        ==> real_le (real_of_num 0)
+                                            ((g o lift) x) /\
+                                            real_le ((g o lift) x)
+                                            (real_of_num 1))
+                                   ==> (!n x.
+                                            x IN
+                                            IMAGE drop
+                                            (closed_interval [a,b]) /\
+                                            ~(n = 0)
+                                            ==> real_lt
+                                                (real_abs
+                                                (real_sub
+                                                 ((g o lift) x)
+                                                (sum (1..n)
+                                                (\k.
+                                                     if real_le
+                                                        (real_div
+                                                         (real_of_num k)
+                                                        (real_of_num n))
+                                                        ((g o lift) x)
+                                                     then real_inv
+                                                          (real_of_num n)
+                                                     else (real_of_num 0)))))
+                                                (real_inv
+                                                (real_of_num n))))
+                                  ==> real_lt
+                                      (real_abs
+                                      (real_sub (g x)
+                                      (sum (1..s n)
+                                      (\k.
+                                           if real_le
+                                              (real_div (real_of_num k)
+                                              (real_of_num (s n)))
+                                              (g x)
+                                           then real_inv
+                                                (real_of_num (s n))
+                                           else (real_of_num 0)))))
+                                      (real_inv (real_of_num n)) [194]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [FORALL_IN_IMAGE; o_DEF; LIFT_DROP; IMP_CONJ; RIGHT_FORALL_IMP_THM]),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,193;
+                                  real_lt
+                                  (real_abs
+                                  (real_sub (g x)
+                                  (sum (1..s n)
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num (s n)))
+                                          (g x)
+                                       then real_inv
+                                            (real_of_num (s n))
+                                       else (real_of_num 0)))))
+                                  (real_inv (real_of_num n)) [195]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/integration.ml:15901:15:__miz3_local_773082:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"(g:real^1->real) o lift\";\n     parse_term \"IMAGE drop (interval[a,b])\"] lemma1)"),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,194;
+                                  0 < N /\ N <= n [196]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180;
+                                  real_lt (real_of_num 0)
+                                  (real_of_num N) /\
+                                  real_le (real_of_num N)
+                                  (real_of_num n) [197]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LE; REAL_OF_NUM_LT]),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,196;
+                                  real_le (real_inv (real_of_num n))
+                                  (real_inv (real_of_num N)) [198]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_INV2),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,197;
+                                  real_le (real_inv (real_of_num n))
+                                  (real_inv (real_of_num N)) /\
+                                  real_lt (real_inv (real_of_num N)) e [199]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,198;
+                                  ?y.
+                                      real_le
+                                      (real_inv (real_of_num n))
+                                      y /\
+                                      real_lt y e [200]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inv(&N)")),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,199;
+                                  real_lt (real_inv (real_of_num n)) e [201]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LET_TRANS),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,200;
+                                  real_lt
+                                  (real_abs
+                                  (real_sub (g x)
+                                  (sum (1..s n)
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num (s n)))
+                                          (g x)
+                                       then real_inv
+                                            (real_of_num (s n))
+                                       else (real_of_num 0)))))
+                                  (real_inv (real_of_num n)) /\
+                                  real_lt (real_inv (real_of_num n)) e [202]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,195,201;
+                                  ?y.
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (g x)
+                                      (sum (1..s n)
+                                      (\k.
+                                           if real_le
+                                              (real_div (real_of_num k)
+                                              (real_of_num (s n)))
+                                              (g x)
+                                           then real_inv
+                                                (real_of_num (s n))
+                                           else (real_of_num 0)))))
+                                      y /\
+                                      real_lt y e [203]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inv(&n)")),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,202;
+                                  real_lt
+                                  (real_abs
+                                  (real_sub (g x)
+                                  (sum (1..s n)
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num (s n)))
+                                          (g x)
+                                       then real_inv
+                                            (real_of_num (s n))
+                                       else (real_of_num 0)))))
+                                  e [204]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_TRANS),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,203;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ABS_SUB]),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,180,204;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,179;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "n:num")),7,6,5,4,15,17,144,143,150,149,148,169,172,177,176,175,178;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,4,15,17,144,143,150,149,148,169,172,174;
+                          !n.
+                              ~(n = 0) /\
+                              real_lt (real_of_num 0)
+                              (real_inv (real_of_num n)) /\
+                              real_lt (real_inv (real_of_num n)) e
+                              ==> (!n'.
+                                       n <= n'
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub
+                                            (sum (1..s n')
+                                            (\k.
+                                                 if real_le
+                                                    (real_div
+                                                     (real_of_num k)
+                                                    (real_of_num (
+                                                    s n')))
+                                                    (g x)
+                                                 then real_inv
+                                                      (real_of_num (
+                                                      s
+                                                      n'))
+                                                 else (real_of_num 0)))
+                                           (g x)))
+                                           e) [205]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "N:num")),7,6,5,4,15,17,144,143,150,149,148,169,172,173;
+                          (?n.
+                               ~(n = 0) /\
+                               real_lt (real_of_num 0)
+                               (real_inv (real_of_num n)) /\
+                               real_lt (real_inv (real_of_num n)) e)
+                          ==> (?N.
+                                   !n.
+                                       N <= n
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub
+                                            (sum (1..s n)
+                                            (\k.
+                                                 if real_le
+                                                    (real_div
+                                                     (real_of_num k)
+                                                    (real_of_num (
+                                                    s n)))
+                                                    (g x)
+                                                 then real_inv
+                                                      (real_of_num (
+                                                      s n))
+                                                 else (real_of_num 0)))
+                                           (g x)))
+                                           e) [206]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),7,6,5,4,15,17,144,143,150,149,148,169,172,205;
+                          real_lt (real_of_num 0) e =
+                          (?n.
+                               ~(n = 0) /\
+                               real_lt (real_of_num 0)
+                               (real_inv (real_of_num n)) /\
+                               real_lt (real_inv (real_of_num n)) e)
+                          ==> (?N.
+                                   !n.
+                                       N <= n
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub
+                                            (sum (1..s n)
+                                            (\k.
+                                                 if real_le
+                                                    (real_div
+                                                     (real_of_num k)
+                                                    (real_of_num (
+                                                    s n)))
+                                                    (g x)
+                                                 then real_inv
+                                                      (real_of_num (
+                                                      s n))
+                                                 else (real_of_num 0)))
+                                           (g x)))
+                                           e) [207]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,169,172,206;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "e:real") REAL_ARCH_INV)),7,6,5,4,15,17,144,143,150,149,148,169,172,207;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,6,5,4,15,17,144,143,150,149,148,169,171;
+                      (lift o
+                       (\n.
+                            sum (1..s n)
+                            (\k.
+                                 if real_le
+                                    (real_div (real_of_num k)
+                                    (real_of_num (s n)))
+                                    (g x)
+                                 then real_inv (real_of_num (s n))
+                                 else (real_of_num 0))) -->
+                       lift (g x))
+                      sequentially [208]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIM_SEQUENTIALLY; o_DEF; DIST_LIFT]),7,6,5,4,15,17,144,143,150,149,148,169,170;
+                      ((\n.
+                            sum (1..s n)
+                            (\k.
+                                 if real_le
+                                    (real_div (real_of_num k)
+                                    (real_of_num (s n)))
+                                    (g x)
+                                 then real_inv (real_of_num (s n))
+                                 else (real_of_num 0)) %
+                            f x) -->
+                       g x % f x)
+                      sequentially [209]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LIM_VMUL),7,6,5,4,15,17,144,143,150,149,148,169,208;
+                      ((\n.
+                            vsum (1..s n)
+                            (\k.
+                                 (if real_le
+                                     (real_div (real_of_num k)
+                                     (real_of_num (s n)))
+                                     (g x)
+                                  then real_inv (real_of_num (s n))
+                                  else (real_of_num 0)) %
+                                 f x)) -->
+                       g x % f x)
+                      sequentially [210]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VSUM_RMUL]),7,6,5,4,15,17,144,143,150,149,148,169,209;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [MESON [VECTOR_MUL_LZERO]
+     (parse_term "(if p then a % x else vec 0) = (if p then a else &0) % x")]),7,6,5,4,15,17,144,143,150,149,148,169,210;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,6,5,4,15,17,144,143,150,149,148,168;
+                  {\x.
+                       vsum (1..s n)
+                       (\k.
+                            if real_le
+                               (real_div (real_of_num k)
+                               (real_of_num (s n)))
+                               (g x)
+                            then real_inv (real_of_num (s n)) % f x
+                            else vec 0) | n IN (:num)} equiintegrable_on
+                  closed_interval [a,b] /\
+                  (!x.
+                       x IN closed_interval [a,b]
+                       ==> ((\n.
+                                 vsum (1..s n)
+                                 (\k.
+                                      if real_le
+                                         (real_div (real_of_num k)
+                                         (real_of_num (s n)))
+                                         (g x)
+                                      then real_inv (real_of_num (s n)) %
+                                           f x
+                                      else vec 0)) -->
+                            g x % f x)
+                           sequentially) [211]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,15,17,144,143,150,149,148,166,167;
+                  ((\n. integral (closed_interval [c (s n),b]) f) -->
+                   integral (closed_interval [a,b]) (\x. g x % f x))
+                  sequentially
+                  ==> (\x. g x % f x) integrable_on
+                      closed_interval [a,b]
+                  ==> (\x. g x % f x) integrable_on
+                      closed_interval [a,b] /\
+                      (?c.
+                           c IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. g x % f x) =
+                           integral (closed_interval [c,b]) f) [212]
+                  proof
+                    assume ((\n.
+                                 integral (closed_interval [c (s n),b])
+                                 f) -->
+                            integral (closed_interval [a,b])
+                            (\x. g x % f x))
+                           sequentially [213];
+                    assume ((\x. g x % f x) integrable_on
+                           closed_interval [a,b]) [214];
+                    ((!n. (c o s) n IN closed_interval [a,b])
+                     ==> ((\x. integral (closed_interval [x,b]) f) o
+                          c o
+                          s -->
+                          integral (closed_interval [d,b]) f)
+                         sequentially)
+                    ==> ((\n. integral (closed_interval [c (s n),b]) f) -->
+                         integral (closed_interval [d,b]) f)
+                        sequentially [215]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [o_DEF]),7,6,5,4,15,17,144,143,150,149,148,214,213;
+                    ((!n. (c o s) n IN closed_interval [a,b]) /\
+                     (c o s --> d) sequentially
+                     ==> ((\x. integral (closed_interval [x,b]) f) o
+                          c o
+                          s -->
+                          integral (closed_interval [d,b]) f)
+                         sequentially)
+                    ==> ((\n. integral (closed_interval [c (s n),b]) f) -->
+                         integral (closed_interval [d,b]) f)
+                        sequentially [216]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,214,213,215;
+                    (!x.
+                         (!n. x n IN closed_interval [a,b]) /\
+                         (x --> d) sequentially
+                         ==> ((\x. integral (closed_interval [x,b]) f) o
+                              x -->
+                              integral (closed_interval [d,b]) f)
+                             sequentially)
+                    ==> ((\n. integral (closed_interval [c (s n),b]) f) -->
+                         integral (closed_interval [d,b]) f)
+                        sequentially [217]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "(c:num->real^1) o (s:num->num)")))),7,6,5,4,15,17,144,143,150,149,148,214,213,216;
+                    (\x. integral (closed_interval [x,b]) f) continuous
+                    at d within closed_interval [a,b]
+                    ==> ((\n. integral (closed_interval [c (s n),b]) f) -->
+                         integral (closed_interval [d,b]) f)
+                        sequentially [218]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_WITHIN_SEQUENTIALLY]),7,6,5,4,15,17,144,143,150,149,148,214,213,217;
+                    (d IN closed_interval [a,b]
+                     ==> (\x. integral (closed_interval [x,b]) f) continuous
+                         at d within closed_interval [a,b])
+                    ==> ((\n. integral (closed_interval [c (s n),b]) f) -->
+                         integral (closed_interval [d,b]) f)
+                        sequentially [219]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,214,213,218;
+                    (!x.
+                         x IN closed_interval [a,b]
+                         ==> (\x. integral (closed_interval [x,b]) f) continuous
+                             at x within closed_interval [a,b])
+                    ==> ((\n. integral (closed_interval [c (s n),b]) f) -->
+                         integral (closed_interval [d,b]) f)
+                        sequentially [220]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "d:real^1")))),7,6,5,4,15,17,144,143,150,149,148,214,213,219;
+                    (f integrable_on closed_interval [a,b]
+                     ==> (\x. integral (closed_interval [x,b]) f) continuous_on
+                         closed_interval [a,b])
+                    ==> ((\n. integral (closed_interval [c (s n),b]) f) -->
+                         integral (closed_interval [d,b]) f)
+                        sequentially [221]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]),7,6,5,4,15,17,144,143,150,149,148,214,213,220;
+                    ((\n. integral (closed_interval [c (s n),b]) f) -->
+                     integral (closed_interval [d,b]) f)
+                    sequentially [222]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "b:real^1"] INDEFINITE_INTEGRAL_CONTINUOUS_LEFT)),7,6,5,4,15,17,144,143,150,149,148,214,213,221;
+                    ~trivial_limit sequentially /\
+                    ((\n. integral (closed_interval [c (s n),b]) f) -->
+                     integral (closed_interval [a,b]) (\x. g x % f x))
+                    sequentially /\
+                    ((\n. integral (closed_interval [c (s n),b]) f) -->
+                     integral (closed_interval [d,b]) f)
+                    sequentially [223]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [TRIVIAL_LIMIT_SEQUENTIALLY]),7,6,5,4,15,17,144,143,150,149,148,214,213,222;
+                    ?f'.
+                        ~trivial_limit sequentially /\
+                        (f' -->
+                         integral (closed_interval [a,b])
+                         (\x. g x % f x))
+                        sequentially /\
+                        (f' --> integral (closed_interval [d,b]) f)
+                        sequentially [224]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\n. integral (interval [c((s:num->num) n),b])\n                               (f:real^1->real^1)")),7,6,5,4,15,17,144,143,150,149,148,214,213,223;
+                    integral (closed_interval [a,b]) (\x. g x % f x) =
+                    integral (closed_interval [d,b]) f [225]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ISPEC (parse_term "sequentially") LIM_UNIQUE)),7,6,5,4,15,17,144,143,150,149,148,214,213,224;
+                    d IN closed_interval [a,b] /\
+                    integral (closed_interval [a,b]) (\x. g x % f x) =
+                    integral (closed_interval [d,b]) f [226]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,214,213,225;
+                    ?c.
+                        c IN closed_interval [a,b] /\
+                        integral (closed_interval [a,b])
+                        (\x. g x % f x) =
+                        integral (closed_interval [c,b]) f [227]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "d:real^1")),7,6,5,4,15,17,144,143,150,149,148,214,213,226;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,17,144,143,150,149,148,214,213,227;
+                  (\x. g x % f x) integrable_on closed_interval [a,b] /\
+                  ((\n. integral (closed_interval [c (s n),b]) f) -->
+                   integral (closed_interval [a,b]) (\x. g x % f x))
+                  sequentially
+                  ==> (\x. g x % f x) integrable_on
+                      closed_interval [a,b] /\
+                      (?c.
+                           c IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. g x % f x) =
+                           integral (closed_interval [c,b]) f) [228]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,4,15,17,144,143,150,149,148,212;
+                  ({\x.
+                        vsum (1..s n)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num (s n)))
+                                (g x)
+                             then real_inv (real_of_num (s n)) % f x
+                             else vec 0) | n IN (:num)} equiintegrable_on
+                   closed_interval [a,b] /\
+                   (!x.
+                        x IN closed_interval [a,b]
+                        ==> ((\n.
+                                  vsum (1..s n)
+                                  (\k.
+                                       if real_le
+                                          (real_div (real_of_num k)
+                                          (real_of_num (s n)))
+                                          (g x)
+                                       then real_inv
+                                            (real_of_num (s n)) %
+                                            f x
+                                       else vec 0)) -->
+                             g x % f x)
+                            sequentially)
+                   ==> (\x. g x % f x) integrable_on
+                       closed_interval [a,b] /\
+                       ((\n. integral (closed_interval [c (s n),b]) f) -->
+                        integral (closed_interval [a,b])
+                        (\x. g x % f x))
+                       sequentially)
+                  ==> (\x. g x % f x) integrable_on
+                      closed_interval [a,b] /\
+                      (?c.
+                           c IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. g x % f x) =
+                           integral (closed_interval [c,b]) f) [229]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),7,6,5,4,15,17,144,143,150,149,148,211,228;
+                  ({(\n x.
+                         vsum (1..s n)
+                         (\k.
+                              if real_le
+                                 (real_div (real_of_num k)
+                                 (real_of_num (s n)))
+                                 (g x)
+                              then real_inv (real_of_num (s n)) % f x
+                              else vec 0))
+                    n | n IN (:num)} equiintegrable_on
+                   closed_interval [a,b] /\
+                   (!x.
+                        x IN closed_interval [a,b]
+                        ==> ((\n.
+                                  (\n x.
+                                       vsum (1..s n)
+                                       (\k.
+                                            if real_le
+                                               (real_div
+                                                (real_of_num k)
+                                               (real_of_num (s n)))
+                                               (g x)
+                                            then real_inv
+                                                 (real_of_num (
+                                                 s n)) %
+                                                 f x
+                                            else vec 0))
+                                  n
+                                  x) -->
+                             (\x. g x % f x) x)
+                            sequentially)
+                   ==> (\x. g x % f x) integrable_on
+                       closed_interval [a,b] /\
+                       ((\n.
+                             integral (closed_interval [a,b])
+                             ((\n x.
+                                   vsum (1..s n)
+                                   (\k.
+                                        if real_le
+                                           (real_div (real_of_num k)
+                                           (real_of_num (s n)))
+                                           (g x)
+                                        then real_inv
+                                             (real_of_num (s n)) %
+                                             f x
+                                        else vec 0))
+                             n)) -->
+                        integral (closed_interval [a,b])
+                        (\x. g x % f x))
+                       sequentially)
+                  ==> (\x. g x % f x) integrable_on
+                      closed_interval [a,b] /\
+                      (?c.
+                           c IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. g x % f x) =
+                           integral (closed_interval [c,b]) f) [230]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),7,6,5,4,15,17,144,143,150,149,148,229;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "\\n:num x. vsum (1..(s n))\n                      (\\k. if &k / &(s n) <= g x\n                           then inv(&(s n)) % (f:real^1->real^1) x\n                           else vec 0)";
+     parse_term "\\x. g x % (f:real^1->real^1) x";
+     parse_term "a:real^1";
+     parse_term "b:real^1"] EQUIINTEGRABLE_LIMIT)),7,6,5,4,15,17,144,143,150,149,148,230;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,4,15,17,144,143,147;
+              !l r.
+                  l IN closed_interval [a,b] /\
+                  (!m n. m < n ==> r m < r n) /\
+                  (c o r --> l) sequentially
+                  ==> (\x. g x % f x) integrable_on
+                      closed_interval [a,b] /\
+                      (?c.
+                           c IN closed_interval [a,b] /\
+                           integral (closed_interval [a,b])
+                           (\x. g x % f x) =
+                           integral (closed_interval [c,b]) f) [231]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "d:real^1"; parse_term "s:num->num"]),7,6,5,4,15,17,144,143,146;
+              ((!n. c n IN closed_interval [a,b])
+               ==> (?l r.
+                        l IN closed_interval [a,b] /\
+                        (!m n. m < n ==> r m < r n) /\
+                        (c o r --> l) sequentially))
+              ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+                  (?c.
+                       c IN closed_interval [a,b] /\
+                       integral (closed_interval [a,b]) (\x. g x % f x) =
+                       integral (closed_interval [c,b]) f) [232]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),7,6,5,4,15,17,144,143,231;
+              (!f.
+                   (!(n :num). f (n :num) IN closed_interval [a,b])
+                   ==> (?l r.
+                            l IN closed_interval [a,b] /\
+                            (!m (n :num).
+                                 m < (n :num) ==> r m < r (n :num)) /\
+                            (f o r --> l) sequentially))
+              ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+                  (?c.
+                       c IN closed_interval [a,b] /\
+                       integral (closed_interval [a,b]) (\x. g x % f x) =
+                       integral (closed_interval [c,b]) f) [233]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "c:num->real^1")))),7,6,5,4,15,17,144,143,232;
+              compact (closed_interval [a,b])
+              ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+                  (?c.
+                       c IN closed_interval [a,b] /\
+                       integral (closed_interval [a,b]) (\x. g x % f x) =
+                       integral (closed_interval [c,b]) f) [234]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [compact]),7,6,5,4,15,17,144,143,233;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "compact(interval[a:real^1,b])") MP_TAC),7,6,5,4,15,17,144,143,145,234;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) STRIP_ASSUME_TAC GSYM)),7,6,5,4,15,17,142;
+          (!n.
+               ?c.
+                   c IN closed_interval [a,b] /\
+                   integral (closed_interval [c,b]) f =
+                   integral (closed_interval [a,b])
+                   (\x.
+                        vsum (1..n)
+                        (\k.
+                             if real_le
+                                (real_div (real_of_num k)
+                                (real_of_num n))
+                                (g x)
+                             then real_inv (real_of_num n) % f x
+                             else vec 0)))
+          ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+              (?c.
+                   c IN closed_interval [a,b] /\
+                   integral (closed_interval [a,b]) (\x. g x % f x) =
+                   integral (closed_interval [c,b]) f) [235]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; LEFT_IMP_EXISTS_THM; FORALL_AND_THM]),7,6,5,4,15,17,141;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!n. ?c. c IN interval[a,b] /\\\n              integral (interval[c,b]) (f:real^1->real^1) =\n              integral (interval[a,b])\n                (\\x. vsum (1..n)\n                    (\\k. if &k / &n <= g x then inv(&n) % f x else vec 0))")
+  MP_TAC),7,6,5,4,15,17,18,235;
+        (f integrable_on closed_interval [a,b] /\
+         (!x y. real_le (drop x) (drop y) ==> real_le (g x) (g y))
+         ==> {\x.
+                  vsum (1..n)
+                  (\k.
+                       if real_le
+                          (real_div (real_of_num k) (real_of_num n))
+                          (g x)
+                       then real_inv (real_of_num n) % f x
+                       else vec 0) | ~(n = 0)} equiintegrable_on
+             closed_interval [a,b])
+        ==> (\x. g x % f x) integrable_on closed_interval [a,b] /\
+            (?c.
+                 c IN closed_interval [a,b] /\
+                 integral (closed_interval [a,b]) (\x. g x % f x) =
+                 integral (closed_interval [c,b]) f) [236]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,15,16;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let lemma3 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/integration.ml:15981:15:__miz3_local_777373:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"f:real^1->real^1\";\n     parse_term \"g:real^1->real\";\n     parse_term \"a:real^1\";\n     parse_term \"b:real^1\"] lemma3)"),7,6,5,4,15,236;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?m M. IMAGE (\\x. integral (interval[x,b]) (f:real^1->real^1))\n                  (interval[a,b]) = interval[m,M]")
+  STRIP_ASSUME_TAC),7,6,5,4,13,14;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz})) in
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `(g:real^1->real) a <= g b` MP_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN
@@ -248321,185 +251313,3555 @@ let VECTOR_VARIATION_CONTINUOUS_LEFT = prove
         ==> ((\x. lift(vector_variation(interval[a,x]) f))
              continuous (at c within interval[a,c]) <=>
             f continuous (at c within interval[a,c]))`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!f:real^1->real^1 a b c.
           f has_bounded_variation_on interval[a,b] /\ c IN interval[a,b]
           ==> ((\x. lift(vector_variation(interval[a,x]) f))
                continuous (at c within interval[a,c]) <=>
               f continuous (at c within interval[a,c]))`,
-    REPEAT STRIP_TAC THEN EQ_TAC THENL
-     [REWRITE_TAC[continuous_within] THEN
-      REWRITE_TAC[DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop] THEN
-      DISCH_TAC THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `d:real` THEN STRIP_TAC THEN
-      ASM_REWRITE_TAC[] THEN X_GEN_TAC `x:real^1` THEN STRIP_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] REAL_LET_TRANS) THEN
-      REWRITE_TAC[GSYM DROP_SUB] THEN
-      MP_TAC(ISPECL [`f:real^1->real^1`; `a:real^1`; `c:real^1`; `x:real^1`]
-          VECTOR_VARIATION_COMBINE) THEN
-      ANTS_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-        REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-           HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-        REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;
-        ALL_TAC] THEN
-      DISCH_THEN(SUBST1_TAC o SYM) THEN
-      REWRITE_TAC[REAL_ARITH `abs(a - (a + b)) = abs b`] THEN
-      REWRITE_TAC[drop; GSYM NORM_REAL] THEN
-      MATCH_MP_TAC(REAL_ARITH `x <= a ==> x <= abs a`) THEN
-      ONCE_REWRITE_TAC[NORM_SUB] THEN
-      MATCH_MP_TAC VECTOR_VARIATION_GE_NORM_FUNCTION THEN CONJ_TAC THENL
-       [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          HAS_BOUNDED_VARIATION_ON_SUBSET));
-        REWRITE_TAC[SEGMENT_1] THEN COND_CASES_TAC] THEN
-      REWRITE_TAC[SUBSET_INTERVAL_1] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    DISCH_TAC THEN ASM_CASES_TAC `c limit_point_of interval[a:real^1,c]` THENL
-     [ALL_TAC;
-      ASM_SIMP_TAC[CONTINUOUS_WITHIN; LIM_TRIVIAL; TRIVIAL_LIMIT_WITHIN]] THEN
-    FIRST_ASSUM(MP_TAC o
-      GEN_REWRITE_RULE I [HAS_BOUNDED_VARIATION_DARBOUX]) THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`g:real^1->real^1`; `h:real^1->real^1`] THEN
-    STRIP_TAC THEN
-    MP_TAC(ISPECL [`h:real^1->real^1`; `a:real^1`; `b:real^1`; `c:real^1`]
-     INCREASING_LEFT_LIMIT_1) THEN
-    MP_TAC(ISPECL [`g:real^1->real^1`; `a:real^1`; `b:real^1`; `c:real^1`]
-     INCREASING_LEFT_LIMIT_1) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `gc:real^1` THEN DISCH_TAC THEN
-    X_GEN_TAC `hc:real^1` THEN DISCH_TAC THEN
-    ABBREV_TAC `k = gc - (g:real^1->real^1) c` THEN
-    SUBGOAL_THEN `hc - (h:real^1->real^1) c = k` ASSUME_TAC THENL
-     [EXPAND_TAC "k" THEN
-      ONCE_REWRITE_TAC[VECTOR_ARITH
-       `hc' - hc:real^1 = gc' - gc <=> gc' - hc' = gc - hc`] THEN
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [CONTINUOUS_WITHIN]) THEN
-      ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC(REWRITE_RULE[TAUT `a /\ b /\ c ==> d <=> a /\ b ==> c ==> d`]
-        LIM_UNIQUE) THEN
-      ASM_REWRITE_TAC[TRIVIAL_LIMIT_WITHIN] THEN
-      GEN_REWRITE_TAC (RATOR_CONV o LAND_CONV) [GSYM ETA_AX] THEN
-      ASM_SIMP_TAC[LIM_SUB];
-      ALL_TAC] THEN
-    MAP_EVERY ABBREV_TAC
-     [`g':real^1->real^1 = \x. if drop c <= drop x then g(x) + k else g(x)`;
-      `h':real^1->real^1 =
-           \x. if drop c <= drop x then h(x) + k else h(x)`] THEN
-    SUBGOAL_THEN
-     `(!x y. x IN interval[a,c] /\ y IN interval[a,c] /\ drop x <= drop y
-             ==> drop(g' x) <= drop(g' y)) /\
-      (!x y. x IN interval[a,c] /\ y IN interval[a,c] /\ drop x <= drop y
-             ==> drop(h' x) <= drop(h' y))`
-    STRIP_ASSUME_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN REWRITE_TAC[] THEN CONJ_TAC THEN
-      MAP_EVERY X_GEN_TAC [`x:real^1`; `y:real^1`] THEN
-      REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC THEN
-      (ASM_CASES_TAC `drop c <= drop x` THENL
-        [SUBGOAL_THEN `drop c <= drop y` ASSUME_TAC THENL
-          [ASM_REAL_ARITH_TAC; ASM_REWRITE_TAC[]] THEN
-         REWRITE_TAC[DROP_ADD; REAL_LE_RADD] THEN
-         FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_INTERVAL_1] THEN
-         RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN ASM_REAL_ARITH_TAC;
-         ALL_TAC] THEN
-       ASM_REWRITE_TAC[] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THENL
-        [ALL_TAC;
-         FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_INTERVAL_1] THEN
-         RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-         ASM_REAL_ARITH_TAC] THEN
-       SUBGOAL_THEN `y:real^1 = c` SUBST_ALL_TAC THENL
-        [REWRITE_TAC[GSYM DROP_EQ] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-       FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (MESON[]
-        `gc - g c = k
-         ==> b <= drop(g c + (gc - g c)) ==> b <= drop(g c + k)`)) THEN
-       REWRITE_TAC[VECTOR_ARITH `a + b - a:real^1 = b`] THEN
-       MATCH_MP_TAC(ISPEC `at c within interval[a:real^1,c]`
-          LIM_DROP_LBOUND))
-      THENL [EXISTS_TAC `g:real^1->real^1`; EXISTS_TAC `h:real^1->real^1`] THEN
-      ASM_REWRITE_TAC[TRIVIAL_LIMIT_WITHIN; EVENTUALLY_WITHIN] THEN
-      EXISTS_TAC `drop c - drop x` THEN
-      (CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-      REWRITE_TAC[DIST_REAL; GSYM drop; IN_INTERVAL_1] THEN
-      REWRITE_TAC[IN_INTERVAL_1] THEN REPEAT STRIP_TAC THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_INTERVAL_1] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `(g':real^1->real^1) continuous (at c within interval[a,c]) /\
-      (h':real^1->real^1) continuous (at c within interval[a,c])`
-    MP_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN
-      REWRITE_TAC[CONTINUOUS_WITHIN; REAL_LE_REFL] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[VECTOR_ARITH
-       `g - g':real^1 = k <=> g' + k = g`]) THEN
-      ASM_REWRITE_TAC[] THEN CONJ_TAC THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-       (REWRITE_RULE[IMP_CONJ_ALT] LIM_TRANSFORM)) THEN
-      MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN
-      REWRITE_TAC[LIM_WITHIN; DIST_REAL; GSYM drop; IN_INTERVAL_1] THEN
-      SIMP_TAC[REAL_ARITH `x <= c /\ &0 < abs(x - c) ==> ~(c <= x)`] THEN
-      REWRITE_TAC[VECTOR_SUB_REFL; DROP_VEC; REAL_SUB_REFL; REAL_ABS_NUM] THEN
-      MESON_TAC[REAL_LT_01];
-      ALL_TAC] THEN
-    REWRITE_TAC[continuous_within] THEN
-    REWRITE_TAC[DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop] THEN
-    DISCH_THEN(fun th ->
-      X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-      CONJUNCTS_THEN (MP_TAC o SPEC `e / &2`) th) THEN
-    ASM_REWRITE_TAC[REAL_HALF] THEN
-    DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC) THEN
-    DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `min d1 d2:real` THEN ASM_REWRITE_TAC[REAL_LT_MIN] THEN
-    X_GEN_TAC `d:real^1` THEN STRIP_TAC THEN
-    MP_TAC(ISPECL [`f:real^1->real^1`; `a:real^1`; `c:real^1`; `d:real^1`]
-          VECTOR_VARIATION_COMBINE) THEN
-    ANTS_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-      REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-         HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-      REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;
-      DISCH_THEN(SUBST1_TAC o SYM)] THEN
-    REWRITE_TAC[REAL_ARITH `abs(a - (a + b)) = abs b`] THEN
-    MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x < a ==> abs x < a`) THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC VECTOR_VARIATION_POS_LE THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-         HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-      REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN `f:real^1->real^1 = \x. g' x - h' x` SUBST1_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN REWRITE_TAC[FUN_EQ_THM] THEN
-      GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN VECTOR_ARITH_TAC;
-      ALL_TAC] THEN
-    MP_TAC(ISPECL
-     [`g':real^1->real^1`; `\x. --((h':real^1->real^1) x)`;
-      `interval[d:real^1,c]`] VECTOR_VARIATION_TRIANGLE) THEN
-    ANTS_TAC THENL
-     [CONJ_TAC THENL [ALL_TAC; MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_NEG] THEN
-      MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_SUBSET THEN
-      EXISTS_TAC `interval[a:real^1,c]` THEN
-      ASM_SIMP_TAC[INCREASING_BOUNDED_VARIATION; SUBSET_INTERVAL_1] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN  ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[VECTOR_SUB] THEN MATCH_MP_TAC(REAL_ARITH
-     `y < a / &2 /\ z < a / &2 ==> x <= y + z ==> x < a`) THEN
-    REWRITE_TAC[VECTOR_VARIATION_NEG] THEN CONJ_TAC THEN
-    W(MP_TAC o PART_MATCH (lhs o rand)
-      INCREASING_VECTOR_VARIATION o lhand o snd) THEN
-    (ANTS_TAC THENL
-      [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-       ASM_REWRITE_TAC[INTERVAL_EQ_EMPTY_1; IN_INTERVAL_1; REAL_NOT_LT] THEN
-       REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-       ASM_REAL_ARITH_TAC;
-       DISCH_THEN SUBST1_TAC]) THEN
-    MATCH_MP_TAC(REAL_ARITH `abs(x - y) < e ==> y - x < e`) THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]) in
+    ("@binding:Multivariate/integration.ml:19970:14:__miz3_local_974058:0", {miz|!(f :real^1->real^1) a b c.
+    (f :real^1->real^1) has_bounded_variation_on closed_interval [a,b] /\
+    c IN closed_interval [a,b]
+    ==> ((\x.
+              lift
+              (vector_variation (closed_interval [a,x])
+              (f :real^1->real^1))) continuous
+         at c within closed_interval [a,c]) =
+        ((f :real^1->real^1) continuous
+         at c within closed_interval [a,c]) [1]
+proof
+  !b a c (f :real^1->real^1).
+      c IN closed_interval [a,b]
+      ==> (f :real^1->real^1) has_bounded_variation_on
+          closed_interval [a,b]
+      ==> ((\x.
+                lift
+                (vector_variation (closed_interval [a,x])
+                (f :real^1->real^1))) continuous
+           at c within closed_interval [a,c]) =
+          ((f :real^1->real^1) continuous
+           at c within closed_interval [a,c]) [2]
+  proof
+    let b a c be real^1;
+    let f be real^1->real^1;
+    assume (c IN closed_interval [a,b]) [3];
+    assume (f has_bounded_variation_on closed_interval [a,b]) [4];
+    (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+        real_lt (real_of_num 0) d /\
+        (!x'.
+             x' IN closed_interval [a,c] /\
+             real_lt (real_abs (real_sub (drop x') (drop c))) d
+             ==> real_lt
+                 (real_abs
+                 (real_sub
+                  (vector_variation (closed_interval [a,x']) f)
+                 (vector_variation (closed_interval [a,c]) f)))
+                 e)))
+    ==> (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+            real_lt (real_of_num 0) d /\
+            (!x'.
+                 x' IN closed_interval [a,c] /\
+                 real_lt (real_abs (real_sub (drop x') (drop c))) d
+                 ==> real_lt
+                     (real_abs (real_sub (drop (f x')) (drop (f c))))
+                     e))) [5]
+    proof
+      assume !e.
+                 real_lt (real_of_num 0) e
+                 ==> (?d.
+                          real_lt (real_of_num 0) d /\
+                          (!x'.
+                               x' IN closed_interval [a,c] /\
+                               real_lt
+                               (real_abs (real_sub (drop x') (drop c)))
+                               d
+                               ==> real_lt
+                                   (real_abs
+                                   (real_sub
+                                    (vector_variation
+                                     (closed_interval [a,x'])
+                                    f)
+                                   (vector_variation
+                                    (closed_interval [a,c])
+                                   f)))
+                                   e)) [6];
+      !e.
+          real_lt (real_of_num 0) e
+          ==> (?d.
+                   real_lt (real_of_num 0) d /\
+                   (!x'.
+                        x' IN closed_interval [a,c] /\
+                        real_lt
+                        (real_abs (real_sub (drop x') (drop c)))
+                        d
+                        ==> real_lt
+                            (real_abs
+                            (real_sub (drop (f x')) (drop (f c))))
+                            e)) [7]
+      proof
+        let e be real;
+        real_lt (real_of_num 0) e
+        ==> (?d.
+                 real_lt (real_of_num 0) d /\
+                 (!x'.
+                      x' IN closed_interval [a,c] /\
+                      real_lt (real_abs (real_sub (drop x') (drop c)))
+                      d
+                      ==> real_lt
+                          (real_abs
+                          (real_sub (drop (f x')) (drop (f c))))
+                          e)) [8]
+        proof
+          assume real_lt (real_of_num 0) e [9];
+          !d.
+              real_lt (real_of_num 0) d /\
+              (!x'.
+                   x' IN closed_interval [a,c] /\
+                   real_lt (real_abs (real_sub (drop x') (drop c))) d
+                   ==> real_lt
+                       (real_abs
+                       (real_sub
+                        (vector_variation (closed_interval [a,x']) f)
+                       (vector_variation (closed_interval [a,c]) f)))
+                       e)
+              ==> real_lt (real_of_num 0) d /\
+                  (!x'.
+                       x' IN closed_interval [a,c] /\
+                       real_lt (real_abs (real_sub (drop x') (drop c)))
+                       d
+                       ==> real_lt
+                           (real_abs
+                           (real_sub (drop (f x')) (drop (f c))))
+                           e) [10]
+          proof
+            let d be real;
+            (!x'.
+                 x' IN closed_interval [a,c] /\
+                 real_lt (real_abs (real_sub (drop x') (drop c))) d
+                 ==> real_lt
+                     (real_abs
+                     (real_sub
+                      (vector_variation (closed_interval [a,x']) f)
+                     (vector_variation (closed_interval [a,c]) f)))
+                     e)
+            ==> real_lt (real_of_num 0) d
+            ==> real_lt (real_of_num 0) d /\
+                (!x'.
+                     x' IN closed_interval [a,c] /\
+                     real_lt (real_abs (real_sub (drop x') (drop c))) d
+                     ==> real_lt
+                         (real_abs
+                         (real_sub (drop (f x')) (drop (f c))))
+                         e) [11]
+            proof
+              assume !x'.
+                         x' IN closed_interval [a,c] /\
+                         real_lt
+                         (real_abs (real_sub (drop x') (drop c)))
+                         d
+                         ==> real_lt
+                             (real_abs
+                             (real_sub
+                              (vector_variation
+                               (closed_interval [a,x'])
+                              f)
+                             (vector_variation (closed_interval [a,c])
+                             f)))
+                             e [12];
+              assume real_lt (real_of_num 0) d [13];
+              !x.
+                  x IN closed_interval [a,c] /\
+                  real_lt (real_abs (real_sub (drop x) (drop c))) d
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x)) (drop (f c))))
+                      e [14]
+              proof
+                let x be real^1;
+                real_lt (real_abs (real_sub (drop x) (drop c))) d
+                ==> x IN closed_interval [a,c]
+                ==> real_lt
+                    (real_abs (real_sub (drop (f x)) (drop (f c))))
+                    e [15]
+                proof
+                  assume real_lt
+                         (real_abs (real_sub (drop x) (drop c)))
+                         d [16];
+                  assume (x IN closed_interval [a,c]) [17];
+                  (real_lt (real_abs (real_sub (drop x) (drop c))) d
+                  ==> real_le (drop a) (drop x) /\
+                      real_le (drop x) (drop c)
+                  ==> real_lt (real_of_num 0) d
+                  ==> real_lt (real_of_num 0) e
+                  ==> real_le (drop a) (drop c) /\
+                      real_le (drop c) (drop b)
+                  ==> real_le (drop a) (drop x) /\
+                      real_le (drop x) (drop c) /\
+                      f has_bounded_variation_on closed_interval [a,c]) [18]
+                  proof
+                    assume real_lt
+                           (real_abs (real_sub (drop x) (drop c)))
+                           d [19];
+                    assume real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop c) [20];
+                    assume real_lt (real_of_num 0) d [21];
+                    assume real_lt (real_of_num 0) e [22];
+                    assume real_le (drop a) (drop c) /\
+                           real_le (drop c) (drop b) [23];
+                    real_lt (drop c) (drop a) \/
+                    real_le (drop a) (drop a) /\
+                    real_le (drop a) (drop c) /\
+                    real_le (drop c) (drop b) [24]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),23,22,21,20,19;
+                    (closed_interval [a,c] SUBSET closed_interval [a,b]) [25]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),23,22,21,20,19,24;
+                    (f has_bounded_variation_on closed_interval [a,c]) [26]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,23,22,21,20,19,25;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC])),4,23,22,21,20,19,26;
+                  (real_le (drop a) (drop x) /\
+                  real_le (drop x) (drop c) /\
+                  f has_bounded_variation_on closed_interval [a,c]) [27]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,9,13,17,16,18;
+                  real_lt (real_abs (real_sub (drop x) (drop c))) d
+                  ==> real_le (drop a) (drop x) /\
+                      real_le (drop x) (drop c)
+                  ==> real_lt (real_of_num 0) d
+                  ==> real_lt (real_of_num 0) e
+                  ==> real_le (drop a) (drop c) /\
+                      real_le (drop c) (drop b)
+                  ==> real_lt (drop c) (drop x) \/
+                      real_le (drop a) (drop x) /\
+                      real_le (drop x) (drop c) /\
+                      real_le (drop c) (drop b) [28]
+                  proof
+                    assume real_lt
+                           (real_abs (real_sub (drop x) (drop c)))
+                           d [29];
+                    assume real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop c) [30];
+                    assume real_lt (real_of_num 0) d [31];
+                    assume real_lt (real_of_num 0) e [32];
+                    assume real_le (drop a) (drop c) /\
+                           real_le (drop c) (drop b) [33];
+                  qed
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),33,32,31,30,29;
+                  real_lt (drop c) (drop x) \/
+                  real_le (drop a) (drop x) /\
+                  real_le (drop x) (drop c) /\
+                  real_le (drop c) (drop b) [34]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),3,9,13,17,16,28;
+                  (closed_interval [x,c] SUBSET closed_interval [a,b]) [35]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),3,9,13,17,16,34;
+                  (f has_bounded_variation_on closed_interval [x,c]) [36]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,3,9,13,17,16,35;
+                  (real_le (drop x) (drop c)
+                  ==> closed_interval [x,c] SUBSET
+                      closed_interval [x,c]) [37]
+                  proof
+                    assume real_le (drop x) (drop c) [38];
+                    real_le (drop x) (drop c)
+                    ==> real_lt (real_abs (real_sub (drop x) (drop c)))
+                        d
+                    ==> real_le (drop a) (drop x) /\
+                        real_le (drop x) (drop c)
+                    ==> real_lt (real_of_num 0) d
+                    ==> real_lt (real_of_num 0) e
+                    ==> real_le (drop a) (drop c) /\
+                        real_le (drop c) (drop b)
+                    ==> real_lt (drop c) (drop x) \/
+                        real_le (drop x) (drop x) /\
+                        real_le (drop x) (drop c) /\
+                        real_le (drop c) (drop c) [39]
+                    proof
+                      assume real_le (drop x) (drop c) [40];
+                      assume real_lt
+                             (real_abs (real_sub (drop x) (drop c)))
+                             d [41];
+                      assume real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop c) [42];
+                      assume real_lt (real_of_num 0) d [43];
+                      assume real_lt (real_of_num 0) e [44];
+                      assume real_le (drop a) (drop c) /\
+                             real_le (drop c) (drop b) [45];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,45,44,43,42,41,40;
+                    real_lt (drop c) (drop x) \/
+                    real_le (drop x) (drop x) /\
+                    real_le (drop x) (drop c) /\
+                    real_le (drop c) (drop c) [46]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,9,13,17,16,38,39;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),4,3,9,13,17,16,38,46;
+                  (~real_le (drop x) (drop c)
+                  ==> closed_interval [c,x] SUBSET
+                      closed_interval [x,c]) [47]
+                  proof
+                    assume ~real_le (drop x) (drop c) [48];
+                    ~real_le (drop x) (drop c)
+                    ==> real_lt (real_abs (real_sub (drop x) (drop c)))
+                        d
+                    ==> real_le (drop a) (drop x) /\
+                        real_le (drop x) (drop c)
+                    ==> real_lt (real_of_num 0) d
+                    ==> real_lt (real_of_num 0) e
+                    ==> real_le (drop a) (drop c) /\
+                        real_le (drop c) (drop b)
+                    ==> real_lt (drop x) (drop c) \/
+                        real_le (drop x) (drop c) /\
+                        real_le (drop c) (drop x) /\
+                        real_le (drop x) (drop c) [49]
+                    proof
+                      assume ~real_le (drop x) (drop c) [50];
+                      assume real_lt
+                             (real_abs (real_sub (drop x) (drop c)))
+                             d [51];
+                      assume real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop c) [52];
+                      assume real_lt (real_of_num 0) d [53];
+                      assume real_lt (real_of_num 0) e [54];
+                      assume real_le (drop a) (drop c) /\
+                             real_le (drop c) (drop b) [55];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,55,54,53,52,51,50;
+                    real_lt (drop x) (drop c) \/
+                    real_le (drop x) (drop c) /\
+                    real_le (drop c) (drop x) /\
+                    real_le (drop x) (drop c) [56]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,9,13,17,16,48,49;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),4,3,9,13,17,16,48,56;
+                  ((if real_le (drop x) (drop c)
+                   then closed_interval [x,c]
+                   else closed_interval [c,x]) SUBSET
+                  closed_interval [x,c]) [57]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),4,3,9,13,17,16,37,47;
+                  (closed_segment [x,c] SUBSET closed_interval [x,c]) [58]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SEGMENT_1]),4,3,9,13,17,16,57;
+                  (f has_bounded_variation_on closed_interval [x,c] /\
+                  closed_segment [x,c] SUBSET closed_interval [x,c]) [59]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,9,13,17,16,36,58;
+                  real_le (vector_norm (vector_sub (f c) (f x)))
+                  (vector_variation (closed_interval [x,c]) f) [60]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC VECTOR_VARIATION_GE_NORM_FUNCTION),4,3,9,13,17,16,59;
+                  real_le (vector_norm (vector_sub (f x) (f c)))
+                  (vector_variation (closed_interval [x,c]) f) [61]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [NORM_SUB]),4,3,9,13,17,16,60;
+                  real_le (vector_norm (vector_sub (f x) (f c)))
+                  (real_abs
+                  (vector_variation (closed_interval [x,c]) f)) [62]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "x <= a ==> x <= abs a"))),4,3,9,13,17,16,61;
+                  real_le (real_abs (drop (vector_sub (f x) (f c))))
+                  (real_abs
+                  (vector_variation (closed_interval [x,c]) f)) [63]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [drop; GSYM NORM_REAL]),4,3,9,13,17,16,62;
+                  real_le (real_abs (drop (vector_sub (f x) (f c))))
+                  (real_abs
+                  (real_sub
+                   (vector_variation (closed_interval [a,x]) f)
+                  (real_add
+                   (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [x,c]) f)))) [64]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "abs(a - (a + b)) = abs b")]),4,3,9,13,17,16,63;
+                  real_add (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [x,c]) f) =
+                  vector_variation (closed_interval [a,c]) f
+                  ==> real_le
+                      (real_abs (drop (vector_sub (f x) (f c))))
+                      (real_abs
+                      (real_sub
+                       (vector_variation (closed_interval [a,x]) f)
+                      (vector_variation (closed_interval [a,c]) f))) [65]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,9,13,17,16,64;
+                  (real_le (drop a) (drop x) /\
+                   real_le (drop x) (drop c) /\
+                   f has_bounded_variation_on closed_interval [a,c]
+                   ==> real_add
+                       (vector_variation (closed_interval [a,x]) f)
+                       (vector_variation (closed_interval [x,c]) f) =
+                       vector_variation (closed_interval [a,c]) f)
+                  ==> real_le
+                      (real_abs (drop (vector_sub (f x) (f c))))
+                      (real_abs
+                      (real_sub
+                       (vector_variation (closed_interval [a,x]) f)
+                      (vector_variation (closed_interval [a,c]) f))) [66]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,3,9,13,17,16,27,65;
+                  real_le (real_abs (drop (vector_sub (f x) (f c))))
+                  (real_abs
+                  (real_sub
+                   (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [a,c]) f))) [67] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "c:real^1";
+     parse_term "x:real^1"] VECTOR_VARIATION_COMBINE)),4,3,9,13,17,16,66;
+                  real_le
+                  (real_abs (real_sub (drop (f x)) (drop (f c))))
+                  (real_abs
+                  (real_sub
+                   (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [a,c]) f))) [68]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM DROP_SUB]),4,3,9,13,17,16,67;
+                  real_lt
+                  (real_abs
+                  (real_sub
+                   (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [a,c]) f)))
+                  e
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x)) (drop (f c))))
+                      e [69]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] REAL_LET_TRANS)),4,3,9,13,17,16,68;
+                  (x IN closed_interval [a,c] /\
+                   real_lt (real_abs (real_sub (drop x) (drop c))) d
+                   ==> real_lt
+                       (real_abs
+                       (real_sub
+                        (vector_variation (closed_interval [a,x]) f)
+                       (vector_variation (closed_interval [a,c]) f)))
+                       e)
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x)) (drop (f c))))
+                      e [70]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,9,13,17,16,69;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:real^1")))),4,3,9,13,12,17,16,70;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,9,13,12,15;
+              !x'.
+                  x' IN closed_interval [a,c] /\
+                  real_lt (real_abs (real_sub (drop x') (drop c))) d
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x')) (drop (f c))))
+                      e [71]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x:real^1")),4,3,9,13,12,14;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,9,13,12,71;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),4,3,9,11;
+          (?d.
+               real_lt (real_of_num 0) d /\
+               (!x'.
+                    x' IN closed_interval [a,c] /\
+                    real_lt (real_abs (real_sub (drop x') (drop c))) d
+                    ==> real_lt
+                        (real_abs
+                        (real_sub
+                         (vector_variation (closed_interval [a,x']) f)
+                        (vector_variation (closed_interval [a,c]) f)))
+                        e))
+          ==> (?d.
+                   real_lt (real_of_num 0) d /\
+                   (!x'.
+                        x' IN closed_interval [a,c] /\
+                        real_lt
+                        (real_abs (real_sub (drop x') (drop c)))
+                        d
+                        ==> real_lt
+                            (real_abs
+                            (real_sub (drop (f x')) (drop (f c))))
+                            e)) [72]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,3,9,10;
+          (real_lt (real_of_num 0) e
+           ==> (?d.
+                    real_lt (real_of_num 0) d /\
+                    (!x'.
+                         x' IN closed_interval [a,c] /\
+                         real_lt
+                         (real_abs (real_sub (drop x') (drop c)))
+                         d
+                         ==> real_lt
+                             (real_abs
+                             (real_sub
+                              (vector_variation
+                               (closed_interval [a,x'])
+                              f)
+                             (vector_variation (closed_interval [a,c])
+                             f)))
+                             e)))
+          ==> (?d.
+                   real_lt (real_of_num 0) d /\
+                   (!x'.
+                        x' IN closed_interval [a,c] /\
+                        real_lt
+                        (real_abs (real_sub (drop x') (drop c)))
+                        d
+                        ==> real_lt
+                            (real_abs
+                            (real_sub (drop (f x')) (drop (f c))))
+                            e)) [73]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,9,72;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "e:real")))),4,3,6,9,73;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),4,3,6,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "e:real")),4,3,6,7;
+    (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+        real_lt (real_of_num 0) d /\
+        (!x'.
+             x' IN closed_interval [a,c] /\ real_lt (distance (x',c)) d
+             ==> real_lt
+                 (distance
+                 (lift (vector_variation (closed_interval [a,x']) f),
+                  lift (vector_variation (closed_interval [a,c]) f)))
+                 e)))
+    ==> (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+            real_lt (real_of_num 0) d /\
+            (!x'.
+                 x' IN closed_interval [a,c] /\
+                 real_lt (distance (x',c)) d
+                 ==> real_lt (distance (f x',f c)) e))) [74]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop]),4,3,5;
+    ((\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+    at c within closed_interval [a,c]
+    ==> f continuous at c within closed_interval [a,c]) [75]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [continuous_within]),4,3,74;
+    (f continuous at c within closed_interval [a,c]
+    ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+    at c within closed_interval [a,c]) [76]
+    proof
+      assume (f continuous at c within closed_interval [a,c]) [77];
+      (c limit_point_of closed_interval [a,c]
+      ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+          at c within closed_interval [a,c]) [78]
+      proof
+        assume (c limit_point_of closed_interval [a,c]) [79];
+        (!g h.
+            (!x y.
+                 x IN closed_interval [a,b] /\
+                 y IN closed_interval [a,b] /\
+                 real_le (drop x) (drop y)
+                 ==> real_le (drop (g x)) (drop (g y))) /\
+            (!x y.
+                 x IN closed_interval [a,b] /\
+                 y IN closed_interval [a,b] /\
+                 real_le (drop x) (drop y)
+                 ==> real_le (drop (h x)) (drop (h y))) /\
+            (!x. f x = vector_sub (g x) (h x))
+            ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+                at c within closed_interval [a,c]) [80]
+        proof
+          let g h be real^1->real^1;
+          ((!x. f x = vector_sub (g x) (h x))
+          ==> (!x y.
+                   x IN closed_interval [a,b] /\
+                   y IN closed_interval [a,b] /\
+                   real_le (drop x) (drop y)
+                   ==> real_le (drop (h x)) (drop (h y)))
+          ==> (!x y.
+                   x IN closed_interval [a,b] /\
+                   y IN closed_interval [a,b] /\
+                   real_le (drop x) (drop y)
+                   ==> real_le (drop (g x)) (drop (g y)))
+          ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+              at c within closed_interval [a,c]) [81]
+          proof
+            assume !x. f x = vector_sub (g x) (h x) [82];
+            assume !x y.
+                       x IN closed_interval [a,b] /\
+                       y IN closed_interval [a,b] /\
+                       real_le (drop x) (drop y)
+                       ==> real_le (drop (h x)) (drop (h y)) [83];
+            assume !x y.
+                       x IN closed_interval [a,b] /\
+                       y IN closed_interval [a,b] /\
+                       real_le (drop x) (drop y)
+                       ==> real_le (drop (g x)) (drop (g y)) [84];
+            !gc.
+                (g --> gc) (at c within closed_interval [a,c])
+                ==> (!l.
+                         (h --> l) (at c within closed_interval [a,c])
+                         ==> (\x.
+                                  lift
+                                  (vector_variation
+                                   (closed_interval [a,x])
+                                  f)) continuous
+                             at c within closed_interval [a,c]) [85]
+            proof
+              let gc be real^1;
+              (g --> gc) (at c within closed_interval [a,c])
+              ==> (!l.
+                       (h --> l) (at c within closed_interval [a,c])
+                       ==> (\x.
+                                lift
+                                (vector_variation
+                                 (closed_interval [a,x])
+                                f)) continuous
+                           at c within closed_interval [a,c]) [86]
+              proof
+                assume (g --> gc) (at c within closed_interval [a,c]) [87];
+                (!hc.
+                    (h --> hc) (at c within closed_interval [a,c])
+                    ==> (\x.
+                             lift
+                             (vector_variation (closed_interval [a,x])
+                             f)) continuous
+                        at c within closed_interval [a,c]) [88]
+                proof
+                  let hc be real^1;
+                  ((h --> hc) (at c within closed_interval [a,c])
+                  ==> (\x.
+                           lift
+                           (vector_variation (closed_interval [a,x]) f)) continuous
+                      at c within closed_interval [a,c]) [89]
+                  proof
+                    assume (h --> hc)
+                           (at c within closed_interval [a,c]) [90];
+                    (!k.
+                        vector_sub gc (g c) = k
+                        ==> (\x.
+                                 lift
+                                 (vector_variation
+                                  (closed_interval [a,x])
+                                 f)) continuous
+                            at c within closed_interval [a,c]) [91]
+                    proof
+                      let k be real^1;
+                      assume vector_sub gc (g c) = k [92];
+                      ((\x. f x) --> vector_sub gc hc)
+                      (at c within closed_interval [a,c]) [93]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LIM_SUB]),4,3,79,84,83,82,87,90,92;
+                      (f --> vector_sub gc hc)
+                      (at c within closed_interval [a,c]) [94]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RATOR_CONV LAND_CONV) [GSYM ETA_AX]),4,3,79,84,83,82,87,90,92,93;
+                      ~trivial_limit
+                       (at c within closed_interval [a,c]) /\
+                      (f --> vector_sub gc hc)
+                      (at c within closed_interval [a,c]) [95]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [TRIVIAL_LIMIT_WITHIN]),4,3,79,84,83,82,87,90,92,94;
+                      (f --> vector_sub (g c) (h c))
+                      (at c within closed_interval [a,c])
+                      ==> vector_sub gc hc = vector_sub (g c) (h c) [96] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REWRITE_RULE
+     [TAUT (parse_term "a /\\ b /\\ c ==> d <=> a /\\ b ==> c ==> d")]
+     LIM_UNIQUE)),4,3,79,84,83,82,87,90,92,95;
+                      (f --> f c) (at c within closed_interval [a,c])
+                      ==> vector_sub gc hc = vector_sub (g c) (h c) [97]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,79,84,83,82,87,90,92,96;
+                      vector_sub gc hc = vector_sub (g c) (h c) [98]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [CONTINUOUS_WITHIN]))),4,3,77,79,84,83,82,87,90,92,97;
+                      vector_sub hc (h c) = vector_sub gc (g c) [99]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [VECTOR_ARITH
+     (parse_term "hc' - hc:real^1 = gc' - gc <=> gc' - hc' = gc - hc")]),4,3,77,79,84,83,82,87,90,92,98;
+                      vector_sub hc (h c) = k [100]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "k"),4,3,77,79,84,83,82,87,90,92,99;
+                      (vector_sub hc (h c) = k
+                      ==> (\x.
+                               lift
+                               (vector_variation
+                                (closed_interval [a,x])
+                               f)) continuous
+                          at c within closed_interval [a,c]) [101]
+                      proof
+                        assume vector_sub hc (h c) = k [102];
+                        (!h' g'.
+                            (\x.
+                                 if real_le (drop c) (drop x)
+                                 then vector_add (h x) k
+                                 else h x) =
+                            h'
+                            ==> (\x.
+                                     if real_le (drop c) (drop x)
+                                     then vector_add (g x) k
+                                     else g x) =
+                                g'
+                            ==> (\x.
+                                     lift
+                                     (vector_variation
+                                      (closed_interval [a,x])
+                                     f)) continuous
+                                at c within closed_interval [a,c]) [103]
+                        proof
+                          let h' g' be real^1->real^1;
+                          assume (\x.
+                                      if real_le (drop c) (drop x)
+                                      then vector_add (h x) k
+                                      else h x) =
+                                 h' [104];
+                          assume (\x.
+                                      if real_le (drop c) (drop x)
+                                      then vector_add (g x) k
+                                      else g x) =
+                                 g' [105];
+                          !x y.
+                              x IN closed_interval [a,c] /\
+                              y IN closed_interval [a,c] /\
+                              real_le (drop x) (drop y)
+                              ==> real_le
+                                  (drop
+                                  (if real_le (drop c) (drop x)
+                                   then vector_add (g x) k
+                                   else g x))
+                                  (drop
+                                  (if real_le (drop c) (drop y)
+                                   then vector_add (g y) k
+                                   else g y)) [106]
+                          proof
+                            let x y be real^1;
+                            real_le (drop x) (drop y)
+                            ==> real_le (drop y) (drop c)
+                            ==> real_le (drop a) (drop y)
+                            ==> real_le (drop x) (drop c)
+                            ==> real_le (drop a) (drop x)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop c) (drop x)
+                                 then vector_add (g x) k
+                                 else g x))
+                                (drop
+                                (if real_le (drop c) (drop y)
+                                 then vector_add (g y) k
+                                 else g y)) [107]
+                            proof
+                              assume real_le (drop x) (drop y) [108];
+                              assume real_le (drop y) (drop c) [109];
+                              assume real_le (drop a) (drop y) [110];
+                              assume real_le (drop x) (drop c) [111];
+                              assume real_le (drop a) (drop x) [112];
+                              real_le (drop c) (drop c)
+                              ==> ~real_le (drop c) (drop x)
+                              ==> real_le (drop x) (drop c)
+                              ==> real_le (drop c) (drop c)
+                              ==> real_le (drop a) (drop c)
+                              ==> (?f.
+                                       (f --> gc)
+                                       (at c within
+                                        closed_interval [a,c]) /\
+                                       ~trivial_limit
+                                        (at c within
+                                         closed_interval [a,c]) /\
+                                       eventually
+                                       (\x'.
+                                            real_le (drop (g x))
+                                            (drop (f x')))
+                                       (at c within
+                                        closed_interval [a,c])) [113]
+                              proof
+                                assume real_le (drop c) (drop c) [114];
+                                assume ~real_le (drop c) (drop x) [115];
+                                assume real_le (drop x) (drop c) [116];
+                                assume real_le (drop c) (drop c) [117];
+                                assume real_le (drop a) (drop c) [118];
+                                !x'.
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x') (drop c)))
+                                    (real_sub (drop c) (drop x))
+                                    ==> real_lt (real_of_num 0)
+                                        (real_abs
+                                        (real_sub (drop x') (drop c)))
+                                    ==> real_le (drop x') (drop c)
+                                    ==> real_le (drop a) (drop x')
+                                    ==> real_le (drop (g x))
+                                        (drop (g x')) [119]
+                                proof
+                                  let x' be real^1;
+                                  assume real_lt
+                                         (real_abs
+                                         (real_sub (drop x') (drop c)))
+                                         (real_sub (drop c) (drop x)) [120];
+                                  assume real_lt (real_of_num 0)
+                                         (real_abs
+                                         (real_sub (drop x') (drop c))) [121];
+                                  assume real_le (drop x') (drop c) [122];
+                                  assume real_le (drop a) (drop x') [123];
+                                  real_lt
+                                  (real_abs
+                                  (real_sub (drop x') (drop c)))
+                                  (real_sub (drop c) (drop x))
+                                  ==> real_lt (real_of_num 0)
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                  ==> real_le (drop x') (drop c)
+                                  ==> real_le (drop a) (drop x')
+                                  ==> real_le (drop c) (drop c)
+                                  ==> ~real_le (drop c) (drop x)
+                                  ==> real_le (drop x) (drop c)
+                                  ==> real_le (drop c) (drop c)
+                                  ==> real_le (drop a) (drop c)
+                                  ==> real_le (drop x) (drop c)
+                                  ==> real_le (drop a) (drop x)
+                                  ==> (\x.
+                                           if real_le (drop c) (drop x)
+                                           then vector_add (h x) k
+                                           else h x) =
+                                      h'
+                                  ==> (\x.
+                                           if real_le (drop c) (drop x)
+                                           then vector_add (g x) k
+                                           else g x) =
+                                      g'
+                                  ==> vector_sub hc (h c) = k
+                                  ==> (h --> hc)
+                                      (at c within
+                                       closed_interval [a,c])
+                                  ==> (g --> gc)
+                                      (at c within
+                                       closed_interval [a,c])
+                                  ==> (!x.
+                                           f x = vector_sub (g x) (h x))
+                                  ==> (!x y.
+                                           (real_le (drop a) (drop x) /\
+                                            real_le (drop x) (drop b)) /\
+                                           (real_le (drop a) (drop y) /\
+                                            real_le (drop y) (drop b)) /\
+                                           real_le (drop x) (drop y)
+                                           ==> real_le (drop (h x))
+                                               (drop (h y)))
+                                  ==> c limit_point_of
+                                      closed_interval [a,c]
+                                  ==> f continuous
+                                      at c within closed_interval [a,c]
+                                  ==> real_le (drop a) (drop c) /\
+                                      real_le (drop c) (drop b)
+                                  ==> (real_le (drop a) (drop x) /\
+                                       real_le (drop x) (drop b)) /\
+                                      (real_le (drop a) (drop x') /\
+                                       real_le (drop x') (drop b)) /\
+                                      real_le (drop x) (drop x') [124]
+                                  proof
+                                    assume real_lt
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c)))
+                                           (real_sub (drop c) (drop x)) [125];
+                                    assume real_lt (real_of_num 0)
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c))) [126];
+                                    assume real_le (drop x') (drop c) [127];
+                                    assume real_le (drop a) (drop x') [128];
+                                    assume real_le (drop c) (drop c) [129];
+                                    assume ~real_le (drop c) (drop x) [130];
+                                    assume real_le (drop x) (drop c) [131];
+                                    assume real_le (drop c) (drop c) [132];
+                                    assume real_le (drop a) (drop c) [133];
+                                    assume real_le (drop x) (drop c) [134];
+                                    assume real_le (drop a) (drop x) [135];
+                                    assume (\x.
+                                                if real_le (drop c)
+                                                   (drop x)
+                                                then vector_add (h x) k
+                                                else h x) =
+                                           h' [136];
+                                    assume (\x.
+                                                if real_le (drop c)
+                                                   (drop x)
+                                                then vector_add (g x) k
+                                                else g x) =
+                                           g' [137];
+                                    assume vector_sub hc (h c) = k [138];
+                                    assume (h --> hc)
+                                           (at c within
+                                            closed_interval [a,c]) [139];
+                                    assume (g --> gc)
+                                           (at c within
+                                            closed_interval [a,c]) [140];
+                                    assume !x.
+                                               f x =
+                                               vector_sub (g x) (h x) [141];
+                                    assume !x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)) [142];
+                                    assume (c limit_point_of
+                                           closed_interval [a,c]) [143];
+                                    assume (f continuous
+                                           at c within
+                                           closed_interval [a,c]) [144];
+                                    assume real_le (drop a) (drop c) /\
+                                           real_le (drop c) (drop b) [145];
+                                  qed
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,145,144,143,142,141,140,139,138,137,136,135,134,133,132,134,130,132,128,127,126,125;
+                                  (real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop b)) /\
+                                  (real_le (drop a) (drop x') /\
+                                   real_le (drop x') (drop b)) /\
+                                  real_le (drop x) (drop x') [146]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,77,79,83,82,87,90,102,105,104,112,116,118,117,116,115,117,123,122,121,120,124;
+                                  x IN closed_interval [a,b] /\
+                                  x' IN closed_interval [a,b] /\
+                                  real_le (drop x) (drop x') [147]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,77,79,83,82,87,90,102,105,104,112,116,118,117,116,115,117,123,122,121,120,146;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,77,79,84,83,82,87,90,102,105,104,112,116,118,117,116,115,117,123,122,121,120,147;
+                                !x'.
+                                    (real_le (drop a) (drop x') /\
+                                     real_le (drop x') (drop c)) /\
+                                    real_lt (real_of_num 0)
+                                    (real_abs
+                                    (real_sub (drop x') (drop c))) /\
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x') (drop c)))
+                                    (real_sub (drop c) (drop x))
+                                    ==> real_le (drop (g x))
+                                        (drop (g x')) [148]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,77,79,84,83,82,87,90,102,105,104,112,116,118,117,116,115,117,119;
+                                !x'.
+                                    x' IN closed_interval [a,c] /\
+                                    real_lt (real_of_num 0)
+                                    (distance (x',c)) /\
+                                    real_lt (distance (x',c))
+                                    (real_sub (drop c) (drop x))
+                                    ==> real_le (drop (g x))
+                                        (drop (g x')) [149]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,77,79,84,83,82,87,90,102,105,104,112,116,118,117,116,115,117,148;
+                                real_lt (real_of_num 0)
+                                (real_sub (drop c) (drop x)) /\
+                                (!x'.
+                                     x' IN closed_interval [a,c] /\
+                                     real_lt (real_of_num 0)
+                                     (distance (x',c)) /\
+                                     real_lt (distance (x',c))
+                                     (real_sub (drop c) (drop x))
+                                     ==> real_le (drop (g x))
+                                         (drop (g x'))) [150]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC]),4,3,77,79,84,83,82,87,90,102,105,104,112,116,118,117,116,115,117,149;
+                                ?d.
+                                    real_lt (real_of_num 0) d /\
+                                    (!x'.
+                                         x' IN closed_interval [a,c] /\
+                                         real_lt (real_of_num 0)
+                                         (distance (x',c)) /\
+                                         real_lt (distance (x',c)) d
+                                         ==> real_le (drop (g x))
+                                             (drop (g x'))) [151]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "drop c - drop x")),4,3,77,79,84,83,82,87,90,102,105,104,112,116,118,117,116,115,117,150;
+                                (g --> gc)
+                                (at c within closed_interval [a,c]) /\
+                                ~trivial_limit
+                                 (at c within closed_interval [a,c]) /\
+                                eventually
+                                (\x'.
+                                     real_le (drop (g x)) (drop (g x')))
+                                (at c within closed_interval [a,c]) [152]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [TRIVIAL_LIMIT_WITHIN; EVENTUALLY_WITHIN]),4,3,77,79,84,83,82,87,90,102,105,104,112,116,118,117,116,115,117,151;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "g:real^1->real^1")),4,3,77,79,84,83,82,87,90,102,105,104,112,116,118,117,116,115,117,152;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (then_
+  (then_
+     (then_
+        (thenl_
+           (then_
+              (thenl_
+                 (then_
+                    (then_
+                       (then_
+                          (thenl_
+                             (ASM_CASES_TAC (parse_term "drop c <= drop x"))
+                             [then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (thenl_
+                                               (SUBGOAL_THEN
+                                                  (parse_term
+                                                     "drop c <= drop y")
+                                                  ASSUME_TAC)
+                                               [ASM_REAL_ARITH_TAC;
+                                               ASM_REWRITE_TAC []])
+                                            (REWRITE_TAC
+                                               [DROP_ADD; REAL_LE_RADD]))
+                                         (FIRST_X_ASSUM MATCH_MP_TAC))
+                                      (REWRITE_TAC [IN_INTERVAL_1]))
+                                   (RULE_ASSUM_TAC
+                                      (REWRITE_RULE [IN_INTERVAL_1])))
+                                ASM_REAL_ARITH_TAC;
+                             ALL_TAC]) (ASM_REWRITE_TAC [])) COND_CASES_TAC)
+                    (ASM_REWRITE_TAC []))
+                 [ALL_TAC;
+                 then_
+                   (then_
+                      (then_ (FIRST_X_ASSUM MATCH_MP_TAC)
+                         (REWRITE_TAC [IN_INTERVAL_1]))
+                      (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])))
+                   ASM_REAL_ARITH_TAC])
+              (SUBGOAL_THEN (parse_term "y:real^1 = c") SUBST_ALL_TAC))
+           [then_ (REWRITE_TAC [GSYM DROP_EQ]) ASM_REAL_ARITH_TAC; ALL_TAC])
+        (FIRST_X_ASSUM
+           ((o) MATCH_MP_TAC
+              (MATCH_MP
+                 (MESON []
+                    (parse_term
+                       "gc - g c = k\n         ==> b <= drop(g c + (gc - g c)) ==> b <= drop(g c + k)"))))))
+     (REWRITE_TAC [VECTOR_ARITH (parse_term "a + b - a:real^1 = b")]))
+  (MATCH_MP_TAC
+     (ISPEC (parse_term "at c within interval[a:real^1,c]") LIM_DROP_LBOUND))),4,3,77,79,84,83,82,87,90,92,102,105,104,112,111,110,109,108,113;
+                            (real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop c)) /\
+                            (real_le (drop a) (drop y) /\
+                             real_le (drop y) (drop c)) /\
+                            real_le (drop x) (drop y)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop c) (drop x)
+                                 then vector_add (g x) k
+                                 else g x))
+                                (drop
+                                (if real_le (drop c) (drop y)
+                                 then vector_add (g y) k
+                                 else g y)) [153]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,107;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,77,79,84,83,82,87,90,92,102,105,104,153;
+                          !x y.
+                              x IN closed_interval [a,c] /\
+                              y IN closed_interval [a,c] /\
+                              real_le (drop x) (drop y)
+                              ==> real_le
+                                  (drop
+                                  (if real_le (drop c) (drop x)
+                                   then vector_add (h x) k
+                                   else h x))
+                                  (drop
+                                  (if real_le (drop c) (drop y)
+                                   then vector_add (h y) k
+                                   else h y)) [154]
+                          proof
+                            let x y be real^1;
+                            real_le (drop x) (drop y)
+                            ==> real_le (drop y) (drop c)
+                            ==> real_le (drop a) (drop y)
+                            ==> real_le (drop x) (drop c)
+                            ==> real_le (drop a) (drop x)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop c) (drop x)
+                                 then vector_add (h x) k
+                                 else h x))
+                                (drop
+                                (if real_le (drop c) (drop y)
+                                 then vector_add (h y) k
+                                 else h y)) [155]
+                            proof
+                              assume real_le (drop x) (drop y) [156];
+                              assume real_le (drop y) (drop c) [157];
+                              assume real_le (drop a) (drop y) [158];
+                              assume real_le (drop x) (drop c) [159];
+                              assume real_le (drop a) (drop x) [160];
+                              real_le (drop c) (drop c)
+                              ==> ~real_le (drop c) (drop x)
+                              ==> real_le (drop x) (drop c)
+                              ==> real_le (drop c) (drop c)
+                              ==> real_le (drop a) (drop c)
+                              ==> (?f.
+                                       (f --> hc)
+                                       (at c within
+                                        closed_interval [a,c]) /\
+                                       ~trivial_limit
+                                        (at c within
+                                         closed_interval [a,c]) /\
+                                       eventually
+                                       (\x'.
+                                            real_le (drop (h x))
+                                            (drop (f x')))
+                                       (at c within
+                                        closed_interval [a,c])) [161]
+                              proof
+                                assume real_le (drop c) (drop c) [162];
+                                assume ~real_le (drop c) (drop x) [163];
+                                assume real_le (drop x) (drop c) [164];
+                                assume real_le (drop c) (drop c) [165];
+                                assume real_le (drop a) (drop c) [166];
+                                !x'.
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x') (drop c)))
+                                    (real_sub (drop c) (drop x))
+                                    ==> real_lt (real_of_num 0)
+                                        (real_abs
+                                        (real_sub (drop x') (drop c)))
+                                    ==> real_le (drop x') (drop c)
+                                    ==> real_le (drop a) (drop x')
+                                    ==> real_le (drop (h x))
+                                        (drop (h x')) [167]
+                                proof
+                                  let x' be real^1;
+                                  assume real_lt
+                                         (real_abs
+                                         (real_sub (drop x') (drop c)))
+                                         (real_sub (drop c) (drop x)) [168];
+                                  assume real_lt (real_of_num 0)
+                                         (real_abs
+                                         (real_sub (drop x') (drop c))) [169];
+                                  assume real_le (drop x') (drop c) [170];
+                                  assume real_le (drop a) (drop x') [171];
+                                  real_lt
+                                  (real_abs
+                                  (real_sub (drop x') (drop c)))
+                                  (real_sub (drop c) (drop x))
+                                  ==> real_lt (real_of_num 0)
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                  ==> real_le (drop x') (drop c)
+                                  ==> real_le (drop a) (drop x')
+                                  ==> real_le (drop c) (drop c)
+                                  ==> ~real_le (drop c) (drop x)
+                                  ==> real_le (drop x) (drop c)
+                                  ==> real_le (drop c) (drop c)
+                                  ==> real_le (drop a) (drop c)
+                                  ==> real_le (drop x) (drop c)
+                                  ==> real_le (drop a) (drop x)
+                                  ==> (\x.
+                                           if real_le (drop c) (drop x)
+                                           then vector_add (h x) k
+                                           else h x) =
+                                      h'
+                                  ==> (\x.
+                                           if real_le (drop c) (drop x)
+                                           then vector_add (g x) k
+                                           else g x) =
+                                      g'
+                                  ==> vector_sub gc (g c) = k
+                                  ==> (h --> hc)
+                                      (at c within
+                                       closed_interval [a,c])
+                                  ==> (g --> gc)
+                                      (at c within
+                                       closed_interval [a,c])
+                                  ==> (!x.
+                                           f x = vector_sub (g x) (h x))
+                                  ==> (!x y.
+                                           (real_le (drop a) (drop x) /\
+                                            real_le (drop x) (drop b)) /\
+                                           (real_le (drop a) (drop y) /\
+                                            real_le (drop y) (drop b)) /\
+                                           real_le (drop x) (drop y)
+                                           ==> real_le (drop (g x))
+                                               (drop (g y)))
+                                  ==> c limit_point_of
+                                      closed_interval [a,c]
+                                  ==> f continuous
+                                      at c within closed_interval [a,c]
+                                  ==> real_le (drop a) (drop c) /\
+                                      real_le (drop c) (drop b)
+                                  ==> (real_le (drop a) (drop x) /\
+                                       real_le (drop x) (drop b)) /\
+                                      (real_le (drop a) (drop x') /\
+                                       real_le (drop x') (drop b)) /\
+                                      real_le (drop x) (drop x') [172]
+                                  proof
+                                    assume real_lt
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c)))
+                                           (real_sub (drop c) (drop x)) [173];
+                                    assume real_lt (real_of_num 0)
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c))) [174];
+                                    assume real_le (drop x') (drop c) [175];
+                                    assume real_le (drop a) (drop x') [176];
+                                    assume real_le (drop c) (drop c) [177];
+                                    assume ~real_le (drop c) (drop x) [178];
+                                    assume real_le (drop x) (drop c) [179];
+                                    assume real_le (drop c) (drop c) [180];
+                                    assume real_le (drop a) (drop c) [181];
+                                    assume real_le (drop x) (drop c) [182];
+                                    assume real_le (drop a) (drop x) [183];
+                                    assume (\x.
+                                                if real_le (drop c)
+                                                   (drop x)
+                                                then vector_add (h x) k
+                                                else h x) =
+                                           h' [184];
+                                    assume (\x.
+                                                if real_le (drop c)
+                                                   (drop x)
+                                                then vector_add (g x) k
+                                                else g x) =
+                                           g' [185];
+                                    assume vector_sub gc (g c) = k [186];
+                                    assume (h --> hc)
+                                           (at c within
+                                            closed_interval [a,c]) [187];
+                                    assume (g --> gc)
+                                           (at c within
+                                            closed_interval [a,c]) [188];
+                                    assume !x.
+                                               f x =
+                                               vector_sub (g x) (h x) [189];
+                                    assume !x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)) [190];
+                                    assume (c limit_point_of
+                                           closed_interval [a,c]) [191];
+                                    assume (f continuous
+                                           at c within
+                                           closed_interval [a,c]) [192];
+                                    assume real_le (drop a) (drop c) /\
+                                           real_le (drop c) (drop b) [193];
+                                  qed
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,193,192,191,190,189,188,187,186,185,184,183,182,181,180,182,178,180,176,175,174,173;
+                                  (real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop b)) /\
+                                  (real_le (drop a) (drop x') /\
+                                   real_le (drop x') (drop b)) /\
+                                  real_le (drop x) (drop x') [194]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,77,79,84,82,87,90,92,105,104,160,164,166,165,164,163,165,171,170,169,168,172;
+                                  x IN closed_interval [a,b] /\
+                                  x' IN closed_interval [a,b] /\
+                                  real_le (drop x) (drop x') [195]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,77,79,84,82,87,90,92,105,104,160,164,166,165,164,163,165,171,170,169,168,194;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,77,79,84,83,82,87,90,92,105,104,160,164,166,165,164,163,165,171,170,169,168,195;
+                                !x'.
+                                    (real_le (drop a) (drop x') /\
+                                     real_le (drop x') (drop c)) /\
+                                    real_lt (real_of_num 0)
+                                    (real_abs
+                                    (real_sub (drop x') (drop c))) /\
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x') (drop c)))
+                                    (real_sub (drop c) (drop x))
+                                    ==> real_le (drop (h x))
+                                        (drop (h x')) [196]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,77,79,84,83,82,87,90,92,105,104,160,164,166,165,164,163,165,167;
+                                !x'.
+                                    x' IN closed_interval [a,c] /\
+                                    real_lt (real_of_num 0)
+                                    (distance (x',c)) /\
+                                    real_lt (distance (x',c))
+                                    (real_sub (drop c) (drop x))
+                                    ==> real_le (drop (h x))
+                                        (drop (h x')) [197]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,77,79,84,83,82,87,90,92,105,104,160,164,166,165,164,163,165,196;
+                                real_lt (real_of_num 0)
+                                (real_sub (drop c) (drop x)) /\
+                                (!x'.
+                                     x' IN closed_interval [a,c] /\
+                                     real_lt (real_of_num 0)
+                                     (distance (x',c)) /\
+                                     real_lt (distance (x',c))
+                                     (real_sub (drop c) (drop x))
+                                     ==> real_le (drop (h x))
+                                         (drop (h x'))) [198]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC]),4,3,77,79,84,83,82,87,90,92,105,104,160,164,166,165,164,163,165,197;
+                                ?d.
+                                    real_lt (real_of_num 0) d /\
+                                    (!x'.
+                                         x' IN closed_interval [a,c] /\
+                                         real_lt (real_of_num 0)
+                                         (distance (x',c)) /\
+                                         real_lt (distance (x',c)) d
+                                         ==> real_le (drop (h x))
+                                             (drop (h x'))) [199]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "drop c - drop x")),4,3,77,79,84,83,82,87,90,92,105,104,160,164,166,165,164,163,165,198;
+                                (h --> hc)
+                                (at c within closed_interval [a,c]) /\
+                                ~trivial_limit
+                                 (at c within closed_interval [a,c]) /\
+                                eventually
+                                (\x'.
+                                     real_le (drop (h x)) (drop (h x')))
+                                (at c within closed_interval [a,c]) [200]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [TRIVIAL_LIMIT_WITHIN; EVENTUALLY_WITHIN]),4,3,77,79,84,83,82,87,90,92,105,104,160,164,166,165,164,163,165,199;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "h:real^1->real^1")),4,3,77,79,84,83,82,87,90,92,105,104,160,164,166,165,164,163,165,200;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (then_
+  (then_
+     (then_
+        (thenl_
+           (then_
+              (thenl_
+                 (then_
+                    (then_
+                       (then_
+                          (thenl_
+                             (ASM_CASES_TAC (parse_term "drop c <= drop x"))
+                             [then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (thenl_
+                                               (SUBGOAL_THEN
+                                                  (parse_term
+                                                     "drop c <= drop y")
+                                                  ASSUME_TAC)
+                                               [ASM_REAL_ARITH_TAC;
+                                               ASM_REWRITE_TAC []])
+                                            (REWRITE_TAC
+                                               [DROP_ADD; REAL_LE_RADD]))
+                                         (FIRST_X_ASSUM MATCH_MP_TAC))
+                                      (REWRITE_TAC [IN_INTERVAL_1]))
+                                   (RULE_ASSUM_TAC
+                                      (REWRITE_RULE [IN_INTERVAL_1])))
+                                ASM_REAL_ARITH_TAC;
+                             ALL_TAC]) (ASM_REWRITE_TAC [])) COND_CASES_TAC)
+                    (ASM_REWRITE_TAC []))
+                 [ALL_TAC;
+                 then_
+                   (then_
+                      (then_ (FIRST_X_ASSUM MATCH_MP_TAC)
+                         (REWRITE_TAC [IN_INTERVAL_1]))
+                      (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])))
+                   ASM_REAL_ARITH_TAC])
+              (SUBGOAL_THEN (parse_term "y:real^1 = c") SUBST_ALL_TAC))
+           [then_ (REWRITE_TAC [GSYM DROP_EQ]) ASM_REAL_ARITH_TAC; ALL_TAC])
+        (FIRST_X_ASSUM
+           ((o) MATCH_MP_TAC
+              (MATCH_MP
+                 (MESON []
+                    (parse_term
+                       "gc - g c = k\n         ==> b <= drop(g c + (gc - g c)) ==> b <= drop(g c + k)"))))))
+     (REWRITE_TAC [VECTOR_ARITH (parse_term "a + b - a:real^1 = b")]))
+  (MATCH_MP_TAC
+     (ISPEC (parse_term "at c within interval[a:real^1,c]") LIM_DROP_LBOUND))),4,3,77,79,84,83,82,87,90,92,102,105,104,160,159,158,157,156,161;
+                            (real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop c)) /\
+                            (real_le (drop a) (drop y) /\
+                             real_le (drop y) (drop c)) /\
+                            real_le (drop x) (drop y)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop c) (drop x)
+                                 then vector_add (h x) k
+                                 else h x))
+                                (drop
+                                (if real_le (drop c) (drop y)
+                                 then vector_add (h y) k
+                                 else h y)) [201]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,155;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,77,79,84,83,82,87,90,92,102,105,104,201;
+                          (!x y.
+                               x IN closed_interval [a,c] /\
+                               y IN closed_interval [a,c] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le
+                                   (drop
+                                   (if real_le (drop c) (drop x)
+                                    then vector_add (g x) k
+                                    else g x))
+                                   (drop
+                                   (if real_le (drop c) (drop y)
+                                    then vector_add (g y) k
+                                    else g y))) /\
+                          (!x y.
+                               x IN closed_interval [a,c] /\
+                               y IN closed_interval [a,c] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le
+                                   (drop
+                                   (if real_le (drop c) (drop x)
+                                    then vector_add (h x) k
+                                    else h x))
+                                   (drop
+                                   (if real_le (drop c) (drop y)
+                                    then vector_add (h y) k
+                                    else h y))) [202]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,106,154;
+                          (!x y.
+                               x IN closed_interval [a,c] /\
+                               y IN closed_interval [a,c] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le (drop (g' x)) (drop (g' y))) /\
+                          (!x y.
+                               x IN closed_interval [a,c] /\
+                               y IN closed_interval [a,c] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le (drop (h' x)) (drop (h' y))) [203]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,77,79,84,83,82,87,90,92,102,105,104,202;
+                          ((!x y.
+                               x IN closed_interval [a,c] /\
+                               y IN closed_interval [a,c] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le (drop (h' x)) (drop (h' y)))
+                          ==> (!x y.
+                                   x IN closed_interval [a,c] /\
+                                   y IN closed_interval [a,c] /\
+                                   real_le (drop x) (drop y)
+                                   ==> real_le (drop (g' x))
+                                       (drop (g' y)))
+                          ==> (\x.
+                                   lift
+                                   (vector_variation
+                                    (closed_interval [a,x])
+                                   f)) continuous
+                              at c within closed_interval [a,c]) [204]
+                          proof
+                            assume !x y.
+                                       x IN closed_interval [a,c] /\
+                                       y IN closed_interval [a,c] /\
+                                       real_le (drop x) (drop y)
+                                       ==> real_le (drop (h' x))
+                                           (drop (h' y)) [205];
+                            assume !x y.
+                                       x IN closed_interval [a,c] /\
+                                       y IN closed_interval [a,c] /\
+                                       real_le (drop x) (drop y)
+                                       ==> real_le (drop (g' x))
+                                           (drop (g' y)) [206];
+                            (!x y.
+                                 x IN closed_interval [a,c] /\
+                                 y IN closed_interval [a,c] /\
+                                 real_le (drop x) (drop y)
+                                 ==> real_le (drop (h' x))
+                                     (drop (h' y)))
+                            ==> (!x y.
+                                     x IN closed_interval [a,c] /\
+                                     y IN closed_interval [a,c] /\
+                                     real_le (drop x) (drop y)
+                                     ==> real_le (drop (g' x))
+                                         (drop (g' y)))
+                            ==> (\x.
+                                     if real_le (drop c) (drop x)
+                                     then vector_add (h x) k
+                                     else h x) =
+                                h'
+                            ==> (\x.
+                                     if real_le (drop c) (drop x)
+                                     then vector_add (g x) k
+                                     else g x) =
+                                g'
+                            ==> vector_add (h c) k = hc
+                            ==> vector_add (g c) k = gc
+                            ==> ((\x.
+                                      if real_le (drop c) (drop x)
+                                      then vector_add (g x) k
+                                      else g x) -->
+                                 vector_add (g c) k)
+                                (at c within closed_interval [a,c]) /\
+                                ((\x.
+                                      if real_le (drop c) (drop x)
+                                      then vector_add (h x) k
+                                      else h x) -->
+                                 vector_add (h c) k)
+                                (at c within closed_interval [a,c]) [207]
+                            proof
+                              assume !x y.
+                                         x IN closed_interval [a,c] /\
+                                         y IN closed_interval [a,c] /\
+                                         real_le (drop x) (drop y)
+                                         ==> real_le (drop (h' x))
+                                             (drop (h' y)) [208];
+                              assume !x y.
+                                         x IN closed_interval [a,c] /\
+                                         y IN closed_interval [a,c] /\
+                                         real_le (drop x) (drop y)
+                                         ==> real_le (drop (g' x))
+                                             (drop (g' y)) [209];
+                              assume (\x.
+                                          if real_le (drop c) (drop x)
+                                          then vector_add (h x) k
+                                          else h x) =
+                                     h' [210];
+                              assume (\x.
+                                          if real_le (drop c) (drop x)
+                                          then vector_add (g x) k
+                                          else g x) =
+                                     g' [211];
+                              assume vector_add (h c) k = hc [212];
+                              assume vector_add (g c) k = gc [213];
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop a)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop c)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_of_num 0)
+                                                    e)) [214]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC [REAL_LT_01]),4,3,77,79,84,83,82,90,213,212,211,210,209,208;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop a)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop c)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (g x)
+                                                     (g x)))
+                                                    (drop (vec 0))))
+                                                    e)) [215]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB_REFL; DROP_VEC; REAL_SUB_REFL; REAL_ABS_NUM]),4,3,77,79,84,83,82,90,213,212,211,210,209,208,214;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop a)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop c)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (g x)
+                                                     (if real_le
+                                                         (drop c)
+                                                         (drop x)
+                                                      then vector_add
+                                                           (g x)
+                                                           k
+                                                      else g x)))
+                                                    (drop (vec 0))))
+                                                    e)) [216]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [REAL_ARITH (parse_term "x <= c /\\ &0 < abs(x - c) ==> ~(c <= x)")]),4,3,77,79,84,83,82,90,213,212,211,210,209,208,215;
+                              ((\x.
+                                    vector_sub (g x)
+                                    (if real_le (drop c) (drop x)
+                                     then vector_add (g x) k
+                                     else g x)) -->
+                               vec 0)
+                              (at c within closed_interval [a,c]) [217]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIM_WITHIN; DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,77,79,84,83,82,90,213,212,211,210,209,208,216;
+                              ((\x. vector_sub (g x) (g' x)) --> vec 0)
+                              (at c within closed_interval [a,c]) [218]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,77,79,84,83,82,90,213,212,211,210,209,208,217;
+                              (g' --> gc)
+                              (at c within closed_interval [a,c]) [219]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] LIM_TRANSFORM)))),4,3,77,79,84,83,82,87,90,213,212,211,210,209,208,218;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop a)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop c)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (h x)
+                                                     (h x)))
+                                                    (drop (vec 0))))
+                                                    e)) [220]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB_REFL; DROP_VEC; REAL_SUB_REFL; REAL_ABS_NUM]),4,3,77,79,84,83,82,87,213,212,211,210,209,208,214;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop a)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop c)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (h x)
+                                                     (if real_le
+                                                         (drop c)
+                                                         (drop x)
+                                                      then vector_add
+                                                           (h x)
+                                                           k
+                                                      else h x)))
+                                                    (drop (vec 0))))
+                                                    e)) [221]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [REAL_ARITH (parse_term "x <= c /\\ &0 < abs(x - c) ==> ~(c <= x)")]),4,3,77,79,84,83,82,87,213,212,211,210,209,208,220;
+                              ((\x.
+                                    vector_sub (h x)
+                                    (if real_le (drop c) (drop x)
+                                     then vector_add (h x) k
+                                     else h x)) -->
+                               vec 0)
+                              (at c within closed_interval [a,c]) [222]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIM_WITHIN; DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,77,79,84,83,82,87,213,212,211,210,209,208,221;
+                              ((\x. vector_sub (h x) (h' x)) --> vec 0)
+                              (at c within closed_interval [a,c]) [223]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,77,79,84,83,82,87,213,212,211,210,209,208,222;
+                              (h' --> hc)
+                              (at c within closed_interval [a,c]) [224]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] LIM_TRANSFORM)))),4,3,77,79,84,83,82,87,90,213,212,211,210,209,208,223;
+                              (g' --> gc)
+                              (at c within closed_interval [a,c]) /\
+                              (h' --> hc)
+                              (at c within closed_interval [a,c]) [225]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,77,79,84,83,82,87,90,213,212,211,210,209,208,219,224;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,77,79,84,83,82,87,90,213,212,211,210,209,208,225;
+                            ((\x.
+                                  if real_le (drop c) (drop x)
+                                  then vector_add (g x) k
+                                  else g x) -->
+                             vector_add (g c) k)
+                            (at c within closed_interval [a,c]) /\
+                            ((\x.
+                                  if real_le (drop c) (drop x)
+                                  then vector_add (h x) k
+                                  else h x) -->
+                             vector_add (h c) k)
+                            (at c within closed_interval [a,c]) [226]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [VECTOR_ARITH (parse_term "g - g':real^1 = k <=> g' + k = g")])),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,207;
+                            ((\x.
+                                 if real_le (drop c) (drop x)
+                                 then vector_add (g x) k
+                                 else g x) continuous
+                            at c within closed_interval [a,c] /\
+                            (\x.
+                                 if real_le (drop c) (drop x)
+                                 then vector_add (h x) k
+                                 else h x) continuous
+                            at c within closed_interval [a,c]) [227]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_WITHIN; REAL_LE_REFL]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,226;
+                            (g' continuous
+                            at c within closed_interval [a,c] /\
+                            h' continuous
+                            at c within closed_interval [a,c]) [228]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,227;
+                            !e.
+                                real_lt (real_of_num 0) e
+                                ==> (real_lt (real_of_num 0)
+                                     (real_div e (real_of_num 2))
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [a,c] /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)))))
+                                ==> (real_lt (real_of_num 0)
+                                     (real_div e (real_of_num 2))
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [a,c] /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)))))
+                                ==> (?d.
+                                         real_lt (real_of_num 0) d /\
+                                         (!x'.
+                                              x' IN
+                                              closed_interval [a,c] /\
+                                              real_lt
+                                              (real_abs
+                                              (real_sub (drop x')
+                                              (drop c)))
+                                              d
+                                              ==> real_lt
+                                                  (real_abs
+                                                  (real_sub
+                                                   (vector_variation
+                                                    (closed_interval
+                                                    [a,x'])
+                                                   f)
+                                                  (vector_variation
+                                                   (closed_interval
+                                                   [a,c])
+                                                  f)))
+                                                  e)) [229]
+                            proof
+                              let e be real;
+                              assume real_lt (real_of_num 0) e [230];
+                              !d2.
+                                  (!x'.
+                                       x' IN closed_interval [a,c] /\
+                                       real_lt
+                                       (real_abs
+                                       (real_sub (drop x') (drop c)))
+                                       d2
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub (drop (h' x'))
+                                           (drop (h' c))))
+                                           (real_div e (real_of_num 2)))
+                                  ==> real_lt (real_of_num 0) d2
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x'.
+                                                x' IN
+                                                closed_interval [a,c] /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x')
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop (g' x'))
+                                                    (drop (g' c))))
+                                                    (real_div e
+                                                    (real_of_num 2))))
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x'.
+                                                x' IN
+                                                closed_interval [a,c] /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x')
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (vector_variation
+                                                      (closed_interval
+                                                      [a,x'])
+                                                     f)
+                                                    (vector_variation
+                                                     (closed_interval
+                                                     [a,c])
+                                                    f)))
+                                                    e)) [231]
+                              proof
+                                let d2 be real;
+                                assume !x'.
+                                           x' IN closed_interval [a,c] /\
+                                           real_lt
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c)))
+                                           d2
+                                           ==> real_lt
+                                               (real_abs
+                                               (real_sub (drop (h' x'))
+                                               (drop (h' c))))
+                                               (real_div e
+                                               (real_of_num 2)) [232];
+                                assume real_lt (real_of_num 0) d2 [233];
+                                !d1.
+                                    (!x'.
+                                         x' IN closed_interval [a,c] /\
+                                         real_lt
+                                         (real_abs
+                                         (real_sub (drop x') (drop c)))
+                                         d1
+                                         ==> real_lt
+                                             (real_abs
+                                             (real_sub (drop (g' x'))
+                                             (drop (g' c))))
+                                             (real_div e
+                                             (real_of_num 2)))
+                                    ==> real_lt (real_of_num 0) d1
+                                    ==> (?d.
+                                             real_lt (real_of_num 0) d /\
+                                             (!x'.
+                                                  x' IN
+                                                  closed_interval [a,c] /\
+                                                  real_lt
+                                                  (real_abs
+                                                  (real_sub (drop x')
+                                                  (drop c)))
+                                                  d
+                                                  ==> real_lt
+                                                      (real_abs
+                                                      (real_sub
+                                                       (vector_variation
+                                                        (closed_interval
+                                                        [a,x'])
+                                                       f)
+                                                      (vector_variation
+                                                       (closed_interval
+                                                       [a,c])
+                                                      f)))
+                                                      e)) [234]
+                                proof
+                                  let d1 be real;
+                                  assume !x'.
+                                             x' IN
+                                             closed_interval [a,c] /\
+                                             real_lt
+                                             (real_abs
+                                             (real_sub (drop x')
+                                             (drop c)))
+                                             d1
+                                             ==> real_lt
+                                                 (real_abs
+                                                 (real_sub
+                                                  (drop (g' x'))
+                                                 (drop (g' c))))
+                                                 (real_div e
+                                                 (real_of_num 2)) [235];
+                                  assume real_lt (real_of_num 0) d1 [236];
+                                  !d.
+                                      d IN closed_interval [a,c] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d1 /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,d])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [237]
+                                  proof
+                                    let d be real^1;
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop d) (drop c)))
+                                    d2
+                                    ==> real_lt
+                                        (real_abs
+                                        (real_sub (drop d) (drop c)))
+                                        d1
+                                    ==> d IN closed_interval [a,c]
+                                    ==> real_lt
+                                        (real_abs
+                                        (real_sub
+                                         (vector_variation
+                                          (closed_interval [a,d])
+                                         f)
+                                        (vector_variation
+                                         (closed_interval [a,c])
+                                        f)))
+                                        e [238]
+                                    proof
+                                      assume real_lt
+                                             (real_abs
+                                             (real_sub (drop d)
+                                             (drop c)))
+                                             d2 [239];
+                                      assume real_lt
+                                             (real_abs
+                                             (real_sub (drop d)
+                                             (drop c)))
+                                             d1 [240];
+                                      assume (d IN closed_interval [a,c]) [241];
+                                      (real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub (drop d) (drop c)))
+                                          d1
+                                      ==> real_le (drop a) (drop d) /\
+                                          real_le (drop d) (drop c)
+                                      ==> (!x'.
+                                               (real_le (drop a)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop c)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d1
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d1
+                                      ==> (!x'.
+                                               (real_le (drop a)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop c)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d2
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d2
+                                      ==> real_lt (real_of_num 0) e
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop c)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop c)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (h' x))
+                                                   (drop (h' y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop c)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop c)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (g' x))
+                                                   (drop (g' y)))
+                                      ==> (\x.
+                                               if real_le (drop c)
+                                                  (drop x)
+                                               then vector_add (h x) k
+                                               else h x) =
+                                          h'
+                                      ==> (\x.
+                                               if real_le (drop c)
+                                                  (drop x)
+                                               then vector_add (g x) k
+                                               else g x) =
+                                          g'
+                                      ==> vector_sub hc (h c) = k
+                                      ==> vector_sub gc (g c) = k
+                                      ==> (h --> hc)
+                                          (at c within
+                                           closed_interval [a,c])
+                                      ==> (g --> gc)
+                                          (at c within
+                                           closed_interval [a,c])
+                                      ==> (!x.
+                                               f x =
+                                               vector_sub (g x) (h x))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)))
+                                      ==> c limit_point_of
+                                          closed_interval [a,c]
+                                      ==> f continuous
+                                          at c within
+                                          closed_interval [a,c]
+                                      ==> real_le (drop a) (drop c) /\
+                                          real_le (drop c) (drop b)
+                                      ==> real_le (drop a) (drop d) /\
+                                          real_le (drop d) (drop c) /\
+                                          f has_bounded_variation_on
+                                          closed_interval [a,c]) [242]
+                                      proof
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d2 [243];
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d1 [244];
+                                        assume real_le (drop a)
+                                               (drop d) /\
+                                               real_le (drop d)
+                                               (drop c) [245];
+                                        assume !x'.
+                                                   (real_le (drop a)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop c)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d1
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [246];
+                                        assume real_lt (real_of_num 0)
+                                               d1 [247];
+                                        assume !x'.
+                                                   (real_le (drop a)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop c)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d2
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [248];
+                                        assume real_lt (real_of_num 0)
+                                               d2 [249];
+                                        assume real_lt (real_of_num 0)
+                                               e [250];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop c)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop c)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h' x))
+                                                       (drop (h' y)) [251];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop c)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop c)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g' x))
+                                                       (drop (g' y)) [252];
+                                        assume (\x.
+                                                    if real_le (drop c)
+                                                       (drop x)
+                                                    then vector_add
+                                                         (h x)
+                                                         k
+                                                    else h x) =
+                                               h' [253];
+                                        assume (\x.
+                                                    if real_le (drop c)
+                                                       (drop x)
+                                                    then vector_add
+                                                         (g x)
+                                                         k
+                                                    else g x) =
+                                               g' [254];
+                                        assume vector_sub hc (h c) = k [255];
+                                        assume vector_sub gc (g c) = k [256];
+                                        assume (h --> hc)
+                                               (at c within
+                                                closed_interval [a,c]) [257];
+                                        assume (g --> gc)
+                                               (at c within
+                                                closed_interval [a,c]) [258];
+                                        assume !x.
+                                                   f x =
+                                                   vector_sub (g x)
+                                                   (h x) [259];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h x))
+                                                       (drop (h y)) [260];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g x))
+                                                       (drop (g y)) [261];
+                                        assume (c limit_point_of
+                                               closed_interval [a,c]) [262];
+                                        assume (f continuous
+                                               at c within
+                                               closed_interval [a,c]) [263];
+                                        assume real_le (drop a)
+                                               (drop c) /\
+                                               real_le (drop c)
+                                               (drop b) [264];
+                                        real_lt (drop c) (drop a) \/
+                                        real_le (drop a) (drop a) /\
+                                        real_le (drop a) (drop c) /\
+                                        real_le (drop c) (drop b) [265]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243;
+                                        (closed_interval [a,c] SUBSET
+                                        closed_interval [a,b]) [266]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,265;
+                                        (f has_bounded_variation_on
+                                        closed_interval [a,c]) [267]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,266;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC])),4,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,267;
+                                      (real_le (drop a) (drop d) /\
+                                      real_le (drop d) (drop c) /\
+                                      f has_bounded_variation_on
+                                      closed_interval [a,c]) [268]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,242;
+                                      (real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub (drop d) (drop c)))
+                                          d1
+                                      ==> real_le (drop a) (drop d) /\
+                                          real_le (drop d) (drop c)
+                                      ==> (!x'.
+                                               (real_le (drop a)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop c)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d1
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d1
+                                      ==> (!x'.
+                                               (real_le (drop a)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop c)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d2
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d2
+                                      ==> real_lt (real_of_num 0) e
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop c)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop c)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (h' x))
+                                                   (drop (h' y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop c)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop c)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (g' x))
+                                                   (drop (g' y)))
+                                      ==> (\x.
+                                               if real_le (drop c)
+                                                  (drop x)
+                                               then vector_add (h x) k
+                                               else h x) =
+                                          h'
+                                      ==> (\x.
+                                               if real_le (drop c)
+                                                  (drop x)
+                                               then vector_add (g x) k
+                                               else g x) =
+                                          g'
+                                      ==> vector_sub hc (h c) = k
+                                      ==> vector_sub gc (g c) = k
+                                      ==> (h --> hc)
+                                          (at c within
+                                           closed_interval [a,c])
+                                      ==> (g --> gc)
+                                          (at c within
+                                           closed_interval [a,c])
+                                      ==> (!x.
+                                               f x =
+                                               vector_sub (g x) (h x))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)))
+                                      ==> c limit_point_of
+                                          closed_interval [a,c]
+                                      ==> f continuous
+                                          at c within
+                                          closed_interval [a,c]
+                                      ==> real_le (drop a) (drop c) /\
+                                          real_le (drop c) (drop b)
+                                      ==> closed_interval [d,c] SUBSET
+                                          closed_interval [a,b]) [269]
+                                      proof
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d2 [270];
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d1 [271];
+                                        assume real_le (drop a)
+                                               (drop d) /\
+                                               real_le (drop d)
+                                               (drop c) [272];
+                                        assume !x'.
+                                                   (real_le (drop a)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop c)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d1
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [273];
+                                        assume real_lt (real_of_num 0)
+                                               d1 [274];
+                                        assume !x'.
+                                                   (real_le (drop a)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop c)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d2
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [275];
+                                        assume real_lt (real_of_num 0)
+                                               d2 [276];
+                                        assume real_lt (real_of_num 0)
+                                               e [277];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop c)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop c)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h' x))
+                                                       (drop (h' y)) [278];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop c)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop c)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g' x))
+                                                       (drop (g' y)) [279];
+                                        assume (\x.
+                                                    if real_le (drop c)
+                                                       (drop x)
+                                                    then vector_add
+                                                         (h x)
+                                                         k
+                                                    else h x) =
+                                               h' [280];
+                                        assume (\x.
+                                                    if real_le (drop c)
+                                                       (drop x)
+                                                    then vector_add
+                                                         (g x)
+                                                         k
+                                                    else g x) =
+                                               g' [281];
+                                        assume vector_sub hc (h c) = k [282];
+                                        assume vector_sub gc (g c) = k [283];
+                                        assume (h --> hc)
+                                               (at c within
+                                                closed_interval [a,c]) [284];
+                                        assume (g --> gc)
+                                               (at c within
+                                                closed_interval [a,c]) [285];
+                                        assume !x.
+                                                   f x =
+                                                   vector_sub (g x)
+                                                   (h x) [286];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h x))
+                                                       (drop (h y)) [287];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g x))
+                                                       (drop (g y)) [288];
+                                        assume (c limit_point_of
+                                               closed_interval [a,c]) [289];
+                                        assume (f continuous
+                                               at c within
+                                               closed_interval [a,c]) [290];
+                                        assume real_le (drop a)
+                                               (drop c) /\
+                                               real_le (drop c)
+                                               (drop b) [291];
+                                        real_lt (drop c) (drop d) \/
+                                        real_le (drop a) (drop d) /\
+                                        real_le (drop d) (drop c) /\
+                                        real_le (drop c) (drop b) [292]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,292;
+                                      (closed_interval [d,c] SUBSET
+                                      closed_interval [a,b]) [293]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,269;
+                                      (f has_bounded_variation_on
+                                      closed_interval [d,c]) [294]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,293;
+                                      real_le (real_of_num 0)
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      f) [295]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC VECTOR_VARIATION_POS_LE),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,294;
+                                      !x.
+                                          f x =
+                                          vector_sub
+                                          (if real_le (drop c) (drop x)
+                                           then vector_add (g x) k
+                                           else g x)
+                                          (if real_le (drop c) (drop x)
+                                           then vector_add (h x) k
+                                           else h x) [296]
+                                      proof
+                                        let x be real^1;
+                                        real_le (drop c) (drop x)
+                                        ==> f x =
+                                            vector_sub
+                                            (vector_add (g x) k)
+                                            (if T
+                                             then vector_add (h x) k
+                                             else h x) [297]
+                                        proof
+                                          assume real_le (drop c)
+                                                 (drop x) [298];
+                                          vector_sub (g x) (h x) =
+                                          vector_sub
+                                          (vector_add (g x) k)
+                                          (vector_add (h x) k) [299]
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (VECTOR_ARITH_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,298;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,298,299;
+                                        ~real_le (drop c) (drop x)
+                                        ==> f x =
+                                            vector_sub (g x)
+                                            (if F
+                                             then vector_add (h x) k
+                                             else h x) [300]
+                                        proof
+                                          assume ~real_le (drop c)
+                                                  (drop x) [301];
+                                        qed
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,301;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,297,300;
+                                      f =
+                                      (\x.
+                                           vector_sub
+                                           (if real_le (drop c)
+                                               (drop x)
+                                            then vector_add (g x) k
+                                            else g x)
+                                           (if real_le (drop c)
+                                               (drop x)
+                                            then vector_add (h x) k
+                                            else h x)) [302]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,296;
+                                      f =
+                                      (\x. vector_sub (g' x) (h' x)) [303]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,302;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub (drop d) (drop c)))
+                                          d1
+                                      ==> real_le (drop a) (drop d) /\
+                                          real_le (drop d) (drop c)
+                                      ==> (!x'.
+                                               (real_le (drop a)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop c)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d1
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d1
+                                      ==> (!x'.
+                                               (real_le (drop a)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop c)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d2
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d2
+                                      ==> real_lt (real_of_num 0) e
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop c)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop c)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (h' x))
+                                                   (drop (h' y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop c)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop c)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (g' x))
+                                                   (drop (g' y)))
+                                      ==> (\x.
+                                               if real_le (drop c)
+                                                  (drop x)
+                                               then vector_add (h x) k
+                                               else h x) =
+                                          h'
+                                      ==> (\x.
+                                               if real_le (drop c)
+                                                  (drop x)
+                                               then vector_add (g x) k
+                                               else g x) =
+                                          g'
+                                      ==> vector_sub hc (h c) = k
+                                      ==> vector_sub gc (g c) = k
+                                      ==> (h --> hc)
+                                          (at c within
+                                           closed_interval [a,c])
+                                      ==> (g --> gc)
+                                          (at c within
+                                           closed_interval [a,c])
+                                      ==> (!x.
+                                               f x =
+                                               vector_sub (g x) (h x))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)))
+                                      ==> c limit_point_of
+                                          closed_interval [a,c]
+                                      ==> f continuous
+                                          at c within
+                                          closed_interval [a,c]
+                                      ==> real_le (drop a) (drop c) /\
+                                          real_le (drop c) (drop b)
+                                      ==> real_lt (drop c) (drop d) \/
+                                          real_le (drop a) (drop d) /\
+                                          real_le (drop d) (drop c) /\
+                                          real_le (drop c) (drop c) [304]
+                                      proof
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d2 [305];
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d1 [306];
+                                        assume real_le (drop a)
+                                               (drop d) /\
+                                               real_le (drop d)
+                                               (drop c) [307];
+                                        assume !x'.
+                                                   (real_le (drop a)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop c)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d1
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [308];
+                                        assume real_lt (real_of_num 0)
+                                               d1 [309];
+                                        assume !x'.
+                                                   (real_le (drop a)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop c)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d2
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [310];
+                                        assume real_lt (real_of_num 0)
+                                               d2 [311];
+                                        assume real_lt (real_of_num 0)
+                                               e [312];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop c)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop c)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h' x))
+                                                       (drop (h' y)) [313];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop c)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop c)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g' x))
+                                                       (drop (g' y)) [314];
+                                        assume (\x.
+                                                    if real_le (drop c)
+                                                       (drop x)
+                                                    then vector_add
+                                                         (h x)
+                                                         k
+                                                    else h x) =
+                                               h' [315];
+                                        assume (\x.
+                                                    if real_le (drop c)
+                                                       (drop x)
+                                                    then vector_add
+                                                         (g x)
+                                                         k
+                                                    else g x) =
+                                               g' [316];
+                                        assume vector_sub hc (h c) = k [317];
+                                        assume vector_sub gc (g c) = k [318];
+                                        assume (h --> hc)
+                                               (at c within
+                                                closed_interval [a,c]) [319];
+                                        assume (g --> gc)
+                                               (at c within
+                                                closed_interval [a,c]) [320];
+                                        assume !x.
+                                                   f x =
+                                                   vector_sub (g x)
+                                                   (h x) [321];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h x))
+                                                       (drop (h y)) [322];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g x))
+                                                       (drop (g y)) [323];
+                                        assume (c limit_point_of
+                                               closed_interval [a,c]) [324];
+                                        assume (f continuous
+                                               at c within
+                                               closed_interval [a,c]) [325];
+                                        assume real_le (drop a)
+                                               (drop c) /\
+                                               real_le (drop c)
+                                               (drop b) [326];
+                                      qed
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307,306,305;
+                                      real_lt (drop c) (drop d) \/
+                                      real_le (drop a) (drop d) /\
+                                      real_le (drop d) (drop c) /\
+                                      real_le (drop c) (drop c) [327]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,304;
+                                      (g' has_bounded_variation_on
+                                      closed_interval [a,c] /\
+                                      closed_interval [d,c] SUBSET
+                                      closed_interval [a,c]) [328]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [INCREASING_BOUNDED_VARIATION; SUBSET_INTERVAL_1]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,327;
+                                      ?s.
+                                          g' has_bounded_variation_on s /\
+                                          closed_interval [d,c] SUBSET
+                                          s [329]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval[a:real^1,c]")),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,328;
+                                      (g' has_bounded_variation_on
+                                      closed_interval [d,c]) [330]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_SUBSET),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,329;
+                                      (h' has_bounded_variation_on
+                                      closed_interval [a,c] /\
+                                      closed_interval [d,c] SUBSET
+                                      closed_interval [a,c]) [331]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [INCREASING_BOUNDED_VARIATION; SUBSET_INTERVAL_1]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,327;
+                                      ?s.
+                                          h' has_bounded_variation_on s /\
+                                          closed_interval [d,c] SUBSET
+                                          s [332]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval[a:real^1,c]")),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,331;
+                                      (h' has_bounded_variation_on
+                                      closed_interval [d,c]) [333]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_SUBSET),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,332;
+                                      ((\x. vector_neg (h' x)) has_bounded_variation_on
+                                      closed_interval [d,c]) [334]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_NEG),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,333;
+                                      (g' has_bounded_variation_on
+                                      closed_interval [d,c] /\
+                                      (\x. vector_neg (h' x)) has_bounded_variation_on
+                                      closed_interval [d,c]) [335]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,330,334;
+                                      d IN closed_interval [a,c] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d1 [336]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,241,240,239;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop (g' d))
+                                      (drop (g' c))))
+                                      (real_div e (real_of_num 2)) [337]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,336;
+                                      real_lt
+                                      (real_sub (drop (g' c))
+                                      (drop (g' d)))
+                                      (real_div e (real_of_num 2)) [338]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "abs(x - y) < e ==> y - x < e"))),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,337;
+                                      (~(closed_interval [d,c] = {}) /\
+                                       (!x y.
+                                            x IN closed_interval [d,c] /\
+                                            y IN closed_interval [d,c] /\
+                                            real_le (drop x) (drop y)
+                                            ==> real_le (drop (g' x))
+                                                (drop (g' y)))
+                                       ==> vector_variation
+                                           (closed_interval [d,c])
+                                           g' =
+                                           real_sub (drop (g' c))
+                                           (drop (g' d)))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [d,c])
+                                          g')
+                                          (real_div e (real_of_num 2)) [339]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC
+  [then_
+     (then_
+        (then_
+           (then_ (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1]))
+              (ASM_REWRITE_TAC
+                 [INTERVAL_EQ_EMPTY_1; IN_INTERVAL_1; REAL_NOT_LT]))
+           (REPEAT STRIP_TAC)) (FIRST_X_ASSUM MATCH_MP_TAC))
+     ASM_REAL_ARITH_TAC;
+  DISCH_THEN SUBST1_TAC]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,338;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      g')
+                                      (real_div e (real_of_num 2)) [340]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o)
+        ((o) MP_TAC (PART_MATCH ((o) lhs rand) INCREASING_VECTOR_VARIATION))
+        lhand) snd)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,339;
+                                      d IN closed_interval [a,c] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2 [341]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,236,235,241,240,239;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop (h' d))
+                                      (drop (h' c))))
+                                      (real_div e (real_of_num 2)) [342]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,341;
+                                      real_lt
+                                      (real_sub (drop (h' c))
+                                      (drop (h' d)))
+                                      (real_div e (real_of_num 2)) [343]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "abs(x - y) < e ==> y - x < e"))),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,342;
+                                      (~(closed_interval [d,c] = {}) /\
+                                       (!x y.
+                                            x IN closed_interval [d,c] /\
+                                            y IN closed_interval [d,c] /\
+                                            real_le (drop x) (drop y)
+                                            ==> real_le (drop (h' x))
+                                                (drop (h' y)))
+                                       ==> vector_variation
+                                           (closed_interval [d,c])
+                                           h' =
+                                           real_sub (drop (h' c))
+                                           (drop (h' d)))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [d,c])
+                                          h')
+                                          (real_div e (real_of_num 2)) [344]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC
+  [then_
+     (then_
+        (then_
+           (then_ (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1]))
+              (ASM_REWRITE_TAC
+                 [INTERVAL_EQ_EMPTY_1; IN_INTERVAL_1; REAL_NOT_LT]))
+           (REPEAT STRIP_TAC)) (FIRST_X_ASSUM MATCH_MP_TAC))
+     ASM_REAL_ARITH_TAC;
+  DISCH_THEN SUBST1_TAC]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,343;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      h')
+                                      (real_div e (real_of_num 2)) [345]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o)
+        ((o) MP_TAC (PART_MATCH ((o) lhs rand) INCREASING_VECTOR_VARIATION))
+        lhand) snd)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,344;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      g')
+                                      (real_div e (real_of_num 2)) /\
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      h')
+                                      (real_div e (real_of_num 2)) [346]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,340,345;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      g')
+                                      (real_div e (real_of_num 2)) /\
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      (\x. vector_neg (h' x)))
+                                      (real_div e (real_of_num 2)) [347]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_VARIATION_NEG]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,346;
+                                      real_le
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      (\x.
+                                           vector_add (g' x)
+                                           (vector_neg (h' x))))
+                                      (real_add
+                                       (vector_variation
+                                        (closed_interval [d,c])
+                                       g')
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      (\x. vector_neg (h' x))))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [d,c])
+                                          (\x.
+                                               vector_add (g' x)
+                                               (vector_neg (h' x))))
+                                          e [348]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "y < a / &2 /\\ z < a / &2 ==> x <= y + z ==> x < a"))),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,347;
+                                      real_le
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      (\x.
+                                           vector_add (g' x)
+                                           ((\x. vector_neg (h' x)) x)))
+                                      (real_add
+                                       (vector_variation
+                                        (closed_interval [d,c])
+                                       g')
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      (\x. vector_neg (h' x))))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [d,c])
+                                          (\x.
+                                               vector_sub (g' x) (h' x)))
+                                          e [349]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB])),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,348;
+                                      (g' has_bounded_variation_on
+                                       closed_interval [d,c] /\
+                                       (\x. vector_neg (h' x)) has_bounded_variation_on
+                                       closed_interval [d,c]
+                                       ==> real_le
+                                           (vector_variation
+                                            (closed_interval [d,c])
+                                           (\x.
+                                                vector_add (g' x)
+                                                ((\x.
+                                                      vector_neg (h' x))
+                                                x)))
+                                           (real_add
+                                            (vector_variation
+                                             (closed_interval [d,c])
+                                            g')
+                                           (vector_variation
+                                            (closed_interval [d,c])
+                                           (\x. vector_neg (h' x)))))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [d,c])
+                                          (\x.
+                                               vector_sub (g' x) (h' x)))
+                                          e [350]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,335,349;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      (\x. vector_sub (g' x) (h' x)))
+                                      e [351]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "g':real^1->real^1";
+     parse_term "\\x. --((h':real^1->real^1) x)";
+     parse_term "interval[d:real^1,c]"] VECTOR_VARIATION_TRIANGLE)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,350;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      f)
+                                      e [352]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "f:real^1->real^1 = \\x. g' x - h' x") SUBST1_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,303,351;
+                                      real_le (real_of_num 0)
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      f) /\
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      f)
+                                      e [353]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,295,352;
+                                      real_lt
+                                      (real_abs
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      f))
+                                      e [354]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "&0 <= x /\\ x < a ==> abs x < a"))),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,353;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub
+                                       (vector_variation
+                                        (closed_interval [a,d])
+                                       f)
+                                      (real_add
+                                       (vector_variation
+                                        (closed_interval [a,d])
+                                       f)
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      f))))
+                                      e [355]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "abs(a - (a + b)) = abs b")]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,354;
+                                      real_add
+                                      (vector_variation
+                                       (closed_interval [a,d])
+                                      f)
+                                      (vector_variation
+                                       (closed_interval [d,c])
+                                      f) =
+                                      vector_variation
+                                      (closed_interval [a,c])
+                                      f
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,d])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [356]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,355;
+                                      (real_le (drop a) (drop d) /\
+                                       real_le (drop d) (drop c) /\
+                                       f has_bounded_variation_on
+                                       closed_interval [a,c]
+                                       ==> real_add
+                                           (vector_variation
+                                            (closed_interval [a,d])
+                                           f)
+                                           (vector_variation
+                                            (closed_interval [d,c])
+                                           f) =
+                                           vector_variation
+                                           (closed_interval [a,c])
+                                           f)
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,d])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [357]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,268,356;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "c:real^1";
+     parse_term "d:real^1"] VECTOR_VARIATION_COMBINE)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,241,240,239,357;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,238;
+                                  !x'.
+                                      x' IN closed_interval [a,c] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                      d1 /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,x'])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [358]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "d:real^1")),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,237;
+                                  real_lt (real_of_num 0)
+                                  (real_min d1 d2) /\
+                                  (!x'.
+                                       x' IN closed_interval [a,c] /\
+                                       real_lt
+                                       (real_abs
+                                       (real_sub (drop x') (drop c)))
+                                       (real_min d1 d2)
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub
+                                            (vector_variation
+                                             (closed_interval [a,x'])
+                                            f)
+                                           (vector_variation
+                                            (closed_interval [a,c])
+                                           f)))
+                                           e) [359]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_MIN]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,358;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "min d1 d2:real")),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,236,235,359;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d1:real") STRIP_ASSUME_TAC)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,233,232,234;
+                              (?d.
+                                   real_lt (real_of_num 0) d /\
+                                   (!x'.
+                                        x' IN closed_interval [a,c] /\
+                                        real_lt
+                                        (real_abs
+                                        (real_sub (drop x') (drop c)))
+                                        d
+                                        ==> real_lt
+                                            (real_abs
+                                            (real_sub (drop (h' x'))
+                                            (drop (h' c))))
+                                            (real_div e
+                                            (real_of_num 2))))
+                              ==> (?d.
+                                       real_lt (real_of_num 0) d /\
+                                       (!x'.
+                                            x' IN closed_interval [a,c] /\
+                                            real_lt
+                                            (real_abs
+                                            (real_sub (drop x')
+                                            (drop c)))
+                                            d
+                                            ==> real_lt
+                                                (real_abs
+                                                (real_sub
+                                                 (drop (g' x'))
+                                                (drop (g' c))))
+                                                (real_div e
+                                                (real_of_num 2))))
+                              ==> (?d.
+                                       real_lt (real_of_num 0) d /\
+                                       (!x'.
+                                            x' IN closed_interval [a,c] /\
+                                            real_lt
+                                            (real_abs
+                                            (real_sub (drop x')
+                                            (drop c)))
+                                            d
+                                            ==> real_lt
+                                                (real_abs
+                                                (real_sub
+                                                 (vector_variation
+                                                  (closed_interval
+                                                  [a,x'])
+                                                 f)
+                                                (vector_variation
+                                                 (closed_interval
+                                                 [a,c])
+                                                f)))
+                                                e)) [360]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d2:real") STRIP_ASSUME_TAC)),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,231;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_HALF]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,230,360;
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [a,c] /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   e))) /\
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [a,c] /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   e)))
+                            ==> (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [a,c] /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (vector_variation
+                                                         (closed_interval
+                                                         [a,x'])
+                                                        f)
+                                                       (vector_variation
+                                                        (closed_interval
+                                                        [a,c])
+                                                       f)))
+                                                       e))) [361]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_ (then_ (X_GEN_TAC (parse_term "e:real")) DISCH_TAC)
+       (CONJUNCTS_THEN ((o) MP_TAC (SPEC (parse_term "e / &2"))) th))),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,229;
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [a,c] /\
+                                               real_lt
+                                               (distance (x',c))
+                                               d
+                                               ==> real_lt
+                                                   (distance
+                                                   (g' x',g' c))
+                                                   e))) /\
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [a,c] /\
+                                               real_lt
+                                               (distance (x',c))
+                                               d
+                                               ==> real_lt
+                                                   (distance
+                                                   (h' x',h' c))
+                                                   e)))
+                            ==> (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [a,c] /\
+                                                   real_lt
+                                                   (distance (x',c))
+                                                   d
+                                                   ==> real_lt
+                                                       (distance
+                                                       (lift
+                                                        (vector_variation
+                                                         (closed_interval
+                                                         [a,x'])
+                                                        f),
+                                                        lift
+                                                        (vector_variation
+                                                         (closed_interval
+                                                         [a,c])
+                                                        f)))
+                                                       e))) [362]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,361;
+                            (g' continuous
+                            at c within closed_interval [a,c] /\
+                            h' continuous
+                            at c within closed_interval [a,c]
+                            ==> (\x.
+                                     lift
+                                     (vector_variation
+                                      (closed_interval [a,x])
+                                     f)) continuous
+                                at c within closed_interval [a,c]) [363]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [continuous_within]),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,362;
+                          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(g':real^1->real^1) continuous (at c within interval[a,c]) /\\\n      (h':real^1->real^1) continuous (at c within interval[a,c])")
+  MP_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,206,205,228,363;
+                        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(!x y. x IN interval[a,c] /\\ y IN interval[a,c] /\\ drop x <= drop y\n             ==> drop(g' x) <= drop(g' y)) /\\\n      (!x y. x IN interval[a,c] /\\ y IN interval[a,c] /\\ drop x <= drop y\n             ==> drop(h' x) <= drop(h' y))")
+  STRIP_ASSUME_TAC),4,3,77,79,84,83,82,87,90,92,102,105,104,203,204;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY ABBREV_TAC
+  [parse_term
+     "g':real^1->real^1 = \\x. if drop c <= drop x then g(x) + k else g(x)";
+  parse_term
+    "h':real^1->real^1 =\n           \\x. if drop c <= drop x then h(x) + k else h(x)"]),4,3,77,79,84,83,82,87,90,92,102,103;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "hc - (h:real^1->real^1) c = k") ASSUME_TAC),4,3,77,79,84,83,82,87,90,92,100,101;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "k = gc - (g:real^1->real^1) c")),4,3,77,79,84,83,82,87,90,91;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),4,3,77,79,84,83,82,87,89;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "hc:real^1")),4,3,77,79,84,83,82,87,88;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),4,3,77,79,84,83,82,86;
+            !l.
+                (g --> l) (at c within closed_interval [a,c])
+                ==> (!l.
+                         (h --> l) (at c within closed_interval [a,c])
+                         ==> (\x.
+                                  lift
+                                  (vector_variation
+                                   (closed_interval [a,x])
+                                  f)) continuous
+                             at c within closed_interval [a,c]) [364]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "gc:real^1")),4,3,77,79,84,83,82,85;
+            (((!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (g x)) (drop (g y))) /\
+             c IN closed_interval [a,b]
+             ==> (?l. (g --> l) (at c within closed_interval [a,c])))
+            ==> ((!x y.
+                      x IN closed_interval [a,b] /\
+                      y IN closed_interval [a,b] /\
+                      real_le (drop x) (drop y)
+                      ==> real_le (drop (h x)) (drop (h y))) /\
+                 c IN closed_interval [a,b]
+                 ==> (?l.
+                          (h --> l) (at c within closed_interval [a,c])))
+            ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+                at c within closed_interval [a,c]) [365]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),4,3,77,79,84,83,82,364;
+            (((!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (h x)) (drop (h y))) /\
+             c IN closed_interval [a,b]
+             ==> (?l. (h --> l) (at c within closed_interval [a,c])))
+            ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+                at c within closed_interval [a,c]) [366]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "g:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "b:real^1";
+     parse_term "c:real^1"] INCREASING_LEFT_LIMIT_1)),4,3,77,79,84,83,82,365;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "h:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "b:real^1";
+     parse_term "c:real^1"] INCREASING_LEFT_LIMIT_1)),4,3,77,79,84,83,82,366;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),4,3,77,79,81;
+        ((?g h.
+             (!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (g x)) (drop (g y))) /\
+             (!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (h x)) (drop (h y))) /\
+             (!x. f x = vector_sub (g x) (h x)))
+        ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+            at c within closed_interval [a,c]) [367]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),4,3,77,79,80;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [HAS_BOUNDED_VARIATION_DARBOUX]))),4,3,77,79,367;
+      (~(c limit_point_of closed_interval [a,c])
+      ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+          at c within closed_interval [a,c]) [368]
+      proof
+        assume ~(c limit_point_of closed_interval [a,c]) [369];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [CONTINUOUS_WITHIN; LIM_TRIVIAL; TRIVIAL_LIMIT_WITHIN]),4,3,77,369;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c limit_point_of interval[a:real^1,c]")),4,3,77,78,368;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,75,76;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
   REPEAT STRIP_TAC THEN EQ_TAC THENL
    [REWRITE_TAC[continuous_within] THEN
     REWRITE_TAC[DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop] THEN
@@ -248605,184 +254967,3558 @@ let VECTOR_VARIATION_CONTINUOUS_RIGHT = prove
         ==> ((\x. lift(vector_variation(interval[a,x]) f))
              continuous (at c within interval[c,b]) <=>
             f continuous (at c within interval[c,b]))`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!f:real^1->real^1 a b c.
           f has_bounded_variation_on interval[a,b] /\ c IN interval[a,b]
           ==> ((\x. lift(vector_variation(interval[a,x]) f))
                continuous (at c within interval[c,b]) <=>
               f continuous (at c within interval[c,b]))`,
-    REPEAT STRIP_TAC THEN EQ_TAC THENL
-     [REWRITE_TAC[continuous_within] THEN
-      REWRITE_TAC[DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop] THEN
-      DISCH_TAC THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `d:real` THEN STRIP_TAC THEN
-      ASM_REWRITE_TAC[] THEN X_GEN_TAC `x:real^1` THEN STRIP_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] REAL_LET_TRANS) THEN
-      REWRITE_TAC[GSYM DROP_SUB] THEN
-      MP_TAC(ISPECL [`f:real^1->real^1`; `a:real^1`; `x:real^1`; `c:real^1`]
-          VECTOR_VARIATION_COMBINE) THEN
-      ANTS_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-        REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-           HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-        REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;
-        ALL_TAC] THEN
-      DISCH_THEN(SUBST1_TAC o SYM) THEN
-      REWRITE_TAC[REAL_ARITH `abs((a + b) - a) = abs b`] THEN
-      REWRITE_TAC[drop; GSYM NORM_REAL] THEN
-      MATCH_MP_TAC(REAL_ARITH `x <= a ==> x <= abs a`) THEN
-      MATCH_MP_TAC VECTOR_VARIATION_GE_NORM_FUNCTION THEN CONJ_TAC THENL
-       [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          HAS_BOUNDED_VARIATION_ON_SUBSET));
-        REWRITE_TAC[SEGMENT_1] THEN COND_CASES_TAC] THEN
-      REWRITE_TAC[SUBSET_INTERVAL_1] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    DISCH_TAC THEN ASM_CASES_TAC `c limit_point_of interval[c:real^1,b]` THENL
-     [ALL_TAC;
-      ASM_SIMP_TAC[CONTINUOUS_WITHIN; LIM_TRIVIAL; TRIVIAL_LIMIT_WITHIN]] THEN
-    FIRST_ASSUM(MP_TAC o
-      GEN_REWRITE_RULE I [HAS_BOUNDED_VARIATION_DARBOUX]) THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`g:real^1->real^1`; `h:real^1->real^1`] THEN
-    STRIP_TAC THEN
-    MP_TAC(ISPECL [`h:real^1->real^1`; `a:real^1`; `b:real^1`; `c:real^1`]
-     INCREASING_RIGHT_LIMIT_1) THEN
-    MP_TAC(ISPECL [`g:real^1->real^1`; `a:real^1`; `b:real^1`; `c:real^1`]
-     INCREASING_RIGHT_LIMIT_1) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `gc:real^1` THEN DISCH_TAC THEN
-    X_GEN_TAC `hc:real^1` THEN DISCH_TAC THEN
-    ABBREV_TAC `k = gc - (g:real^1->real^1) c` THEN
-    SUBGOAL_THEN `hc - (h:real^1->real^1) c = k` ASSUME_TAC THENL
-     [EXPAND_TAC "k" THEN
-      ONCE_REWRITE_TAC[VECTOR_ARITH
-       `hc' - hc:real^1 = gc' - gc <=> gc' - hc' = gc - hc`] THEN
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [CONTINUOUS_WITHIN]) THEN
-      ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC(REWRITE_RULE[TAUT`a /\ b /\ c ==> d <=> a /\ b ==> c ==> d`]
-        LIM_UNIQUE) THEN
-      ASM_REWRITE_TAC[TRIVIAL_LIMIT_WITHIN] THEN
-      GEN_REWRITE_TAC (RATOR_CONV o LAND_CONV) [GSYM ETA_AX] THEN
-      ASM_SIMP_TAC[LIM_SUB];
-      ALL_TAC] THEN
-    MAP_EVERY ABBREV_TAC
-     [`g':real^1->real^1 = \x. if drop x <= drop c then g(x) + k else g(x)`;
-      `h':real^1->real^1 =
-          \x. if drop x <= drop c then h(x) + k else h(x)`] THEN
-    SUBGOAL_THEN
-     `(!x y. x IN interval[c,b] /\ y IN interval[c,b] /\ drop x <= drop y
-             ==> drop(g' x) <= drop(g' y)) /\
-      (!x y. x IN interval[c,b] /\ y IN interval[c,b] /\ drop x <= drop y
-             ==> drop(h' x) <= drop(h' y))`
-    STRIP_ASSUME_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN REWRITE_TAC[] THEN CONJ_TAC THEN
-      MAP_EVERY X_GEN_TAC [`x:real^1`; `y:real^1`] THEN
-      REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC THEN
-      (ASM_CASES_TAC `drop y <= drop c` THENL
-        [SUBGOAL_THEN `drop x <= drop c` ASSUME_TAC THENL
-          [ASM_REAL_ARITH_TAC; ASM_REWRITE_TAC[]] THEN
-         REWRITE_TAC[DROP_ADD; REAL_LE_RADD] THEN
-         FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_INTERVAL_1] THEN
-         RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN ASM_REAL_ARITH_TAC;
-         ALL_TAC] THEN
-       ASM_REWRITE_TAC[] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THENL
-        [ALL_TAC;
-         FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_INTERVAL_1] THEN
-         RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-         ASM_REAL_ARITH_TAC] THEN
-       SUBGOAL_THEN `x:real^1 = c` SUBST_ALL_TAC THENL
-        [REWRITE_TAC[GSYM DROP_EQ] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-       FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (MESON[]
-        `gc - g c = k
-         ==> drop(g c + (gc - g c)) <= b ==> drop(g c + k) <= b`)) THEN
-       REWRITE_TAC[VECTOR_ARITH `a + b - a:real^1 = b`] THEN
-       MATCH_MP_TAC(ISPEC `at c within interval[c:real^1,b]`
-          LIM_DROP_UBOUND))
-      THENL [EXISTS_TAC `g:real^1->real^1`; EXISTS_TAC `h:real^1->real^1`] THEN
-      ASM_REWRITE_TAC[TRIVIAL_LIMIT_WITHIN; EVENTUALLY_WITHIN] THEN
-      EXISTS_TAC `drop y - drop c` THEN
-      (CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-      REWRITE_TAC[DIST_REAL; GSYM drop; IN_INTERVAL_1] THEN
-      REWRITE_TAC[IN_INTERVAL_1] THEN REPEAT STRIP_TAC THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_INTERVAL_1] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `(g':real^1->real^1) continuous (at c within interval[c,b]) /\
-      (h':real^1->real^1) continuous (at c within interval[c,b])`
-    MP_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN
-      REWRITE_TAC[CONTINUOUS_WITHIN; REAL_LE_REFL] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[VECTOR_ARITH
-       `g - g':real^1 = k <=> g' + k = g`]) THEN
-      ASM_REWRITE_TAC[] THEN CONJ_TAC THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-       (REWRITE_RULE[IMP_CONJ_ALT] LIM_TRANSFORM)) THEN
-      MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN
-      REWRITE_TAC[LIM_WITHIN; DIST_REAL; GSYM drop; IN_INTERVAL_1] THEN
-      SIMP_TAC[REAL_ARITH `c <= x /\ &0 < abs(x - c) ==> ~(x <= c)`] THEN
-      REWRITE_TAC[VECTOR_SUB_REFL; DROP_VEC; REAL_SUB_REFL; REAL_ABS_NUM] THEN
-      MESON_TAC[REAL_LT_01];
-      ALL_TAC] THEN
-    REWRITE_TAC[continuous_within] THEN
-    REWRITE_TAC[DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop] THEN
-    DISCH_THEN(fun th ->
-      X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-      CONJUNCTS_THEN (MP_TAC o SPEC `e / &2`) th) THEN
-    ASM_REWRITE_TAC[REAL_HALF] THEN
-    DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC) THEN
-    DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `min d1 d2:real` THEN ASM_REWRITE_TAC[REAL_LT_MIN] THEN
-    X_GEN_TAC `d:real^1` THEN STRIP_TAC THEN
-    MP_TAC(ISPECL [`f:real^1->real^1`; `a:real^1`; `d:real^1`; `c:real^1`]
-          VECTOR_VARIATION_COMBINE) THEN
-    ANTS_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-      REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-         HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-      REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;
-      DISCH_THEN(SUBST1_TAC o SYM)] THEN
-    REWRITE_TAC[REAL_ARITH `(a + b) - a:real = b`] THEN
-    MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x < a ==> abs x < a`) THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC VECTOR_VARIATION_POS_LE THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-         HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-      REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN `f:real^1->real^1 = \x. g' x - h' x` SUBST1_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["g'"; "h'"] THEN REWRITE_TAC[FUN_EQ_THM] THEN
-      GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN VECTOR_ARITH_TAC;
-      ALL_TAC] THEN
-    MP_TAC(ISPECL
-     [`g':real^1->real^1`; `\x. --((h':real^1->real^1) x)`;
-      `interval[c:real^1,d]`] VECTOR_VARIATION_TRIANGLE) THEN
-    ANTS_TAC THENL
-     [CONJ_TAC THENL [ALL_TAC; MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_NEG] THEN
-      MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_SUBSET THEN
-      EXISTS_TAC `interval[c:real^1,b]` THEN
-      ASM_SIMP_TAC[INCREASING_BOUNDED_VARIATION; SUBSET_INTERVAL_1] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN  ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[VECTOR_SUB] THEN MATCH_MP_TAC(REAL_ARITH
-     `y < a / &2 /\ z < a / &2 ==> x <= y + z ==> x < a`) THEN
-    REWRITE_TAC[VECTOR_VARIATION_NEG] THEN CONJ_TAC THEN
-    W(MP_TAC o PART_MATCH (lhs o rand)
-      INCREASING_VECTOR_VARIATION o lhand o snd) THEN
-    (ANTS_TAC THENL
-      [RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1]) THEN
-       ASM_REWRITE_TAC[INTERVAL_EQ_EMPTY_1; IN_INTERVAL_1; REAL_NOT_LT] THEN
-       REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-       ASM_REAL_ARITH_TAC;
-       DISCH_THEN SUBST1_TAC]) THEN
-    MATCH_MP_TAC(REAL_ARITH `abs x < e ==> x < e`) THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]) in
+    ("@binding:Multivariate/integration.ml:20254:14:__miz3_local_988600:0", {miz|!(f :real^1->real^1) a b c.
+    (f :real^1->real^1) has_bounded_variation_on closed_interval [a,b] /\
+    c IN closed_interval [a,b]
+    ==> ((\x.
+              lift
+              (vector_variation (closed_interval [a,x])
+              (f :real^1->real^1))) continuous
+         at c within closed_interval [c,b]) =
+        ((f :real^1->real^1) continuous
+         at c within closed_interval [c,b]) [1]
+proof
+  !a c b (f :real^1->real^1).
+      c IN closed_interval [a,b]
+      ==> (f :real^1->real^1) has_bounded_variation_on
+          closed_interval [a,b]
+      ==> ((\x.
+                lift
+                (vector_variation (closed_interval [a,x])
+                (f :real^1->real^1))) continuous
+           at c within closed_interval [c,b]) =
+          ((f :real^1->real^1) continuous
+           at c within closed_interval [c,b]) [2]
+  proof
+    let a c b be real^1;
+    let f be real^1->real^1;
+    assume (c IN closed_interval [a,b]) [3];
+    assume (f has_bounded_variation_on closed_interval [a,b]) [4];
+    (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+        real_lt (real_of_num 0) d /\
+        (!x'.
+             x' IN closed_interval [c,b] /\
+             real_lt (real_abs (real_sub (drop x') (drop c))) d
+             ==> real_lt
+                 (real_abs
+                 (real_sub
+                  (vector_variation (closed_interval [a,x']) f)
+                 (vector_variation (closed_interval [a,c]) f)))
+                 e)))
+    ==> (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+            real_lt (real_of_num 0) d /\
+            (!x'.
+                 x' IN closed_interval [c,b] /\
+                 real_lt (real_abs (real_sub (drop x') (drop c))) d
+                 ==> real_lt
+                     (real_abs (real_sub (drop (f x')) (drop (f c))))
+                     e))) [5]
+    proof
+      assume !e.
+                 real_lt (real_of_num 0) e
+                 ==> (?d.
+                          real_lt (real_of_num 0) d /\
+                          (!x'.
+                               x' IN closed_interval [c,b] /\
+                               real_lt
+                               (real_abs (real_sub (drop x') (drop c)))
+                               d
+                               ==> real_lt
+                                   (real_abs
+                                   (real_sub
+                                    (vector_variation
+                                     (closed_interval [a,x'])
+                                    f)
+                                   (vector_variation
+                                    (closed_interval [a,c])
+                                   f)))
+                                   e)) [6];
+      !e.
+          real_lt (real_of_num 0) e
+          ==> (?d.
+                   real_lt (real_of_num 0) d /\
+                   (!x'.
+                        x' IN closed_interval [c,b] /\
+                        real_lt
+                        (real_abs (real_sub (drop x') (drop c)))
+                        d
+                        ==> real_lt
+                            (real_abs
+                            (real_sub (drop (f x')) (drop (f c))))
+                            e)) [7]
+      proof
+        let e be real;
+        real_lt (real_of_num 0) e
+        ==> (?d.
+                 real_lt (real_of_num 0) d /\
+                 (!x'.
+                      x' IN closed_interval [c,b] /\
+                      real_lt (real_abs (real_sub (drop x') (drop c)))
+                      d
+                      ==> real_lt
+                          (real_abs
+                          (real_sub (drop (f x')) (drop (f c))))
+                          e)) [8]
+        proof
+          assume real_lt (real_of_num 0) e [9];
+          !d.
+              real_lt (real_of_num 0) d /\
+              (!x'.
+                   x' IN closed_interval [c,b] /\
+                   real_lt (real_abs (real_sub (drop x') (drop c))) d
+                   ==> real_lt
+                       (real_abs
+                       (real_sub
+                        (vector_variation (closed_interval [a,x']) f)
+                       (vector_variation (closed_interval [a,c]) f)))
+                       e)
+              ==> real_lt (real_of_num 0) d /\
+                  (!x'.
+                       x' IN closed_interval [c,b] /\
+                       real_lt (real_abs (real_sub (drop x') (drop c)))
+                       d
+                       ==> real_lt
+                           (real_abs
+                           (real_sub (drop (f x')) (drop (f c))))
+                           e) [10]
+          proof
+            let d be real;
+            (!x'.
+                 x' IN closed_interval [c,b] /\
+                 real_lt (real_abs (real_sub (drop x') (drop c))) d
+                 ==> real_lt
+                     (real_abs
+                     (real_sub
+                      (vector_variation (closed_interval [a,x']) f)
+                     (vector_variation (closed_interval [a,c]) f)))
+                     e)
+            ==> real_lt (real_of_num 0) d
+            ==> real_lt (real_of_num 0) d /\
+                (!x'.
+                     x' IN closed_interval [c,b] /\
+                     real_lt (real_abs (real_sub (drop x') (drop c))) d
+                     ==> real_lt
+                         (real_abs
+                         (real_sub (drop (f x')) (drop (f c))))
+                         e) [11]
+            proof
+              assume !x'.
+                         x' IN closed_interval [c,b] /\
+                         real_lt
+                         (real_abs (real_sub (drop x') (drop c)))
+                         d
+                         ==> real_lt
+                             (real_abs
+                             (real_sub
+                              (vector_variation
+                               (closed_interval [a,x'])
+                              f)
+                             (vector_variation (closed_interval [a,c])
+                             f)))
+                             e [12];
+              assume real_lt (real_of_num 0) d [13];
+              !x.
+                  x IN closed_interval [c,b] /\
+                  real_lt (real_abs (real_sub (drop x) (drop c))) d
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x)) (drop (f c))))
+                      e [14]
+              proof
+                let x be real^1;
+                real_lt (real_abs (real_sub (drop x) (drop c))) d
+                ==> x IN closed_interval [c,b]
+                ==> real_lt
+                    (real_abs (real_sub (drop (f x)) (drop (f c))))
+                    e [15]
+                proof
+                  assume real_lt
+                         (real_abs (real_sub (drop x) (drop c)))
+                         d [16];
+                  assume (x IN closed_interval [c,b]) [17];
+                  (real_lt (real_abs (real_sub (drop x) (drop c))) d
+                  ==> real_le (drop c) (drop x) /\
+                      real_le (drop x) (drop b)
+                  ==> real_lt (real_of_num 0) d
+                  ==> real_lt (real_of_num 0) e
+                  ==> real_le (drop a) (drop c) /\
+                      real_le (drop c) (drop b)
+                  ==> real_le (drop a) (drop c) /\
+                      real_le (drop c) (drop x) /\
+                      f has_bounded_variation_on closed_interval [a,x]) [18]
+                  proof
+                    assume real_lt
+                           (real_abs (real_sub (drop x) (drop c)))
+                           d [19];
+                    assume real_le (drop c) (drop x) /\
+                           real_le (drop x) (drop b) [20];
+                    assume real_lt (real_of_num 0) d [21];
+                    assume real_lt (real_of_num 0) e [22];
+                    assume real_le (drop a) (drop c) /\
+                           real_le (drop c) (drop b) [23];
+                    real_lt (drop x) (drop a) \/
+                    real_le (drop a) (drop a) /\
+                    real_le (drop a) (drop x) /\
+                    real_le (drop x) (drop b) [24]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),23,22,21,20,19;
+                    (closed_interval [a,x] SUBSET closed_interval [a,b]) [25]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),23,22,21,20,19,24;
+                    (f has_bounded_variation_on closed_interval [a,x]) [26]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,23,22,21,20,19,25;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC])),4,23,22,21,20,19,26;
+                  (real_le (drop a) (drop c) /\
+                  real_le (drop c) (drop x) /\
+                  f has_bounded_variation_on closed_interval [a,x]) [27]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,9,13,17,16,18;
+                  real_lt (real_abs (real_sub (drop x) (drop c))) d
+                  ==> real_le (drop c) (drop x) /\
+                      real_le (drop x) (drop b)
+                  ==> real_lt (real_of_num 0) d
+                  ==> real_lt (real_of_num 0) e
+                  ==> real_le (drop a) (drop c) /\
+                      real_le (drop c) (drop b)
+                  ==> real_lt (drop x) (drop c) \/
+                      real_le (drop a) (drop c) /\
+                      real_le (drop c) (drop x) /\
+                      real_le (drop x) (drop b) [28]
+                  proof
+                    assume real_lt
+                           (real_abs (real_sub (drop x) (drop c)))
+                           d [29];
+                    assume real_le (drop c) (drop x) /\
+                           real_le (drop x) (drop b) [30];
+                    assume real_lt (real_of_num 0) d [31];
+                    assume real_lt (real_of_num 0) e [32];
+                    assume real_le (drop a) (drop c) /\
+                           real_le (drop c) (drop b) [33];
+                  qed
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),33,32,31,30,29;
+                  real_lt (drop x) (drop c) \/
+                  real_le (drop a) (drop c) /\
+                  real_le (drop c) (drop x) /\
+                  real_le (drop x) (drop b) [34]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),3,9,13,17,16,28;
+                  (closed_interval [c,x] SUBSET closed_interval [a,b]) [35]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),3,9,13,17,16,34;
+                  (f has_bounded_variation_on closed_interval [c,x]) [36]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,3,9,13,17,16,35;
+                  (real_le (drop c) (drop x)
+                  ==> closed_interval [c,x] SUBSET
+                      closed_interval [c,x]) [37]
+                  proof
+                    assume real_le (drop c) (drop x) [38];
+                    real_le (drop c) (drop x)
+                    ==> real_lt (real_abs (real_sub (drop x) (drop c)))
+                        d
+                    ==> real_le (drop c) (drop x) /\
+                        real_le (drop x) (drop b)
+                    ==> real_lt (real_of_num 0) d
+                    ==> real_lt (real_of_num 0) e
+                    ==> real_le (drop a) (drop c) /\
+                        real_le (drop c) (drop b)
+                    ==> real_lt (drop x) (drop c) \/
+                        real_le (drop c) (drop c) /\
+                        real_le (drop c) (drop x) /\
+                        real_le (drop x) (drop x) [39]
+                    proof
+                      assume real_le (drop c) (drop x) [40];
+                      assume real_lt
+                             (real_abs (real_sub (drop x) (drop c)))
+                             d [41];
+                      assume real_le (drop c) (drop x) /\
+                             real_le (drop x) (drop b) [42];
+                      assume real_lt (real_of_num 0) d [43];
+                      assume real_lt (real_of_num 0) e [44];
+                      assume real_le (drop a) (drop c) /\
+                             real_le (drop c) (drop b) [45];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,45,44,43,42,41,40;
+                    real_lt (drop x) (drop c) \/
+                    real_le (drop c) (drop c) /\
+                    real_le (drop c) (drop x) /\
+                    real_le (drop x) (drop x) [46]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,9,13,17,16,38,39;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),4,3,9,13,17,16,38,46;
+                  (~real_le (drop c) (drop x)
+                  ==> closed_interval [x,c] SUBSET
+                      closed_interval [c,x]) [47]
+                  proof
+                    assume ~real_le (drop c) (drop x) [48];
+                    ~real_le (drop c) (drop x)
+                    ==> real_lt (real_abs (real_sub (drop x) (drop c)))
+                        d
+                    ==> real_le (drop c) (drop x) /\
+                        real_le (drop x) (drop b)
+                    ==> real_lt (real_of_num 0) d
+                    ==> real_lt (real_of_num 0) e
+                    ==> real_le (drop a) (drop c) /\
+                        real_le (drop c) (drop b)
+                    ==> real_lt (drop c) (drop x) \/
+                        real_le (drop c) (drop x) /\
+                        real_le (drop x) (drop c) /\
+                        real_le (drop c) (drop x) [49]
+                    proof
+                      assume ~real_le (drop c) (drop x) [50];
+                      assume real_lt
+                             (real_abs (real_sub (drop x) (drop c)))
+                             d [51];
+                      assume real_le (drop c) (drop x) /\
+                             real_le (drop x) (drop b) [52];
+                      assume real_lt (real_of_num 0) d [53];
+                      assume real_lt (real_of_num 0) e [54];
+                      assume real_le (drop a) (drop c) /\
+                             real_le (drop c) (drop b) [55];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,55,54,53,52,51,50;
+                    real_lt (drop c) (drop x) \/
+                    real_le (drop c) (drop x) /\
+                    real_le (drop x) (drop c) /\
+                    real_le (drop c) (drop x) [56]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,9,13,17,16,48,49;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),4,3,9,13,17,16,48,56;
+                  ((if real_le (drop c) (drop x)
+                   then closed_interval [c,x]
+                   else closed_interval [x,c]) SUBSET
+                  closed_interval [c,x]) [57]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),4,3,9,13,17,16,37,47;
+                  (closed_segment [c,x] SUBSET closed_interval [c,x]) [58]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SEGMENT_1]),4,3,9,13,17,16,57;
+                  (f has_bounded_variation_on closed_interval [c,x] /\
+                  closed_segment [c,x] SUBSET closed_interval [c,x]) [59]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,9,13,17,16,36,58;
+                  real_le (vector_norm (vector_sub (f x) (f c)))
+                  (vector_variation (closed_interval [c,x]) f) [60]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC VECTOR_VARIATION_GE_NORM_FUNCTION),4,3,9,13,17,16,59;
+                  real_le (vector_norm (vector_sub (f x) (f c)))
+                  (real_abs
+                  (vector_variation (closed_interval [c,x]) f)) [61]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "x <= a ==> x <= abs a"))),4,3,9,13,17,16,60;
+                  real_le (real_abs (drop (vector_sub (f x) (f c))))
+                  (real_abs
+                  (vector_variation (closed_interval [c,x]) f)) [62]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [drop; GSYM NORM_REAL]),4,3,9,13,17,16,61;
+                  real_le (real_abs (drop (vector_sub (f x) (f c))))
+                  (real_abs
+                  (real_sub
+                   (real_add
+                    (vector_variation (closed_interval [a,c]) f)
+                   (vector_variation (closed_interval [c,x]) f))
+                  (vector_variation (closed_interval [a,c]) f))) [63]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "abs((a + b) - a) = abs b")]),4,3,9,13,17,16,62;
+                  real_add (vector_variation (closed_interval [a,c]) f)
+                  (vector_variation (closed_interval [c,x]) f) =
+                  vector_variation (closed_interval [a,x]) f
+                  ==> real_le
+                      (real_abs (drop (vector_sub (f x) (f c))))
+                      (real_abs
+                      (real_sub
+                       (vector_variation (closed_interval [a,x]) f)
+                      (vector_variation (closed_interval [a,c]) f))) [64]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,9,13,17,16,63;
+                  (real_le (drop a) (drop c) /\
+                   real_le (drop c) (drop x) /\
+                   f has_bounded_variation_on closed_interval [a,x]
+                   ==> real_add
+                       (vector_variation (closed_interval [a,c]) f)
+                       (vector_variation (closed_interval [c,x]) f) =
+                       vector_variation (closed_interval [a,x]) f)
+                  ==> real_le
+                      (real_abs (drop (vector_sub (f x) (f c))))
+                      (real_abs
+                      (real_sub
+                       (vector_variation (closed_interval [a,x]) f)
+                      (vector_variation (closed_interval [a,c]) f))) [65]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,3,9,13,17,16,27,64;
+                  real_le (real_abs (drop (vector_sub (f x) (f c))))
+                  (real_abs
+                  (real_sub
+                   (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [a,c]) f))) [66] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "x:real^1";
+     parse_term "c:real^1"] VECTOR_VARIATION_COMBINE)),4,3,9,13,17,16,65;
+                  real_le
+                  (real_abs (real_sub (drop (f x)) (drop (f c))))
+                  (real_abs
+                  (real_sub
+                   (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [a,c]) f))) [67]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM DROP_SUB]),4,3,9,13,17,16,66;
+                  real_lt
+                  (real_abs
+                  (real_sub
+                   (vector_variation (closed_interval [a,x]) f)
+                  (vector_variation (closed_interval [a,c]) f)))
+                  e
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x)) (drop (f c))))
+                      e [68]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] REAL_LET_TRANS)),4,3,9,13,17,16,67;
+                  (x IN closed_interval [c,b] /\
+                   real_lt (real_abs (real_sub (drop x) (drop c))) d
+                   ==> real_lt
+                       (real_abs
+                       (real_sub
+                        (vector_variation (closed_interval [a,x]) f)
+                       (vector_variation (closed_interval [a,c]) f)))
+                       e)
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x)) (drop (f c))))
+                      e [69]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,9,13,17,16,68;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:real^1")))),4,3,9,13,12,17,16,69;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,9,13,12,15;
+              !x'.
+                  x' IN closed_interval [c,b] /\
+                  real_lt (real_abs (real_sub (drop x') (drop c))) d
+                  ==> real_lt
+                      (real_abs (real_sub (drop (f x')) (drop (f c))))
+                      e [70]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x:real^1")),4,3,9,13,12,14;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,9,13,12,70;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),4,3,9,11;
+          (?d.
+               real_lt (real_of_num 0) d /\
+               (!x'.
+                    x' IN closed_interval [c,b] /\
+                    real_lt (real_abs (real_sub (drop x') (drop c))) d
+                    ==> real_lt
+                        (real_abs
+                        (real_sub
+                         (vector_variation (closed_interval [a,x']) f)
+                        (vector_variation (closed_interval [a,c]) f)))
+                        e))
+          ==> (?d.
+                   real_lt (real_of_num 0) d /\
+                   (!x'.
+                        x' IN closed_interval [c,b] /\
+                        real_lt
+                        (real_abs (real_sub (drop x') (drop c)))
+                        d
+                        ==> real_lt
+                            (real_abs
+                            (real_sub (drop (f x')) (drop (f c))))
+                            e)) [71]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,3,9,10;
+          (real_lt (real_of_num 0) e
+           ==> (?d.
+                    real_lt (real_of_num 0) d /\
+                    (!x'.
+                         x' IN closed_interval [c,b] /\
+                         real_lt
+                         (real_abs (real_sub (drop x') (drop c)))
+                         d
+                         ==> real_lt
+                             (real_abs
+                             (real_sub
+                              (vector_variation
+                               (closed_interval [a,x'])
+                              f)
+                             (vector_variation (closed_interval [a,c])
+                             f)))
+                             e)))
+          ==> (?d.
+                   real_lt (real_of_num 0) d /\
+                   (!x'.
+                        x' IN closed_interval [c,b] /\
+                        real_lt
+                        (real_abs (real_sub (drop x') (drop c)))
+                        d
+                        ==> real_lt
+                            (real_abs
+                            (real_sub (drop (f x')) (drop (f c))))
+                            e)) [72]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,9,71;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "e:real")))),4,3,6,9,72;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),4,3,6,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "e:real")),4,3,6,7;
+    (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+        real_lt (real_of_num 0) d /\
+        (!x'.
+             x' IN closed_interval [c,b] /\ real_lt (distance (x',c)) d
+             ==> real_lt
+                 (distance
+                 (lift (vector_variation (closed_interval [a,x']) f),
+                  lift (vector_variation (closed_interval [a,c]) f)))
+                 e)))
+    ==> (!e.
+    real_lt (real_of_num 0) e
+    ==> (?d.
+            real_lt (real_of_num 0) d /\
+            (!x'.
+                 x' IN closed_interval [c,b] /\
+                 real_lt (distance (x',c)) d
+                 ==> real_lt (distance (f x',f c)) e))) [73]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop]),4,3,5;
+    ((\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+    at c within closed_interval [c,b]
+    ==> f continuous at c within closed_interval [c,b]) [74]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [continuous_within]),4,3,73;
+    (f continuous at c within closed_interval [c,b]
+    ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+    at c within closed_interval [c,b]) [75]
+    proof
+      assume (f continuous at c within closed_interval [c,b]) [76];
+      (c limit_point_of closed_interval [c,b]
+      ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+          at c within closed_interval [c,b]) [77]
+      proof
+        assume (c limit_point_of closed_interval [c,b]) [78];
+        (!g h.
+            (!x y.
+                 x IN closed_interval [a,b] /\
+                 y IN closed_interval [a,b] /\
+                 real_le (drop x) (drop y)
+                 ==> real_le (drop (g x)) (drop (g y))) /\
+            (!x y.
+                 x IN closed_interval [a,b] /\
+                 y IN closed_interval [a,b] /\
+                 real_le (drop x) (drop y)
+                 ==> real_le (drop (h x)) (drop (h y))) /\
+            (!x. f x = vector_sub (g x) (h x))
+            ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+                at c within closed_interval [c,b]) [79]
+        proof
+          let g h be real^1->real^1;
+          ((!x. f x = vector_sub (g x) (h x))
+          ==> (!x y.
+                   x IN closed_interval [a,b] /\
+                   y IN closed_interval [a,b] /\
+                   real_le (drop x) (drop y)
+                   ==> real_le (drop (h x)) (drop (h y)))
+          ==> (!x y.
+                   x IN closed_interval [a,b] /\
+                   y IN closed_interval [a,b] /\
+                   real_le (drop x) (drop y)
+                   ==> real_le (drop (g x)) (drop (g y)))
+          ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+              at c within closed_interval [c,b]) [80]
+          proof
+            assume !x. f x = vector_sub (g x) (h x) [81];
+            assume !x y.
+                       x IN closed_interval [a,b] /\
+                       y IN closed_interval [a,b] /\
+                       real_le (drop x) (drop y)
+                       ==> real_le (drop (h x)) (drop (h y)) [82];
+            assume !x y.
+                       x IN closed_interval [a,b] /\
+                       y IN closed_interval [a,b] /\
+                       real_le (drop x) (drop y)
+                       ==> real_le (drop (g x)) (drop (g y)) [83];
+            !gc.
+                (g --> gc) (at c within closed_interval [c,b])
+                ==> (!l.
+                         (h --> l) (at c within closed_interval [c,b])
+                         ==> (\x.
+                                  lift
+                                  (vector_variation
+                                   (closed_interval [a,x])
+                                  f)) continuous
+                             at c within closed_interval [c,b]) [84]
+            proof
+              let gc be real^1;
+              (g --> gc) (at c within closed_interval [c,b])
+              ==> (!l.
+                       (h --> l) (at c within closed_interval [c,b])
+                       ==> (\x.
+                                lift
+                                (vector_variation
+                                 (closed_interval [a,x])
+                                f)) continuous
+                           at c within closed_interval [c,b]) [85]
+              proof
+                assume (g --> gc) (at c within closed_interval [c,b]) [86];
+                (!hc.
+                    (h --> hc) (at c within closed_interval [c,b])
+                    ==> (\x.
+                             lift
+                             (vector_variation (closed_interval [a,x])
+                             f)) continuous
+                        at c within closed_interval [c,b]) [87]
+                proof
+                  let hc be real^1;
+                  ((h --> hc) (at c within closed_interval [c,b])
+                  ==> (\x.
+                           lift
+                           (vector_variation (closed_interval [a,x]) f)) continuous
+                      at c within closed_interval [c,b]) [88]
+                  proof
+                    assume (h --> hc)
+                           (at c within closed_interval [c,b]) [89];
+                    (!k.
+                        vector_sub gc (g c) = k
+                        ==> (\x.
+                                 lift
+                                 (vector_variation
+                                  (closed_interval [a,x])
+                                 f)) continuous
+                            at c within closed_interval [c,b]) [90]
+                    proof
+                      let k be real^1;
+                      assume vector_sub gc (g c) = k [91];
+                      ((\x. f x) --> vector_sub gc hc)
+                      (at c within closed_interval [c,b]) [92]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LIM_SUB]),4,3,78,83,82,81,86,89,91;
+                      (f --> vector_sub gc hc)
+                      (at c within closed_interval [c,b]) [93]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RATOR_CONV LAND_CONV) [GSYM ETA_AX]),4,3,78,83,82,81,86,89,91,92;
+                      ~trivial_limit
+                       (at c within closed_interval [c,b]) /\
+                      (f --> vector_sub gc hc)
+                      (at c within closed_interval [c,b]) [94]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [TRIVIAL_LIMIT_WITHIN]),4,3,78,83,82,81,86,89,91,93;
+                      (f --> vector_sub (g c) (h c))
+                      (at c within closed_interval [c,b])
+                      ==> vector_sub gc hc = vector_sub (g c) (h c) [95] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REWRITE_RULE
+     [TAUT (parse_term "a /\\ b /\\ c ==> d <=> a /\\ b ==> c ==> d")]
+     LIM_UNIQUE)),4,3,78,83,82,81,86,89,91,94;
+                      (f --> f c) (at c within closed_interval [c,b])
+                      ==> vector_sub gc hc = vector_sub (g c) (h c) [96]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,78,83,82,81,86,89,91,95;
+                      vector_sub gc hc = vector_sub (g c) (h c) [97]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [CONTINUOUS_WITHIN]))),4,3,76,78,83,82,81,86,89,91,96;
+                      vector_sub hc (h c) = vector_sub gc (g c) [98]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [VECTOR_ARITH
+     (parse_term "hc' - hc:real^1 = gc' - gc <=> gc' - hc' = gc - hc")]),4,3,76,78,83,82,81,86,89,91,97;
+                      vector_sub hc (h c) = k [99]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "k"),4,3,76,78,83,82,81,86,89,91,98;
+                      (vector_sub hc (h c) = k
+                      ==> (\x.
+                               lift
+                               (vector_variation
+                                (closed_interval [a,x])
+                               f)) continuous
+                          at c within closed_interval [c,b]) [100]
+                      proof
+                        assume vector_sub hc (h c) = k [101];
+                        (!h' g'.
+                            (\x.
+                                 if real_le (drop x) (drop c)
+                                 then vector_add (h x) k
+                                 else h x) =
+                            h'
+                            ==> (\x.
+                                     if real_le (drop x) (drop c)
+                                     then vector_add (g x) k
+                                     else g x) =
+                                g'
+                            ==> (\x.
+                                     lift
+                                     (vector_variation
+                                      (closed_interval [a,x])
+                                     f)) continuous
+                                at c within closed_interval [c,b]) [102]
+                        proof
+                          let h' g' be real^1->real^1;
+                          assume (\x.
+                                      if real_le (drop x) (drop c)
+                                      then vector_add (h x) k
+                                      else h x) =
+                                 h' [103];
+                          assume (\x.
+                                      if real_le (drop x) (drop c)
+                                      then vector_add (g x) k
+                                      else g x) =
+                                 g' [104];
+                          !x y.
+                              x IN closed_interval [c,b] /\
+                              y IN closed_interval [c,b] /\
+                              real_le (drop x) (drop y)
+                              ==> real_le
+                                  (drop
+                                  (if real_le (drop x) (drop c)
+                                   then vector_add (g x) k
+                                   else g x))
+                                  (drop
+                                  (if real_le (drop y) (drop c)
+                                   then vector_add (g y) k
+                                   else g y)) [105]
+                          proof
+                            let x y be real^1;
+                            real_le (drop x) (drop y)
+                            ==> real_le (drop y) (drop b)
+                            ==> real_le (drop c) (drop y)
+                            ==> real_le (drop x) (drop b)
+                            ==> real_le (drop c) (drop x)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop x) (drop c)
+                                 then vector_add (g x) k
+                                 else g x))
+                                (drop
+                                (if real_le (drop y) (drop c)
+                                 then vector_add (g y) k
+                                 else g y)) [106]
+                            proof
+                              assume real_le (drop x) (drop y) [107];
+                              assume real_le (drop y) (drop b) [108];
+                              assume real_le (drop c) (drop y) [109];
+                              assume real_le (drop x) (drop b) [110];
+                              assume real_le (drop c) (drop x) [111];
+                              real_le (drop c) (drop c)
+                              ==> ~real_le (drop y) (drop c)
+                              ==> real_le (drop c) (drop y)
+                              ==> real_le (drop y) (drop b)
+                              ==> real_le (drop c) (drop y)
+                              ==> real_le (drop c) (drop b)
+                              ==> real_le (drop c) (drop c)
+                              ==> (?f.
+                                       (f --> gc)
+                                       (at c within
+                                        closed_interval [c,b]) /\
+                                       ~trivial_limit
+                                        (at c within
+                                         closed_interval [c,b]) /\
+                                       eventually
+                                       (\x.
+                                            real_le (drop (f x))
+                                            (drop (g y)))
+                                       (at c within
+                                        closed_interval [c,b])) [112]
+                              proof
+                                assume real_le (drop c) (drop c) [113];
+                                assume ~real_le (drop y) (drop c) [114];
+                                assume real_le (drop c) (drop y) [115];
+                                assume real_le (drop y) (drop b) [116];
+                                assume real_le (drop c) (drop y) [117];
+                                assume real_le (drop c) (drop b) [118];
+                                assume real_le (drop c) (drop c) [119];
+                                !x'.
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x') (drop c)))
+                                    (real_sub (drop y) (drop c))
+                                    ==> real_lt (real_of_num 0)
+                                        (real_abs
+                                        (real_sub (drop x') (drop c)))
+                                    ==> real_le (drop x') (drop b)
+                                    ==> real_le (drop c) (drop x')
+                                    ==> real_le (drop (g x'))
+                                        (drop (g y)) [120]
+                                proof
+                                  let x' be real^1;
+                                  assume real_lt
+                                         (real_abs
+                                         (real_sub (drop x') (drop c)))
+                                         (real_sub (drop y) (drop c)) [121];
+                                  assume real_lt (real_of_num 0)
+                                         (real_abs
+                                         (real_sub (drop x') (drop c))) [122];
+                                  assume real_le (drop x') (drop b) [123];
+                                  assume real_le (drop c) (drop x') [124];
+                                  real_lt
+                                  (real_abs
+                                  (real_sub (drop x') (drop c)))
+                                  (real_sub (drop y) (drop c))
+                                  ==> real_lt (real_of_num 0)
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                  ==> real_le (drop x') (drop b)
+                                  ==> real_le (drop c) (drop x')
+                                  ==> real_le (drop c) (drop c)
+                                  ==> ~real_le (drop y) (drop c)
+                                  ==> real_le (drop c) (drop y)
+                                  ==> real_le (drop y) (drop b)
+                                  ==> real_le (drop c) (drop y)
+                                  ==> real_le (drop c) (drop b)
+                                  ==> real_le (drop c) (drop c)
+                                  ==> (\x.
+                                           if real_le (drop x) (drop c)
+                                           then vector_add (h x) k
+                                           else h x) =
+                                      h'
+                                  ==> (\x.
+                                           if real_le (drop x) (drop c)
+                                           then vector_add (g x) k
+                                           else g x) =
+                                      g'
+                                  ==> vector_sub hc (h c) = k
+                                  ==> (h --> hc)
+                                      (at c within
+                                       closed_interval [c,b])
+                                  ==> (g --> gc)
+                                      (at c within
+                                       closed_interval [c,b])
+                                  ==> (!x.
+                                           f x = vector_sub (g x) (h x))
+                                  ==> (!x y.
+                                           (real_le (drop a) (drop x) /\
+                                            real_le (drop x) (drop b)) /\
+                                           (real_le (drop a) (drop y) /\
+                                            real_le (drop y) (drop b)) /\
+                                           real_le (drop x) (drop y)
+                                           ==> real_le (drop (h x))
+                                               (drop (h y)))
+                                  ==> c limit_point_of
+                                      closed_interval [c,b]
+                                  ==> f continuous
+                                      at c within closed_interval [c,b]
+                                  ==> real_le (drop a) (drop c) /\
+                                      real_le (drop c) (drop b)
+                                  ==> (real_le (drop a) (drop x') /\
+                                       real_le (drop x') (drop b)) /\
+                                      (real_le (drop a) (drop y) /\
+                                       real_le (drop y) (drop b)) /\
+                                      real_le (drop x') (drop y) [125]
+                                  proof
+                                    assume real_lt
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c)))
+                                           (real_sub (drop y) (drop c)) [126];
+                                    assume real_lt (real_of_num 0)
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c))) [127];
+                                    assume real_le (drop x') (drop b) [128];
+                                    assume real_le (drop c) (drop x') [129];
+                                    assume real_le (drop c) (drop c) [130];
+                                    assume ~real_le (drop y) (drop c) [131];
+                                    assume real_le (drop c) (drop y) [132];
+                                    assume real_le (drop y) (drop b) [133];
+                                    assume real_le (drop c) (drop y) [134];
+                                    assume real_le (drop c) (drop b) [135];
+                                    assume real_le (drop c) (drop c) [136];
+                                    assume (\x.
+                                                if real_le (drop x)
+                                                   (drop c)
+                                                then vector_add (h x) k
+                                                else h x) =
+                                           h' [137];
+                                    assume (\x.
+                                                if real_le (drop x)
+                                                   (drop c)
+                                                then vector_add (g x) k
+                                                else g x) =
+                                           g' [138];
+                                    assume vector_sub hc (h c) = k [139];
+                                    assume (h --> hc)
+                                           (at c within
+                                            closed_interval [c,b]) [140];
+                                    assume (g --> gc)
+                                           (at c within
+                                            closed_interval [c,b]) [141];
+                                    assume !x.
+                                               f x =
+                                               vector_sub (g x) (h x) [142];
+                                    assume !x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)) [143];
+                                    assume (c limit_point_of
+                                           closed_interval [c,b]) [144];
+                                    assume (f continuous
+                                           at c within
+                                           closed_interval [c,b]) [145];
+                                    assume real_le (drop a) (drop c) /\
+                                           real_le (drop c) (drop b) [146];
+                                  qed
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,146,145,144,143,142,141,140,139,138,137,136,135,134,133,134,131,136,129,128,127,126;
+                                  (real_le (drop a) (drop x') /\
+                                   real_le (drop x') (drop b)) /\
+                                  (real_le (drop a) (drop y) /\
+                                   real_le (drop y) (drop b)) /\
+                                  real_le (drop x') (drop y) [147]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,76,78,82,81,86,89,101,104,103,119,118,117,116,117,114,119,124,123,122,121,125;
+                                  x' IN closed_interval [a,b] /\
+                                  y IN closed_interval [a,b] /\
+                                  real_le (drop x') (drop y) [148]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,76,78,82,81,86,89,101,104,103,119,118,117,116,117,114,119,124,123,122,121,147;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,76,78,83,82,81,86,89,101,104,103,119,118,117,116,117,114,119,124,123,122,121,148;
+                                !x.
+                                    (real_le (drop c) (drop x) /\
+                                     real_le (drop x) (drop b)) /\
+                                    real_lt (real_of_num 0)
+                                    (real_abs
+                                    (real_sub (drop x) (drop c))) /\
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x) (drop c)))
+                                    (real_sub (drop y) (drop c))
+                                    ==> real_le (drop (g x))
+                                        (drop (g y)) [149]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,76,78,83,82,81,86,89,101,104,103,119,118,117,116,117,114,119,120;
+                                !x.
+                                    x IN closed_interval [c,b] /\
+                                    real_lt (real_of_num 0)
+                                    (distance (x,c)) /\
+                                    real_lt (distance (x,c))
+                                    (real_sub (drop y) (drop c))
+                                    ==> real_le (drop (g x))
+                                        (drop (g y)) [150]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,76,78,83,82,81,86,89,101,104,103,119,118,117,116,117,114,119,149;
+                                real_lt (real_of_num 0)
+                                (real_sub (drop y) (drop c)) /\
+                                (!x.
+                                     x IN closed_interval [c,b] /\
+                                     real_lt (real_of_num 0)
+                                     (distance (x,c)) /\
+                                     real_lt (distance (x,c))
+                                     (real_sub (drop y) (drop c))
+                                     ==> real_le (drop (g x))
+                                         (drop (g y))) [151]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC]),4,3,76,78,83,82,81,86,89,101,104,103,119,118,117,116,117,114,119,150;
+                                ?d.
+                                    real_lt (real_of_num 0) d /\
+                                    (!x.
+                                         x IN closed_interval [c,b] /\
+                                         real_lt (real_of_num 0)
+                                         (distance (x,c)) /\
+                                         real_lt (distance (x,c)) d
+                                         ==> real_le (drop (g x))
+                                             (drop (g y))) [152]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "drop y - drop c")),4,3,76,78,83,82,81,86,89,101,104,103,119,118,117,116,117,114,119,151;
+                                (g --> gc)
+                                (at c within closed_interval [c,b]) /\
+                                ~trivial_limit
+                                 (at c within closed_interval [c,b]) /\
+                                eventually
+                                (\x. real_le (drop (g x)) (drop (g y)))
+                                (at c within closed_interval [c,b]) [153]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [TRIVIAL_LIMIT_WITHIN; EVENTUALLY_WITHIN]),4,3,76,78,83,82,81,86,89,101,104,103,119,118,117,116,117,114,119,152;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "g:real^1->real^1")),4,3,76,78,83,82,81,86,89,101,104,103,119,118,117,116,117,114,119,153;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (then_
+  (then_
+     (then_
+        (thenl_
+           (then_
+              (thenl_
+                 (then_
+                    (then_
+                       (then_
+                          (thenl_
+                             (ASM_CASES_TAC (parse_term "drop y <= drop c"))
+                             [then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (thenl_
+                                               (SUBGOAL_THEN
+                                                  (parse_term
+                                                     "drop x <= drop c")
+                                                  ASSUME_TAC)
+                                               [ASM_REAL_ARITH_TAC;
+                                               ASM_REWRITE_TAC []])
+                                            (REWRITE_TAC
+                                               [DROP_ADD; REAL_LE_RADD]))
+                                         (FIRST_X_ASSUM MATCH_MP_TAC))
+                                      (REWRITE_TAC [IN_INTERVAL_1]))
+                                   (RULE_ASSUM_TAC
+                                      (REWRITE_RULE [IN_INTERVAL_1])))
+                                ASM_REAL_ARITH_TAC;
+                             ALL_TAC]) (ASM_REWRITE_TAC [])) COND_CASES_TAC)
+                    (ASM_REWRITE_TAC []))
+                 [ALL_TAC;
+                 then_
+                   (then_
+                      (then_ (FIRST_X_ASSUM MATCH_MP_TAC)
+                         (REWRITE_TAC [IN_INTERVAL_1]))
+                      (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])))
+                   ASM_REAL_ARITH_TAC])
+              (SUBGOAL_THEN (parse_term "x:real^1 = c") SUBST_ALL_TAC))
+           [then_ (REWRITE_TAC [GSYM DROP_EQ]) ASM_REAL_ARITH_TAC; ALL_TAC])
+        (FIRST_X_ASSUM
+           ((o) MATCH_MP_TAC
+              (MATCH_MP
+                 (MESON []
+                    (parse_term
+                       "gc - g c = k\n         ==> drop(g c + (gc - g c)) <= b ==> drop(g c + k) <= b"))))))
+     (REWRITE_TAC [VECTOR_ARITH (parse_term "a + b - a:real^1 = b")]))
+  (MATCH_MP_TAC
+     (ISPEC (parse_term "at c within interval[c:real^1,b]") LIM_DROP_UBOUND))),4,3,76,78,83,82,81,86,89,91,101,104,103,111,110,109,108,107,112;
+                            (real_le (drop c) (drop x) /\
+                             real_le (drop x) (drop b)) /\
+                            (real_le (drop c) (drop y) /\
+                             real_le (drop y) (drop b)) /\
+                            real_le (drop x) (drop y)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop x) (drop c)
+                                 then vector_add (g x) k
+                                 else g x))
+                                (drop
+                                (if real_le (drop y) (drop c)
+                                 then vector_add (g y) k
+                                 else g y)) [154]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,106;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,76,78,83,82,81,86,89,91,101,104,103,154;
+                          !x y.
+                              x IN closed_interval [c,b] /\
+                              y IN closed_interval [c,b] /\
+                              real_le (drop x) (drop y)
+                              ==> real_le
+                                  (drop
+                                  (if real_le (drop x) (drop c)
+                                   then vector_add (h x) k
+                                   else h x))
+                                  (drop
+                                  (if real_le (drop y) (drop c)
+                                   then vector_add (h y) k
+                                   else h y)) [155]
+                          proof
+                            let x y be real^1;
+                            real_le (drop x) (drop y)
+                            ==> real_le (drop y) (drop b)
+                            ==> real_le (drop c) (drop y)
+                            ==> real_le (drop x) (drop b)
+                            ==> real_le (drop c) (drop x)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop x) (drop c)
+                                 then vector_add (h x) k
+                                 else h x))
+                                (drop
+                                (if real_le (drop y) (drop c)
+                                 then vector_add (h y) k
+                                 else h y)) [156]
+                            proof
+                              assume real_le (drop x) (drop y) [157];
+                              assume real_le (drop y) (drop b) [158];
+                              assume real_le (drop c) (drop y) [159];
+                              assume real_le (drop x) (drop b) [160];
+                              assume real_le (drop c) (drop x) [161];
+                              real_le (drop c) (drop c)
+                              ==> ~real_le (drop y) (drop c)
+                              ==> real_le (drop c) (drop y)
+                              ==> real_le (drop y) (drop b)
+                              ==> real_le (drop c) (drop y)
+                              ==> real_le (drop c) (drop b)
+                              ==> real_le (drop c) (drop c)
+                              ==> (?f.
+                                       (f --> hc)
+                                       (at c within
+                                        closed_interval [c,b]) /\
+                                       ~trivial_limit
+                                        (at c within
+                                         closed_interval [c,b]) /\
+                                       eventually
+                                       (\x.
+                                            real_le (drop (f x))
+                                            (drop (h y)))
+                                       (at c within
+                                        closed_interval [c,b])) [162]
+                              proof
+                                assume real_le (drop c) (drop c) [163];
+                                assume ~real_le (drop y) (drop c) [164];
+                                assume real_le (drop c) (drop y) [165];
+                                assume real_le (drop y) (drop b) [166];
+                                assume real_le (drop c) (drop y) [167];
+                                assume real_le (drop c) (drop b) [168];
+                                assume real_le (drop c) (drop c) [169];
+                                !x'.
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x') (drop c)))
+                                    (real_sub (drop y) (drop c))
+                                    ==> real_lt (real_of_num 0)
+                                        (real_abs
+                                        (real_sub (drop x') (drop c)))
+                                    ==> real_le (drop x') (drop b)
+                                    ==> real_le (drop c) (drop x')
+                                    ==> real_le (drop (h x'))
+                                        (drop (h y)) [170]
+                                proof
+                                  let x' be real^1;
+                                  assume real_lt
+                                         (real_abs
+                                         (real_sub (drop x') (drop c)))
+                                         (real_sub (drop y) (drop c)) [171];
+                                  assume real_lt (real_of_num 0)
+                                         (real_abs
+                                         (real_sub (drop x') (drop c))) [172];
+                                  assume real_le (drop x') (drop b) [173];
+                                  assume real_le (drop c) (drop x') [174];
+                                  real_lt
+                                  (real_abs
+                                  (real_sub (drop x') (drop c)))
+                                  (real_sub (drop y) (drop c))
+                                  ==> real_lt (real_of_num 0)
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                  ==> real_le (drop x') (drop b)
+                                  ==> real_le (drop c) (drop x')
+                                  ==> real_le (drop c) (drop c)
+                                  ==> ~real_le (drop y) (drop c)
+                                  ==> real_le (drop c) (drop y)
+                                  ==> real_le (drop y) (drop b)
+                                  ==> real_le (drop c) (drop y)
+                                  ==> real_le (drop c) (drop b)
+                                  ==> real_le (drop c) (drop c)
+                                  ==> (\x.
+                                           if real_le (drop x) (drop c)
+                                           then vector_add (h x) k
+                                           else h x) =
+                                      h'
+                                  ==> (\x.
+                                           if real_le (drop x) (drop c)
+                                           then vector_add (g x) k
+                                           else g x) =
+                                      g'
+                                  ==> vector_sub gc (g c) = k
+                                  ==> (h --> hc)
+                                      (at c within
+                                       closed_interval [c,b])
+                                  ==> (g --> gc)
+                                      (at c within
+                                       closed_interval [c,b])
+                                  ==> (!x.
+                                           f x = vector_sub (g x) (h x))
+                                  ==> (!x y.
+                                           (real_le (drop a) (drop x) /\
+                                            real_le (drop x) (drop b)) /\
+                                           (real_le (drop a) (drop y) /\
+                                            real_le (drop y) (drop b)) /\
+                                           real_le (drop x) (drop y)
+                                           ==> real_le (drop (g x))
+                                               (drop (g y)))
+                                  ==> c limit_point_of
+                                      closed_interval [c,b]
+                                  ==> f continuous
+                                      at c within closed_interval [c,b]
+                                  ==> real_le (drop a) (drop c) /\
+                                      real_le (drop c) (drop b)
+                                  ==> (real_le (drop a) (drop x') /\
+                                       real_le (drop x') (drop b)) /\
+                                      (real_le (drop a) (drop y) /\
+                                       real_le (drop y) (drop b)) /\
+                                      real_le (drop x') (drop y) [175]
+                                  proof
+                                    assume real_lt
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c)))
+                                           (real_sub (drop y) (drop c)) [176];
+                                    assume real_lt (real_of_num 0)
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c))) [177];
+                                    assume real_le (drop x') (drop b) [178];
+                                    assume real_le (drop c) (drop x') [179];
+                                    assume real_le (drop c) (drop c) [180];
+                                    assume ~real_le (drop y) (drop c) [181];
+                                    assume real_le (drop c) (drop y) [182];
+                                    assume real_le (drop y) (drop b) [183];
+                                    assume real_le (drop c) (drop y) [184];
+                                    assume real_le (drop c) (drop b) [185];
+                                    assume real_le (drop c) (drop c) [186];
+                                    assume (\x.
+                                                if real_le (drop x)
+                                                   (drop c)
+                                                then vector_add (h x) k
+                                                else h x) =
+                                           h' [187];
+                                    assume (\x.
+                                                if real_le (drop x)
+                                                   (drop c)
+                                                then vector_add (g x) k
+                                                else g x) =
+                                           g' [188];
+                                    assume vector_sub gc (g c) = k [189];
+                                    assume (h --> hc)
+                                           (at c within
+                                            closed_interval [c,b]) [190];
+                                    assume (g --> gc)
+                                           (at c within
+                                            closed_interval [c,b]) [191];
+                                    assume !x.
+                                               f x =
+                                               vector_sub (g x) (h x) [192];
+                                    assume !x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)) [193];
+                                    assume (c limit_point_of
+                                           closed_interval [c,b]) [194];
+                                    assume (f continuous
+                                           at c within
+                                           closed_interval [c,b]) [195];
+                                    assume real_le (drop a) (drop c) /\
+                                           real_le (drop c) (drop b) [196];
+                                  qed
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,196,195,194,193,192,191,190,189,188,187,186,185,184,183,184,181,186,179,178,177,176;
+                                  (real_le (drop a) (drop x') /\
+                                   real_le (drop x') (drop b)) /\
+                                  (real_le (drop a) (drop y) /\
+                                   real_le (drop y) (drop b)) /\
+                                  real_le (drop x') (drop y) [197]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,76,78,83,81,86,89,91,104,103,169,168,167,166,167,164,169,174,173,172,171,175;
+                                  x' IN closed_interval [a,b] /\
+                                  y IN closed_interval [a,b] /\
+                                  real_le (drop x') (drop y) [198]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,76,78,83,81,86,89,91,104,103,169,168,167,166,167,164,169,174,173,172,171,197;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,76,78,83,82,81,86,89,91,104,103,169,168,167,166,167,164,169,174,173,172,171,198;
+                                !x.
+                                    (real_le (drop c) (drop x) /\
+                                     real_le (drop x) (drop b)) /\
+                                    real_lt (real_of_num 0)
+                                    (real_abs
+                                    (real_sub (drop x) (drop c))) /\
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop x) (drop c)))
+                                    (real_sub (drop y) (drop c))
+                                    ==> real_le (drop (h x))
+                                        (drop (h y)) [199]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,76,78,83,82,81,86,89,91,104,103,169,168,167,166,167,164,169,170;
+                                !x.
+                                    x IN closed_interval [c,b] /\
+                                    real_lt (real_of_num 0)
+                                    (distance (x,c)) /\
+                                    real_lt (distance (x,c))
+                                    (real_sub (drop y) (drop c))
+                                    ==> real_le (drop (h x))
+                                        (drop (h y)) [200]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,76,78,83,82,81,86,89,91,104,103,169,168,167,166,167,164,169,199;
+                                real_lt (real_of_num 0)
+                                (real_sub (drop y) (drop c)) /\
+                                (!x.
+                                     x IN closed_interval [c,b] /\
+                                     real_lt (real_of_num 0)
+                                     (distance (x,c)) /\
+                                     real_lt (distance (x,c))
+                                     (real_sub (drop y) (drop c))
+                                     ==> real_le (drop (h x))
+                                         (drop (h y))) [201]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC]),4,3,76,78,83,82,81,86,89,91,104,103,169,168,167,166,167,164,169,200;
+                                ?d.
+                                    real_lt (real_of_num 0) d /\
+                                    (!x.
+                                         x IN closed_interval [c,b] /\
+                                         real_lt (real_of_num 0)
+                                         (distance (x,c)) /\
+                                         real_lt (distance (x,c)) d
+                                         ==> real_le (drop (h x))
+                                             (drop (h y))) [202]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "drop y - drop c")),4,3,76,78,83,82,81,86,89,91,104,103,169,168,167,166,167,164,169,201;
+                                (h --> hc)
+                                (at c within closed_interval [c,b]) /\
+                                ~trivial_limit
+                                 (at c within closed_interval [c,b]) /\
+                                eventually
+                                (\x. real_le (drop (h x)) (drop (h y)))
+                                (at c within closed_interval [c,b]) [203]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [TRIVIAL_LIMIT_WITHIN; EVENTUALLY_WITHIN]),4,3,76,78,83,82,81,86,89,91,104,103,169,168,167,166,167,164,169,202;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "h:real^1->real^1")),4,3,76,78,83,82,81,86,89,91,104,103,169,168,167,166,167,164,169,203;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (then_
+  (then_
+     (then_
+        (thenl_
+           (then_
+              (thenl_
+                 (then_
+                    (then_
+                       (then_
+                          (thenl_
+                             (ASM_CASES_TAC (parse_term "drop y <= drop c"))
+                             [then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (thenl_
+                                               (SUBGOAL_THEN
+                                                  (parse_term
+                                                     "drop x <= drop c")
+                                                  ASSUME_TAC)
+                                               [ASM_REAL_ARITH_TAC;
+                                               ASM_REWRITE_TAC []])
+                                            (REWRITE_TAC
+                                               [DROP_ADD; REAL_LE_RADD]))
+                                         (FIRST_X_ASSUM MATCH_MP_TAC))
+                                      (REWRITE_TAC [IN_INTERVAL_1]))
+                                   (RULE_ASSUM_TAC
+                                      (REWRITE_RULE [IN_INTERVAL_1])))
+                                ASM_REAL_ARITH_TAC;
+                             ALL_TAC]) (ASM_REWRITE_TAC [])) COND_CASES_TAC)
+                    (ASM_REWRITE_TAC []))
+                 [ALL_TAC;
+                 then_
+                   (then_
+                      (then_ (FIRST_X_ASSUM MATCH_MP_TAC)
+                         (REWRITE_TAC [IN_INTERVAL_1]))
+                      (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])))
+                   ASM_REAL_ARITH_TAC])
+              (SUBGOAL_THEN (parse_term "x:real^1 = c") SUBST_ALL_TAC))
+           [then_ (REWRITE_TAC [GSYM DROP_EQ]) ASM_REAL_ARITH_TAC; ALL_TAC])
+        (FIRST_X_ASSUM
+           ((o) MATCH_MP_TAC
+              (MATCH_MP
+                 (MESON []
+                    (parse_term
+                       "gc - g c = k\n         ==> drop(g c + (gc - g c)) <= b ==> drop(g c + k) <= b"))))))
+     (REWRITE_TAC [VECTOR_ARITH (parse_term "a + b - a:real^1 = b")]))
+  (MATCH_MP_TAC
+     (ISPEC (parse_term "at c within interval[c:real^1,b]") LIM_DROP_UBOUND))),4,3,76,78,83,82,81,86,89,91,101,104,103,161,160,159,158,157,162;
+                            (real_le (drop c) (drop x) /\
+                             real_le (drop x) (drop b)) /\
+                            (real_le (drop c) (drop y) /\
+                             real_le (drop y) (drop b)) /\
+                            real_le (drop x) (drop y)
+                            ==> real_le
+                                (drop
+                                (if real_le (drop x) (drop c)
+                                 then vector_add (h x) k
+                                 else h x))
+                                (drop
+                                (if real_le (drop y) (drop c)
+                                 then vector_add (h y) k
+                                 else h y)) [204]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,156;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,76,78,83,82,81,86,89,91,101,104,103,204;
+                          (!x y.
+                               x IN closed_interval [c,b] /\
+                               y IN closed_interval [c,b] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le
+                                   (drop
+                                   (if real_le (drop x) (drop c)
+                                    then vector_add (g x) k
+                                    else g x))
+                                   (drop
+                                   (if real_le (drop y) (drop c)
+                                    then vector_add (g y) k
+                                    else g y))) /\
+                          (!x y.
+                               x IN closed_interval [c,b] /\
+                               y IN closed_interval [c,b] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le
+                                   (drop
+                                   (if real_le (drop x) (drop c)
+                                    then vector_add (h x) k
+                                    else h x))
+                                   (drop
+                                   (if real_le (drop y) (drop c)
+                                    then vector_add (h y) k
+                                    else h y))) [205]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,105,155;
+                          (!x y.
+                               x IN closed_interval [c,b] /\
+                               y IN closed_interval [c,b] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le (drop (g' x)) (drop (g' y))) /\
+                          (!x y.
+                               x IN closed_interval [c,b] /\
+                               y IN closed_interval [c,b] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le (drop (h' x)) (drop (h' y))) [206]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,76,78,83,82,81,86,89,91,101,104,103,205;
+                          ((!x y.
+                               x IN closed_interval [c,b] /\
+                               y IN closed_interval [c,b] /\
+                               real_le (drop x) (drop y)
+                               ==> real_le (drop (h' x)) (drop (h' y)))
+                          ==> (!x y.
+                                   x IN closed_interval [c,b] /\
+                                   y IN closed_interval [c,b] /\
+                                   real_le (drop x) (drop y)
+                                   ==> real_le (drop (g' x))
+                                       (drop (g' y)))
+                          ==> (\x.
+                                   lift
+                                   (vector_variation
+                                    (closed_interval [a,x])
+                                   f)) continuous
+                              at c within closed_interval [c,b]) [207]
+                          proof
+                            assume !x y.
+                                       x IN closed_interval [c,b] /\
+                                       y IN closed_interval [c,b] /\
+                                       real_le (drop x) (drop y)
+                                       ==> real_le (drop (h' x))
+                                           (drop (h' y)) [208];
+                            assume !x y.
+                                       x IN closed_interval [c,b] /\
+                                       y IN closed_interval [c,b] /\
+                                       real_le (drop x) (drop y)
+                                       ==> real_le (drop (g' x))
+                                           (drop (g' y)) [209];
+                            (!x y.
+                                 x IN closed_interval [c,b] /\
+                                 y IN closed_interval [c,b] /\
+                                 real_le (drop x) (drop y)
+                                 ==> real_le (drop (h' x))
+                                     (drop (h' y)))
+                            ==> (!x y.
+                                     x IN closed_interval [c,b] /\
+                                     y IN closed_interval [c,b] /\
+                                     real_le (drop x) (drop y)
+                                     ==> real_le (drop (g' x))
+                                         (drop (g' y)))
+                            ==> (\x.
+                                     if real_le (drop x) (drop c)
+                                     then vector_add (h x) k
+                                     else h x) =
+                                h'
+                            ==> (\x.
+                                     if real_le (drop x) (drop c)
+                                     then vector_add (g x) k
+                                     else g x) =
+                                g'
+                            ==> vector_add (h c) k = hc
+                            ==> vector_add (g c) k = gc
+                            ==> ((\x.
+                                      if real_le (drop x) (drop c)
+                                      then vector_add (g x) k
+                                      else g x) -->
+                                 vector_add (g c) k)
+                                (at c within closed_interval [c,b]) /\
+                                ((\x.
+                                      if real_le (drop x) (drop c)
+                                      then vector_add (h x) k
+                                      else h x) -->
+                                 vector_add (h c) k)
+                                (at c within closed_interval [c,b]) [210]
+                            proof
+                              assume !x y.
+                                         x IN closed_interval [c,b] /\
+                                         y IN closed_interval [c,b] /\
+                                         real_le (drop x) (drop y)
+                                         ==> real_le (drop (h' x))
+                                             (drop (h' y)) [211];
+                              assume !x y.
+                                         x IN closed_interval [c,b] /\
+                                         y IN closed_interval [c,b] /\
+                                         real_le (drop x) (drop y)
+                                         ==> real_le (drop (g' x))
+                                             (drop (g' y)) [212];
+                              assume (\x.
+                                          if real_le (drop x) (drop c)
+                                          then vector_add (h x) k
+                                          else h x) =
+                                     h' [213];
+                              assume (\x.
+                                          if real_le (drop x) (drop c)
+                                          then vector_add (g x) k
+                                          else g x) =
+                                     g' [214];
+                              assume vector_add (h c) k = hc [215];
+                              assume vector_add (g c) k = gc [216];
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop c)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop b)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_of_num 0)
+                                                    e)) [217]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC [REAL_LT_01]),4,3,76,78,83,82,81,89,216,215,214,213,212,211;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop c)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop b)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (g x)
+                                                     (g x)))
+                                                    (drop (vec 0))))
+                                                    e)) [218]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB_REFL; DROP_VEC; REAL_SUB_REFL; REAL_ABS_NUM]),4,3,76,78,83,82,81,89,216,215,214,213,212,211,217;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop c)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop b)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (g x)
+                                                     (if real_le
+                                                         (drop x)
+                                                         (drop c)
+                                                      then vector_add
+                                                           (g x)
+                                                           k
+                                                      else g x)))
+                                                    (drop (vec 0))))
+                                                    e)) [219]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [REAL_ARITH (parse_term "c <= x /\\ &0 < abs(x - c) ==> ~(x <= c)")]),4,3,76,78,83,82,81,89,216,215,214,213,212,211,218;
+                              ((\x.
+                                    vector_sub (g x)
+                                    (if real_le (drop x) (drop c)
+                                     then vector_add (g x) k
+                                     else g x)) -->
+                               vec 0)
+                              (at c within closed_interval [c,b]) [220]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIM_WITHIN; DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,76,78,83,82,81,89,216,215,214,213,212,211,219;
+                              ((\x. vector_sub (g x) (g' x)) --> vec 0)
+                              (at c within closed_interval [c,b]) [221]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,76,78,83,82,81,89,216,215,214,213,212,211,220;
+                              (g' --> gc)
+                              (at c within closed_interval [c,b]) [222]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] LIM_TRANSFORM)))),4,3,76,78,83,82,81,86,89,216,215,214,213,212,211,221;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop c)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop b)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (h x)
+                                                     (h x)))
+                                                    (drop (vec 0))))
+                                                    e)) [223]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB_REFL; DROP_VEC; REAL_SUB_REFL; REAL_ABS_NUM]),4,3,76,78,83,82,81,86,216,215,214,213,212,211,217;
+                              !e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x.
+                                                (real_le (drop c)
+                                                 (drop x) /\
+                                                 real_le (drop x)
+                                                 (drop b)) /\
+                                                real_lt (real_of_num 0)
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c))) /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x)
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop
+                                                     (vector_sub (h x)
+                                                     (if real_le
+                                                         (drop x)
+                                                         (drop c)
+                                                      then vector_add
+                                                           (h x)
+                                                           k
+                                                      else h x)))
+                                                    (drop (vec 0))))
+                                                    e)) [224]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [REAL_ARITH (parse_term "c <= x /\\ &0 < abs(x - c) ==> ~(x <= c)")]),4,3,76,78,83,82,81,86,216,215,214,213,212,211,223;
+                              ((\x.
+                                    vector_sub (h x)
+                                    (if real_le (drop x) (drop c)
+                                     then vector_add (h x) k
+                                     else h x)) -->
+                               vec 0)
+                              (at c within closed_interval [c,b]) [225]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIM_WITHIN; DIST_REAL; GSYM drop; IN_INTERVAL_1]),4,3,76,78,83,82,81,86,216,215,214,213,212,211,224;
+                              ((\x. vector_sub (h x) (h' x)) --> vec 0)
+                              (at c within closed_interval [c,b]) [226]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,76,78,83,82,81,86,216,215,214,213,212,211,225;
+                              (h' --> hc)
+                              (at c within closed_interval [c,b]) [227]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] LIM_TRANSFORM)))),4,3,76,78,83,82,81,86,89,216,215,214,213,212,211,226;
+                              (g' --> gc)
+                              (at c within closed_interval [c,b]) /\
+                              (h' --> hc)
+                              (at c within closed_interval [c,b]) [228]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,76,78,83,82,81,86,89,216,215,214,213,212,211,222,227;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,76,78,83,82,81,86,89,216,215,214,213,212,211,228;
+                            ((\x.
+                                  if real_le (drop x) (drop c)
+                                  then vector_add (g x) k
+                                  else g x) -->
+                             vector_add (g c) k)
+                            (at c within closed_interval [c,b]) /\
+                            ((\x.
+                                  if real_le (drop x) (drop c)
+                                  then vector_add (h x) k
+                                  else h x) -->
+                             vector_add (h c) k)
+                            (at c within closed_interval [c,b]) [229]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [VECTOR_ARITH (parse_term "g - g':real^1 = k <=> g' + k = g")])),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,210;
+                            ((\x.
+                                 if real_le (drop x) (drop c)
+                                 then vector_add (g x) k
+                                 else g x) continuous
+                            at c within closed_interval [c,b] /\
+                            (\x.
+                                 if real_le (drop x) (drop c)
+                                 then vector_add (h x) k
+                                 else h x) continuous
+                            at c within closed_interval [c,b]) [230]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_WITHIN; REAL_LE_REFL]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,229;
+                            (g' continuous
+                            at c within closed_interval [c,b] /\
+                            h' continuous
+                            at c within closed_interval [c,b]) [231]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,230;
+                            !e.
+                                real_lt (real_of_num 0) e
+                                ==> (real_lt (real_of_num 0)
+                                     (real_div e (real_of_num 2))
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [c,b] /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)))))
+                                ==> (real_lt (real_of_num 0)
+                                     (real_div e (real_of_num 2))
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [c,b] /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)))))
+                                ==> (?d.
+                                         real_lt (real_of_num 0) d /\
+                                         (!x'.
+                                              x' IN
+                                              closed_interval [c,b] /\
+                                              real_lt
+                                              (real_abs
+                                              (real_sub (drop x')
+                                              (drop c)))
+                                              d
+                                              ==> real_lt
+                                                  (real_abs
+                                                  (real_sub
+                                                   (vector_variation
+                                                    (closed_interval
+                                                    [a,x'])
+                                                   f)
+                                                  (vector_variation
+                                                   (closed_interval
+                                                   [a,c])
+                                                  f)))
+                                                  e)) [232]
+                            proof
+                              let e be real;
+                              assume real_lt (real_of_num 0) e [233];
+                              !d2.
+                                  (!x'.
+                                       x' IN closed_interval [c,b] /\
+                                       real_lt
+                                       (real_abs
+                                       (real_sub (drop x') (drop c)))
+                                       d2
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub (drop (h' x'))
+                                           (drop (h' c))))
+                                           (real_div e (real_of_num 2)))
+                                  ==> real_lt (real_of_num 0) d2
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x'.
+                                                x' IN
+                                                closed_interval [c,b] /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x')
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (drop (g' x'))
+                                                    (drop (g' c))))
+                                                    (real_div e
+                                                    (real_of_num 2))))
+                                  ==> (?d.
+                                           real_lt (real_of_num 0) d /\
+                                           (!x'.
+                                                x' IN
+                                                closed_interval [c,b] /\
+                                                real_lt
+                                                (real_abs
+                                                (real_sub (drop x')
+                                                (drop c)))
+                                                d
+                                                ==> real_lt
+                                                    (real_abs
+                                                    (real_sub
+                                                     (vector_variation
+                                                      (closed_interval
+                                                      [a,x'])
+                                                     f)
+                                                    (vector_variation
+                                                     (closed_interval
+                                                     [a,c])
+                                                    f)))
+                                                    e)) [234]
+                              proof
+                                let d2 be real;
+                                assume !x'.
+                                           x' IN closed_interval [c,b] /\
+                                           real_lt
+                                           (real_abs
+                                           (real_sub (drop x')
+                                           (drop c)))
+                                           d2
+                                           ==> real_lt
+                                               (real_abs
+                                               (real_sub (drop (h' x'))
+                                               (drop (h' c))))
+                                               (real_div e
+                                               (real_of_num 2)) [235];
+                                assume real_lt (real_of_num 0) d2 [236];
+                                !d1.
+                                    (!x'.
+                                         x' IN closed_interval [c,b] /\
+                                         real_lt
+                                         (real_abs
+                                         (real_sub (drop x') (drop c)))
+                                         d1
+                                         ==> real_lt
+                                             (real_abs
+                                             (real_sub (drop (g' x'))
+                                             (drop (g' c))))
+                                             (real_div e
+                                             (real_of_num 2)))
+                                    ==> real_lt (real_of_num 0) d1
+                                    ==> (?d.
+                                             real_lt (real_of_num 0) d /\
+                                             (!x'.
+                                                  x' IN
+                                                  closed_interval [c,b] /\
+                                                  real_lt
+                                                  (real_abs
+                                                  (real_sub (drop x')
+                                                  (drop c)))
+                                                  d
+                                                  ==> real_lt
+                                                      (real_abs
+                                                      (real_sub
+                                                       (vector_variation
+                                                        (closed_interval
+                                                        [a,x'])
+                                                       f)
+                                                      (vector_variation
+                                                       (closed_interval
+                                                       [a,c])
+                                                      f)))
+                                                      e)) [237]
+                                proof
+                                  let d1 be real;
+                                  assume !x'.
+                                             x' IN
+                                             closed_interval [c,b] /\
+                                             real_lt
+                                             (real_abs
+                                             (real_sub (drop x')
+                                             (drop c)))
+                                             d1
+                                             ==> real_lt
+                                                 (real_abs
+                                                 (real_sub
+                                                  (drop (g' x'))
+                                                 (drop (g' c))))
+                                                 (real_div e
+                                                 (real_of_num 2)) [238];
+                                  assume real_lt (real_of_num 0) d1 [239];
+                                  !d.
+                                      d IN closed_interval [c,b] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d1 /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,d])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [240]
+                                  proof
+                                    let d be real^1;
+                                    real_lt
+                                    (real_abs
+                                    (real_sub (drop d) (drop c)))
+                                    d2
+                                    ==> real_lt
+                                        (real_abs
+                                        (real_sub (drop d) (drop c)))
+                                        d1
+                                    ==> d IN closed_interval [c,b]
+                                    ==> real_lt
+                                        (real_abs
+                                        (real_sub
+                                         (vector_variation
+                                          (closed_interval [a,d])
+                                         f)
+                                        (vector_variation
+                                         (closed_interval [a,c])
+                                        f)))
+                                        e [241]
+                                    proof
+                                      assume real_lt
+                                             (real_abs
+                                             (real_sub (drop d)
+                                             (drop c)))
+                                             d2 [242];
+                                      assume real_lt
+                                             (real_abs
+                                             (real_sub (drop d)
+                                             (drop c)))
+                                             d1 [243];
+                                      assume (d IN closed_interval [c,b]) [244];
+                                      (real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub (drop d) (drop c)))
+                                          d1
+                                      ==> real_le (drop c) (drop d) /\
+                                          real_le (drop d) (drop b)
+                                      ==> (!x'.
+                                               (real_le (drop c)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop b)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d1
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d1
+                                      ==> (!x'.
+                                               (real_le (drop c)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop b)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d2
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d2
+                                      ==> real_lt (real_of_num 0) e
+                                      ==> (!x y.
+                                               (real_le (drop c)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop c)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (h' x))
+                                                   (drop (h' y)))
+                                      ==> (!x y.
+                                               (real_le (drop c)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop c)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (g' x))
+                                                   (drop (g' y)))
+                                      ==> (\x.
+                                               if real_le (drop x)
+                                                  (drop c)
+                                               then vector_add (h x) k
+                                               else h x) =
+                                          h'
+                                      ==> (\x.
+                                               if real_le (drop x)
+                                                  (drop c)
+                                               then vector_add (g x) k
+                                               else g x) =
+                                          g'
+                                      ==> vector_sub hc (h c) = k
+                                      ==> vector_sub gc (g c) = k
+                                      ==> (h --> hc)
+                                          (at c within
+                                           closed_interval [c,b])
+                                      ==> (g --> gc)
+                                          (at c within
+                                           closed_interval [c,b])
+                                      ==> (!x.
+                                               f x =
+                                               vector_sub (g x) (h x))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)))
+                                      ==> c limit_point_of
+                                          closed_interval [c,b]
+                                      ==> f continuous
+                                          at c within
+                                          closed_interval [c,b]
+                                      ==> real_le (drop a) (drop c) /\
+                                          real_le (drop c) (drop b)
+                                      ==> real_le (drop a) (drop c) /\
+                                          real_le (drop c) (drop d) /\
+                                          f has_bounded_variation_on
+                                          closed_interval [a,d]) [245]
+                                      proof
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d2 [246];
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d1 [247];
+                                        assume real_le (drop c)
+                                               (drop d) /\
+                                               real_le (drop d)
+                                               (drop b) [248];
+                                        assume !x'.
+                                                   (real_le (drop c)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop b)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d1
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [249];
+                                        assume real_lt (real_of_num 0)
+                                               d1 [250];
+                                        assume !x'.
+                                                   (real_le (drop c)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop b)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d2
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [251];
+                                        assume real_lt (real_of_num 0)
+                                               d2 [252];
+                                        assume real_lt (real_of_num 0)
+                                               e [253];
+                                        assume !x y.
+                                                   (real_le (drop c)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop c)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h' x))
+                                                       (drop (h' y)) [254];
+                                        assume !x y.
+                                                   (real_le (drop c)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop c)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g' x))
+                                                       (drop (g' y)) [255];
+                                        assume (\x.
+                                                    if real_le (drop x)
+                                                       (drop c)
+                                                    then vector_add
+                                                         (h x)
+                                                         k
+                                                    else h x) =
+                                               h' [256];
+                                        assume (\x.
+                                                    if real_le (drop x)
+                                                       (drop c)
+                                                    then vector_add
+                                                         (g x)
+                                                         k
+                                                    else g x) =
+                                               g' [257];
+                                        assume vector_sub hc (h c) = k [258];
+                                        assume vector_sub gc (g c) = k [259];
+                                        assume (h --> hc)
+                                               (at c within
+                                                closed_interval [c,b]) [260];
+                                        assume (g --> gc)
+                                               (at c within
+                                                closed_interval [c,b]) [261];
+                                        assume !x.
+                                                   f x =
+                                                   vector_sub (g x)
+                                                   (h x) [262];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h x))
+                                                       (drop (h y)) [263];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g x))
+                                                       (drop (g y)) [264];
+                                        assume (c limit_point_of
+                                               closed_interval [c,b]) [265];
+                                        assume (f continuous
+                                               at c within
+                                               closed_interval [c,b]) [266];
+                                        assume real_le (drop a)
+                                               (drop c) /\
+                                               real_le (drop c)
+                                               (drop b) [267];
+                                        real_lt (drop d) (drop a) \/
+                                        real_le (drop a) (drop a) /\
+                                        real_le (drop a) (drop d) /\
+                                        real_le (drop d) (drop b) [268]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246;
+                                        (closed_interval [a,d] SUBSET
+                                        closed_interval [a,b]) [269]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,268;
+                                        (f has_bounded_variation_on
+                                        closed_interval [a,d]) [270]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,269;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC])),4,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,270;
+                                      (real_le (drop a) (drop c) /\
+                                      real_le (drop c) (drop d) /\
+                                      f has_bounded_variation_on
+                                      closed_interval [a,d]) [271]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,245;
+                                      (real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub (drop d) (drop c)))
+                                          d1
+                                      ==> real_le (drop c) (drop d) /\
+                                          real_le (drop d) (drop b)
+                                      ==> (!x'.
+                                               (real_le (drop c)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop b)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d1
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d1
+                                      ==> (!x'.
+                                               (real_le (drop c)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop b)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d2
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d2
+                                      ==> real_lt (real_of_num 0) e
+                                      ==> (!x y.
+                                               (real_le (drop c)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop c)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (h' x))
+                                                   (drop (h' y)))
+                                      ==> (!x y.
+                                               (real_le (drop c)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop c)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (g' x))
+                                                   (drop (g' y)))
+                                      ==> (\x.
+                                               if real_le (drop x)
+                                                  (drop c)
+                                               then vector_add (h x) k
+                                               else h x) =
+                                          h'
+                                      ==> (\x.
+                                               if real_le (drop x)
+                                                  (drop c)
+                                               then vector_add (g x) k
+                                               else g x) =
+                                          g'
+                                      ==> vector_sub hc (h c) = k
+                                      ==> vector_sub gc (g c) = k
+                                      ==> (h --> hc)
+                                          (at c within
+                                           closed_interval [c,b])
+                                      ==> (g --> gc)
+                                          (at c within
+                                           closed_interval [c,b])
+                                      ==> (!x.
+                                               f x =
+                                               vector_sub (g x) (h x))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)))
+                                      ==> c limit_point_of
+                                          closed_interval [c,b]
+                                      ==> f continuous
+                                          at c within
+                                          closed_interval [c,b]
+                                      ==> real_le (drop a) (drop c) /\
+                                          real_le (drop c) (drop b)
+                                      ==> closed_interval [c,d] SUBSET
+                                          closed_interval [a,b]) [272]
+                                      proof
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d2 [273];
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d1 [274];
+                                        assume real_le (drop c)
+                                               (drop d) /\
+                                               real_le (drop d)
+                                               (drop b) [275];
+                                        assume !x'.
+                                                   (real_le (drop c)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop b)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d1
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [276];
+                                        assume real_lt (real_of_num 0)
+                                               d1 [277];
+                                        assume !x'.
+                                                   (real_le (drop c)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop b)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d2
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [278];
+                                        assume real_lt (real_of_num 0)
+                                               d2 [279];
+                                        assume real_lt (real_of_num 0)
+                                               e [280];
+                                        assume !x y.
+                                                   (real_le (drop c)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop c)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h' x))
+                                                       (drop (h' y)) [281];
+                                        assume !x y.
+                                                   (real_le (drop c)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop c)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g' x))
+                                                       (drop (g' y)) [282];
+                                        assume (\x.
+                                                    if real_le (drop x)
+                                                       (drop c)
+                                                    then vector_add
+                                                         (h x)
+                                                         k
+                                                    else h x) =
+                                               h' [283];
+                                        assume (\x.
+                                                    if real_le (drop x)
+                                                       (drop c)
+                                                    then vector_add
+                                                         (g x)
+                                                         k
+                                                    else g x) =
+                                               g' [284];
+                                        assume vector_sub hc (h c) = k [285];
+                                        assume vector_sub gc (g c) = k [286];
+                                        assume (h --> hc)
+                                               (at c within
+                                                closed_interval [c,b]) [287];
+                                        assume (g --> gc)
+                                               (at c within
+                                                closed_interval [c,b]) [288];
+                                        assume !x.
+                                                   f x =
+                                                   vector_sub (g x)
+                                                   (h x) [289];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h x))
+                                                       (drop (h y)) [290];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g x))
+                                                       (drop (g y)) [291];
+                                        assume (c limit_point_of
+                                               closed_interval [c,b]) [292];
+                                        assume (f continuous
+                                               at c within
+                                               closed_interval [c,b]) [293];
+                                        assume real_le (drop a)
+                                               (drop c) /\
+                                               real_le (drop c)
+                                               (drop b) [294];
+                                        real_lt (drop d) (drop c) \/
+                                        real_le (drop a) (drop c) /\
+                                        real_le (drop c) (drop d) /\
+                                        real_le (drop d) (drop b) [295]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,295;
+                                      (closed_interval [c,d] SUBSET
+                                      closed_interval [a,b]) [296]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,272;
+                                      (f has_bounded_variation_on
+                                      closed_interval [c,d]) [297]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_BOUNDED_VARIATION_ON_SUBSET)))),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,296;
+                                      real_le (real_of_num 0)
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      f) [298]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC VECTOR_VARIATION_POS_LE),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,297;
+                                      !x.
+                                          f x =
+                                          vector_sub
+                                          (if real_le (drop x) (drop c)
+                                           then vector_add (g x) k
+                                           else g x)
+                                          (if real_le (drop x) (drop c)
+                                           then vector_add (h x) k
+                                           else h x) [299]
+                                      proof
+                                        let x be real^1;
+                                        real_le (drop x) (drop c)
+                                        ==> f x =
+                                            vector_sub
+                                            (vector_add (g x) k)
+                                            (if T
+                                             then vector_add (h x) k
+                                             else h x) [300]
+                                        proof
+                                          assume real_le (drop x)
+                                                 (drop c) [301];
+                                          vector_sub (g x) (h x) =
+                                          vector_sub
+                                          (vector_add (g x) k)
+                                          (vector_add (h x) k) [302]
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (VECTOR_ARITH_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,301;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,301,302;
+                                        ~real_le (drop x) (drop c)
+                                        ==> f x =
+                                            vector_sub (g x)
+                                            (if F
+                                             then vector_add (h x) k
+                                             else h x) [303]
+                                        proof
+                                          assume ~real_le (drop x)
+                                                  (drop c) [304];
+                                        qed
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,304;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,300,303;
+                                      f =
+                                      (\x.
+                                           vector_sub
+                                           (if real_le (drop x)
+                                               (drop c)
+                                            then vector_add (g x) k
+                                            else g x)
+                                           (if real_le (drop x)
+                                               (drop c)
+                                            then vector_add (h x) k
+                                            else h x)) [305]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,299;
+                                      f =
+                                      (\x. vector_sub (g' x) (h' x)) [306]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["g'"; "h'"]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,305;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub (drop d) (drop c)))
+                                          d1
+                                      ==> real_le (drop c) (drop d) /\
+                                          real_le (drop d) (drop b)
+                                      ==> (!x'.
+                                               (real_le (drop c)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop b)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d1
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d1
+                                      ==> (!x'.
+                                               (real_le (drop c)
+                                                (drop x') /\
+                                                real_le (drop x')
+                                                (drop b)) /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d2
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   (real_div e
+                                                   (real_of_num 2)))
+                                      ==> real_lt (real_of_num 0) d2
+                                      ==> real_lt (real_of_num 0) e
+                                      ==> (!x y.
+                                               (real_le (drop c)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop c)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (h' x))
+                                                   (drop (h' y)))
+                                      ==> (!x y.
+                                               (real_le (drop c)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop c)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le
+                                                   (drop (g' x))
+                                                   (drop (g' y)))
+                                      ==> (\x.
+                                               if real_le (drop x)
+                                                  (drop c)
+                                               then vector_add (h x) k
+                                               else h x) =
+                                          h'
+                                      ==> (\x.
+                                               if real_le (drop x)
+                                                  (drop c)
+                                               then vector_add (g x) k
+                                               else g x) =
+                                          g'
+                                      ==> vector_sub hc (h c) = k
+                                      ==> vector_sub gc (g c) = k
+                                      ==> (h --> hc)
+                                          (at c within
+                                           closed_interval [c,b])
+                                      ==> (g --> gc)
+                                          (at c within
+                                           closed_interval [c,b])
+                                      ==> (!x.
+                                               f x =
+                                               vector_sub (g x) (h x))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (h x))
+                                                   (drop (h y)))
+                                      ==> (!x y.
+                                               (real_le (drop a)
+                                                (drop x) /\
+                                                real_le (drop x)
+                                                (drop b)) /\
+                                               (real_le (drop a)
+                                                (drop y) /\
+                                                real_le (drop y)
+                                                (drop b)) /\
+                                               real_le (drop x)
+                                               (drop y)
+                                               ==> real_le (drop (g x))
+                                                   (drop (g y)))
+                                      ==> c limit_point_of
+                                          closed_interval [c,b]
+                                      ==> f continuous
+                                          at c within
+                                          closed_interval [c,b]
+                                      ==> real_le (drop a) (drop c) /\
+                                          real_le (drop c) (drop b)
+                                      ==> real_lt (drop d) (drop c) \/
+                                          real_le (drop c) (drop c) /\
+                                          real_le (drop c) (drop d) /\
+                                          real_le (drop d) (drop b) [307]
+                                      proof
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d2 [308];
+                                        assume real_lt
+                                               (real_abs
+                                               (real_sub (drop d)
+                                               (drop c)))
+                                               d1 [309];
+                                        assume real_le (drop c)
+                                               (drop d) /\
+                                               real_le (drop d)
+                                               (drop b) [310];
+                                        assume !x'.
+                                                   (real_le (drop c)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop b)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d1
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (g' x'))
+                                                       (drop (g' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [311];
+                                        assume real_lt (real_of_num 0)
+                                               d1 [312];
+                                        assume !x'.
+                                                   (real_le (drop c)
+                                                    (drop x') /\
+                                                    real_le (drop x')
+                                                    (drop b)) /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d2
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (drop (h' x'))
+                                                       (drop (h' c))))
+                                                       (real_div e
+                                                       (real_of_num 2)) [313];
+                                        assume real_lt (real_of_num 0)
+                                               d2 [314];
+                                        assume real_lt (real_of_num 0)
+                                               e [315];
+                                        assume !x y.
+                                                   (real_le (drop c)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop c)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h' x))
+                                                       (drop (h' y)) [316];
+                                        assume !x y.
+                                                   (real_le (drop c)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop c)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g' x))
+                                                       (drop (g' y)) [317];
+                                        assume (\x.
+                                                    if real_le (drop x)
+                                                       (drop c)
+                                                    then vector_add
+                                                         (h x)
+                                                         k
+                                                    else h x) =
+                                               h' [318];
+                                        assume (\x.
+                                                    if real_le (drop x)
+                                                       (drop c)
+                                                    then vector_add
+                                                         (g x)
+                                                         k
+                                                    else g x) =
+                                               g' [319];
+                                        assume vector_sub hc (h c) = k [320];
+                                        assume vector_sub gc (g c) = k [321];
+                                        assume (h --> hc)
+                                               (at c within
+                                                closed_interval [c,b]) [322];
+                                        assume (g --> gc)
+                                               (at c within
+                                                closed_interval [c,b]) [323];
+                                        assume !x.
+                                                   f x =
+                                                   vector_sub (g x)
+                                                   (h x) [324];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (h x))
+                                                       (drop (h y)) [325];
+                                        assume !x y.
+                                                   (real_le (drop a)
+                                                    (drop x) /\
+                                                    real_le (drop x)
+                                                    (drop b)) /\
+                                                   (real_le (drop a)
+                                                    (drop y) /\
+                                                    real_le (drop y)
+                                                    (drop b)) /\
+                                                   real_le (drop x)
+                                                   (drop y)
+                                                   ==> real_le
+                                                       (drop (g x))
+                                                       (drop (g y)) [326];
+                                        assume (c limit_point_of
+                                               closed_interval [c,b]) [327];
+                                        assume (f continuous
+                                               at c within
+                                               closed_interval [c,b]) [328];
+                                        assume real_le (drop a)
+                                               (drop c) /\
+                                               real_le (drop c)
+                                               (drop b) [329];
+                                      qed
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,329,328,327,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308;
+                                      real_lt (drop d) (drop c) \/
+                                      real_le (drop c) (drop c) /\
+                                      real_le (drop c) (drop d) /\
+                                      real_le (drop d) (drop b) [330]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1])),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,307;
+                                      (g' has_bounded_variation_on
+                                      closed_interval [c,b] /\
+                                      closed_interval [c,d] SUBSET
+                                      closed_interval [c,b]) [331]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [INCREASING_BOUNDED_VARIATION; SUBSET_INTERVAL_1]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,330;
+                                      ?s.
+                                          g' has_bounded_variation_on s /\
+                                          closed_interval [c,d] SUBSET
+                                          s [332]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval[c:real^1,b]")),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,331;
+                                      (g' has_bounded_variation_on
+                                      closed_interval [c,d]) [333]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_SUBSET),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,332;
+                                      (h' has_bounded_variation_on
+                                      closed_interval [c,b] /\
+                                      closed_interval [c,d] SUBSET
+                                      closed_interval [c,b]) [334]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [INCREASING_BOUNDED_VARIATION; SUBSET_INTERVAL_1]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,330;
+                                      ?s.
+                                          h' has_bounded_variation_on s /\
+                                          closed_interval [c,d] SUBSET
+                                          s [335]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval[c:real^1,b]")),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,334;
+                                      (h' has_bounded_variation_on
+                                      closed_interval [c,d]) [336]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_SUBSET),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,335;
+                                      ((\x. vector_neg (h' x)) has_bounded_variation_on
+                                      closed_interval [c,d]) [337]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_BOUNDED_VARIATION_ON_NEG),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,336;
+                                      (g' has_bounded_variation_on
+                                      closed_interval [c,d] /\
+                                      (\x. vector_neg (h' x)) has_bounded_variation_on
+                                      closed_interval [c,d]) [338]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,333,337;
+                                      d IN closed_interval [c,b] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d1 [339]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,244,243,242;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop (g' d))
+                                      (drop (g' c))))
+                                      (real_div e (real_of_num 2)) [340]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,339;
+                                      real_lt
+                                      (real_sub (drop (g' d))
+                                      (drop (g' c)))
+                                      (real_div e (real_of_num 2)) [341]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "abs x < e ==> x < e"))),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,340;
+                                      (~(closed_interval [c,d] = {}) /\
+                                       (!x y.
+                                            x IN closed_interval [c,d] /\
+                                            y IN closed_interval [c,d] /\
+                                            real_le (drop x) (drop y)
+                                            ==> real_le (drop (g' x))
+                                                (drop (g' y)))
+                                       ==> vector_variation
+                                           (closed_interval [c,d])
+                                           g' =
+                                           real_sub (drop (g' d))
+                                           (drop (g' c)))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [c,d])
+                                          g')
+                                          (real_div e (real_of_num 2)) [342]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC
+  [then_
+     (then_
+        (then_
+           (then_ (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1]))
+              (ASM_REWRITE_TAC
+                 [INTERVAL_EQ_EMPTY_1; IN_INTERVAL_1; REAL_NOT_LT]))
+           (REPEAT STRIP_TAC)) (FIRST_X_ASSUM MATCH_MP_TAC))
+     ASM_REAL_ARITH_TAC;
+  DISCH_THEN SUBST1_TAC]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,341;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      g')
+                                      (real_div e (real_of_num 2)) [343]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o)
+        ((o) MP_TAC (PART_MATCH ((o) lhs rand) INCREASING_VECTOR_VARIATION))
+        lhand) snd)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,342;
+                                      d IN closed_interval [c,b] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop d) (drop c)))
+                                      d2 [344]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,239,238,244,243,242;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop (h' d))
+                                      (drop (h' c))))
+                                      (real_div e (real_of_num 2)) [345]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,344;
+                                      real_lt
+                                      (real_sub (drop (h' d))
+                                      (drop (h' c)))
+                                      (real_div e (real_of_num 2)) [346]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "abs x < e ==> x < e"))),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,345;
+                                      (~(closed_interval [c,d] = {}) /\
+                                       (!x y.
+                                            x IN closed_interval [c,d] /\
+                                            y IN closed_interval [c,d] /\
+                                            real_le (drop x) (drop y)
+                                            ==> real_le (drop (h' x))
+                                                (drop (h' y)))
+                                       ==> vector_variation
+                                           (closed_interval [c,d])
+                                           h' =
+                                           real_sub (drop (h' d))
+                                           (drop (h' c)))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [c,d])
+                                          h')
+                                          (real_div e (real_of_num 2)) [347]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC
+  [then_
+     (then_
+        (then_
+           (then_ (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1]))
+              (ASM_REWRITE_TAC
+                 [INTERVAL_EQ_EMPTY_1; IN_INTERVAL_1; REAL_NOT_LT]))
+           (REPEAT STRIP_TAC)) (FIRST_X_ASSUM MATCH_MP_TAC))
+     ASM_REAL_ARITH_TAC;
+  DISCH_THEN SUBST1_TAC]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,346;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      h')
+                                      (real_div e (real_of_num 2)) [348]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o)
+        ((o) MP_TAC (PART_MATCH ((o) lhs rand) INCREASING_VECTOR_VARIATION))
+        lhand) snd)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,347;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      g')
+                                      (real_div e (real_of_num 2)) /\
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      h')
+                                      (real_div e (real_of_num 2)) [349]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,343,348;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      g')
+                                      (real_div e (real_of_num 2)) /\
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      (\x. vector_neg (h' x)))
+                                      (real_div e (real_of_num 2)) [350]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_VARIATION_NEG]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,349;
+                                      real_le
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      (\x.
+                                           vector_add (g' x)
+                                           (vector_neg (h' x))))
+                                      (real_add
+                                       (vector_variation
+                                        (closed_interval [c,d])
+                                       g')
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      (\x. vector_neg (h' x))))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [c,d])
+                                          (\x.
+                                               vector_add (g' x)
+                                               (vector_neg (h' x))))
+                                          e [351]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "y < a / &2 /\\ z < a / &2 ==> x <= y + z ==> x < a"))),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,350;
+                                      real_le
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      (\x.
+                                           vector_add (g' x)
+                                           ((\x. vector_neg (h' x)) x)))
+                                      (real_add
+                                       (vector_variation
+                                        (closed_interval [c,d])
+                                       g')
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      (\x. vector_neg (h' x))))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [c,d])
+                                          (\x.
+                                               vector_sub (g' x) (h' x)))
+                                          e [352]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB])),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,351;
+                                      (g' has_bounded_variation_on
+                                       closed_interval [c,d] /\
+                                       (\x. vector_neg (h' x)) has_bounded_variation_on
+                                       closed_interval [c,d]
+                                       ==> real_le
+                                           (vector_variation
+                                            (closed_interval [c,d])
+                                           (\x.
+                                                vector_add (g' x)
+                                                ((\x.
+                                                      vector_neg (h' x))
+                                                x)))
+                                           (real_add
+                                            (vector_variation
+                                             (closed_interval [c,d])
+                                            g')
+                                           (vector_variation
+                                            (closed_interval [c,d])
+                                           (\x. vector_neg (h' x)))))
+                                      ==> real_lt
+                                          (vector_variation
+                                           (closed_interval [c,d])
+                                          (\x.
+                                               vector_sub (g' x) (h' x)))
+                                          e [353]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,338,352;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      (\x. vector_sub (g' x) (h' x)))
+                                      e [354]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "g':real^1->real^1";
+     parse_term "\\x. --((h':real^1->real^1) x)";
+     parse_term "interval[c:real^1,d]"] VECTOR_VARIATION_TRIANGLE)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,353;
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      f)
+                                      e [355]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "f:real^1->real^1 = \\x. g' x - h' x") SUBST1_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,306,354;
+                                      real_le (real_of_num 0)
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      f) /\
+                                      real_lt
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      f)
+                                      e [356]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,298,355;
+                                      real_lt
+                                      (real_abs
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      f))
+                                      e [357]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "&0 <= x /\\ x < a ==> abs x < a"))),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,356;
+                                      real_lt
+                                      (real_abs
+                                      (real_sub
+                                       (real_add
+                                        (vector_variation
+                                         (closed_interval [a,c])
+                                        f)
+                                       (vector_variation
+                                        (closed_interval [c,d])
+                                       f))
+                                      (vector_variation
+                                       (closed_interval [a,c])
+                                      f)))
+                                      e [358]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "(a + b) - a:real = b")]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,357;
+                                      real_add
+                                      (vector_variation
+                                       (closed_interval [a,c])
+                                      f)
+                                      (vector_variation
+                                       (closed_interval [c,d])
+                                      f) =
+                                      vector_variation
+                                      (closed_interval [a,d])
+                                      f
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,d])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [359]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,358;
+                                      (real_le (drop a) (drop c) /\
+                                       real_le (drop c) (drop d) /\
+                                       f has_bounded_variation_on
+                                       closed_interval [a,d]
+                                       ==> real_add
+                                           (vector_variation
+                                            (closed_interval [a,c])
+                                           f)
+                                           (vector_variation
+                                            (closed_interval [c,d])
+                                           f) =
+                                           vector_variation
+                                           (closed_interval [a,d])
+                                           f)
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,d])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [360]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,271,359;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "d:real^1";
+     parse_term "c:real^1"] VECTOR_VARIATION_COMBINE)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,244,243,242,360;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,241;
+                                  !x'.
+                                      x' IN closed_interval [c,b] /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                      d1 /\
+                                      real_lt
+                                      (real_abs
+                                      (real_sub (drop x') (drop c)))
+                                      d2
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_sub
+                                           (vector_variation
+                                            (closed_interval [a,x'])
+                                           f)
+                                          (vector_variation
+                                           (closed_interval [a,c])
+                                          f)))
+                                          e [361]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "d:real^1")),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,240;
+                                  real_lt (real_of_num 0)
+                                  (real_min d1 d2) /\
+                                  (!x'.
+                                       x' IN closed_interval [c,b] /\
+                                       real_lt
+                                       (real_abs
+                                       (real_sub (drop x') (drop c)))
+                                       (real_min d1 d2)
+                                       ==> real_lt
+                                           (real_abs
+                                           (real_sub
+                                            (vector_variation
+                                             (closed_interval [a,x'])
+                                            f)
+                                           (vector_variation
+                                            (closed_interval [a,c])
+                                           f)))
+                                           e) [362]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_MIN]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,361;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "min d1 d2:real")),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,239,238,362;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d1:real") STRIP_ASSUME_TAC)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,236,235,237;
+                              (?d.
+                                   real_lt (real_of_num 0) d /\
+                                   (!x'.
+                                        x' IN closed_interval [c,b] /\
+                                        real_lt
+                                        (real_abs
+                                        (real_sub (drop x') (drop c)))
+                                        d
+                                        ==> real_lt
+                                            (real_abs
+                                            (real_sub (drop (h' x'))
+                                            (drop (h' c))))
+                                            (real_div e
+                                            (real_of_num 2))))
+                              ==> (?d.
+                                       real_lt (real_of_num 0) d /\
+                                       (!x'.
+                                            x' IN closed_interval [c,b] /\
+                                            real_lt
+                                            (real_abs
+                                            (real_sub (drop x')
+                                            (drop c)))
+                                            d
+                                            ==> real_lt
+                                                (real_abs
+                                                (real_sub
+                                                 (drop (g' x'))
+                                                (drop (g' c))))
+                                                (real_div e
+                                                (real_of_num 2))))
+                              ==> (?d.
+                                       real_lt (real_of_num 0) d /\
+                                       (!x'.
+                                            x' IN closed_interval [c,b] /\
+                                            real_lt
+                                            (real_abs
+                                            (real_sub (drop x')
+                                            (drop c)))
+                                            d
+                                            ==> real_lt
+                                                (real_abs
+                                                (real_sub
+                                                 (vector_variation
+                                                  (closed_interval
+                                                  [a,x'])
+                                                 f)
+                                                (vector_variation
+                                                 (closed_interval
+                                                 [a,c])
+                                                f)))
+                                                e)) [363]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d2:real") STRIP_ASSUME_TAC)),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,234;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_HALF]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,233,363;
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [c,b] /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (g' x'))
+                                                   (drop (g' c))))
+                                                   e))) /\
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [c,b] /\
+                                               real_lt
+                                               (real_abs
+                                               (real_sub (drop x')
+                                               (drop c)))
+                                               d
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_sub
+                                                    (drop (h' x'))
+                                                   (drop (h' c))))
+                                                   e)))
+                            ==> (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [c,b] /\
+                                                   real_lt
+                                                   (real_abs
+                                                   (real_sub (drop x')
+                                                   (drop c)))
+                                                   d
+                                                   ==> real_lt
+                                                       (real_abs
+                                                       (real_sub
+                                                        (vector_variation
+                                                         (closed_interval
+                                                         [a,x'])
+                                                        f)
+                                                       (vector_variation
+                                                        (closed_interval
+                                                        [a,c])
+                                                       f)))
+                                                       e))) [364]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_ (then_ (X_GEN_TAC (parse_term "e:real")) DISCH_TAC)
+       (CONJUNCTS_THEN ((o) MP_TAC (SPEC (parse_term "e / &2"))) th))),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,232;
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [c,b] /\
+                                               real_lt
+                                               (distance (x',c))
+                                               d
+                                               ==> real_lt
+                                                   (distance
+                                                   (g' x',g' c))
+                                                   e))) /\
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?d.
+                                          real_lt (real_of_num 0) d /\
+                                          (!x'.
+                                               x' IN
+                                               closed_interval [c,b] /\
+                                               real_lt
+                                               (distance (x',c))
+                                               d
+                                               ==> real_lt
+                                                   (distance
+                                                   (h' x',h' c))
+                                                   e)))
+                            ==> (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> (?d.
+                                              real_lt (real_of_num 0) d /\
+                                              (!x'.
+                                                   x' IN
+                                                   closed_interval
+                                                   [c,b] /\
+                                                   real_lt
+                                                   (distance (x',c))
+                                                   d
+                                                   ==> real_lt
+                                                       (distance
+                                                       (lift
+                                                        (vector_variation
+                                                         (closed_interval
+                                                         [a,x'])
+                                                        f),
+                                                        lift
+                                                        (vector_variation
+                                                         (closed_interval
+                                                         [a,c])
+                                                        f)))
+                                                       e))) [365]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,364;
+                            (g' continuous
+                            at c within closed_interval [c,b] /\
+                            h' continuous
+                            at c within closed_interval [c,b]
+                            ==> (\x.
+                                     lift
+                                     (vector_variation
+                                      (closed_interval [a,x])
+                                     f)) continuous
+                                at c within closed_interval [c,b]) [366]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [continuous_within]),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,365;
+                          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(g':real^1->real^1) continuous (at c within interval[c,b]) /\\\n      (h':real^1->real^1) continuous (at c within interval[c,b])")
+  MP_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,209,208,231,366;
+                        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(!x y. x IN interval[c,b] /\\ y IN interval[c,b] /\\ drop x <= drop y\n             ==> drop(g' x) <= drop(g' y)) /\\\n      (!x y. x IN interval[c,b] /\\ y IN interval[c,b] /\\ drop x <= drop y\n             ==> drop(h' x) <= drop(h' y))")
+  STRIP_ASSUME_TAC),4,3,76,78,83,82,81,86,89,91,101,104,103,206,207;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY ABBREV_TAC
+  [parse_term
+     "g':real^1->real^1 = \\x. if drop x <= drop c then g(x) + k else g(x)";
+  parse_term
+    "h':real^1->real^1 =\n          \\x. if drop x <= drop c then h(x) + k else h(x)"]),4,3,76,78,83,82,81,86,89,91,101,102;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "hc - (h:real^1->real^1) c = k") ASSUME_TAC),4,3,76,78,83,82,81,86,89,91,99,100;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "k = gc - (g:real^1->real^1) c")),4,3,76,78,83,82,81,86,89,90;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),4,3,76,78,83,82,81,86,88;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "hc:real^1")),4,3,76,78,83,82,81,86,87;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),4,3,76,78,83,82,81,85;
+            !l.
+                (g --> l) (at c within closed_interval [c,b])
+                ==> (!l.
+                         (h --> l) (at c within closed_interval [c,b])
+                         ==> (\x.
+                                  lift
+                                  (vector_variation
+                                   (closed_interval [a,x])
+                                  f)) continuous
+                             at c within closed_interval [c,b]) [367]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "gc:real^1")),4,3,76,78,83,82,81,84;
+            (((!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (g x)) (drop (g y))) /\
+             c IN closed_interval [a,b]
+             ==> (?l. (g --> l) (at c within closed_interval [c,b])))
+            ==> ((!x y.
+                      x IN closed_interval [a,b] /\
+                      y IN closed_interval [a,b] /\
+                      real_le (drop x) (drop y)
+                      ==> real_le (drop (h x)) (drop (h y))) /\
+                 c IN closed_interval [a,b]
+                 ==> (?l.
+                          (h --> l) (at c within closed_interval [c,b])))
+            ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+                at c within closed_interval [c,b]) [368]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),4,3,76,78,83,82,81,367;
+            (((!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (h x)) (drop (h y))) /\
+             c IN closed_interval [a,b]
+             ==> (?l. (h --> l) (at c within closed_interval [c,b])))
+            ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+                at c within closed_interval [c,b]) [369]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "g:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "b:real^1";
+     parse_term "c:real^1"] INCREASING_RIGHT_LIMIT_1)),4,3,76,78,83,82,81,368;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "h:real^1->real^1";
+     parse_term "a:real^1";
+     parse_term "b:real^1";
+     parse_term "c:real^1"] INCREASING_RIGHT_LIMIT_1)),4,3,76,78,83,82,81,369;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),4,3,76,78,80;
+        ((?g h.
+             (!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (g x)) (drop (g y))) /\
+             (!x y.
+                  x IN closed_interval [a,b] /\
+                  y IN closed_interval [a,b] /\
+                  real_le (drop x) (drop y)
+                  ==> real_le (drop (h x)) (drop (h y))) /\
+             (!x. f x = vector_sub (g x) (h x)))
+        ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+            at c within closed_interval [c,b]) [370]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),4,3,76,78,79;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [HAS_BOUNDED_VARIATION_DARBOUX]))),4,3,76,78,370;
+      (~(c limit_point_of closed_interval [c,b])
+      ==> (\x. lift (vector_variation (closed_interval [a,x]) f)) continuous
+          at c within closed_interval [c,b]) [371]
+      proof
+        assume ~(c limit_point_of closed_interval [c,b]) [372];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [CONTINUOUS_WITHIN; LIM_TRIVIAL; TRIVIAL_LIMIT_WITHIN]),4,3,76,372;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c limit_point_of interval[c:real^1,b]")),4,3,76,77,371;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,74,75;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
   REPEAT STRIP_TAC THEN EQ_TAC THENL
    [REWRITE_TAC[continuous_within] THEN
     REWRITE_TAC[DIST_LIFT; IN_ELIM_THM; DIST_REAL; GSYM drop] THEN

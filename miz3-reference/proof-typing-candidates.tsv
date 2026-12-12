@@ -2755,6 +2755,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:6684:4:DEFORMATION_RETRAC
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5706:4:MEASURE_BALL_AFF_GT_SHUFFLE_LEMMA:0	0	15	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5851:4:TRIVIAL_RELATIVE_HOMOLOGY_GROUP_GEN:0	0	15	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:8115:4:REDUCED_HOMOLOGY_GROUP_NSPHERE_STEP:0	0	15	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15901:15:__miz3_local_773082:0	0	15	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:21425:4:CONTINUOUS_MAP_UPPER_LOWER_SEMICONTINUOUS_LE_GEN:0	0	15	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:29527:4:CONTRACTIBLE_SPACE_EMPTY:0	0	15	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	0	15	

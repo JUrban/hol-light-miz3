@@ -96721,6 +96721,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:14240:4:EQUIINT
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:14240:4:EQUIINTEGRABLE_REFLECT:0	real_abs	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:14240:4:EQUIINTEGRABLE_REFLECT:0	real_mul	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:14240:4:EQUIINTEGRABLE_REFLECT:0	real_pow	1
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:14363:15:__miz3_local_695039:0	k	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1437:4:TAGGED_PARTIAL_DIVISION_SUBSET:0	s	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1443:4:VSUM_OVER_TAGGED_PARTIAL_DIVISION_LEMMA:0	d	5
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1443:4:VSUM_OVER_TAGGED_PARTIAL_DIVISION_LEMMA:0	x	2
@@ -96841,8 +96842,15 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:15827:4:HAS_INT
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15827:4:HAS_INTEGRAL_SUBSTITUTION_STRONG:0	g	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15827:4:HAS_INTEGRAL_SUBSTITUTION_STRONG:0	ff	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1584:4:TAGGED_PARTIAL_DIVISION_OF_UNION_SELF:0	p	12
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15901:15:__miz3_local_773082:0	x	16
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0	f	4
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0	vec	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1596:4:TAGGED_DIVISION_OF_UNION_SELF:0	p	12
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15981:15:__miz3_local_777373:0	f	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:159:4:INTERVAL_UPPERBOUND:0	a	4
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:16003:15:__miz3_local_778494:0	n	5
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:16003:15:__miz3_local_778494:0	vec	3
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:16003:15:__miz3_local_778494:0	integral	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1606:4:TAGGED_DIVISION_UNION_IMAGE_SND:0	p	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1610:4:TAGGED_DIVISION_OF_ALT:0	p	19
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1619:4:TAGGED_DIVISION_OF_ANOTHER:0	p	1
@@ -97702,7 +97710,9 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:19914:4:DECREAS
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19928:4:INCREASING_RIGHT_LIMIT_1_GEN:0	f	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19928:4:INCREASING_RIGHT_LIMIT_1_GEN:0	s	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19950:4:DECREASING_RIGHT_LIMIT_1_GEN:0	f	1
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:19970:14:__miz3_local_974058:0	f	8
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:201:4:CONTENT_CLOSED_INTERVAL:0	a	1
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:20254:14:__miz3_local_988600:0	f	8
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20532:4:VECTOR_VARIATION_CONTINUOUS:0	a	18
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20532:4:VECTOR_VARIATION_CONTINUOUS:0	closed_interval	18
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20532:4:VECTOR_VARIATION_CONTINUOUS:0	c	17

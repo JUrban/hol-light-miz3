@@ -15150,9 +15150,9 @@ Multivariate/homology.ml	monoidal	1
 Multivariate/homology.ml	oriented_simplex	1
 Multivariate/homology.ml	simplex_map	1
 Multivariate/homology.ml	z	1
-Multivariate/integration.ml	x	21766
-Multivariate/integration.ml	f	13433
-Multivariate/integration.ml	k	11309
+Multivariate/integration.ml	x	21782
+Multivariate/integration.ml	f	13454
+Multivariate/integration.ml	k	11311
 Multivariate/integration.ml	a	11117
 Multivariate/integration.ml	closed_interval	10727
 Multivariate/integration.ml	b	10133
@@ -15168,7 +15168,7 @@ Multivariate/integration.ml	real_lt	3743
 Multivariate/integration.ml	y	3659
 Multivariate/integration.ml	g	3501
 Multivariate/integration.ml	p	3237
-Multivariate/integration.ml	n	3211
+Multivariate/integration.ml	n	3216
 Multivariate/integration.ml	vector_sub	3202
 Multivariate/integration.ml	e	2950
 Multivariate/integration.ml	vector_norm	2926
@@ -15176,9 +15176,9 @@ Multivariate/integration.ml	u	2827
 Multivariate/integration.ml	j	2625
 Multivariate/integration.ml	v	2421
 Multivariate/integration.ml	lift	2160
-Multivariate/integration.ml	integral	2144
+Multivariate/integration.ml	integral	2145
 Multivariate/integration.ml	IMAGE	2008
-Multivariate/integration.ml	vec	1999
+Multivariate/integration.ml	vec	2003
 Multivariate/integration.ml	vector_add	1988
 Multivariate/integration.ml	l	1931
 Multivariate/integration.ml	m	1806

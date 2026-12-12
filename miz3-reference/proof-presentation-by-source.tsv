@@ -66,7 +66,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/triangular.ml	4	1	0	14	783	8286
 100/two_squares.ml	20	20	7	156	1437	18075
 100/wilson.ml	6	6	6	157	2590	59212
-Arithmetic/arithprov.ml	52	23	9	233	579	116596
+Arithmetic/arithprov.ml	54	23	9	233	579	116596
 Arithmetic/definability.ml	35	20	15	225	1767	102353
 Arithmetic/derived.ml	110	25	18	336	630	632079
 Arithmetic/fol.ml	53	32	15	141	1097	169923
@@ -310,7 +310,7 @@ Multivariate/flyspeck.ml	283	26	25	1288	909	336039
 Multivariate/gamma.ml	92	15	15	1779	970	380654
 Multivariate/geom.ml	104	11	11	214	463	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
-Multivariate/integration.ml	885	137	122	8782	1587	1467470
+Multivariate/integration.ml	892	142	127	9307	1680	1467470
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	767	118	117	12657	2484	1340149
 Multivariate/metric.ml	2464	235	226	12571	1031	2117213

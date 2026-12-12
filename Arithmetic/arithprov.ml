@@ -6131,18 +6131,175 @@ qed by REWRITE_TAC [FREETERM_THM; FREEFORM_THM], sufficient;
     ("@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0", {miz|parameter P be num->bool;
 (exists x. P (number x)) <=> (exists x. P x) by MESON_TAC [NUMBER_DENUMBER];
 |miz})) in
-  let th = (REWRITE_CONV[GSYM GFORM_INJ] THENC
-          REWRITE_CONV[gform; gterm] THENC
-          REWRITE_CONV[th0] THENC REWRITE_CONV[th1] THENC
-          REWRITE_CONV[th2] THENC
-          REWRITE_CONV[RIGHT_AND_EXISTS_THM])
-         (rhs(concl(SPEC `a:form` axiom_CASES))) in
+  let th = (Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:331:11:__miz3_local_14270:0" {miz|parameter a be form;
+((?p q. a = p --> q --> p) \/
+ (?p q r. a = (p --> q --> r) --> (p --> q) --> p --> r) \/
+ (?p. a = ((p --> False) --> False) --> p) \/
+ (?x p q. a = !! x (p --> q) --> !! x p --> !! x q) \/
+ (?x p. a = p --> !! x p /\ ~(x IN FV p)) \/
+ (?x t. a = ?? x (V x === t) /\ ~(x IN FVT t)) \/
+ (?t. a = t === t) \/
+ (?s t. a = s === t --> Suc s === Suc t) \/
+ (?s t u v. a = s === t --> u === v --> s ++ u === t ++ v) \/
+ (?s t u v. a = s === t --> u === v --> s ** u === t ** v) \/
+ (?s t u v. a = s === t --> u === v --> s === u --> t === v) \/
+ (?s t u v. a = s === t --> u === v --> s << u --> t << v) \/
+ (?s t u v. a = s === t --> u === v --> s <<= u --> t <<= v) \/
+ (?p q. a = (p <-> q) --> p --> q) \/
+ (?p q. a = (p <-> q) --> q --> p) \/
+ (?p q. a = (p --> q) --> (q --> p) --> (p <-> q)) \/
+ a = True <-> False --> False \/
+ (?p. a = Not p <-> p --> False) \/
+ (?p q. a = p && q <-> (p --> q --> False) --> False) \/
+ (?p q. a = p || q <-> Not (Not p && Not q)) \/
+ (?x p. a = ?? x p <-> Not (!! x (Not p)))) =
+((?p q.
+      FORM p /\
+      FORM q /\
+      gform a = NPAIR 7 (NPAIR p (NPAIR 7 (NPAIR q p)))) \/
+ (?p q r.
+      FORM p /\
+      FORM q /\
+      FORM r /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 7 (NPAIR p (NPAIR 7 (NPAIR q r))))
+      (NPAIR 7 (NPAIR (NPAIR 7 (NPAIR p q)) (NPAIR 7 (NPAIR p r)))))) \/
+ (?p.
+      FORM p /\
+      gform a =
+      NPAIR 7
+      (NPAIR
+       (NPAIR 7 (NPAIR (NPAIR 7 (NPAIR p (NPAIR 0 0))) (NPAIR 0 0)))
+      p)) \/
+ (?x p q.
+      FORM p /\
+      FORM q /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 9 (NPAIR x (NPAIR 7 (NPAIR p q))))
+      (NPAIR 7 (NPAIR (NPAIR 9 (NPAIR x p)) (NPAIR 9 (NPAIR x q)))))) \/
+ (?x p.
+      FREEFORM x p /\ gform a = NPAIR 7 (NPAIR p (NPAIR 9 (NPAIR x p)))) \/
+ (?x t.
+      FREETERM x t /\
+      gform a = NPAIR 10 (NPAIR x (NPAIR 1 (NPAIR (NPAIR 0 x) t)))) \/
+ (?t. TERM t /\ gform a = NPAIR 1 (NPAIR t t)) \/
+ (?s t.
+      TERM s /\
+      TERM t /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR s t))
+      (NPAIR 1 (NPAIR (NPAIR 2 s) (NPAIR 2 t))))) \/
+ (?s t u v.
+      TERM s /\
+      TERM t /\
+      TERM u /\
+      TERM v /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR s t))
+      (NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR u v))
+      (NPAIR 1 (NPAIR (NPAIR 3 (NPAIR s u)) (NPAIR 3 (NPAIR t v)))))))) \/
+ (?s t u v.
+      TERM s /\
+      TERM t /\
+      TERM u /\
+      TERM v /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR s t))
+      (NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR u v))
+      (NPAIR 1 (NPAIR (NPAIR 4 (NPAIR s u)) (NPAIR 4 (NPAIR t v)))))))) \/
+ (?s t u v.
+      TERM s /\
+      TERM t /\
+      TERM u /\
+      TERM v /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR s t))
+      (NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR u v))
+      (NPAIR 7 (NPAIR (NPAIR 1 (NPAIR s u)) (NPAIR 1 (NPAIR t v)))))))) \/
+ (?s t u v.
+      TERM s /\
+      TERM t /\
+      TERM u /\
+      TERM v /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR s t))
+      (NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR u v))
+      (NPAIR 7 (NPAIR (NPAIR 2 (NPAIR s u)) (NPAIR 2 (NPAIR t v)))))))) \/
+ (?s t u v.
+      TERM s /\
+      TERM t /\
+      TERM u /\
+      TERM v /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR s t))
+      (NPAIR 7
+      (NPAIR (NPAIR 1 (NPAIR u v))
+      (NPAIR 7 (NPAIR (NPAIR 3 (NPAIR s u)) (NPAIR 3 (NPAIR t v)))))))) \/
+ (?p q.
+      FORM p /\
+      FORM q /\
+      gform a =
+      NPAIR 7 (NPAIR (NPAIR 8 (NPAIR p q)) (NPAIR 7 (NPAIR p q)))) \/
+ (?p q.
+      FORM p /\
+      FORM q /\
+      gform a =
+      NPAIR 7 (NPAIR (NPAIR 8 (NPAIR p q)) (NPAIR 7 (NPAIR q p)))) \/
+ (?p q.
+      FORM p /\
+      FORM q /\
+      gform a =
+      NPAIR 7
+      (NPAIR (NPAIR 7 (NPAIR p q))
+      (NPAIR 7 (NPAIR (NPAIR 7 (NPAIR q p)) (NPAIR 8 (NPAIR p q)))))) \/
+ gform a =
+ NPAIR 8 (NPAIR (NPAIR 0 1) (NPAIR 7 (NPAIR (NPAIR 0 0) (NPAIR 0 0)))) \/
+ (?p.
+      FORM p /\
+      gform a =
+      NPAIR 8 (NPAIR (NPAIR 4 p) (NPAIR 7 (NPAIR p (NPAIR 0 0))))) \/
+ (?p q.
+      FORM p /\
+      FORM q /\
+      gform a =
+      NPAIR 8
+      (NPAIR (NPAIR 5 (NPAIR p q))
+      (NPAIR 7
+      (NPAIR (NPAIR 7 (NPAIR p (NPAIR 7 (NPAIR q (NPAIR 0 0)))))
+      (NPAIR 0 0))))) \/
+ (?p q.
+      FORM p /\
+      FORM q /\
+      gform a =
+      NPAIR 8
+      (NPAIR (NPAIR 6 (NPAIR p q))
+      (NPAIR 4 (NPAIR 5 (NPAIR (NPAIR 4 p) (NPAIR 4 q)))))) \/
+ (?x p.
+      FORM p /\
+      gform a =
+      NPAIR 8
+      (NPAIR (NPAIR 10 (NPAIR x p))
+      (NPAIR 4 (NPAIR 9 (NPAIR x (NPAIR 4 p))))))) [1] by exec_tactic "ACCEPT_TAC (let th0 =\n  Miz3_import_facts.get\n    \"@binding:Arithmetic/arithprov.ml:313:12:__miz3_local_13481:0\" in\nlet th1 =\n  Miz3_import_facts.get\n    \"@binding:Arithmetic/arithprov.ml:324:12:__miz3_local_14023:0\" in\nlet th2 =\n  Miz3_import_facts.get\n    \"@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0\" in\nthenc_\n  (thenc_\n     (thenc_\n        (thenc_\n           (thenc_ (REWRITE_CONV [GSYM GFORM_INJ])\n              (REWRITE_CONV [gform; gterm])) (REWRITE_CONV [th0]))\n        (REWRITE_CONV [th1])) (REWRITE_CONV [th2]))\n  (REWRITE_CONV [RIGHT_AND_EXISTS_THM])\n  (rhs (concl (SPEC (parse_term \"a:form\") axiom_CASES))))";
+|miz}) in
   let dtm = mk_eq(`(AXIOM:num->bool) a`,
                    subst [`a:num`,`gform a`] (rhs(concl th))) in
   let AXIOM = new_definition dtm in
-  let AXIOM_THM = prove
+  let AXIOM_THM = Miz3_inline.prove
    (`!p. AXIOM(gform p) <=> axiom p`,
-    REWRITE_TAC[axiom_CASES; AXIOM; th]) in
+    ("@binding:Arithmetic/arithprov.ml:340:18:__miz3_local_14699:0", {miz|forall p. AXIOM (gform p) <=> axiom p by exec_tactic "let AXIOM = Miz3_import_facts.definition \"AXIOM\" in\nlet th =\n  Miz3_import_facts.get\n    \"@binding:Arithmetic/arithprov.ml:331:11:__miz3_local_14270:0\" in\nREWRITE_TAC [axiom_CASES; AXIOM; th]";
+|miz})) in
   AXIOM,AXIOM_THM;;
 
 (* ------------------------------------------------------------------------- *)

@@ -1,15 +1,15 @@
 symbol	count
-x	426812
+x	426828
 real_of_num	186097
-n	163673
-f	145851
+n	163678
+f	145872
 s	144736
 y	136719
 i	136153
 a	128725
 p	120368
 t	93453
-k	91993
+k	91995
 r	85657
 m	84957
 b	75002
@@ -37,7 +37,7 @@ l	27089
 top	25064
 _0	24867
 NUMERAL	24583
-vec	23753
+vec	23757
 closed_interval	23304
 drop	22498
 fmt	22080
@@ -95,7 +95,7 @@ complex_mul	6961
 measure	6925
 int_pow	6751
 y'	6628
-integral	6523
+integral	6524
 p1	6465
 R	6438
 cl	6420

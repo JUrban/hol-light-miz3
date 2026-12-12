@@ -8220,6 +8220,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:48:4:BROUWER_DEGREE1_ID:0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5706:4:MEASURE_BALL_AFF_GT_SHUFFLE_LEMMA:0	16	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4488:4:HOM_INDUCED_EQ:0	16	4
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:7431:4:ISOMORPHIC_GROUP_HOMOLOGY_CONTRACTIBLE_SPACE_SUBTOPOLOGY:0	16	2
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15901:15:__miz3_local_773082:0	16	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23923:4:RECTIFIABLE_PATH_LINEPATH:0	16	3
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:4280:4:HAS_INTEGRAL_NEGLIGIBLE:0	16	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:11632:19:MDIST_0:0	16	2
@@ -10343,6 +10344,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4835:4:CONIC_CAP_DEGE
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:477:4:SINGULAR_RELCYCLE_CMUL:0	9	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10992:4:ABSOLUTELY_INTEGRABLE_INTEGRABLE_BOUND:0	9	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1518:4:TAGGED_DIVISION_OF_TRIVIAL:0	9	3
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:16003:15:__miz3_local_778494:0	9	3
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19572:4:HAS_BOUNDED_VECTOR_VARIATION_UNIFORM_LIM:0	9	3
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:22684:4:ABSOLUTELY_SETCONTINUOUS_ON_NULL:0	9	6
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:24272:4:DIST_POINTS_LE_PATH_LENGTH:0	9	2
@@ -10845,6 +10847,8 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:5148:4:GROUP_ISOMORPH
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6048:4:SHORT_EXACT_SEQUENCE_HOM_INDUCED_INCLUSION:0	8	2
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:908:4:SINGULAR_SIMPLEX_SIMPLEX_MAP:0	8	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10740:4:ABSOLUTELY_INTEGRABLE_LINEAR:0	8	2
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:19970:14:__miz3_local_974058:0	8	1
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:20254:14:__miz3_local_988600:0	8	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:2159:4:HAS_INTEGRAL_IS_0:0	8	3
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3134:4:DIVISION_POINTS_FINITE:0	8	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3237:4:OPERATIVE_DIVISION:0	8	1
@@ -12704,6 +12708,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:12085:4:INTEGRA
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:12656:4:FATOU:0	5	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1465:4:VSUM_OVER_TAGGED_DIVISION_LEMMA:0	5	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15780:4:INDEFINITE_INTEGRAL_UNIFORMLY_CONTINUOUS_EXPLICIT:0	5	5
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0	5	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:166:4:INTERVAL_LOWERBOUND:0	5	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:17174:4:HAS_BOUNDED_VARIATION_ON_IMP_BOUNDED:0	5	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:17204:4:HAS_BOUNDED_VARIATION_ON_BILINEAR:0	5	4
@@ -17166,6 +17171,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:12596:4:BEPPO_L
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:12861:4:FATOU_STRONG:0	2	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:13450:4:HAS_DERIVATIVE_ZERO_UNIQUE_STRONG_CONNECTED:0	2	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:13547:4:INTEGRABLE_BY_PARTS_EQ:0	2	1
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:14363:15:__miz3_local_695039:0	2	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:16351:4:SECOND_MEAN_VALUE_THEOREM_BONNET_FULL:0	2	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:16615:4:VECTOR_VARIATION_DEGENERATES:0	2	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:16756:4:HAS_BOUNDED_VARIATION_ISOMETRIC:0	2	2
@@ -25012,6 +25018,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:1532:4:TAGGED_D
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15398:4:EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_LT:0	1	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15426:4:EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GT:0	1	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15763:4:INDEFINITE_INTEGRAL_UNIFORMLY_CONTINUOUS:0	1	1
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:15981:15:__miz3_local_777373:0	1	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1606:4:TAGGED_DIVISION_UNION_IMAGE_SND:0	1	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1619:4:TAGGED_DIVISION_OF_ANOTHER:0	1	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1628:4:TAGGED_PARTIAL_DIVISION_OF_SUBSET:0	1	1
@@ -33075,6 +33082,8 @@ Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:12:11:__miz3_local_528:
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:313:12:__miz3_local_13481:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:324:12:__miz3_local_14023:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0	0	0
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:331:11:__miz3_local_14270:0	0	0
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:340:18:__miz3_local_14699:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:437:16:ARITH_TERM1:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:449:16:ARITH_FORM1:0	0	0

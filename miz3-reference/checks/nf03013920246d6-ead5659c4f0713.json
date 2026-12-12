@@ -2,7 +2,6 @@
   "files": {
     "Examples/multiwf.ml": "179b2eecde4ddfb58d2373af42ff3c92fbe2d291fe486ccf84664051377d4cee",
     "Examples/reduct.ml": "d329c26781fb52d160f3fc012f18fb461583e96e9790de94a2bba82c5c495529",
-    "Library/rstc.ml": "631d9ad39d4ea3cdcda15269d1f9306dc29dbd53f3c7c3800595f5ff8b18ae57",
     "Logic/birkhoff.ml": "62bf8f63d843fc4dc1f2ae4b1a6e797b5a6bcf914b1d54a3f5711b78d853613f",
     "Logic/canon.ml": "71f4e15096dc0576b1ba0cd557fff2663ac4caaf72d0bf4890e5d41c5e50a02f",
     "Logic/fol_prop.ml": "cf1b31867f222b6f37b8a21f3c03f53870f7beaf3803b5235d446702bd140203",

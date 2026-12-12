@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Multivariate/integration.ml": "8c0784329814ab4d86574b0fada40d7690940f870de959393150b2663fe7db39"
+  },
+  "loads": [
+    "Multivariate/integration.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/products.ml",
+    "Library/floor.ml",
+    "Multivariate/derivatives.ml"
+  ],
+  "original_source_sha256": "03528229d7172f50edaf61bdaec89e51ea372f8c0368b02364473bb93504bf76"
+}
