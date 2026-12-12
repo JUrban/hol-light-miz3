@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from render_edition import TREE, digest, revision, write
+from render_edition import TREE, checker_command, digest, revision, write
 
 
 def archive_index(index, source, releases, output):
@@ -79,7 +79,7 @@ def archive_index(index, source, releases, output):
                 if result := row.get("megalodon"):
                     checksum = result["shard_sha256"]
                     result["log"] = f"checks/{checksum}.log"
-                    result["command"] = ["tools/mgcheck.sh", f"checks/{checksum}.mg"]
+                    result["command"] = checker_command("tools/mgcheck.sh", f"checks/{checksum}.mg", result.get("memory_limit_bytes"))
                 if translation := row.get("translation"):
                     if filename := translation.get("file"):
                         translation["file"] = "fragments/" + Path(filename).name

@@ -28,6 +28,7 @@ PUBLIC = {"exact_native", "native_reuse", "transport_required", "generalization_
 NATIVES = ("prelude", "finseq", "order", "logic")
 PIN = "4866a2b15988c1b278cb56b396b83997fe839b7b"
 CHECKER_PIN = "e0fba57e1b7bcfb651536348ce962c3f47d33ec6"
+CHECKER_MEMORY_GB = 8
 TYPED_SOURCE = {"checked", "archive_checked"}
 SOURCE_AUTHORITY = {"checked": 3, "archive_checked": 2, "pending": 0}
 
@@ -222,13 +223,21 @@ def source_filter(host, export, pin):
     return available
 
 
+def checker_command(script, target, memory_limit):
+    command = [str(script), str(target)]
+    if memory_limit:
+        command = ["prlimit", f"--as={memory_limit}", "--", *command]
+    return command
+
+
 class Checker:
-    def __init__(self, path, work, prefix, executable, timeout):
+    def __init__(self, path, work, prefix, executable, timeout, memory_limit=CHECKER_MEMORY_GB * 10**9):
         self.path = path
         self.work = work
         self.prefix = prefix
         self.executable = executable
         self.timeout = timeout
+        self.memory_limit = memory_limit
         self.script = path / "tools/mgcheck.sh"
 
     def check(self, group):
@@ -240,9 +249,10 @@ class Checker:
             run.mkdir(exist_ok=True, parents=True)
             target = run / "shard.mg"
             previous = json.loads(check.read_text()) if check.exists() else None
-            if previous is None or previous["exit_code"] == 124:
+            if (previous is None or previous["exit_code"] == 124
+                    or not previous["accepted"] and previous.get("memory_limit_bytes") != self.memory_limit):
                 write(target, payload)
-                cmd = [str(self.script), str(target)]
+                cmd = checker_command(self.script, target, self.memory_limit)
                 with (run / "checker.log").open("wb") as log:
                     stamp = time.monotonic()
                     proc = subprocess.run(cmd, cwd=self.path, stdout=log, stderr=subprocess.STDOUT,
@@ -256,6 +266,7 @@ class Checker:
                     diagnostic = f"Megalodon exceeded the {self.timeout} s checker limit"
                 result = dict(accepted=accepted, exit_code=proc.returncode, elapsed_seconds=elapsed,
                               diagnostic=diagnostic, limit_seconds=self.timeout,
+                              memory_limit_bytes=self.memory_limit,
                               log=str(run / "checker.log"), command=cmd, shard_sha256=key)
                 write(check, (json.dumps(result) + "\n").encode())
             return json.loads(check.read_text())
@@ -341,7 +352,8 @@ def run(args):
         checker_inputs.append(definitions)
     check_hashes = {str(path): digest(path) for path in checker_inputs}
     context_key = sha256(json.dumps(check_hashes, sort_keys=True).encode()).hexdigest()
-    checker = Checker(args.hol2mg, args.out / "checks" / context_key, prefix, checker_exe, args.check_seconds)
+    memory_limit = args.check_memory_gb * 10**9
+    checker = Checker(args.hol2mg, args.out / "checks" / context_key, prefix, checker_exe, args.check_seconds, memory_limit)
 
     drafts = defaultdict(list)
     for key, result in generated.items():
@@ -412,6 +424,7 @@ def run(args):
                    theorem_admissions=sum(r["translation"]["theorem_admissions"] for r in rows.values()
                                           if r["status"].startswith("accepted_")),
                    unique_original_bytes_with_proof_sketch=unique_bytes,
+                   checker_memory_limit_bytes=memory_limit,
                    elapsed_seconds=round(time.monotonic() - start, 3),
                    child_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
     write(args.out / "summary.json", (json.dumps(payload, indent=2) + "\n").encode())
@@ -431,6 +444,8 @@ def main():
     p.add_argument("--check-batch", type=int, default=128)
     p.add_argument("--check-jobs", type=int, default=1)
     p.add_argument("--check-seconds", type=int, default=60)
+    p.add_argument("--check-memory-gb", type=int, choices=range(1, CHECKER_MEMORY_GB + 1), default=CHECKER_MEMORY_GB,
+                   help="decimal GB of virtual address space per Megalodon process")
     p.add_argument("--allow-header-fallback", action="store_true")
     p.add_argument("--allow-signature-variants", action="store_true",
                    help="use a fresh theorem name when a checked typed sequent translates to a different signature")

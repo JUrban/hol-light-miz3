@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from render_edition import TREE, TYPED_SOURCE, digest, read_lines, write
+from render_edition import TREE, TYPED_SOURCE, checker_command, digest, read_lines, write
 from measure_overlap import serialize_core
 
 
@@ -37,7 +37,7 @@ def archive_edition(edition, traces, target, typed_export=None):
                     raise ValueError(f"different checker input for {row['selector']}")
                 reports[key] = (source, log)
             result["log"] = f"checks/{key}.log"
-            result["command"] = ["tools/mgcheck.sh", f"checks/{key}.mg"]
+            result["command"] = checker_command("tools/mgcheck.sh", f"checks/{key}.mg", result.get("memory_limit_bytes"))
         if translation := row.get("translation"):
             if filename := translation.get("file"):
                 translation["file"] = "fragments/" + filename
