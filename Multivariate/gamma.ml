@@ -19111,103 +19111,426 @@ qed
   "(!z. ((\\n. (Cx(&n) cpow z * Cx(&(FACT n))) / cproduct(0..n) (\\m. z + Cx(&m)))\n         --> cgamma(z)) sequentially) /\\\n   (!z. cgamma(z) = Cx(&0) <=> ?n. z + Cx(&n) = Cx(&0)) /\\\n   (!z. cgamma(z) = if ?n. z + Cx(&n) = Cx(&0) then Cx(&0)\n                    else cexp(lgamma z))") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 2))),74;
 |miz})];;
 
-let CGAMMA_RECURRENCE_ALT = prove
+let CGAMMA_RECURRENCE_ALT = Miz3_inline.prove
  (`!z. cgamma(z) = cgamma(z + Cx(&1)) / z`,
-  GEN_TAC THEN ASM_CASES_TAC `?n.  z + Cx(&n) = Cx(&0)` THENL
-   [FIRST_ASSUM(fun th -> REWRITE_TAC[REWRITE_RULE[GSYM CGAMMA_EQ_0] th]) THEN
-    CONV_TAC SYM_CONV THEN REWRITE_TAC[COMPLEX_DIV_EQ_0] THEN
-    ASM_CASES_TAC `z = Cx(&0)` THEN ASM_REWRITE_TAC[] THEN
-    FIRST_X_ASSUM(MP_TAC o check (is_exists o concl)) THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN INDUCT_TAC THEN
-    ASM_REWRITE_TAC[COMPLEX_ADD_RID; CGAMMA_EQ_0] THEN
-    REWRITE_TAC[GSYM COMPLEX_ADD_ASSOC; GSYM CX_ADD; REAL_OF_NUM_ADD] THEN
-    MESON_TAC[ADD1; ADD_SYM];
-    RULE_ASSUM_TAC(REWRITE_RULE[NOT_EXISTS_THM])] THEN
-  SUBGOAL_THEN `!n. ~((z + Cx(&1)) + Cx(&n) = Cx(&0))` ASSUME_TAC THENL
-   [REWRITE_TAC[GSYM COMPLEX_ADD_ASSOC; GSYM CX_ADD; REAL_OF_NUM_ADD] THEN
-    ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `~(z = Cx(&0))` ASSUME_TAC THENL
-   [ASM_MESON_TAC[COMPLEX_ADD_LID]; ALL_TAC] THEN
-  MATCH_MP_TAC(COMPLEX_FIELD
-   `(a * b) / c = Cx(&1) /\ ~(a = Cx(&0)) /\ ~(c = Cx(&0)) ==> b = c / a`) THEN
-  ASM_REWRITE_TAC[CGAMMA_EQ_0] THEN
-  MATCH_MP_TAC(ISPEC `sequentially` LIM_UNIQUE) THEN
-  EXISTS_TAC
-   `\n. (z * (Cx(&(n + 1)) cpow z * Cx(&(FACT(n + 1)))) /
+  ("@binding:Multivariate/gamma.ml:712:4:CGAMMA_RECURRENCE_ALT:0", {miz|forall z. cgamma z = cgamma (z + Cx (&1)) / z by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    GEN_TAC
+                                                                    (ASM_CASES_TAC
+                                                                    `?n.  z + Cx(&n) = Cx(&0)`))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (FIRST_ASSUM
+                                                                    (fun th
+                                                                    ->
+                                                                    REWRITE_TAC
+                                                                    [
+                                                                    REWRITE_RULE
+                                                                    [
+                                                                    GSYM
+                                                                    CGAMMA_EQ_0]
+                                                                    th]))
+                                                                    (CONV_TAC
+                                                                    SYM_CONV))
+                                                                    (REWRITE_TAC
+                                                                    [COMPLEX_DIV_EQ_0]))
+                                                                    (ASM_CASES_TAC
+                                                                    `z = Cx(&0)`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (check
+                                                                    ((o)
+                                                                    is_exists
+                                                                    concl)))))
+                                                                    (REWRITE_TAC
+                                                                    [LEFT_IMP_EXISTS_THM]))
+                                                                    INDUCT_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [COMPLEX_ADD_RID;
+                                                                    CGAMMA_EQ_0]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_ADD_ASSOC;
+                                                                    GSYM
+                                                                    CX_ADD;
+                                                                    REAL_OF_NUM_ADD]))
+                                                                    (MESON_TAC
+                                                                    [ADD1;
+                                                                    ADD_SYM]);
+                                                                    RULE_ASSUM_TAC
+                                                                    (REWRITE_RULE
+                                                                    [NOT_EXISTS_THM])])
+                                                                    (SUBGOAL_THEN
+                                                                    `!n. ~((z + Cx(&1)) + Cx(&n) = Cx(&0))`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_ADD_ASSOC;
+                                                                    GSYM
+                                                                    CX_ADD;
+                                                                    REAL_OF_NUM_ADD])
+                                                                    (ASM_MESON_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `~(z = Cx(&0))`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [COMPLEX_ADD_LID];
+                                                                    ALL_TAC])
+                                                                    (MATCH_MP_TAC
+                                                                    (COMPLEX_FIELD
+                                                                    `(a * b) / c = Cx(&1) /\ ~(a = Cx(&0)) /\ ~(c = Cx(&0)) ==> b = c / a`)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [CGAMMA_EQ_0]))
+                                                                    (MATCH_MP_TAC
+                                                                    (ISPEC
+                                                                    `sequentially`
+                                                                    LIM_UNIQUE)))
+                                                                    (EXISTS_TAC
+                                                                    `\n. (z * (Cx(&(n + 1)) cpow z * Cx(&(FACT(n + 1)))) /
              cproduct(0..n+1) (\m. z + Cx(&m))) /
         ((Cx(&n) cpow (z + Cx(&1)) * Cx(&(FACT n))) /
-         cproduct(0..n) (\m. (z + Cx(&1)) + Cx(&m)))` THEN
-  REWRITE_TAC[TRIVIAL_LIMIT_SEQUENTIALLY] THEN CONJ_TAC THENL
-   [MATCH_MP_TAC LIM_COMPLEX_DIV THEN
-    ASM_REWRITE_TAC[CGAMMA; CGAMMA_EQ_0] THEN
-    MATCH_MP_TAC LIM_COMPLEX_LMUL THEN
-    MP_TAC(SPEC `z:complex` CGAMMA) THEN
-    DISCH_THEN(MP_TAC o SPEC `1` o MATCH_MP SEQ_OFFSET) THEN
-    REWRITE_TAC[];
-    ALL_TAC] THEN
-  REWRITE_TAC[GSYM COMPLEX_ADD_ASSOC; GSYM CX_ADD; REAL_OF_NUM_ADD] THEN
-  REWRITE_TAC[ARITH_RULE `1 + n = n + 1`] THEN
-  SIMP_TAC[SYM(ISPECL [`f:num->complex`; `m:num`; `1`] CPRODUCT_OFFSET)] THEN
-  SIMP_TAC[CPRODUCT_CLAUSES_LEFT; LE_0; ADD_CLAUSES] THEN
-  REWRITE_TAC[GSYM ADD1; FACT; CX_MUL; COMPLEX_MUL_ASSOC; GSYM REAL_OF_NUM_MUL;
-          ONCE_REWRITE_RULE[COMPLEX_MUL_SYM] (GSYM CPOW_SUC)] THEN
-  REWRITE_TAC[complex_div; COMPLEX_INV_MUL; COMPLEX_INV_INV] THEN
-  REWRITE_TAC[COMPLEX_ADD_RID; GSYM COMPLEX_MUL_ASSOC] THEN
-  REWRITE_TAC[COMPLEX_RING
-   `a * b * c * d * e * f * g * h:complex =
-    (a * d) * (c * g) * (h * e) * (b * f)`] THEN
-  ASM_SIMP_TAC[GSYM complex_div; COMPLEX_DIV_REFL; CX_INJ;
-               REAL_OF_NUM_EQ; FACT_NZ; COMPLEX_MUL_LID] THEN
-  GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_MUL_LID] THEN
-  MATCH_MP_TAC LIM_COMPLEX_MUL THEN CONJ_TAC THENL
-   [MATCH_MP_TAC LIM_EVENTUALLY THEN MATCH_MP_TAC ALWAYS_EVENTUALLY THEN
-    X_GEN_TAC `n:num` THEN REWRITE_TAC[] THEN
-    MATCH_MP_TAC COMPLEX_DIV_REFL THEN
-    SIMP_TAC[CPRODUCT_EQ_0; FINITE_NUMSEG] THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN
-  EXISTS_TAC `\n. cexp((z + Cx(&1)) * clog(Cx(&1) + inv(Cx(&n))))` THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `1` THEN
-    SIMP_TAC[cpow; CX_INJ; REAL_OF_NUM_EQ; NOT_SUC; LE_1] THEN
-    REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM CEXP_SUB] THEN AP_TERM_TAC THEN
-    REWRITE_TAC[GSYM COMPLEX_SUB_LDISTRIB] THEN AP_TERM_TAC THEN
-    ASM_SIMP_TAC[CX_INJ; REAL_OF_NUM_EQ; LE_1; COMPLEX_FIELD
-     `~(n = Cx(&0)) ==> Cx(&1) + inv n = (n + Cx(&1)) / n`] THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_SUC; GSYM CX_ADD] THEN
-    ASM_SIMP_TAC[REAL_OF_NUM_ADD; GSYM CX_DIV; GSYM CX_LOG; LE_1; LOG_DIV;
-                 REAL_OF_NUM_LT; REAL_LT_DIV; ARITH_RULE `0 < n + 1`] THEN
-    REWRITE_TAC[CX_SUB];
-    ALL_TAC] THEN
-  GEN_REWRITE_TAC LAND_CONV [GSYM CEXP_0] THEN
-  MATCH_MP_TAC(ISPEC `cexp` LIM_CONTINUOUS_FUNCTION) THEN
-  REWRITE_TAC[CONTINUOUS_AT_CEXP] THEN
-  MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL THEN
-  MATCH_MP_TAC LIM_NULL_COMPARISON_COMPLEX THEN
-  EXISTS_TAC `\n. Cx(&2) * inv(Cx(&n))` THEN
-  SIMP_TAC[LIM_INV_N; LIM_NULL_COMPLEX_LMUL] THEN
-  REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `2` THEN
-  REWRITE_TAC[GE; IN_FROM] THEN X_GEN_TAC `n:num` THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`0`; `Cx(inv(&n))`] TAYLOR_CLOG) THEN
-  SIMP_TAC[VSUM_CLAUSES_NUMSEG; ARITH; VECTOR_SUB_RZERO] THEN
-  REWRITE_TAC[REAL_POW_1; GSYM CX_ADD; COMPLEX_NORM_CX] THEN
-  REWRITE_TAC[REAL_ABS_INV; REAL_ABS_NUM] THEN ANTS_TAC THENL
-   [MATCH_MP_TAC REAL_INV_LT_1 THEN REWRITE_TAC[REAL_OF_NUM_LT] THEN
-    ASM_ARITH_TAC;
-    REWRITE_TAC[CX_ADD; CX_INV]] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
-  ONCE_REWRITE_TAC[COMPLEX_MUL_SYM] THEN
-  REWRITE_TAC[real_div; COMPLEX_NORM_MUL] THEN
-  REWRITE_TAC[COMPLEX_NORM_INV; COMPLEX_NORM_CX; REAL_ABS_NUM] THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN
-  REWRITE_TAC[REAL_LE_INV_EQ; REAL_POS] THEN
-  GEN_REWRITE_TAC RAND_CONV [GSYM REAL_INV_INV] THEN
-  MATCH_MP_TAC REAL_LE_INV2 THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[REAL_ARITH `&1 / &2 <= &1 - x <=> x <= inv(&2)`] THEN
-  REWRITE_TAC[real_div; REAL_MUL_LID] THEN
-  MATCH_MP_TAC REAL_LE_INV2 THEN
-  REWRITE_TAC[REAL_OF_NUM_LT; REAL_OF_NUM_LE] THEN ASM_ARITH_TAC);;
+         cproduct(0..n) (\m. (z + Cx(&1)) + Cx(&m)))`))
+                                                                    (REWRITE_TAC
+                                                                    [TRIVIAL_LIMIT_SEQUENTIALLY]))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_COMPLEX_DIV)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [CGAMMA;
+                                                                    CGAMMA_EQ_0]))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_COMPLEX_LMUL))
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `z:complex`
+                                                                    CGAMMA)))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `1`))
+                                                                    (MATCH_MP
+                                                                    SEQ_OFFSET))))
+                                                                    (REWRITE_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_ADD_ASSOC;
+                                                                    GSYM
+                                                                    CX_ADD;
+                                                                    REAL_OF_NUM_ADD]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    ARITH_RULE
+                                                                    `1 + n = n + 1`]))
+                                                                    (SIMP_TAC
+                                                                    [
+                                                                    SYM
+                                                                    (ISPECL
+                                                                    [
+                                                                    `f:num->complex`;
+                                                                    `m:num`;
+                                                                    `1`]
+                                                                    CPRODUCT_OFFSET)]))
+                                                                    (SIMP_TAC
+                                                                    [CPRODUCT_CLAUSES_LEFT;
+                                                                    LE_0;
+                                                                    ADD_CLAUSES]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM ADD1;
+                                                                    FACT;
+                                                                    CX_MUL;
+                                                                    COMPLEX_MUL_ASSOC;
+                                                                    GSYM
+                                                                    REAL_OF_NUM_MUL;
+                                                                    ONCE_REWRITE_RULE
+                                                                    [COMPLEX_MUL_SYM]
+                                                                    (GSYM
+                                                                    CPOW_SUC)]))
+                                                                    (REWRITE_TAC
+                                                                    [complex_div;
+                                                                    COMPLEX_INV_MUL;
+                                                                    COMPLEX_INV_INV]))
+                                                                    (REWRITE_TAC
+                                                                    [COMPLEX_ADD_RID;
+                                                                    GSYM
+                                                                    COMPLEX_MUL_ASSOC]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    COMPLEX_RING
+                                                                    `a * b * c * d * e * f * g * h:complex =
+    (a * d) * (c * g) * (h * e) * (b * f)`]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    complex_div;
+                                                                    COMPLEX_DIV_REFL;
+                                                                    CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    FACT_NZ;
+                                                                    COMPLEX_MUL_LID]))
+                                                                    (GEN_REWRITE_TAC
+                                                                    LAND_CONV
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_MUL_LID]))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_COMPLEX_MUL))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_EVENTUALLY)
+                                                                    (MATCH_MP_TAC
+                                                                    ALWAYS_EVENTUALLY))
+                                                                    (X_GEN_TAC
+                                                                    `n:num`))
+                                                                    (REWRITE_TAC
+                                                                    []))
+                                                                    (MATCH_MP_TAC
+                                                                    COMPLEX_DIV_REFL))
+                                                                    (SIMP_TAC
+                                                                    [CPRODUCT_EQ_0;
+                                                                    FINITE_NUMSEG]))
+                                                                    (ASM_MESON_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_TRANSFORM_EVENTUALLY))
+                                                                    (EXISTS_TAC
+                                                                    `\n. cexp((z + Cx(&1)) * clog(Cx(&1) + inv(Cx(&n))))`))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [EVENTUALLY_SEQUENTIALLY])
+                                                                    (EXISTS_TAC
+                                                                    `1`))
+                                                                    (SIMP_TAC
+                                                                    [cpow;
+                                                                    CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    NOT_SUC;
+                                                                    LE_1]))
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    CEXP_SUB]))
+                                                                    AP_TERM_TAC)
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_SUB_LDISTRIB]))
+                                                                    AP_TERM_TAC)
+                                                                    (ASM_SIMP_TAC
+                                                                    [CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    LE_1;
+                                                                    COMPLEX_FIELD
+                                                                    `~(n = Cx(&0)) ==> Cx(&1) + inv n = (n + Cx(&1)) / n`]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    REAL_OF_NUM_SUC;
+                                                                    GSYM
+                                                                    CX_ADD]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_OF_NUM_ADD;
+                                                                    GSYM
+                                                                    CX_DIV;
+                                                                    GSYM
+                                                                    CX_LOG;
+                                                                    LE_1;
+                                                                    LOG_DIV;
+                                                                    REAL_OF_NUM_LT;
+                                                                    REAL_LT_DIV;
+                                                                    ARITH_RULE
+                                                                    `0 < n + 1`]))
+                                                                    (REWRITE_TAC
+                                                                    [CX_SUB]);
+                                                                    ALL_TAC])
+                                                                    (GEN_REWRITE_TAC
+                                                                    LAND_CONV
+                                                                    [
+                                                                    GSYM
+                                                                    CEXP_0]))
+                                                                    (MATCH_MP_TAC
+                                                                    (ISPEC
+                                                                    `cexp`
+                                                                    LIM_CONTINUOUS_FUNCTION)))
+                                                                    (REWRITE_TAC
+                                                                    [CONTINUOUS_AT_CEXP]))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_NULL_COMPLEX_LMUL))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_NULL_COMPARISON_COMPLEX))
+                                                                    (EXISTS_TAC
+                                                                    `\n. Cx(&2) * inv(Cx(&n))`))
+                                                                    (SIMP_TAC
+                                                                    [LIM_INV_N;
+                                                                    LIM_NULL_COMPLEX_LMUL]))
+                                                                    (REWRITE_TAC
+                                                                    [EVENTUALLY_SEQUENTIALLY]))
+                                                                    (EXISTS_TAC
+                                                                    `2`))
+                                                                    (
+                                                                    REWRITE_TAC
+                                                                    [GE;
+                                                                    IN_FROM]))
+                                                                 (X_GEN_TAC
+                                                                    `n:num`))
+                                                              STRIP_TAC)
+                                                           (MP_TAC
+                                                              (ISPECL
+                                                                 [`0`;
+                                                                 `Cx(inv(&n))`]
+                                                                 TAYLOR_CLOG)))
+                                                        (SIMP_TAC
+                                                           [VSUM_CLAUSES_NUMSEG;
+                                                           ARITH;
+                                                           VECTOR_SUB_RZERO]))
+                                                     (REWRITE_TAC
+                                                        [REAL_POW_1;
+                                                        GSYM CX_ADD;
+                                                        COMPLEX_NORM_CX]))
+                                                  (REWRITE_TAC
+                                                     [REAL_ABS_INV;
+                                                     REAL_ABS_NUM])) ANTS_TAC)
+                                            [then_
+                                               (then_
+                                                  (MATCH_MP_TAC REAL_INV_LT_1)
+                                                  (REWRITE_TAC
+                                                     [REAL_OF_NUM_LT]))
+                                               ASM_ARITH_TAC;
+                                            REWRITE_TAC [CX_ADD; CX_INV]])
+                                         (MATCH_MP_TAC
+                                            (REWRITE_RULE [IMP_CONJ_ALT]
+                                               REAL_LE_TRANS)))
+                                      (ONCE_REWRITE_TAC [COMPLEX_MUL_SYM]))
+                                   (REWRITE_TAC [real_div; COMPLEX_NORM_MUL]))
+                                (REWRITE_TAC
+                                   [COMPLEX_NORM_INV;
+                                   COMPLEX_NORM_CX;
+                                   REAL_ABS_NUM]))
+                             (MATCH_MP_TAC REAL_LE_LMUL))
+                          (REWRITE_TAC [REAL_LE_INV_EQ; REAL_POS]))
+                       (GEN_REWRITE_TAC RAND_CONV [GSYM REAL_INV_INV]))
+                    (MATCH_MP_TAC REAL_LE_INV2))
+                 (CONV_TAC REAL_RAT_REDUCE_CONV))
+              (REWRITE_TAC
+                 [REAL_ARITH
+                    `&1 / &2 <= &1 - x <=> x <= inv(&2)`]))
+           (REWRITE_TAC [real_div; REAL_MUL_LID]))
+        (MATCH_MP_TAC REAL_LE_INV2))
+     (REWRITE_TAC [REAL_OF_NUM_LT; REAL_OF_NUM_LE])) ASM_ARITH_TAC;
+|miz}));;
 
 let CGAMMA_1 = Miz3_inline.prove
  (`cgamma(Cx(&1)) = Cx(&1)`,
@@ -20371,115 +20694,376 @@ proof
 qed by REWRITE_TAC [REAL_EXISTS; LEFT_IMP_EXISTS_THM; IMP_CONJ], sufficient;
 |miz}));;
 
-let CGAMMA_LEGENDRE_ALT = prove
+let CGAMMA_LEGENDRE_ALT = Miz3_inline.prove
  (`!z. cgamma(z) * cgamma(z + Cx(&1) / Cx(&2)) =
        Cx(&2) cpow (Cx(&1) - Cx(&2) * z) *
        cgamma(Cx(&1) / Cx(&2)) * cgamma(Cx(&2) * z)`,
-  REWRITE_TAC[GSYM CX_DIV] THEN
-  SUBGOAL_THEN
-   `?f. !z. (!n. ~(Cx(&2) * z + Cx(&n) = Cx(&0)))
+  ("@binding:Multivariate/gamma.ml:1035:4:CGAMMA_LEGENDRE_ALT:0", {miz|!z. (cgamma z * cgamma (z + Cx (&1) / Cx (&2)) =
+Cx (&2) cpow (Cx (&1) - Cx (&2) * z) *
+cgamma (Cx (&1) / Cx (&2)) *
+cgamma (Cx (&2) * z)) by thenl_
+  (then_
+     (then_
+        (thenl_
+           (then_ (REWRITE_TAC [GSYM CX_DIV])
+              (SUBGOAL_THEN
+                 `?f. !z. (!n. ~(Cx(&2) * z + Cx(&n) = Cx(&0)))
             ==> (f --> (cgamma(z) * cgamma(z + Cx(&1 / &2))) /
                      (Cx(&2) cpow (Cx(&1) - Cx(&2) * z) * cgamma(Cx(&2) * z)))
                 sequentially`
-  CHOOSE_TAC THENL
-   [EXISTS_TAC
-     `\n. (Cx(&n) cpow Cx(&1 / &2) * inv (Cx(&2))) *
+                 CHOOSE_TAC))
+           [then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (EXISTS_TAC
+                                                                    `\n. (Cx(&n) cpow Cx(&1 / &2) * inv (Cx(&2))) *
           (Cx(&(FACT n)) pow 2 * inv (Cx(&(FACT (2 * n))))) *
           Cx(&4) pow (n + 1) *
-          inv(Cx(&(2 * n + 1)))` THEN
-    REPEAT STRIP_TAC THEN MP_TAC(SPEC `Cx(&2) * z` CGAMMA) THEN
-    DISCH_THEN(MP_TAC o SPEC `\n. 2 * n` o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ_ALT] LIM_SUBSEQUENCE)) THEN
-    REWRITE_TAC[o_DEF] THEN ANTS_TAC THENL [ARITH_TAC; ALL_TAC] THEN
-    DISCH_THEN(MP_TAC o SPEC `Cx(&2) cpow (Cx(&1) - Cx(&2) * z)` o
-          MATCH_MP LIM_COMPLEX_LMUL) THEN
-    MP_TAC(CONJ (SPEC `z:complex` CGAMMA) (SPEC `z + Cx(&1 / &2)` CGAMMA)) THEN
-    DISCH_THEN(MP_TAC o MATCH_MP LIM_COMPLEX_MUL) THEN
-    REWRITE_TAC[IMP_IMP] THEN DISCH_THEN(MP_TAC o MATCH_MP
-     (ONCE_REWRITE_RULE[IMP_CONJ]
-         (REWRITE_RULE[CONJ_ASSOC] LIM_COMPLEX_DIV))) THEN
-    ASM_REWRITE_TAC[COMPLEX_ENTIRE; CPOW_EQ_0; CGAMMA_EQ_0] THEN
-    REWRITE_TAC[CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ] THEN
-    SUBGOAL_THEN `((\n. (Cx(&2) * z + Cx(&(2 * n + 1))) / Cx(&(2 * n + 1)))
+          inv(Cx(&(2 * n + 1)))`)
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `Cx(&2) * z`
+                                                                    CGAMMA)))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `\n. 2 * n`))
+                                                                    (MATCH_MP
+                                                                    (REWRITE_RULE
+                                                                    [IMP_CONJ_ALT]
+                                                                    LIM_SUBSEQUENCE)))))
+                                                                    (REWRITE_TAC
+                                                                    [o_DEF]))
+                                                                    ANTS_TAC)
+                                                                    [ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `Cx(&2) cpow (Cx(&1) - Cx(&2) * z)`))
+                                                                    (MATCH_MP
+                                                                    LIM_COMPLEX_LMUL))))
+                                                                    (MP_TAC
+                                                                    (CONJ
+                                                                    (SPEC
+                                                                    `z:complex`
+                                                                    CGAMMA)
+                                                                    (SPEC
+                                                                    `z + Cx(&1 / &2)`
+                                                                    CGAMMA))))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    LIM_COMPLEX_MUL))))
+                                                                    (REWRITE_TAC
+                                                                    [IMP_IMP]))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    (ONCE_REWRITE_RULE
+                                                                    [IMP_CONJ]
+                                                                    (REWRITE_RULE
+                                                                    [CONJ_ASSOC]
+                                                                    LIM_COMPLEX_DIV))))))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [COMPLEX_ENTIRE;
+                                                                    CPOW_EQ_0;
+                                                                    CGAMMA_EQ_0]))
+                                                                    (REWRITE_TAC
+                                                                    [CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    ARITH_EQ]))
+                                                                    (SUBGOAL_THEN
+                                                                    `((\n. (Cx(&2) * z + Cx(&(2 * n + 1))) / Cx(&(2 * n + 1)))
                    --> Cx(&1)) sequentially`
-    MP_TAC THENL
-     [SIMP_TAC[complex_div; COMPLEX_MUL_RINV; CX_INJ; REAL_OF_NUM_EQ;
-               COMPLEX_ADD_RDISTRIB; ARITH_RULE `~(2 * n + 1 = 0)`] THEN
-      ONCE_REWRITE_TAC[LIM_NULL_COMPLEX] THEN
-      REWRITE_TAC[COMPLEX_RING `(a + b) - b:complex = a`] THEN
-      MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL THEN
-      MP_TAC(SPEC `\n. 2 * n + 1`
-       (MATCH_MP (REWRITE_RULE[IMP_CONJ_ALT] LIM_SUBSEQUENCE) LIM_INV_N)) THEN
-      REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN ARITH_TAC;
-      REWRITE_TAC[IMP_IMP] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP LIM_COMPLEX_MUL)] THEN
-    REWRITE_TAC[COMPLEX_MUL_LID] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] LIM_TRANSFORM_EVENTUALLY) THEN
-    REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN
-    EXISTS_TAC `1` THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    REWRITE_TAC[CPOW_ADD; complex_div; COMPLEX_INV_MUL; COMPLEX_INV_INV] THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_MUL; CX_MUL] THEN
-    SIMP_TAC[CPOW_MUL_REAL; REAL_CX; RE_CX; REAL_POS] THEN
-    REWRITE_TAC[CPOW_SUB; CPOW_N; CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ] THEN
-    SIMP_TAC[COMPLEX_POW_1; complex_div; COMPLEX_INV_INV; COMPLEX_INV_MUL] THEN
-    REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC] THEN REWRITE_TAC[COMPLEX_RING
-      `x * y * a * b * c * d * e * f * g * h * i * j * k * l * m:complex =
+                                                                    MP_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (SIMP_TAC
+                                                                    [complex_div;
+                                                                    COMPLEX_MUL_RINV;
+                                                                    CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    COMPLEX_ADD_RDISTRIB;
+                                                                    ARITH_RULE
+                                                                    `~(2 * n + 1 = 0)`])
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [LIM_NULL_COMPLEX]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    COMPLEX_RING
+                                                                    `(a + b) - b:complex = a`]))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_NULL_COMPLEX_LMUL))
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `\n. 2 * n + 1`
+                                                                    (MATCH_MP
+                                                                    (REWRITE_RULE
+                                                                    [IMP_CONJ_ALT]
+                                                                    LIM_SUBSEQUENCE)
+                                                                    LIM_INV_N))))
+                                                                    (REWRITE_TAC
+                                                                    [o_DEF]))
+                                                                    (DISCH_THEN
+                                                                    MATCH_MP_TAC))
+                                                                    ARITH_TAC;
+                                                                    then_
+                                                                    (REWRITE_TAC
+                                                                    [IMP_IMP])
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    LIM_COMPLEX_MUL)))])
+                                                                    (REWRITE_TAC
+                                                                    [COMPLEX_MUL_LID]))
+                                                                    (MATCH_MP_TAC
+                                                                    (REWRITE_RULE
+                                                                    [IMP_CONJ]
+                                                                    LIM_TRANSFORM_EVENTUALLY)))
+                                                                    (REWRITE_TAC
+                                                                    [EVENTUALLY_SEQUENTIALLY]))
+                                                                    (EXISTS_TAC
+                                                                    `1`))
+                                                                    (X_GEN_TAC
+                                                                    `n:num`))
+                                                                    DISCH_TAC)
+                                                                    (REWRITE_TAC
+                                                                    [CPOW_ADD;
+                                                                    complex_div;
+                                                                    COMPLEX_INV_MUL;
+                                                                    COMPLEX_INV_INV]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    REAL_OF_NUM_MUL;
+                                                                    CX_MUL]))
+                                                                    (SIMP_TAC
+                                                                    [CPOW_MUL_REAL;
+                                                                    REAL_CX;
+                                                                    RE_CX;
+                                                                    REAL_POS]))
+                                                                    (REWRITE_TAC
+                                                                    [CPOW_SUB;
+                                                                    CPOW_N;
+                                                                    CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    ARITH_EQ]))
+                                                                    (SIMP_TAC
+                                                                    [COMPLEX_POW_1;
+                                                                    complex_div;
+                                                                    COMPLEX_INV_INV;
+                                                                    COMPLEX_INV_MUL]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_MUL_ASSOC]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    COMPLEX_RING
+                                                                    `x * y * a * b * c * d * e * f * g * h * i * j * k * l * m:complex =
        (x * y) * (e * h) * ((a * d) * k) *
-       ((b * f) * l) * (i * j) * (m * c * g)`] THEN
-    REWRITE_TAC[GSYM COMPLEX_POW_2; COMPLEX_MUL_2; CPOW_ADD] THEN
-    ASM_SIMP_TAC[COMPLEX_MUL_RINV; COMPLEX_POW_EQ_0; CPOW_EQ_0;
-                 CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ; LE_1; COMPLEX_MUL_LID] THEN
-    REWRITE_TAC[GSYM COMPLEX_MUL_2; GSYM COMPLEX_INV_MUL] THEN
-    SIMP_TAC[GSYM CPRODUCT_MUL; FINITE_NUMSEG] THEN
-    REWRITE_TAC[COMPLEX_RING
-     `(z + m) * ((z + Cx(&1 / &2)) + m) =
+       ((b * f) * l) * (i * j) * (m * c * g)`]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_POW_2;
+                                                                    COMPLEX_MUL_2;
+                                                                    CPOW_ADD]))
+                                                                    (
+                                                                    ASM_SIMP_TAC
+                                                                    [COMPLEX_MUL_RINV;
+                                                                    COMPLEX_POW_EQ_0;
+                                                                    CPOW_EQ_0;
+                                                                    CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    ARITH_EQ;
+                                                                    LE_1;
+                                                                    COMPLEX_MUL_LID]))
+                                                                 (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_MUL_2;
+                                                                    GSYM
+                                                                    COMPLEX_INV_MUL]))
+                                                              (SIMP_TAC
+                                                                 [GSYM
+                                                                    CPRODUCT_MUL;
+                                                                 FINITE_NUMSEG]))
+                                                           (REWRITE_TAC
+                                                              [COMPLEX_RING
+                                                                 `(z + m) * ((z + Cx(&1 / &2)) + m) =
       inv(Cx(&4)) *
-      (Cx(&2) * z + Cx(&2) * m) * (Cx(&2) * z + Cx(&2) * m + Cx(&1))`] THEN
-    SIMP_TAC[CPRODUCT_MUL; FINITE_NUMSEG; CPRODUCT_CONST_NUMSEG] THEN
-    SIMP_TAC[GSYM CPRODUCT_MUL; SUB_0; FINITE_NUMSEG] THEN
-    REWRITE_TAC[GSYM CX_ADD; GSYM CX_MUL;
-                REAL_OF_NUM_ADD; REAL_OF_NUM_MUL] THEN
-    REWRITE_TAC[GSYM CPRODUCT_PAIR] THEN
-    SIMP_TAC[GSYM ADD1; CPRODUCT_CLAUSES_NUMSEG] THEN
-    REWRITE_TAC[ADD1] THEN CONV_TAC NUM_REDUCE_CONV THEN
-    SIMP_TAC[LE_0; COMPLEX_INV_MUL; COMPLEX_INV_INV; GSYM COMPLEX_POW_INV] THEN
-    ONCE_REWRITE_TAC[COMPLEX_RING
-     `x * a * b * c * d * e * f:complex = (c * e) * a * b * d * f * x`] THEN
-    ASM_SIMP_TAC[COMPLEX_MUL_RINV; CPRODUCT_EQ_0; FINITE_NUMSEG] THEN
-    REWRITE_TAC[COMPLEX_MUL_LID; COMPLEX_MUL_ASSOC] THEN
-    AP_THM_TAC THEN AP_TERM_TAC THEN
-    ASM_SIMP_TAC[GSYM COMPLEX_MUL_ASSOC; COMPLEX_MUL_LINV] THEN
-    CONV_TAC COMPLEX_RING;
-    ALL_TAC] THEN
-  X_GEN_TAC `z:complex` THEN
-  ASM_CASES_TAC `!n. ~(Cx(&2) * z + Cx(&n) = Cx(&0))` THENL
-   [FIRST_X_ASSUM(fun th ->
-      MP_TAC(SPEC `z:complex` th) THEN MP_TAC(SPEC `Cx(&1 / &2)` th)) THEN
-    ASM_REWRITE_TAC[GSYM CX_ADD; GSYM CX_MUL; GSYM CX_SUB; CX_INJ] THEN
-    ANTS_TAC THENL [REAL_ARITH_TAC; CONV_TAC REAL_RAT_REDUCE_CONV] THEN
-    REWRITE_TAC[CGAMMA_1; CPOW_N; CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ] THEN
-    REWRITE_TAC[complex_pow; COMPLEX_MUL_RID; COMPLEX_DIV_1; IMP_IMP] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[IMP_CONJ_ALT]
-        LIM_UNIQUE)) THEN
-    REWRITE_TAC[TRIVIAL_LIMIT_SEQUENTIALLY] THEN MATCH_MP_TAC(COMPLEX_FIELD
-     `~(p = Cx(&0)) /\ ~(z2 = Cx(&0))
-      ==> a = (z * z') / (p * z2) ==> z * z' = p * a * z2`) THEN
-    ASM_REWRITE_TAC[CGAMMA_EQ_0; CPOW_EQ_0; CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ];
-    MATCH_MP_TAC(COMPLEX_RING
-     `z = Cx(&0) /\ ((w = Cx(&0)) \/ (y = Cx(&0)))
-      ==> w * y = p * q * z`) THEN
-    REWRITE_TAC[CGAMMA_EQ_0] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[OR_EXISTS_THM; GSYM COMPLEX_ADD_ASSOC] THEN
-    ONCE_REWRITE_TAC[COMPLEX_RING
-     `z + n = Cx(&0) <=> Cx(&2) * z + Cx(&2) * n = Cx(&0)`] THEN
-    REWRITE_TAC[GSYM CX_ADD; GSYM CX_MUL] THEN
-    REWRITE_TAC[REAL_ARITH `&2 * (&1 / &2 + n) = &2 * n + &1`] THEN
-    REWRITE_TAC[REAL_OF_NUM_SUC; REAL_OF_NUM_MUL] THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [NOT_FORALL_THM]) THEN
-    DISCH_THEN(X_CHOOSE_THEN `n:num` MP_TAC) THEN
-    MP_TAC(SPEC `n:num` EVEN_OR_ODD) THEN
-    MESON_TAC[ODD_EXISTS; EVEN_EXISTS]]);;
+      (Cx(&2) * z + Cx(&2) * m) * (Cx(&2) * z + Cx(&2) * m + Cx(&1))`]))
+                                                        (SIMP_TAC
+                                                           [CPRODUCT_MUL;
+                                                           FINITE_NUMSEG;
+                                                           CPRODUCT_CONST_NUMSEG]))
+                                                     (SIMP_TAC
+                                                        [GSYM CPRODUCT_MUL;
+                                                        SUB_0;
+                                                        FINITE_NUMSEG]))
+                                                  (REWRITE_TAC
+                                                     [GSYM CX_ADD;
+                                                     GSYM CX_MUL;
+                                                     REAL_OF_NUM_ADD;
+                                                     REAL_OF_NUM_MUL]))
+                                               (REWRITE_TAC
+                                                  [GSYM CPRODUCT_PAIR]))
+                                            (SIMP_TAC
+                                               [GSYM ADD1;
+                                               CPRODUCT_CLAUSES_NUMSEG]))
+                                         (REWRITE_TAC [ADD1]))
+                                      (CONV_TAC NUM_REDUCE_CONV))
+                                   (SIMP_TAC
+                                      [LE_0;
+                                      COMPLEX_INV_MUL;
+                                      COMPLEX_INV_INV;
+                                      GSYM COMPLEX_POW_INV]))
+                                (ONCE_REWRITE_TAC
+                                   [COMPLEX_RING
+                                      `x * a * b * c * d * e * f:complex = (c * e) * a * b * d * f * x`]))
+                             (ASM_SIMP_TAC
+                                [COMPLEX_MUL_RINV;
+                                CPRODUCT_EQ_0;
+                                FINITE_NUMSEG]))
+                          (REWRITE_TAC [COMPLEX_MUL_LID; COMPLEX_MUL_ASSOC]))
+                       AP_THM_TAC) AP_TERM_TAC)
+                 (ASM_SIMP_TAC [GSYM COMPLEX_MUL_ASSOC; COMPLEX_MUL_LINV]))
+              (CONV_TAC COMPLEX_RING);
+           ALL_TAC]) (X_GEN_TAC `z:complex`))
+     (ASM_CASES_TAC `!n. ~(Cx(&2) * z + Cx(&n) = Cx(&0))`))
+  [then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (thenl_
+                       (then_
+                          (then_
+                             (FIRST_X_ASSUM
+                                (fun th ->
+                                   then_
+                                     (MP_TAC
+                                        (SPEC `z:complex` th))
+                                     (MP_TAC
+                                        (SPEC `Cx(&1 / &2)` th))))
+                             (ASM_REWRITE_TAC
+                                [GSYM CX_ADD;
+                                GSYM CX_MUL;
+                                GSYM CX_SUB;
+                                CX_INJ])) ANTS_TAC)
+                       [REAL_ARITH_TAC; CONV_TAC REAL_RAT_REDUCE_CONV])
+                    (REWRITE_TAC
+                       [CGAMMA_1; CPOW_N; CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ]))
+                 (REWRITE_TAC
+                    [complex_pow; COMPLEX_MUL_RID; COMPLEX_DIV_1; IMP_IMP]))
+              (DISCH_THEN
+                 ((o) MP_TAC
+                    (MATCH_MP (ONCE_REWRITE_RULE [IMP_CONJ_ALT] LIM_UNIQUE)))))
+           (REWRITE_TAC [TRIVIAL_LIMIT_SEQUENTIALLY]))
+        (MATCH_MP_TAC
+           (COMPLEX_FIELD
+              `~(p = Cx(&0)) /\ ~(z2 = Cx(&0))
+      ==> a = (z * z') / (p * z2) ==> z * z' = p * a * z2`)))
+     (ASM_REWRITE_TAC
+        [CGAMMA_EQ_0; CPOW_EQ_0; CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ]);
+  then_
+    (then_
+       (then_
+          (then_
+             (then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (thenl_
+                               (then_
+                                  (then_
+                                     (MATCH_MP_TAC
+                                        (COMPLEX_RING
+                                           `z = Cx(&0) /\ ((w = Cx(&0)) \/ (y = Cx(&0)))
+      ==> w * y = p * q * z`))
+                                     (REWRITE_TAC [CGAMMA_EQ_0])) CONJ_TAC)
+                               [ASM_MESON_TAC []; ALL_TAC])
+                            (REWRITE_TAC
+                               [OR_EXISTS_THM; GSYM COMPLEX_ADD_ASSOC]))
+                         (ONCE_REWRITE_TAC
+                            [COMPLEX_RING
+                               `z + n = Cx(&0) <=> Cx(&2) * z + Cx(&2) * n = Cx(&0)`]))
+                      (REWRITE_TAC [GSYM CX_ADD; GSYM CX_MUL]))
+                   (REWRITE_TAC
+                      [REAL_ARITH
+                         `&2 * (&1 / &2 + n) = &2 * n + &1`]))
+                (REWRITE_TAC [REAL_OF_NUM_SUC; REAL_OF_NUM_MUL]))
+             (FIRST_X_ASSUM
+                ((o) MP_TAC (GEN_REWRITE_RULE I [NOT_FORALL_THM]))))
+          (DISCH_THEN (X_CHOOSE_THEN `n:num` MP_TAC)))
+       (MP_TAC (SPEC `n:num` EVEN_OR_ODD)))
+    (MESON_TAC [ODD_EXISTS; EVEN_EXISTS])];
+|miz}));;
 
 let CGAMMA_REFLECTION = Miz3_inline.prove
  (`!z. cgamma(z) * cgamma(Cx(&1) - z) = Cx pi / csin(Cx pi * z)`,
@@ -28211,173 +28795,607 @@ proof
 qed by MATCH_MP_TAC REAL_LOG_CONVEX_ON_SUBSET, sufficient;
 |miz}));;
 
-let GAMMA_REAL_LOG_CONVEX_UNIQUE = prove
+let GAMMA_REAL_LOG_CONVEX_UNIQUE = Miz3_inline.prove
  (`!f:real->real.
         f(&1) = &1 /\ (!x. &0 < x ==> f(x + &1) = x * f(x)) /\
         (!x. &0 < x ==> &0 < f x) /\ f real_log_convex_on {x | &0 < x}
         ==> !x. &0 < x ==> f x = gamma x`,
-  GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `!x. &0 < x /\ x <= &1 ==> f x = gamma x` ASSUME_TAC THENL
-   [ALL_TAC;
-    SUBGOAL_THEN
-     `!y. &0 < y /\ y <= &1 ==> !n. f(&n + y) = gamma(&n + y)`
-    ASSUME_TAC THENL
-     [GEN_TAC THEN STRIP_TAC THEN
-      INDUCT_TAC THEN ASM_SIMP_TAC[REAL_ADD_LID] THEN
-      REWRITE_TAC[GSYM REAL_OF_NUM_SUC] THEN
-      REWRITE_TAC[REAL_ARITH `(n + &1) + x = (n + x) + &1`] THEN
-      ASM_SIMP_TAC[GAMMA_RECURRENCE; REAL_LET_ADD; REAL_POS] THEN
-      ASM_REAL_ARITH_TAC;
-      X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-      MP_TAC(SPEC `x:real` FLOOR_POS) THEN ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN
-      DISCH_THEN(X_CHOOSE_TAC `n:num`) THEN
-      MP_TAC(SPEC `x:real` FLOOR_FRAC) THEN ASM_REWRITE_TAC[] THEN
-      ASM_CASES_TAC `frac x = &0` THEN ASM_REWRITE_TAC[REAL_LT_LE] THENL
-       [ASM_CASES_TAC `n = 0` THEN
-        ASM_SIMP_TAC[REAL_ADD_RID; REAL_LT_IMP_NZ] THEN
-        SUBGOAL_THEN `&(n - 1) + &1 = &n`
-         (fun th -> ASM_MESON_TAC[th; REAL_LE_REFL; REAL_LT_01]) THEN
-        ASM_SIMP_TAC[GSYM REAL_OF_NUM_SUB; LE_1] THEN REAL_ARITH_TAC;
-        STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `frac x`) THEN
-        ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ASM_MESON_TAC[]]]]] THEN
-  X_GEN_TAC `x:real` THEN STRIP_TAC THEN
-  ASM_CASES_TAC `x = &1` THEN ASM_REWRITE_TAC[GAMMA_1] THEN
-  SUBGOAL_THEN `&0 < x` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  MATCH_MP_TAC(REAL_FIELD `&0 < g /\ f / g = &1 ==> f = g`) THEN
-  ASM_SIMP_TAC[GAMMA_POS_LT] THEN
-  MATCH_MP_TAC(ISPEC `sequentially` REALLIM_UNIQUE) THEN
-  EXISTS_TAC
-   `\n. f(x) / ((&n rpow x * &(FACT n)) / product (0..n) (\m. x + &m))` THEN
-  REWRITE_TAC[TRIVIAL_LIMIT_SEQUENTIALLY] THEN
-  ASM_SIMP_TAC[REALLIM_DIV; REALLIM_CONST; GAMMA_POS_LT;
-               GAMMA; REAL_LT_IMP_NZ] THEN
-  ONCE_REWRITE_TAC[REALLIM_NULL] THEN
-  MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN
-  EXISTS_TAC `\n. x * inv(&n)` THEN
-  SIMP_TAC[REALLIM_NULL_LMUL; REALLIM_1_OVER_N] THEN
-  REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `2` THEN
-  SUBGOAL_THEN
-   `!n. &2 <= &n
+  ("@binding:Multivariate/gamma.ml:1930:4:GAMMA_REAL_LOG_CONVEX_UNIQUE:0", {miz|!f. (f (&1) = &1 /\
+(forall x. &0 < x ==> f (x + &1) = x * f x) /\
+(forall x. &0 < x ==> &0 < f x) /\
+f real_log_convex_on {x | &0 < x}
+==> (forall x. &0 < x ==> f x = gamma x)) by thenl_
+  (then_
+     (thenl_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (thenl_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (thenl_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (thenl_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    GEN_TAC
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `!x. &0 < x /\ x <= &1 ==> f x = gamma x`
+                                                                    ASSUME_TAC))
+                                                                    [ALL_TAC;
+                                                                    thenl_
+                                                                    (SUBGOAL_THEN
+                                                                    `!y. &0 < y /\ y <= &1 ==> !n. f(&n + y) = gamma(&n + y)`
+                                                                    ASSUME_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    GEN_TAC
+                                                                    STRIP_TAC)
+                                                                    INDUCT_TAC)
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_ADD_LID]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    REAL_OF_NUM_SUC]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `(n + &1) + x = (n + x) + &1`]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [GAMMA_RECURRENCE;
+                                                                    REAL_LET_ADD;
+                                                                    REAL_POS]))
+                                                                    ASM_REAL_ARITH_TAC;
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (X_GEN_TAC
+                                                                    `x:real`)
+                                                                    DISCH_TAC)
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `x:real`
+                                                                    FLOOR_POS)))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_LT_IMP_LE]))
+                                                                    (DISCH_THEN
+                                                                    (X_CHOOSE_TAC
+                                                                    `n:num`)))
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `x:real`
+                                                                    FLOOR_FRAC)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (ASM_CASES_TAC
+                                                                    `frac x = &0`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [REAL_LT_LE]))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (ASM_CASES_TAC
+                                                                    `n = 0`)
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_ADD_RID;
+                                                                    REAL_LT_IMP_NZ]))
+                                                                    (SUBGOAL_THEN
+                                                                    `&(n - 1) + &1 = &n`
+                                                                    (fun th
+                                                                    ->
+                                                                    ASM_MESON_TAC
+                                                                    [th;
+                                                                    REAL_LE_REFL;
+                                                                    REAL_LT_01])))
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    REAL_OF_NUM_SUB;
+                                                                    LE_1]))
+                                                                    REAL_ARITH_TAC;
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    STRIP_TAC
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `frac x`))))
+                                                                    ANTS_TAC)
+                                                                    [ASM_REAL_ARITH_TAC;
+                                                                    ASM_MESON_TAC
+                                                                    []]]]])
+                                                                    (X_GEN_TAC
+                                                                    `x:real`))
+                                                                    STRIP_TAC)
+                                                                    (ASM_CASES_TAC
+                                                                    `x = &1`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [GAMMA_1]))
+                                                                    (SUBGOAL_THEN
+                                                                    `&0 < x`
+                                                                    ASSUME_TAC))
+                                                                    [ASM_REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (MATCH_MP_TAC
+                                                                    (REAL_FIELD
+                                                                    `&0 < g /\ f / g = &1 ==> f = g`)))
+                                                                    (ASM_SIMP_TAC
+                                                                    [GAMMA_POS_LT]))
+                                                                    (MATCH_MP_TAC
+                                                                    (ISPEC
+                                                                    `sequentially`
+                                                                    REALLIM_UNIQUE)))
+                                                                    (EXISTS_TAC
+                                                                    `\n. f(x) / ((&n rpow x * &(FACT n)) / product (0..n) (\m. x + &m))`))
+                                                                    (REWRITE_TAC
+                                                                    [TRIVIAL_LIMIT_SEQUENTIALLY]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REALLIM_DIV;
+                                                                    REALLIM_CONST;
+                                                                    GAMMA_POS_LT;
+                                                                    GAMMA;
+                                                                    REAL_LT_IMP_NZ]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [REALLIM_NULL]))
+                                                                    (MATCH_MP_TAC
+                                                                    REALLIM_NULL_COMPARISON))
+                                                                    (EXISTS_TAC
+                                                                    `\n. x * inv(&n)`))
+                                                                    (SIMP_TAC
+                                                                    [REALLIM_NULL_LMUL;
+                                                                    REALLIM_1_OVER_N]))
+                                                                    (REWRITE_TAC
+                                                                    [EVENTUALLY_SEQUENTIALLY]))
+                                                                    (EXISTS_TAC
+                                                                    `2`))
+                                                                    (SUBGOAL_THEN
+                                                                    `!n. &2 <= &n
         ==> log(f(&n)) - log(f(&n - &1))
               <= (log(f(&n + x)) - log(f(&n))) / x /\
             (log(f(&n + x)) - log(f(&n))) / x
               <= log(f(&n + &1)) - log(f(&n))`
-  MP_TAC THENL
-   [MP_TAC(SPECL [`f:real->real`; `{x | &0 < x}`] REAL_LOG_CONVEX_ON) THEN
-    ASM_REWRITE_TAC[IN_ELIM_THM] THEN ANTS_TAC THENL
-     [REWRITE_TAC[is_realinterval; IN_ELIM_THM] THEN REAL_ARITH_TAC;
-      DISCH_TAC] THEN
-    MAP_EVERY (MP_TAC o SPECL [`log o f:real->real`; `{x | &0 < x}`])
-     [REAL_CONVEX_ON_LEFT_SECANT; REAL_CONVEX_ON_RIGHT_SECANT] THEN
-    ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(LABEL_TAC "L") THEN DISCH_THEN(LABEL_TAC "R") THEN
-    REPEAT STRIP_TAC THENL
-     [USE_THEN "L" (MP_TAC o SPECL [`&n - &1`; `&n + x`; `&n`]) THEN
-      USE_THEN "R" (MP_TAC o SPECL [`&n - &1`; `&n + x`; `&n`]) THEN
-      REWRITE_TAC[IN_ELIM_THM; IN_REAL_SEGMENT; o_THM] THEN
-      ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[REAL_ARITH `abs(x - (x - &1)) = &1`; REAL_DIV_1] THEN
-      DISCH_TAC THEN ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      ASM_SIMP_TAC[REAL_ARITH `&0 < x ==> abs((n + x) - n) = x`] THEN
-      ASM_REAL_ARITH_TAC;
-      ASM_CASES_TAC `x = &1` THEN
-      ASM_REWRITE_TAC[REAL_LE_REFL; REAL_DIV_1] THEN
-      USE_THEN "R" (MP_TAC o SPECL [`&n`; `&n + &1`; `&n + x`]) THEN
-      REWRITE_TAC[IN_ELIM_THM; IN_REAL_SEGMENT; o_THM] THEN
-      ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[REAL_ARITH `abs((n + &1) - n) = &1`; REAL_DIV_1] THEN
-      ASM_SIMP_TAC[REAL_ARITH `&0 < x ==> abs((n + x) - n) = x`] THEN
-      ASM_REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[GSYM LOG_DIV; REAL_LT_MUL;
-    REAL_ARITH `&2 <= x ==> &0 < x /\ &0 < x + &1 /\ &0 < x - &1`;
-    REAL_FIELD `&0 < x ==> (n * x) / x = n`] THEN
-  SUBGOAL_THEN
-   `!n. &2 <= n ==> f(n - &1) = f(n) / (n - &1)` (fun th -> SIMP_TAC[th])
-  THENL
-   [REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN `(f:real->real) n = f((n - &1) + &1)` SUBST1_TAC THENL
-     [AP_TERM_TAC THEN REAL_ARITH_TAC;
-      ASM_SIMP_TAC[REAL_ARITH `&2 <= n ==> &0 < n - &1`] THEN
-      UNDISCH_TAC `&2 <= n` THEN CONV_TAC REAL_FIELD];
-    ASM_SIMP_TAC[REAL_ARITH `&2 <= x ==> &0 < x`; REAL_FIELD
-     `&0 < x /\ &2 <= y ==> x / (x / (y - &1)) = y - &1`] THEN
-    ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ]] THEN
-  SIMP_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_SUB;
-           ARITH_RULE `2 <= n ==> 1 <= n`] THEN
-  REWRITE_TAC[REAL_LE_SUB_LADD; REAL_LE_SUB_RADD] THEN
-  SUBGOAL_THEN
-   `!n. 0 < n ==> f(&n) = &(FACT(n - 1))`
-   (fun th -> SIMP_TAC[ARITH_RULE `2 <= n ==> 0 < n /\ 0 < n - 1`; th])
-  THENL
-   [INDUCT_TAC THEN REWRITE_TAC[ARITH; LT_0] THEN
-    ASM_CASES_TAC `n = 0` THEN
-    ASM_REWRITE_TAC[REAL_ADD_LID; FACT; ARITH] THEN
-    ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> SUC n - 1 = SUC(n - 1)`] THEN
-    ASM_SIMP_TAC[REAL_OF_NUM_LT; GSYM REAL_OF_NUM_SUC; LE_1; FACT] THEN
-    ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> SUC(n - 1) = n`] THEN
-    REWRITE_TAC[REAL_OF_NUM_MUL; MULT_SYM];
-    ALL_TAC] THEN
-  GEN_REWRITE_TAC (LAND_CONV o BINDER_CONV o RAND_CONV o BINOP_CONV)
-   [GSYM REAL_EXP_MONO_LE] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN
-  ASM_SIMP_TAC[REAL_EXP_ADD; EXP_LOG; REAL_OF_NUM_LT; LE_1; FACT_NZ;
-               ARITH_RULE `&2 <= &n /\ &0 < x ==> &0 < &n + x`] THEN
-  REWRITE_TAC[REAL_OF_NUM_LE] THEN
-  SUBGOAL_THEN
-   `!n. 0 < n ==> f(&n + x) = product(0..n-1) (\k. x + &k) * f(x)`
-   (fun th -> SIMP_TAC[ARITH_RULE `2 <= n ==> 0 < n`; th])
-  THENL
-   [INDUCT_TAC THEN REWRITE_TAC[ARITH] THEN
-    DISCH_TAC THEN REWRITE_TAC[GSYM REAL_OF_NUM_SUC] THEN
-    ASM_CASES_TAC `n = 0` THENL
-     [ASM_SIMP_TAC[REAL_ARITH `(&0 + &1) + x = x + &1`; ARITH] THEN
-      REWRITE_TAC[PRODUCT_SING_NUMSEG; REAL_ADD_RID];
-      ASM_SIMP_TAC[REAL_ARITH `(n + &1) + x = (n + x) + &1`;
-                   REAL_LT_ADD; REAL_OF_NUM_LT; LE_1] THEN
-      ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> SUC n - 1 = SUC(n - 1)`] THEN
-      REWRITE_TAC[PRODUCT_CLAUSES_NUMSEG; LE_0] THEN
-      ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> SUC(n - 1) = n`] THEN
-      REWRITE_TAC[REAL_MUL_AC; REAL_ADD_AC]];
-    DISCH_TAC] THEN
-  X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `&1 <= x /\ x <= &1 + e ==> abs(x - &1) <= e`) THEN
-  ASM_SIMP_TAC[REAL_OF_NUM_LE; REAL_FIELD
-   `&2 <= n ==> &1 + x * inv n = (x + n) / n`] THEN
-  REWRITE_TAC[real_div; REAL_INV_MUL; REAL_INV_INV] THEN
-  ONCE_REWRITE_TAC[REAL_ARITH `f * (r * n) * p:real = (p * f) * r * n`] THEN
-  REWRITE_TAC[GSYM REAL_INV_MUL] THEN REWRITE_TAC[GSYM real_div] THEN
-  SUBGOAL_THEN `&0 < &n rpow x * &(FACT n)` ASSUME_TAC THENL
-   [ASM_SIMP_TAC[REAL_LT_MUL; REAL_OF_NUM_LT; LE_1; FACT_NZ;
-                 RPOW_POS_LT; ARITH_RULE `2 <= x ==> 0 < x`];
-    ALL_TAC]  THEN
-  CONJ_TAC THENL
-   [ASM_SIMP_TAC[REAL_LE_RDIV_EQ; REAL_MUL_LID] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `n + 1`) THEN
-    ANTS_TAC THENL [ASM_ARITH_TAC; DISCH_THEN(MP_TAC o CONJUNCT1)] THEN
-    REWRITE_TAC[ADD_SUB] THEN
-    ASM_SIMP_TAC[rpow; REAL_OF_NUM_LE; REAL_ARITH `&2 <= x ==> &0 < x`] THEN
-    REWRITE_TAC[REAL_MUL_AC];
-    ASM_SIMP_TAC[PRODUCT_CLAUSES_RIGHT; LE_0;
-                 ARITH_RULE `2 <= n ==> 0 < n`] THEN
-    REWRITE_TAC[real_div; GSYM REAL_MUL_ASSOC] THEN
-    GEN_REWRITE_TAC LAND_CONV
-     [REAL_ARITH `a * b * c * d:real = b * (a * c) * d`] THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_SIMP_TAC[GSYM real_div; REAL_LE_LDIV_EQ] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(MP_TAC o CONJUNCT2) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
-    SUBGOAL_THEN `FACT n = FACT(SUC(n - 1))` SUBST1_TAC THENL
-     [AP_TERM_TAC THEN ASM_ARITH_TAC; REWRITE_TAC[FACT]] THEN
-    ASM_SIMP_TAC[ARITH_RULE `2 <= n ==> SUC(n - 1) = n`] THEN
-    MATCH_MP_TAC REAL_EQ_IMP_LE THEN
-    SUBGOAL_THEN `&0 < &n` MP_TAC THENL
-     [REWRITE_TAC[REAL_OF_NUM_LT] THEN ASM_ARITH_TAC;
-      SIMP_TAC[rpow; GSYM REAL_OF_NUM_MUL; REAL_MUL_AC] THEN
-      CONV_TAC REAL_FIELD]]);;
+                                                                    MP_TAC))
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `f:real->real`;
+                                                                    `{x | &0 < x}`]
+                                                                    REAL_LOG_CONVEX_ON))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [IN_ELIM_THM]))
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (REWRITE_TAC
+                                                                    [is_realinterval;
+                                                                    IN_ELIM_THM])
+                                                                    REAL_ARITH_TAC;
+                                                                    DISCH_TAC])
+                                                                    (MAP_EVERY
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `log o f:real->real`;
+                                                                    `{x | &0 < x}`]))
+                                                                    [REAL_CONVEX_ON_LEFT_SECANT;
+                                                                    REAL_CONVEX_ON_RIGHT_SECANT]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (DISCH_THEN
+                                                                    (LABEL_TAC
+                                                                    "L")))
+                                                                    (DISCH_THEN
+                                                                    (LABEL_TAC
+                                                                    "R")))
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (USE_THEN
+                                                                    "L"
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `&n - &1`;
+                                                                    `&n + x`;
+                                                                    `&n`])))
+                                                                    (USE_THEN
+                                                                    "R"
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `&n - &1`;
+                                                                    `&n + x`;
+                                                                    `&n`]))))
+                                                                    (REWRITE_TAC
+                                                                    [IN_ELIM_THM;
+                                                                    IN_REAL_SEGMENT;
+                                                                    o_THM]))
+                                                                    ANTS_TAC)
+                                                                    [ASM_REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `abs(x - (x - &1)) = &1`;
+                                                                    REAL_DIV_1]))
+                                                                    DISCH_TAC)
+                                                                    ANTS_TAC)
+                                                                    [ASM_REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `&0 < x ==> abs((n + x) - n) = x`]))
+                                                                    ASM_REAL_ARITH_TAC;
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (ASM_CASES_TAC
+                                                                    `x = &1`)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [REAL_LE_REFL;
+                                                                    REAL_DIV_1]))
+                                                                    (USE_THEN
+                                                                    "R"
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `&n`;
+                                                                    `&n + &1`;
+                                                                    `&n + x`]))))
+                                                                    (REWRITE_TAC
+                                                                    [IN_ELIM_THM;
+                                                                    IN_REAL_SEGMENT;
+                                                                    o_THM]))
+                                                                    ANTS_TAC)
+                                                                    [ASM_REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `abs((n + &1) - n) = &1`;
+                                                                    REAL_DIV_1]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `&0 < x ==> abs((n + x) - n) = x`]))
+                                                                    ASM_REAL_ARITH_TAC];
+                                                                    ALL_TAC])
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    LOG_DIV;
+                                                                    REAL_LT_MUL;
+                                                                    REAL_ARITH
+                                                                    `&2 <= x ==> &0 < x /\ &0 < x + &1 /\ &0 < x - &1`;
+                                                                    REAL_FIELD
+                                                                    `&0 < x ==> (n * x) / x = n`]))
+                                                                    (SUBGOAL_THEN
+                                                                    `!n. &2 <= n ==> f(n - &1) = f(n) / (n - &1)`
+                                                                    (fun th
+                                                                    ->
+                                                                    SIMP_TAC
+                                                                    [th])))
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `(f:real->real) n = f((n - &1) + &1)`
+                                                                    SUBST1_TAC))
+                                                                    [
+                                                                    then_
+                                                                    AP_TERM_TAC
+                                                                    REAL_ARITH_TAC;
+                                                                    then_
+                                                                    (then_
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `&2 <= n ==> &0 < n - &1`])
+                                                                    (UNDISCH_TAC
+                                                                    `&2 <= n`))
+                                                                    (CONV_TAC
+                                                                    REAL_FIELD)];
+                                                                    then_
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `&2 <= x ==> &0 < x`;
+                                                                    REAL_FIELD
+                                                                    `&0 < x /\ &2 <= y ==> x / (x / (y - &1)) = y - &1`])
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_LE_LDIV_EQ;
+                                                                    REAL_LE_RDIV_EQ])])
+                                                                 (SIMP_TAC
+                                                                    [REAL_OF_NUM_LE;
+                                                                    REAL_OF_NUM_SUB;
+                                                                    ARITH_RULE
+                                                                    `2 <= n ==> 1 <= n`]))
+                                                              (REWRITE_TAC
+                                                                 [REAL_LE_SUB_LADD;
+                                                                 REAL_LE_SUB_RADD]))
+                                                           (SUBGOAL_THEN
+                                                              `!n. 0 < n ==> f(&n) = &(FACT(n - 1))`
+                                                              (fun th ->
+                                                                 SIMP_TAC
+                                                                   [ARITH_RULE
+                                                                    `2 <= n ==> 0 < n /\ 0 < n - 1`;
+                                                                   th])))
+                                                        [then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    INDUCT_TAC
+                                                                    (REWRITE_TAC
+                                                                    [ARITH;
+                                                                    LT_0]))
+                                                                    (ASM_CASES_TAC
+                                                                    `n = 0`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [REAL_ADD_LID;
+                                                                    FACT;
+                                                                    ARITH]))
+                                                                    (
+                                                                    ASM_SIMP_TAC
+                                                                    [
+                                                                    ARITH_RULE
+                                                                    `~(n = 0) ==> SUC n - 1 = SUC(n - 1)`]))
+                                                                 (ASM_SIMP_TAC
+                                                                    [REAL_OF_NUM_LT;
+                                                                    GSYM
+                                                                    REAL_OF_NUM_SUC;
+                                                                    LE_1;
+                                                                    FACT]))
+                                                              (ASM_SIMP_TAC
+                                                                 [ARITH_RULE
+                                                                    `~(n = 0) ==> SUC(n - 1) = n`]))
+                                                           (REWRITE_TAC
+                                                              [REAL_OF_NUM_MUL;
+                                                              MULT_SYM]);
+                                                        ALL_TAC])
+                                                     (GEN_REWRITE_TAC
+                                                        ((o)
+                                                           ((o)
+                                                              ((o) LAND_CONV
+                                                                 BINDER_CONV)
+                                                              RAND_CONV)
+                                                           BINOP_CONV)
+                                                        [GSYM
+                                                           REAL_EXP_MONO_LE]))
+                                                  (REWRITE_TAC
+                                                     [GSYM REAL_OF_NUM_LE]))
+                                               (ASM_SIMP_TAC
+                                                  [REAL_EXP_ADD;
+                                                  EXP_LOG;
+                                                  REAL_OF_NUM_LT;
+                                                  LE_1;
+                                                  FACT_NZ;
+                                                  ARITH_RULE
+                                                    `&2 <= &n /\ &0 < x ==> &0 < &n + x`]))
+                                            (REWRITE_TAC [REAL_OF_NUM_LE]))
+                                         (SUBGOAL_THEN
+                                            `!n. 0 < n ==> f(&n + x) = product(0..n-1) (\k. x + &k) * f(x)`
+                                            (fun th ->
+                                               SIMP_TAC
+                                                 [ARITH_RULE
+                                                    `2 <= n ==> 0 < n`;
+                                                 th])))
+                                      [thenl_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_ INDUCT_TAC
+                                                     (REWRITE_TAC [ARITH]))
+                                                  DISCH_TAC)
+                                               (REWRITE_TAC
+                                                  [GSYM REAL_OF_NUM_SUC]))
+                                            (ASM_CASES_TAC
+                                               `n = 0`))
+                                         [then_
+                                            (ASM_SIMP_TAC
+                                               [REAL_ARITH
+                                                  `(&0 + &1) + x = x + &1`;
+                                               ARITH])
+                                            (REWRITE_TAC
+                                               [PRODUCT_SING_NUMSEG;
+                                               REAL_ADD_RID]);
+                                         then_
+                                           (then_
+                                              (then_
+                                                 (then_
+                                                    (ASM_SIMP_TAC
+                                                       [REAL_ARITH
+                                                          `(n + &1) + x = (n + x) + &1`;
+                                                       REAL_LT_ADD;
+                                                       REAL_OF_NUM_LT;
+                                                       LE_1])
+                                                    (ASM_SIMP_TAC
+                                                       [ARITH_RULE
+                                                          `~(n = 0) ==> SUC n - 1 = SUC(n - 1)`]))
+                                                 (REWRITE_TAC
+                                                    [PRODUCT_CLAUSES_NUMSEG;
+                                                    LE_0]))
+                                              (ASM_SIMP_TAC
+                                                 [ARITH_RULE
+                                                    `~(n = 0) ==> SUC(n - 1) = n`]))
+                                           (REWRITE_TAC
+                                              [REAL_MUL_AC; REAL_ADD_AC])];
+                                      DISCH_TAC])
+                                   (X_GEN_TAC `n:num`))
+                                DISCH_TAC)
+                             (MATCH_MP_TAC
+                                (REAL_ARITH
+                                   `&1 <= x /\ x <= &1 + e ==> abs(x - &1) <= e`)))
+                          (ASM_SIMP_TAC
+                             [REAL_OF_NUM_LE;
+                             REAL_FIELD
+                               `&2 <= n ==> &1 + x * inv n = (x + n) / n`]))
+                       (REWRITE_TAC [real_div; REAL_INV_MUL; REAL_INV_INV]))
+                    (ONCE_REWRITE_TAC
+                       [REAL_ARITH
+                          `f * (r * n) * p:real = (p * f) * r * n`]))
+                 (REWRITE_TAC [GSYM REAL_INV_MUL]))
+              (REWRITE_TAC [GSYM real_div]))
+           (SUBGOAL_THEN `&0 < &n rpow x * &(FACT n)` ASSUME_TAC))
+        [ASM_SIMP_TAC
+           [REAL_LT_MUL;
+           REAL_OF_NUM_LT;
+           LE_1;
+           FACT_NZ;
+           RPOW_POS_LT;
+           ARITH_RULE `2 <= x ==> 0 < x`];
+        ALL_TAC]) CONJ_TAC)
+  [then_
+     (then_
+        (then_
+           (thenl_
+              (then_
+                 (then_ (ASM_SIMP_TAC [REAL_LE_RDIV_EQ; REAL_MUL_LID])
+                    (FIRST_X_ASSUM ((o) MP_TAC (SPEC `n + 1`))))
+                 ANTS_TAC) [ASM_ARITH_TAC; DISCH_THEN ((o) MP_TAC CONJUNCT1)])
+           (REWRITE_TAC [ADD_SUB]))
+        (ASM_SIMP_TAC
+           [rpow;
+           REAL_OF_NUM_LE;
+           REAL_ARITH `&2 <= x ==> &0 < x`]))
+     (REWRITE_TAC [REAL_MUL_AC]);
+  thenl_
+    (then_
+       (then_
+          (then_
+             (thenl_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (thenl_
+                                     (then_
+                                        (then_
+                                           (then_
+                                              (then_
+                                                 (ASM_SIMP_TAC
+                                                    [PRODUCT_CLAUSES_RIGHT;
+                                                    LE_0;
+                                                    ARITH_RULE
+                                                      `2 <= n ==> 0 < n`])
+                                                 (REWRITE_TAC
+                                                    [real_div;
+                                                    GSYM REAL_MUL_ASSOC]))
+                                              (GEN_REWRITE_TAC LAND_CONV
+                                                 [REAL_ARITH
+                                                    `a * b * c * d:real = b * (a * c) * d`]))
+                                           (MATCH_MP_TAC REAL_LE_LMUL))
+                                        CONJ_TAC)
+                                     [ASM_REAL_ARITH_TAC; ALL_TAC])
+                                  (ASM_SIMP_TAC
+                                     [GSYM real_div; REAL_LE_LDIV_EQ]))
+                               (FIRST_X_ASSUM
+                                  ((o) MP_TAC (SPEC `n:num`))))
+                            (ASM_REWRITE_TAC []))
+                         (DISCH_THEN ((o) MP_TAC CONJUNCT2)))
+                      (MATCH_MP_TAC
+                         (REWRITE_RULE [IMP_CONJ_ALT] REAL_LE_TRANS)))
+                   (SUBGOAL_THEN `FACT n = FACT(SUC(n - 1))`
+                      SUBST1_TAC))
+                [then_ AP_TERM_TAC ASM_ARITH_TAC; REWRITE_TAC [FACT]])
+             (ASM_SIMP_TAC
+                [ARITH_RULE `2 <= n ==> SUC(n - 1) = n`]))
+          (MATCH_MP_TAC REAL_EQ_IMP_LE))
+       (SUBGOAL_THEN `&0 < &n` MP_TAC))
+    [then_ (REWRITE_TAC [REAL_OF_NUM_LT]) ASM_ARITH_TAC;
+    then_ (SIMP_TAC [rpow; GSYM REAL_OF_NUM_MUL; REAL_MUL_AC])
+      (CONV_TAC REAL_FIELD)]];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The integral definition, the current usual one and Euler's original one.  *)
@@ -32696,125 +33714,337 @@ proof
 qed by MATCH_MP_TAC MEASURABLE_BOUNDED_AE_BY_INTEGRABLE_IMP_INTEGRABLE, sufficient;
 |miz}));;
 
-let EULER_ORIGINAL_HAS_INTEGRAL_CGAMMA = prove
+let EULER_ORIGINAL_HAS_INTEGRAL_CGAMMA = Miz3_inline.prove
  (`!z. &0 < Re z
        ==> ((\t. (--clog(Cx(drop t))) cpow (z - Cx(&1)))
             has_integral cgamma(z)) (interval[vec 0,vec 1])`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP EULER_ORIGINAL_INTEGRABLE) THEN
-  FIRST_ASSUM(MP_TAC o MATCH_MP INDEFINITE_INTEGRAL_CONTINUOUS_LEFT) THEN
-  REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
-  DISCH_THEN(MP_TAC o SPEC `vec 0:real^1`) THEN
-  REWRITE_TAC[ENDS_IN_UNIT_INTERVAL; CONTINUOUS_WITHIN] THEN DISCH_TAC THEN
-  ASM_REWRITE_TAC[HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (ONCE_REWRITE_RULE
-   [TAUT `a /\ b /\ c ==> d <=> b ==> a /\ c ==> d`] LIM_UNIQUE)) THEN
-  REWRITE_TAC[TRIVIAL_LIMIT_WITHIN] THEN CONJ_TAC THENL
-   [MATCH_MP_TAC CONNECTED_IMP_PERFECT THEN
-    REWRITE_TAC[ENDS_IN_UNIT_INTERVAL; CONNECTED_INTERVAL] THEN
-    MATCH_MP_TAC(SET_RULE
-     `{a,b} SUBSET interval[a,b] /\ ~(a = b)
-      ==> ~(?x. interval[a,b] = {x})`) THEN
-    REWRITE_TAC[INSERT_SUBSET; EMPTY_SUBSET; ENDS_IN_UNIT_INTERVAL] THEN
-    REWRITE_TAC[VEC_EQ; ARITH_EQ];
-    ALL_TAC] THEN
-  MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN
-  EXISTS_TAC `\x. integral(interval[vec 0,lift(--log(drop x))])
-          (\t. Cx(drop t) cpow (z - Cx(&1)) / cexp(Cx(drop t)))` THEN
-  REWRITE_TAC[EVENTUALLY_WITHIN] THEN CONJ_TAC THENL
-   [EXISTS_TAC `&1` THEN
-    REWRITE_TAC[REAL_LT_01; DIST_0; NORM_POS_LT; IN_INTERVAL_1; DROP_VEC;
-                GSYM DROP_EQ; DROP_VEC; FORALL_LIFT; LIFT_DROP] THEN
-    X_GEN_TAC `x:real` THEN STRIP_TAC THEN
-    SUBGOAL_THEN `&0 < x` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MP_TAC(ISPECL
-     [`\t. (--clog(Cx(drop(--t)))) cpow (z - Cx(&1))`;
-      `\t. --lift(exp(--drop t))`;
-      `\t. lift(exp(--drop t))`;
-      `vec 0:real^1`; `lift(--log x):real^1`; `--vec 1:real^1`; `vec 0:real^1`;
-      `{vec 0:real^1,vec 1}`]
-          HAS_INTEGRAL_SUBSTITUTION_STRONG) THEN
-    REWRITE_TAC[LIFT_DROP; DROP_VEC; GSYM DROP_NEG] THEN
-    REWRITE_TAC[GSYM REFLECT_INTERVAL; GSYM INTEGRAL_REFLECT_GEN] THEN
-    REWRITE_TAC[DROP_NEG; LIFT_DROP; REAL_LE_NEG2; REAL_EXP_MONO_LE] THEN
-    REWRITE_TAC[REAL_NEG_NEG; DROP_VEC; REAL_EXP_0; REAL_NEG_0] THEN
-    SIMP_TAC[GSYM CX_LOG; REAL_EXP_POS_LT; LOG_EXP] THEN ANTS_TAC THENL
-     [REWRITE_TAC[REAL_POS; COUNTABLE_INSERT; COUNTABLE_EMPTY] THEN
-      CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      ASM_SIMP_TAC[GSYM LOG_INV; LOG_POS; REAL_INV_1_LE] THEN
-      REWRITE_TAC[GSYM DROP_NEG; INTEGRABLE_REFLECT_GEN] THEN
-      REWRITE_TAC[REFLECT_INTERVAL; VECTOR_NEG_NEG; VECTOR_NEG_0] THEN
-      ASM_SIMP_TAC[EULER_ORIGINAL_INTEGRABLE] THEN REPEAT CONJ_TAC THENL
-       [REWRITE_TAC[GSYM LIFT_NEG; DROP_NEG] THEN
-        REWRITE_TAC[GSYM LIFT_NUM; GSYM IMAGE_LIFT_REAL_INTERVAL] THEN
-        REWRITE_TAC[REWRITE_RULE[o_DEF] (GSYM REAL_CONTINUOUS_ON)] THEN
-        MATCH_MP_TAC REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON THEN
-        REWRITE_TAC[REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE] THEN
-        REPEAT STRIP_TAC THEN REAL_DIFFERENTIABLE_TAC;
-        REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTERVAL_1; DROP_VEC;
-                    FORALL_LIFT; LIFT_DROP; DROP_NEG] THEN
-        X_GEN_TAC `y:real` THEN STRIP_TAC THEN
-        REWRITE_TAC[REAL_ARITH `--x <= &0 <=> &0 <= x`; REAL_EXP_POS_LE] THEN
-        REWRITE_TAC[REAL_EXP_NEG; REAL_LE_NEG2] THEN
-        MATCH_MP_TAC REAL_INV_LE_1 THEN
-        GEN_REWRITE_TAC LAND_CONV [GSYM REAL_EXP_0] THEN
-        ASM_REWRITE_TAC[REAL_EXP_MONO_LE];
-        REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_INTERVAL_1; DROP_VEC;
-                    FORALL_LIFT; LIFT_DROP; DROP_NEG; IN_DIFF; IN_INSERT;
-                    NOT_IN_EMPTY; GSYM DROP_EQ; DE_MORGAN_THM] THEN
-        X_GEN_TAC `y:real` THEN REPEAT STRIP_TAC THENL
-         [MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_AT_WITHIN THEN
-          REWRITE_TAC[GSYM LIFT_NEG; REWRITE_RULE[o_DEF]
-           (GSYM HAS_REAL_VECTOR_DERIVATIVE_AT)] THEN
-          REAL_DIFF_TAC THEN REAL_ARITH_TAC;
-          MATCH_MP_TAC CONTINUOUS_AT_WITHIN THEN
-          SUBGOAL_THEN
-           `(\t. --clog(Cx(--drop t)) cpow (z - Cx(&1))) =
+  ("@binding:Multivariate/gamma.ml:2631:4:EULER_ORIGINAL_HAS_INTEGRAL_CGAMMA:0", {miz|!z. (&0 < Re z
+==> ((\t. --clog (Cx (drop t)) cpow (z - Cx (&1))) has_integral
+     cgamma z)
+    (interval [vec 0,vec 1])) by thenl_
+  (then_
+     (then_
+        (then_
+           (then_
+              (thenl_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_ (REPEAT STRIP_TAC)
+                                               (FIRST_ASSUM
+                                                  ((o) ASSUME_TAC
+                                                     (MATCH_MP
+                                                        EULER_ORIGINAL_INTEGRABLE))))
+                                            (FIRST_ASSUM
+                                               ((o) MP_TAC
+                                                  (MATCH_MP
+                                                     INDEFINITE_INTEGRAL_CONTINUOUS_LEFT))))
+                                         (REWRITE_TAC
+                                            [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]))
+                                      (DISCH_THEN
+                                         ((o) MP_TAC
+                                            (SPEC `vec 0:real^1`))))
+                                   (REWRITE_TAC
+                                      [ENDS_IN_UNIT_INTERVAL;
+                                      CONTINUOUS_WITHIN])) DISCH_TAC)
+                             (ASM_REWRITE_TAC
+                                [HAS_INTEGRAL_INTEGRABLE_INTEGRAL]))
+                          (FIRST_X_ASSUM
+                             ((o) MATCH_MP_TAC
+                                (MATCH_MP
+                                   (ONCE_REWRITE_RULE
+                                      [TAUT
+                                         `a /\ b /\ c ==> d <=> b ==> a /\ c ==> d`]
+                                      LIM_UNIQUE)))))
+                       (REWRITE_TAC [TRIVIAL_LIMIT_WITHIN])) CONJ_TAC)
+                 [then_
+                    (then_
+                       (then_
+                          (then_ (MATCH_MP_TAC CONNECTED_IMP_PERFECT)
+                             (REWRITE_TAC
+                                [ENDS_IN_UNIT_INTERVAL; CONNECTED_INTERVAL]))
+                          (MATCH_MP_TAC
+                             (SET_RULE
+                                `{a,b} SUBSET interval[a,b] /\ ~(a = b)
+      ==> ~(?x. interval[a,b] = {x})`)))
+                       (REWRITE_TAC
+                          [INSERT_SUBSET;
+                          EMPTY_SUBSET;
+                          ENDS_IN_UNIT_INTERVAL]))
+                    (REWRITE_TAC [VEC_EQ; ARITH_EQ]);
+                 ALL_TAC]) (MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY))
+           (EXISTS_TAC
+              `\x. integral(interval[vec 0,lift(--log(drop x))])
+          (\t. Cx(drop t) cpow (z - Cx(&1)) / cexp(Cx(drop t)))`))
+        (REWRITE_TAC [EVENTUALLY_WITHIN])) CONJ_TAC)
+  [thenl_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (thenl_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_ (EXISTS_TAC `&1`)
+                                         (REWRITE_TAC
+                                            [REAL_LT_01;
+                                            DIST_0;
+                                            NORM_POS_LT;
+                                            IN_INTERVAL_1;
+                                            DROP_VEC;
+                                            GSYM DROP_EQ;
+                                            DROP_VEC;
+                                            FORALL_LIFT;
+                                            LIFT_DROP]))
+                                      (X_GEN_TAC `x:real`))
+                                   STRIP_TAC)
+                                (SUBGOAL_THEN `&0 < x`
+                                   ASSUME_TAC)) [ASM_REAL_ARITH_TAC; ALL_TAC])
+                          (MP_TAC
+                             (ISPECL
+                                [`\t. (--clog(Cx(drop(--t)))) cpow (z - Cx(&1))`;
+                                `\t. --lift(exp(--drop t))`;
+                                `\t. lift(exp(--drop t))`;
+                                `vec 0:real^1`;
+                                `lift(--log x):real^1`;
+                                `--vec 1:real^1`;
+                                `vec 0:real^1`;
+                                `{vec 0:real^1,vec 1}`]
+                                HAS_INTEGRAL_SUBSTITUTION_STRONG)))
+                       (REWRITE_TAC [LIFT_DROP; DROP_VEC; GSYM DROP_NEG]))
+                    (REWRITE_TAC
+                       [GSYM REFLECT_INTERVAL; GSYM INTEGRAL_REFLECT_GEN]))
+                 (REWRITE_TAC
+                    [DROP_NEG; LIFT_DROP; REAL_LE_NEG2; REAL_EXP_MONO_LE]))
+              (REWRITE_TAC [REAL_NEG_NEG; DROP_VEC; REAL_EXP_0; REAL_NEG_0]))
+           (SIMP_TAC [GSYM CX_LOG; REAL_EXP_POS_LT; LOG_EXP])) ANTS_TAC)
+     [thenl_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (REWRITE_TAC
+                             [REAL_POS; COUNTABLE_INSERT; COUNTABLE_EMPTY])
+                          (CONV_TAC REAL_RAT_REDUCE_CONV))
+                       (ASM_SIMP_TAC [GSYM LOG_INV; LOG_POS; REAL_INV_1_LE]))
+                    (REWRITE_TAC [GSYM DROP_NEG; INTEGRABLE_REFLECT_GEN]))
+                 (REWRITE_TAC
+                    [REFLECT_INTERVAL; VECTOR_NEG_NEG; VECTOR_NEG_0]))
+              (ASM_SIMP_TAC [EULER_ORIGINAL_INTEGRABLE])) (REPEAT CONJ_TAC))
+        [then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_ (REWRITE_TAC [GSYM LIFT_NEG; DROP_NEG])
+                          (REWRITE_TAC
+                             [GSYM LIFT_NUM; GSYM IMAGE_LIFT_REAL_INTERVAL]))
+                       (REWRITE_TAC
+                          [REWRITE_RULE [o_DEF] (GSYM REAL_CONTINUOUS_ON)]))
+                    (MATCH_MP_TAC
+                       REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON))
+                 (REWRITE_TAC [REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE]))
+              (REPEAT STRIP_TAC)) REAL_DIFFERENTIABLE_TAC;
+        then_
+          (then_
+             (then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (REWRITE_TAC
+                               [SUBSET;
+                               FORALL_IN_IMAGE;
+                               IN_INTERVAL_1;
+                               DROP_VEC;
+                               FORALL_LIFT;
+                               LIFT_DROP;
+                               DROP_NEG]) (X_GEN_TAC `y:real`))
+                         STRIP_TAC)
+                      (REWRITE_TAC
+                         [REAL_ARITH `--x <= &0 <=> &0 <= x`;
+                         REAL_EXP_POS_LE]))
+                   (REWRITE_TAC [REAL_EXP_NEG; REAL_LE_NEG2]))
+                (MATCH_MP_TAC REAL_INV_LE_1))
+             (GEN_REWRITE_TAC LAND_CONV [GSYM REAL_EXP_0]))
+          (ASM_REWRITE_TAC [REAL_EXP_MONO_LE]);
+        thenl_
+          (then_
+             (then_
+                (REWRITE_TAC
+                   [SUBSET;
+                   FORALL_IN_IMAGE;
+                   IN_INTERVAL_1;
+                   DROP_VEC;
+                   FORALL_LIFT;
+                   LIFT_DROP;
+                   DROP_NEG;
+                   IN_DIFF;
+                   IN_INSERT;
+                   NOT_IN_EMPTY;
+                   GSYM DROP_EQ;
+                   DE_MORGAN_THM]) (X_GEN_TAC `y:real`))
+             (REPEAT STRIP_TAC))
+          [then_
+             (then_
+                (then_ (MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_AT_WITHIN)
+                   (REWRITE_TAC
+                      [GSYM LIFT_NEG;
+                      REWRITE_RULE [o_DEF]
+                        (GSYM HAS_REAL_VECTOR_DERIVATIVE_AT)])) REAL_DIFF_TAC)
+             REAL_ARITH_TAC;
+          thenl_
+            (then_
+               (then_
+                  (thenl_
+                     (then_ (MATCH_MP_TAC CONTINUOUS_AT_WITHIN)
+                        (SUBGOAL_THEN
+                           `(\t. --clog(Cx(--drop t)) cpow (z - Cx(&1))) =
             (\w. --clog w cpow (z - Cx(&1))) o (\t. Cx(drop(--t)))`
-          SUBST1_TAC THENL [REWRITE_TAC[o_DEF; DROP_NEG]; ALL_TAC] THEN
-          MATCH_MP_TAC CONTINUOUS_AT_COMPOSE THEN CONJ_TAC THENL
-           [MATCH_MP_TAC CONTINUOUS_CX_DROP THEN
-            GEN_REWRITE_TAC LAND_CONV [GSYM ETA_AX] THEN
-            SIMP_TAC[CONTINUOUS_NEG; CONTINUOUS_AT_ID];
-            MATCH_MP_TAC COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT THEN
-            COMPLEX_DIFFERENTIABLE_TAC THEN
-            REWRITE_TAC[RE_CX; VECTOR_NEG_NEG; LIFT_DROP] THEN
-            SIMP_TAC[REAL_EXP_POS_LT; GSYM CX_LOG; LOG_EXP] THEN
-            REWRITE_TAC[RE_NEG; RE_CX; REAL_NEG_NEG] THEN
-            ASM_REAL_ARITH_TAC]]];
-      DISCH_THEN(MP_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN
-      ASM_SIMP_TAC[EXP_LOG; LIFT_NUM; COMPLEX_CMUL; CX_EXP; CEXP_NEG; CX_NEG;
-                   COMPLEX_NEG_NEG] THEN
-      DISCH_THEN(SUBST1_TAC o SYM) THEN
-      ONCE_REWRITE_TAC[COMPLEX_MUL_SYM] THEN REWRITE_TAC[complex_div]];
-   FIRST_ASSUM(MP_TAC o MATCH_MP EULER_HAS_INTEGRAL_CGAMMA) THEN
-   GEN_REWRITE_TAC LAND_CONV [HAS_INTEGRAL_ALT] THEN
-   REWRITE_TAC[INTEGRABLE_RESTRICT_INTER; INTEGRAL_RESTRICT_INTER] THEN
-   DISCH_THEN(ASSUME_TAC o CONJUNCT2) THEN REWRITE_TAC[LIM_WITHIN] THEN
-   X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-   FIRST_X_ASSUM(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[] THEN
-   DISCH_THEN(X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC) THEN
-   EXISTS_TAC `exp(--B)` THEN ASM_REWRITE_TAC[REAL_EXP_POS_LT] THEN
-   REWRITE_TAC[REAL_LT_01; DIST_0; NORM_POS_LT; IN_INTERVAL_1; DROP_VEC;
-               GSYM DROP_EQ; DROP_VEC; FORALL_LIFT; LIFT_DROP; NORM_LIFT] THEN
-   X_GEN_TAC `x:real` THEN STRIP_TAC THEN
-   SUBGOAL_THEN `&0 < x` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-   FIRST_X_ASSUM(MP_TAC o SPECL [`--lift B`; `lift(--log x)`]) THEN
-   ANTS_TAC THENL
-    [REWRITE_TAC[BALL_1; SUBSET_INTERVAL_1; DROP_ADD; DROP_SUB; DROP_VEC] THEN
-     REWRITE_TAC[LIFT_DROP; DROP_NEG] THEN DISJ2_TAC THEN
-     REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-     REWRITE_TAC[REAL_ADD_LID] THEN
-     ONCE_REWRITE_TAC[GSYM REAL_EXP_MONO_LE] THEN
-     ASM_SIMP_TAC[REAL_EXP_NEG; EXP_LOG] THEN
-     GEN_REWRITE_TAC LAND_CONV [GSYM REAL_INV_INV] THEN
-     ONCE_REWRITE_TAC[GSYM REAL_EXP_NEG] THEN
-     MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC;
-     MATCH_MP_TAC(NORM_ARITH
-      `i = j ==> norm(i - g) < e ==> dist(j,g) < e`) THEN
-     AP_THM_TAC THEN AP_TERM_TAC THEN
-     REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; IN_INTERVAL_1] THEN
-     REWRITE_TAC[DROP_NEG; LIFT_DROP; DROP_VEC] THEN ASM_REAL_ARITH_TAC]]);;
+                           SUBST1_TAC))
+                     [REWRITE_TAC [o_DEF; DROP_NEG]; ALL_TAC])
+                  (MATCH_MP_TAC CONTINUOUS_AT_COMPOSE)) CONJ_TAC)
+            [then_
+               (then_ (MATCH_MP_TAC CONTINUOUS_CX_DROP)
+                  (GEN_REWRITE_TAC LAND_CONV [GSYM ETA_AX]))
+               (SIMP_TAC [CONTINUOUS_NEG; CONTINUOUS_AT_ID]);
+            then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (MATCH_MP_TAC
+                             COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT)
+                          COMPLEX_DIFFERENTIABLE_TAC)
+                       (REWRITE_TAC [RE_CX; VECTOR_NEG_NEG; LIFT_DROP]))
+                    (SIMP_TAC [REAL_EXP_POS_LT; GSYM CX_LOG; LOG_EXP]))
+                 (REWRITE_TAC [RE_NEG; RE_CX; REAL_NEG_NEG]))
+              ASM_REAL_ARITH_TAC]]];
+     then_
+       (then_
+          (then_
+             (then_ (DISCH_THEN ((o) MP_TAC (MATCH_MP INTEGRAL_UNIQUE)))
+                (ASM_SIMP_TAC
+                   [EXP_LOG;
+                   LIFT_NUM;
+                   COMPLEX_CMUL;
+                   CX_EXP;
+                   CEXP_NEG;
+                   CX_NEG;
+                   COMPLEX_NEG_NEG])) (DISCH_THEN ((o) SUBST1_TAC SYM)))
+          (ONCE_REWRITE_TAC [COMPLEX_MUL_SYM])) (REWRITE_TAC [complex_div])];
+  thenl_
+    (then_
+       (then_
+          (thenl_
+             (then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (then_
+                                           (then_
+                                              (then_
+                                                 (then_
+                                                    (then_
+                                                       (then_
+                                                          (FIRST_ASSUM
+                                                             ((o) MP_TAC
+                                                                (MATCH_MP
+                                                                   EULER_HAS_INTEGRAL_CGAMMA)))
+                                                          (GEN_REWRITE_TAC
+                                                             LAND_CONV
+                                                             [HAS_INTEGRAL_ALT]))
+                                                       (REWRITE_TAC
+                                                          [INTEGRABLE_RESTRICT_INTER;
+                                                          INTEGRAL_RESTRICT_INTER]))
+                                                    (DISCH_THEN
+                                                       ((o) ASSUME_TAC
+                                                          CONJUNCT2)))
+                                                 (REWRITE_TAC [LIM_WITHIN]))
+                                              (X_GEN_TAC
+                                                 `e:real`))
+                                           DISCH_TAC)
+                                        (FIRST_X_ASSUM
+                                           ((o) MP_TAC
+                                              (SPEC `e:real`))))
+                                     (ASM_REWRITE_TAC []))
+                                  (DISCH_THEN
+                                     (X_CHOOSE_THEN `B:real`
+                                        STRIP_ASSUME_TAC)))
+                               (EXISTS_TAC `exp(--B)`))
+                            (ASM_REWRITE_TAC [REAL_EXP_POS_LT]))
+                         (REWRITE_TAC
+                            [REAL_LT_01;
+                            DIST_0;
+                            NORM_POS_LT;
+                            IN_INTERVAL_1;
+                            DROP_VEC;
+                            GSYM DROP_EQ;
+                            DROP_VEC;
+                            FORALL_LIFT;
+                            LIFT_DROP;
+                            NORM_LIFT])) (X_GEN_TAC `x:real`))
+                   STRIP_TAC) (SUBGOAL_THEN `&0 < x` ASSUME_TAC))
+             [ASM_REAL_ARITH_TAC; ALL_TAC])
+          (FIRST_X_ASSUM
+             ((o) MP_TAC
+                (SPECL [`--lift B`; `lift(--log x)`]))))
+       ANTS_TAC)
+    [then_
+       (then_
+          (then_
+             (then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (REWRITE_TAC
+                                     [BALL_1;
+                                     SUBSET_INTERVAL_1;
+                                     DROP_ADD;
+                                     DROP_SUB;
+                                     DROP_VEC])
+                                  (REWRITE_TAC [LIFT_DROP; DROP_NEG]))
+                               DISJ2_TAC)
+                            (REPEAT
+                               (thenl_ CONJ_TAC [ASM_REAL_ARITH_TAC; ALL_TAC])))
+                         (REWRITE_TAC [REAL_ADD_LID]))
+                      (ONCE_REWRITE_TAC [GSYM REAL_EXP_MONO_LE]))
+                   (ASM_SIMP_TAC [REAL_EXP_NEG; EXP_LOG]))
+                (GEN_REWRITE_TAC LAND_CONV [GSYM REAL_INV_INV]))
+             (ONCE_REWRITE_TAC [GSYM REAL_EXP_NEG]))
+          (MATCH_MP_TAC REAL_LE_INV2)) ASM_REAL_ARITH_TAC;
+    then_
+      (then_
+         (then_
+            (then_
+               (then_
+                  (MATCH_MP_TAC
+                     (NORM_ARITH
+                        `i = j ==> norm(i - g) < e ==> dist(j,g) < e`))
+                  AP_THM_TAC) AP_TERM_TAC)
+            (REWRITE_TAC [EXTENSION; IN_INTER; IN_ELIM_THM; IN_INTERVAL_1]))
+         (REWRITE_TAC [DROP_NEG; LIFT_DROP; DROP_VEC])) ASM_REAL_ARITH_TAC]];
+|miz}));;
 
 let EULER_ORIGINAL_INTEGRAL = Miz3_inline.prove
  (`!z. &0 < Re z
@@ -42832,81 +44062,329 @@ qed by GEN_REWRITE_TAC I [GSYM REAL_EXP_INJ], hyp, sufficient;
 (* Wallis's product for pi, and the Gaussian integral.                       *)
 (* ------------------------------------------------------------------------- *)
 
-let CSIN_PRODUCT = prove
+let CSIN_PRODUCT = Miz3_inline.prove
  (`!z. ((\n. z * cproduct(1..n) (\m. Cx(&1) - (z / Cx(pi * &m)) pow 2))
        --> csin(z)) sequentially`,
-  GEN_TAC THEN REWRITE_TAC[CX_MUL; complex_div; COMPLEX_INV_MUL] THEN
-  REWRITE_TAC[COMPLEX_MUL_ASSOC] THEN REWRITE_TAC[GSYM complex_div] THEN
-  ABBREV_TAC `w = z / Cx pi` THEN
-  SUBGOAL_THEN `Cx pi * w = z` ASSUME_TAC THENL
-   [EXPAND_TAC "w" THEN MP_TAC PI_NZ THEN REWRITE_TAC[GSYM CX_INJ] THEN
-    CONV_TAC COMPLEX_FIELD;
-    EXPAND_TAC "z" THEN
-    SUBGOAL_THEN `csin (Cx pi * w) = Cx pi * csin(Cx pi * w) / Cx pi`
-    SUBST1_TAC THENL
-     [MP_TAC PI_NZ THEN REWRITE_TAC[GSYM CX_INJ] THEN CONV_TAC COMPLEX_FIELD;
-      REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC] THEN
-      MATCH_MP_TAC LIM_COMPLEX_LMUL THEN
-      ONCE_REWRITE_TAC[GSYM COMPLEX_INV_DIV] THEN
-      REWRITE_TAC[GSYM CGAMMA_REFLECTION] THEN
-      REWRITE_TAC[COMPLEX_INV_DIV; COMPLEX_INV_MUL] THEN
-      POP_ASSUM_LIST(K ALL_TAC) THEN SPEC_TAC(`w:complex`,`z:complex`)]] THEN
-  X_GEN_TAC `z:complex` THEN
-  MP_TAC(SPEC `z:complex` RECIP_CGAMMA) THEN
-  MP_TAC(SPEC `Cx(&1) - z` RECIP_CGAMMA) THEN
-  REWRITE_TAC[COMPLEX_RING `Cx(&1) - z + m = (m + Cx(&1)) - z`] THEN
-  REWRITE_TAC[GSYM CX_ADD; REAL_OF_NUM_ADD] THEN
-  REWRITE_TAC[GSYM
-   (ISPECL [`f:num->complex`; `m:num`; `1`] CPRODUCT_OFFSET)] THEN
-  SIMP_TAC[CPRODUCT_CLAUSES_LEFT; LE_0] THEN
-  REWRITE_TAC[ADD_CLAUSES; COMPLEX_ADD_RID; GSYM IMP_CONJ_ALT] THEN
-  SIMP_TAC[CPRODUCT_CLAUSES_RIGHT; ARITH_RULE `0 < n + 1 /\ 1 <= n + 1`] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP LIM_COMPLEX_MUL) THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; CX_ADD; ADD_SUB] THEN
-  SUBGOAL_THEN `((\n. Cx(&n) / (Cx(&n) + Cx(&1) - z)) --> Cx(&1)) sequentially`
-  MP_TAC THENL
-   [GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_INV_1] THEN
-    ONCE_REWRITE_TAC[GSYM COMPLEX_INV_DIV] THEN
-    MATCH_MP_TAC LIM_COMPLEX_INV THEN
-    CONJ_TAC THENL [ALL_TAC; CONV_TAC COMPLEX_RING] THEN
-    REWRITE_TAC[complex_div; COMPLEX_ADD_RDISTRIB] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_ADD_RID] THEN
-    MATCH_MP_TAC LIM_ADD THEN
-    SIMP_TAC[LIM_INV_N; LIM_NULL_COMPLEX_LMUL] THEN
-    MATCH_MP_TAC LIM_EVENTUALLY THEN REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN
-    EXISTS_TAC `1` THEN
-    SIMP_TAC[COMPLEX_MUL_RINV; CX_INJ; REAL_OF_NUM_EQ; LE_1];
-    REWRITE_TAC[IMP_IMP] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP LIM_COMPLEX_MUL)] THEN
-  REWRITE_TAC[COMPLEX_MUL_LID] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] LIM_TRANSFORM_EVENTUALLY) THEN
-  REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN
-  MP_TAC(ISPEC `norm(z:complex)` REAL_ARCH_SIMPLE) THEN
-  DISCH_THEN(X_CHOOSE_TAC `N:num`) THEN
-  EXISTS_TAC `MAX 1 N` THEN X_GEN_TAC `n:num` THEN
-  REWRITE_TAC[ARITH_RULE `MAX a b <= c <=> a <= c /\ b <= c`] THEN
-  STRIP_TAC THEN REWRITE_TAC[CPOW_SUB; CPOW_N; COMPLEX_POW_1] THEN
-  ASM_SIMP_TAC[CX_INJ; REAL_OF_NUM_EQ; LE_1] THEN
-  REWRITE_TAC[complex_div; COMPLEX_INV_MUL; COMPLEX_INV_INV] THEN
-  REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC] THEN REWRITE_TAC[COMPLEX_RING
-   `a * b * c * d * e * f * g * h * i * j * k :complex =
-    (a * i) * (j * e) * (h * b) * c * (d * g) * (f * k)`] THEN
-  SUBGOAL_THEN `~((Cx(&n) + Cx(&1)) - z = Cx(&0))` ASSUME_TAC THENL
-   [REWRITE_TAC[COMPLEX_SUB_0; GSYM CX_ADD] THEN
-    DISCH_THEN(MP_TAC o AP_TERM `norm:complex->real`) THEN
-    REWRITE_TAC[COMPLEX_NORM_CX] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-    ASM_REAL_ARITH_TAC;
-    REWRITE_TAC[COMPLEX_RING `n + Cx(&1) - z = (n + Cx(&1)) - z`]] THEN
-  ASM_SIMP_TAC[COMPLEX_MUL_RINV; CX_INJ; REAL_OF_NUM_EQ; CPOW_EQ_0; LE_1] THEN
-  REWRITE_TAC[COMPLEX_MUL_LID] THEN AP_TERM_TAC THEN
-  SIMP_TAC[GSYM NPRODUCT_FACT; REAL_OF_NUM_NPRODUCT; CX_PRODUCT; FINITE_NUMSEG;
-           GSYM CPRODUCT_INV; GSYM CPRODUCT_MUL] THEN
-  MATCH_MP_TAC CPRODUCT_EQ THEN X_GEN_TAC `k:num` THEN
-  REWRITE_TAC[IN_NUMSEG] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `~(Cx(&k) = Cx(&0))` MP_TAC THENL
-   [ASM_SIMP_TAC[CX_INJ; REAL_OF_NUM_EQ; LE_1];
-    CONV_TAC COMPLEX_FIELD]);;
+  ("@binding:Multivariate/gamma.ml:3546:4:CSIN_PRODUCT:0", {miz|!z. (((\n. z * cproduct (1..n) (\m. Cx (&1) - (z / Cx (pi * &m)) pow 2)) -->
+ csin z)
+sequentially) by thenl_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (thenl_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    GEN_TAC
+                                                                    (REWRITE_TAC
+                                                                    [CX_MUL;
+                                                                    complex_div;
+                                                                    COMPLEX_INV_MUL]))
+                                                                    (REWRITE_TAC
+                                                                    [COMPLEX_MUL_ASSOC]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    complex_div]))
+                                                                    (ABBREV_TAC
+                                                                    `w = z / Cx pi`))
+                                                                    (SUBGOAL_THEN
+                                                                    `Cx pi * w = z`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (EXPAND_TAC
+                                                                    "w")
+                                                                    (MP_TAC
+                                                                    PI_NZ))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    CX_INJ]))
+                                                                    (CONV_TAC
+                                                                    COMPLEX_FIELD);
+                                                                    thenl_
+                                                                    (then_
+                                                                    (EXPAND_TAC
+                                                                    "z")
+                                                                    (SUBGOAL_THEN
+                                                                    `csin (Cx pi * w) = Cx pi * csin(Cx pi * w) / Cx pi`
+                                                                    SUBST1_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (MP_TAC
+                                                                    PI_NZ)
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    CX_INJ]))
+                                                                    (CONV_TAC
+                                                                    COMPLEX_FIELD);
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_MUL_ASSOC])
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_COMPLEX_LMUL))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_INV_DIV]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    CGAMMA_REFLECTION]))
+                                                                    (REWRITE_TAC
+                                                                    [COMPLEX_INV_DIV;
+                                                                    COMPLEX_INV_MUL]))
+                                                                    (POP_ASSUM_LIST
+                                                                    (K
+                                                                    ALL_TAC)))
+                                                                    (SPEC_TAC
+                                                                    (`w:complex`,
+                                                                    `z:complex`))]])
+                                                                    (X_GEN_TAC
+                                                                    `z:complex`))
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `z:complex`
+                                                                    RECIP_CGAMMA)))
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `Cx(&1) - z`
+                                                                    RECIP_CGAMMA)))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    COMPLEX_RING
+                                                                    `Cx(&1) - z + m = (m + Cx(&1)) - z`]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    CX_ADD;
+                                                                    REAL_OF_NUM_ADD]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    (ISPECL
+                                                                    [
+                                                                    `f:num->complex`;
+                                                                    `m:num`;
+                                                                    `1`]
+                                                                    CPRODUCT_OFFSET)]))
+                                                                    (SIMP_TAC
+                                                                    [CPRODUCT_CLAUSES_LEFT;
+                                                                    LE_0]))
+                                                                    (REWRITE_TAC
+                                                                    [ADD_CLAUSES;
+                                                                    COMPLEX_ADD_RID;
+                                                                    GSYM
+                                                                    IMP_CONJ_ALT]))
+                                                                    (SIMP_TAC
+                                                                    [CPRODUCT_CLAUSES_RIGHT;
+                                                                    ARITH_RULE
+                                                                    `0 < n + 1 /\ 1 <= n + 1`]))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    LIM_COMPLEX_MUL))))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    REAL_OF_NUM_ADD;
+                                                                    CX_ADD;
+                                                                    ADD_SUB]))
+                                                                    (SUBGOAL_THEN
+                                                                    `((\n. Cx(&n) / (Cx(&n) + Cx(&1) - z)) --> Cx(&1)) sequentially`
+                                                                    MP_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (GEN_REWRITE_TAC
+                                                                    LAND_CONV
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_INV_1])
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_INV_DIV]))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_COMPLEX_INV))
+                                                                    CONJ_TAC)
+                                                                    [ALL_TAC;
+                                                                    CONV_TAC
+                                                                    COMPLEX_RING])
+                                                                    (REWRITE_TAC
+                                                                    [complex_div;
+                                                                    COMPLEX_ADD_RDISTRIB]))
+                                                                    (GEN_REWRITE_TAC
+                                                                    LAND_CONV
+                                                                    [
+                                                                    GSYM
+                                                                    COMPLEX_ADD_RID]))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_ADD))
+                                                                    (SIMP_TAC
+                                                                    [LIM_INV_N;
+                                                                    LIM_NULL_COMPLEX_LMUL]))
+                                                                    (MATCH_MP_TAC
+                                                                    LIM_EVENTUALLY))
+                                                                    (REWRITE_TAC
+                                                                    [EVENTUALLY_SEQUENTIALLY]))
+                                                                    (EXISTS_TAC
+                                                                    `1`))
+                                                                    (SIMP_TAC
+                                                                    [COMPLEX_MUL_RINV;
+                                                                    CX_INJ;
+                                                                    REAL_OF_NUM_EQ;
+                                                                    LE_1]);
+                                                                    then_
+                                                                    (REWRITE_TAC
+                                                                    [IMP_IMP])
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    LIM_COMPLEX_MUL)))])
+                                                                    (REWRITE_TAC
+                                                                    [COMPLEX_MUL_LID]))
+                                                                    (MATCH_MP_TAC
+                                                                    (REWRITE_RULE
+                                                                    [IMP_CONJ]
+                                                                    LIM_TRANSFORM_EVENTUALLY)))
+                                                                    (REWRITE_TAC
+                                                                    [EVENTUALLY_SEQUENTIALLY]))
+                                                                    (
+                                                                    MP_TAC
+                                                                    (ISPEC
+                                                                    `norm(z:complex)`
+                                                                    REAL_ARCH_SIMPLE)))
+                                                                 (DISCH_THEN
+                                                                    (
+                                                                    X_CHOOSE_TAC
+                                                                    `N:num`)))
+                                                              (EXISTS_TAC
+                                                                 `MAX 1 N`))
+                                                           (X_GEN_TAC
+                                                              `n:num`))
+                                                        (REWRITE_TAC
+                                                           [ARITH_RULE
+                                                              `MAX a b <= c <=> a <= c /\ b <= c`]))
+                                                     STRIP_TAC)
+                                                  (REWRITE_TAC
+                                                     [CPOW_SUB;
+                                                     CPOW_N;
+                                                     COMPLEX_POW_1]))
+                                               (ASM_SIMP_TAC
+                                                  [CX_INJ;
+                                                  REAL_OF_NUM_EQ;
+                                                  LE_1]))
+                                            (REWRITE_TAC
+                                               [complex_div;
+                                               COMPLEX_INV_MUL;
+                                               COMPLEX_INV_INV]))
+                                         (REWRITE_TAC
+                                            [GSYM COMPLEX_MUL_ASSOC]))
+                                      (REWRITE_TAC
+                                         [COMPLEX_RING
+                                            `a * b * c * d * e * f * g * h * i * j * k :complex =
+    (a * i) * (j * e) * (h * b) * c * (d * g) * (f * k)`]))
+                                   (SUBGOAL_THEN
+                                      `~((Cx(&n) + Cx(&1)) - z = Cx(&0))`
+                                      ASSUME_TAC))
+                                [then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (REWRITE_TAC
+                                               [COMPLEX_SUB_0; GSYM CX_ADD])
+                                            (DISCH_THEN
+                                               ((o) MP_TAC
+                                                  (AP_TERM
+                                                     `norm:complex->real`))))
+                                         (REWRITE_TAC [COMPLEX_NORM_CX]))
+                                      (RULE_ASSUM_TAC
+                                         (REWRITE_RULE [GSYM REAL_OF_NUM_LE])))
+                                   ASM_REAL_ARITH_TAC;
+                                REWRITE_TAC
+                                  [COMPLEX_RING
+                                     `n + Cx(&1) - z = (n + Cx(&1)) - z`]])
+                             (ASM_SIMP_TAC
+                                [COMPLEX_MUL_RINV;
+                                CX_INJ;
+                                REAL_OF_NUM_EQ;
+                                CPOW_EQ_0;
+                                LE_1])) (REWRITE_TAC [COMPLEX_MUL_LID]))
+                       AP_TERM_TAC)
+                    (SIMP_TAC
+                       [GSYM NPRODUCT_FACT;
+                       REAL_OF_NUM_NPRODUCT;
+                       CX_PRODUCT;
+                       FINITE_NUMSEG;
+                       GSYM CPRODUCT_INV;
+                       GSYM CPRODUCT_MUL])) (MATCH_MP_TAC CPRODUCT_EQ))
+              (X_GEN_TAC `k:num`)) (REWRITE_TAC [IN_NUMSEG]))
+        STRIP_TAC) (SUBGOAL_THEN `~(Cx(&k) = Cx(&0))` MP_TAC))
+  [ASM_SIMP_TAC [CX_INJ; REAL_OF_NUM_EQ; LE_1]; CONV_TAC COMPLEX_FIELD];
+|miz}));;
 
 let SIN_PRODUCT = Miz3_inline.prove
  (`!x. ((\n. x * product(1..n) (\m. &1 - (x / (pi * &m)) pow 2)) ---> sin(x))
@@ -43264,117 +44742,402 @@ proof
 qed by MP_TAC WALLIS_ALT, sufficient;
 |miz}));;
 
-let GAUSSIAN_INTEGRAL = prove
+let GAUSSIAN_INTEGRAL = Miz3_inline.prove
  (`((\x. exp(--(x pow 2))) has_real_integral sqrt pi) (:real)`,
-  SUBGOAL_THEN
-   `((\x. exp(--(x pow 2))) has_real_integral gamma(&1 / &2) / &2)
+  ("@binding:Multivariate/gamma.ml:3665:4:GAUSSIAN_INTEGRAL:0", {miz|((\x. exp (--(x pow 2))) has_real_integral sqrt pi) (:real) by then_
+  (then_
+     (thenl_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (thenl_
+                                                                    (
+                                                                    then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (SUBGOAL_THEN
+                                                                    `((\x. exp(--(x pow 2))) has_real_integral gamma(&1 / &2) / &2)
     {x | &0 <= x}`
-  ASSUME_TAC THENL
-   [ALL_TAC;
-    SUBGOAL_THEN
-     `(:real) = {x | &0 <= x} UNION IMAGE (--) {x | &0 <= x}`
-    SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_UNION; IN_IMAGE; IN_UNIV; IN_ELIM_THM] THEN
-      REWRITE_TAC[REAL_ARITH `x:real = --y <=> --x = y`; UNWIND_THM1] THEN
-      REAL_ARITH_TAC;
-      ONCE_REWRITE_TAC[REAL_ARITH `sqrt x = sqrt x / &2 + sqrt x / &2`]] THEN
-    MATCH_MP_TAC HAS_REAL_INTEGRAL_UNION THEN
-    REWRITE_TAC[GSYM HAS_REAL_INTEGRAL_REFLECT_GEN] THEN
-    ASM_SIMP_TAC[REAL_POW_NEG; ARITH; GSYM GAMMA_HALF] THEN
-    MATCH_MP_TAC REAL_NEGLIGIBLE_SUBSET THEN EXISTS_TAC `{&0}` THEN
-    REWRITE_TAC[REAL_NEGLIGIBLE_SING; IN_ELIM_THM; SET_RULE
-    `s INTER IMAGE f s SUBSET {a} <=> !x. x IN s /\ f x IN s ==> f x = a`] THEN
-    REAL_ARITH_TAC] THEN
-  MP_TAC(SPEC `&1 / &2` EULER_HAS_REAL_INTEGRAL_GAMMA) THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  DISCH_THEN(MP_TAC o SPEC `inv(&2)` o MATCH_MP HAS_REAL_INTEGRAL_RMUL) THEN
-  REWRITE_TAC[GSYM real_div] THEN
-  ONCE_REWRITE_TAC[HAS_REAL_INTEGRAL_ALT] THEN
-  REWRITE_TAC[HAS_REAL_INTEGRAL_RESTRICT_INTER;
-           REAL_INTEGRABLE_RESTRICT_INTER; REAL_INTEGRAL_RESTRICT_INTER] THEN
-  REWRITE_TAC[SUBSET_REAL_INTERVAL] THEN
-  REWRITE_TAC[TAUT `p /\ q <=> ~(p ==> ~q)`] THEN
-  SIMP_TAC[REAL_ARITH `&0 < B ==> --B <= B /\ ~(B <= --B)`] THEN
-  REWRITE_TAC[NOT_IMP; GSYM CONJ_ASSOC; INTER; IN_REAL_INTERVAL] THEN
-  REWRITE_TAC[IN_ELIM_THM; REAL_ARITH
-   `&0 <= x /\ (a <= x /\ x <= b) <=> max (&0) a <= x /\ x <= b`] THEN
-  REWRITE_TAC[GSYM real_interval] THEN
-  ONCE_REWRITE_TAC[REAL_ARITH
-   `a <= --B /\ --B < B /\ B <= b <=>
-    max (&0) a = &0 /\ &0 < B /\ a <= --B /\ B <= b`] THEN
-  SIMP_TAC[] THEN
-  REWRITE_TAC[REAL_ARITH
-   `max (&0) a = &0 /\ &0 < B /\ a <= --B /\ B <= b <=>
-    a <= --B /\ &0 < B /\ B <= b`] THEN
-  GEN_REWRITE_TAC (BINOP_CONV o ONCE_DEPTH_CONV) [IMP_CONJ] THEN
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM; LEFT_FORALL_IMP_THM] THEN
-  REWRITE_TAC[MESON[REAL_LE_REFL] `?a. a <= B`] THEN
-  ONCE_REWRITE_TAC[
-   MESON[REAL_ARITH `a <= max a b /\ (&0 <= a ==> max (&0) a = a)`]
-   `(!a. P (max (&0) a)) <=> (!a. &0 <= a ==> P a)`] THEN
-  REWRITE_TAC[RIGHT_IMP_FORALL_THM] THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `!a b. &0 <= a /\ a <= b
+                                                                    ASSUME_TAC)
+                                                                    [ALL_TAC;
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (SUBGOAL_THEN
+                                                                    `(:real) = {x | &0 <= x} UNION IMAGE (--) {x | &0 <= x}`
+                                                                    SUBST1_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [EXTENSION;
+                                                                    IN_UNION;
+                                                                    IN_IMAGE;
+                                                                    IN_UNIV;
+                                                                    IN_ELIM_THM])
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `x:real = --y <=> --x = y`;
+                                                                    UNWIND_THM1]))
+                                                                    REAL_ARITH_TAC;
+                                                                    ONCE_REWRITE_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `sqrt x = sqrt x / &2 + sqrt x / &2`]])
+                                                                    (MATCH_MP_TAC
+                                                                    HAS_REAL_INTEGRAL_UNION))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    HAS_REAL_INTEGRAL_REFLECT_GEN]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_POW_NEG;
+                                                                    ARITH;
+                                                                    GSYM
+                                                                    GAMMA_HALF]))
+                                                                    (MATCH_MP_TAC
+                                                                    REAL_NEGLIGIBLE_SUBSET))
+                                                                    (EXISTS_TAC
+                                                                    `{&0}`))
+                                                                    (REWRITE_TAC
+                                                                    [REAL_NEGLIGIBLE_SING;
+                                                                    IN_ELIM_THM;
+                                                                    SET_RULE
+                                                                    `s INTER IMAGE f s SUBSET {a} <=> !x. x IN s /\ f x IN s ==> f x = a`]))
+                                                                    REAL_ARITH_TAC])
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `&1 / &2`
+                                                                    EULER_HAS_REAL_INTEGRAL_GAMMA)))
+                                                                    (CONV_TAC
+                                                                    REAL_RAT_REDUCE_CONV))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `inv(&2)`))
+                                                                    (MATCH_MP
+                                                                    HAS_REAL_INTEGRAL_RMUL))))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    real_div]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [HAS_REAL_INTEGRAL_ALT]))
+                                                                    (REWRITE_TAC
+                                                                    [HAS_REAL_INTEGRAL_RESTRICT_INTER;
+                                                                    REAL_INTEGRABLE_RESTRICT_INTER;
+                                                                    REAL_INTEGRAL_RESTRICT_INTER]))
+                                                                    (REWRITE_TAC
+                                                                    [SUBSET_REAL_INTERVAL]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    TAUT
+                                                                    `p /\ q <=> ~(p ==> ~q)`]))
+                                                                    (SIMP_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `&0 < B ==> --B <= B /\ ~(B <= --B)`]))
+                                                                    (REWRITE_TAC
+                                                                    [NOT_IMP;
+                                                                    GSYM
+                                                                    CONJ_ASSOC;
+                                                                    INTER;
+                                                                    IN_REAL_INTERVAL]))
+                                                                    (REWRITE_TAC
+                                                                    [IN_ELIM_THM;
+                                                                    REAL_ARITH
+                                                                    `&0 <= x /\ (a <= x /\ x <= b) <=> max (&0) a <= x /\ x <= b`]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    real_interval]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `a <= --B /\ --B < B /\ B <= b <=>
+    max (&0) a = &0 /\ &0 < B /\ a <= --B /\ B <= b`]))
+                                                                    (SIMP_TAC
+                                                                    []))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `max (&0) a = &0 /\ &0 < B /\ a <= --B /\ B <= b <=>
+    a <= --B /\ &0 < B /\ B <= b`]))
+                                                                    (GEN_REWRITE_TAC
+                                                                    ((o)
+                                                                    BINOP_CONV
+                                                                    ONCE_DEPTH_CONV)
+                                                                    [IMP_CONJ]))
+                                                                    (REWRITE_TAC
+                                                                    [RIGHT_FORALL_IMP_THM;
+                                                                    LEFT_FORALL_IMP_THM]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    MESON
+                                                                    [REAL_LE_REFL]
+                                                                    `?a. a <= B`]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [
+                                                                    MESON
+                                                                    [
+                                                                    REAL_ARITH
+                                                                    `a <= max a b /\ (&0 <= a ==> max (&0) a = a)`]
+                                                                    `(!a. P (max (&0) a)) <=> (!a. &0 <= a ==> P a)`]))
+                                                                    (REWRITE_TAC
+                                                                    [RIGHT_IMP_FORALL_THM]))
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `!a b. &0 <= a /\ a <= b
           ==> ((\x. exp(--(x pow 2))) has_real_integral
                real_integral (real_interval[a pow 2,b pow 2])
                              (\t. t rpow (-- &1 / &2) / exp t / &2))
               (real_interval[a,b])`
-  MP_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL
-     [`\t. t rpow (&1 / &2 - &1) / exp t / &2`;
-      `\x:real. x pow 2`; `\x. &2 * x`;
-      `a:real`; `b:real`; `(a:real) pow 2`; `(b:real) pow 2`; `{&0}`]
-     HAS_REAL_INTEGRAL_SUBSTITUTION_STRONG) THEN
-    REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    ASM_SIMP_TAC[REAL_LE_REFL; REAL_LE_POW_2; COUNTABLE_SING;
-                 REAL_POW_LE2] THEN
-    ANTS_TAC THENL
-     [REPEAT CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON THEN
-        REWRITE_TAC[REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE] THEN
-        REPEAT STRIP_TAC THEN REAL_DIFFERENTIABLE_TAC;
-        REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_REAL_INTERVAL] THEN
-        SIMP_TAC[REAL_LE_POW_2; GSYM REAL_LE_SQUARE_ABS] THEN
-        ASM_REAL_ARITH_TAC;
-        REWRITE_TAC[IN_DIFF; IN_SING; IN_REAL_INTERVAL] THEN
-        REPEAT STRIP_TAC THENL
-         [REAL_DIFF_TAC THEN CONV_TAC NUM_REDUCE_CONV THEN
-          REAL_ARITH_TAC;
-          MATCH_MP_TAC REAL_DIFFERENTIABLE_IMP_CONTINUOUS_WITHINREAL THEN
-          REAL_DIFFERENTIABLE_TAC THEN
-          ASM_REWRITE_TAC[REAL_LT_POW_2; REAL_EXP_NZ]]];
-      MATCH_MP_TAC(ONCE_REWRITE_RULE[IMP_CONJ]
-       (REWRITE_RULE[CONJ_ASSOC] HAS_REAL_INTEGRAL_SPIKE)) THEN
-      EXISTS_TAC `{&0}` THEN REWRITE_TAC[REAL_NEGLIGIBLE_SING] THEN
-      X_GEN_TAC `x:real` THEN
-      REWRITE_TAC[IN_REAL_INTERVAL; IN_DIFF; IN_SING] THEN STRIP_TAC THEN
-      SUBGOAL_THEN `&0 <= x` ASSUME_TAC THENL
-       [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[REAL_EXP_NEG; GSYM RPOW_POW] THEN
-      ASM_SIMP_TAC[RPOW_RPOW] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      REWRITE_TAC[RPOW_NEG; RPOW_POW; REAL_POW_1] THEN
-      MP_TAC(SPEC `(x:real) pow 2` REAL_EXP_NZ) THEN
-      UNDISCH_TAC `~(x = &0)` THEN CONV_TAC REAL_FIELD];
-    FIRST_X_ASSUM(K ALL_TAC o SPECL [`a:real`; `b:real`]) THEN
-    DISCH_THEN(LABEL_TAC "*")] THEN
-  CONJ_TAC THENL
-   [MAP_EVERY X_GEN_TAC [`a:real`; `b:real`] THEN STRIP_TAC THEN
-    DISJ_CASES_TAC(REAL_ARITH `b <= a \/ a <= b`) THEN
-    ASM_SIMP_TAC[REAL_INTEGRABLE_ON_NULL] THEN
-    REWRITE_TAC[real_integrable_on] THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-  REMOVE_THEN "*" (MP_TAC o SPEC `&0`) THEN
-  REWRITE_TAC[REAL_LE_REFL; HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
-  ONCE_REWRITE_TAC[REAL_ARITH
-   `&0 < B /\ B <= b <=> &0 < B /\ B <= b /\ &0 <= b`] THEN
-  SIMP_TAC[] THEN DISCH_THEN(K ALL_TAC) THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC) THEN
-  EXISTS_TAC `max B (&1)` THEN
-  ASM_REWRITE_TAC[REAL_LT_MAX; REAL_MAX_LE] THEN
-  X_GEN_TAC `b:real` THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-  ASM_REWRITE_TAC[] THEN TRANS_TAC REAL_LE_TRANS `(b:real) pow 1` THEN
-  CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  MATCH_MP_TAC REAL_POW_MONO THEN ASM_REWRITE_TAC[ARITH]);;
+                                                                    MP_TAC))
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    STRIP_TAC)
+                                                                    (MP_TAC
+                                                                    (ISPECL
+                                                                    [
+                                                                    `\t. t rpow (&1 / &2 - &1) / exp t / &2`;
+                                                                    `\x:real. x pow 2`;
+                                                                    `\x. &2 * x`;
+                                                                    `a:real`;
+                                                                    `b:real`;
+                                                                    `(a:real) pow 2`;
+                                                                    `(b:real) pow 2`;
+                                                                    `{&0}`]
+                                                                    HAS_REAL_INTEGRAL_SUBSTITUTION_STRONG)))
+                                                                    (REWRITE_TAC
+                                                                    []))
+                                                                    (CONV_TAC
+                                                                    REAL_RAT_REDUCE_CONV))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_LE_REFL;
+                                                                    REAL_LE_POW_2;
+                                                                    COUNTABLE_SING;
+                                                                    REAL_POW_LE2]))
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    thenl_
+                                                                    (REPEAT
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON)
+                                                                    (REWRITE_TAC
+                                                                    [REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE]))
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    REAL_DIFFERENTIABLE_TAC;
+                                                                    then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [SUBSET;
+                                                                    FORALL_IN_IMAGE;
+                                                                    IN_REAL_INTERVAL])
+                                                                    (SIMP_TAC
+                                                                    [REAL_LE_POW_2;
+                                                                    GSYM
+                                                                    REAL_LE_SQUARE_ABS]))
+                                                                    ASM_REAL_ARITH_TAC;
+                                                                    thenl_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [IN_DIFF;
+                                                                    IN_SING;
+                                                                    IN_REAL_INTERVAL])
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    REAL_DIFF_TAC
+                                                                    (CONV_TAC
+                                                                    NUM_REDUCE_CONV))
+                                                                    REAL_ARITH_TAC;
+                                                                    then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    REAL_DIFFERENTIABLE_IMP_CONTINUOUS_WITHINREAL)
+                                                                    REAL_DIFFERENTIABLE_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [REAL_LT_POW_2;
+                                                                    REAL_EXP_NZ])]];
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    (ONCE_REWRITE_RULE
+                                                                    [IMP_CONJ]
+                                                                    (REWRITE_RULE
+                                                                    [CONJ_ASSOC]
+                                                                    HAS_REAL_INTEGRAL_SPIKE)))
+                                                                    (EXISTS_TAC
+                                                                    `{&0}`))
+                                                                    (REWRITE_TAC
+                                                                    [REAL_NEGLIGIBLE_SING]))
+                                                                    (X_GEN_TAC
+                                                                    `x:real`))
+                                                                    (REWRITE_TAC
+                                                                    [IN_REAL_INTERVAL;
+                                                                    IN_DIFF;
+                                                                    IN_SING]))
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `&0 <= x`
+                                                                    ASSUME_TAC))
+                                                                    [ASM_REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [REAL_EXP_NEG;
+                                                                    GSYM
+                                                                    RPOW_POW]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [RPOW_RPOW]))
+                                                                    (CONV_TAC
+                                                                    REAL_RAT_REDUCE_CONV))
+                                                                    (REWRITE_TAC
+                                                                    [RPOW_NEG;
+                                                                    RPOW_POW;
+                                                                    REAL_POW_1]))
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `(x:real) pow 2`
+                                                                    REAL_EXP_NZ)))
+                                                                    (UNDISCH_TAC
+                                                                    `~(x = &0)`))
+                                                                    (CONV_TAC
+                                                                    REAL_FIELD)];
+                                                                    then_
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    (K
+                                                                    ALL_TAC)
+                                                                    (SPECL
+                                                                    [
+                                                                    `a:real`;
+                                                                    `b:real`])))
+                                                                    (DISCH_THEN
+                                                                    (LABEL_TAC
+                                                                    "*"))])
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MAP_EVERY
+                                                                    X_GEN_TAC
+                                                                    [
+                                                                    `a:real`;
+                                                                    `b:real`])
+                                                                    STRIP_TAC)
+                                                                    (DISJ_CASES_TAC
+                                                                    (REAL_ARITH
+                                                                    `b <= a \/ a <= b`)))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_INTEGRABLE_ON_NULL]))
+                                                                    (REWRITE_TAC
+                                                                    [real_integrable_on]))
+                                                                    (ASM_MESON_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                 (X_GEN_TAC
+                                                                    `e:real`))
+                                                              DISCH_TAC)
+                                                           (REMOVE_THEN "*"
+                                                              ((o) MP_TAC
+                                                                 (SPEC
+                                                                    `&0`))))
+                                                        (REWRITE_TAC
+                                                           [REAL_LE_REFL;
+                                                           HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL]))
+                                                     (ONCE_REWRITE_TAC
+                                                        [REAL_ARITH
+                                                           `&0 < B /\ B <= b <=> &0 < B /\ B <= b /\ &0 <= b`]))
+                                                  (SIMP_TAC []))
+                                               (DISCH_THEN (K ALL_TAC)))
+                                            (CONV_TAC REAL_RAT_REDUCE_CONV))
+                                         (FIRST_X_ASSUM
+                                            ((o) MP_TAC
+                                               (SPEC `e:real`))))
+                                      (ASM_REWRITE_TAC []))
+                                   (DISCH_THEN
+                                      (X_CHOOSE_THEN `B:real`
+                                         STRIP_ASSUME_TAC)))
+                                (EXISTS_TAC `max B (&1)`))
+                             (ASM_REWRITE_TAC [REAL_LT_MAX; REAL_MAX_LE]))
+                          (X_GEN_TAC `b:real`)) STRIP_TAC)
+                    (FIRST_X_ASSUM MATCH_MP_TAC)) (ASM_REWRITE_TAC []))
+              (TRANS_TAC REAL_LE_TRANS `(b:real) pow 1`))
+           CONJ_TAC) [ASM_REAL_ARITH_TAC; ALL_TAC])
+     (MATCH_MP_TAC REAL_POW_MONO)) (ASM_REWRITE_TAC [ARITH]);
+|miz}));;

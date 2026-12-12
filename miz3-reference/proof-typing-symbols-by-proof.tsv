@@ -4939,8 +4939,19 @@ file	selector	symbol	count
 100/pick.ml	@binding:100/pick.ml:242:4:PICK_ELEMENTARY_TRIANGLE_0:0	vector	5
 100/pick.ml	@binding:100/pick.ml:242:4:PICK_ELEMENTARY_TRIANGLE_0:0	%	4
 100/pick.ml	@binding:100/pick.ml:242:4:PICK_ELEMENTARY_TRIANGLE_0:0	IMAGE	3
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	a	18
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	p	13
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	b	8
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	x	6
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	q	4
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	p'	3
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	l	2
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	r	2
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	h	1
+100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	t	1
 100/pick.ml	@binding:100/pick.ml:343:4:PICK_ELEMENTARY_TRIANGLE:0	a	1
 100/pick.ml	@binding:100/pick.ml:360:4:PICK_TRIANGLE_FLAT:0	a	1
+100/pick.ml	@binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	a	1
 100/pick.ml	@binding:100/pick.ml:48:4:MEASURE_CONVEX_HULL_2_TRIVIAL:0	measure	2
 100/pick.ml	@binding:100/pick.ml:545:4:PICK_TRIANGLE:0	x	56
 100/pick.ml	@binding:100/pick.ml:545:4:PICK_TRIANGLE:0	v	28
@@ -6380,6 +6391,7 @@ file	selector	symbol	count
 100/pnt.ml	@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	real_lt	1
 100/pnt.ml	@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	vsum	1
 100/pnt.ml	@binding:100/pnt.ml:31:4:FINITE_ATMOST:0	P	1
+100/pnt.ml	@binding:100/pnt.ml:3317:4:MAIN_RESULT:0	c	1
 100/pnt.ml	@binding:100/pnt.ml:3710:4:REALLIM_NA_OVER_N:0	n	1
 100/pnt.ml	@binding:100/pnt.ml:3721:4:REALLIM_N_OVER_NA:0	a	1
 100/pnt.ml	@binding:100/pnt.ml:3834:4:REALLIM_MUL_SERIES:0	n	1
@@ -80190,6 +80202,7 @@ Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1772:4:REAL_DIFFERENTIABLE_
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1772:4:REAL_DIFFERENTIABLE_ATREAL_RECIP_GAMMA:0	at	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1772:4:REAL_DIFFERENTIABLE_ATREAL_RECIP_GAMMA:0	complex_differentiable	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1772:4:REAL_DIFFERENTIABLE_ATREAL_RECIP_GAMMA:0	x	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1930:4:GAMMA_REAL_LOG_CONVEX_UNIQUE:0	f	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2153:15:__miz3_local_109666:0	Cx	12
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2153:15:__miz3_local_109666:0	real_of_num	7
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2153:15:__miz3_local_109666:0	drop	6
@@ -80300,6 +80313,10 @@ Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526:0	COND	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526:0	FACT	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3220:15:__miz3_local_165438:0	x	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3546:4:CSIN_PRODUCT:0	z	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3665:4:GAUSSIAN_INTEGRAL:0	b	2
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3665:4:GAUSSIAN_INTEGRAL:0	a	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3665:4:GAUSSIAN_INTEGRAL:0	x	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:591:4:LGAMMA_ALT2:0	Cx	4
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:591:4:LGAMMA_ALT2:0	NUMERAL	4
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:591:4:LGAMMA_ALT2:0	_0	4

@@ -13,23 +13,15 @@ selector	producer	independent_checker	run	detail
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	check_failed		runs/geometry-polytope/cff38ffc196c8d9f2c71/	Stack overflow
-@binding:100/pick.ml:3079:4:PICK:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
-@binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	420s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	worker_failed		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	worker received OCaml signal -10
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:2635:4:NEWMAN_INGHAM_THEOREM_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:269:4:GENZETA_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	worker_failed		runs/100-pnt-original-prerequisites-retained-tactics-before-tracing/15b0d7405376c84e4712/	worker received OCaml signal -10
 @binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:301:4:COMPLEX_DERIVATIVE_ZETA_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:3317:4:MAIN_RESULT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	worker_failed		runs/100-pnt-original-prerequisites-retained-tactics-before-tracing/15b0d7405376c84e4712/	worker received OCaml signal -10
 @binding:100/pnt.ml:3452:4:SUM_GOESTOZERO_THEOREM:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:3548:4:MERTENS_LIMIT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:364:4:HOLOMORPHIC_NEARZETA_LEMMA:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:434:4:HOLOMORPHIC_NEARZETA_STRONG:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:654:4:EULER_PRODUCT_MULTIPLY:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:808:4:ZETA_MULTIPLE_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/transcendence.ml:24136:4:e_is_irrational:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
 @binding:100/transcendence.ml:24137:4:e_is_transcendental:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
@@ -1203,15 +1195,9 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/degree.ml:9297:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT_COMPONENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
 @binding:Multivariate/degree.ml:9480:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
 @binding:Multivariate/derivatives.ml:2798:4:INVERSE_FUNCTION_THEOREM:0	timeout		runs/derivatives-original-degree-context/927d88285f3f84bf08e0/	240s
-@binding:Multivariate/gamma.ml:1035:4:CGAMMA_LEGENDRE_ALT:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:1930:4:GAMMA_REAL_LOG_CONVEX_UNIQUE:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2102:4:EULER_HAS_INTEGRAL_CGAMMA:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:2631:4:EULER_ORIGINAL_HAS_INTEGRAL_CGAMMA:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2800:36:LGAMMA_STIRLING:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2800:4:LGAMMA_STIRLING_INTEGRALS_EXIST:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:3546:4:CSIN_PRODUCT:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:3665:4:GAUSSIAN_INTEGRAL:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:712:4:CGAMMA_RECURRENCE_ALT:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:92:4:EULER_MASCHERONI_APPROX_32:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0")
 @binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0")

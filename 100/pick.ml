@@ -2415,7 +2415,7 @@ qed by REWRITE_TAC [GSYM SEGMENT_CONVEX_HULL], sufficient;
 (* Pick's theorem for a triangle.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let PICK_TRIANGLE_ALT = prove
+let PICK_TRIANGLE_ALT = Miz3_inline.prove
  (`!a b c:real^2.
         integral_vector a /\ integral_vector b /\ integral_vector c
         ==> measure(convex hull {a,b,c}) =
@@ -2424,132 +2424,15 @@ let PICK_TRIANGLE_ALT = prove
               &(CARD {x | x IN convex hull {a,c} /\ integral_vector x}) +
               &(CARD {x | x IN convex hull {a,b} /\ integral_vector x})) / &2 +
              &1 / &2`,
-  let tac a bc =
-    MATCH_MP_TAC CARD_PSUBSET THEN
-    REWRITE_TAC[FINITE_TRIANGLE_INTEGER_POINTS] THEN
-    REWRITE_TAC[PSUBSET] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC(SET_RULE
-       `s SUBSET t ==> {x | x IN s /\ P x} SUBSET {x | x IN t /\ P x}`) THEN
-      MATCH_MP_TAC HULL_MINIMAL THEN REWRITE_TAC[CONVEX_CONVEX_HULL] THEN
-      ASM_SIMP_TAC[INSERT_SUBSET; EMPTY_SUBSET; IN_INSERT; HULL_INC];
-      DISCH_TAC] THEN
-    SUBGOAL_THEN(subst[bc,`bc:real^2->bool`]
-        `convex hull {a:real^2,b,c} = convex hull bc`)
-    ASSUME_TAC THENL
-     [MATCH_MP_TAC CONVEX_HULLS_EQ THEN
-      ASM_SIMP_TAC[HULL_INC; IN_INSERT; INSERT_SUBSET; EMPTY_SUBSET] THEN
-      SUBGOAL_THEN(subst [a,`x:real^2`] `x IN convex hull {a:real^2,b,c}`)
-      MP_TAC THENL
-       [SIMP_TAC[HULL_INC; IN_INSERT]; ASM SET_TAC[]];
-      ALL_TAC] THEN
-    MP_TAC(ISPECL [`{a:real^2,b,c}`; a]
-      EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT) THEN
-    ASM_REWRITE_TAC[IN_INSERT] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP EXTREME_POINT_OF_CONVEX_HULL) THEN
-    ASM_REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] in
-  REPEAT GEN_TAC THEN
-  WF_INDUCT_TAC `CARD {x:real^2 | x IN convex hull {a,b,c} /\
-                                  integral_vector x}` THEN
-  ASM_CASES_TAC `collinear{a:real^2,b,c}` THENL
-   [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [COLLINEAR_BETWEEN_CASES]) THEN
-    REWRITE_TAC[BETWEEN_IN_SEGMENT] THEN REPEAT STRIP_TAC THENL
-     [MP_TAC(ISPECL [`b:real^2`; `c:real^2`; `a:real^2`] PICK_TRIANGLE_FLAT);
-      MP_TAC(ISPECL [`a:real^2`; `c:real^2`; `b:real^2`] PICK_TRIANGLE_FLAT);
-      MP_TAC(ISPECL [`a:real^2`; `b:real^2`; `c:real^2`]
-       PICK_TRIANGLE_FLAT)] THEN
-    (ANTS_TAC THENL [ASM_MESON_TAC[SEGMENT_SYM]; ALL_TAC] THEN
-     REWRITE_TAC[SET_RULE `{x | x IN s /\ P x} = s INTER P`] THEN
-     REWRITE_TAC[INSERT_AC; REAL_ADD_AC]);
-    ALL_TAC] THEN
-  UNDISCH_TAC `~collinear{a:real^2,b,c}` THEN
-  MAP_EVERY
-   (fun t -> ASM_CASES_TAC t THENL
-     [ASM_REWRITE_TAC[INSERT_AC; COLLINEAR_2]; ALL_TAC])
-   [`a:real^2 = b`; `a:real^2 = c`; `b:real^2 = c`] THEN
-  DISCH_TAC THEN STRIP_TAC THEN
-  ASM_CASES_TAC
-   `{x:real^2 | x IN convex hull {a, b, c} /\ integral_vector x} =
-    {a,b,c}`
-  THENL
-   [ASM_SIMP_TAC[PICK_ELEMENTARY_TRIANGLE] THEN
-    SUBGOAL_THEN
-     `{x | x IN convex hull {b,c} /\ integral_vector x} = {b,c} /\
-      {x | x IN convex hull {a,c} /\ integral_vector x} = {a,c} /\
-      {x | x IN convex hull {a,b} /\ integral_vector x} = {a:real^2,b}`
-    (REPEAT_TCL CONJUNCTS_THEN SUBST1_TAC) THENL
-     [REPEAT CONJ_TAC THEN
-      (FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-        `{x | x IN cs /\ P x} = s
-         ==> t SUBSET s /\ t SUBSET ct /\ ct SUBSET cs /\
-                (s DIFF t) INTER ct = {}
-             ==> {x | x IN ct /\ P x} = t`)) THEN
-       REPEAT CONJ_TAC THENL
-        [SET_TAC[];
-         MATCH_ACCEPT_TAC HULL_SUBSET;
-         MATCH_MP_TAC HULL_MONO THEN SET_TAC[];
-         ASM_REWRITE_TAC[INSERT_DIFF; IN_INSERT; NOT_IN_EMPTY; EMPTY_DIFF] THEN
-         MATCH_MP_TAC(SET_RULE `~(x IN s) ==> {x} INTER s = {}`) THEN
-         REWRITE_TAC[GSYM SEGMENT_CONVEX_HULL; GSYM BETWEEN_IN_SEGMENT] THEN
-         DISCH_THEN(MP_TAC o MATCH_MP BETWEEN_IMP_COLLINEAR) THEN
-         UNDISCH_TAC `~collinear{a:real^2,b,c}` THEN REWRITE_TAC[INSERT_AC]]);
-       SIMP_TAC[CARD_CLAUSES; FINITE_INSERT; FINITE_EMPTY] THEN
-       ASM_REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN
-       CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV];
-     ALL_TAC] THEN
-  SUBGOAL_THEN
-   `?d:real^2. d IN convex hull {a, b, c} /\ integral_vector d /\
-               ~(d = a) /\ ~(d = b) /\ ~(d = c)`
-  STRIP_ASSUME_TAC THENL
-   [FIRST_X_ASSUM(MP_TAC o MATCH_MP (SET_RULE
-     `~(s = t) ==> t SUBSET s ==> ?d. d IN s /\ ~(d IN t)`)) THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_INSERT; IN_ELIM_THM] THEN
-    ASM_SIMP_TAC[IN_INSERT; NOT_IN_EMPTY; DE_MORGAN_THM; GSYM CONJ_ASSOC] THEN
-    DISCH_THEN MATCH_MP_TAC THEN SIMP_TAC[HULL_INC; IN_INSERT];
-    ALL_TAC] THEN
-  FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV
-   [COLLINEAR_3_EQ_AFFINE_DEPENDENT]) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-  MP_TAC(ISPECL
-   [`measure:(real^2->bool)->real`;
-    `a:real^2`; `b:real^2`; `c:real^2`; `d:real^2`]
-   TRIANGLE_ADDITIVE_DECOMPOSITION) THEN
-  SIMP_TAC[MEASURE_UNION; MEASURABLE_COMPACT] THEN
-  ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-  REWRITE_TAC[MEASURE_CONVEX_HULL_2_TRIVIAL; REAL_ADD_RID; REAL_SUB_RZERO] THEN
-  MP_TAC(ISPECL
-   [`\s. &(CARD {x:real^2 | x IN s /\ integral_vector x})`;
-    `a:real^2`; `b:real^2`; `c:real^2`; `d:real^2`]
-   TRIANGLE_ADDITIVE_DECOMPOSITION) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [REWRITE_TAC[SET_RULE `{x | x IN (s UNION t) /\ P x} =
-                          {x | x IN s /\ P x} UNION {x | x IN t /\ P x}`;
-                SET_RULE `{x | x IN (s INTER t) /\ P x} =
-                          {x | x IN s /\ P x} INTER {x | x IN t /\ P x}`] THEN
-    REPEAT STRIP_TAC THEN
-    REWRITE_TAC[REAL_ARITH `x:real = y + z - w <=> x + w = y + z`] THEN
-    REWRITE_TAC[REAL_OF_NUM_ADD; REAL_OF_NUM_EQ] THEN
-    MATCH_MP_TAC(ARITH_RULE
-     `x:num = (y + z) - w /\ w <= z ==> x + w = y + z`) THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC CARD_UNION_GEN;
-      MATCH_MP_TAC CARD_SUBSET THEN REWRITE_TAC[INTER_SUBSET]] THEN
-    ASM_SIMP_TAC[FINITE_BOUNDED_INTEGER_POINTS; COMPACT_IMP_BOUNDED];
-    DISCH_THEN SUBST1_TAC] THEN
-  FIRST_X_ASSUM(fun th ->
-   MP_TAC(ISPECL [`a:real^2`; `b:real^2`; `d:real^2`] th) THEN
-   MP_TAC(ISPECL [`a:real^2`; `c:real^2`; `d:real^2`] th) THEN
-   MP_TAC(ISPECL [`b:real^2`; `c:real^2`; `d:real^2`] th)) THEN
-  ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL [tac `a:real^2` `{b:real^2,c,d}`; DISCH_THEN SUBST1_TAC] THEN
-  ANTS_TAC THENL [tac `b:real^2` `{a:real^2,c,d}`; DISCH_THEN SUBST1_TAC] THEN
-  ANTS_TAC THENL [tac `c:real^2` `{a:real^2,b,d}`; DISCH_THEN SUBST1_TAC] THEN
-  SUBGOAL_THEN `{x:real^2 | x IN convex hull {d} /\ integral_vector x} = {d}`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[CONVEX_HULL_SING] THEN ASM SET_TAC[]; ALL_TAC] THEN
-  SIMP_TAC[CARD_CLAUSES; FINITE_RULES; NOT_IN_EMPTY] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[SET_RULE `{x | x IN s /\ P x} = s INTER P`] THEN
-  REWRITE_TAC[INSERT_AC] THEN REAL_ARITH_TAC);;
+  ("@binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0", {miz|!(a:real^2) b c. (integral_vector a /\ integral_vector b /\ integral_vector c
+==> measure (convex hull {a, b, c}) =
+    &(CARD {x | x IN convex hull {a, b, c} /\ integral_vector x}) -
+    (&(CARD {x | x IN convex hull {b, c} /\ integral_vector x}) +
+     &(CARD {x | x IN convex hull {a, c} /\ integral_vector x}) +
+     &(CARD {x | x IN convex hull {a, b} /\ integral_vector x})) /
+    &2 +
+    &1 / &2) by exec_tactic "let tac a bc =\n  then_\n    (then_\n       (then_\n          (then_\n             (thenl_\n                (then_\n                   (thenl_\n                      (then_\n                         (then_\n                            (then_ (MATCH_MP_TAC CARD_PSUBSET)\n                               (REWRITE_TAC [FINITE_TRIANGLE_INTEGER_POINTS]))\n                            (REWRITE_TAC [PSUBSET])) CONJ_TAC)\n                      [then_\n                         (then_\n                            (then_\n                               (MATCH_MP_TAC\n                                  (SET_RULE\n                                     `s SUBSET t ==> {x | x IN s /\\ P x} SUBSET {x | x IN t /\\ P x}`))\n                               (MATCH_MP_TAC HULL_MINIMAL))\n                            (REWRITE_TAC [CONVEX_CONVEX_HULL]))\n                         (ASM_SIMP_TAC\n                            [INSERT_SUBSET;\n                            EMPTY_SUBSET;\n                            IN_INSERT;\n                            HULL_INC]);\n                      DISCH_TAC])\n                   (SUBGOAL_THEN\n                      (subst [(bc, `bc:real^2->bool`)]\n                         `convex hull {a:real^2,b,c} = convex hull bc`)\n                      ASSUME_TAC))\n                [thenl_\n                   (then_\n                      (then_ (MATCH_MP_TAC CONVEX_HULLS_EQ)\n                         (ASM_SIMP_TAC\n                            [HULL_INC;\n                            IN_INSERT;\n                            INSERT_SUBSET;\n                            EMPTY_SUBSET]))\n                      (SUBGOAL_THEN\n                         (subst [(a, `x:real^2`)]\n                            `x IN convex hull {a:real^2,b,c}`)\n                         MP_TAC))\n                   [SIMP_TAC [HULL_INC; IN_INSERT]; ASM SET_TAC []];\n                ALL_TAC])\n             (MP_TAC\n                (ISPECL [`{a:real^2,b,c}`; a]\n                   EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT)))\n          (ASM_REWRITE_TAC [IN_INSERT]))\n       (DISCH_THEN ((o) MP_TAC (MATCH_MP EXTREME_POINT_OF_CONVEX_HULL))))\n    (ASM_REWRITE_TAC [IN_INSERT; NOT_IN_EMPTY]) in\nthen_\n  (then_\n     (then_\n        (then_\n           (then_\n              (thenl_\n                 (then_\n                    (thenl_\n                       (then_\n                          (thenl_\n                             (then_\n                                (thenl_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (thenl_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (REPEAT\n                                                                    GEN_TAC)\n                                                                    (WF_INDUCT_TAC\n                                                                    `CARD {x:real^2 | x IN convex hull {a,b,c} /\\\n                                  integral_vector x}`))\n                                                                    (ASM_CASES_TAC\n                                                                    `collinear{a:real^2,b,c}`))\n                                                                    [\n                                                                    then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (GEN_REWRITE_RULE\n                                                                    I\n                                                                    [COLLINEAR_BETWEEN_CASES])))\n                                                                    (REWRITE_TAC\n                                                                    [BETWEEN_IN_SEGMENT]))\n                                                                    (REPEAT\n                                                                    STRIP_TAC))\n                                                                    [\n                                                                    MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `b:real^2`;\n                                                                    `c:real^2`;\n                                                                    `a:real^2`]\n                                                                    PICK_TRIANGLE_FLAT);\n                                                                    MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `a:real^2`;\n                                                                    `c:real^2`;\n                                                                    `b:real^2`]\n                                                                    PICK_TRIANGLE_FLAT);\n                                                                    MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `a:real^2`;\n                                                                    `b:real^2`;\n                                                                    `c:real^2`]\n                                                                    PICK_TRIANGLE_FLAT)])\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    ANTS_TAC\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [SEGMENT_SYM];\n                                                                    ALL_TAC])\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    SET_RULE\n                                                                    `{x | x IN s /\\ P x} = s INTER P`]))\n                                                                    (REWRITE_TAC\n                                                                    [INSERT_AC;\n                                                                    REAL_ADD_AC]));\n                                                                    ALL_TAC])\n                                                                    (UNDISCH_TAC\n                                                                    `~collinear{a:real^2,b,c}`))\n                                                                    (MAP_EVERY\n                                                                    (fun t ->\n                                                                    thenl_\n                                                                    (ASM_CASES_TAC\n                                                                    t)\n                                                                    [\n                                                                    ASM_REWRITE_TAC\n                                                                    [INSERT_AC;\n                                                                    COLLINEAR_2];\n                                                                    ALL_TAC])\n                                                                    [\n                                                                    `a:real^2 = b`;\n                                                                    `a:real^2 = c`;\n                                                                    `b:real^2 = c`]))\n                                                                    DISCH_TAC)\n                                                                    STRIP_TAC)\n                                                                    (ASM_CASES_TAC\n                                                                    `{x:real^2 | x IN convex hull {a, b, c} /\\ integral_vector x} =\n    {a,b,c}`))\n                                                                    [\n                                                                    thenl_\n                                                                    (then_\n                                                                    (ASM_SIMP_TAC\n                                                                    [PICK_ELEMENTARY_TRIANGLE])\n                                                                    (SUBGOAL_THEN\n                                                                    `{x | x IN convex hull {b,c} /\\ integral_vector x} = {b,c} /\\\n      {x | x IN convex hull {a,c} /\\ integral_vector x} = {a,c} /\\\n      {x | x IN convex hull {a,b} /\\ integral_vector x} = {a:real^2,b}`\n                                                                    (REPEAT_TCL\n                                                                    CONJUNCTS_THEN\n                                                                    SUBST1_TAC)))\n                                                                    [\n                                                                    then_\n                                                                    (REPEAT\n                                                                    CONJ_TAC)\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MATCH_MP_TAC\n                                                                    (MATCH_MP\n                                                                    (SET_RULE\n                                                                    `{x | x IN cs /\\ P x} = s\n         ==> t SUBSET s /\\ t SUBSET ct /\\ ct SUBSET cs /\\\n                (s DIFF t) INTER ct = {}\n             ==> {x | x IN ct /\\ P x} = t`))))\n                                                                    (REPEAT\n                                                                    CONJ_TAC))\n                                                                    [\n                                                                    SET_TAC\n                                                                    [];\n                                                                    MATCH_ACCEPT_TAC\n                                                                    HULL_SUBSET;\n                                                                    then_\n                                                                    (MATCH_MP_TAC\n                                                                    HULL_MONO)\n                                                                    (SET_TAC\n                                                                    []);\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (ASM_REWRITE_TAC\n                                                                    [INSERT_DIFF;\n                                                                    IN_INSERT;\n                                                                    NOT_IN_EMPTY;\n                                                                    EMPTY_DIFF])\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    `~(x IN s) ==> {x} INTER s = {}`)))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    SEGMENT_CONVEX_HULL;\n                                                                    GSYM\n                                                                    BETWEEN_IN_SEGMENT]))\n                                                                    (DISCH_THEN\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (MATCH_MP\n                                                                    BETWEEN_IMP_COLLINEAR))))\n                                                                    (UNDISCH_TAC\n                                                                    `~collinear{a:real^2,b,c}`))\n                                                                    (REWRITE_TAC\n                                                                    [INSERT_AC])]);\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (SIMP_TAC\n                                                                    [CARD_CLAUSES;\n                                                                    FINITE_INSERT;\n                                                                    FINITE_EMPTY])\n                                                                    (ASM_REWRITE_TAC\n                                                                    [IN_INSERT;\n                                                                    NOT_IN_EMPTY]))\n                                                                    (CONV_TAC\n                                                                    NUM_REDUCE_CONV))\n                                                                    (CONV_TAC\n                                                                    REAL_RAT_REDUCE_CONV)];\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    `?d:real^2. d IN convex hull {a, b, c} /\\ integral_vector d /\\\n               ~(d = a) /\\ ~(d = b) /\\ ~(d = c)`\n                                                                    STRIP_ASSUME_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (MATCH_MP\n                                                                    (SET_RULE\n                                                                    `~(s = t) ==> t SUBSET s ==> ?d. d IN s /\\ ~(d IN t)`))))\n                                                                    (REWRITE_TAC\n                                                                    [SUBSET;\n                                                                    FORALL_IN_INSERT;\n                                                                    IN_ELIM_THM]))\n                                                                    (ASM_SIMP_TAC\n                                                                    [IN_INSERT;\n                                                                    NOT_IN_EMPTY;\n                                                                    DE_MORGAN_THM;\n                                                                    GSYM\n                                                                    CONJ_ASSOC]))\n                                                                    (DISCH_THEN\n                                                                    MATCH_MP_TAC))\n                                                                    (SIMP_TAC\n                                                                    [HULL_INC;\n                                                                    IN_INSERT]);\n                                                                    ALL_TAC])\n                                                                    (FIRST_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (GEN_REWRITE_RULE\n                                                                    RAND_CONV\n                                                                    [COLLINEAR_3_EQ_AFFINE_DEPENDENT]))))\n                                                                    (ASM_REWRITE_TAC\n                                                                    []))\n                                                                    DISCH_TAC)\n                                                                    (MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `measure:(real^2->bool)->real`;\n                                                                    `a:real^2`;\n                                                                    `b:real^2`;\n                                                                    `c:real^2`;\n                                                                    `d:real^2`]\n                                                                    TRIANGLE_ADDITIVE_DECOMPOSITION)))\n                                                                    (\n                                                                    SIMP_TAC\n                                                                    [MEASURE_UNION;\n                                                                    MEASURABLE_COMPACT]))\n                                                                 (ASM_REWRITE_TAC\n                                                                    []))\n                                                              (DISCH_THEN\n                                                                 SUBST1_TAC))\n                                                           (REWRITE_TAC\n                                                              [MEASURE_CONVEX_HULL_2_TRIVIAL;\n                                                              REAL_ADD_RID;\n                                                              REAL_SUB_RZERO]))\n                                                        (MP_TAC\n                                                           (ISPECL\n                                                              [`\\s. &(CARD {x:real^2 | x IN s /\\ integral_vector x})`;\n                                                              `a:real^2`;\n                                                              `b:real^2`;\n                                                              `c:real^2`;\n                                                              `d:real^2`]\n                                                              TRIANGLE_ADDITIVE_DECOMPOSITION)))\n                                                     (ASM_REWRITE_TAC []))\n                                                  ANTS_TAC)\n                                               [then_\n                                                  (thenl_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    REWRITE_TAC\n                                                                    [\n                                                                    SET_RULE\n                                                                    `{x | x IN (s UNION t) /\\ P x} =\n                          {x | x IN s /\\ P x} UNION {x | x IN t /\\ P x}`;\n                                                                    SET_RULE\n                                                                    `{x | x IN (s INTER t) /\\ P x} =\n                          {x | x IN s /\\ P x} INTER {x | x IN t /\\ P x}`])\n                                                                    (\n                                                                    REPEAT\n                                                                    STRIP_TAC))\n                                                                 (REWRITE_TAC\n                                                                    [\n                                                                    REAL_ARITH\n                                                                    `x:real = y + z - w <=> x + w = y + z`]))\n                                                              (REWRITE_TAC\n                                                                 [REAL_OF_NUM_ADD;\n                                                                 REAL_OF_NUM_EQ]))\n                                                           (MATCH_MP_TAC\n                                                              (ARITH_RULE\n                                                                 `x:num = (y + z) - w /\\ w <= z ==> x + w = y + z`)))\n                                                        CONJ_TAC)\n                                                     [MATCH_MP_TAC\n                                                        CARD_UNION_GEN;\n                                                     then_\n                                                       (MATCH_MP_TAC\n                                                          CARD_SUBSET)\n                                                       (REWRITE_TAC\n                                                          [INTER_SUBSET])])\n                                                  (ASM_SIMP_TAC\n                                                     [FINITE_BOUNDED_INTEGER_POINTS;\n                                                     COMPACT_IMP_BOUNDED]);\n                                               DISCH_THEN SUBST1_TAC])\n                                            (FIRST_X_ASSUM\n                                               (fun th ->\n                                                  then_\n                                                    (then_\n                                                       (MP_TAC\n                                                          (ISPECL\n                                                             [`a:real^2`;\n                                                             `b:real^2`;\n                                                             `d:real^2`] th))\n                                                       (MP_TAC\n                                                          (ISPECL\n                                                             [`a:real^2`;\n                                                             `c:real^2`;\n                                                             `d:real^2`] th)))\n                                                    (MP_TAC\n                                                       (ISPECL\n                                                          [`b:real^2`;\n                                                          `c:real^2`;\n                                                          `d:real^2`] th)))))\n                                         (ASM_REWRITE_TAC [])) ANTS_TAC)\n                                   [tac `a:real^2`\n                                      `{b:real^2,c,d}`;\n                                   DISCH_THEN SUBST1_TAC]) ANTS_TAC)\n                             [tac `b:real^2`\n                                `{a:real^2,c,d}`;\n                             DISCH_THEN SUBST1_TAC]) ANTS_TAC)\n                       [tac `c:real^2`\n                          `{a:real^2,b,d}`;\n                       DISCH_THEN SUBST1_TAC])\n                    (SUBGOAL_THEN\n                       `{x:real^2 | x IN convex hull {d} /\\ integral_vector x} = {d}`\n                       SUBST1_TAC))\n                 [then_ (REWRITE_TAC [CONVEX_HULL_SING]) (ASM SET_TAC []);\n                 ALL_TAC])\n              (SIMP_TAC [CARD_CLAUSES; FINITE_RULES; NOT_IN_EMPTY]))\n           (CONV_TAC NUM_REDUCE_CONV))\n        (REWRITE_TAC\n           [SET_RULE `{x | x IN s /\\ P x} = s INTER P`]))\n     (REWRITE_TAC [INSERT_AC])) REAL_ARITH_TAC";
+|miz}));;
 
 let PICK_TRIANGLE = Miz3_inline.prove
  (`!a b c:real^2.
@@ -15555,7 +15438,7 @@ let POLYGON_CHOP_IN_TWO = prove
 (* Hence the final Pick theorem by induction on number of polygon segments.  *)
 (* ------------------------------------------------------------------------- *)
 
-let PICK = prove
+let PICK = Miz3_inline.prove
  (`!p:(real^2)list.
         (!x. MEM x p ==> integral_vector x) /\
         simple_path (polygonal_path p) /\
@@ -15565,153 +15448,669 @@ let PICK = prove
                             integral_vector x}) +
                 &(CARD {x | x IN path_image(polygonal_path p) /\
                             integral_vector x}) / &2 - &1`,
-  GEN_TAC THEN WF_INDUCT_TAC `LENGTH(p:(real^2)list)` THEN DISJ_CASES_TAC
-  (ARITH_RULE `LENGTH(p:(real^2)list) <= 4 \/ 5 <= LENGTH p`) THENL
-   [UNDISCH_TAC `LENGTH(p:(real^2)list) <= 4` THEN
-    POP_ASSUM(K ALL_TAC) THEN SPEC_TAC(`p:(real^2)list`,`p:(real^2)list`) THEN
-    MATCH_MP_TAC list_INDUCT THEN
-    REWRITE_TAC[polygonal_path; SIMPLE_PATH_LINEPATH_EQ] THEN
-    X_GEN_TAC `a:real^2` THEN MATCH_MP_TAC list_INDUCT THEN
-    REWRITE_TAC[polygonal_path; SIMPLE_PATH_LINEPATH_EQ] THEN
-    X_GEN_TAC `b:real^2` THEN MATCH_MP_TAC list_INDUCT THEN CONJ_TAC THENL
-     [REWRITE_TAC[polygonal_path; SIMPLE_PATH_LINEPATH_EQ;
-                  PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-      MESON_TAC[];
-      ALL_TAC] THEN
-    X_GEN_TAC `c:real^2` THEN MATCH_MP_TAC list_INDUCT THEN CONJ_TAC THENL
-     [REPLICATE_TAC 4 (DISCH_THEN(K ALL_TAC)) THEN
-      REWRITE_TAC[polygonal_path] THEN
-      REWRITE_TAC[PATHSTART_JOIN; PATHFINISH_JOIN; PATHSTART_LINEPATH;
-                  PATHFINISH_LINEPATH] THEN
-      ASM_CASES_TAC `c:real^2 = a` THEN ASM_REWRITE_TAC[] THEN
-      ASM_SIMP_TAC[SIMPLE_PATH_JOIN_LOOP_EQ; PATHSTART_LINEPATH;
-                   PATHFINISH_LINEPATH] THEN
-      REWRITE_TAC[ARC_LINEPATH_EQ] THEN
-      REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-      REWRITE_TAC[PATH_IMAGE_LINEPATH] THEN
-      SUBST1_TAC(ISPECL [`b:real^2`; `a:real^2`] (CONJUNCT1 SEGMENT_SYM)) THEN
-      REWRITE_TAC[INTER_IDEMPOT] THEN DISCH_THEN(MP_TAC o MATCH_MP
-       (REWRITE_RULE[IMP_CONJ_ALT] FINITE_SUBSET)) THEN
-      ASM_REWRITE_TAC[FINITE_SEGMENT; FINITE_INSERT; FINITE_EMPTY];
-      ALL_TAC] THEN
-    X_GEN_TAC `d:real^2` THEN MATCH_MP_TAC list_INDUCT THEN CONJ_TAC THENL
-     [REPLICATE_TAC 5 (DISCH_THEN(K ALL_TAC));
-      REWRITE_TAC[LENGTH; ARITH_RULE `~(SUC(SUC(SUC(SUC(SUC n)))) <= 4)`]] THEN
-    REWRITE_TAC[polygonal_path; PATHSTART_JOIN; PATHFINISH_JOIN] THEN
-    REWRITE_TAC[GSYM IN_SET_OF_LIST; set_of_list] THEN
-    REWRITE_TAC[FORALL_IN_INSERT; NOT_IN_EMPTY] THEN
-    REWRITE_TAC[PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-    ASM_CASES_TAC `d:real^2 = a` THEN ASM_REWRITE_TAC[] THEN
-    FIRST_X_ASSUM SUBST1_TAC THEN
-    DISCH_THEN(CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC) THEN
-    SIMP_TAC[SIMPLE_PATH_JOIN_LOOP_EQ; PATH_IMAGE_JOIN; PATHSTART_LINEPATH;
-      ARC_JOIN_EQ; PATHSTART_JOIN; PATHFINISH_JOIN; PATHFINISH_LINEPATH] THEN
-    REWRITE_TAC[PATH_IMAGE_LINEPATH] THEN REWRITE_TAC[INSIDE_OF_TRIANGLE] THEN
-    REWRITE_TAC[GSYM FRONTIER_OF_TRIANGLE] THEN
-    SIMP_TAC[MEASURE_INTERIOR; NEGLIGIBLE_CONVEX_FRONTIER;
-             CONVEX_CONVEX_HULL; FINITE_IMP_BOUNDED_CONVEX_HULL;
-             FINITE_INSERT; FINITE_EMPTY] THEN
-    ASM_SIMP_TAC[PICK_TRIANGLE] THEN
-    COND_CASES_TAC THEN ASM_REWRITE_TAC[ARC_LINEPATH_EQ] THEN
-    MATCH_MP_TAC(TAUT `~p ==> p ==> q`) THEN REWRITE_TAC[UNION_OVER_INTER] THEN
-    REWRITE_TAC[UNION_SUBSET] THEN STRIP_TAC THEN
-    SUBGOAL_THEN
-     `segment[b:real^2,c] INTER segment [c,a] = segment[b,c] \/
+  ("@binding:100/pick.ml:3079:4:PICK:0", {miz|!(p:(real^2)list). ((forall x. MEM x p ==> integral_vector x) /\
+simple_path (polygonal_path p) /\
+pathfinish (polygonal_path p) = pathstart (polygonal_path p)
+==> measure (inside (path_image (polygonal_path p))) =
+    &(CARD
+     {x | x IN inside (path_image (polygonal_path p)) /\
+          integral_vector x}) +
+    &(CARD
+     {x | x IN path_image (polygonal_path p) /\ integral_vector x}) /
+    &2 -
+    &1) by then_
+  (then_
+     (then_
+        (then_
+           (thenl_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (thenl_
+                                   (then_
+                                      (thenl_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (thenl_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    GEN_TAC
+                                                                    (WF_INDUCT_TAC
+                                                                    `LENGTH(p:(real^2)list)`))
+                                                                    (DISJ_CASES_TAC
+                                                                    (ARITH_RULE
+                                                                    `LENGTH(p:(real^2)list) <= 4 \/ 5 <= LENGTH p`)))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (UNDISCH_TAC
+                                                                    `LENGTH(p:(real^2)list) <= 4`)
+                                                                    (POP_ASSUM
+                                                                    (K
+                                                                    ALL_TAC)))
+                                                                    (SPEC_TAC
+                                                                    (`p:(real^2)list`,
+                                                                    `p:(real^2)list`)))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    SIMPLE_PATH_LINEPATH_EQ]))
+                                                                    (X_GEN_TAC
+                                                                    `a:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    SIMPLE_PATH_LINEPATH_EQ]))
+                                                                    (X_GEN_TAC
+                                                                    `b:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    SIMPLE_PATH_LINEPATH_EQ;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH])
+                                                                    (MESON_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                    (X_GEN_TAC
+                                                                    `c:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPLICATE_TAC
+                                                                    4
+                                                                    (DISCH_THEN
+                                                                    (K
+                                                                    ALL_TAC)))
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path]))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (ASM_CASES_TAC
+                                                                    `c:real^2 = a`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (ASM_SIMP_TAC
+                                                                    [SIMPLE_PATH_JOIN_LOOP_EQ;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (REWRITE_TAC
+                                                                    [ARC_LINEPATH_EQ]))
+                                                                    (REPEAT
+                                                                    (DISCH_THEN
+                                                                    (CONJUNCTS_THEN2
+                                                                    ASSUME_TAC
+                                                                    MP_TAC))))
+                                                                    (REWRITE_TAC
+                                                                    [PATH_IMAGE_LINEPATH]))
+                                                                    (SUBST1_TAC
+                                                                    (ISPECL
+                                                                    [
+                                                                    `b:real^2`;
+                                                                    `a:real^2`]
+                                                                    (CONJUNCT1
+                                                                    SEGMENT_SYM))))
+                                                                    (REWRITE_TAC
+                                                                    [INTER_IDEMPOT]))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    (REWRITE_RULE
+                                                                    [IMP_CONJ_ALT]
+                                                                    FINITE_SUBSET)))))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [FINITE_SEGMENT;
+                                                                    FINITE_INSERT;
+                                                                    FINITE_EMPTY]);
+                                                                    ALL_TAC])
+                                                                    (X_GEN_TAC
+                                                                    `d:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    REPLICATE_TAC
+                                                                    5
+                                                                    (DISCH_THEN
+                                                                    (K
+                                                                    ALL_TAC));
+                                                                    REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH_RULE
+                                                                    `~(SUC(SUC(SUC(SUC(SUC n)))) <= 4)`]])
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    IN_SET_OF_LIST;
+                                                                    set_of_list]))
+                                                                    (REWRITE_TAC
+                                                                    [FORALL_IN_INSERT;
+                                                                    NOT_IN_EMPTY]))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (ASM_CASES_TAC
+                                                                    `d:real^2 = a`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (FIRST_X_ASSUM
+                                                                    SUBST1_TAC))
+                                                                    (DISCH_THEN
+                                                                    (CONJUNCTS_THEN2
+                                                                    STRIP_ASSUME_TAC
+                                                                    MP_TAC)))
+                                                                    (SIMP_TAC
+                                                                    [SIMPLE_PATH_JOIN_LOOP_EQ;
+                                                                    PATH_IMAGE_JOIN;
+                                                                    PATHSTART_LINEPATH;
+                                                                    ARC_JOIN_EQ;
+                                                                    PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (REWRITE_TAC
+                                                                    [PATH_IMAGE_LINEPATH]))
+                                                                    (REWRITE_TAC
+                                                                    [INSIDE_OF_TRIANGLE]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    FRONTIER_OF_TRIANGLE]))
+                                                                    (SIMP_TAC
+                                                                    [MEASURE_INTERIOR;
+                                                                    NEGLIGIBLE_CONVEX_FRONTIER;
+                                                                    CONVEX_CONVEX_HULL;
+                                                                    FINITE_IMP_BOUNDED_CONVEX_HULL;
+                                                                    FINITE_INSERT;
+                                                                    FINITE_EMPTY]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PICK_TRIANGLE]))
+                                                                    COND_CASES_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [ARC_LINEPATH_EQ]))
+                                                                    (MATCH_MP_TAC
+                                                                    (TAUT
+                                                                    `~p ==> p ==> q`)))
+                                                                    (REWRITE_TAC
+                                                                    [UNION_OVER_INTER]))
+                                                                    (REWRITE_TAC
+                                                                    [UNION_SUBSET]))
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `segment[b:real^2,c] INTER segment [c,a] = segment[b,c] \/
       segment[b,c] INTER segment [c,a] = segment[c,a] \/
       segment[a,b] INTER segment [b,c] = segment[b,c]`
-    (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THENL
-     [REWRITE_TAC[SET_RULE `s INTER t = s <=> s SUBSET t`;
-                  SET_RULE `s INTER t = t <=> t SUBSET s`] THEN
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [COLLINEAR_BETWEEN_CASES]) THEN
-      REWRITE_TAC[SUBSET_SEGMENT; BETWEEN_IN_SEGMENT; ENDS_IN_SEGMENT] THEN
-      REWRITE_TAC[SEGMENT_SYM; DISJ_ACI];
-      UNDISCH_TAC `segment [b,c] SUBSET {c:real^2}`;
-      UNDISCH_TAC `segment [c,a] SUBSET {c:real^2}`;
-      UNDISCH_TAC `segment [b,c] SUBSET {a:real^2, b}`] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ_ALT] FINITE_SUBSET)) THEN
-    ASM_REWRITE_TAC[FINITE_SEGMENT; FINITE_INSERT; FINITE_EMPTY];
-    STRIP_TAC] THEN
-  MP_TAC(ISPEC `p:(real^2)list` POLYGON_CHOP_IN_TWO) THEN
-  ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  MAP_EVERY X_GEN_TAC [`a:real^2`;`b:real^2`] THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `?p':(real^2)list.
+                                                                    (REPEAT_TCL
+                                                                    DISJ_CASES_THEN
+                                                                    SUBST_ALL_TAC)))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    SET_RULE
+                                                                    `s INTER t = s <=> s SUBSET t`;
+                                                                    SET_RULE
+                                                                    `s INTER t = t <=> t SUBSET s`])
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (GEN_REWRITE_RULE
+                                                                    I
+                                                                    [COLLINEAR_BETWEEN_CASES]))))
+                                                                    (REWRITE_TAC
+                                                                    [SUBSET_SEGMENT;
+                                                                    BETWEEN_IN_SEGMENT;
+                                                                    ENDS_IN_SEGMENT]))
+                                                                    (REWRITE_TAC
+                                                                    [SEGMENT_SYM;
+                                                                    DISJ_ACI]);
+                                                                    UNDISCH_TAC
+                                                                    `segment [b,c] SUBSET {c:real^2}`;
+                                                                    UNDISCH_TAC
+                                                                    `segment [c,a] SUBSET {c:real^2}`;
+                                                                    UNDISCH_TAC
+                                                                    `segment [b,c] SUBSET {a:real^2, b}`])
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    (REWRITE_RULE
+                                                                    [IMP_CONJ_ALT]
+                                                                    FINITE_SUBSET)))))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [FINITE_SEGMENT;
+                                                                    FINITE_INSERT;
+                                                                    FINITE_EMPTY]);
+                                                                    STRIP_TAC])
+                                                                    (MP_TAC
+                                                                    (ISPEC
+                                                                    `p:(real^2)list`
+                                                                    POLYGON_CHOP_IN_TWO)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LEFT_IMP_EXISTS_THM]))
+                                                                    (MAP_EVERY
+                                                                    X_GEN_TAC
+                                                                    [
+                                                                    `a:real^2`;
+                                                                    `b:real^2`]))
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `?p':(real^2)list.
         HD p' = a /\
         LENGTH p' = LENGTH p /\
         path_image(polygonal_path p') = path_image(polygonal_path p) /\
         set_of_list p' = set_of_list p /\
         simple_path(polygonal_path p') /\
         pathfinish(polygonal_path p') = pathstart(polygonal_path p')`
-  STRIP_ASSUME_TAC THENL
-   [MATCH_MP_TAC ROTATE_LIST_TO_FRONT_0 THEN
-    EXISTS_TAC `p:(real^2)list` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [ASM_SIMP_TAC[ARITH_RULE `5 <= p ==> 3 <= p`] THEN
-      REWRITE_TAC[PATHSTART_POLYGONAL_PATH; PATHFINISH_POLYGONAL_PATH] THEN
-      GEN_TAC THEN COND_CASES_TAC THEN ASM_SIMP_TAC[LENGTH] THEN
-      ASM_ARITH_TAC;
-      ALL_TAC] THEN
-    MAP_EVERY UNDISCH_TAC
-     [`pathfinish(polygonal_path(p:(real^2)list)) =
+                                                                    STRIP_ASSUME_TAC))
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    ROTATE_LIST_TO_FRONT_0)
+                                                                    (EXISTS_TAC
+                                                                    `p:(real^2)list`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    ARITH_RULE
+                                                                    `5 <= p ==> 3 <= p`])
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    PATHFINISH_POLYGONAL_PATH]))
+                                                                    GEN_TAC)
+                                                                    COND_CASES_TAC)
+                                                                    (ASM_SIMP_TAC
+                                                                    [LENGTH]))
+                                                                    ASM_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (MAP_EVERY
+                                                                    UNDISCH_TAC
+                                                                    [
+                                                                    `pathfinish(polygonal_path(p:(real^2)list)) =
        pathstart(polygonal_path p)`;
-      `5 <= LENGTH(p:(real^2)list)`] THEN
-    ASM_CASES_TAC `p:(real^2)list = []` THEN
-    ASM_REWRITE_TAC[LENGTH; ARITH] THEN
-    ASM_REWRITE_TAC[PATHSTART_POLYGONAL_PATH; PATHFINISH_POLYGONAL_PATH] THEN
-    DISCH_TAC THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-    X_GEN_TAC `l:(real^2)list` THEN
-    REWRITE_TAC[APPEND_EQ_NIL; NOT_CONS_NIL] THEN
-    ASM_CASES_TAC `l:(real^2)list = []` THENL
-     [ASM_MESON_TAC[LENGTH_EQ_NIL]; ALL_TAC] THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
-    ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `~(TL l:(real^2)list = [])` ASSUME_TAC THENL
-     [DISCH_THEN(MP_TAC o AP_TERM `LENGTH:(real^2)list->num`) THEN
-      ASM_SIMP_TAC[LENGTH; LENGTH_TL] THEN ASM_ARITH_TAC;
-      ALL_TAC] THEN
-    ASM_SIMP_TAC[LAST_APPEND; LENGTH_APPEND; LENGTH_TL; NOT_CONS_NIL] THEN
-    ASM_REWRITE_TAC[LAST; HD_APPEND; LENGTH] THEN REPEAT CONJ_TAC THENL
-     [ASM_ARITH_TAC;
-      MATCH_MP_TAC PATH_IMAGE_POLYGONAL_PATH_ROTATE THEN
-      ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC;
-      MAP_EVERY UNDISCH_TAC
-       [`HD(l:(real^2)list) = LAST l`; `5 <= LENGTH(p:(real^2)list)`;
-        `~(l:(real^2)list = [])`] THEN
-      ASM_REWRITE_TAC[] THEN
-      SPEC_TAC(`l:(real^2)list`,`l:(real^2)list`) THEN
-      LIST_INDUCT_TAC THEN REWRITE_TAC[HD; TL; APPEND] THEN
-      REWRITE_TAC[SET_OF_LIST_APPEND; set_of_list] THEN
-      REPEAT STRIP_TAC THEN MATCH_MP_TAC(SET_RULE
-       `a IN s /\ b IN s ==> s UNION {a} = b INSERT s`) THEN
-      ASM_REWRITE_TAC[LAST] THEN ONCE_ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[LAST] THEN UNDISCH_TAC `5 <= LENGTH(CONS (h:real^2) t)` THEN
-      COND_CASES_TAC THEN ASM_REWRITE_TAC[LENGTH; ARITH] THEN
-      REWRITE_TAC[IN_SET_OF_LIST; MEM_EXISTS_EL; LENGTH] THEN
-      DISCH_TAC THEN CONJ_TAC THENL
-       [EXISTS_TAC `0` THEN REWRITE_TAC[EL] THEN ASM_ARITH_TAC;
-        EXISTS_TAC `LENGTH(t:(real^2)list) - 1` THEN
-        ASM_SIMP_TAC[LAST_EL] THEN ASM_ARITH_TAC];
-      MP_TAC(ISPEC `l:(real^2)list` SIMPLE_PATH_POLYGONAL_PATH_ROTATE) THEN
-      ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_ARITH_TAC];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `!x:real^2. MEM x p <=> MEM x p'`
-   (fun th -> REWRITE_TAC[th] THEN
-              RULE_ASSUM_TAC(REWRITE_RULE[th]))
-  THENL [ASM_REWRITE_TAC[GSYM IN_SET_OF_LIST]; ALL_TAC] THEN
-  MAP_EVERY (C UNDISCH_THEN (SUBST_ALL_TAC o SYM))
-   [`set_of_list(p':(real^2)list) = set_of_list p`;
-    `path_image(polygonal_path(p':(real^2)list)) =
+                                                                    `5 <= LENGTH(p:(real^2)list)`]))
+                                                                    (ASM_CASES_TAC
+                                                                    `p:(real^2)list = []`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    PATHFINISH_POLYGONAL_PATH]))
+                                                                    DISCH_TAC)
+                                                                    DISCH_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (X_GEN_TAC
+                                                                    `l:(real^2)list`))
+                                                                    (REWRITE_TAC
+                                                                    [APPEND_EQ_NIL;
+                                                                    NOT_CONS_NIL]))
+                                                                    (ASM_CASES_TAC
+                                                                    `l:(real^2)list = []`))
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [LENGTH_EQ_NIL];
+                                                                    ALL_TAC])
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    STRIP_ASSUME_TAC
+                                                                    GSYM)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (SUBGOAL_THEN
+                                                                    `~(TL l:(real^2)list = [])`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (AP_TERM
+                                                                    `LENGTH:(real^2)list->num`)))
+                                                                    (ASM_SIMP_TAC
+                                                                    [LENGTH;
+                                                                    LENGTH_TL]))
+                                                                    ASM_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (ASM_SIMP_TAC
+                                                                    [LAST_APPEND;
+                                                                    LENGTH_APPEND;
+                                                                    LENGTH_TL;
+                                                                    NOT_CONS_NIL]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LAST;
+                                                                    HD_APPEND;
+                                                                    LENGTH]))
+                                                                    (REPEAT
+                                                                    CONJ_TAC))
+                                                                    [ASM_ARITH_TAC;
+                                                                    then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    PATH_IMAGE_POLYGONAL_PATH_ROTATE)
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    ASM_ARITH_TAC;
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MAP_EVERY
+                                                                    UNDISCH_TAC
+                                                                    [
+                                                                    `HD(l:(real^2)list) = LAST l`;
+                                                                    `5 <= LENGTH(p:(real^2)list)`;
+                                                                    `~(l:(real^2)list = [])`])
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (SPEC_TAC
+                                                                    (`l:(real^2)list`,
+                                                                    `l:(real^2)list`)))
+                                                                    LIST_INDUCT_TAC)
+                                                                    (REWRITE_TAC
+                                                                    [HD;
+                                                                    TL;
+                                                                    APPEND]))
+                                                                    (REWRITE_TAC
+                                                                    [SET_OF_LIST_APPEND;
+                                                                    set_of_list]))
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `a IN s /\ b IN s ==> s UNION {a} = b INSERT s`)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LAST]))
+                                                                    (ONCE_ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (REWRITE_TAC
+                                                                    [LAST]))
+                                                                    (UNDISCH_TAC
+                                                                    `5 <= LENGTH(CONS (h:real^2) t)`))
+                                                                    COND_CASES_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (REWRITE_TAC
+                                                                    [IN_SET_OF_LIST;
+                                                                    MEM_EXISTS_EL;
+                                                                    LENGTH]))
+                                                                    DISCH_TAC)
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (EXISTS_TAC
+                                                                    `0`)
+                                                                    (REWRITE_TAC
+                                                                    [EL]))
+                                                                    ASM_ARITH_TAC;
+                                                                    then_
+                                                                    (then_
+                                                                    (EXISTS_TAC
+                                                                    `LENGTH(t:(real^2)list) - 1`)
+                                                                    (ASM_SIMP_TAC
+                                                                    [LAST_EL]))
+                                                                    ASM_ARITH_TAC];
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MP_TAC
+                                                                    (ISPEC
+                                                                    `l:(real^2)list`
+                                                                    SIMPLE_PATH_POLYGONAL_PATH_ROTATE))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (DISCH_THEN
+                                                                    MATCH_MP_TAC))
+                                                                    ASM_ARITH_TAC];
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `!x:real^2. MEM x p <=> MEM x p'`
+                                                                    (fun th
+                                                                    ->
+                                                                    then_
+                                                                    (REWRITE_TAC
+                                                                    [th])
+                                                                    (RULE_ASSUM_TAC
+                                                                    (REWRITE_RULE
+                                                                    [th])))))
+                                                                    [
+                                                                    ASM_REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    IN_SET_OF_LIST];
+                                                                    ALL_TAC])
+                                                                    (MAP_EVERY
+                                                                    (C
+                                                                    UNDISCH_THEN
+                                                                    ((o)
+                                                                    SUBST_ALL_TAC
+                                                                    SYM))
+                                                                    [
+                                                                    `set_of_list(p':(real^2)list) = set_of_list p`;
+                                                                    `path_image(polygonal_path(p':(real^2)list)) =
      path_image (polygonal_path p)`;
-    `LENGTH(p':(real^2)list) = LENGTH(p:(real^2)list)`] THEN
-  MAP_EVERY (C UNDISCH_THEN (K ALL_TAC))
-   [`simple_path(polygonal_path(p:(real^2)list))`;
-    `pathfinish(polygonal_path(p:(real^2)list)) =
-     pathstart(polygonal_path p)`] THEN
-  POP_ASSUM_LIST(MP_TAC o end_itlist CONJ o rev) THEN
-  SPEC_TAC(`p':(real^2)list`,`p:(real^2)list`) THEN
-  GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `?q r. 2 <= LENGTH q /\ 2 <= LENGTH r /\
+                                                                    `LENGTH(p':(real^2)list) = LENGTH(p:(real^2)list)`]))
+                                                                    (MAP_EVERY
+                                                                    (C
+                                                                    UNDISCH_THEN
+                                                                    (K
+                                                                    ALL_TAC))
+                                                                    [
+                                                                    `simple_path(polygonal_path(p:(real^2)list))`;
+                                                                    `pathfinish(polygonal_path(p:(real^2)list)) =
+     pathstart(polygonal_path p)`]))
+                                                                    (POP_ASSUM_LIST
+                                                                    ((o)
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (end_itlist
+                                                                    CONJ))
+                                                                    rev)))
+                                                                    (SPEC_TAC
+                                                                    (`p':(real^2)list`,
+                                                                    `p:(real^2)list`)))
+                                                                    GEN_TAC)
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `?q r. 2 <= LENGTH q /\ 2 <= LENGTH r /\
           LENGTH q + LENGTH r = LENGTH p + 1 /\
           set_of_list q UNION set_of_list r = set_of_list p /\
           pathstart(polygonal_path q) = pathstart(polygonal_path p) /\
@@ -15721,378 +16120,1215 @@ let PICK = prove
           simple_path(polygonal_path q ++ polygonal_path r) /\
           path_image(polygonal_path q ++ polygonal_path r) =
           path_image(polygonal_path p)`
-  STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN
-     `simple_path(polygonal_path p) /\
+                                                                    STRIP_ASSUME_TAC))
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (SUBGOAL_THEN
+                                                                    `simple_path(polygonal_path p) /\
       2 <= LENGTH p /\ MEM (b:real^2) p /\
       ~(pathstart(polygonal_path p) = b) /\
       ~(pathfinish(polygonal_path p) = b)`
-    MP_TAC THENL
-     [ASM_SIMP_TAC[ARITH_RULE `5 <= p ==> 2 <= p`] THEN
-      ASM_REWRITE_TAC[PATHSTART_POLYGONAL_PATH; CONJ_ASSOC] THEN
-      COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[MEM];
-      POP_ASSUM_LIST(K ALL_TAC)] THEN
-    WF_INDUCT_TAC `LENGTH(p:(real^2)list)` THEN POP_ASSUM MP_TAC THEN
-    SPEC_TAC(`p:(real^2)list`,`p:(real^2)list`) THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    X_GEN_TAC `a:real^2` THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    X_GEN_TAC `x:real^2` THEN
-    MATCH_MP_TAC list_INDUCT THEN CONJ_TAC THENL
-     [REWRITE_TAC[polygonal_path; PATHSTART_LINEPATH; PATHFINISH_LINEPATH;
-                  MEM] THEN
-      MESON_TAC[];
-      REWRITE_TAC[LENGTH; ARITH]] THEN
-    MAP_EVERY X_GEN_TAC [`y:real^2`; `l:(real^2)list`] THEN
-    REPLICATE_TAC 3 (DISCH_THEN(K ALL_TAC)) THEN DISCH_TAC THEN
-    REWRITE_TAC[polygonal_path] THEN
-    REWRITE_TAC[PATHSTART_JOIN; PATHFINISH_JOIN] THEN
-    REWRITE_TAC[PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-    ONCE_REWRITE_TAC[MEM] THEN
-    ASM_CASES_TAC `a:real^2 = b` THEN ASM_REWRITE_TAC[] THEN
-    ONCE_REWRITE_TAC[MEM] THEN
-    ASM_CASES_TAC `x:real^2 = b` THEN ASM_REWRITE_TAC[] THENL
-     [FIRST_X_ASSUM(K ALL_TAC o check is_forall o concl) THEN STRIP_TAC THEN
-      EXISTS_TAC `[a:real^2;b]` THEN
-      EXISTS_TAC `CONS (b:real^2) (CONS y l)` THEN
-      ASM_REWRITE_TAC[polygonal_path; LENGTH] THEN
-      REWRITE_TAC[PATHSTART_POLYGONAL_PATH; NOT_CONS_NIL; HD] THEN
-      REWRITE_TAC[PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-      REPEAT(CONJ_TAC THENL [ARITH_TAC; ALL_TAC]) THEN
-      REWRITE_TAC[set_of_list] THEN SET_TAC[];
-      ALL_TAC] THEN
-    STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `CONS (x:real^2) (CONS y l)`) THEN
-    REWRITE_TAC[LENGTH; ARITH_RULE `n < SUC n`] THEN ANTS_TAC THENL
-     [REWRITE_TAC[ARITH_RULE `2 <= SUC(SUC n)`] THEN
-      ONCE_REWRITE_TAC[MEM] THEN ASM_REWRITE_TAC[] THEN
-      FIRST_ASSUM(MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        SIMPLE_PATH_JOIN_IMP)) THEN
-      ASM_REWRITE_TAC[PATHSTART_POLYGONAL_PATH; NOT_CONS_NIL; HD] THEN
-      SIMP_TAC[PATHFINISH_LINEPATH; ARC_IMP_SIMPLE_PATH];
-      ALL_TAC] THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`q:(real^2)list`; `r:(real^2)list`] THEN
-    STRIP_TAC THEN MAP_EVERY EXISTS_TAC
-     [`CONS (a:real^2) q`; `r:(real^2)list`] THEN
-    ASM_REWRITE_TAC[LENGTH; NOT_CONS_NIL; HD] THEN
-    REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_ARITH_TAC; ALL_TAC]) THEN
-    CONJ_TAC THENL
-     [ASM_REWRITE_TAC[set_of_list; SET_RULE
-       `(a INSERT s) UNION t = a INSERT (s UNION t)`];
-      ALL_TAC] THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[PATHSTART_POLYGONAL_PATH; NOT_CONS_NIL; HD];
-      ALL_TAC] THEN
-    CONJ_TAC THENL
-     [UNDISCH_TAC `pathfinish(polygonal_path q) = (b:real^2)` THEN
-      REWRITE_TAC[PATHFINISH_POLYGONAL_PATH; LAST; NOT_CONS_NIL] THEN
-      UNDISCH_TAC `2 <= LENGTH(q:(real^2)list)` THEN
-      COND_CASES_TAC THEN ASM_REWRITE_TAC[LENGTH; ARITH];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `polygonal_path(CONS (a:real^2) q) =
+                                                                    MP_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (ASM_SIMP_TAC
+                                                                    [
+                                                                    ARITH_RULE
+                                                                    `5 <= p ==> 2 <= p`])
+                                                                    (ASM_REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    CONJ_ASSOC]))
+                                                                    COND_CASES_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (ASM_MESON_TAC
+                                                                    [MEM]);
+                                                                    POP_ASSUM_LIST
+                                                                    (K
+                                                                    ALL_TAC)])
+                                                                    (WF_INDUCT_TAC
+                                                                    `LENGTH(p:(real^2)list)`))
+                                                                    (POP_ASSUM
+                                                                    MP_TAC))
+                                                                    (SPEC_TAC
+                                                                    (`p:(real^2)list`,
+                                                                    `p:(real^2)list`)))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (X_GEN_TAC
+                                                                    `a:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (X_GEN_TAC
+                                                                    `x:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    MEM])
+                                                                    (MESON_TAC
+                                                                    []);
+                                                                    REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]])
+                                                                    (MAP_EVERY
+                                                                    X_GEN_TAC
+                                                                    [
+                                                                    `y:real^2`;
+                                                                    `l:(real^2)list`]))
+                                                                    (REPLICATE_TAC
+                                                                    3
+                                                                    (DISCH_THEN
+                                                                    (K
+                                                                    ALL_TAC))))
+                                                                    DISCH_TAC)
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path]))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN]))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [MEM]))
+                                                                    (ASM_CASES_TAC
+                                                                    `a:real^2 = b`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [MEM]))
+                                                                    (ASM_CASES_TAC
+                                                                    `x:real^2 = b`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    ((o)
+                                                                    (K
+                                                                    ALL_TAC)
+                                                                    (check
+                                                                    is_forall))
+                                                                    concl))
+                                                                    STRIP_TAC)
+                                                                    (EXISTS_TAC
+                                                                    `[a:real^2;b]`))
+                                                                    (EXISTS_TAC
+                                                                    `CONS (b:real^2) (CONS y l)`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    LENGTH]))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    NOT_CONS_NIL;
+                                                                    HD]))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (REPEAT
+                                                                    (thenl_
+                                                                    CONJ_TAC
+                                                                    [ARITH_TAC;
+                                                                    ALL_TAC])))
+                                                                    (REWRITE_TAC
+                                                                    [set_of_list]))
+                                                                    (SET_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                    STRIP_TAC)
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `CONS (x:real^2) (CONS y l)`))))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH_RULE
+                                                                    `n < SUC n`]))
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    ARITH_RULE
+                                                                    `2 <= SUC(SUC n)`])
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [MEM]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (FIRST_ASSUM
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    (REWRITE_RULE
+                                                                    [IMP_CONJ]
+                                                                    SIMPLE_PATH_JOIN_IMP)))))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    NOT_CONS_NIL;
+                                                                    HD]))
+                                                                    (SIMP_TAC
+                                                                    [PATHFINISH_LINEPATH;
+                                                                    ARC_IMP_SIMPLE_PATH]);
+                                                                    ALL_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [LEFT_IMP_EXISTS_THM]))
+                                                                    (MAP_EVERY
+                                                                    X_GEN_TAC
+                                                                    [
+                                                                    `q:(real^2)list`;
+                                                                    `r:(real^2)list`]))
+                                                                    STRIP_TAC)
+                                                                    (MAP_EVERY
+                                                                    EXISTS_TAC
+                                                                    [
+                                                                    `CONS (a:real^2) q`;
+                                                                    `r:(real^2)list`]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    NOT_CONS_NIL;
+                                                                    HD]))
+                                                                    (REPLICATE_TAC
+                                                                    2
+                                                                    (thenl_
+                                                                    CONJ_TAC
+                                                                    [ASM_ARITH_TAC;
+                                                                    ALL_TAC])))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    ASM_REWRITE_TAC
+                                                                    [set_of_list;
+                                                                    SET_RULE
+                                                                    `(a INSERT s) UNION t = a INSERT (s UNION t)`];
+                                                                    ALL_TAC])
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    NOT_CONS_NIL;
+                                                                    HD];
+                                                                    ALL_TAC])
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (UNDISCH_TAC
+                                                                    `pathfinish(polygonal_path q) = (b:real^2)`)
+                                                                    (REWRITE_TAC
+                                                                    [PATHFINISH_POLYGONAL_PATH;
+                                                                    LAST;
+                                                                    NOT_CONS_NIL]))
+                                                                    (UNDISCH_TAC
+                                                                    `2 <= LENGTH(q:(real^2)list)`))
+                                                                    COND_CASES_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]);
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `polygonal_path(CONS (a:real^2) q) =
       linepath(a,x) ++ polygonal_path q`
-    SUBST1_TAC THENL
-     [MAP_EVERY UNDISCH_TAC
-       [`pathstart(polygonal_path q) =
+                                                                    SUBST1_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MAP_EVERY
+                                                                    UNDISCH_TAC
+                                                                    [
+                                                                    `pathstart(polygonal_path q) =
          pathstart(polygonal_path (CONS (x:real^2) (CONS y l)))`;
-        `2 <= LENGTH(q:(real^2)list)`] THEN
-      SPEC_TAC(`q:(real^2)list`,`q:(real^2)list`) THEN
-      POP_ASSUM_LIST(K ALL_TAC) THEN
-      MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-      GEN_TAC THEN MATCH_MP_TAC list_INDUCT THEN
-      REWRITE_TAC[LENGTH; ARITH; polygonal_path] THEN
-      SIMP_TAC[PATHSTART_POLYGONAL_PATH; HD; NOT_CONS_NIL];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `pathstart(polygonal_path(CONS x (CONS y l))) = (x:real^2)`
-     (fun th -> SUBST_ALL_TAC th THEN ASSUME_TAC th) THENL
-     [REWRITE_TAC[PATHSTART_POLYGONAL_PATH; NOT_CONS_NIL; HD]; ALL_TAC] THEN
-    CONJ_TAC THENL
-     [W(MP_TAC o PART_MATCH (rand o rand) SIMPLE_PATH_ASSOC o snd) THEN
-      ASM_REWRITE_TAC[PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-      REWRITE_TAC[PATHSTART_POLYGONAL_PATH; NOT_CONS_NIL; HD] THEN
-      DISCH_THEN(SUBST1_TAC o SYM) THEN
-      UNDISCH_TAC `simple_path(linepath(a:real^2,x) ++
-                               polygonal_path (CONS x (CONS y l)))` THEN
-      ASM_CASES_TAC `pathfinish(polygonal_path r) = (a:real^2)` THENL
-       [SUBGOAL_THEN
-         `pathfinish(polygonal_path(CONS (x:real^2) (CONS y l))) = a`
-        ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-        ASM_SIMP_TAC[SIMPLE_PATH_JOIN_LOOP_EQ; PATHFINISH_LINEPATH;
-                     PATHSTART_JOIN; PATHFINISH_JOIN; PATHSTART_LINEPATH] THEN
-        STRIP_TAC THEN MATCH_MP_TAC SIMPLE_PATH_IMP_ARC THEN
-        ASM_REWRITE_TAC[PATHSTART_JOIN; PATHFINISH_JOIN] THEN
-        ASM_MESON_TAC[ARC_LINEPATH_EQ];
-        SUBGOAL_THEN
-         `~(pathfinish(polygonal_path(CONS (x:real^2) (CONS y l))) = a)`
-        ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-        ASM_SIMP_TAC[SIMPLE_PATH_EQ_ARC; PATHSTART_JOIN; PATHSTART_LINEPATH;
-                     PATHFINISH_JOIN] THEN
-        ASM_SIMP_TAC[ARC_JOIN_EQ; PATHFINISH_LINEPATH; PATHSTART_JOIN] THEN
-        REWRITE_TAC[ARC_LINEPATH_EQ] THEN STRIP_TAC THEN
-        SUBGOAL_THEN
-         `arc(polygonal_path q ++ polygonal_path r:real^1->real^2)`
-        MP_TAC THENL
-         [ALL_TAC;
-          ASM_SIMP_TAC[ARC_JOIN_EQ; PATHFINISH_LINEPATH; PATHSTART_JOIN]] THEN
-        MATCH_MP_TAC SIMPLE_PATH_IMP_ARC THEN
-        ASM_REWRITE_TAC[PATHSTART_JOIN; PATHFINISH_JOIN] THEN
-        FIRST_X_ASSUM(MP_TAC o MATCH_MP ARC_DISTINCT_ENDS) THEN
-        REWRITE_TAC[PATHSTART_POLYGONAL_PATH; HD; NOT_CONS_NIL]];
-      ASM_SIMP_TAC[PATH_IMAGE_JOIN; PATHFINISH_JOIN; PATHFINISH_LINEPATH] THEN
-      SIMP_TAC[PATH_IMAGE_JOIN; PATHFINISH_LINEPATH; NOT_CONS_NIL; HD;
-               PATHSTART_POLYGONAL_PATH] THEN
-      UNDISCH_THEN
-       `path_image(polygonal_path q ++ polygonal_path r) =
+                                                                    `2 <= LENGTH(q:(real^2)list)`])
+                                                                    (SPEC_TAC
+                                                                    (`q:(real^2)list`,
+                                                                    `q:(real^2)list`)))
+                                                                    (POP_ASSUM_LIST
+                                                                    (K
+                                                                    ALL_TAC)))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    GEN_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH;
+                                                                    polygonal_path]))
+                                                                    (SIMP_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    HD;
+                                                                    NOT_CONS_NIL]);
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `pathstart(polygonal_path(CONS x (CONS y l))) = (x:real^2)`
+                                                                    (fun th
+                                                                    ->
+                                                                    then_
+                                                                    (SUBST_ALL_TAC
+                                                                    th)
+                                                                    (ASSUME_TAC
+                                                                    th))))
+                                                                    [
+                                                                    REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    NOT_CONS_NIL;
+                                                                    HD];
+                                                                    ALL_TAC])
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (W
+                                                                    ((o)
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (PART_MATCH
+                                                                    ((o) rand
+                                                                    rand)
+                                                                    SIMPLE_PATH_ASSOC))
+                                                                    snd))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    NOT_CONS_NIL;
+                                                                    HD]))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    SUBST1_TAC
+                                                                    SYM)))
+                                                                    (UNDISCH_TAC
+                                                                    `simple_path(linepath(a:real^2,x) ++
+                               polygonal_path (CONS x (CONS y l)))`))
+                                                                    (ASM_CASES_TAC
+                                                                    `pathfinish(polygonal_path r) = (a:real^2)`))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (SUBGOAL_THEN
+                                                                    `pathfinish(polygonal_path(CONS (x:real^2) (CONS y l))) = a`
+                                                                    ASSUME_TAC)
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [];
+                                                                    ALL_TAC])
+                                                                    (ASM_SIMP_TAC
+                                                                    [SIMPLE_PATH_JOIN_LOOP_EQ;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN;
+                                                                    PATHSTART_LINEPATH]))
+                                                                    STRIP_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    SIMPLE_PATH_IMP_ARC))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN]))
+                                                                    (ASM_MESON_TAC
+                                                                    [ARC_LINEPATH_EQ]);
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (SUBGOAL_THEN
+                                                                    `~(pathfinish(polygonal_path(CONS (x:real^2) (CONS y l))) = a)`
+                                                                    ASSUME_TAC)
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [];
+                                                                    ALL_TAC])
+                                                                    (ASM_SIMP_TAC
+                                                                    [SIMPLE_PATH_EQ_ARC;
+                                                                    PATHSTART_JOIN;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_JOIN]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [ARC_JOIN_EQ;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    PATHSTART_JOIN]))
+                                                                    (REWRITE_TAC
+                                                                    [ARC_LINEPATH_EQ]))
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `arc(polygonal_path q ++ polygonal_path r:real^1->real^2)`
+                                                                    MP_TAC))
+                                                                    [ALL_TAC;
+                                                                    ASM_SIMP_TAC
+                                                                    [ARC_JOIN_EQ;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    PATHSTART_JOIN]])
+                                                                    (MATCH_MP_TAC
+                                                                    SIMPLE_PATH_IMP_ARC))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN]))
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (MATCH_MP
+                                                                    ARC_DISTINCT_ENDS))))
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    HD;
+                                                                    NOT_CONS_NIL])];
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN;
+                                                                    PATHFINISH_JOIN;
+                                                                    PATHFINISH_LINEPATH])
+                                                                    (SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    NOT_CONS_NIL;
+                                                                    HD;
+                                                                    PATHSTART_POLYGONAL_PATH]))
+                                                                    (UNDISCH_THEN
+                                                                    `path_image(polygonal_path q ++ polygonal_path r) =
         path_image(polygonal_path(CONS (x:real^2) (CONS y l)))`
-       (SUBST1_TAC o SYM) THEN
-      ASM_SIMP_TAC[PATH_IMAGE_JOIN; PATHFINISH_JOIN; PATHFINISH_LINEPATH] THEN
-      SET_TAC[]];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `pathstart(polygonal_path p) = (a:real^2)` SUBST_ALL_TAC THENL
-   [UNDISCH_TAC `5 <= LENGTH(p:(real^2)list)` THEN
-    REWRITE_TAC[PATHSTART_POLYGONAL_PATH] THEN
-    COND_CASES_TAC THEN ASM_REWRITE_TAC[LENGTH; ARITH];
-    ALL_TAC] THEN
-  UNDISCH_THEN `pathfinish (polygonal_path p) = (a:real^2)` SUBST_ALL_TAC THEN
-  UNDISCH_THEN `path_image(polygonal_path q ++ polygonal_path r):real^2->bool =
-                path_image(polygonal_path p)` (SUBST_ALL_TAC o SYM) THEN
-  SUBGOAL_THEN
-   `(!x:real^2. MEM x q ==> integral_vector x) /\
+                                                                    ((o)
+                                                                    SUBST1_TAC
+                                                                    SYM)))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN;
+                                                                    PATHFINISH_JOIN;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (SET_TAC
+                                                                    [])];
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `pathstart(polygonal_path p) = (a:real^2)`
+                                                                    SUBST_ALL_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (UNDISCH_TAC
+                                                                    `5 <= LENGTH(p:(real^2)list)`)
+                                                                    (REWRITE_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH]))
+                                                                    COND_CASES_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]);
+                                                                    ALL_TAC])
+                                                                    (UNDISCH_THEN
+                                                                    `pathfinish (polygonal_path p) = (a:real^2)`
+                                                                    SUBST_ALL_TAC))
+                                                                    (UNDISCH_THEN
+                                                                    `path_image(polygonal_path q ++ polygonal_path r):real^2->bool =
+                path_image(polygonal_path p)`
+                                                                    ((o)
+                                                                    SUBST_ALL_TAC
+                                                                    SYM)))
+                                                                    (SUBGOAL_THEN
+                                                                    `(!x:real^2. MEM x q ==> integral_vector x) /\
     (!x:real^2. MEM x r ==> integral_vector x)`
-  STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[GSYM IN_SET_OF_LIST] THEN REPEAT STRIP_TAC THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_REWRITE_TAC[GSYM IN_SET_OF_LIST; IN_UNION] THEN
-    UNDISCH_THEN
-     `(set_of_list q UNION set_of_list r):real^2->bool = set_of_list p`
-     (SUBST_ALL_TAC o SYM) THEN
-    ASM_REWRITE_TAC[IN_UNION];
-    ALL_TAC] THEN
-  ABBREV_TAC `n = LENGTH(p:(real^2)list)` THEN
-  SUBGOAL_THEN `integral_vector(a:real^2) /\ integral_vector(b:real^2)`
-  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  MAP_EVERY (C UNDISCH_THEN (K ALL_TAC))
-   [`!x:real^2. MEM x p ==> integral_vector x`;
-    `MEM (a:real^2) p`;
-    `MEM (b:real^2) p`;
-    `HD p = (a:real^2)`;
-    `(set_of_list q UNION set_of_list r):real^2->bool = set_of_list p`;
-    `simple_path(polygonal_path p :real^1->real^2)`] THEN
-  SUBGOAL_THEN `3 <= LENGTH(q:(real^2)list)` ASSUME_TAC THENL
-   [REPEAT(FIRST_X_ASSUM(K ALL_TAC o check is_forall o concl)) THEN
-    REPEAT(POP_ASSUM MP_TAC) THEN
-    SPEC_TAC(`q:(real^2)list`,`q:(real^2)list`) THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    X_GEN_TAC `a0:real^2` THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    X_GEN_TAC `a1:real^2` THEN MATCH_MP_TAC list_INDUCT THEN
-    REWRITE_TAC[LENGTH; ARITH; ARITH_RULE `3 <= SUC(SUC(SUC n))`] THEN
-    REWRITE_TAC[polygonal_path; PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-    REPEAT STRIP_TAC THEN
-    UNDISCH_THEN `a0:real^2 = a` SUBST_ALL_TAC THEN
-    UNDISCH_THEN `a1:real^2 = b` SUBST_ALL_TAC THEN
-    UNDISCH_TAC `segment(a:real^2,b) SUBSET
-                 inside(path_image(linepath(a,b) ++ polygonal_path r))` THEN
-    ASM_SIMP_TAC[PATH_IMAGE_JOIN; PATH_IMAGE_LINEPATH; PATHFINISH_LINEPATH] THEN
-    MATCH_MP_TAC(SET_RULE
-     `inside(s' UNION t) INTER (s' UNION t) = {} /\ ~(s = {}) /\ s SUBSET s'
-      ==> ~(s SUBSET inside(s' UNION t))`) THEN
-    REWRITE_TAC[INSIDE_NO_OVERLAP] THEN
-    ASM_REWRITE_TAC[SEGMENT_OPEN_SUBSET_CLOSED; SEGMENT_EQ_EMPTY];
-    UNDISCH_THEN `2 <= LENGTH(q:(real^2)list)` (K ALL_TAC)] THEN
-  SUBGOAL_THEN `3 <= LENGTH(r:(real^2)list)` ASSUME_TAC THENL
-   [REPEAT(FIRST_X_ASSUM(K ALL_TAC o check is_forall o concl)) THEN
-    REPEAT(POP_ASSUM MP_TAC) THEN
-    SPEC_TAC(`r:(real^2)list`,`r:(real^2)list`) THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    X_GEN_TAC `a0:real^2` THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    X_GEN_TAC `a1:real^2` THEN MATCH_MP_TAC list_INDUCT THEN
-    REWRITE_TAC[LENGTH; ARITH; ARITH_RULE `3 <= SUC(SUC(SUC n))`] THEN
-    REWRITE_TAC[polygonal_path; PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-    REPEAT STRIP_TAC THEN
-    UNDISCH_THEN `a0:real^2 = b` SUBST_ALL_TAC THEN
-    UNDISCH_THEN `a1:real^2 = a` SUBST_ALL_TAC THEN
-    UNDISCH_TAC `segment(a:real^2,b) SUBSET
-                 inside(path_image(polygonal_path q ++ linepath(b,a)))` THEN
-    ASM_SIMP_TAC[PATH_IMAGE_JOIN; PATH_IMAGE_LINEPATH; PATHSTART_LINEPATH] THEN
-    ONCE_REWRITE_TAC[CONJUNCT1 SEGMENT_SYM] THEN
-    MATCH_MP_TAC(SET_RULE
-     `inside(t UNION s') INTER (t UNION s') = {} /\ ~(s = {}) /\ s SUBSET s'
-      ==> ~(s SUBSET inside(t UNION s'))`) THEN
-    REWRITE_TAC[INSIDE_NO_OVERLAP] THEN
-    ASM_REWRITE_TAC[SEGMENT_OPEN_SUBSET_CLOSED; SEGMENT_EQ_EMPTY];
-    UNDISCH_THEN `2 <= LENGTH(r:(real^2)list)` (K ALL_TAC)] THEN
-  FIRST_X_ASSUM(fun th ->
-    MP_TAC(ISPEC `CONS (a:real^2) r` th) THEN
-    MP_TAC(ISPEC `CONS (b:real^2) q` th)) THEN
-  REWRITE_TAC[LENGTH] THEN ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `polygonal_path(CONS (b:real^2) q) = linepath(b,a) ++ polygonal_path q`
-  SUBST_ALL_TAC THENL
-   [POP_ASSUM_LIST(MP_TAC o end_itlist CONJ) THEN
-    SPEC_TAC(`q:(real^2)list`,`q:(real^2)list`) THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    GEN_TAC THEN MATCH_MP_TAC list_INDUCT THEN
-    REWRITE_TAC[LENGTH; ARITH; polygonal_path] THEN
-    SIMP_TAC[PATHSTART_POLYGONAL_PATH; HD; NOT_CONS_NIL];
-    ALL_TAC] THEN
-  ANTS_TAC THENL
-   [ASM_REWRITE_TAC[MEM; PATHSTART_JOIN; PATHFINISH_JOIN] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[PATHSTART_LINEPATH]] THEN
-    UNDISCH_TAC
-     `simple_path(polygonal_path q ++ polygonal_path r :real^1->real^2)` THEN
-    ASM_SIMP_TAC[SIMPLE_PATH_JOIN_LOOP_EQ; PATHSTART_LINEPATH;
-                 PATHFINISH_LINEPATH; ARC_LINEPATH_EQ] THEN
-    STRIP_TAC THEN REWRITE_TAC[PATH_IMAGE_LINEPATH] THEN
-    ONCE_REWRITE_TAC[SEGMENT_SYM] THEN
-    REWRITE_TAC[SEGMENT_CLOSED_OPEN] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-     `s SUBSET i
+                                                                    STRIP_ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    IN_SET_OF_LIST])
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    (FIRST_X_ASSUM
+                                                                    MATCH_MP_TAC))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    IN_SET_OF_LIST;
+                                                                    IN_UNION]))
+                                                                    (UNDISCH_THEN
+                                                                    `(set_of_list q UNION set_of_list r):real^2->bool = set_of_list p`
+                                                                    ((o)
+                                                                    SUBST_ALL_TAC
+                                                                    SYM)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [IN_UNION]);
+                                                                    ALL_TAC])
+                                                                    (ABBREV_TAC
+                                                                    `n = LENGTH(p:(real^2)list)`))
+                                                                    (SUBGOAL_THEN
+                                                                    `integral_vector(a:real^2) /\ integral_vector(b:real^2)`
+                                                                    STRIP_ASSUME_TAC))
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [];
+                                                                    ALL_TAC])
+                                                                    (MAP_EVERY
+                                                                    (C
+                                                                    UNDISCH_THEN
+                                                                    (K
+                                                                    ALL_TAC))
+                                                                    [
+                                                                    `!x:real^2. MEM x p ==> integral_vector x`;
+                                                                    `MEM (a:real^2) p`;
+                                                                    `MEM (b:real^2) p`;
+                                                                    `HD p = (a:real^2)`;
+                                                                    `(set_of_list q UNION set_of_list r):real^2->bool = set_of_list p`;
+                                                                    `simple_path(polygonal_path p :real^1->real^2)`]))
+                                                                    (SUBGOAL_THEN
+                                                                    `3 <= LENGTH(q:(real^2)list)`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    ((o)
+                                                                    (K
+                                                                    ALL_TAC)
+                                                                    (check
+                                                                    is_forall))
+                                                                    concl)))
+                                                                    (REPEAT
+                                                                    (POP_ASSUM
+                                                                    MP_TAC)))
+                                                                    (SPEC_TAC
+                                                                    (`q:(real^2)list`,
+                                                                    `q:(real^2)list`)))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (X_GEN_TAC
+                                                                    `a0:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (X_GEN_TAC
+                                                                    `a1:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH;
+                                                                    ARITH_RULE
+                                                                    `3 <= SUC(SUC(SUC n))`]))
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    (UNDISCH_THEN
+                                                                    `a0:real^2 = a`
+                                                                    SUBST_ALL_TAC))
+                                                                    (UNDISCH_THEN
+                                                                    `a1:real^2 = b`
+                                                                    SUBST_ALL_TAC))
+                                                                    (UNDISCH_TAC
+                                                                    `segment(a:real^2,b) SUBSET
+                 inside(path_image(linepath(a,b) ++ polygonal_path r))`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN;
+                                                                    PATH_IMAGE_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `inside(s' UNION t) INTER (s' UNION t) = {} /\ ~(s = {}) /\ s SUBSET s'
+      ==> ~(s SUBSET inside(s' UNION t))`)))
+                                                                    (REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [SEGMENT_OPEN_SUBSET_CLOSED;
+                                                                    SEGMENT_EQ_EMPTY]);
+                                                                    UNDISCH_THEN
+                                                                    `2 <= LENGTH(q:(real^2)list)`
+                                                                    (K
+                                                                    ALL_TAC)])
+                                                                    (SUBGOAL_THEN
+                                                                    `3 <= LENGTH(r:(real^2)list)`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    ((o)
+                                                                    (K
+                                                                    ALL_TAC)
+                                                                    (check
+                                                                    is_forall))
+                                                                    concl)))
+                                                                    (REPEAT
+                                                                    (POP_ASSUM
+                                                                    MP_TAC)))
+                                                                    (SPEC_TAC
+                                                                    (`r:(real^2)list`,
+                                                                    `r:(real^2)list`)))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (X_GEN_TAC
+                                                                    `a0:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    (X_GEN_TAC
+                                                                    `a1:real^2`))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH;
+                                                                    ARITH_RULE
+                                                                    `3 <= SUC(SUC(SUC n))`]))
+                                                                    (REWRITE_TAC
+                                                                    [polygonal_path;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    (UNDISCH_THEN
+                                                                    `a0:real^2 = b`
+                                                                    SUBST_ALL_TAC))
+                                                                    (UNDISCH_THEN
+                                                                    `a1:real^2 = a`
+                                                                    SUBST_ALL_TAC))
+                                                                    (UNDISCH_TAC
+                                                                    `segment(a:real^2,b) SUBSET
+                 inside(path_image(polygonal_path q ++ linepath(b,a)))`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN;
+                                                                    PATH_IMAGE_LINEPATH;
+                                                                    PATHSTART_LINEPATH]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [
+                                                                    CONJUNCT1
+                                                                    SEGMENT_SYM]))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `inside(t UNION s') INTER (t UNION s') = {} /\ ~(s = {}) /\ s SUBSET s'
+      ==> ~(s SUBSET inside(t UNION s'))`)))
+                                                                    (REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [SEGMENT_OPEN_SUBSET_CLOSED;
+                                                                    SEGMENT_EQ_EMPTY]);
+                                                                    UNDISCH_THEN
+                                                                    `2 <= LENGTH(r:(real^2)list)`
+                                                                    (K
+                                                                    ALL_TAC)])
+                                                                    (FIRST_X_ASSUM
+                                                                    (fun th
+                                                                    ->
+                                                                    then_
+                                                                    (MP_TAC
+                                                                    (ISPEC
+                                                                    `CONS (a:real^2) r`
+                                                                    th))
+                                                                    (MP_TAC
+                                                                    (ISPEC
+                                                                    `CONS (b:real^2) q`
+                                                                    th)))))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH]))
+                                                                    ANTS_TAC)
+                                                                    [ASM_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `polygonal_path(CONS (b:real^2) q) = linepath(b,a) ++ polygonal_path q`
+                                                                    SUBST_ALL_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (POP_ASSUM_LIST
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (end_itlist
+                                                                    CONJ)))
+                                                                    (SPEC_TAC
+                                                                    (`q:(real^2)list`,
+                                                                    `q:(real^2)list`)))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    GEN_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH;
+                                                                    polygonal_path]))
+                                                                    (SIMP_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    HD;
+                                                                    NOT_CONS_NIL]);
+                                                                    ALL_TAC])
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (ASM_REWRITE_TAC
+                                                                    [MEM;
+                                                                    PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN])
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [];
+                                                                    REWRITE_TAC
+                                                                    [PATHSTART_LINEPATH]])
+                                                                    (UNDISCH_TAC
+                                                                    `simple_path(polygonal_path q ++ polygonal_path r :real^1->real^2)`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [SIMPLE_PATH_JOIN_LOOP_EQ;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    ARC_LINEPATH_EQ]))
+                                                                    STRIP_TAC)
+                                                                    (REWRITE_TAC
+                                                                    [PATH_IMAGE_LINEPATH]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [SEGMENT_SYM]))
+                                                                    (REWRITE_TAC
+                                                                    [SEGMENT_CLOSED_OPEN]))
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MATCH_MP_TAC
+                                                                    (MATCH_MP
+                                                                    (SET_RULE
+                                                                    `s SUBSET i
       ==> c INTER i = {}
-          ==> (s UNION {a,b}) INTER c SUBSET {b,a}`)) THEN
-    ASM_SIMP_TAC[PATH_IMAGE_JOIN] THEN
-    MATCH_MP_TAC(SET_RULE
-     `inside(s UNION t) INTER (s UNION t) = {}
-      ==> s INTER inside(s UNION t) = {}`) THEN
-    REWRITE_TAC[INSIDE_NO_OVERLAP];
-    STRIP_TAC] THEN
-  REWRITE_TAC[LENGTH] THEN ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `polygonal_path(CONS (a:real^2) r) = linepath(a,b) ++ polygonal_path r`
-  SUBST_ALL_TAC THENL
-   [POP_ASSUM_LIST(MP_TAC o end_itlist CONJ) THEN
-    SPEC_TAC(`r:(real^2)list`,`r:(real^2)list`) THEN
-    MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[LENGTH; ARITH] THEN
-    GEN_TAC THEN MATCH_MP_TAC list_INDUCT THEN
-    REWRITE_TAC[LENGTH; ARITH; polygonal_path] THEN
-    SIMP_TAC[PATHSTART_POLYGONAL_PATH; HD; NOT_CONS_NIL];
-    ALL_TAC] THEN
-  ANTS_TAC THENL
-   [ASM_REWRITE_TAC[MEM; PATHSTART_JOIN; PATHFINISH_JOIN] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[PATHSTART_LINEPATH]] THEN
-    UNDISCH_TAC
-     `simple_path(polygonal_path q ++ polygonal_path r :real^1->real^2)` THEN
-    ASM_SIMP_TAC[SIMPLE_PATH_JOIN_LOOP_EQ; PATHSTART_LINEPATH;
-                 PATHFINISH_LINEPATH; ARC_LINEPATH_EQ] THEN
-    STRIP_TAC THEN REWRITE_TAC[PATH_IMAGE_LINEPATH] THEN
-    REWRITE_TAC[SEGMENT_CLOSED_OPEN] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-     `s SUBSET i
+          ==> (s UNION {a,b}) INTER c SUBSET {b,a}`)))))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN]))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `inside(s UNION t) INTER (s UNION t) = {}
+      ==> s INTER inside(s UNION t) = {}`)))
+                                                                    (REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP]);
+                                                                    STRIP_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH]))
+                                                                    ANTS_TAC)
+                                                                    [ASM_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `polygonal_path(CONS (a:real^2) r) = linepath(a,b) ++ polygonal_path r`
+                                                                    SUBST_ALL_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (POP_ASSUM_LIST
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (end_itlist
+                                                                    CONJ)))
+                                                                    (SPEC_TAC
+                                                                    (`r:(real^2)list`,
+                                                                    `r:(real^2)list`)))
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH]))
+                                                                    GEN_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    list_INDUCT))
+                                                                    (REWRITE_TAC
+                                                                    [LENGTH;
+                                                                    ARITH;
+                                                                    polygonal_path]))
+                                                                    (SIMP_TAC
+                                                                    [PATHSTART_POLYGONAL_PATH;
+                                                                    HD;
+                                                                    NOT_CONS_NIL]);
+                                                                    ALL_TAC])
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (ASM_REWRITE_TAC
+                                                                    [MEM;
+                                                                    PATHSTART_JOIN;
+                                                                    PATHFINISH_JOIN])
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [];
+                                                                    REWRITE_TAC
+                                                                    [PATHSTART_LINEPATH]])
+                                                                    (UNDISCH_TAC
+                                                                    `simple_path(polygonal_path q ++ polygonal_path r :real^1->real^2)`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [SIMPLE_PATH_JOIN_LOOP_EQ;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    ARC_LINEPATH_EQ]))
+                                                                    STRIP_TAC)
+                                                                    (REWRITE_TAC
+                                                                    [PATH_IMAGE_LINEPATH]))
+                                                                    (REWRITE_TAC
+                                                                    [SEGMENT_CLOSED_OPEN]))
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MATCH_MP_TAC
+                                                                    (MATCH_MP
+                                                                    (SET_RULE
+                                                                    `s SUBSET i
       ==> c INTER i = {}
-          ==> (s UNION {a,b}) INTER c SUBSET {a,b}`)) THEN
-    ASM_SIMP_TAC[PATH_IMAGE_JOIN] THEN
-    MATCH_MP_TAC(SET_RULE
-     `inside(s UNION t) INTER (s UNION t) = {}
-      ==> t INTER inside(s UNION t) = {}`) THEN
-    REWRITE_TAC[INSIDE_NO_OVERLAP];
-    STRIP_TAC] THEN
-  MP_TAC(ISPECL [`polygonal_path q:real^1->real^2`;
-                 `reversepath(polygonal_path r):real^1->real^2`;
-                 `linepath(a:real^2,b)`; `a:real^2`; `b:real^2`]
-        SPLIT_INSIDE_SIMPLE_CLOSED_CURVE) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL
-   [ASM_REWRITE_TAC[PATHSTART_LINEPATH; PATHFINISH_LINEPATH;
-                    PATHSTART_REVERSEPATH; PATHFINISH_REVERSEPATH;
-                    SIMPLE_PATH_LINEPATH_EQ] THEN
-    UNDISCH_TAC
-     `simple_path(polygonal_path q ++ polygonal_path r :real^1->real^2)` THEN
-    ASM_SIMP_TAC[SIMPLE_PATH_JOIN_LOOP_EQ; PATH_IMAGE_LINEPATH] THEN
-    ASM_SIMP_TAC[PATH_IMAGE_REVERSEPATH; ARC_IMP_SIMPLE_PATH;
-     SIMPLE_PATH_REVERSEPATH] THEN
-    STRIP_TAC THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC(SET_RULE
-       `s INTER t SUBSET {a,b} /\
+          ==> (s UNION {a,b}) INTER c SUBSET {a,b}`)))))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN]))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `inside(s UNION t) INTER (s UNION t) = {}
+      ==> t INTER inside(s UNION t) = {}`)))
+                                                                    (REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP]);
+                                                                    STRIP_TAC])
+                                                                    (MP_TAC
+                                                                    (ISPECL
+                                                                    [
+                                                                    `polygonal_path q:real^1->real^2`;
+                                                                    `reversepath(polygonal_path r):real^1->real^2`;
+                                                                    `linepath(a:real^2,b)`;
+                                                                    `a:real^2`;
+                                                                    `b:real^2`]
+                                                                    SPLIT_INSIDE_SIMPLE_CLOSED_CURVE)))
+                                                                    (REWRITE_TAC
+                                                                    []))
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (ASM_REWRITE_TAC
+                                                                    [PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH;
+                                                                    PATHSTART_REVERSEPATH;
+                                                                    PATHFINISH_REVERSEPATH;
+                                                                    SIMPLE_PATH_LINEPATH_EQ])
+                                                                    (UNDISCH_TAC
+                                                                    `simple_path(polygonal_path q ++ polygonal_path r :real^1->real^2)`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [SIMPLE_PATH_JOIN_LOOP_EQ;
+                                                                    PATH_IMAGE_LINEPATH]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_REVERSEPATH;
+                                                                    ARC_IMP_SIMPLE_PATH;
+                                                                    SIMPLE_PATH_REVERSEPATH]))
+                                                                    STRIP_TAC)
+                                                                    (REPEAT
+                                                                    CONJ_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `s INTER t SUBSET {a,b} /\
         a IN s /\ b IN s /\ a IN t /\ b IN t
-        ==> s INTER t = {a,b}`) THEN
-      ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE];
-      REWRITE_TAC[SEGMENT_CLOSED_OPEN] THEN
-      UNDISCH_TAC
-       `segment(a:real^2,b) SUBSET
-        inside(path_image(polygonal_path q ++ polygonal_path r))` THEN
-      ASM_SIMP_TAC[PATH_IMAGE_JOIN] THEN MATCH_MP_TAC(SET_RULE
-       `a IN t /\ b IN t /\ inside(t UNION u) INTER (t UNION u) = {}
+        ==> s INTER t = {a,b}`))
+                                                                    (ASM_MESON_TAC
+                                                                    [PATHSTART_IN_PATH_IMAGE;
+                                                                    PATHFINISH_IN_PATH_IMAGE]);
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [SEGMENT_CLOSED_OPEN])
+                                                                    (UNDISCH_TAC
+                                                                    `segment(a:real^2,b) SUBSET
+        inside(path_image(polygonal_path q ++ polygonal_path r))`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN]))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `a IN t /\ b IN t /\ inside(t UNION u) INTER (t UNION u) = {}
         ==> s SUBSET inside(t UNION u)
-            ==> t INTER (s UNION {a,b}) = {a,b}`) THEN
-      REWRITE_TAC[INSIDE_NO_OVERLAP] THEN
-      ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE];
-      REWRITE_TAC[SEGMENT_CLOSED_OPEN] THEN
-      UNDISCH_TAC
-       `segment(a:real^2,b) SUBSET
-        inside(path_image(polygonal_path q ++ polygonal_path r))` THEN
-      ASM_SIMP_TAC[PATH_IMAGE_JOIN] THEN MATCH_MP_TAC(SET_RULE
-       `a IN u /\ b IN u /\ inside(t UNION u) INTER (t UNION u) = {}
+            ==> t INTER (s UNION {a,b}) = {a,b}`)))
+                                                                    (REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP]))
+                                                                    (ASM_MESON_TAC
+                                                                    [PATHSTART_IN_PATH_IMAGE;
+                                                                    PATHFINISH_IN_PATH_IMAGE]);
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [SEGMENT_CLOSED_OPEN])
+                                                                    (UNDISCH_TAC
+                                                                    `segment(a:real^2,b) SUBSET
+        inside(path_image(polygonal_path q ++ polygonal_path r))`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN]))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `a IN u /\ b IN u /\ inside(t UNION u) INTER (t UNION u) = {}
         ==> s SUBSET inside(t UNION u)
-            ==> u INTER (s UNION {a,b}) = {a,b}`) THEN
-      REWRITE_TAC[INSIDE_NO_OVERLAP] THEN
-      ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE];
-      REWRITE_TAC[SEGMENT_CLOSED_OPEN] THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-       `s SUBSET i
+            ==> u INTER (s UNION {a,b}) = {a,b}`)))
+                                                                    (REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP]))
+                                                                    (ASM_MESON_TAC
+                                                                    [PATHSTART_IN_PATH_IMAGE;
+                                                                    PATHFINISH_IN_PATH_IMAGE]);
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [SEGMENT_CLOSED_OPEN])
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MATCH_MP_TAC
+                                                                    (MATCH_MP
+                                                                    (SET_RULE
+                                                                    `s SUBSET i
         ==> inside(q UNION r) INTER (q UNION r) = {} /\
             inside(q UNION r) = i /\
             ~(s = {})
-            ==> ~((s UNION {a,b}) INTER inside(q UNION r) = {})`)) THEN
-      ASM_REWRITE_TAC[INSIDE_NO_OVERLAP; SEGMENT_EQ_EMPTY] THEN
-      ASM_SIMP_TAC[PATH_IMAGE_JOIN]];
-    ALL_TAC] THEN
-  REPEAT(FIRST_X_ASSUM(MP_TAC o
-   check (free_in `measure:(real^2->bool)->real` o concl))) THEN
-  UNDISCH_TAC
-   `segment(a:real^2,b) SUBSET
-    inside(path_image (polygonal_path q ++ polygonal_path r))` THEN
-  ASM_SIMP_TAC[PATH_IMAGE_JOIN; PATHSTART_LINEPATH; PATHFINISH_LINEPATH] THEN
-  REWRITE_TAC[PATH_IMAGE_REVERSEPATH; PATH_IMAGE_LINEPATH] THEN
-  SUBST1_TAC(ISPECL [`b:real^2`; `a:real^2`] (CONJUNCT1 SEGMENT_SYM)) THEN
-  REPEAT STRIP_TAC THEN SUBST1_TAC(SYM(ASSUME
-   `inside(path_image(polygonal_path q) UNION segment [a,b]) UNION
+            ==> ~((s UNION {a,b}) INTER inside(q UNION r) = {})`)))))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP;
+                                                                    SEGMENT_EQ_EMPTY]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN])];
+                                                                    ALL_TAC])
+                                                                    (REPEAT
+                                                                    (FIRST_X_ASSUM
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (check
+                                                                    ((o)
+                                                                    (free_in
+                                                                    `measure:(real^2->bool)->real`)
+                                                                    concl))))))
+                                                                    (UNDISCH_TAC
+                                                                    `segment(a:real^2,b) SUBSET
+    inside(path_image (polygonal_path q ++ polygonal_path r))`))
+                                                                    (ASM_SIMP_TAC
+                                                                    [PATH_IMAGE_JOIN;
+                                                                    PATHSTART_LINEPATH;
+                                                                    PATHFINISH_LINEPATH]))
+                                                                    (REWRITE_TAC
+                                                                    [PATH_IMAGE_REVERSEPATH;
+                                                                    PATH_IMAGE_LINEPATH]))
+                                                                    (SUBST1_TAC
+                                                                    (ISPECL
+                                                                    [
+                                                                    `b:real^2`;
+                                                                    `a:real^2`]
+                                                                    (CONJUNCT1
+                                                                    SEGMENT_SYM))))
+                                                                    (REPEAT
+                                                                    STRIP_TAC))
+                                                                    (SUBST1_TAC
+                                                                    (SYM
+                                                                    (ASSUME
+                                                                    `inside(path_image(polygonal_path q) UNION segment [a,b]) UNION
     inside(path_image(polygonal_path r) UNION segment [a,b]) UNION
     (segment [a:real^2,b] DIFF {a, b}) =
     inside
-     (path_image(polygonal_path q) UNION path_image(polygonal_path r))`)) THEN
-  REWRITE_TAC[SET_RULE
-   `{x | x IN (s UNION t) /\ P x} =
-    {x | x IN s /\ P x} UNION {x | x IN t /\ P x}`] THEN
-  MATCH_MP_TAC EQ_TRANS THEN
-  EXISTS_TAC
-   `measure(inside(path_image(polygonal_path q) UNION segment[a:real^2,b])) +
+     (path_image(polygonal_path q) UNION path_image(polygonal_path r))`))))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    SET_RULE
+                                                                    `{x | x IN (s UNION t) /\ P x} =
+    {x | x IN s /\ P x} UNION {x | x IN t /\ P x}`]))
+                                                                    (MATCH_MP_TAC
+                                                                    EQ_TRANS))
+                                                                    (EXISTS_TAC
+                                                                    `measure(inside(path_image(polygonal_path q) UNION segment[a:real^2,b])) +
     measure(inside(path_image (polygonal_path r) UNION segment [a,b]) UNION
-            segment [a,b] DIFF {a, b})` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC MEASURE_NEGLIGIBLE_UNION THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC MEASURABLE_INSIDE THEN
-      MATCH_MP_TAC COMPACT_UNION THEN
-      SIMP_TAC[COMPACT_PATH_IMAGE; COMPACT_SEGMENT; PATH_POLYGONAL_PATH];
-      MATCH_MP_TAC MEASURABLE_UNION THEN CONJ_TAC THENL
-       [MATCH_MP_TAC MEASURABLE_INSIDE THEN
-        MATCH_MP_TAC COMPACT_UNION THEN
-        SIMP_TAC[COMPACT_PATH_IMAGE; COMPACT_SEGMENT; PATH_POLYGONAL_PATH];
-        MATCH_MP_TAC MEASURABLE_DIFF THEN CONJ_TAC THEN
-        MATCH_MP_TAC MEASURABLE_COMPACT THEN REWRITE_TAC[COMPACT_SEGMENT] THEN
-        MATCH_MP_TAC FINITE_IMP_COMPACT THEN
-        REWRITE_TAC[FINITE_INSERT; FINITE_EMPTY]];
-      ASM_REWRITE_TAC[UNION_OVER_INTER; UNION_EMPTY] THEN
-      MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN EXISTS_TAC `segment[a:real^2,b]` THEN
-      REWRITE_TAC[NEGLIGIBLE_SEGMENT_2] THEN SET_TAC[]];
-    ALL_TAC] THEN
-  MATCH_MP_TAC EQ_TRANS THEN
-  EXISTS_TAC
-   `measure(inside(path_image(polygonal_path q) UNION segment[a:real^2,b])) +
-    measure(inside(path_image(polygonal_path r) UNION segment[a,b]))` THEN
-  CONJ_TAC THENL
-   [AP_TERM_TAC THEN MATCH_MP_TAC MEASURE_NEGLIGIBLE_SYMDIFF THEN
-    MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
-    EXISTS_TAC `segment[a:real^2,b]` THEN
-    REWRITE_TAC[NEGLIGIBLE_SEGMENT_2] THEN SET_TAC[];
-    ALL_TAC] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-  ONCE_REWRITE_TAC[SET_RULE `s UNION segment[a,b] = segment[a,b] UNION s`] THEN
-  ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN
-   `CARD({x | x IN inside(segment[a,b] UNION path_image(polygonal_path q)) /\
+            segment [a,b] DIFF {a, b})`))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    thenl_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    MEASURE_NEGLIGIBLE_UNION)
+                                                                    (REPEAT
+                                                                    CONJ_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    MEASURABLE_INSIDE)
+                                                                    (MATCH_MP_TAC
+                                                                    COMPACT_UNION))
+                                                                    (SIMP_TAC
+                                                                    [COMPACT_PATH_IMAGE;
+                                                                    COMPACT_SEGMENT;
+                                                                    PATH_POLYGONAL_PATH]);
+                                                                    thenl_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    MEASURABLE_UNION)
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    MEASURABLE_INSIDE)
+                                                                    (MATCH_MP_TAC
+                                                                    COMPACT_UNION))
+                                                                    (SIMP_TAC
+                                                                    [COMPACT_PATH_IMAGE;
+                                                                    COMPACT_SEGMENT;
+                                                                    PATH_POLYGONAL_PATH]);
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    MEASURABLE_DIFF)
+                                                                    CONJ_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    MEASURABLE_COMPACT))
+                                                                    (REWRITE_TAC
+                                                                    [COMPACT_SEGMENT]))
+                                                                    (MATCH_MP_TAC
+                                                                    FINITE_IMP_COMPACT))
+                                                                    (REWRITE_TAC
+                                                                    [FINITE_INSERT;
+                                                                    FINITE_EMPTY])];
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (ASM_REWRITE_TAC
+                                                                    [UNION_OVER_INTER;
+                                                                    UNION_EMPTY])
+                                                                    (MATCH_MP_TAC
+                                                                    NEGLIGIBLE_SUBSET))
+                                                                    (EXISTS_TAC
+                                                                    `segment[a:real^2,b]`))
+                                                                    (REWRITE_TAC
+                                                                    [NEGLIGIBLE_SEGMENT_2]))
+                                                                    (SET_TAC
+                                                                    [])];
+                                                                    ALL_TAC])
+                                                                    (MATCH_MP_TAC
+                                                                    EQ_TRANS))
+                                                                    (EXISTS_TAC
+                                                                    `measure(inside(path_image(polygonal_path q) UNION segment[a:real^2,b])) +
+    measure(inside(path_image(polygonal_path r) UNION segment[a,b]))`))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    AP_TERM_TAC
+                                                                    (MATCH_MP_TAC
+                                                                    MEASURE_NEGLIGIBLE_SYMDIFF))
+                                                                    (MATCH_MP_TAC
+                                                                    NEGLIGIBLE_SUBSET))
+                                                                    (EXISTS_TAC
+                                                                    `segment[a:real^2,b]`))
+                                                                    (REWRITE_TAC
+                                                                    [NEGLIGIBLE_SEGMENT_2]))
+                                                                    (SET_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    GSYM
+                                                                    REAL_OF_NUM_ADD]))
+                                                                    (ONCE_REWRITE_TAC
+                                                                    [
+                                                                    SET_RULE
+                                                                    `s UNION segment[a,b] = segment[a,b] UNION s`]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (
+                                                                    SUBGOAL_THEN
+                                                                    `CARD({x | x IN inside(segment[a,b] UNION path_image(polygonal_path q)) /\
               integral_vector x} UNION
          {x | x IN inside(segment[a,b] UNION path_image(polygonal_path r)) /\
               integral_vector x} UNION
@@ -16102,87 +17338,181 @@ let PICK = prove
     CARD {x | x IN inside(segment[a,b] UNION path_image(polygonal_path r)) /\
               integral_vector x} +
     CARD {x:real^2 | x IN segment[a,b] DIFF {a, b} /\ integral_vector x}`
-  SUBST1_TAC THENL
-   [(CONV_TAC o GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 5)
-     [CARD_UNION_GEN; FINITE_BOUNDED_INTEGER_POINTS; FINITE_UNION;
-      BOUNDED_INSIDE; BOUNDED_UNION; BOUNDED_SEGMENT;
-      BOUNDED_PATH_IMAGE; BOUNDED_DIFF; PATH_POLYGONAL_PATH] THEN
-    MATCH_MP_TAC(ARITH_RULE
-     `pr = 0 /\ qrp = 0 ==> (q + (r + p) - pr) - qrp = q + r + p`) THEN
-    REWRITE_TAC[UNION_OVER_INTER] THEN
-    REWRITE_TAC[SET_RULE
-     `{x | x IN s /\ P x} INTER {x | x IN t /\ P x} =
-      {x | x IN (s INTER t) /\ P x}`] THEN
-    RULE_ASSUM_TAC(ONCE_REWRITE_RULE
-     [SET_RULE `s UNION segment[a,b] = segment[a,b] UNION s`]) THEN
-    ASM_REWRITE_TAC[NOT_IN_EMPTY; EMPTY_GSPEC; UNION_EMPTY] THEN CONJ_TAC THEN
-    MATCH_MP_TAC(MESON[CARD_CLAUSES] `s = {} ==> CARD s = 0`) THEN
-    MATCH_MP_TAC(SET_RULE
-     `inside(s UNION t) INTER (s UNION t) = {}
-      ==> {x | x IN inside(s UNION t) INTER (s DIFF ab) /\ P x} = {}`) THEN
-    REWRITE_TAC[INSIDE_NO_OVERLAP];
-    ALL_TAC] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN MATCH_MP_TAC(REAL_ARITH
-   `q + r = &2 * x + y + &2
+                                                                    SUBST1_TAC))
+                                                                 [then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    ((o)
+                                                                    CONV_TAC
+                                                                    (GEN_SIMPLIFY_CONV
+                                                                    TOP_DEPTH_SQCONV
+                                                                    (basic_ss
+                                                                    []) 5)
+                                                                    [CARD_UNION_GEN;
+                                                                    FINITE_BOUNDED_INTEGER_POINTS;
+                                                                    FINITE_UNION;
+                                                                    BOUNDED_INSIDE;
+                                                                    BOUNDED_UNION;
+                                                                    BOUNDED_SEGMENT;
+                                                                    BOUNDED_PATH_IMAGE;
+                                                                    BOUNDED_DIFF;
+                                                                    PATH_POLYGONAL_PATH])
+                                                                    (MATCH_MP_TAC
+                                                                    (ARITH_RULE
+                                                                    `pr = 0 /\ qrp = 0 ==> (q + (r + p) - pr) - qrp = q + r + p`)))
+                                                                    (REWRITE_TAC
+                                                                    [UNION_OVER_INTER]))
+                                                                    (REWRITE_TAC
+                                                                    [
+                                                                    SET_RULE
+                                                                    `{x | x IN s /\ P x} INTER {x | x IN t /\ P x} =
+      {x | x IN (s INTER t) /\ P x}`]))
+                                                                    (RULE_ASSUM_TAC
+                                                                    (ONCE_REWRITE_RULE
+                                                                    [
+                                                                    SET_RULE
+                                                                    `s UNION segment[a,b] = segment[a,b] UNION s`])))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [NOT_IN_EMPTY;
+                                                                    EMPTY_GSPEC;
+                                                                    UNION_EMPTY]))
+                                                                    CONJ_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    (MESON
+                                                                    [CARD_CLAUSES]
+                                                                    `s = {} ==> CARD s = 0`)))
+                                                                    (MATCH_MP_TAC
+                                                                    (SET_RULE
+                                                                    `inside(s UNION t) INTER (s UNION t) = {}
+      ==> {x | x IN inside(s UNION t) INTER (s DIFF ab) /\ P x} = {}`)))
+                                                                    (
+                                                                    REWRITE_TAC
+                                                                    [INSIDE_NO_OVERLAP]);
+                                                                 ALL_TAC])
+                                                              (REWRITE_TAC
+                                                                 [GSYM
+                                                                    REAL_OF_NUM_ADD]))
+                                                           (MATCH_MP_TAC
+                                                              (REAL_ARITH
+                                                                 `q + r = &2 * x + y + &2
     ==> (iq + q / &2 - &1) + (ir + r / &2 - &1) =
-        ((iq + ir + x) + y / &2 - &1)`) THEN
-  REWRITE_TAC[SET_RULE
-   `{x | x IN (s UNION t) /\ P x} =
-    {x | x IN s /\ P x} UNION {x | x IN t /\ P x}`] THEN
-  (CONV_TAC o GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 5)
-   [CARD_UNION_GEN; FINITE_BOUNDED_INTEGER_POINTS; BOUNDED_SEGMENT;
-    BOUNDED_PATH_IMAGE; PATH_POLYGONAL_PATH; GSYM REAL_OF_NUM_SUB;
-    INTER_SUBSET; CARD_SUBSET; ARITH_RULE `x:num <= y ==> x <= y + z`] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN MATCH_MP_TAC(REAL_ARITH
-   `&2 * ab + qr = &2 * x + qab + rab + &2
+        ((iq + ir + x) + y / &2 - &1)`)))
+                                                        (REWRITE_TAC
+                                                           [SET_RULE
+                                                              `{x | x IN (s UNION t) /\ P x} =
+    {x | x IN s /\ P x} UNION {x | x IN t /\ P x}`]))
+                                                     ((o) CONV_TAC
+                                                        (GEN_SIMPLIFY_CONV
+                                                           TOP_DEPTH_SQCONV
+                                                           (basic_ss []) 5)
+                                                        [CARD_UNION_GEN;
+                                                        FINITE_BOUNDED_INTEGER_POINTS;
+                                                        BOUNDED_SEGMENT;
+                                                        BOUNDED_PATH_IMAGE;
+                                                        PATH_POLYGONAL_PATH;
+                                                        GSYM REAL_OF_NUM_SUB;
+                                                        INTER_SUBSET;
+                                                        CARD_SUBSET;
+                                                        ARITH_RULE
+                                                          `x:num <= y ==> x <= y + z`]))
+                                                  (REWRITE_TAC
+                                                     [GSYM REAL_OF_NUM_ADD]))
+                                               (MATCH_MP_TAC
+                                                  (REAL_ARITH
+                                                     `&2 * ab + qr = &2 * x + qab + rab + &2
     ==> ((ab + q) - qab) + ((ab + r) - rab) =
-        &2 * x + ((q + r) - qr) + &2`) THEN
-  SUBGOAL_THEN
-   `{x | x IN segment[a,b] /\ integral_vector x} INTER
+        &2 * x + ((q + r) - qr) + &2`)))
+                                            (SUBGOAL_THEN
+                                               `{x | x IN segment[a,b] /\ integral_vector x} INTER
     {x | x IN path_image(polygonal_path q) /\ integral_vector x} = {a,b} /\
     {x:real^2 | x IN segment[a,b] /\ integral_vector x} INTER
     {x | x IN path_image(polygonal_path r) /\ integral_vector x} = {a,b}`
-   (CONJUNCTS_THEN SUBST1_TAC)
-  THENL
-   [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-     `s SUBSET inside(q UNION r)
+                                               (CONJUNCTS_THEN SUBST1_TAC)))
+                                         [then_
+                                            (then_
+                                               (FIRST_X_ASSUM
+                                                  ((o) MATCH_MP_TAC
+                                                     (MATCH_MP
+                                                        (SET_RULE
+                                                           `s SUBSET inside(q UNION r)
       ==> s = c DIFF {a,b} /\ a IN q /\ b IN q /\ a IN r /\ b IN r /\
           inside(q UNION r) INTER (q UNION r) = {} /\
           P a /\ P b /\ a IN c /\ b IN c
           ==> {x | x IN c /\ P x} INTER {x | x IN q /\ P x} = {a,b} /\
-              {x | x IN c /\ P x} INTER {x | x IN r /\ P x} = {a,b}`)) THEN
-    ASM_REWRITE_TAC[open_segment; INSIDE_NO_OVERLAP; ENDS_IN_SEGMENT] THEN
-    ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `{x:real^2 | x IN path_image(polygonal_path q) /\ integral_vector x} INTER
+              {x | x IN c /\ P x} INTER {x | x IN r /\ P x} = {a,b}`))))
+                                               (ASM_REWRITE_TAC
+                                                  [open_segment;
+                                                  INSIDE_NO_OVERLAP;
+                                                  ENDS_IN_SEGMENT]))
+                                            (ASM_MESON_TAC
+                                               [PATHSTART_IN_PATH_IMAGE;
+                                               PATHFINISH_IN_PATH_IMAGE]);
+                                         ALL_TAC])
+                                      (SUBGOAL_THEN
+                                         `{x:real^2 | x IN path_image(polygonal_path q) /\ integral_vector x} INTER
     {x | x IN path_image(polygonal_path r) /\ integral_vector x} = {a,b}`
-  SUBST1_TAC THENL
-   [FIRST_X_ASSUM(MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-      SIMPLE_PATH_JOIN_IMP)) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o last o CONJUNCTS) THEN
-    MATCH_MP_TAC(SET_RULE
-     `P a /\ P b /\ a IN q /\ b IN q /\ a IN r /\ b IN r
+                                         SUBST1_TAC))
+                                   [then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (FIRST_X_ASSUM
+                                                  ((o) MP_TAC
+                                                     (MATCH_MP
+                                                        (REWRITE_RULE
+                                                           [IMP_CONJ]
+                                                           SIMPLE_PATH_JOIN_IMP))))
+                                               (ASM_REWRITE_TAC []))
+                                            (DISCH_THEN
+                                               ((o) ((o) MP_TAC last)
+                                                  CONJUNCTS)))
+                                         (MATCH_MP_TAC
+                                            (SET_RULE
+                                               `P a /\ P b /\ a IN q /\ b IN q /\ a IN r /\ b IN r
       ==> (q INTER r) SUBSET {a,b}
-          ==> {x | x IN q /\ P x} INTER {x | x IN r /\ P x} = {a,b}`) THEN
-    ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE; PATHFINISH_IN_PATH_IMAGE];
-    ALL_TAC] THEN
-  SIMP_TAC[CARD_CLAUSES; FINITE_INSERT; FINITE_EMPTY] THEN
-  ASM_REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN CONV_TAC NUM_REDUCE_CONV THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `x = y + &2 ==> &2 * x + &2 = &2 * y + &2 + &2 + &2`) THEN
-  REWRITE_TAC[SEGMENT_CLOSED_OPEN] THEN
-  SUBGOAL_THEN `(segment(a,b) UNION {a, b}) DIFF {a, b} = segment(a:real^2,b)`
-  SUBST1_TAC THENL
-   [MATCH_MP_TAC(SET_RULE
-     `~(a IN s) /\ ~(b IN s) ==> (s UNION {a,b}) DIFF {a,b} = s`) THEN
-    REWRITE_TAC[open_segment; IN_DIFF] THEN SET_TAC[];
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[SET_RULE
-   `P a /\ P b
+          ==> {x | x IN q /\ P x} INTER {x | x IN r /\ P x} = {a,b}`)))
+                                      (ASM_MESON_TAC
+                                         [PATHSTART_IN_PATH_IMAGE;
+                                         PATHFINISH_IN_PATH_IMAGE]);
+                                   ALL_TAC])
+                                (SIMP_TAC
+                                   [CARD_CLAUSES;
+                                   FINITE_INSERT;
+                                   FINITE_EMPTY]))
+                             (ASM_REWRITE_TAC [IN_INSERT; NOT_IN_EMPTY]))
+                          (CONV_TAC NUM_REDUCE_CONV))
+                       (MATCH_MP_TAC
+                          (REAL_ARITH
+                             `x = y + &2 ==> &2 * x + &2 = &2 * y + &2 + &2 + &2`)))
+                    (REWRITE_TAC [SEGMENT_CLOSED_OPEN]))
+                 (SUBGOAL_THEN
+                    `(segment(a,b) UNION {a, b}) DIFF {a, b} = segment(a:real^2,b)`
+                    SUBST1_TAC))
+              [then_
+                 (then_
+                    (MATCH_MP_TAC
+                       (SET_RULE
+                          `~(a IN s) /\ ~(b IN s) ==> (s UNION {a,b}) DIFF {a,b} = s`))
+                    (REWRITE_TAC [open_segment; IN_DIFF])) (SET_TAC []);
+              ALL_TAC])
+           (ASM_SIMP_TAC
+              [SET_RULE
+                 `P a /\ P b
     ==> {x | x IN s UNION {a,b} /\ P x} =
-        a INSERT b INSERT {x | x IN s /\ P x}`] THEN
-  SIMP_TAC[CARD_CLAUSES; FINITE_BOUNDED_INTEGER_POINTS;
-           BOUNDED_SEGMENT; FINITE_INSERT] THEN
-  ASM_REWRITE_TAC[IN_INSERT; IN_ELIM_THM; ENDS_NOT_IN_SEGMENT] THEN
-  REWRITE_TAC[REAL_OF_NUM_ADD; ARITH_RULE `SUC(SUC n) = n + 2`]);;
+        a INSERT b INSERT {x | x IN s /\ P x}`]))
+        (SIMP_TAC
+           [CARD_CLAUSES;
+           FINITE_BOUNDED_INTEGER_POINTS;
+           BOUNDED_SEGMENT;
+           FINITE_INSERT]))
+     (ASM_REWRITE_TAC [IN_INSERT; IN_ELIM_THM; ENDS_NOT_IN_SEGMENT]))
+  (REWRITE_TAC
+     [REAL_OF_NUM_ADD; ARITH_RULE `SUC(SUC n) = n + 2`]);
+|miz}));;
