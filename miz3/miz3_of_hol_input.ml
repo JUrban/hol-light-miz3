@@ -514,6 +514,7 @@ module Miz3_hol_input = struct
         print_types_of_subterms := types; miz3_second_parse := second)
       (fun () -> step_of_prooftree "" 1 [] t)
   let on_structured_fallback = ref (fun (_:string) -> ())
+  let on_compact_trace = ref (fun (_:step) -> ())
   (* Retain the source theorem's name when the claim itself determines
      the specialization. Parse the source expression without executing it. *)
   let source_ast source =
@@ -739,22 +740,24 @@ module Miz3_hol_input = struct
         let candidate=Prooftree(([],tm),(label,apply),[]) in
         tactic_sketch ~replay:(fun () -> tree tm steps) candidate
     | _ ->
-        let ordinary=tactic_sketch (tree tm steps) in
+        let traced=tree tm steps in
+        let ordinary=tactic_sketch traced in
         match ordinary with
-        | Sketch(kind,step) ->
-            let size=String.length(string_of_miz3_theorem step) in
-            if size < 131_072 && kind <> "tactic" then ordinary else
-            (* A short source tactic can produce many large intermediate
-               goals. The plain trace may also lose assumptions used in a
-               tactic's original order. Check the original tactic as one
-               justification and keep it when it is substantially shorter. *)
+        | Sketch("tactic",step) ->
+            let written=string_of_miz3_theorem step in
+            let size=String.length written in
+            (* The ordinary renderer can fall back to a trace with explicit
+               claims. Prefer that trace when it checks in both scopes.
+               Keep the original compound tactic available for traces that
+               lose assumptions or are too large for a speculative check. *)
             (try
               let code=protected_tactic (quoted_tactic (text (printed tactic))) in
               if String.length code > 4096 then ordinary else
               let compact=Prooftree(([],tm),(code,exec_tactic code),[]) in
               match Miz3_readable.checked !check_reader Miz3_readable.generate compact with
-              | Ok step when String.length(string_of_miz3_theorem step) <= size/2 ->
-                  Sketch("readable-direct",step)
+              | Ok compact_step when String.length(string_of_miz3_theorem compact_step) <= size/2 ->
+                  if size <= 131_072 then !on_compact_trace step;
+                  Sketch("readable-direct",compact_step)
               | _ -> ordinary
             with Failure _ | Noparse | Timeout -> ordinary)
         | _ -> ordinary

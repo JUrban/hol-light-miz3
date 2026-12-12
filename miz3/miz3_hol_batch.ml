@@ -41,11 +41,15 @@ module Miz3_hol_batch = struct
   let run_one history root at dir e =
     let deps = ref [] and phase = ref "source" in
     try
-      let previous= !Miz3_hol_input.on_structured_fallback in
+      let trace=ref None in
+      let previous= !Miz3_hol_input.on_structured_fallback
+      and previous_trace= !Miz3_hol_input.on_compact_trace in
       Miz3_hol_input.on_structured_fallback := (fun reason ->
         write (Filename.concat dir (key e.id ^ ".presentation.txt")) (cell reason ^ "\n"));
+      Miz3_hol_input.on_compact_trace := (fun step -> trace := Some step);
       let imported,used=Fun.protect
-        ~finally:(fun () -> Miz3_hol_input.on_structured_fallback := previous)
+        ~finally:(fun () -> Miz3_hol_input.on_structured_fallback := previous;
+                            Miz3_hol_input.on_compact_trace := previous_trace)
         (fun () -> import history ~root ~at e.id) in
       deps := used;
       match imported with
@@ -56,30 +60,53 @@ module Miz3_hol_batch = struct
           | Miz3_hol_input.Sketch(kind,st) -> kind,string_of_miz3_theorem st
           | Miz3_hol_input.Native text -> "upstream-miz3",text
           | _ -> assert false in
+        let count = List.length (hyp e.theorem) in
+        let original = Miz3_hol_recheck.sequent e.theorem in
+        let inspect kind txt () =
+          let open_rule=kind="UNDISCH" in
+          let statement=if open_rule then Miz3_hol_recheck.closed_statement e.theorem else concl e.theorem in
+          let parsed = parse_proof txt in
+          let header = kind="upstream-miz3" ||
+            List.exists (function _,_,Have(t,_,_) -> aconv t statement | _ -> false) parsed in
+          header,check_proof parsed in
+        let matches kind (header,(_,errors,th)) =
+          header && errors=(0,0,0) && hyp th=[] &&
+          Miz3_hol_recheck.sequent (if kind="UNDISCH" then Miz3_hol_recheck.restore_hypotheses count th else th)=original in
+        (* The direct compound tactic is already available. Try its trace
+           with the ordinary checker before committing the exported text. *)
+        let kind,txt,checked = match !trace with
+          | Some step when kind="readable-direct" ->
+              let proposed=string_of_miz3_theorem step in
+              let old_timeout= !timeout and old_by= !by_item_cache and old_just= !just_cache in
+              let candidate=Fun.protect
+                ~finally:(fun () -> timeout:=old_timeout;by_item_cache:=old_by;just_cache:=old_just)
+                (fun () ->
+                  timeout:=min 4 old_timeout; by_item_cache:=undefined; just_cache:=undefined;
+                  try let checked=inspect "readable-structured" proposed () in
+                      if matches "readable-structured" checked then Some checked else None
+                  with Failure _ | Noparse | Timeout | Mizar_error _ | Env.Error _ -> None) in
+              (match candidate with
+               | Some proof -> "readable-structured",proposed,Some proof
+               | None -> kind,txt,None)
+          | _ -> kind,txt,None in
         let prefix = Filename.concat dir (key e.id) in
         write (prefix ^ ".miz") txt;
         if kind<>"upstream-miz3" then write (prefix ^ ".exported.tsv")
           (Printf.sprintf "%s\t%s\t%s\n" e.id (Digest.to_hex(Digest.string txt))
-            (Digest.to_hex(Digest.string(Miz3_hol_recheck.sequent e.theorem))));
+            (Digest.to_hex(Digest.string original)));
         phase := "check";
         if kind="upstream-miz3" && used=[] && hyp e.theorem=[] &&
            !original_native e.id e.theorem then
           receipt dir e "checked" "upstream-miz3,checked-at-original-binding" []
         else begin
         let open_rule=kind="UNDISCH" in
-        let count = List.length (hyp e.theorem) in
-        let statement=if open_rule then Miz3_hol_recheck.closed_statement e.theorem else concl e.theorem in
         (* Upstream quotations may derive their statement from a sequence
            of "thus" steps. In both formats compare the whole kernel sequent. *)
-        let inspect () =
-          let parsed = parse_proof txt in
-          let header = kind="upstream-miz3" ||
-            List.exists (function _,_,Have(t,_,_) -> aconv t statement | _ -> false) parsed in
-          header,check_proof parsed in
-        let header,(steps,(a,b,c),th) = if kind="upstream-miz3" then
-          !at_native e.id (fun () -> miz3_native_quotation inspect) else inspect () in
-        if header && (a,b,c)=(0,0,0) && hyp th=[] &&
-           Miz3_hol_recheck.sequent (if open_rule then Miz3_hol_recheck.restore_hypotheses count th else th)=Miz3_hol_recheck.sequent e.theorem
+        let (header,(steps,(a,b,c),_) as result) = match checked with
+          | Some result -> result
+          | None -> if kind="upstream-miz3" then
+              !at_native e.id (fun () -> miz3_native_quotation (inspect kind txt)) else inspect kind txt () in
+        if matches kind result
         then begin
           let flags=if !Miz3_hol_input.changed_fixity then ["source-and-reader-grammar"] else [] in
           if open_rule then write (prefix ^ ".rule")

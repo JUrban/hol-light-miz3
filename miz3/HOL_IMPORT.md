@@ -174,6 +174,8 @@ During original HOL bootstrap checks before `sets.ml` defines `IN_ELIM_THM`, Miz
 
 ## Reading the generated steps
 
+When a compound source tactic has a trace with explicit intermediate claims, the batch checks that trace against the complete original kernel sequent before selecting it. The batch keeps the original compound justification available if its trace fails the check. The independent reader checks the saved proof as usual.
+
 A source tactic can introduce a conjunction as a premise and split the conclusion in the same refinement. When each branch is already among the introduced facts, the exporter shares the premise and checks a single citation. Later developments can also extend HOL's default rewrite net. For an intermediate `REWRITE_TAC` with an explicit list of theorem names, the exporter can use `PURE_REWRITE_TAC` if the ordinary reader's rewrite changed the subgoals. It compares every subgoal and its labelled assumptions in both environments before choosing that spelling.
 
 The legacy `PROVE` wrapper in the transcendence article accepts theorems with hypotheses. For a closed theorem the exporter follows the supplied tactic. For an open one it checks a closed implication and restores the original assumptions in the ordinary reader. A binding such as `OLD_SUM = sum` can predate a library that rebinds the OCaml name `sum`. If the saved theorem is a registered HOL definition and the later name has changed, the proof cites the defining constant. That citation works at the original file position and after the later library has loaded.
