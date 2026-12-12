@@ -1,0 +1,34 @@
+{
+  "checkpoint": "native-155.zip",
+  "files": [
+    {
+      "archive": "multivariate-degree-original-prerequisites-original-exact-retained-call-offsets/archives/c196c2bfdfcc16be0890.zip",
+      "exact_whole_file_sequents": 381,
+      "file": "Multivariate/degree.ml",
+      "independent_proof_targets": [
+        "@binding:Multivariate/degree.ml:4574:15:__miz3_local_217249:0",
+        "@binding:Multivariate/degree.ml:4800:15:__miz3_local_228080:0",
+        "@binding:Multivariate/degree.ml:4820:15:__miz3_local_228986:0",
+        "@binding:Multivariate/degree.ml:5029:15:__miz3_local_239950:0",
+        "@binding:Multivariate/degree.ml:9305:14:__miz3_local_453434:0",
+        "@binding:Multivariate/degree.ml:9484:14:__miz3_local_462687:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Multivariate/degree.ml": "5a958750417529c44b8c7b30c4c07ea9e33d27e6d636c7763a82c74e4503c523"
+        },
+        "loads": [
+          "Multivariate/degree.ml"
+        ],
+        "original_source_sha256": "7371f3c29843e32c8c54e29440ff1706d6bd3d51ceeba217b73a6dccd1fa577e",
+        "shared_needs_in_order": [
+          "Multivariate/homology.ml",
+          "Multivariate/polytope.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "other_attempts": []
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47559"
+}
