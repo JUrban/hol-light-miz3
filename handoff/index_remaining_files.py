@@ -43,14 +43,18 @@ def optional(archive, member):
 
 def call_binding_positions(spans):
     positions = defaultdict(set)
+    enclosing = defaultdict(set)
     if spans is not None:
         for line in spans.read_text().splitlines():
             fields = line.split('\t')
             if len(fields) != 9 or fields[0] == '!':
                 continue
             file, line, column, name, start, end, *_ = fields
-            positions[file, int(start), int(end)].add((int(line), int(column), name))
-    return positions
+            start, end = int(start), int(end)
+            position = int(line), int(column), name
+            positions[file, start, end].add(position)
+            enclosing[file, name].add((start, end, *position))
+    return positions, enclosing
 
 
 def selector_positions(selectors):
@@ -224,7 +228,7 @@ def evidence_rows(source, corpus, state=None, spans=None):
     site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
     retained_calls = group((row for row in table(source, REFERENCE + 'proof-sites.tsv')
                             if row['placement'] == 'original call retained'), lambda row: row['file'])
-    positions = call_binding_positions(spans)
+    positions, enclosing = call_binding_positions(spans)
     checked = {}
     if positions:
         for proof in table(corpus, 'proof-index.tsv'):
@@ -291,6 +295,14 @@ def evidence_rows(source, corpus, state=None, spans=None):
             raise ValueError(f'Archived unresolved binding count disagrees for {file}')
         attempts = selector_positions(row['selector'] for row in failures[file])
         original_sequents = selector_positions(row['selector'] for row in gaps[file])
+
+        def binding_evidence(line, column, name):
+            key = f'@binding:{file}:{line}:{column}:{name}'
+            return dict(line=line, byte_column=column, name=name,
+                        outstanding_attempt_selectors=attempts.get(key, []),
+                        outstanding_sequent_selectors=original_sequents.get(key, []),
+                        independently_checked=[checked[s] for s in by_position.get(key, [])])
+
         for check in original_native[file]:
             if (check['original_sha256'] != counts['original_sha256'] or
                     any(check[field] not in corpus.NameToInfo for field in ('positions_file', 'loader', 'transcript', 'proof_receipt'))):
@@ -303,15 +315,16 @@ def evidence_rows(source, corpus, state=None, spans=None):
             call = dict(original_range=[start, end], enclosing_bindings=site['enclosing_bindings'])
             if 'original_call_sha256' in site:
                 call['original_call_sha256'] = site['original_call_sha256']
-            bindings = []
-            for line, column, name in sorted(positions.get((file, start, end), ())):
-                key = f'@binding:{file}:{line}:{column}:{name}'
-                bindings.append(dict(line=line, byte_column=column, name=name,
-                                     outstanding_attempt_selectors=attempts.get(key, []),
-                                     outstanding_sequent_selectors=original_sequents.get(key, []),
-                                     independently_checked=[checked[s] for s in by_position.get(key, [])]))
+            bindings = [binding_evidence(*position) for position in sorted(positions.get((file, start, end), ()))]
             if bindings:
                 call['original_binding_positions'] = bindings
+            outer_name = site['enclosing_bindings'].split('/', 1)[0]
+            outer = [dict(binding_evidence(line, column, name), original_binding_range=[first, last])
+                     for first, last, line, column, name in sorted(enclosing.get((file, outer_name), ()))
+                     if 0 <= first <= start < end <= last <= int(counts['original_bytes'])
+                     and (first, last) != (start, end)]
+            if outer:
+                call['enclosing_binding_positions'] = outer
             calls.append(call)
         if counts['literal_calls_found'] and len(calls) != (
                 int(counts['literal_calls_found']) - int(counts['literal_calls_covered'])):

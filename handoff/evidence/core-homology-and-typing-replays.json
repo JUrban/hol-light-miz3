@@ -1,0 +1,319 @@
+{
+  "checkpoint": "native-128.zip",
+  "replays": [
+    {
+      "adopted_selectors": [
+        "@binding:define.ml:478:20:__miz3_local_21616:0",
+        "@binding:define.ml:532:14:__miz3_local_24107:0",
+        "@binding:define.ml:550:18:__miz3_local_24955:0",
+        "@binding:define.ml:554:18:__miz3_local_25135:0",
+        "@binding:define.ml:897:22:__miz3_local_41428:0",
+        "@binding:define.ml:905:23:__miz3_local_41760:0",
+        "@binding:define.ml:920:22:__miz3_local_42461:0"
+      ],
+      "archives": [
+        "original-core-fixed-local-proof-retry/archives/ed0ae476c5fb8b1c583e.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 0
+      },
+      "checked_sha256": "d743fd20c4a7796df207cbe3552eb19e8fa878d2d90a1bdc75c55f5f0e029a0a",
+      "file": "define.ml",
+      "matched_sequents": 40,
+      "original_context": {
+        "loads": [
+          "define.ml"
+        ],
+        "original_bootstrap": {
+          "original_hol_lib_prefix_sha256": "277b6a7f8b0400e876760448aa17b9e7fc4a31bb0593fd021723baab3a5ac092",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+        }
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47207",
+      "rewritten_selectors": []
+    },
+    {
+      "adopted_selectors": [
+        "@binding:int.ml:1124:21:__miz3_local_49547:0",
+        "@binding:int.ml:1775:12:__miz3_local_77676:0"
+      ],
+      "archives": [
+        "original-core-fixed-local-proof-retry/archives/e2d65d0be3d41119b688.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 0
+      },
+      "checked_sha256": "12c5a9adafee1124fa18cd874489c4f4a9c9116743f10b112cd446bcaf72050a",
+      "file": "int.ml",
+      "matched_sequents": 497,
+      "original_context": {
+        "loads": [
+          "int.ml"
+        ],
+        "original_bootstrap": {
+          "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+        }
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47218-topology-homology-bootstrap-and-typing-replays",
+      "rewritten_selectors": []
+    },
+    {
+      "adopted_selectors": [
+        "@binding:ind_types.ml:1422:14:__miz3_local_66499:0",
+        "@binding:ind_types.ml:1427:14:__miz3_local_66690:0",
+        "@binding:ind_types.ml:1434:14:__miz3_local_66965:0",
+        "@binding:ind_types.ml:1439:14:__miz3_local_67204:0",
+        "@binding:ind_types.ml:1443:14:__miz3_local_67412:0",
+        "@binding:ind_types.ml:1448:14:__miz3_local_67657:0"
+      ],
+      "archives": [
+        "original-core-fixed-local-proof-retry/archives/0f363a47d657941a7fe0.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 0
+      },
+      "checked_sha256": "c19114606612fd5ec9b6694e8a0b8229824daba8bdd23aa330c07bc558bde8b4",
+      "file": "ind_types.ml",
+      "matched_sequents": 30,
+      "original_context": {
+        "loads": [
+          "ind_types.ml"
+        ],
+        "original_bootstrap": {
+          "original_hol_lib_prefix_sha256": "15a7e96d4d48914725694e6aace6a227efeda5bc27d476fd59abd6236eaf8250",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+        }
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47234",
+      "rewritten_selectors": []
+    },
+    {
+      "adopted_selectors": [
+        "@binding:Multivariate/homology.ml:1455:13:__miz3_local_67230:0",
+        "@binding:Multivariate/homology.ml:4145:12:__miz3_local_204791:0",
+        "@binding:Multivariate/homology.ml:4195:12:__miz3_local_207559:0",
+        "@binding:Multivariate/homology.ml:4224:12:__miz3_local_209039:0",
+        "@binding:Multivariate/homology.ml:4309:12:__miz3_local_213297:0",
+        "@binding:Multivariate/homology.ml:4358:12:__miz3_local_215816:0",
+        "@binding:Multivariate/homology.ml:4387:12:__miz3_local_217273:0"
+      ],
+      "archives": [
+        "homology-retained-local-proofs-original-context/archives/8513c52834c3c07b3d77.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 0
+      },
+      "checked_sha256": "8808fef0b272b7ed77b1db75d3fd8d6795bc46e1bdca7225048a4fc65c8ff23b",
+      "file": "Multivariate/homology.ml",
+      "matched_sequents": 329,
+      "original_context": {
+        "loads": [
+          "Multivariate/homology.ml"
+        ],
+        "original_context": "fresh ordinary HOL process",
+        "original_source_sha256": "8a8faa298af1b2b9062668f68340b82db7ed50d1bd545378674da3e66b15ebca",
+        "shared_needs_in_order": [
+          "Library/frag.ml",
+          "Library/grouptheory.ml",
+          "Multivariate/metric.ml"
+        ]
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47218-topology-homology-bootstrap-and-typing-replays",
+      "rewritten_selectors": []
+    },
+    {
+      "adopted_selectors": [],
+      "archives": [
+        "real-transcendental-original-ranked-typing/archives/13ef11c533e36b48a582.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 6341
+      },
+      "checked_sha256": "da92b27aff3a66a550c0d8d9d0dfa751847158487b5b7fd43bdac3e3f9b7503b",
+      "file": "Library/calc_real.ml",
+      "matched_sequents": 66,
+      "original_context": {
+        "loads": [
+          "Library/analysis.ml",
+          "Library/transc.ml",
+          "Library/calc_real.ml",
+          "Examples/machin.ml",
+          "Examples/polylog.ml",
+          "Library/poly.ml"
+        ],
+        "original_profile": "Library/analysis-transc",
+        "shared_needs_in_order": [
+          "Library/analysis.ml",
+          "Library/transc.ml"
+        ]
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47207-real-transcendental-original-ranked-typing",
+      "rewritten_selectors": [
+        "@binding:Library/calc_real.ml:1151:4:STEPS_EXP_4:0",
+        "@binding:Library/calc_real.ml:191:4:REALCALC_INV_LEMMA:0"
+      ]
+    },
+    {
+      "adopted_selectors": [],
+      "archives": [
+        "real-transcendental-original-ranked-typing/archives/13ef11c533e36b48a582.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 514,
+        "before": 24733
+      },
+      "checked_sha256": "4e78dfcc2dd8797c0bb5eaf8bbd873b02a48059b0d2cd051a11f79f6d2a42a17",
+      "file": "Examples/polylog.ml",
+      "matched_sequents": 5,
+      "original_context": {
+        "loads": [
+          "Library/analysis.ml",
+          "Library/transc.ml",
+          "Library/calc_real.ml",
+          "Examples/machin.ml",
+          "Examples/polylog.ml",
+          "Library/poly.ml"
+        ],
+        "original_profile": "Library/analysis-transc",
+        "shared_needs_in_order": [
+          "Library/analysis.ml",
+          "Library/transc.ml"
+        ]
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47207-real-transcendental-original-ranked-typing",
+      "rewritten_selectors": [
+        "@binding:Examples/polylog.ml:247:4:POLYLOG_DERIVATIVE:0",
+        "@binding:Examples/polylog.ml:427:4:POLYLOG_THM:0"
+      ]
+    },
+    {
+      "adopted_selectors": [],
+      "archives": [
+        "100-four_squares-original-prerequisites-ranked-typing-fresh-ordinary/archives/0d147554fc9d8f95fc02.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 21428
+      },
+      "checked_sha256": "8ff4c7693f6c78a215a953b491defd348b413797b38bf5d5ceffa868684e4687",
+      "file": "100/four_squares.ml",
+      "matched_sequents": 37,
+      "original_context": {
+        "loads": [
+          "100/four_squares.ml"
+        ],
+        "original_source_sha256": "db543a45a9432f562ee582169e9b8a3f808fdd4182ed5bc1154d2a053fa5a232",
+        "shared_needs_in_order": [
+          "Library/prime.ml",
+          "Library/analysis.ml"
+        ]
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47242-100-four-squares-ranked-typing",
+      "rewritten_selectors": [
+        "@binding:100/four_squares.ml:259:4:PIGEONHOLE_LEMMA_P12:0",
+        "@binding:100/four_squares.ml:473:4:AUBREY_LEMMA_4:0",
+        "@binding:100/four_squares.ml:791:4:LAGRANGE_REAL_NUM:0"
+      ]
+    },
+    {
+      "adopted_selectors": [
+        "@binding:Examples/padics.ml:13:21:__miz3_local_697:0",
+        "@binding:Examples/padics.ml:255:11:__miz3_local_12528:0",
+        "@binding:Examples/padics.ml:265:11:__miz3_local_12852:0",
+        "@binding:Examples/padics.ml:276:11:__miz3_local_13242:0",
+        "@binding:Examples/padics.ml:288:21:__miz3_local_13715:0",
+        "@binding:Examples/padics.ml:620:14:__miz3_local_30015:0",
+        "@binding:Examples/padics.ml:643:30:__miz3_local_31337:0",
+        "@binding:Examples/padics.ml:695:17:__miz3_local_33942:0",
+        "@binding:Examples/padics.ml:710:14:__miz3_local_34807:0",
+        "@binding:Examples/padics.ml:758:36:__miz3_local_37258:0"
+      ],
+      "archives": [
+        "padics-retained-local-proofs-fresh-ordinary/archives/1d95bf5ebf24b11981ae.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 0
+      },
+      "checked_sha256": "d229d8c1846075a941e0b0f1f5d5571408ef1fd2150a3f191f20c803f14a03a3",
+      "file": "Examples/padics.ml",
+      "matched_sequents": 71,
+      "original_context": {
+        "loads": [
+          "Examples/padics.ml"
+        ],
+        "original_source_sha256": "8350ab8da86fb0e21a3e5cd2518264bb65cd4510e64232f995bdae0f386e4b22",
+        "shared_needs_in_order": [
+          "Library/prime.ml",
+          "Multivariate/metric.ml"
+        ]
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47228",
+      "rewritten_selectors": []
+    },
+    {
+      "adopted_selectors": [
+        "@binding:lists.ml:752:13:__miz3_local_28280:0",
+        "@binding:lists.ml:781:13:__miz3_local_29450:0",
+        "@binding:lists.ml:810:13:__miz3_local_30610:0",
+        "@binding:lists.ml:837:13:__miz3_local_31707:0"
+      ],
+      "archives": [
+        "original-lists-fixed-local-proof-retry/archives/d8da03d3db185d43f631.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 0
+      },
+      "checked_sha256": "682789fc117e97e7876549b6d574cc606d49b90872ad0300b95c6975bd6bd0f1",
+      "file": "lists.ml",
+      "matched_sequents": 112,
+      "original_context": {
+        "loads": [
+          "lists.ml"
+        ],
+        "original_bootstrap": {
+          "original_hol_lib_prefix_sha256": "89b6a69ba2f911b7da05c2ef5f4657f0a5f25bc144d734f5a63b7c2c0233bee3",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+        }
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47242-100-four-squares-ranked-typing",
+      "rewritten_selectors": []
+    },
+    {
+      "adopted_selectors": [
+        "@binding:Arithmetic/arithprov.ml:12:11:__miz3_local_528:0",
+        "@binding:Arithmetic/arithprov.ml:313:12:__miz3_local_13481:0",
+        "@binding:Arithmetic/arithprov.ml:324:12:__miz3_local_14023:0",
+        "@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0"
+      ],
+      "archives": [
+        "arithmetic-retained-proofs-original-driver/archives/c89df8a7ed9eca33801a.zip"
+      ],
+      "changed_explicit_annotations": {
+        "after": 0,
+        "before": 0
+      },
+      "checked_sha256": "8048a99eb2cf74ff1c73a10f6624ecbe379adfbb930413eaab5b46aca7d1bac6",
+      "file": "Arithmetic/arithprov.ml",
+      "matched_sequents": 52,
+      "original_context": {
+        "checkpoint_driver_prefix_sha256": "5609be832e2c04742c80f212c5089156354ed46f7214b8c66966fbcb05c3caa6",
+        "loads": [
+          "Arithmetic/make.ml"
+        ],
+        "original_driver_sha256": "810e98779e15d5cb4f11ae4269008348e9404f35531f06a2d24580e41e7f97f3",
+        "original_source_sha256": "4c89fd9bd05ca9af052a62d45acd63f220e458d1dc0cacb094669d0cb3a2b141"
+      },
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47242-100-four-squares-ranked-typing",
+      "rewritten_selectors": []
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
