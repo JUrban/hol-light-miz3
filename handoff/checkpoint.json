@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1457,
-  "member_count": 12474,
+  "raw_archives": 1458,
+  "member_count": 12476,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -846,6 +846,11 @@
       "file": "native-161.zip",
       "bytes": 928826,
       "sha256": "cc655406b05a96e437b10c96fabf94d2f106178f6e3e9b66d306fb4cadbdbdaf"
+    },
+    {
+      "file": "native-162.zip",
+      "bytes": 99110,
+      "sha256": "57bcdd8e34ef553d608e436ae1cad1ed3101af65e091b552d795cc73485f706b"
     }
   ],
   "migration_checkpoint": {
@@ -3516,6 +3521,15 @@
         "source/Examples/apery.ml": {
           "archives": 1,
           "independently_checked_positions": 0
+        }
+      }
+    },
+    {
+      "part": "native-162.zip",
+      "native_runs": {
+        "Arithmetic/make": {
+          "archives": 1,
+          "independently_checked_positions": 3
         }
       }
     }

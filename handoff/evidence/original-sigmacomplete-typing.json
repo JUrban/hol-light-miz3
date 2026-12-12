@@ -1,0 +1,55 @@
+{
+  "checkpoint": "native-162.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47589-original-sigmacomplete-typing",
+  "independent_archive": "arithmetic-original-axiom-and-ranked-typing/archives/a4ecd1940e8f9a1c0bf5.zip",
+  "original_replay": {
+    "checkpoint_driver_prefix_sha256": "5609be832e2c04742c80f212c5089156354ed46f7214b8c66966fbcb05c3caa6",
+    "checkpoint_original_loads": [
+      "Library/rstc.ml",
+      "Library/prime.ml",
+      "Arithmetic/fol.ml",
+      "Arithmetic/definability.ml",
+      "Arithmetic/tarski.ml"
+    ],
+    "files": {
+      "Arithmetic/sigmacomplete.ml": "81bbe72df6c8db140157c6efe5c53f8c0ccba8f582400f6d94699711216b1802"
+    },
+    "loads": [
+      "Arithmetic/make.ml"
+    ],
+    "original_driver": "Arithmetic/make.ml",
+    "original_driver_sha256": "810e98779e15d5cb4f11ae4269008348e9404f35531f06a2d24580e41e7f97f3",
+    "original_driver_window": [
+      894,
+      1270
+    ],
+    "original_source_sha256": {
+      "Arithmetic/sigmacomplete.ml": "1d22d224a754ea41dccb5efe06669f661de7dc001679e2cf8a6988dbd4e8c97e"
+    },
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "original_sequents_matched": 52,
+  "selected": [
+    {
+      "after": 0,
+      "after_bytes": 25164,
+      "before": 3256,
+      "before_bytes": 119005,
+      "selector": "@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST_FORMSUBST_SAME_NONE:0"
+    },
+    {
+      "after": 0,
+      "after_bytes": 347957,
+      "before": 20224,
+      "before_bytes": 778123,
+      "selector": "@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0"
+    },
+    {
+      "after": 0,
+      "after_bytes": 9524,
+      "before": 1449,
+      "before_bytes": 49182,
+      "selector": "@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0"
+    }
+  ]
+}
