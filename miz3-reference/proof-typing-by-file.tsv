@@ -59,7 +59,7 @@ Logic/lpo.ml	45	22122	103
 Logic/linear.ml	29	22045	145
 Model/syntax.ml	33	20705	133
 Logic/givensem.ml	45	20350	113
-Jordan/metric_spaces.ml	171	19707	129
+Jordan/metric_spaces.ml	207	20119	129
 Divstep/idivstep.ml	45	18890	51
 Library/matroids.ml	156	18827	61
 Logic/prolog.ml	23	18713	120

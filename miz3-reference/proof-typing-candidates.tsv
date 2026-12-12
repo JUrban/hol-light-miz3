@@ -2180,6 +2180,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:6032:4:SUBRING_OF_EPIMORPHI
 Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:102:4:TARSKI_AXIOM_7_EUCLIDEAN:0	0	59	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18938:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2160:4:open_inters:0	0	58	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4121:4:RING_IDEAL_QUOTIENT:0	0	58	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18507:5:SIMPLY_CONNECTED_EQ_WINDING_NUMBER_ZERO:0	0	57	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18508:5:SIMPLY_CONNECTED_EQ_PATH_INTEGRAL_ZERO:0	0	57	
@@ -2370,6 +2371,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:6161:4:RETRACTION_MAPS_SU
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31404:4:BAIRE_COMPOSE_CONTINUOUS:0	0	33	
 100/transcendence.ml	@binding:100/transcendence.ml:3252:4:POWSER_MUL_0:0	0	32	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:18217:4:graph_isomorphic_trans:0	0	32	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3528:4:continuous_sum:0	0	32	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16616:4:GROUP_EXACTNESS_ISOMORPHISM_EQ_MONO_EPI:0	0	32	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18387:4:POWSER_MUL_0:0	0	32	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2959:4:SUBRING_GENERATED:0	0	32	
@@ -2466,6 +2468,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:33753:4:BAIRE_FSIGMA_
 sets.ml	@binding:sets.ml:1413:4:FINITE_UNION_IMP:0	0	27	
 100/platonic.ml	@binding:100/platonic.ml:265:4:STD_ICOSAHEDRON:0	0	26	
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:86:4:CNJ_QUAT:0	0	26	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5391:4:compact_closed:0	0	26	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:14986:4:FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_CYCLIC_GROUPS:0	0	26	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7386:4:RING_HOMOMORPHISM_OF_SND:0	0	26	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1081:4:HOMOTOPIC_INTO_RETRACT:0	0	26	
@@ -2552,6 +2555,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:16731:4:GREEDY_CAPTURE_N:0	0	22	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2017:4:II_COMMUTATOR_UNBOUNDED_HERM:0	0	22	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:17263:4:pconn_trans:0	0	22	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5569:4:compact_totally_bounded:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2059:4:SUBGROUP_GENERATED:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2449:4:SUBGROUP_GENERATED_INSERT_ID:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3948:4:GROUP_ISOMORPHISMS_PROD_GROUP_SWAP:0	0	22	
@@ -2668,6 +2672,8 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2016:4:SEQITERATE_SPLIT_NUMSEG_GEOMGA:0	0	19	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:15088:4:subf_cont:0	0	19	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:26306:4:mk_segment_eq:0	0	19	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2085:4:closed_inter:0	0	19	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4570:4:center_FINITE:0	0	19	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2413:4:FINITE_EXTENSION:0	0	19	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5269:4:GROUP_STABILIZER_NONEMPTY:0	0	19	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8156:4:NORMAL_SUBGROUP_GROUP_KERNEL:0	0	19	
@@ -2705,6 +2711,8 @@ sets.ml	@binding:sets.ml:3767:4:INFINITE_ENUMERATE_SUBSET:0	0	19
 100/platonic.ml	@binding:100/platonic.ml:1626:4:PLATONIC_SOLIDS_LIMITS:0	0	18	
 EC/jacobian.ml	@binding:EC/jacobian.ml:197:4:WEIERSTRASS_OF_JACOBIAN_NEG:0	0	18	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:145:4:MONTGOMERY_XZ_XMAP:0	0	18	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3634:4:converge_cauchy:0	0	18	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5328:4:closed_compact:0	0	18	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2122:4:RING_SPANNING_TRANS:0	0	18	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3885:4:GROUP_HOMOMORPHISM_OF_SND:0	0	18	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4328:4:IDEAL_GENERATED_INSERT_ZERO:0	0	18	
@@ -2732,6 +2740,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 EC/montgomery.ml	@binding:EC/montgomery.ml:174:4:MONTGOMERY_POINT_ADD:0	0	17	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:16895:4:preimage_compact:0	0	17	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:28066:4:finite_augment1:0	0	17	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3377:4:metric_continuous_continuous:0	0	17	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13373:4:GROUP_SEMIDIRECT_SUM_KER_IM:0	0	17	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16534:4:GROUP_EXACTNESS_EPIMORPHISM:0	0	17	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20575:4:ISOMORPHIC_RING_POWSER_POWSER:0	0	17	
@@ -2774,6 +2783,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:18358:4:p
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21047:4:set_dist_eq:0	0	16	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:57686:4:card_surj_bij:0	0	16	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:499:4:preimage_unions:0	0	16	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5989:4:compact_complete:0	0	16	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:973:4:INTER_FINITE:0	0	16	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1722:4:GROUP_SUM_IMAGE:0	0	16	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3807:4:GROUP_MONOMORPHISM_TO_TRIVIAL_GROUP:0	0	16	
@@ -2869,6 +2879,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:20257:4:b
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21183:4:graph_vertex_2:0	0	14	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:22345:4:continuous_uninduced:0	0	14	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:31953:4:planar_graph_hv:0	0	14	
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5936:4:subseq_cauchy:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12358:4:FINITE_GROUP_ZPOW_INJECTIVE_EQ:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13840:4:GROUP_MONOMORPHISM_ABELIAN_GROUP_SUM:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3494:4:SUBGROUP_OF_HOMOMORPHIC_PREIMAGE:0	0	14	

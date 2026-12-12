@@ -10350,7 +10350,7 @@ Jordan/jordan_curve_theorem.ml	1694	1793	REAL_PROP_LT_SQRT'	checked call	@bindin
 Jordan/jordan_curve_theorem.ml	1504039	1504132	continuous_real_const/lemma	within a checked replacement	@binding:Jordan/jordan_curve_theorem.ml:52770:4:continuous_real_const:0	18dbcabe389093da245e17beebc0a9734143cd37329b577c48874d63cf215f93
 Jordan/metric_spaces.ml	41254	41281	euclid1_abs	within a checked replacement	@binding:Jordan/metric_spaces.ml:1619:4:euclid1_abs:0	1a396ae1f47968be2f0b54bcb191d413b225972e80d213b5a3c02713fe2d9cd0
 Jordan/metric_spaces.ml	41430	41458	euclid1_abs	within a checked replacement	@binding:Jordan/metric_spaces.ml:1619:4:euclid1_abs:0	53b124fb9e1156634a430fb43f98ec2acccc253d8146d14cda5a57d9470fe2c2
-Jordan/metric_spaces.ml	111761	111875	integer_cube_finite	original call retained		6012f071504ed7e3597b9d4fb637db9a21f8de17ff4a9b77b2c3455a209dc7c0
+Jordan/metric_spaces.ml	111761	111875	integer_cube_finite	within a checked replacement	@binding:Jordan/metric_spaces.ml:4189:4:integer_cube_finite:0	6012f071504ed7e3597b9d4fb637db9a21f8de17ff4a9b77b2c3455a209dc7c0
 Jordan/metric_spaces.ml	118565	118625	totally_bounded_cube	original call retained		10ae32b21cbc5443cf56eb162983268cd92d1d943d4d7ab7d6d73f158a75f71c
 Jordan/metric_spaces.ml	118848	118908	totally_bounded_cube	original call retained		10ae32b21cbc5443cf56eb162983268cd92d1d943d4d7ab7d6d73f158a75f71c
 Jordan/metric_spaces.ml	119301	119348	totally_bounded_cube	original call retained		c0a31725c0d9257746ad93798ea04a20c7a01564a728d3a054f1db10ed356541

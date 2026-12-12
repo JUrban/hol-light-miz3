@@ -5,7 +5,7 @@ n	197381
 y	178422
 s	173874
 i	171986
-f	167622
+f	167637
 p	150656
 a	150237
 t	112900
@@ -16,7 +16,7 @@ b	97146
 real_mul	86539
 real_lt	82003
 v	73585
-u	70384
+u	70387
 c	65799
 real_le	65686
 z	64878
@@ -69,8 +69,8 @@ N	13927
 lift	13601
 topspace	13127
 real_neg	12777
-V	12555
-FINITE	12519
+V	12608
+FINITE	12534
 p'	12207
 UNIONS	11968
 IN	11081
@@ -78,9 +78,9 @@ $	11018
 SND	10833
 open_in	10797
 a1	10550
+X	9886
 f'	9822
 FST	9762
-X	9723
 ALL2	9596
 C	9475
 y'	9371
@@ -142,13 +142,13 @@ pts	4790
 FACT	4770
 vsum	4764
 T	4751
+U	4660
 m'	4649
 q'	4622
 vector_neg	4582
 int_sub	4547
 int_mul	4543
-Y	4520
-U	4513
+Y	4536
 int_neg	4419
 lebesgue_measurable	4401
 s2	4395

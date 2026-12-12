@@ -6,6 +6,8 @@ See the [migration report](handoff/REPORT.md) for audited coverage, proof automa
 
 ## Migration checkpoint
 
+Checkpoint part `native-109.zip` preserves 598 independent checks. It adds 561 Probability proofs through the original Martingales driver boundary, 36 proofs from the earlier Jordan metric-spaces article, and the Bitmatch initializer exported using its quoted local witness.
+
 Checkpoint part `native-108.zip` preserves 48 independent checks from Dirichlet, an earlier Jordan article, and the Cooper conversion initializers. It retains the original Bitmatch attempt and adds source ranges and original HOL signatures for five runtime theorem generators in Ramsey, HOL By, Frag, and Word Automata.
 
 Checkpoint part `native-107.zip` preserves 62 independently checked proofs. It includes all 39 Constructible proofs from the run that compiled the checker before the article bound `length`, and 23 more Dirichlet proofs from the original prerequisites. It also retains the original signatures and source ranges for three record theorem generators.
@@ -60,7 +62,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 44,011 independently checked proofs across 437 original files and has 418 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 116 embedded sequents in `Examples/cooper.ml`. [Download the 44,011-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-44011).
+The latest source edition embeds 44,047 independently checked proofs across 437 original files and has 418 complete-file receipts. It adds 36 proofs. The original loading contexts returned the rewritten files after checking 207 embedded sequents in `Jordan/metric_spaces.ml`. [Download the 44,047-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-44047).
+
+The prior source edition embeds 44,011 independently checked proofs across 437 original files and has 418 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 116 embedded sequents in `Examples/cooper.ml`. [Download the 44,011-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-44011).
 
 The prior source edition embeds 44,009 independently checked proofs across 437 original files and has 418 complete-file receipts. It adds 42 proofs. The original loading contexts returned the rewritten files after checking 61 embedded sequents in `100/dirichlet.ml`. [Download the 44,009-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-44009).
 

@@ -47,7 +47,7 @@ Examples/combin	checked	Examples/combin.ml	runs/corpus-main/eda4b8fcd5b1a22670ab
 Ntrie/ntrie	checked	Ntrie/ntrie.ml	runs/corpus-main/fb0a96349e976a743b24/
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read	checked	RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	runs/corpus-main/53bfcbc174c0431f0edc/|runs/repair-wave-12-RichterHilbertAxiomGeometry-TarskiAxiomGeometry_read/53bfcbc174c0431f0edc/|runs/repair-wave-13-RichterHilbertAxiomGeometry-TarskiAxiomGeometry_read/53bfcbc174c0431f0edc/|runs/repair-wave-20-RichterHilbertAxiomGeometry-TarskiAxiomGeometry_read/53bfcbc174c0431f0edc/
 100/inclusion_exclusion	checked	100/inclusion_exclusion.ml	runs/corpus-main/b0a23253bef45910dfa9/
-Examples/cooper	partial	Examples/cooper.ml	runs/corpus-main/af52a617926c91731d44/|runs/repair-wave-08-anonymous/af52a617926c91731d44/|runs/repair-wave-53-static-local-backfill/99279ee3b3bf4c80631a/|runs/automatic-local-examples-cooper-provenance-inferred-23582-26922-core-fixed/b40b1de026eeb5c99020/
+Examples/cooper	partial	Examples/cooper.ml	runs/automatic-local-examples-cooper-provenance-inferred-23582-26922-core-fixed/b40b1de026eeb5c99020/|runs/corpus-main/af52a617926c91731d44/|runs/repair-wave-08-anonymous/af52a617926c91731d44/|runs/repair-wave-53-static-local-backfill/99279ee3b3bf4c80631a/
 Mizarlight/make	checked	Mizarlight/make.ml	runs/corpus-main/4b1c52408ea731853684/|runs/repair-wave-14-mizarlight/4b1c52408ea731853684/|runs/repair-wave-193-mizarlight-original-source-inventory/4b1c52408ea731853684/
 Library/permutations	checked	Library/permutations.ml	runs/corpus-main/e6e9435cba4d274219b0/|runs/repair-wave-53-static-local-backfill/8cc9f22eaf24d5e9c422/
 Examples/sos	checked	Examples/sos.ml	runs/corpus-main/5893ee6587c5f8fc349a/
@@ -469,7 +469,7 @@ source/RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	checked equivalent s
 source/RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	loaded as dependency	RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	
 source/EC/excluderoots.ml	selected bindings checked	EC/excluderoots.ml	runs/eager-conversion-proofs/8904f6bb8f5db34f5426/
 source/Formal_ineqs/lib/ssrnat.hl	selected bindings checked	Formal_ineqs/lib/ssrnat.hl	runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/|runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/|runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/|runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/|runs/repair-wave-234-labelled-section-hypotheses/b5eb02446e05f0541c59/
-source/Jordan/metric_spaces.ml	source load observed; binding coverage pending	Jordan/metric_spaces.ml	
+source/Jordan/metric_spaces.ml	selected bindings partial	Jordan/metric_spaces.ml	runs/jordan-original-metric-spaces-retained-selectors/f22cd4c2db8d8602cf4e/
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
 source/Rqe/work_thms.ml	loaded as dependency	Rqe/work_thms.ml	
