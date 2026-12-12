@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/isosceles.ml": "394577d8f44e9c599c1b606640c1a76d35f8809d5207fef721cccacd6551c69e"
+  },
+  "loads": [
+    "100/isosceles.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}

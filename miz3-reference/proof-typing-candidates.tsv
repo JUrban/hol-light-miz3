@@ -271,6 +271,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:11258:4:INTEGER_GROUP:0	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2644:4:LEADSTO2_thm7:0	115	350	1
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:535:4:ENSURES_thm5:0	114	463	1
 Library/primitive.ml	@binding:Library/primitive.ml:29:4:REAL_POLY_DIFF_EXPLICIT:0	114	329	71
+100/fourier.ml	@binding:100/fourier.ml:1361:4:WEIERSTRASS_L2_TRIGONOMETRIC_SET:0	113	587	170
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11861:4:NEGLIGIBLE_COUNTABLE_UNIONS:0	113	300	15
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1384:4:CCROSS_LREAL:0	112	576	60
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1396:4:CCROSS_RREAL:0	112	576	60
@@ -671,6 +672,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:13473:4:CONNECTED_IN_CHAI
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8804:4:RANK_SYLVESTER:0	36	69	83
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:103:4:Series.real_sums_simple_bound2:0	35	315	1
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:85:4:Series.real_sums_simple_bound:0	35	298	1
+100/fourier.ml	@binding:100/fourier.ml:377:4:L2_SUMMABLE:0	35	282	323
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:780:4:UNLESS_cor13:0	35	254	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17293:4:HOMOTOPIC_WITH_LINEAR_MAPS:0	35	203	75
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:818:4:SCHWARTZ_CSUPP_SUMMABLE_NEG:0	35	117	1
@@ -987,6 +989,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:19934:4:HOMOTOPY_EQUIVALENT
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:12832:4:LIEB:0	19	150	129
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:31948:4:CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF:0	19	124	308
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1263:4:LEADSTO_thm27:0	19	106	1
+100/fourier.ml	@binding:100/fourier.ml:2191:4:FOURIER_SUM_OFFSET_UNPAIRED:0	19	102	42
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3730:4:LEADSTO_thm36_lemma12:0	19	102	1
 Library/words.ml	@binding:Library/words.ml:959:4:VAL_LE_BITS:0	19	66	23
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:470:4:COMP_UNITY_cor12_lemma00:0	19	63	3
@@ -1129,6 +1132,7 @@ Library/poly.ml	@binding:Library/poly.ml:1185:4:POLY_ROOTS_FINITE_SET:0	15	15	4
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:304:4:HOLDS_FIXPOINT:0	14	111	1
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6766:4:POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT:0	14	102	222
 100/minkowski.ml	@binding:100/minkowski.ml:11:4:LEMMA:0	14	95	100
+100/fourier.ml	@binding:100/fourier.ml:2001:4:HAS_REAL_INTEGRAL_PERIODIC_OFFSET_WEAK:0	14	85	39
 Library/words.ml	@binding:Library/words.ml:5435:4:WORD_MUL_EXPAND_ALT:0	14	68	84
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1835:4:LEADSTO_cor12:0	14	65	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23958:4:RECTIFIABLE_PATH_SUBPATH_EQ:0	14	62	73
@@ -1659,6 +1663,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7146:4:HALFSPACE_EQ_EMP
 Examples/hol88.ml	@binding:Examples/hol88.ml:1029:4:LESS_0_CASES:0	5	4	1
 Permutation/permuted.ml	@binding:Permutation/permuted.ml:100:4:PERMUTED_COUNT:0	5	3	88
 Library/binomial.ml	@binding:Library/binomial.ml:217:4:REAL_OF_NUM_BINOM:0	4	62	9
+100/fourier.ml	@binding:100/fourier.ml:3095:4:FOURIER_SUM_LIMIT_DIRICHLET_KERNEL_PART:0	4	58	42
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:152:4:le_iff_lt:0	4	38	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31532:4:BAIRE_COMPONENTWISE:0	4	30	75
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:100:4:FLFORMAT_PREC_EXP_EQ_IPOW:0	4	21	7
@@ -1749,6 +1754,7 @@ Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transf
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:505:4:Multivariate_taylor.partial_eq0:0	3	11	9
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23652:4:CAUCHY_EQ_SUMMABLE:0	3	11	1
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3420:4:Multivariate_taylor.partial2_x:0	3	10	4
+100/fourier.ml	@binding:100/fourier.ml:2057:4:ABSOLUTELY_REAL_INTEGRABLE_PERIODIC_OFFSET:0	3	9	33
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37385:4:CX_INVA2_MEASURABLE:0	3	9	3
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:125:4:M_taylor.VECTOR_COMPONENT:0	3	9	10
 Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:65:4:Exp_log.neg_exp_infsum:0	3	9	1
@@ -2066,6 +2072,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:16173:4:HOMEOMORPHIC_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24522:4:SETDIST_FRONTIER:0	0	31	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11197:4:HOMEOMORPHIC_EMPTY:0	0	31	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:620:4:EVENTUALLY_AT_INFINITY:0	0	31	
+100/fourier.ml	@binding:100/fourier.ml:863:4:ORTHONORMAL_SYSTEM_TRIGONOMETRIC_SET:0	0	30	
 EC/projective.ml	@binding:EC/projective.ml:112:4:WEIERSTRASS_OF_PROJECTIVE_EQ:0	0	30	
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:68:30:CARD_BOUND_WEIERSTRASS_CURVE:0	0	30	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3630:4:SUBRING_OF_ALGEBRAIC_OVER:0	0	30	

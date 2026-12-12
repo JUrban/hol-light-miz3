@@ -1,0 +1,9 @@
+@binding:100/isosceles.ml:11:4:ISOSCELES_TRIANGLE_THEOREM:0	checked
+@binding:100/isosceles.ml:20:4:ISOSCELES_TRIANGLE_CONVERSE:0	checked
+@binding:100/isosceles.ml:31:4:lemma:0	checked
+@binding:100/isosceles.ml:57:4:ISOSCELES_TRIANGLE_1:0	checked
+@binding:100/isosceles.ml:67:4:ISOSCELES_TRIANGLE_2:0	checked
+@binding:100/isosceles.ml:85:4:ISOSCELES_TRIANGLE_3:0	checked
+@binding:100/isosceles.ml:138:4:ISOSCELES_TRIANGLE_4:0	checked
+@binding:100/isosceles.ml:148:4:ISOSCELES_TRIANGLE_5:0	checked
+@binding:100/isosceles.ml:190:4:ISOSCELES_TRIANGLE_6:0	checked

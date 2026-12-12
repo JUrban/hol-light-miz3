@@ -22,11 +22,13 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/euler.ml	22	20	15	260	5246	66896
 100/feuerbach.ml	4	3	3	106	36958	60291
 100/four_squares.ml	37	13	9	463	2365	948399
+100/fourier.ml	156	10	10	956	1865	505169
 100/friendship.ml	20	18	14	578	5417	168513
 100/fta.ml	9	8	4	112	2951	85278
 100/gcd.ml	3	1	1	11	166	9070
 100/heron.ml	1	0	0	0	6445	6445
 100/inclusion_exclusion.ml	15	14	13	208	10442	320428
+100/isosceles.ml	9	0	0	0	2136	11708
 100/konigsberg.ml	8	7	4	95	2785	97093
 100/lagrange.ml	2	2	1	183	1664	217180
 100/leibniz.ml	10	2	2	115	2059	168401

@@ -195,6 +195,7 @@ Permutation/permuted.ml	24	1846	45
 Library/symmetric_group.ml	25	1702	35
 Examples/bondy.ml	1	1605	39
 Ntrie/ntrie.ml	13	1548	24
+100/fourier.ml	156	1526	69
 GL/decid.ml	9	1513	20
 Examples/cong.ml	20	1470	24
 100/chords.ml	4	1405	23
@@ -343,6 +344,7 @@ Minisat/sat_tools.ml	3	12	3
 Rqe/basic.ml	2	12	3
 Unity/mk_gen_induct.ml	1	12	3
 Formal_ineqs/list/list_float.hl	8	11	8
+100/isosceles.ml	9	10	1
 thecops.ml	3	9	4
 Examples/complexpolygon.ml	7	7	1
 Rqe/lift_qelim.ml	2	7	4
@@ -367,11 +369,9 @@ bool.ml	1	1	1
 100/constructible.ml	0	0	0
 100/cubedissection.ml	0	0	0
 100/dirichlet.ml	0	0	0
-100/fourier.ml	0	0	0
 100/green.ml	0	0	0
 100/independence.ml	0	0	0
 100/isoperimetric.ml	0	0	0
-100/isosceles.ml	0	0	0
 100/morley.ml	0	0	0
 100/platonic.ml	0	0	0
 100/pnt.ml	0	0	0

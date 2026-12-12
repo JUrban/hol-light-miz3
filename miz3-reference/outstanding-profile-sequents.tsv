@@ -1756,6 +1756,7 @@ Functionspaces/make	@binding:Functionspaces/cfunspace.ml:777:4:cop_defs:0	27afb8
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:795:4:COP_TO_CFUN:0	919fc76ad99bf8ccd1df1ebd3de559cc
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:883:4:COP_NEG_CLAUSES:0	ede4cea994336c76db5965753c8a7ace
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:951:4:COP_ZERO_CLAUSES:0	1d18e3644ea3f7561d60d518fc096411
+100/fourier	@binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	73dbc76c016edf09dad1d5732229bd80
 Examples/borsuk	@binding:Examples/borsuk.ml:12:4:THEOREM_1:0	94578ec7c15522ae8abd41008f780eb0
 Examples/division_algebras	@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	4dc4be4b6d719d49bb0112f26c903340
 100/pick	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	ba21a43a96f595afe12da0f0931332b7

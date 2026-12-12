@@ -163,13 +163,13 @@ Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-21
 Examples/digit_serial_methods	selected bindings checked	Examples/digit_serial_methods.ml	runs/repair-wave-213-shared-realanalysis/72dfb32c3f6d7b34c437/|runs/repair-wave-264-parameterized-theorem-rules/23f4b4494448b24359a7/
 100/descartes	selected bindings partial	100/descartes.ml	runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/
 Multivariate/geom	selected bindings partial	Multivariate/geom.ml	runs/repair-wave-264-parameterized-theorem-rules/b66a354765c31c6e69bc/
-100/isosceles	pending	100/isosceles.ml	
+100/isosceles	selected bindings checked	100/isosceles.ml	runs/isosceles-original-context/d791ab785f4168a49037/
 Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
 100/morley	pending	100/morley.ml	
 Multivariate/lpspaces	selected bindings checked	Multivariate/lpspaces.ml	runs/lpspaces-dominated-convergence-repair/lspace-dominated-convergence/|runs/lpspaces-original-retry/a830ea5f5be121f6b703/|runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/
 Functionspaces/make	selected bindings partial	Functionspaces/make.ml	runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/|runs/functionspaces-resumed-edition-inputs/source-position/
 Autoformalization/sarkovskii	selected bindings checked	Autoformalization/sarkovskii.ml	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/|runs/sarkovskii-original-context/cbb9cda859fd68010eba/
-100/fourier	pending	100/fourier.ml	
+100/fourier	selected bindings partial	100/fourier.ml	runs/fourier-series-original-context/b924ba577112a5ef0a46/
 Multivariate/flyspeck	pending	Multivariate/flyspeck.ml	
 Examples/borsuk	selected bindings partial	Examples/borsuk.ml	runs/geometry-moretop/214ba6fc6e5fba0b1e48/
 Examples/division_algebras	selected bindings partial	Examples/division_algebras.ml	runs/geometry-moretop/03d04b61691c3f11785e/
