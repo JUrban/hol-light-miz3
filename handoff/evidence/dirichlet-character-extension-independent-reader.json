@@ -1,0 +1,32 @@
+{
+  "independent_exit_code": -11,
+  "independent_log": {
+    "file": "dirichlet-character-extension-independent-reader.log.gz",
+    "sha256": "02c7f097fa6b8a7cc8f9f6c9cd18bd468053f4e345229974a320f0b6a87e7e0d"
+  },
+  "independent_reader_commit": "4946d4c737df2d914ec7a523976407ff0e08f753",
+  "original_loading_order": [
+    "Library/products.ml",
+    "Library/agm.ml",
+    "Multivariate/transcendentals.ml",
+    "Library/pocklington.ml",
+    "Library/multiplicative.ml",
+    "Examples/mangoldt.ml"
+  ],
+  "original_proof_receipt": "@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0\tdff23bd9feb382ddfaf8934b72a5ef9c\t97efc315cddd64f3b1e910a73762f41c",
+  "producer_archive": {
+    "checkpoint": "native-117.zip",
+    "member": "100-dirichlet-original-prerequisites-character-extension/archives/3736172d8605694b73f4.zip",
+    "sha256": "63195b59b0eeb1a4a73996c500317dd9e2e6e13dcc728c61253fe94c66d7ff54"
+  },
+  "reproduction_note": "Run from the pinned ordinary HOL checkout with the named reader runtime and the proof and sequent unpacked from the recorded producer archive. The archived failing read restored the original dependencies with DMTCP and loaded the complete original Dirichlet source before replay.",
+  "reproduction_phrases": [
+    "needs \"100/dirichlet.ml\";;",
+    "needs \"miz3/miz3_hol_recheck.ml\";;",
+    "timeout := 480;;",
+    "let () = if Miz3_hol_recheck.sequent CHARACTER_EXTEND_FROM_SUBGROUP <> Miz3_hol_recheck.read \"proofs/5861433e2ef03812c3575d5edd272956.sequent\" then failwith \"The original source sequent differs\";;",
+    "Miz3_hol_recheck.check \"proofs\" \"@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0\";;"
+  ],
+  "selector": "@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
