@@ -234,6 +234,7 @@ Multivariate/canal.ml	336	1110	67
 Examples/forster.ml	5	1070	4
 lists.ml	112	1043	40
 Examples/combin.ml	18	1013	26
+Examples/apery.ml	104	1008	46
 100/cosine.ml	16	1001	24
 Library/bitsize.ml	23	1001	10
 Multivariate/derivatives.ml	201	990	30
@@ -259,7 +260,6 @@ Library/modmul_group.ml	13	709	18
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	29	681	40
 Rqe/rqe_list.ml	18	673	17
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	664	21
-Examples/apery.ml	86	660	42
 Jordan/real_ext.ml	77	652	24
 EC/family25519.ml	16	648	36
 Examples/mccarthy.ml	5	640	28

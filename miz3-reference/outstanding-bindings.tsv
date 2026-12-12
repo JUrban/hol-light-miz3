@@ -109,6 +109,7 @@ selector	producer	independent_checker	run	detail
 @binding:EC/edwards25519.ml:81:4:EDWARDS_NONSINGULAR_25519:0	checked	errors=2,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	
 @binding:EC/edwards25519.ml:92:4:EDWARDS25519_GROUP:0	checked	errors=2,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
 @binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
+@binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	candidate	inference time-out	runs/edwards448-group-order-reader-timeout/edwards448-order-witness-timeout/	Miz3 timed out in the ECGROUP_POW_CONV order-witness step with a 900-second inference limit
 @binding:EC/edwards448.ml:153:4:GROUP_ELEMENT_ORDER_EDWARDS448_F448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/edwards448.ml:166:4:GROUP_ELEMENT_ORDER_EDWARDS448_H448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	timeout		runs/ec-structural-driver-prefix/3418b702d3329fbfa483/	240s
@@ -139,6 +140,9 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/apery.ml:1970:4:QFLAT_N1_ZERO:0	worker_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	worker received OCaml signal -10
 @binding:Examples/apery.ml:2057:4:hyp1p:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: ASSUME")
 @binding:Examples/apery.ml:2111:4:bdry_cert_eq:0	worker_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	worker received OCaml signal -10
+@binding:Examples/apery.ml:2146:4:BDRY_CONNECT:0	worker_failed		runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/	worker received OCaml signal -10
+@binding:Examples/apery.ml:2181:4:BOUNDARY:0	worker_failed		runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/	worker received OCaml signal -10
+@binding:Examples/apery.ml:2226:4:PFLAT_WW:0	worker_failed		runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/	worker received OCaml signal -10
 @binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s
