@@ -479,7 +479,7 @@ let test_miz3_hol_import () =
   Fun.protect ~finally:(fun () -> Sys.remove locals) (fun () ->
     let oc = open_out_bin locals in
     Fun.protect ~finally:(fun () -> close_out oc) (fun () -> output_string oc
-      "let get = let init = let first = prove (`T`,ACCEPT_TAC TRUTH) in let second = prove (`T`,ACCEPT_TAC first) in fun () -> second in let dynamic n = prove(n,REWRITE_TAC[]) in fun () -> init (),dynamic;;");
+      "let get : unit -> thm * (term -> thm) = let init = let first = prove (`T`,ACCEPT_TAC TRUTH) in let second = prove (`T`,ACCEPT_TAC first) in fun () -> second in let dynamic n = prove(n,REWRITE_TAC[]) in fun () -> init (),dynamic;;");
     let recorded=Hashtbl.fold (fun (_,_,name) (b:Miz3_hol_input.binding) acc ->
       if String.starts_with ~prefix:"__miz3_local_" name then (name,b.local_deps)::acc else acc)
       (Miz3_hol_input.bindings locals) [] in

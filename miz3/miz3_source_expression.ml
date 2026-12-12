@@ -265,7 +265,11 @@ module Miz3_source_expression = struct
       | _ -> item in
     let mapper={base with expr;module_expr;structure_item} in mapper.expr mapper root
 
-  let initial_local_proofs ?terminal ?source_form transform outer = match outer.pvb_pat.ppat_desc with
+  let initial_local_proofs ?terminal ?source_form transform outer =
+    let rec pattern_shape pattern = match pattern.ppat_desc with
+      | Ppat_constraint(inner,_) -> pattern_shape inner
+      | shape -> shape in
+    match pattern_shape outer.pvb_pat with
     | Ppat_var _ | Ppat_construct({txt=Longident.Lident "::";_},_) ->
         {outer with pvb_expr=initial_expression_proofs ?terminal ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ when Option.is_some(type_witness outer.pvb_expr) ->
