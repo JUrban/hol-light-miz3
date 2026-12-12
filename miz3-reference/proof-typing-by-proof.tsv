@@ -33797,6 +33797,7 @@ Complex/quelim.ml	@binding:Complex/quelim.ml:727:14:__miz3_local_33277:0	0	0
 Complex/quelim.ml	@binding:Complex/quelim.ml:731:14:__miz3_local_33398:0	0	0
 Complex/quelim.ml	@binding:Complex/quelim.ml:735:14:__miz3_local_33521:0	0	0
 Complex/quelim.ml	@binding:Complex/quelim.ml:745:14:__miz3_local_33876:0	0	0
+Complex/quelim.ml	@binding:Complex/quelim.ml:850:30:__miz3_local_38876:0	0	0
 Divstep/divstep.ml	@binding:Divstep/divstep.ml:115:4:DIVSTEP_RANGE_SIGNMAGNITUDE:0	0	0
 Divstep/divstep.ml	@binding:Divstep/divstep.ml:144:4:ITER_DIVSTEP_ZERO:0	0	0
 Divstep/divstep.ml	@binding:Divstep/divstep.ml:153:4:ITER_DIVSTEP_GCD:0	0	0
@@ -37353,6 +37354,8 @@ Library/poly.ml	@binding:Library/poly.ml:87:4:LENGTH_POLY_DIFF:0	0	0
 Library/poly.ml	@binding:Library/poly.ml:880:4:ORDER_DIVIDES:0	0	0
 Library/poly.ml	@binding:Library/poly.ml:889:4:ORDER_DECOMP:0	0	0
 Library/poly.ml	@binding:Library/poly.ml:96:4:POLY_ADD_CLAUSES:0	0	0
+Library/pratt.ml	@binding:Library/pratt.ml:817:12:__miz3_local_36869:0	0	0
+Library/pratt.ml	@binding:Library/pratt.ml:836:17:__miz3_local_37639:0	0	0
 Library/prime.ml	@binding:Library/prime.ml:1100:4:PRIMES_INFINITE:0	0	0
 Library/prime.ml	@binding:Library/prime.ml:1560:4:INDEX_MULT_EXP:0	0	0
 Library/prime.ml	@binding:Library/prime.ml:1575:4:INDEX_MULT_ADD:0	0	0
@@ -41538,6 +41541,7 @@ Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:96:4:neg_neg_neq_thm2:0	0
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:357:4:unknown_thm:0	0	0
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:361:4:ips_gt_nz_thm:0	0	0
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:370:4:ips_lt_nz_thm:0	0	0
+Rqe/lift_qelim.ml	@binding:Rqe/lift_qelim.ml:12:30:__miz3_local_428:0	0	0
 Rqe/main_thms.ml	@binding:Rqe/main_thms.ml:1:4:empty_mat:0	0	0
 Rqe/main_thms.ml	@binding:Rqe/main_thms.ml:46:4:main_lem001:0	0	0
 Rqe/main_thms.ml	@binding:Rqe/main_thms.ml:50:4:main_lem002:0	0	0

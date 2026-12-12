@@ -113,7 +113,7 @@ Complex/cpoly.ml	65	0	0	0	0	0	65	0
 Complex/fundamental.ml	21	0	0	0	0	0	21	0
 Complex/grobner_examples.ml	29	0	0	0	0	0	29	0
 Complex/make.ml	0	0	0	0	0	0	0	0
-Complex/quelim.ml	30	0	0	0	0	0	30	0
+Complex/quelim.ml	31	1	0	0	0	0	30	0
 Complex/quelim_examples.ml	12	0	0	0	0	0	12	0
 Divstep/divstep.ml	10	0	0	0	0	0	10	0
 Divstep/divstep_bounds.ml	3	0	0	0	0	0	3	0
@@ -345,7 +345,7 @@ Library/multiplicative.ml	33	0	0	0	0	0	33	0
 Library/permutations.ml	140	0	0	0	0	0	140	0
 Library/pocklington.ml	201	1	0	0	0	0	200	0
 Library/poly.ml	118	0	94	0	0	0	24	0
-Library/pratt.ml	41	0	0	0	0	0	41	0
+Library/pratt.ml	43	2	0	0	0	0	41	0
 Library/prime.ml	286	0	234	0	0	0	52	0
 Library/primitive.ml	57	0	0	0	0	0	57	0
 Library/products.ml	150	0	0	0	0	0	150	0
@@ -503,7 +503,7 @@ Rqe/inferisign.ml	0	0	0	0	0	0	0	0
 Rqe/inferisign_thms.ml	16	0	0	0	0	0	16	0
 Rqe/inferpsign.ml	0	0	0	0	0	0	0	0
 Rqe/inferpsign_thms.ml	9	0	0	0	0	0	9	0
-Rqe/lift_qelim.ml	2	0	0	0	0	0	2	0
+Rqe/lift_qelim.ml	3	1	0	0	0	0	2	0
 Rqe/list_rewrites.ml	1	0	1	0	0	0	0	0
 Rqe/main_thms.ml	23	0	0	0	0	0	23	0
 Rqe/make.ml	0	0	0	0	0	0	0	0

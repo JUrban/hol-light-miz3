@@ -6540,7 +6540,7 @@ Complex/quelim.ml	33277	33383	COMPLEX_QUELIM_CONV/pth_0	checked call	@binding:Co
 Complex/quelim.ml	33398	33506	COMPLEX_QUELIM_CONV/pth_1	checked call	@binding:Complex/quelim.ml:731:14:__miz3_local_33398:0	b797683c6006c7910ef482bab554f82c2c024542cff97fdb23541aed8c8fd0ab
 Complex/quelim.ml	33521	33594	COMPLEX_QUELIM_CONV/pth_2	checked call	@binding:Complex/quelim.ml:735:14:__miz3_local_33521:0	e591ab8d5f797906defaa3ac499a4e598927c26b64fd78788cd46e145880b8ac
 Complex/quelim.ml	33876	34025	COMPLEX_QUELIM_CONV/POLY_CONST_CONV/pth	checked call	@binding:Complex/quelim.ml:745:14:__miz3_local_33876:0	dabb78b1274681a556c8bfb9d8b1abeec4b1476f5746132454b5cbe27aa8ff02
-Complex/quelim.ml	38876	39075	NNF_COND_CONV/NOT_EXISTS_UNIQUE_THM	original call retained		083ac52d4cc7dafe42439ebe60cd944fb6e63f5eda2e36954ed2fc8c0f72be65
+Complex/quelim.ml	38876	39075	NNF_COND_CONV/NOT_EXISTS_UNIQUE_THM	checked call	@binding:Complex/quelim.ml:850:30:__miz3_local_38876:0	083ac52d4cc7dafe42439ebe60cd944fb6e63f5eda2e36954ed2fc8c0f72be65
 Complex/quelim.ml	39869	39917	FULL_COMPLEX_QUELIM_CONV/ELIM_FORALL_CONV/pth	checked call	@binding:Complex/quelim.ml:875:14:__miz3_local_39869:0	ece6821d05d7cf55f10adb557fbd11ce2374c1f909dcb8d2a18a579925bf8432
 Complex/quelim_examples.ml	250	387	th	checked call	@binding:Complex/quelim_examples.ml:5:4:th:0	160d03df48bf51d95ef2c6c4e3e600b40beeb5dcec06b89fb108edf8a2cf8166
 Complex/quelim_examples.ml	400	557	th	checked call	@binding:Complex/quelim_examples.ml:10:4:th:0	805e7271a4db2ba5f190409ceab3a579c1fc8e92f32763735cda6e6eb79fa560
@@ -14007,8 +14007,8 @@ Library/pratt.ml	29161	30328	PRIMEFACT	checked call	@binding:Library/pratt.ml:63
 Library/pratt.ml	30357	30916	PRIMAFACT_CONTAINS	checked call	@binding:Library/pratt.ml:655:4:PRIMAFACT_CONTAINS:0	3bfbabf206fead7a9b1c09e1ffdd9973fb640814e2347fcc48db0d9e20bffb70
 Library/pratt.ml	30944	31201	PRIMEFACT_VARIANT	checked call	@binding:Library/pratt.ml:668:4:PRIMEFACT_VARIANT:0	30b66fffa3265b382e9db6087125b0f1acb5df90518ebcf7ce44e926876cec55
 Library/pratt.ml	31468	32278	LUCAS_PRIMEFACT	checked call	@binding:Library/pratt.ml:678:4:LUCAS_PRIMEFACT:0	ed358f20a71d427120b4eae8ab534fb6c4b491571d1b9a767730b2b73b42b329
-Library/pratt.ml	36869	37621	EXP_EQ_MOD_CONV/pth	original call retained		22165be443b23228a46fe86049344a52b667c030c4ad0e001a2101a77aaa570c
-Library/pratt.ml	37639	37728	EXP_EQ_MOD_CONV/pth_cong	original call retained		d3b12486ce949e68c3c6b6224170c3c486fdf17b7453bc3e16dafe72ac1492f0
+Library/pratt.ml	36869	37621	EXP_EQ_MOD_CONV/pth	checked call	@binding:Library/pratt.ml:817:12:__miz3_local_36869:0	22165be443b23228a46fe86049344a52b667c030c4ad0e001a2101a77aaa570c
+Library/pratt.ml	37639	37728	EXP_EQ_MOD_CONV/pth_cong	checked call	@binding:Library/pratt.ml:836:17:__miz3_local_37639:0	d3b12486ce949e68c3c6b6224170c3c486fdf17b7453bc3e16dafe72ac1492f0
 Library/pratt.ml	41707	41823	PRIME_TEST/NOT_PRIME_THM	checked call	@binding:Library/pratt.ml:936:22:__miz3_local_41707:0	f8e39051450695959b32149cfbccbbba51f16e6a80b3c039c66f70422d29b48a
 Library/prime.ml	518	558	DIVIDES_0	checked call	@binding:Library/prime.ml:11:4:DIVIDES_0:0	44a185b316e0ec3ac86ffa590abc7de617785fff3f465236a9e2c55411c9e6ce
 Library/prime.ml	581	631	DIVIDES_ZERO	checked call	@binding:Library/prime.ml:15:4:DIVIDES_ZERO:0	121e39ec7f3aeebcd5bbda28ba1ab8cad24341ccce5e72b41c95ddec056a2836
@@ -38658,7 +38658,7 @@ Rqe/inferisign.ml	4724	4766	INFERISIGN/pts_thm	original call retained		bdff756b6
 Rqe/inferisign.ml	4959	5003	INFERISIGN/sgns_thm	original call retained		347f4bafe9078c2df419187405b454878f2098e2d1d8abc81108222d7992fbcd
 Rqe/inferisign.ml	5160	5218	INFERISIGN/len_thm	original call retained		b2bbd5d734c684144eec4a20004dc40ff286f97533f366d83c0dd69ccff8c619
 Rqe/inferpsign_thms.ml	11336	11409	unknown_thm	checked call	@binding:Rqe/inferpsign_thms.ml:357:4:unknown_thm:0	5817709942996fa3b238aa92cdcdf56ab5bb8a211e40679bd306fbcf485b2a13
-Rqe/lift_qelim.ml	428	627	QE_SIMPLIFY_CONV/NOT_EXISTS_UNIQUE_THM	original call retained		083ac52d4cc7dafe42439ebe60cd944fb6e63f5eda2e36954ed2fc8c0f72be65
+Rqe/lift_qelim.ml	428	627	QE_SIMPLIFY_CONV/NOT_EXISTS_UNIQUE_THM	checked call	@binding:Rqe/lift_qelim.ml:12:30:__miz3_local_428:0	083ac52d4cc7dafe42439ebe60cd944fb6e63f5eda2e36954ed2fc8c0f72be65
 Rqe/lift_qelim.ml	1181	1233	forall_thm	checked call	@binding:Rqe/lift_qelim.ml:32:4:forall_thm:0	3de81bc08328f0b6384616fb8122cd32fedcfd61b4404f3278e858644ccf75e9
 Rqe/main_thms.ml	233	1137	monic_isign_lem	checked call	@binding:Rqe/main_thms.ml:13:4:monic_isign_lem:0	709dd44a399a79138d0f0d2e71bf0fe3420aa4615526cbf3a864dff9d8ed2602
 Rqe/matinsert.ml	1588	1639	MK_SUC/f	original call retained		478b45f15b159ffce89764d51286edae06e02a5587509a1479281a0840250481

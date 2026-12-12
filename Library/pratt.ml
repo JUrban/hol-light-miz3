@@ -7941,7 +7941,7 @@ let certify_prime =
 (* ------------------------------------------------------------------------- *)
 
 let EXP_EQ_MOD_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`~(n = 0)
      ==> ((a EXP 0) MOD n = 1 MOD n) /\
          ((a EXP (NUMERAL (BIT0 m))) MOD n =
@@ -7950,19 +7950,41 @@ let EXP_EQ_MOD_CONV =
          ((a EXP (NUMERAL (BIT1 m))) MOD n =
                 let b = (a EXP (NUMERAL m)) MOD n in
                 (a * ((b * b) MOD n)) MOD n)`,
-    DISCH_TAC THEN REWRITE_TAC[EXP] THEN
-    REWRITE_TAC[NUMERAL; BIT0; BIT1] THEN
-    REWRITE_TAC[EXP; EXP_ADD] THEN
-    CONV_TAC(ONCE_DEPTH_CONV let_CONV) THEN
-    ASM_SIMP_TAC[MOD_MULT_LMOD; MOD_MULT_RMOD] THEN
-    REWRITE_TAC[MULT_ASSOC] THEN
-    ASM_SIMP_TAC[MOD_MULT_LMOD; MOD_MULT_RMOD] THEN
-    ONCE_REWRITE_TAC[MULT_SYM] THEN
-    REWRITE_TAC[MULT_ASSOC] THEN
-    ASM_SIMP_TAC[MOD_MULT_LMOD; MOD_MULT_RMOD])
-  and pth_cong = prove
+    ("@binding:Library/pratt.ml:817:12:__miz3_local_36869:0", {miz|parameter a m n be num;
+~(n = 0)
+==> a EXP 0 MOD n = 1 MOD n /\
+    a EXP NUMERAL (BIT0 m) MOD n =
+    (let b = a EXP NUMERAL m MOD n in (b * b) MOD n) /\
+    a EXP NUMERAL (BIT1 m) MOD n =
+    (let b = a EXP NUMERAL m MOD n in (a * (b * b) MOD n) MOD n)
+proof
+  assume ~(n = 0) [hyp];
+  (a EXP m * a * a EXP m) MOD n = (a EXP m * a * a EXP m MOD n) MOD n [sufficient8] by (REWRITE_TAC [MULT_ASSOC] THEN ASM_SIMP_TAC [MOD_MULT_LMOD; MOD_MULT_RMOD]), hyp;
+  ((a * a EXP m) * a EXP m) MOD n = ((a * a EXP m MOD n) * a EXP m) MOD n [sufficient7] by ONCE_REWRITE_TAC [MULT_SYM], sufficient8;
+  ((a * a EXP m) * a EXP m) MOD n =
+  ((a * a EXP m MOD n) * a EXP m MOD n) MOD n [sufficient6] by ASM_SIMP_TAC [MOD_MULT_LMOD; MOD_MULT_RMOD], hyp, sufficient7;
+  (a * a EXP m * a EXP m) MOD n =
+  (a * a EXP m MOD n * a EXP m MOD n) MOD n [sufficient5] by REWRITE_TAC [MULT_ASSOC], sufficient6;
+  (a EXP m * a EXP m) MOD n = (a EXP m MOD n * a EXP m MOD n) MOD n /\
+  (a * a EXP m * a EXP m) MOD n =
+  (a * (a EXP m MOD n * a EXP m MOD n) MOD n) MOD n [sufficient4] by ASM_SIMP_TAC [MOD_MULT_LMOD; MOD_MULT_RMOD], hyp, sufficient5;
+  (a EXP m * a EXP m) MOD n = (let b = a EXP m MOD n in (b * b) MOD n) /\
+  (a * a EXP m * a EXP m) MOD n =
+  (let b = a EXP m MOD n in (a * (b * b) MOD n) MOD n) [sufficient3] by CONV_TAC (ONCE_DEPTH_CONV let_CONV), hyp, sufficient4;
+  a EXP (m + m) MOD n = (let b = a EXP m MOD n in (b * b) MOD n) /\
+  a EXP SUC (m + m) MOD n =
+  (let b = a EXP m MOD n in (a * (b * b) MOD n) MOD n) [sufficient2] by REWRITE_TAC [EXP; EXP_ADD], sufficient3;
+  a EXP NUMERAL (BIT0 m) MOD n =
+  (let b = a EXP NUMERAL m MOD n in (b * b) MOD n) /\
+  a EXP NUMERAL (BIT1 m) MOD n =
+  (let b = a EXP NUMERAL m MOD n in (a * (b * b) MOD n) MOD n) [sufficient] by REWRITE_TAC [NUMERAL; BIT0; BIT1], sufficient2;
+qed by REWRITE_TAC [EXP], sufficient;
+|miz}))
+  and pth_cong = Miz3_inline.prove
    (`~(n = 0) ==> ((x == y) (mod n) <=> x MOD n = y MOD n)`,
-    REWRITE_TAC[CONG])
+    ("@binding:Library/pratt.ml:836:17:__miz3_local_37639:0", {miz|parameter x y n be num;
+~(n = 0) ==> ((x == y) (mod n) <=> x MOD n = y MOD n) by REWRITE_TAC [CONG];
+|miz}))
   and n_tm = `n:num` in
   let raw_conv tm =
     let ntm = rand(rand tm) in

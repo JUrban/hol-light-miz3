@@ -5558,6 +5558,7 @@ Complex/quelim.ml	@binding:Complex/quelim.ml:731:14:__miz3_local_33398:0	a6ea71f
 Complex/quelim.ml	@binding:Complex/quelim.ml:735:14:__miz3_local_33521:0	803c151de96f90d6e41c05da629ed91823c8ff32776456f191d4686393dd0d7e	unknown	0	
 Complex/quelim.ml	@binding:Complex/quelim.ml:745:14:__miz3_local_33876:0	cd78725cc8d9df387292cd3d1e2a1124d9cf3c3949ac9a7d0339a34eabb15512	unknown	0	
 Complex/quelim.ml	@binding:Complex/quelim.ml:7:4:NULLSTELLENSATZ_LEMMA:0	411ac22f1c985066adf97859015e7e5c901922e9aaf596e62ca729050e2a6429	unknown	0	
+Complex/quelim.ml	@binding:Complex/quelim.ml:850:30:__miz3_local_38876:0	83fed1149407d225c1c5841227703c37eedbf66753a9bbbe8d557479e178c8c4	exporter_recorded	0	runs/complex-conversion-lemma-original-driver/f3bb001a4a71bf97e722/proofs/26a4fe979ade299bb2b7832a25cb8811.exported.tsv
 Complex/quelim.ml	@binding:Complex/quelim.ml:875:14:__miz3_local_39869:0	1d4e0e210ed750bd6ac25355b937bc501a7b87c65cb47df3b5b47ca573a2be40	unknown	0	
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:107:4:th:0	fe0f0f95c477c49f94c8ada190ddc48e6082c47bd058bcac4701a10fc4d9ba91	unknown	0	
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:10:4:th:0	f3bc88b90ad7e5fd959f739d1f7dc4591c816cb93549c7c92998597b4f4947ce	unknown	0	
@@ -15849,6 +15850,8 @@ Library/pratt.ml	@binding:Library/pratt.ml:655:4:PRIMAFACT_CONTAINS:0	72bc08bd5d
 Library/pratt.ml	@binding:Library/pratt.ml:668:4:PRIMEFACT_VARIANT:0	8941a6c2999365cba3bc605bc5d4cb9c803c8d80fdeafa2c3c7e940075d7d342	unknown	0	
 Library/pratt.ml	@binding:Library/pratt.ml:66:4:FINITE_NUMBER_SEGMENT:0	6c0dd87e6cd150c40d3862d6e5ed30ff06a238961d39077c4540d0fd558980e1	unknown	0	
 Library/pratt.ml	@binding:Library/pratt.ml:678:4:LUCAS_PRIMEFACT:0	593f50d0219af8fe2bc6aa3f2bf6774ac974dd99d7dc7b74d781556d5f16ed69	unknown	0	
+Library/pratt.ml	@binding:Library/pratt.ml:817:12:__miz3_local_36869:0	a75a9fc3e2e7d472ab684ef36777ce365747d4b7cee97f85498a92e25fc7d198	exporter_recorded	0	runs/automatic-local-library-pratt-provenance-inferred-pari/577256d7d580d0dc6440/proofs/3957044ae20983ea4c71ddc098f56920.exported.tsv
+Library/pratt.ml	@binding:Library/pratt.ml:836:17:__miz3_local_37639:0	5a891510711ec2595bcd66b927b04a223898e74f1de32766d0b90b86f92fbc65	exporter_recorded	0	runs/automatic-local-library-pratt-provenance-inferred-pari/577256d7d580d0dc6440/proofs/4b905754115f4024f140ce2b0afae534.exported.tsv
 Library/pratt.ml	@binding:Library/pratt.ml:936:22:__miz3_local_41707:0	ecb6ec032d1dd2dd7177b8f5b080124a676b257248e7856538addf76529d0713	unknown	0	
 Library/pratt.ml	@binding:Library/pratt.ml:93:4:CONG_MOD_0:0	b1d7dce5345b90319f5d536339fc3997fcc7b4a8d7ec8f2462ae45aaa0119c44	unknown	0	
 Library/pratt.ml	@binding:Library/pratt.ml:970:0:__miz3_expression_970_0:0	81565a06a0d5f167ad44c5a904ae0f4ff1177411f30ba088bebef9068395ea27	unknown	0	
@@ -39051,6 +39054,7 @@ Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:357:4:unknown_thm:0	25584
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:361:4:ips_gt_nz_thm:0	2854d933ada7aff863541383efac11b4da15a67907ab6b008c8c34829e06f271	unknown	0	
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:370:4:ips_lt_nz_thm:0	9091d49ed866d3eb2ff5fe49322763198095aea1a9f81f055732a96be59915c8	unknown	0	
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:63:4:GT_DIV_LEM:0	267acac8aa5783344accce254b0f8b6db4f0102844acee821b6a85634a54f1ee	unknown	0	
+Rqe/lift_qelim.ml	@binding:Rqe/lift_qelim.ml:12:30:__miz3_local_428:0	e92938ca781681ac4e43671f73c0b1b0b496296ea5a0c0dd83fef0224f4907c9	exporter_recorded	0	runs/rqe-conversion-lemma-original-driver/8917072442211272fa30/proofs/726c9dd7c0fe55400ca0c7547c075cda.exported.tsv
 Rqe/lift_qelim.ml	@binding:Rqe/lift_qelim.ml:31:4:OR_ASSOC:0	031b3dc97270ae49801db97e062f8a3ed41c8e2da83170a3fe354e8183d028d4	unknown	0	
 Rqe/lift_qelim.ml	@binding:Rqe/lift_qelim.ml:32:4:forall_thm:0	da9afa3e6b73632af305bfb92b42df7333577b6b8e9f2e72a4bcaf198f441995	unknown	0	
 Rqe/list_rewrites.ml	@binding:Rqe/list_rewrites.ml:5:4:NOT_NIL:0	698b5c981d5961a2e49c770de2310d67bb00661ff11092491e9cfa54e19ab159	archived_automatic	0	runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/profile.json

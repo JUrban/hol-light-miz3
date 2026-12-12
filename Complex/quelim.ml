@@ -7081,10 +7081,12 @@ parameter p be bool;
 (* ------------------------------------------------------------------------- *)
 
 let NNF_COND_CONV =
-  let NOT_EXISTS_UNIQUE_THM = prove
+  let NOT_EXISTS_UNIQUE_THM = Miz3_inline.prove
    (`~(?!x. P x) <=> (!x. ~P x) \/ ?x x'. P x /\ P x' /\ ~(x = x')`,
-    REWRITE_TAC[EXISTS_UNIQUE_THM; DE_MORGAN_THM; NOT_EXISTS_THM] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; CONJ_ASSOC]) in
+    ("@binding:Complex/quelim.ml:850:30:__miz3_local_38876:0", {miz|parameter P be ?214205->bool;
+~(existsunique x. P x) <=>
+(forall x. ~P x) \/ (exists x x'. P x /\ P x' /\ ~(x = x')) by REWRITE_TAC [EXISTS_UNIQUE_THM; DE_MORGAN_THM; NOT_EXISTS_THM; NOT_FORALL_THM; NOT_IMP; CONJ_ASSOC];
+|miz})) in
   let tauts =
     [TAUT `~(~p) <=> p`;
      TAUT `~(p /\ q) <=> ~p \/ ~q`;

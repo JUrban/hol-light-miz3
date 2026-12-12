@@ -84,7 +84,7 @@ Complex/complexnumbers.ml	125	34	14	84	271	15623
 Complex/cpoly.ml	65	40	35	470	4607	74326
 Complex/fundamental.ml	21	18	17	492	15898	257240
 Complex/grobner_examples.ml	29	4	0	4	3384	47903
-Complex/quelim.ml	30	10	10	261	392	198681
+Complex/quelim.ml	31	10	10	261	392	198681
 Complex/quelim_examples.ml	12	1	1	24	718	84036
 Divstep/divstep.ml	10	2	2	33	1315	25432
 Divstep/divstep_bounds.ml	3	1	1	12	975	13074
@@ -236,7 +236,7 @@ Library/multiplicative.ml	33	28	20	261	1848	72090
 Library/permutations.ml	140	79	59	684	1200	397133
 Library/pocklington.ml	201	145	110	1540	1729	38896
 Library/poly.ml	118	21	19	207	996	45333
-Library/pratt.ml	41	28	21	524	2475	109001
+Library/pratt.ml	43	28	21	524	1850	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
@@ -337,7 +337,7 @@ Rqe/dedmatrix_thms.ml	13	5	4	29	408	17264
 Rqe/defs.ml	6	0	0	0	190	646
 Rqe/inferisign_thms.ml	16	10	10	625	12628	149264
 Rqe/inferpsign_thms.ml	9	4	4	205	4057	149192
-Rqe/lift_qelim.ml	2	0	0	0	77	174
+Rqe/lift_qelim.ml	3	0	0	0	174	221
 Rqe/list_rewrites.ml	1	0	0	0	429	429
 Rqe/main_thms.ml	23	13	13	102	4398	25198
 Rqe/matinsert_thms.ml	1	0	0	0	101	101

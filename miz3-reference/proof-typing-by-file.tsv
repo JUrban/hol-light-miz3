@@ -87,7 +87,7 @@ Examples/miller_rabin.ml	19	13361	70
 Rqe/inferisign_thms.ml	16	13192	29
 Examples/pseudoprime.ml	42	13099	78
 iterate.ml	319	12998	77
-Library/pratt.ml	41	12138	75
+Library/pratt.ml	43	12138	75
 int.ml	495	11544	76
 Examples/division_algebras.ml	6	11342	72
 Library/multiplicative.ml	33	11232	89
@@ -114,7 +114,7 @@ Examples/schnirelmann.ml	32	7297	61
 100/derangements.ml	35	7120	60
 100/euler.ml	22	7080	69
 Logic/trs.ml	8	6941	30
-Complex/quelim.ml	30	6841	62
+Complex/quelim.ml	31	6841	62
 Formal_ineqs/lib/ssrnat.hl	294	6792	36
 100/lhopital.ml	3	6731	30
 Formal_ineqs/trig/cos_eval.hl	49	6646	48
@@ -368,7 +368,7 @@ Formal_ineqs/list/list_float.hl	8	11	8
 100/isosceles.ml	9	10	1
 thecops.ml	3	9	4
 Examples/complexpolygon.ml	7	7	1
-Rqe/lift_qelim.ml	2	7	4
+Rqe/lift_qelim.ml	3	7	4
 Functionspaces/utils.ml	3	6	2
 Rqe/rqe_tactics_ext.ml	1	6	2
 EC/excluderoots.ml	9	4	3

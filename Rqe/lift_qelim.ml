@@ -9,10 +9,12 @@ let ACI_CONJ =
         IMP_ANTISYM_RULE (DISCH_ALL th) (DISCH_ALL th');;
 
 let QE_SIMPLIFY_CONV =
-  let NOT_EXISTS_UNIQUE_THM = prove
+  let NOT_EXISTS_UNIQUE_THM = Miz3_inline.prove
    (`~(?!x. P x) <=> (!x. ~P x) \/ ?x x'. P x /\ P x' /\ ~(x = x')`,
-    REWRITE_TAC[EXISTS_UNIQUE_THM; DE_MORGAN_THM; NOT_EXISTS_THM] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; CONJ_ASSOC]) in
+    ("@binding:Rqe/lift_qelim.ml:12:30:__miz3_local_428:0", {miz|parameter P be ?186812->bool;
+~(existsunique x. P x) <=>
+(forall x. ~P x) \/ (exists x x'. P x /\ P x' /\ ~(x = x')) by REWRITE_TAC [EXISTS_UNIQUE_THM; DE_MORGAN_THM; NOT_EXISTS_THM; NOT_FORALL_THM; NOT_IMP; CONJ_ASSOC];
+|miz})) in
   let tauts =
     [TAUT `~(~p) <=> p`;
      TAUT `~(p /\ q) <=> ~p \/ ~q`;
