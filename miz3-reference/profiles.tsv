@@ -469,7 +469,7 @@ source/RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	loaded as dependency	Ric
 source/RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	upstream theorem listing	RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	runs/repair-wave-33-hilbert-listing/507cbcf85f44c25152b8/
 source/EC/excluderoots.ml	selected bindings checked	EC/excluderoots.ml	runs/eager-conversion-proofs/8904f6bb8f5db34f5426/
 source/Formal_ineqs/lib/ssrnat.hl	selected bindings checked	Formal_ineqs/lib/ssrnat.hl	runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/|runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/|runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/|runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/|runs/repair-wave-234-labelled-section-hypotheses/b5eb02446e05f0541c59/
-source/Jordan/metric_spaces.ml	selected bindings partial	Jordan/metric_spaces.ml	runs/jordan-original-metric-spaces-retained-selectors/f22cd4c2db8d8602cf4e/
+source/Jordan/metric_spaces.ml	selected bindings partial	Jordan/metric_spaces.ml	runs/jordan-original-metric-spaces-retained-selectors/f22cd4c2db8d8602cf4e/|runs/jordan-original-metric-spaces-eager-tactic-arguments/0873c28f4a3d57792f3a/
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
 source/Rqe/work_thms.ml	selected bindings checked	Rqe/work_thms.ml	runs/rqe-work-thms-original-driver-ranked-parity-typing/dda6aa06c8801233ff4f/|runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/

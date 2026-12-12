@@ -39239,6 +39239,12 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3702:4:complete_real:0	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3796:4:complete_euclid:0	0	0
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3977:4:complete_closed:0	0	0
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4265:4:FINITE_scaled_lattice:0	0	0
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4452:12:__miz3_local_118565:0	0	0
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4461:12:__miz3_local_118848:0	0	0
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4476:8:__miz3_local_119301:0	0	0
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4479:12:__miz3_local_119406:0	0	0
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4547:11:__miz3_local_121279:0	0	0
+Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5003:13:__miz3_local_133685:0	0	0
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:545:4:REAL_SUM_SQUARE_POS:0	0	0
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:575:4:twopow_double:0	0	0
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:588:4:min_finite:0	0	0

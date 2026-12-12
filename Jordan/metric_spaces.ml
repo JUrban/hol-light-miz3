@@ -27700,7 +27700,9 @@ let totally_bounded_cube = prove_by_refinement(
   DISCH_THEN (fun t -> ASSUME_TAC (CONJUNCT2 t));
   USE 10 (SPEC `i:num`);
   UND 10;
-  ASSUME_TAC(prove(`&.0 <= x ==> (abs x = x)`,MESON_TAC[REAL_ABS_REFL]));
+  ASSUME_TAC(Miz3_inline.prove(`&.0 <= x ==> (abs x = x)`,("@binding:Jordan/metric_spaces.ml:4452:12:__miz3_local_118565:0", {miz|parameter x be real;
+&0 <= x ==> abs x = x by MESON_TAC [REAL_ABS_REFL];
+|miz})));
   ASM_SIMP_TAC[];
   MESON_TAC[REAL_LE_TRANS];
   ALL_TAC ; (* #TB5; *)
@@ -27709,7 +27711,9 @@ let totally_bounded_cube = prove_by_refinement(
   EXISTS_TAC `((cs:real->num) (--. (x (i:num))))`;
   REWRITE_TAC [REAL_ABS_MUL];
   REDUCE_TAC;
-  ASSUME_TAC(prove(`&.0 <= x ==> (abs x = x)`,MESON_TAC[REAL_ABS_REFL]));
+  ASSUME_TAC(Miz3_inline.prove(`&.0 <= x ==> (abs x = x)`,("@binding:Jordan/metric_spaces.ml:4461:12:__miz3_local_118848:0", {miz|parameter x be real;
+&0 <= x ==> abs x = x by MESON_TAC [REAL_ABS_REFL];
+|miz})));
   ASSUME_TAC(REAL_ARITH `&.0 < x ==> &. 0 <=. x`);
   ASM_SIMP_TAC[];
   REWRITE_TAC [REAL_MUL_AC];
@@ -27724,10 +27728,13 @@ let totally_bounded_cube = prove_by_refinement(
   DISCH_THEN (fun t -> ASSUME_TAC (CONJUNCT2 t));
   USE 10 (SPEC `i:num`);
   UND 10;
-  MP_TAC(prove(`!v. (-- v <=. abs(v))`,REAL_ARITH_TAC));
+  MP_TAC(Miz3_inline.prove(`!v. (-- v <=. abs(v))`,("@binding:Jordan/metric_spaces.ml:4476:8:__miz3_local_119301:0", {miz|forall v. --v <= abs v by REAL_ARITH_TAC;
+|miz})));
   REWRITE_TAC [REAL_ABS_MUL];
   REDUCE_TAC;
-  ASSUME_TAC(prove(`&.0 <= x ==> (abs x = x)`,MESON_TAC[REAL_ABS_REFL]));
+  ASSUME_TAC(Miz3_inline.prove(`&.0 <= x ==> (abs x = x)`,("@binding:Jordan/metric_spaces.ml:4479:12:__miz3_local_119406:0", {miz|parameter x be real;
+&0 <= x ==> abs x = x by MESON_TAC [REAL_ABS_REFL];
+|miz})));
   ASSUME_TAC(REAL_ARITH `&.0 < x ==> &. 0 <=. x`);
   ASM_SIMP_TAC[];
   MESON_TAC[REAL_LE_TRANS];
@@ -27795,7 +27802,8 @@ let totally_bounded_cube = prove_by_refinement(
   DISCH_TAC;
   SUBGOAL_TAC `&.0 <=. &.n`;
   REDUCE_TAC;
-  SIMP_TAC[prove(`!x. (&.0 <=. x) ==> (sqrt(x) pow 2 = x)`,MESON_TAC[SQRT_POW2])];
+  SIMP_TAC[Miz3_inline.prove(`!x. (&.0 <=. x) ==> (sqrt(x) pow 2 = x)`,("@binding:Jordan/metric_spaces.ml:4547:11:__miz3_local_121279:0", {miz|forall x. &0 <= x ==> sqrt x pow 2 = x by MESON_TAC [SQRT_POW2];
+|miz}))];
   DISCH_TAC;
   REWRITE_TAC[REAL_POW_2];
   REDUCE_TAC;
@@ -31331,7 +31339,8 @@ let cauchy_subseq = prove_by_refinement(
   SUBGOAL_TAC `!R e. ?n. (&.0 <. R)/\ (&.0 <. e) ==> R*(twopow(--: (&:n))) <. e`;
   DISCH_ALL_TAC;
   REWRITE_TAC[TWOPOW_NEG]; (* cs6b *)
-  ASSUME_TAC (prove(`!n. &.0 < &.2 pow n`,REDUCE_TAC THEN ARITH_TAC));
+  ASSUME_TAC (Miz3_inline.prove(`!n. &.0 < &.2 pow n`,("@binding:Jordan/metric_spaces.ml:5003:13:__miz3_local_133685:0", {miz|forall n. &0 < &2 pow n by (REDUCE_TAC THEN ARITH_TAC);
+|miz})));
   ONCE_REWRITE_TAC[REAL_MUL_AC];
   ASM_SIMP_TAC[REAL_INV_LT];
   ASM_SIMP_TAC[GSYM REAL_LT_LDIV_EQ];

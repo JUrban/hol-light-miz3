@@ -180,7 +180,7 @@ IEEE/float.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	414d00d55356d1085390
 IEEE/ieee.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	c56b61d162e15b92273d0266ee6f6c900df5c15cea981b99683916e2357c0fd9	completed
 Jordan/float.ml	extension-jordan-original-float-retained-selectors-compact-inline	Jordan/float.ml	f365855e65c465da8465177be7585449a6f6de3ef2506d30298c291dca242d5b	completed
 Jordan/jordan_curve_theorem.ml	extension-jordan-bulk-original-refinements-released-baseline-inline	Jordan/jordan_curve_theorem.ml	834af834ce0de57141e01833a47891adbaf38ce7009499ce0c9f9dc43da04293	completed
-Jordan/metric_spaces.ml	extension-jordan-original-metric-spaces-retained-selectors-inline	Jordan/metric_spaces.ml	124276267a5c56162561c5553473f631db7e5366fe297d65978bc256caac0980	completed
+Jordan/metric_spaces.ml	extension-jordan-original-metric-spaces-eager-tactic-arguments-inline	Jordan/metric_spaces.ml	50eb7b304cf19d9206354afcab29c6860b9bf96a7f66614e6e0ea5d6c309bd7a	completed
 Jordan/misc_defs_and_lemmas.ml	extension-jordan-original-misc-defs-and-lemmas-retained-selectors-inline	Jordan/misc_defs_and_lemmas.ml	3467644265940105fc7d3c0bc8cac5c684fbdaa8a5b0e7a569361b47dbb9c8c2	completed
 Jordan/real_ext.ml	extension-jordan-real-ext-original-exercised-local-cancellations-inline	Jordan/real_ext.ml	2b236a75d8ff6e22a8146e5a5be0b8234bc17fb707e2b57e8815c10eb9d78bf0	completed
 Jordan/tactics_ext2.ml	extension-jordan-original-tactics-ext2-retained-selectors-local-provers-compact-inline	Jordan/tactics_ext2.ml	30076d07ff747bdf223887e74ffc3765c357b025ea0526e973630695ddb7624a	completed

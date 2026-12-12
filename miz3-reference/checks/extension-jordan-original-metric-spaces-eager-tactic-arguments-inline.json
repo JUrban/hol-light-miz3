@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Jordan/metric_spaces.ml": "50eb7b304cf19d9206354afcab29c6860b9bf96a7f66614e6e0ea5d6c309bd7a"
+  },
+  "loads": [
+    "Jordan/metric_spaces.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver": "Jordan/make.ml",
+  "original_driver_prefix_sha256": "b9f2ae51dd8193df8fd29bed1ce20b9447ea235d957bf324ffbac89a1b04ef7a",
+  "original_source_sha256": "7f13f8e95428f1c51421c01a8ce0690fad8422a1e92dddbef71e1f1bea909d9b"
+}
