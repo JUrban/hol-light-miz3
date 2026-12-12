@@ -2965,6 +2965,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1520:4:VSUM_DIFFS:0	345	11
 Permutation/qsort.ml	@binding:Permutation/qsort.ml:30:4:ORDERED_APPEND:0	345	10
 100/liouville.ml	@binding:100/liouville.ml:234:4:LIOUVILLE_IRRATIONAL:0	344	13
+EC/montwe.ml	@binding:EC/montwe.ml:130:4:WEIERSTRASS_OF_MONTGOMERY_ADD:0	344	1
 Library/poly.ml	@binding:Library/poly.ml:521:4:POLY_ENTIRE_LEMMA:0	344	13
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:842:4:REAL_SERIES_MUL:0	344	19
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:577:4:NORM_LE_L1:0	344	14
@@ -4287,6 +4288,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1400:4:VSUM_CLAUSES_NUM
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:217:4:APPEND_lemma03:0	184	9
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2121:4:LEADSTO2_thm0:0	184	16
 iterate.ml	@binding:iterate.ml:1897:4:CONG_NSUM:0	184	13
+EC/jacobian.ml	@binding:EC/jacobian.ml:257:4:JACOBIAN_CURVE_ADD:0	183	1
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2965:4:Taylor_interval.second_derivative_scale:0	183	12
 Library/components.ml	@binding:Library/components.ml:200:4:VALID_IMP_WEAKLY_VALID_COMPONENT:0	183	10
 Library/prime.ml	@binding:Library/prime.ml:595:4:DIVISION_DECOMP:0	183	9
@@ -4528,6 +4530,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9096:4:MATRIX_INV:0	168
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1869:4:SPHERE_EQ_SING:0	168	9
 Rqe/dedmatrix_thms.ml	@binding:Rqe/dedmatrix_thms.ml:113:4:INTERPSIGN_SUBSET:0	168	14
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:326:4:POLY_EXP_EQ_0:0	167	9
+EC/projective.ml	@binding:EC/projective.ml:264:4:PROJECTIVE_CURVE_ADD:0	167	1
 Examples/pell.ml	@binding:Examples/pell.ml:736:4:XY_COPRIME:0	167	10
 Library/floor.ml	@binding:Library/floor.ml:514:4:INTEGER_EXISTS_BETWEEN_LT:0	167	9
 Library/prime.ml	@binding:Library/prime.ml:863:4:DIVIDES_EXP_MINUS1:0	167	10
@@ -4545,6 +4548,7 @@ sets.ml	@binding:sets.ml:4878:4:INF_FINITE_LEMMA:0	166	15
 100/stirling.ml	@binding:100/stirling.ml:446:4:WALLIS_LT:0	165	11
 100/transcendence.ml	@binding:100/transcendence.ml:3390:4:poly_vars_empty:0	165	13
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:71:4:primepow_DELTA:0	165	8
+EC/jacobian.ml	@binding:EC/jacobian.ml:244:4:JACOBIAN_POINT_ADD:0	165	1
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:506:4:Taylor_interval.derivative_compose_atn:0	165	11
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18624:4:POLY_RING_SUBRING_OF_POWSER_RING:0	165	21
 Library/words.ml	@binding:Library/words.ml:3943:4:WORD_JOIN_NOT:0	165	9
@@ -4762,6 +4766,7 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:648:4:ENSURES_cor4:0	148	10
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2047:4:LEADSTO2MinFixThm:0	148	8
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2065:4:LEADSTO2InductThm:0	148	6
 Complex/quelim.ml	@binding:Complex/quelim.ml:518:14:__miz3_local_23308:0	147	16
+EC/projective.ml	@binding:EC/projective.ml:251:4:PROJECTIVE_POINT_ADD:0	147	1
 Examples/cong.ml	@binding:Examples/cong.ml:160:4:CONG_REP_MIN_ABS:0	147	11
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2947:4:Multivariate_taylor.m_lin_approx_scale:0	147	14
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2014:4:Taylor_interval.second_derivative_abs_pos:0	147	13
@@ -4949,6 +4954,7 @@ Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4383:4:BUTLAST_NIL:0	136	12
 int.ml	@binding:int.ml:1367:4:INT_DIV_RNEG:0	136	9
 100/transcendence.ml	@binding:100/transcendence.ml:6476:4:poly_deg_product_each_le:0	135	20
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:656:4:ispec_lemma:0	135	21
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:46:4:MONTGOMERY_XZDOUBLE:0	135	1
 Examples/prog.ml	@binding:Examples/prog.ml:463:4:VC_SEQ_ASSIGN_LEFT:0	135	9
 Examples/reduct.ml	@binding:Examples/reduct.ml:190:4:CR_NORM:0	135	10
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1712:4:Ssrnat.double_sub:0	135	4
@@ -5478,6 +5484,7 @@ Boyer_Moore/rewrite_rules.ml	@binding:Boyer_Moore/rewrite_rules.ml:187:4:NOT_IMP
 Boyer_Moore/rewrite_rules.ml	@binding:Boyer_Moore/rewrite_rules.ml:199:4:IMP_EQ_EQ_EQ_OR_NOT:0	105	5
 Boyer_Moore/rewrite_rules.ml	@binding:Boyer_Moore/rewrite_rules.ml:239:4:IMP_EQ_EQ_EQ_NOT_OR:0	105	5
 Boyer_Moore/rewrite_rules.ml	@binding:Boyer_Moore/rewrite_rules.ml:251:4:IMP_NOT_EQ_EQ_EQ_OR:0	105	5
+EC/edwards.ml	@binding:EC/edwards.ml:169:4:EDWARDS_CURVE_ADD:0	105	1
 Examples/pell.ml	@binding:Examples/pell.ml:651:4:Y_INCREASES_SUC:0	105	6
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:69:4:SCHNIRELMANN_BOUNDS:0	105	23
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2472:4:Multivariate_taylor.diff2c_pow_compose:0	105	12
@@ -5717,6 +5724,8 @@ iterate.ml	@binding:iterate.ml:328:4:SUPPORT_CLAUSES:0	95	5
 100/bernoulli.ml	@binding:100/bernoulli.ml:95:4:INTEGRALS_EQ:0	94	5
 100/friendship.ml	@binding:100/friendship.ml:44:4:LOOP_COPRIME:0	94	6
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:102:4:POLY_CMUL:0	94	12
+EC/exprojective.ml	@binding:EC/exprojective.ml:289:4:EDWARDS_PREXPROJDOUBLE_EXPROJADD:0	94	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:325:4:EDWARDS_EXPROJDOUBLE_EXPROJADD:0	94	1
 Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:680:4:Ssrbool.andb_addr:0	94	6
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:225:4:Ssrfun.bij_can_sym:0	94	6
 GL/gl.ml	@binding:GL/gl.ml:808:4:GL_iff_sym_th:0	94	4
@@ -5912,6 +5921,7 @@ real.ml	@binding:real.ml:1338:4:REAL_POW_LE2_ODD:0	88	7
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:325:4:SETMAX_THM:0	87	5
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:164:4:ARITH_GNUMERAL1':0	87	15
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:36986:4:CARLESON_THETA_TERM3_MEASURABLE:0	87	19
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	87	1
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:456:4:SCHNIRELMANN_SUMSET_POW:0	87	14
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1474:4:Ssrnat.expn_gt0:0	87	3
 GL/k4lr.ml	@binding:GL/k4lr.ml:778:4:GL_proves_K4LRaxioms:0	87	7
@@ -6061,6 +6071,7 @@ Tutorial/Propositional_logic.ml	@binding:Tutorial/Propositional_logic.ml:8:0:__m
 100/two_squares.ml	@binding:100/two_squares.ml:157:4:ZSET_BOUND:0	81	4
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39129:4:WINDOW_BSLICE_CONT:0	81	30
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:128:4:LIOUVILLE:0	81	11
+EC/projective.ml	@binding:EC/projective.ml:146:4:PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ:0	81	1
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:556:4:DAY_OF_WEEK_400_PERIOD:0	81	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:259:4:RELPOW_RTC:0	81	8
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1458:4:Ssrnat.expn_mull:0	81	4
@@ -6141,6 +6152,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2178:4:LEADSTO2_thm3a:0	79	11
 100/cantor.ml	@binding:100/cantor.ml:54:4:CANTOR_LAWVERE:0	78	7
 100/piseries.ml	@binding:100/piseries.ml:2404:4:ITER_DIFFS_LEMMA:0	78	8
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:455:4:COMPLEX_POW_MUL:0	78	6
+EC/montwe.ml	@binding:EC/montwe.ml:100:4:MONTGOMERY_OF_WEIERSTRASS:0	78	1
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:578:4:DOW_PERIOD:0	78	7
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1362:4:Ssrnat.ltn_mul:0	78	5
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:475:4:Multivariate_taylor.partial_eq_jacobian:0	78	11
@@ -6162,6 +6174,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3775:4:ONORM_COVARIANCE
 define.ml	@binding:define.ml:98:4:ADMISSIBLE_RAND:0	78	11
 100/cantor.ml	@binding:100/cantor.ml:39:4:CANTOR_THM_INJ':0	77	10
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:101:4:VALMOD_VALMOD_BASIC:0	77	10
+EC/jacobian.ml	@binding:EC/jacobian.ml:144:4:JACOBIAN_OF_WEIERSTRASS_CURVE_EQ:0	77	1
 Examples/pell.ml	@binding:Examples/pell.ml:1346:4:XY_GCD:0	77	5
 GL/completeness.ml	@binding:GL/completeness.ml:937:4:SET_OF_LIST_EQ_CONSISTENT:0	77	8
 Library/card.ml	@binding:Library/card.ml:1324:4:CARD_EQ_ADD_LCANCEL:0	77	4
@@ -6265,6 +6278,7 @@ arith.ml	@binding:arith.ml:896:4:LEFT_SUB_DISTRIB:0	74	4
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:9:4:SUBSET_INSERT_EXISTS:0	73	4
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:43:4:axiom_funcong:0	73	13
 Complex/quelim.ml	@binding:Complex/quelim.ml:169:4:CONSTANT_DEGREE:0	73	16
+EC/edwards.ml	@binding:EC/edwards.ml:380:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_8_EQUIV:0	73	1
 Jordan/num_ext_gcd.ml	@binding:Jordan/num_ext_gcd.ml:37:4:DIVIDE_EQ:0	73	5
 Library/card.ml	@binding:Library/card.ml:488:4:CARD_EQ_IMAGE:0	73	6
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1054:4:POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR:0	73	4
@@ -6293,6 +6307,7 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:491:4:UNLESS_cor2:0	73	9
 100/bernoulli.ml	@binding:100/bernoulli.ml:266:0:__miz3_expression_266_0:0	72	9
 100/liouville.ml	@binding:100/liouville.ml:327:4:LIOUVILLE_PSUM_LT:0	72	12
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:152:4:le_iff_lt:0	72	12
+EC/edwards.ml	@binding:EC/edwards.ml:216:4:EDWARDS_ADD_SYM:0	72	1
 Examples/combin.ml	@binding:Examples/combin.ml:129:4:Sxyz_PREDN:0	72	10
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:493:4:DOW_SHIFT:0	72	8
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:143:4:FIB_EQ_0:0	72	3
@@ -6421,6 +6436,7 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:694:4:ENSURES_cor7:0	69	12
 arith.ml	@binding:arith.ml:1175:13:MOD_MULT:0	69	2
 cart.ml	@binding:cart.ml:227:4:PASTECART_FST_SND:0	69	17
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:6450:4:ABS_EPS_EQ:0	68	8
+EC/montwe.ml	@binding:EC/montwe.ml:86:4:WEIERSTRASS_OF_MONTGOMERY:0	68	1
 Examples/pell.ml	@binding:Examples/pell.ml:2164:4:REAL_SUM_OF_SQUARES:0	68	7
 Examples/ste.ml	@binding:Examples/ste.ml:154:4:DEFTRAJ_DEFSEQ:0	68	8
 GL/modal.ml	@binding:GL/modal.ml:34:4:form_INJ:0	68	7
@@ -6625,6 +6641,8 @@ sets.ml	@binding:sets.ml:673:4:DECOMPOSITION:0	63	3
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:676:4:SEMCOMPLETE_SOUND_EQ_CONSISTENT:0	62	15
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:465:4:COMPLEX_POW_EQ_0:0	62	6
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:632:4:CNJ_MUL:0	62	10
+EC/montwe.ml	@binding:EC/montwe.ml:60:4:MONTGOMERY_OF_WEIERSTRASS_OF_MONTGOMERY:0	62	1
+EC/montwe.ml	@binding:EC/montwe.ml:73:4:WEIERSTRASS_OF_MONTGOMERY_OF_WEIERSTRASS:0	62	1
 Examples/cooper.ml	@binding:Examples/cooper.ml:927:29:__miz3_local_38144:0	62	13
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:655:4:Ssrnat.addn_subA:0	62	3
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2495:4:Multivariate_taylor.diff2c_cos_compose:0	62	9
@@ -6759,6 +6777,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:2720:4:PASTING_LEMMA_EXIS
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4678:4:SUBSPACE_LINEAR_PREIMAGE:0	59	9
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7243:4:SPAN_DELETE_0:0	59	4
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:267:4:UNLESS_STMT_thm6:0	59	9
+EC/montwe.ml	@binding:EC/montwe.ml:28:4:WCURVE_OF_MCURVE_NONSINGULAR_EQ:0	58	3
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:92:4:DAYS_IN_MONTH_POS:0	58	4
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:63:4:Taylor_interval.derivative_unique:0	58	7
 GL/completeness.ml	@binding:GL/completeness.ml:56:4:HEAD_TAIL_IMP_CONJLIST:0	58	6
@@ -7053,6 +7072,8 @@ ind_defs.ml	@binding:ind_defs.ml:37:12:__miz3_local_1838:0	51	5
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0	50	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53255:4:GHHAT_INTERVAL_LIMIT:0	50	25
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:314:4:CLOG_MUL:0	50	13
+EC/edwards.ml	@binding:EC/edwards.ml:358:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_4:0	50	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:370:4:WEIERSTRASS_OF_JACOBIAN_ADD_UNEXCEPTIONAL:0	50	1
 Examples/combin.ml	@binding:Examples/combin.ml:117:4:Kxy_PREDN:0	50	7
 Examples/cooper.ml	@binding:Examples/cooper.ml:1405:0:__miz3_expression_1405_0:0	50	5
 Examples/holby.ml	@binding:Examples/holby.ml:778:0:__miz3_expression_778_0:0	50	13
@@ -7098,6 +7119,7 @@ arith.ml	@binding:arith.ml:1017:4:LE_EXP:0	50	5
 nums.ml	@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0	50	10
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1158:4:Pm_eqn4_rhs.RHS_4_BOUND_PRE:0	49	16
 100/konigsberg.ml	@binding:100/konigsberg.ml:24:4:TERMINI_IN_VERTICES:0	49	11
+EC/montwe.ml	@binding:EC/montwe.ml:113:4:WEIERSTRASS_OF_MONTGOMERY_NEG:0	49	1
 Examples/prog.ml	@binding:Examples/prog.ml:221:4:WP_CONJUNCTIVE:0	49	7
 Examples/prog.ml	@binding:Examples/prog.ml:225:4:WP_DISJUNCTIVE:0	49	7
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1683:4:Ssrnat.addnn:0	49	3
@@ -7181,6 +7203,7 @@ realax.ml	@binding:realax.ml:125:4:DIST_LE_CASES:0	48	5
 100/reciprocity.ml	@binding:100/reciprocity.ml:373:4:WILSON_LEMMA:0	47	6
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2530:4:GPART_INTEGRABLE:0	47	16
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:12:0:__miz3_expression_12_0:0	47	10
+EC/projective.ml	@binding:EC/projective.ml:280:4:WEIERSTRASS_OF_PROJECTIVE_ADD:0	47	1
 Examples/holby.ml	@binding:Examples/holby.ml:784:0:__miz3_expression_784_0:0	47	8
 Examples/holby.ml	@binding:Examples/holby.ml:805:0:__miz3_expression_805_0:0	47	8
 Examples/prover9.ml	@binding:Examples/prover9.ml:499:4:LOS:0	47	10
@@ -7214,6 +7237,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1995:4:LEADSTO2Imply2:0	47	5
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:320:4:CARNAP:0	46	15
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:295:0:__miz3_expression_295_0:0	46	13
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:39:4:th:0	46	10
+EC/edwards.ml	@binding:EC/edwards.ml:187:4:EDWARDS_ADD_LID:0	46	1
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:138:4:GCD_FIB:0	46	7
 Examples/holby.ml	@binding:Examples/holby.ml:868:0:__miz3_expression_868_0:0	46	9
 Examples/safetyliveness.ml	@binding:Examples/safetyliveness.ml:22:4:SAFETY:0	46	7
@@ -7265,6 +7289,7 @@ sets.ml	@binding:sets.ml:1292:4:INJECTIVE_ON_LEFT_INVERSE:0	46	5
 100/reciprocity.ml	@binding:100/reciprocity.ml:117:4:IS_QUADRATIC_RESIDUE_COMMON:0	45	7
 100/subsequence.ml	@binding:100/subsequence.ml:48:4:MONO_ON_SUBSET:0	45	8
 100/two_squares.ml	@binding:100/two_squares.ml:24:4:INVOLUTION_STEPDOWN:0	45	5
+EC/edwards.ml	@binding:EC/edwards.ml:197:4:EDWARDS_ADD_LNEG:0	45	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:387:0:__miz3_expression_387_0:0	45	15
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:399:0:__miz3_expression_399_0:0	45	15
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1008:4:Multivariate_taylor.in_trans:0	45	3
@@ -7492,6 +7517,9 @@ miz3/Samples/other_mizs.ml	@binding:miz3/Samples/other_mizs.ml:216:4:Line_DISTIN
 100/polyhedron.ml	@binding:100/polyhedron.ml:2062:4:EULER_POINCARE_SPECIAL:0	41	2
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:198:4:add_0_right:0	41	14
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:10117:4:PHISIG_CARLESON_ORTHO_JL:0	41	17
+EC/edwards.ml	@binding:EC/edwards.ml:337:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_4_EQUIV:0	41	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:106:4:EDWARDS_EXCURVE:0	41	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:126:4:EDWARDS_PCURVE:0	41	1
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:2121:4:Ssrnat.distnEr:0	41	3
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3399:4:Multivariate_taylor.partial_x_lemma:0	41	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:362:4:Multivariate_taylor.has_derivative_vector2:0	41	14
@@ -7542,6 +7570,9 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53930:4:SIN
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54095:4:SINC_F2_CLEAN_REP:0	40	9
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4287:4:REGROUP:0	40	8
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:336:4:POLY_PRIME_EQ_0:0	40	9
+EC/edmont.ml	@binding:EC/edmont.ml:170:4:MONTGOMERY_OF_EDWARDS:0	40	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:114:4:WEIERSTRASS_OF_JACOBIAN_EQ:0	40	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:414:4:WEIERSTRASS_OF_JACOBIAN_DOUBLE_UNEXCEPTIONAL:0	40	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:148:0:__miz3_expression_148_0:0	40	14
 Examples/holby.ml	@binding:Examples/holby.ml:770:0:__miz3_expression_770_0:0	40	2
 Examples/reduct.ml	@binding:Examples/reduct.ml:394:4:JOINABLE_TRANS_R:0	40	7
@@ -7918,6 +7949,7 @@ int.ml	@binding:int.ml:1960:4:INT_GCD_EXISTS_POS:0	34	7
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:577:4:COMPLEX_NORM_ABS_NORM:0	33	7
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:249:4:POLY_ROOTS_FINITE_LEMMA:0	33	18
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:407:4:POLY_DIVIDES_REFL:0	33	10
+EC/projective.ml	@binding:EC/projective.ml:193:4:PROJECTIVE_CURVE_NEG:0	33	1
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:662:4:DOOMSDAY_DAY_CORRECT:0	33	8
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1305:4:Series.cos_infsum:0	33	17
 GL/misc.ml	@binding:GL/misc.ml:58:4:NIL_NOT_MEM:0	33	10
@@ -7972,6 +8004,8 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42541:4:GUA
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:477:4:CFOURIER_INDEX_FINITE:0	32	13
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:191:4:CCOS_DOUBLE:0	32	8
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:451:4:COMPLEX_POW_ONE:0	32	5
+EC/projective.ml	@binding:EC/projective.ml:112:4:WEIERSTRASS_OF_PROJECTIVE_EQ:0	32	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:68:30:CARD_BOUND_WEIERSTRASS_CURVE:0	32	2
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:360:0:__miz3_expression_360_0:0	32	13
 Examples/pell.ml	@binding:Examples/pell.ml:678:4:Y_INCREASES_LE:0	32	4
 Examples/reduct.ml	@binding:Examples/reduct.ml:390:4:JOINABLE_SYM:0	32	6
@@ -8059,6 +8093,9 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:828:4:cong_mul:0	31	11
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42326:4:CARLESON_FINITE_KSEG:0	31	13
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42552:4:CARLESON_FINITE_NSEG:0	31	13
 Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:347:4:PERIODIC_POINT_IMP_MINIMAL_PERIOD:0	31	2
+EC/jacobian.ml	@binding:EC/jacobian.ml:186:4:JACOBIAN_CURVE_NEG:0	31	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:68:5:FINITE_WEIERSTRASS_CURVE:0	31	2
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:153:4:MONTGOMERY_XMAP_EQ_0:0	31	1
 Examples/combin.ml	@binding:Examples/combin.ml:107:4:Sx_PREDN:0	31	6
 Examples/combin.ml	@binding:Examples/combin.ml:112:4:Kx_PREDN:0	31	6
 Examples/combin.ml	@binding:Examples/combin.ml:68:4:RTCredn_ind:0	31	4
@@ -8136,6 +8173,7 @@ Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transf
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:434:4:COND_OR:0	30	6
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:20:4:th:0	30	8
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:68:4:th:0	30	10
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:323:4:GROUP_ENDOMORPHISM_QUADY:0	30	1
 Examples/cooper.ml	@binding:Examples/cooper.ml:974:12:__miz3_local_40100:0	30	7
 Examples/dlo.ml	@binding:Examples/dlo.ml:213:4:MAX_LT:0	30	6
 Examples/dlo.ml	@binding:Examples/dlo.ml:217:4:MIN_GT:0	30	6
@@ -8236,6 +8274,9 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:20:65:lt_def:0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:661:4:SEMCOMPLETE_IMP_COMPLETE:0	29	11
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37069:4:YMAP3_MEASURABLE:0	29	9
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:43239:4:CARLESON_AHAT_TRUNC_INTEGRABLE:0	29	22
+EC/edwards.ml	@binding:EC/edwards.ml:161:4:EDWARDS_CURVE_NEG:0	29	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:105:4:JACOBIAN_OF_WEIERSTRASS_EQ:0	29	1
+EC/projective.ml	@binding:EC/projective.ml:103:4:PROJECTIVE_OF_WEIERSTRASS_EQ:0	29	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:551:0:__miz3_expression_551_0:0	29	13
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:48:0:__miz3_expression_48_0:0	29	8
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:141:4:DAYS_IN_YEAR_SUM:0	29	4
@@ -8301,6 +8342,7 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:557:4:TERMVAL_NUMERAL:0	28	5
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:20:14:num_cases:0	28	15
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:46942:4:CARLESON_KWINDOW_CONTINUOUS:0	28	18
 Boyer_Moore/equalities.ml	@binding:Boyer_Moore/equalities.ml:88:4:EQ_EQ_IMP_DISJ_EQ:0	28	4
+EC/edmont.ml	@binding:EC/edmont.ml:311:4:GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_GROUP:0	28	1
 Examples/cooper.ml	@binding:Examples/cooper.ml:1398:0:__miz3_expression_1398_0:0	28	6
 Examples/prog.ml	@binding:Examples/prog.ml:285:4:CORRECT_POSTWEAK:0	28	6
 Examples/prog.ml	@binding:Examples/prog.ml:402:4:VC_AWHILE_VARIANT:0	28	12
@@ -8385,6 +8427,7 @@ Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transf
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:388:4:CX_MUL:0	27	9
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:578:4:ORDER_UNIQUE:0	27	11
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:84:4:POLY_MUL_CLAUSES:0	27	10
+EC/edmont.ml	@binding:EC/edmont.ml:133:4:MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR:0	27	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:159:0:__miz3_expression_159_0:0	27	12
 Examples/cooper.ml	@binding:Examples/cooper.ml:1347:0:__miz3_expression_1347_0:0	27	9
 Examples/cooper.ml	@binding:Examples/cooper.ml:1375:0:__miz3_expression_1375_0:0	27	8
@@ -8468,6 +8511,9 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:163:4:COMPLEX_ADD_A
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:167:4:COMPLEX_MUL_AC:0	26	4
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:623:4:CNJ_ADD:0	26	7
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:572:4:ORDER_THM:0	26	10
+EC/edmont.ml	@binding:EC/edmont.ml:210:4:EDWARDS_OF_MONTGOMERY:0	26	1
+EC/edmont.ml	@binding:EC/edmont.ml:251:4:MONTGOMERY_OF_EDWARDS_OF_MONTGOMERY:0	26	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:299:4:GROUP_ENDOMORPHISM_TRIPLEX:0	26	1
 Examples/dlo.ml	@binding:Examples/dlo.ml:311:17:__miz3_local_11111:0	26	4
 Examples/reduct.ml	@binding:Examples/reduct.ml:264:4:RTC_TC_LEMMA:0	26	6
 Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:136:4:Ssrbool.contraL:0	26	2
@@ -8586,6 +8632,7 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:800:4:eq_trans_rule:0	25	9
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:23626:4:CARLESON_286L_ABSTRACT:0	25	5
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:460:4:COMPLEX_POW_II_2:0	25	10
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:23:0:__miz3_expression_23_0:0	25	10
+EC/edmont.ml	@binding:EC/edmont.ml:86:4:MCURVE_OF_ECURVE_OF_MCURVE:0	25	2
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:167:0:__miz3_expression_167_0:0	25	12
 Examples/cong.ml	@binding:Examples/cong.ml:11:4:CONG:0	25	8
 Examples/cooper.ml	@binding:Examples/cooper.ml:1026:17:__miz3_local_42251:0	25	10
@@ -8833,6 +8880,8 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:816:4:exiff:0	23	9
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53600:4:CHEBYSHEV_L2_MEASURE:0	23	12
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:107:4:POLY_NEG:0	23	8
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:541:4:POLY_ORDER:0	23	10
+EC/formulary_xzprojective.ml	@binding:EC/formulary_xzprojective.ml:40:4:MLADD_1987_M:0	23	2
+EC/jacobian.ml	@binding:EC/jacobian.ml:165:4:WEIERSTRASS_OF_JACOBIAN_CURVE:0	23	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:538:0:__miz3_expression_538_0:0	23	11
 Examples/cooper.ml	@binding:Examples/cooper.ml:1421:0:__miz3_expression_1421_0:0	23	9
 Examples/cooper.ml	@binding:Examples/cooper.ml:1433:0:__miz3_expression_1433_0:0	23	7
@@ -8961,6 +9010,10 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37385:4:CX_
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39430:4:SHUF2_LINEAR:0	22	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:46968:4:CARLESON_KWINDOW_ABSINT:0	22	18
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:47081:4:CARLESON_PERKWINDOW_INTEGRABLE:0	22	18
+EC/jacobian.ml	@binding:EC/jacobian.ml:126:4:WEIERSTRASS_OF_JACOBIAN_OF_WEIERSTRASS:0	22	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:189:4:MONTGOMERY_CURVE_NEG:0	22	1
+EC/projective.ml	@binding:EC/projective.ml:128:4:WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS:0	22	1
+EC/projective.ml	@binding:EC/projective.ml:167:4:WEIERSTRASS_OF_PROJECTIVE_CURVE:0	22	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:237:0:__miz3_expression_237_0:0	22	9
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:438:0:__miz3_expression_438_0:0	22	12
 Examples/cooper.ml	@binding:Examples/cooper.ml:1037:17:__miz3_local_42634:0	22	6
@@ -9128,6 +9181,8 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:21:4:term_CASES:0	21	7
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:93:4:VALMOD:0	21	8
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:382:4:FV_HSENTENCE:0	21	8
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:656:4:CLOSED_TRUE_OR_FALSE:0	21	7
+EC/edmont.ml	@binding:EC/edmont.ml:190:4:EDWARDS_OF_MONTGOMERY_OF_EDWARDS:0	21	1
+EC/edwards.ml	@binding:EC/edwards.ml:127:4:EDWARDS_NONSINGULAR_DENOMINATORS_POINTS:0	21	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:126:0:__miz3_expression_126_0:0	21	11
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:530:0:__miz3_expression_530_0:0	21	11
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:134:0:__miz3_expression_134_0:0	21	7
@@ -9272,6 +9327,9 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:475:4:COMPLEX_NORM_
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:710:4:COMPLEX_POLY_NEG_CLAUSES:0	20	9
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:770:4:COMPLEX_MUL_RINV:0	20	5
 Complex/quelim.ml	@binding:Complex/quelim.ml:396:14:__miz3_local_18454:0	20	8
+EC/jacobian.ml	@binding:EC/jacobian.ml:197:4:WEIERSTRASS_OF_JACOBIAN_NEG:0	20	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:198:4:MONTGOMERY_CURVE_ADD:0	20	1
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:145:4:MONTGOMERY_XZ_XMAP:0	20	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:189:0:__miz3_expression_189_0:0	20	7
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:194:0:__miz3_expression_194_0:0	20	9
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:202:0:__miz3_expression_202_0:0	20	9
@@ -9433,6 +9491,7 @@ Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:465:4:CLOSED_NOT_TRUE:0	19	7
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:20:25:add_0:0	19	12
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:224:4:HOLDS_QDIAG:0	19	9
 Complex/quelim.ml	@binding:Complex/quelim.ml:683:12:__miz3_local_31412:0	19	7
+EC/montgomery.ml	@binding:EC/montgomery.ml:174:4:MONTGOMERY_POINT_ADD:0	19	2
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:281:0:__miz3_expression_281_0:0	19	9
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:416:0:__miz3_expression_416_0:0	19	9
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:428:0:__miz3_expression_428_0:0	19	10
@@ -9600,6 +9659,7 @@ Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:298:4:FV_FIXPOINT:0	18	4
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:291:4:COMPLEX_ADD2_SUB2:0	18	6
 Complex/quelim.ml	@binding:Complex/quelim.ml:335:12:__miz3_local_15876:0	18	10
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:35:4:th:0	18	7
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:128:4:WEIERSTRASS_CURVE_NEG:0	18	1
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:11:0:__miz3_expression_11_0:0	18	8
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:179:0:__miz3_expression_179_0:0	18	7
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:17:0:__miz3_expression_17_0:0	18	8
@@ -9966,6 +10026,7 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:41576:4:CAR
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:335:4:COMPLEX_DIFFSQ:0	16	5
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:433:4:POLY_EXP_DIVIDES:0	16	6
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:5:4:th:0	16	6
+EC/projective.ml	@binding:EC/projective.ml:204:4:WEIERSTRASS_OF_PROJECTIVE_NEG:0	16	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:199:0:__miz3_expression_199_0:0	16	8
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:248:0:__miz3_expression_248_0:0	16	7
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:261:0:__miz3_expression_261_0:0	16	4
@@ -10240,6 +10301,7 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:343:4:COMPLEX_SUB_L
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:347:4:COMPLEX_SUB_RDISTRIB:0	15	5
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:882:4:COMPLEX_POW_DIV:0	15	5
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:138:4:POLY_MUL_ASSOC:0	15	5
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:113:4:WEIERSTRASS_POINT_ADD:0	15	2
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:216:0:__miz3_expression_216_0:0	15	8
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:451:0:__miz3_expression_451_0:0	15	9
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:92:0:__miz3_expression_92_0:0	15	9
@@ -10433,6 +10495,9 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:47050:4:CAR
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:890:4:COMPLEX_EQ_MUL_LCANCEL:0	14	6
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:894:4:COMPLEX_EQ_MUL_RCANCEL:0	14	6
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:73:4:POLY_CMUL_CLAUSES:0	14	6
+EC/exprojective.ml	@binding:EC/exprojective.ml:159:4:EDWARDS_EXPROJADD:0	14	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:193:4:EDWARDS_EXPROJADD4:0	14	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:229:4:EDWARDS_EXPROJADDN:0	14	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:317:0:__miz3_expression_317_0:0	14	6
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:213:0:__miz3_expression_213_0:0	14	7
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:23:0:__miz3_expression_23_0:0	14	9
@@ -10718,6 +10783,11 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:151:4:COMPLEX_MUL_A
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:315:4:COMPLEX_SUB_TRIANGLE:0	13	5
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:440:4:COMPLEX_POW_2:0	13	4
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:703:4:LENGTH_NORMALIZE_LE:0	13	7
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:263:4:JA_ADD_2007_BL:0	13	1
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:329:4:JA_MADD_2007_BL:0	13	1
+EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:207:4:PR_ADD_1998_CMO_2:0	13	1
+EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:267:4:PR_MADD_1998_CMO:0	13	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:356:4:GROUP_POW_MONTGOMERY_TORSION:0	13	2
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:225:0:__miz3_expression_225_0:0	13	6
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:257:0:__miz3_expression_257_0:0	13	4
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:321:0:__miz3_expression_321_0:0	13	6
@@ -11041,6 +11111,10 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:9161:4:SUM_
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:134:4:COND_RIGHT_F:0	12	3
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:144:4:COND_T_F:0	12	3
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:572:4:COMPLEX_NORM_TRIANGLE_SUB:0	12	6
+EC/edmont.ml	@binding:EC/edmont.ml:97:4:MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR_EQ:0	12	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:175:4:JACOBIAN_POINT_NEG:0	12	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:146:4:MONTGOMERY_STRONGLY_NONSINGULAR_IMP_NONSINGULAR:0	12	1
+EC/projective.ml	@binding:EC/projective.ml:182:4:PROJECTIVE_POINT_NEG:0	12	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:208:0:__miz3_expression_208_0:0	12	5
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:305:0:__miz3_expression_305_0:0	12	7
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:309:0:__miz3_expression_309_0:0	12	7
@@ -11366,6 +11440,8 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:637:4:CNJ_DIV:0	11	
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:906:4:COMPLEX_DIV_LMUL:0	11	6
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:910:4:COMPLEX_DIV_RMUL:0	11	6
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:200:4:POLY_LENGTH_MUL:0	11	8
+EC/edmont.ml	@binding:EC/edmont.ml:122:4:MCURVE_OF_ECURVE_NONSINGULAR_EQ:0	11	1
+EC/edmont.ml	@binding:EC/edmont.ml:292:4:MONTGOMERY_OF_EDWARDS_NEG:0	11	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:276:0:__miz3_expression_276_0:0	11	5
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:287:0:__miz3_expression_287_0:0	11	5
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:56:0:__miz3_expression_56_0:0	11	7
@@ -11746,7 +11822,10 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:902:4:COMPLEX_MUL_L
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:78:4:POLY_NEG_CLAUSES:0	10	5
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:798:4:LAST_LINEAR_MUL:0	10	6
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:493:4:PAIR_BETA_THM:0	10	5
+EC/edmont.ml	@binding:EC/edmont.ml:75:4:ECURVE_OF_MCURVE_OF_ECURVE:0	10	1
 EC/misc.ml	@binding:EC/misc.ml:94:4:GROUP_ADHOC_ORDER_UNIQUE_LEMMA:0	10	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:117:4:MONTGOMERY_STRONGLY_NONSINGULAR:0	10	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:137:4:WEIERSTRASS_CURVE_ADD:0	10	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:138:0:__miz3_expression_138_0:0	10	3
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:141:0:__miz3_expression_141_0:0	10	3
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:229:0:__miz3_expression_229_0:0	10	5
@@ -12182,6 +12261,8 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:331:4:COMPLEX_ADD_S
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:436:4:COMPLEX_POW_1:0	9	3
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:886:4:COMPLEX_DIV_REFL:0	9	4
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:342:4:POLY_EXP_PRIME_EQ_0:0	9	6
+EC/montgomery.ml	@binding:EC/montgomery.ml:219:4:MONTGOMERY_ADD_LNEG:0	9	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:162:4:WEIERSTRASS_ADD_LNEG:0	9	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:272:0:__miz3_expression_272_0:0	9	5
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:113:0:__miz3_expression_113_0:0	9	4
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:168:0:__miz3_expression_168_0:0	9	5
@@ -12631,6 +12712,10 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:283:4:COMPLEX_NEG_M
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:327:4:COMPLEX_SUB_SUB2:0	8	3
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:339:4:COMPLEX_EQ_NEG2:0	8	3
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:508:4:COMPLEX_NORM_NZ:0	8	5
+EC/jacobian.ml	@binding:EC/jacobian.ml:83:4:JACOBIAN_OF_WEIERSTRASS_POINT_EQ:0	8	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:237:4:MONTGOMERY_ADD_SYM:0	8	1
+EC/projective.ml	@binding:EC/projective.ml:81:4:PROJECTIVE_OF_WEIERSTRASS_POINT_EQ:0	8	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:180:4:WEIERSTRASS_ADD_SYM:0	8	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:269:0:__miz3_expression_269_0:0	8	4
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:83:0:__miz3_expression_83_0:0	8	6
 Examples/combin.ml	@binding:Examples/combin.ml:94:4:RTCpredn_EQ_RTCredn:0	8	4
@@ -13146,6 +13231,7 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:199:4:COMPLEX_MUL_L
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:295:4:COMPLEX_SUB_LZERO:0	7	5
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:363:4:CX_NEG:0	7	4
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:613:4:CNJ_NEG:0	7	3
+EC/edwards.ml	@binding:EC/edwards.ml:143:4:EDWARDS_POINT_ADD:0	7	2
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:165:0:__miz3_expression_165_0:0	7	4
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:20:4:CIRCLE_GROUP:0	7	1
 Examples/cooper.ml	@binding:Examples/cooper.ml:1576:0:__miz3_expression_1576_0:0	7	3
@@ -13671,6 +13757,7 @@ Complex/cpoly.ml	@binding:Complex/cpoly.ml:134:4:POLY_ADD_RZERO:0	6	3
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:744:4:POLY_NORMALIZE_ZERO:0	6	4
 Complex/quelim.ml	@binding:Complex/quelim.ml:875:14:__miz3_local_39869:0	6	2
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:26:4:th:0	6	3
+EC/formulary_xzprojective.ml	@binding:EC/formulary_xzprojective.ml:93:4:OKEYA_SAKURAI_1:0	6	1
 Examples/bdd_examples.ml	@binding:Examples/bdd_examples.ml:11:0:__miz3_expression_11_0:0	6	3
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:106:0:__miz3_expression_106_0:0	6	4
 Examples/combin.ml	@binding:Examples/combin.ml:21:4:confluent_diamond_RTC:0	6	4
@@ -14922,6 +15009,9 @@ Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:708:4
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:98:12:COND_F:0	4	3
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:98:5:COND_T:0	4	3
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:504:4:COMPLEX_NORM_0:0	4	3
+EC/edwards.ml	@binding:EC/edwards.ml:154:4:EDWARDS_CURVE_0:0	4	2
+EC/jacobian.ml	@binding:EC/jacobian.ml:97:4:WEIERSTRASS_OF_JACOBIAN_POINT:0	4	2
+EC/projective.ml	@binding:EC/projective.ml:95:4:WEIERSTRASS_OF_PROJECTIVE_POINT:0	4	2
 Examples/cong.ml	@binding:Examples/cong.ml:23:4:CONG_MOD_1:0	4	4
 Examples/cong.ml	@binding:Examples/cong.ml:91:4:CONG_MOD_1:0	4	4
 Examples/cooper.ml	@binding:Examples/cooper.ml:1562:0:__miz3_expression_1562_0:0	4	2
@@ -15734,6 +15824,9 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:15:3:__miz3_local_6
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:585:4:ORDER_POLY:0	3	3
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:387:4:SDET_NZ:0	3	3
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:92:18:__miz3_local_4690:0	3	2
+EC/exprojective.ml	@binding:EC/exprojective.ml:300:4:EDWARDS_PREXPROJDOUBLE:0	3	3
+EC/exprojective.ml	@binding:EC/exprojective.ml:391:4:EDWARDS_PREXPROJDOUBLEN:0	3	3
+EC/montgomery.ml	@binding:EC/montgomery.ml:77:4:CARD_BOUND_MONTGOMERY_CURVE:0	3	2
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:973:4:BRUNN_MINKOWSKI_OPEN:0	3	1
 Examples/hol88.ml	@binding:Examples/hol88.ml:226:4:FALSITY:0	3	2
 Examples/hol88.ml	@binding:Examples/hol88.ml:930:4:LESS_0:0	3	2
@@ -16861,6 +16954,7 @@ Complex/fundamental.ml	@binding:Complex/fundamental.ml:14:4:SQRT_SOS_LT_1:0	2	2
 Complex/fundamental.ml	@binding:Complex/fundamental.ml:21:4:SQRT_SOS_EQ_1:0	2	2
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:16:4:VECTOR_2:0	2	1
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:289:4:DIVSTEP_MAT:0	2	1
+EC/montwe.ml	@binding:EC/montwe.ml:153:4:GROUP_ISOMORPHISMS_MONTGOMERY_WEIERSTRASS_GROUP:0	2	2
 Examples/borsuk.ml	@binding:Examples/borsuk.ml:169:4:BORSUK_ULAM:0	2	1
 Examples/combin.ml	@binding:Examples/combin.ml:152:4:predn_diamond:0	2	2
 Examples/combin.ml	@binding:Examples/combin.ml:160:4:confluent_redn:0	2	2
@@ -19606,13 +19700,81 @@ Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:22748:4:endtoend_16384_simp
 Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:32:4:int_neg_as_minusnum1:0	1	1
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:256:4:ITER_DIVSTEP_INTEGER:0	1	1
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:511:4:HDIVSTEP_DIVSTEP:0	1	1
+EC/edmont.ml	@binding:EC/edmont.ml:151:4:MCURVE_OF_ECURVE_NONSINGULAR:0	1	1
+EC/edmont.ml	@binding:EC/edmont.ml:596:4:MONTGOMERY_OF_EDWARDS_ADD:0	1	1
+EC/edmont.ml	@binding:EC/edmont.ml:621:4:GROUP_ISOMORPHISMS_MONTGOMERY_EDWARDS_GROUP:0	1	1
+EC/edmont.ml	@binding:EC/edmont.ml:634:4:ISOMORPHIC_EDWARDS_MONTGOMERY_GROUP:0	1	1
+EC/edmont.ml	@binding:EC/edmont.ml:646:4:ISOMORPHIC_MONTGOMERY_EDWARDS_GROUP:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:102:4:EDWARDS_NONSINGULAR_DENOMINATORS:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:132:4:EDWARDS_CURVE_IMP_POINT:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:136:4:EDWARDS_POINT_NEG:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:284:4:EDWARDS_GROUP:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:309:4:ABELIAN_EDWARDS_GROUP:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:322:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_2:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:50:4:EDWARDS_NONSINGULAR_ALT:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:61:4:FINITE_EDWARDS_CURVE:0	1	1
+EC/edwards.ml	@binding:EC/edwards.ml:71:4:CARD_BOUND_EDWARDS_CURVE:0	1	1
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:25:18:__miz3_local_1191:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:26:4:EXPROJECTIVE_ALT:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:337:4:EDWARDS_EXPROJDOUBLE:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:354:4:EDWARDS_PROJDOUBLE:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:381:4:EDWARDS_PREXPROJDOUBLEN_EXPROJADDN:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:48:4:PROJECTIVE_ALT:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:61:4:PROJECTIVE_EXPROJECTIVE:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:71:4:EXPROJECTIVE_PROJECTIVE:0	1	1
+EC/exprojective.ml	@binding:EC/exprojective.ml:81:4:EXPROJECTIVE_PROJECTIVE_ALT:0	1	1
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:114:4:J3_DBL_2001_B:0	1	1
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:131:4:J3_DBL_2001_B':0	1	1
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:181:4:J0_DBL_2009_L:0	1	1
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:198:4:J0_DBL_2009_L':0	1	1
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:46:4:JA_DBL_2007_BL:0	1	1
+EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:62:4:JA_DBL_2007_BL':0	1	1
+EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:151:4:P0_DBL_2007_BL:0	1	1
+EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:45:4:PR_DBL_2007_BL:0	1	1
+EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:96:4:P3_DBL_2007_BL_2:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:134:4:JACOBIAN_OF_WEIERSTRASS_OF_JACOBIAN:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:157:4:JACOBIAN_OF_WEIERSTRASS_CURVE:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:209:4:JACOBIAN_EQ_NEG:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:220:4:WEIERSTRASS_OF_JACOBIAN_NEG_OF_WEIERSTRASS:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:231:4:JACOBIAN_OF_WEIERSTRASS_NEG:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:301:4:JACOBIAN_EQ_ADD:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:315:4:WEIERSTRASS_OF_JACOBIAN_ADD_OF_WEIERSTRASS:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:329:4:JACOBIAN_OF_WEIERSTRASS_ADD:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:78:4:JACOBIAN_CURVE_IMP_POINT:0	1	1
+EC/jacobian.ml	@binding:EC/jacobian.ml:91:4:JACOBIAN_OF_WEIERSTRASS_POINT:0	1	1
 EC/misc.ml	@binding:EC/misc.ml:120:4:SYMMETRY_LEMMA:0	1	1
 EC/misc.ml	@binding:EC/misc.ml:14:4:FINITE_QUADRATIC_CURVE:0	1	1
 EC/misc.ml	@binding:EC/misc.ml:64:4:FIELD_CHAR_NOT2:0	1	1
 EC/misc.ml	@binding:EC/misc.ml:70:4:FIELD_CHAR_NOT3:0	1	1
 EC/misc.ml	@binding:EC/misc.ml:76:4:FIELD_CHAR_NOT23:0	1	1
 EC/misc.ml	@binding:EC/misc.ml:87:4:CAUCHY_GROUP_THEOREM_2:0	1	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:162:4:MONTGOMERY_CURVE_IMP_POINT:0	1	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:167:4:MONTGOMERY_POINT_NEG:0	1	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:185:4:MONTGOMERY_CURVE_0:0	1	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:321:4:MONTGOMERY_GROUP:0	1	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:347:4:ABELIAN_MONTGOMERY_GROUP:0	1	1
+EC/montgomery.ml	@binding:EC/montgomery.ml:64:4:FINITE_MONTGOMERY_CURVE:0	1	1
+EC/montwe.ml	@binding:EC/montwe.ml:188:4:GROUP_ISOMORPHISMS_WEIERSTRASS_MONTGOMERY_GROUP:0	1	1
+EC/montwe.ml	@binding:EC/montwe.ml:200:4:ISOMORPHIC_MONTGOMERY_WEIERSTRASS_GROUP:0	1	1
+EC/montwe.ml	@binding:EC/montwe.ml:211:4:ISOMORPHIC_WEIERSTRASS_MONTGOMERY_GROUP:0	1	1
+EC/montwe.ml	@binding:EC/montwe.ml:39:4:WCURVE_OF_MCURVE_NONSINGULAR:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:136:4:PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:159:4:PROJECTIVE_OF_WEIERSTRASS_CURVE:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:216:4:PROJECTIVE_EQ_NEG:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:227:4:WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:238:4:PROJECTIVE_OF_WEIERSTRASS_NEG:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:307:4:PROJECTIVE_EQ_ADD:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:321:4:WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:335:4:PROJECTIVE_OF_WEIERSTRASS_ADD:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:76:4:PROJECTIVE_CURVE_IMP_POINT:0	1	1
+EC/projective.ml	@binding:EC/projective.ml:89:4:PROJECTIVE_OF_WEIERSTRASS_POINT:0	1	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:101:4:WEIERSTRASS_CURVE_IMP_POINT:0	1	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:106:4:WEIERSTRASS_POINT_NEG:0	1	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:124:4:WEIERSTRASS_CURVE_0:0	1	1
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:263:4:WEIERSTRASS_GROUP:0	1	1
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:110:4:MONTGOMERY_XZDIFFADD_GROUP:0	1	1
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:174:4:MONTGOMERY_XMAP_EQ_0_POW:0	1	1
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:95:4:MONTGOMERY_XZDOUBLE_GROUP:0	1	1
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:1054:4:BRUNN_MINKOWSKI_CONVEX:0	1	1
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:11:4:BRUNN_MINKOWSKI_INTERVAL:0	1	1
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:491:4:BOUND_THEOREM_SQRT:0	1	1
@@ -31406,6 +31568,7 @@ EC/excluderoots.ml	@binding:EC/excluderoots.ml:70:20:__miz3_local_3744:0	0	0
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:76:22:__miz3_local_3987:0	0	0
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:81:18:__miz3_local_4179:0	0	0
 EC/excluderoots.ml	@binding:EC/excluderoots.ml:86:18:__miz3_local_4410:0	0	0
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:19:4:MONTGOMERY_XZ_IN_CARRIER:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:102:4:DARIO_LEMMA2:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:118:4:DARIO:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:34:4:ABELIAN_CIRCLE_GROUP:0	0	0

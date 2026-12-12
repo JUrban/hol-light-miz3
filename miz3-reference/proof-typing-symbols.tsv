@@ -6,8 +6,8 @@ y	170643
 s	165310
 i	152129
 p	148716
-f	144548
-a	139063
+f	148229
+a	139165
 t	108036
 r	107163
 m	102562
@@ -37,7 +37,7 @@ SUC	27639
 IMAGE	27604
 G	26968
 int_of_num	25500
-P	24815
+P	24816
 top	24360
 w	22280
 /\	22148
@@ -49,7 +49,7 @@ _0	19812
 NUMERAL	19550
 drop	18786
 M	18756
-A	18643
+A	18646
 ring_carrier	18432
 dimindex	18369
 real_inv	17730
@@ -61,7 +61,7 @@ vector_norm	16188
 ==>	16127
 =	15891
 BIT1	15631
-B	14544
+B	14549
 vector_sub	14254
 ?	13472
 N	13211
@@ -97,7 +97,7 @@ homop	8172
 ty	8157
 a'	7665
 s'	7567
-p1	7295
+p1	7301
 F	7289
 Var	7250
 sum	7247
@@ -164,7 +164,7 @@ mdist	4185
 x2	4182
 S	4181
 termsubst	4142
-x1	4091
+x1	4093
 int_le	4035
 FVT	3982
 Zero	3951
@@ -774,12 +774,12 @@ MOD	378
 w2	378
 N'	376
 euclidean_space	376
+NONE	375
 atom	375
 rename	374
 Unifies	372
 poly_ord	372
 n_a	370
-NONE	369
 QinC_ring	367
 WF	366
 divstep_d	366
@@ -2476,6 +2476,7 @@ nabs	12
 s'''	12
 solvable_group	12
 vector_matrix_mul	12
+z''	12
 DECIMAL	11
 PERMUTATION	11
 PID	11
@@ -2540,7 +2541,6 @@ t0_space	10
 tm''	10
 within	10
 word_umin	10
-z''	10
 A0	9
 BISIMIMULATION	9
 ConvexQuadrilateral	9
@@ -2949,6 +2949,7 @@ word_jrol	3
 word_jror	3
 word_uge	3
 yy	3
+z'''	3
 -||->	2
 Andj	2
 GCD	2
@@ -2969,6 +2970,7 @@ Productga	2
 SK	2
 STC	2
 When	2
+X1	2
 _1000464	2
 _1000630	2
 _1000632	2
@@ -3206,4 +3208,3 @@ x09	1
 x_pt	1
 xp	1
 y09	1
-z'''	1

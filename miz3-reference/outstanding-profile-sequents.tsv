@@ -1129,6 +1129,11 @@ Jordan/make	@binding:Jordan/tactics_ext2.ml:1419:4:unify_exists_example:0	bd8578
 Jordan/make	@binding:Jordan/tactics_ext2.ml:613:4:tagb:0	665134e7a6946a5165c4c3bf2beced20
 Jordan/make	@binding:Jordan/tactics_ext2.ml:887:4:mark_term:0	d51c31b3ec59cd227153e1d12336dfb1
 Multivariate/paracompact	@binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	e8526b7fccbc10cec501d66ab9622d52
+EC/make	@binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0	8f0a68f8f409c7d95443ca57f2539394
+EC/make	@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	10d74a061db747ca20074b9cd047e2ce
+EC/make	@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	91d1aeed5579670c440f2834451a2207
+EC/make	@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	658c07fbef50525c1baabfa1e8fca7c4
+EC/make	@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	6c812a9446031e9acdfae1b08df7e363
 100/pascal	@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	87b5ddab1b9907b8fbcbaa56f48dfd15
 100/pascal	@binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	80dd081312b763503f82cf07a1fdd486
 100/feuerbach	@binding:Library/permutations.ml:1036:4:sign:0	1147b860d049f67d5a51dddf6871d6c4
