@@ -1,0 +1,54 @@
+{
+  "checkpoint": "native-153.zip",
+  "files": [
+    {
+      "archive": "jordan-original-misc-defs-and-lemmas-eager-tactic-arguments-from-core/archives/19659b905c219b211814.zip",
+      "exact_whole_file_sequents": 86,
+      "file": "Jordan/misc_defs_and_lemmas.ml",
+      "independent_proof_targets": [
+        "@binding:Jordan/misc_defs_and_lemmas.ml:2144:14:__miz3_local_60570:0",
+        "@binding:Jordan/misc_defs_and_lemmas.ml:2145:41:__miz3_local_60693:0",
+        "@binding:Jordan/misc_defs_and_lemmas.ml:2146:83:__miz3_local_60838:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Jordan/misc_defs_and_lemmas.ml": "88563c109b51cba505fb7cef046cecbe3b3098e70908186d6ef94b3972ccc1b6"
+        },
+        "loads": [
+          "Jordan/misc_defs_and_lemmas.ml"
+        ],
+        "original_driver": "Jordan/make.ml",
+        "original_driver_prefix_sha256": "ad6fe3db6d34b674c207ad1bc397780eb4654127e46f2811b73f170c4587d077",
+        "original_source_sha256": "7432368b7d28d65d85ec87aaeb36fe53712dd5ddae74e854f606492339cb6f6a",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "other_attempts": []
+    },
+    {
+      "archive": "geometric_algebra-geometricalgebra-original-prerequisites-original-nested-tactic-arguments/archives/2c1670b6b588b25b91f7.zip",
+      "exact_whole_file_sequents": 219,
+      "file": "Geometric_Algebra/geometricalgebra.ml",
+      "independent_proof_targets": [
+        "@binding:Geometric_Algebra/geometricalgebra.ml:1230:13:__miz3_local_64564:0",
+        "@binding:Geometric_Algebra/geometricalgebra.ml:1281:13:__miz3_local_67148:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Geometric_Algebra/geometricalgebra.ml": "c40cdd0420cef9c125e65c9d2ca647cba09a4afc85d94f8aa27c4496c62f08ff"
+        },
+        "loads": [
+          "Geometric_Algebra/geometricalgebra.ml"
+        ],
+        "original_source_sha256": "27701e92204be18dab829c527a94011ca663c8408eb852cdd9048d0f329073df",
+        "shared_needs_in_order": [
+          "Multivariate/clifford.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "other_attempts": [
+        "@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0"
+      ]
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47552"
+}
