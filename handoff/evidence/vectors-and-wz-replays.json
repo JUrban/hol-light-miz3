@@ -1,0 +1,46 @@
+{
+  "checkpoint": "native-131.zip",
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47317",
+  "replays": [
+    {
+      "additional_proofs": 0,
+      "archive": "multivariate-vectors-original-prerequisites-unknown-provenance-canonical/archives/1f0df845e41c3b04428f.zip",
+      "automatic_exports_installed": 1166,
+      "explicit_type_annotations": {
+        "after": 3311,
+        "before": 128843
+      },
+      "loads": [
+        "Multivariate/vectors.ml"
+      ],
+      "matched": 1166,
+      "original_load_order": [
+        "Library/matroids.ml",
+        "Multivariate/misc.ml"
+      ],
+      "rewritten_sha256": "dd82bf6989f5a7f6376d4a2b3b7220d2c9c9a0ff2fb9c263b4f15549ee67cf5d",
+      "source": "Multivariate/vectors.ml",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    },
+    {
+      "additional_proofs": 3,
+      "archive": "wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/archives/3a4b65671548947c64db.zip",
+      "automatic_exports_installed": 3,
+      "explicit_type_annotations": {
+        "after": 442,
+        "before": 318
+      },
+      "loads": [
+        "WZ/wz.ml"
+      ],
+      "matched": 71,
+      "original_load_order": [
+        "Multivariate/gamma.ml"
+      ],
+      "rewritten_sha256": "bf5f077303f15887630fd4dafda85e9cfd2994dd2c8ae9a60387f7e629474e8d",
+      "source": "WZ/wz.ml",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

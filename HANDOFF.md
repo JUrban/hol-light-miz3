@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-131.zip` preserves the automated Vectors and Wilf-Zeilberger replays. The [replay records](handoff/evidence/vectors-and-wz-replays.json) identify the exact original loading order, proof provenance, and typing changes.
+
 Checkpoint part `native-130.zip` preserves the Integer, Products, Permutations, and Wellordering automatic exports. Their [replay records](handoff/evidence/library-original-sequent-renumbering.json) link 120 generated type-number changes to the earlier and current original sequents.
 
 Checkpoint part `native-129.zip` preserves the automatic Words re-export, all 18 Morley proofs, and six Gamma initializer proofs and five arithmetic initializer proofs. The [replay records](handoff/evidence/words-morley-and-gamma-replays.json) link the independent checks, whole-file replays, and typing measurements.
