@@ -8432,9 +8432,9 @@ Examples/pell.ml	369	635	PELL_INDUCTION	checked call	@binding:Examples/pell.ml:1
 Examples/pell.ml	900	1507	ROOT_NONPOWER	checked call	@binding:Examples/pell.ml:22:4:ROOT_NONPOWER:0	11ab12140f67826e3da40ec4ce45c5f7a8bb3858ff76864a147ed2cf7fbb9f2f
 Examples/pell.ml	1535	1868	INTEGER_SUB_LEMMA	checked call	@binding:Examples/pell.ml:37:4:INTEGER_SUB_LEMMA:0	cdcd8bf927619e392772f66ebc32f44bed918467e79d6ea17c76a88c3c91ddf9
 Examples/pell.ml	1893	4647	SQRT_LINEAR_EQ	checked call	@binding:Examples/pell.ml:46:4:SQRT_LINEAR_EQ:0	c9698d5250faf2b4b25d597aad41a92a453c3157ed55fcfbca58f21de0e1dfa5
-Examples/pell.ml	4915	5293	X_DEF/th	original call retained		12169a4362c7f52391af2d35840884859cf3a1f0a3a5b895bb3a26a80968f0ba
+Examples/pell.ml	4915	5293	X_DEF/th	checked call	@binding:Examples/pell.ml:108:11:__miz3_local_4915:0	12169a4362c7f52391af2d35840884859cf3a1f0a3a5b895bb3a26a80968f0ba
 Examples/pell.ml	5372	5679	X_CLAUSES	checked call	@binding:Examples/pell.ml:119:4:X_CLAUSES:0	eee3447e517c9f27a81c3c1cb12c5f349d965cdb3dde5898eafa53f39abda104
-Examples/pell.ml	5706	6084	Y_DEF/th	original call retained		6d0bd17593cf52abcfa95a9b0ee21aa23c1b645db9620379b60a41254401b686
+Examples/pell.ml	5706	6084	Y_DEF/th	checked call	@binding:Examples/pell.ml:128:11:__miz3_local_5706:0	6d0bd17593cf52abcfa95a9b0ee21aa23c1b645db9620379b60a41254401b686
 Examples/pell.ml	6163	6470	Y_CLAUSES	checked call	@binding:Examples/pell.ml:139:4:Y_CLAUSES:0	f71ffe5e53c7a36f1612ad514fe694ac558b1f4bab3457c9d1f160410e7710da
 Examples/pell.ml	6733	7839	X_INCREASES	checked call	@binding:Examples/pell.ml:151:4:X_INCREASES:0	0917a291552836de10fbd805c47a8325253ccbec2c00719f879ee7767a77a73f
 Examples/pell.ml	7861	8935	Y_INCREASES	checked call	@binding:Examples/pell.ml:176:4:Y_INCREASES:0	9475e5f88aa1f33b9a454f2dc7d0550bc80ac16b834a5f5a683f8a811f30e204
@@ -10977,7 +10977,7 @@ Library/binomial.ml	16659	16898	NUM_BINOM_CONV/pth_step	checked call	@binding:Li
 Library/binomial.ml	16913	16977	NUM_BINOM_CONV/pth_0	checked call	@binding:Library/binomial.ml:351:14:__miz3_local_16913:0	d934677b12a92b4599410b20a6c60cef2f2fae2df3d41551cfdf8780d79541f0
 Library/binomial.ml	16992	17048	NUM_BINOM_CONV/pth_1	checked call	@binding:Library/binomial.ml:354:14:__miz3_local_16992:0	2d981fccb6a348289a0776ec2b454d357aaa09103f7c9b956dc26da4a8a4b849
 Library/binomial.ml	17066	17143	NUM_BINOM_CONV/pth_swap	checked call	@binding:Library/binomial.ml:357:17:__miz3_local_17066:0	8561579dfde2ae1ab2d10facdcacc2506813e3b9a430f5c247499de84a801631
-Library/bitmatch.ml	2760	2878	bitpat/th	original call retained		c204cd6de9b0f088ae8c0380941c950229e6731f3f188dbe2e7ce3e5b118bab8
+Library/bitmatch.ml	2760	2878	bitpat/th	checked call	@binding:Library/bitmatch.ml:52:11:__miz3_local_2760:0	c204cd6de9b0f088ae8c0380941c950229e6731f3f188dbe2e7ce3e5b118bab8
 Library/bitmatch.ml	3097	3192	pat_set_lt	checked call	@binding:Library/bitmatch.ml:60:4:pat_set_lt:0	acb5ee8f1c2cebe610427686230cb76f3805deb7263101bc098c340e7ca7cbf8
 Library/bitmatch.ml	3210	3556	pat_thm	checked call	@binding:Library/bitmatch.ml:63:4:pat_thm:0	8aa9b44971da82583c00c758a2a1ac6f62706c86edfcc2d2ec6e37084dd7ed2a
 Library/bitmatch.ml	4762	4925	BIT0_WORD1	checked call	@binding:Library/bitmatch.ml:99:4:BIT0_WORD1:0	a5c74adb0a9441a8b73eb2146b8e48ac776d478352480c1d2d3b0d869038b86c

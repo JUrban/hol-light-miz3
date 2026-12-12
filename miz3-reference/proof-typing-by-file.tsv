@@ -27,7 +27,7 @@ Logic/unif.ml	66	63820	179
 Library/card.ml	286	62204	165
 Library/wo.ml	146	60490	93
 Logic/given.ml	73	47024	169
-Examples/pell.ml	67	44349	119
+Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
 Library/analysis.ml	483	43918	113
 Multivariate/determinants.ml	319	42543	165
@@ -268,7 +268,7 @@ Examples/prover9.ml	11	509	18
 quot.ml	2	507	11
 Jordan/num_ext_gcd.ml	9	504	16
 EC/edwards.ml	20	502	2
-Library/bitmatch.ml	22	493	38
+Library/bitmatch.ml	23	494	39
 Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
 Examples/safetyliveness.ml	3	454	17

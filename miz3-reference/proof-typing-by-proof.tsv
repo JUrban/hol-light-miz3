@@ -21923,6 +21923,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:4409:4:SER_CAUCHY:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:4546:4:GP_FINITE:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:5092:4:DIFF_MUL:0	1	1
 Library/binomial.ml	@binding:Library/binomial.ml:141:4:CARD_RESTRICTED_POWERSET:0	1	1
+Library/bitmatch.ml	@binding:Library/bitmatch.ml:52:11:__miz3_local_2760:0	1	1
 Library/calc_real.ml	@binding:Library/calc_real.ml:983:4:STEP_EXP_THM:0	1	1
 Library/card.ml	@binding:Library/card.ml:1567:4:NUM_COUNTABLE:0	1	1
 Library/card.ml	@binding:Library/card.ml:1656:4:COUNTABLE_EMPTY:0	1	1
@@ -34618,6 +34619,8 @@ Examples/padics.ml	@binding:Examples/padics.ml:956:4:PADIC_MUL_LID:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:960:4:PADIC_ADD_LDISTRIB:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:974:4:PDIST_PNORM:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:998:4:PNORM_0:0	0	0
+Examples/pell.ml	@binding:Examples/pell.ml:108:11:__miz3_local_4915:0	0	0
+Examples/pell.ml	@binding:Examples/pell.ml:128:11:__miz3_local_5706:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:20:4:MAGIC_DERIVATIVE:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:222:4:POLYLOG_CONVERGES:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:7:4:FACTOR_1X4_LEMMA:0	0	0

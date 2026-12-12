@@ -767,15 +767,52 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 (* ------------------------------------------------------------------------- *)
 
 let X_DEF =
-  let th = prove
+  let th = Miz3_inline.prove
    (`!a. ?X. !n. X n = if n = 0 then 1
                        else if n = 1 then a
                        else 2 * a * X(n-1) - X(n-2)`,
-    GEN_TAC THEN MATCH_MP_TAC(MATCH_MP WF_REC WF_num) THEN
-    REPEAT STRIP_TAC THEN
-    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-    BINOP_TAC THEN
-    ASM_SIMP_TAC[ARITH_RULE `n - m < n <=> ~(m = 0) /\ ~(n = 0)`; ARITH_EQ]) in
+    ("@binding:Examples/pell.ml:108:11:__miz3_local_4915:0", {miz|!a. (exists X.
+    forall n.
+        X n =
+        (if n = 0
+         then 1
+         else if n = 1 then a else 2 * a * X (n - 1) - X (n - 2)))
+proof
+  let a be num;
+  now [sufficient2]
+    let X' g be num->num;
+    let n be num;
+    assume forall z. z < n ==> X' z = g z [hyp];
+    thus (if n = 0
+     then 1
+     else if n = 1 then a else 2 * a * X' (n - 1) - X' (n - 2)) =
+    (if n = 0
+     then 1
+     else if n = 1 then a else 2 * a * g (n - 1) - g (n - 2))
+    proof
+      now [sufficient3]
+        assume ~(n = 0) [hyp2];
+        assume ~(n = 1) [hyp3];
+        thus 2 * a * X' (n - 1) - X' (n - 2) = 2 * a * g (n - 1) - g (n - 2)
+        proof
+          2 * a * X' (n - 1) = 2 * a * g (n - 1) [first] by ASM_SIMP_TAC
+            [ARITH_RULE `n - m < n <=> ~(m = 0) /\ ~(n = 0)`; ARITH_EQ], hyp, hyp2;
+          X' (n - 2) = g (n - 2) [second] by ASM_SIMP_TAC
+            [ARITH_RULE `n - m < n <=> ~(m = 0) /\ ~(n = 0)`; ARITH_EQ], hyp, hyp2;
+        qed by BINOP_TAC, hyp, hyp2, hyp3, first, second;
+      end;
+    qed by REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC [])), hyp, sufficient3;
+  end;
+  forall X g n.
+      (forall z. z < n ==> X z = g z)
+      ==> (if n = 0
+           then 1
+           else if n = 1 then a else 2 * a * X (n - 1) - X (n - 2)) =
+          (if n = 0
+           then 1
+           else if n = 1 then a else 2 * a * g (n - 1) - g (n - 2)) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+qed by MATCH_MP_TAC (MATCH_MP WF_REC WF_num), sufficient;
+|miz})) in
   new_specification ["X"] (REWRITE_RULE[SKOLEM_THM] th);;
 
 let X_CLAUSES = Miz3_inline.prove
@@ -841,15 +878,52 @@ qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,4,6;
 |miz}));;
 
 let Y_DEF =
-  let th = prove
+  let th = Miz3_inline.prove
    (`!a. ?Y. !n. Y n = if n = 0 then 0
                        else if n = 1 then 1
                        else 2 * a * Y(n-1) - Y(n-2)`,
-    GEN_TAC THEN MATCH_MP_TAC(MATCH_MP WF_REC WF_num) THEN
-    REPEAT STRIP_TAC THEN
-    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-    BINOP_TAC THEN
-    ASM_SIMP_TAC[ARITH_RULE `n - m < n <=> ~(m = 0) /\ ~(n = 0)`; ARITH_EQ]) in
+    ("@binding:Examples/pell.ml:128:11:__miz3_local_5706:0", {miz|!a. (exists Y.
+    forall n.
+        Y n =
+        (if n = 0
+         then 0
+         else if n = 1 then 1 else 2 * a * Y (n - 1) - Y (n - 2)))
+proof
+  let a be num;
+  now [sufficient2]
+    let Y' g be num->num;
+    let n be num;
+    assume forall z. z < n ==> Y' z = g z [hyp];
+    thus (if n = 0
+     then 0
+     else if n = 1 then 1 else 2 * a * Y' (n - 1) - Y' (n - 2)) =
+    (if n = 0
+     then 0
+     else if n = 1 then 1 else 2 * a * g (n - 1) - g (n - 2))
+    proof
+      now [sufficient3]
+        assume ~(n = 0) [hyp2];
+        assume ~(n = 1) [hyp3];
+        thus 2 * a * Y' (n - 1) - Y' (n - 2) = 2 * a * g (n - 1) - g (n - 2)
+        proof
+          2 * a * Y' (n - 1) = 2 * a * g (n - 1) [first] by ASM_SIMP_TAC
+            [ARITH_RULE `n - m < n <=> ~(m = 0) /\ ~(n = 0)`; ARITH_EQ], hyp, hyp2;
+          Y' (n - 2) = g (n - 2) [second] by ASM_SIMP_TAC
+            [ARITH_RULE `n - m < n <=> ~(m = 0) /\ ~(n = 0)`; ARITH_EQ], hyp, hyp2;
+        qed by BINOP_TAC, hyp, hyp2, hyp3, first, second;
+      end;
+    qed by REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC [])), hyp, sufficient3;
+  end;
+  forall Y g n.
+      (forall z. z < n ==> Y z = g z)
+      ==> (if n = 0
+           then 0
+           else if n = 1 then 1 else 2 * a * Y (n - 1) - Y (n - 2)) =
+          (if n = 0
+           then 0
+           else if n = 1 then 1 else 2 * a * g (n - 1) - g (n - 2)) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+qed by MATCH_MP_TAC (MATCH_MP WF_REC WF_num), sufficient;
+|miz})) in
   new_specification ["Y"] (REWRITE_RULE[SKOLEM_THM] th);;
 
 let Y_CLAUSES = Miz3_inline.prove

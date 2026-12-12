@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Examples/pell.ml": "27d2e5e16007502bb30f3b2c434b2c175e9d9f27ad0042ad50f7c5c5430ecdd0"
+  },
+  "loads": [
+    "Examples/pell.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Library/prime.ml"
+  ]
+}

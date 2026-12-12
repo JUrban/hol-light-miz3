@@ -7371,6 +7371,7 @@ Examples/padics.ml	@binding:Examples/padics.ml:974:4:PDIST_PNORM:0	f207c1128783d
 Examples/padics.ml	@binding:Examples/padics.ml:998:4:PNORM_0:0	42183f6f5230362702ff739482f611b9591d9bbbe5d44d9071e99e1b65c41383	archived_automatic	0	runs/padics-progressive/85e349ba6ca0da2cac89/profile.json
 Examples/pell.ml	@binding:Examples/pell.ml:1014:4:Y_N_MOD2:0	a3f53853dae5d3bf5882e1b40b3d54788904195d630e11eea6cacee3a967b13d	unknown	0	
 Examples/pell.ml	@binding:Examples/pell.ml:1052:4:Y_N_MODA1:0	b08d136c69f46eaec9a88a0e41e9b40534ad2e56be40bd0b2e733e8386e138d2	unknown	0	
+Examples/pell.ml	@binding:Examples/pell.ml:108:11:__miz3_local_4915:0	21eab042d60201e07335c4af398c975736b6915afa5b326862e08a162084b72b	exporter_recorded	0	runs/automatic-local-examples-pell-provenance-inferred-specification-witness/111592a2d93c26d86056/proofs/d2f606a9b7e121b33aff7921a3920871.exported.tsv
 Examples/pell.ml	@binding:Examples/pell.ml:1114:4:X_CONGRUENT:0	793a020896c07a7066b1cc994bcd50a9117487b0073a6fd7982147bec3267c4d	unknown	0	
 Examples/pell.ml	@binding:Examples/pell.ml:1159:4:Y_CONGRUENT:0	a750116bc75261e0e6cfc8da95147d3fa89ce6f7ba502a5a251379fd5dbe8255	unknown	0	
 Examples/pell.ml	@binding:Examples/pell.ml:119:4:X_CLAUSES:0	cc2b141c9fb4c105baba2316e810f9e3d32cc19a6163398cc8ce94bb607a69d6	unknown	0	
@@ -7379,6 +7380,7 @@ Examples/pell.ml	@binding:Examples/pell.ml:1208:4:X_CONGRUENT_2NJ_POS:0	3290cf93
 Examples/pell.ml	@binding:Examples/pell.ml:1224:4:X_CONGRUENT_4NJ_POS:0	abc69ec1f41e22cf4a49341bcc8eedb6579f5d50a49e398cecfcec484abf5a5e	unknown	0	
 Examples/pell.ml	@binding:Examples/pell.ml:1241:4:X_CONGRUENT_4MNJ_POS:0	093b45d0c0bd09180343abb57a681fee88eac9a195f264bea2ef434181d87f64	unknown	0	
 Examples/pell.ml	@binding:Examples/pell.ml:1256:4:X_CONGRUENT_2NJ_NEG_LEMMA:0	ab8b3abf1e47cf81d3cbb88713fe9143f00e85a931c22a049d7060d3f4ac5341	unknown	0	
+Examples/pell.ml	@binding:Examples/pell.ml:128:11:__miz3_local_5706:0	88bba582c5222872496ae9b8f0a4f849c65fcdee1b3984b0320f4743a58dd3e4	exporter_recorded	0	runs/automatic-local-examples-pell-provenance-inferred-specification-witness/111592a2d93c26d86056/proofs/2a26a08448d1f13ac0a1c9e12cd33219.exported.tsv
 Examples/pell.ml	@binding:Examples/pell.ml:1291:4:X_CONGRUENT_2NJ_NEG:0	4a67f5db7118d31bba40daae0728e1bb712a0de118944f5518f8da84a36e80dc	unknown	0	
 Examples/pell.ml	@binding:Examples/pell.ml:1304:4:XY_GCD_LEMMA:0	6704180de3c46b037f21cea7a2b9d7c9afae0ec5fdbfc44b5240cc5a73a656fd	unknown	0	
 Examples/pell.ml	@binding:Examples/pell.ml:1346:4:XY_GCD:0	f7865a7b5e9fb3c8b773e2219c1b41960b2de08b27a776f02d2f2a27827b5be2	unknown	0	
@@ -12658,6 +12660,7 @@ Library/bitmatch.ml	@binding:Library/bitmatch.ml:312:4:BITMATCH_SEQPATTERN2:0	8c
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:319:4:MATCH_ELSEPATTERN:0	91ed68883cd09d7347c1a728b5a4f6fb159266daaa6c9845c1916b8d8d2c599a	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:323:4:BITMATCH_ELSEPATTERN:0	06c40ca75031a1477c7d4925b6c1b862e06b11d6e0d313f4ab7fb7dbe0d705d7	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:333:17:__miz3_local_13881:0	3197260ee9e28cde96c91e678f1d48fad784e420fa0b672b0314abbacf408c51	unknown	0	
+Library/bitmatch.ml	@binding:Library/bitmatch.ml:52:11:__miz3_local_2760:0	e44308562503aa4662d3222175d15847e03dc0861b2b08f7028b8e64f2a41ea7	exporter_recorded	0	runs/automatic-local-library-bitmatch-provenance-inferred-2760/c7644710861e056b28a8/proofs/79cea465f48c259cf1fd3017dfebf472.exported.tsv
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:60:4:pat_set_lt:0	aed86482be1f867786bb32eb235ab4677b421aa32adc3664ee7da07d745fe7d2	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:626:4:MATCH_EQ:0	f91a00d802bfb7492fb28ef68cced44d4780d29a3e13f20f37a5783ee3e46ad5	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:636:4:CONSPAT_down_inverts:0	cc9d7a8905b6ccbf74676f125378d6f4110e8e67ba51ed674bbab636096a9da8	unknown	0	

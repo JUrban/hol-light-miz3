@@ -49,9 +49,13 @@ let _BITMATCH = new_definition `_BITMATCH (s:N word) c = _MATCH (val s) c`;;
 let _ELSEPATTERN = new_definition `_ELSEPATTERN (e:B) (a:A) = \x. e = x`;;
 
 let bitpat =
-  let th = prove
+  let th = Miz3_inline.prove
     (`?x:num#(num->bool). !a. SND x a ==> a < 2 EXP FST x`,
-    EXISTS_TAC `0, \i:num. F` THEN REWRITE_TAC[SND]) in
+    ("@binding:Library/bitmatch.ml:52:11:__miz3_local_2760:0", {miz|exists x. forall a. SND x a ==> a < 2 EXP FST x
+proof
+  take 0,(\(i :num). false);
+qed by REWRITE_TAC [SND];
+|miz})) in
   new_type_definition "bitpat" ("mk_bitpat","dest_bitpat") th;;
 
 let pat_size = new_definition `pat_size p = FST (dest_bitpat p)`;;
