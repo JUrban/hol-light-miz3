@@ -21,7 +21,7 @@ Examples/ste	checked	Examples/ste.ml	runs/corpus-repairs/ba28fecd50323286779e/|r
 Examples/kb	checked	Examples/kb.ml	runs/corpus-wide/aaaa7d19681ce3ed12f2/
 Library/isum	checked	Library/isum.ml	runs/corpus-wide/74d978c6ebd0370968b8/|runs/repair-wave-42-source-Library-isum.ml/aa1a728984f645ccc933/|runs/repair-wave-46-source-Library-isum.ml/aa1a728984f645ccc933/|runs/repair-wave-48-automatic-initializers/74d978c6ebd0370968b8/
 Examples/multiwf	checked	Examples/multiwf.ml	runs/corpus-wide/57a2a0302d56817c9a58/
-Boyer_Moore/make	checked	Boyer_Moore/make.ml	runs/corpus-long/82e61a8a36bcef483fd2/|runs/corpus-wide/82e61a8a36bcef483fd2/|runs/repair-wave-01-boyer-permutation/82e61a8a36bcef483fd2/|runs/repair-wave-155-Boyer_Moore-source-inventory/82e61a8a36bcef483fd2/|runs/boyer-moore-reset-original-context/bm-reset-proof-calls/
+Boyer_Moore/make	checked	Boyer_Moore/make.ml	runs/boyer-moore-reset-original-context/bm-reset-proof-calls/|runs/corpus-long/82e61a8a36bcef483fd2/|runs/corpus-wide/82e61a8a36bcef483fd2/|runs/repair-wave-01-boyer-permutation/82e61a8a36bcef483fd2/|runs/repair-wave-155-Boyer_Moore-source-inventory/82e61a8a36bcef483fd2/
 Examples/rectypes	checked	Examples/rectypes.ml	runs/corpus-wide/8835f10f96c1c91dae9c/|runs/repair-wave-07-rectypes-quartic/8835f10f96c1c91dae9c/|runs/repair-wave-52-rectypes-original/8835f10f96c1c91dae9c/
 Examples/dlo	checked	Examples/dlo.ml	runs/corpus-wide/7febc3a54e939e20f807/|runs/repair-wave-53-static-local-backfill/c3e2bbf85139790dd2bb/
 Library/bdd	checked	Library/bdd.ml	runs/corpus-wide/9197ed649f0a8b7d6c3e/
@@ -587,7 +587,7 @@ source/Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	source load observ
 source/Probability/expectation.ml	pending	Probability/expectation.ml	
 source/Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	
 source/Probability/martingales.ml	pending	Probability/martingales.ml	
-source/Multivariate/cauchy.ml	selected bindings partial	Multivariate/cauchy.ml	runs/cauchy-progressive/02f83fcf8c2832d22dd7/|runs/cauchy-progressive/0852dadac99949f95fb5/|runs/cauchy-progressive/0b4effc0fb5cd748263d/|runs/cauchy-progressive/1caf3e84be162a4c0a55/|runs/cauchy-progressive/1f3ba872774b38772d97/|runs/cauchy-progressive/3908f25a81edb9833e7d/|runs/cauchy-progressive/5fb2a4cb48979e6a273d/|runs/cauchy-progressive/81898f6a69995bc86f43/|runs/cauchy-progressive/92815196a42fe5bc0bb6/|runs/cauchy-progressive/9cc396daf75700f54689/|runs/cauchy-progressive/fc668b5da4923c0b2134/
+source/Multivariate/cauchy.ml	partial	Multivariate/cauchy.ml	runs/cauchy-progressive/02f83fcf8c2832d22dd7/|runs/cauchy-progressive/0852dadac99949f95fb5/|runs/cauchy-progressive/0b4effc0fb5cd748263d/|runs/cauchy-progressive/1caf3e84be162a4c0a55/|runs/cauchy-progressive/1f3ba872774b38772d97/|runs/cauchy-progressive/3908f25a81edb9833e7d/|runs/cauchy-progressive/5fb2a4cb48979e6a273d/|runs/cauchy-progressive/81898f6a69995bc86f43/|runs/cauchy-progressive/92815196a42fe5bc0bb6/|runs/cauchy-progressive/9cc396daf75700f54689/|runs/cauchy-progressive/fc668b5da4923c0b2134/|runs/cauchy-prefix-retries/1a04c271676ddcdf28802c352a874e7b/|runs/cauchy-prefix-retries/957b8bd48d1e71ee171b7fe5a27338f2/
 source/Formal_ineqs/taylor/m_taylor.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/m_taylor.hl	
 source/WZ/wz.ml	pending	WZ/wz.ml	
 source/WZ/maxima.ml	pending	WZ/maxima.ml	

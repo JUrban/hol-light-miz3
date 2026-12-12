@@ -3078,12 +3078,10 @@ source/Multivariate/measure.ml	@binding:Multivariate/measure.ml:4781:4:HAS_MEASU
 source/Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0	2bb9ec646ba1190777fbed502ced70ac
 source/Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2834:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN:0	4c6b44564e0d5c35e8e287f573d66ad8
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12733:4:OPEN_MAPPING_THM:0	52c5113dcf238dec09cbc309ca940692
-source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14648:4:PROPER_MAP_COMPLEX_POLYFUN:0	67b716a6bea6126dcbf648595cd2d0b9
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21224:4:TORHORST_CONFORMAL_EXTENSION_THEOREM:0	548e824189859e64931939a013fe3713
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:45:JORDAN_SCHOENFLIES_CIRCLE:0	d2578e0d0a942c60df4efb08c333a7eb
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	9a98ada0796b8eb2479734545d08f8c8
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	3f4a8ca4febd4dfee88ba4df62ec4af1
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	4260b4356fc106ed5f191f656d39391c
-source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:6092:4:SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE:0	94fd1f6d5e0fd23fa8b14db02b8d49b7
 core/lists.ml	@binding:lists.ml:881:16:char_RECURSION:0	c974d8b72025cd1950e90c9b82342318
 core/lists.ml	@binding:lists.ml:881:4:char_INDUCT:0	9d3a4812f68750bece417de669143b30

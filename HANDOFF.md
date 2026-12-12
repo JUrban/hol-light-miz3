@@ -40,7 +40,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 40,892 independently checked proofs across 413 original files and has 384 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 2 embedded sequents in `Boyer_Moore/make.ml`. [Download the 40,892-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-40892).
+The latest source edition embeds 40,894 independently checked proofs across 413 original files and has 384 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 467 embedded sequents in `Multivariate/cauchy.ml`. [Download the 40,894-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-40894).
+
+The prior source edition embeds 40,892 independently checked proofs across 413 original files and has 384 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 2 embedded sequents in `Boyer_Moore/make.ml`. [Download the 40,892-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-40892).
 
 The prior source edition embeds 40,890 independently checked proofs across 412 original files and has 383 complete-file receipts. It adds 39 proofs. The original loading contexts returned the rewritten files after checking 39 embedded sequents in `100/independence.ml`. [Download the 40,890-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-40890).
 

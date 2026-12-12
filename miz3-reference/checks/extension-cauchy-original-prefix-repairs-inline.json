@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/cauchy.ml": "d1e1c62f46d83d6060fffc87d571896ca835a9a421fb02f098c104786659c165"
+  },
+  "loads": [
+    "Multivariate/cauchy.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/binomial.ml",
+    "Library/iter.ml",
+    "Multivariate/moretop.ml"
+  ]
+}

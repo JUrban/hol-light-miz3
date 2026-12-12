@@ -36600,6 +36600,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13924:4:HADAMARD_THREE_LI
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13956:4:HADAMARD_THREE_LINE_RE:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1410:4:CONVEX_HULL_SUBSET:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14410:4:HOLOMORPHIC_FACTOR_ZERO_NONCONSTANT:0	0	0
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14648:4:PROPER_MAP_COMPLEX_POLYFUN:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14676:4:PROPER_MAP_COMPLEX_POLYFUN_UNIV:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1479:4:PATH_INTEGRAL_PRIMITIVE:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14821:4:COVERING_SPACE_SQUARE_PUNCTURED_PLANE:0	0	0
@@ -36751,6 +36752,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5896:4:WINDING_NUMBER_HOM
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5965:4:WINDING_NUMBER_NEARBY_PATHS_EQ:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5976:4:WINDING_NUMBER_NEARBY_LOOPS_EQ:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5987:4:WINDING_NUMBER_SUBPATH_COMBINE:0	0	0
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:6092:4:SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:661:4:VALID_PATH_JOIN:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:667:4:VALID_PATH_SYM:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:6788:4:SIMPLE_CLOSED_PATH_ABS_WINDING_NUMBER_INSIDE:0	0	0

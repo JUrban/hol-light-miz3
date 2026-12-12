@@ -1233,13 +1233,11 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
 @binding:Multivariate/cauchy.ml:12733:4:OPEN_MAPPING_THM:0	timeout		runs/cauchy-progressive/fc668b5da4923c0b2134/	240s
-@binding:Multivariate/cauchy.ml:14648:4:PROPER_MAP_COMPLEX_POLYFUN:0	check_failed		runs/cauchy-progressive/0b4effc0fb5cd748263d/	header=true errors=4,0,0
 @binding:Multivariate/cauchy.ml:21224:4:TORHORST_CONFORMAL_EXTENSION_THEOREM:0	timeout		runs/cauchy-progressive/5fb2a4cb48979e6a273d/	240s
 @binding:Multivariate/cauchy.ml:23238:45:JORDAN_SCHOENFLIES_CIRCLE:0	timeout		runs/cauchy-progressive/1f3ba872774b38772d97/	240s
 @binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	timeout		runs/cauchy-progressive/1f3ba872774b38772d97/	240s
 @binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	timeout		runs/cauchy-progressive/9cc396daf75700f54689/	240s
 @binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	timeout		runs/cauchy-progressive/9cc396daf75700f54689/	240s
-@binding:Multivariate/cauchy.ml:6092:4:SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE:0	timeout		runs/cauchy-progressive/9cc396daf75700f54689/	240s
 @binding:Multivariate/clifford.ml:392:4:PRODUCT_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/clifford.ml:393:4:PRODUCT_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/clifford.ml:394:4:PRODUCT_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
