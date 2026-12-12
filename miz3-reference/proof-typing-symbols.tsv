@@ -1,6 +1,6 @@
 symbol	count
 x	560969
-real_of_num	216937
+real_of_num	216938
 n	200308
 y	178799
 s	173661
@@ -37,9 +37,9 @@ h	34372
 IMAGE	33133
 vec	29409
 SUC	28446
-_0	27250
+_0	27255
 drop	27003
-NUMERAL	26988
+NUMERAL	26989
 top	25368
 closed_interval	24734
 /\	23542
@@ -97,7 +97,7 @@ int_pow	8346
 CARD	8317
 subtopology	8287
 homop	8172
-F	7774
+F	7776
 ring_mul	7721
 p1	7713
 int_add	7675
@@ -400,7 +400,7 @@ ENSURES	1329
 l1	1321
 pathfinish	1321
 EXP	1305
-interval_arith	1299
+interval_arith	1300
 euclideanreal	1298
 semantics	1289
 greatest_r	1287
@@ -688,8 +688,8 @@ expectation	478
 tile_ler	478
 tms	477
 dom	475
+float_num	473
 real_sums	473
-float_num	471
 ty1	468
 poly_eval	466
 path_connected	464
@@ -2106,6 +2106,7 @@ ring_multsys	32
 t1_space	32
 +++	31
 Bd	31
+D50	31
 Im1	31
 Im2	31
 Im3	31
@@ -2157,7 +2158,6 @@ random_variable	30
 u3	30
 vo	30
 vx	30
-D50	29
 _3720132	29
 bitvector	29
 carleson_Pseq	29

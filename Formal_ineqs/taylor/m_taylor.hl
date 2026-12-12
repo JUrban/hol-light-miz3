@@ -58,7 +58,14 @@ let inst_first_type_var ty th =
 
 
 let float0 = mk_float 0 0 and
-    interval0 = mk_float_interval_small_num 0;;
+    interval0 = (Miz3_inline.theorem "@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0" {miz|(((interval_arith :real->real#real->bool)
+  ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+ ((((,) :real->real->real#real)
+   ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+    ((D50 :num->num) (_0 :num))))
+  ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+   ((D50 :num->num) (_0 :num))))) [1] by ACCEPT_TAC (Arith_float.mk_float_interval_small_num 0);
+|miz});;
 
 
 let has_size_array = Array.init (max_dim + 1) 
@@ -669,7 +676,19 @@ let mk_m_center_domain n pp x_list_tm z_list_tm =
 
 (***********************)
 
-let MK_M_TAYLOR_INTERVAL' = (RULE o MATCH_MP iffRL o SPEC_ALL) m_taylor_interval;;
+let MK_M_TAYLOR_INTERVAL' = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/taylor/m_taylor.hl:291:4:M_taylor.MK_M_TAYLOR_INTERVAL':0" {miz|parameter f be real^?1993603->real;
+parameter domain be real^?1993603#real^?1993603;
+parameter y w be real^?1993603;
+parameter f_bounds be real#real;
+parameter d_bounds_list be (real#real)list;
+parameter dd_bounds_list be ((real#real)list)list;
+m_lin_approx f y f_bounds d_bounds_list
+==> second_bounded f domain dd_bounds_list
+==> m_cell_domain domain y w
+==> diff2c_domain domain f
+==> m_taylor_interval f domain y w f_bounds d_bounds_list
+    dd_bounds_list by MESON_TAC, Multivariate_taylor.m_taylor_interval;
+|miz});;
 
 
 let get_types_and_vars n =

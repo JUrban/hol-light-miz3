@@ -1217,10 +1217,8 @@ Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:44:4:Ssrfun.eq_trans
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:51:4:Ssrfun.f_equal:0	9933e30469a45456166d5dcbc7a4ecc7
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:58:4:Ssrfun.f_equal2:0	a0452d724b43d8c7bf4158a1cd4d848e
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:70:4:Ssrfun.eq_ext:0	1469a26e766bb3d9c5fe9af672378c0e
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor.hl:291:4:M_taylor.MK_M_TAYLOR_INTERVAL':0	1096467634bbdfbb65bda789681ae145
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor.hl:426:15:M_taylor.__miz3_local_16944:0	c08613321041b44b2313eb5af322a720
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0	0df678e977943ef2579a8d4832f1af66
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	872980adf257c87a522a87f0bd07f3ce
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor.hl:629:12:M_taylor.__miz3_local_24759:0	657136f0e307ffd5c3f8b2979bad6adf
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor.hl:630:12:M_taylor.__miz3_local_24860:0	6e65ec5728810869aed3466931b1c955
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1020:4:M_taylor_arith.MK_M_TAYLOR_INV':0	5db793d0e6d4edf1f8ccfbfabe5ef649

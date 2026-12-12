@@ -1,0 +1,28 @@
+{
+  "archive": "formal-multivariate-taylor-original-driver/archives/994c35c7dade19627c04.zip",
+  "archive_sha256": "6cece0826b6b3778a21711ed9ed024bcabf72a5462f382de518eb72ef49d2f2f",
+  "corpus_transcript": "runs/formal-multivariate-taylor-original-driver/994c35c7dade19627c04/original.log",
+  "enclosing_binding": "gen_diff2c_domain_poly",
+  "file": "Formal_ineqs/taylor/m_taylor.hl",
+  "literal_call": "prove(diff2c_tm, MATCH_MP_TAC diff2c_domain_x THEN\n\t\t\tREWRITE_TAC[IN_NUMSEG; dim_th] THEN ARITH_TAC)",
+  "ordinary_signature": "    val gen_diff2c_domain_poly : term -> thm",
+  "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+  "original_loading_driver": "Formal_ineqs/make.ml",
+  "original_range": [
+    16389,
+    16489
+  ],
+  "original_sha256": "1c1ed2687812f32ef8489537538fa5a1e11781a35730c7203529d6a85566e91b",
+  "reason": "The recursive function builds the HOL goal from the caller-supplied polynomial and selects its proof from that expression.",
+  "reproduction_phrases": [
+    "needs \"Formal_ineqs/make.ml\";;",
+    "needs \"Formal_ineqs/examples.hl\";;",
+    "needs \"Formal_ineqs/examples_poly.hl\";;",
+    "needs \"Formal_ineqs/examples_flyspeck.hl\";;",
+    "M_taylor.gen_diff2c_domain_poly;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 3553,
+  "transcript_member": "original.log",
+  "transcript_sha256": "a349b68e515725e154c6aa602768ef0411aa919940c76669c96004aa38689700"
+}

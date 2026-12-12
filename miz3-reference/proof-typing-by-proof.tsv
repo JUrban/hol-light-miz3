@@ -11412,6 +11412,7 @@ Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:377:4:Ssrbool.a
 Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:384:4:Ssrbool.andNb:0	14	3
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:292:4:Ssrfun.inv_inj:0	14	3
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:160:4:M_taylor.EL_ZIP:0	14	2
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	14	7
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1813:4:SMUL_HERM_UNBOUNDED:0	14	6
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2234:4:CFUN_SUM_CLAUSES:0	14	1
 GL/completeness.ml	@binding:GL/completeness.ml:118:4:FALSE_NOT_CONJLIST:0	14	5
@@ -38723,6 +38724,7 @@ Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1143:4:
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1342:4:M_taylor.M_TAYLOR_PARTIAL_UPPER':0	0	0
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1360:4:M_taylor.M_TAYLOR_PARTIAL_LOWER':0	0	0
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:220:4:M_taylor.TEST_DOMAIN_XI':0	0	0
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:291:4:M_taylor.MK_M_TAYLOR_INTERVAL':0	0	0
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:339:4:M_taylor.nth_diff2_pow:0	0	0
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:529:4:M_taylor.CONST_INTERVAL':0	0	0
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:863:4:M_taylor.interval_arith_abs_le:0	0	0
