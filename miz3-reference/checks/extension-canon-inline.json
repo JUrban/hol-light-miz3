@@ -1,0 +1,13 @@
+{
+  "files": {
+    "canon.ml": "7b5c7b144d5678596695e77e7ac22f8b88352cb86eb40a3f98cb4b68cc79e7d2"
+  },
+  "loads": [
+    "canon.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "1ff1567bfb32b20a2feb22208f22e59fc5cbe69cda03b026eb9acc443329f326"
+  }
+}

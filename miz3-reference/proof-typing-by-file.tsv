@@ -2,7 +2,7 @@ file	proofs	typed_symbols	distinct_symbols
 Multivariate/measure.ml	756	506834	327
 Rqe/work_thms.ml	145	406707	119
 Multivariate/metric.ml	2462	346430	407
-Multivariate/paths.ml	1038	250797	274
+Multivariate/paths.ml	1058	251072	275
 Library/ringtheory.ml	2062	237278	323
 Multivariate/integration.ml	863	224039	271
 Autoformalization/carleson.ml	1800	185795	481
@@ -363,7 +363,7 @@ EC/secp192k1.ml	15	37	14
 EC/secp224k1.ml	15	37	14
 RichterHilbertAxiomGeometry/error-checking.ml	4	34	7
 Tutorial/Semantics_of_programming_languages_shallow.ml	23	33	5
-canon.ml	4	33	11
+canon.ml	7	33	11
 EC/formulary_jacobian.ml	8	32	1
 Formal_ineqs/arith/more_float.hl	21	32	16
 Tutorial/HOL_basics.ml	1	32	4

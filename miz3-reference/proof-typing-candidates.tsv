@@ -1983,6 +1983,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:1278:4:DIMENSION_EQ_AFF_D
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1654:4:DIMENSION_ATMOST_RATIONAL_COORDINATES:0	0	160	
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:15:4:TRUONG_1:0	0	160	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:55139:4:jordan_curve_no_inj3:0	0	158	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23114:38:__miz3_local_1144062:0	0	156	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:5963:4:BORSUK_HOMOTOPY_EXTENSION_HOMOTOPIC:0	0	154	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:4413:4:ANR_FINITE_UNIONS_CONVEX_CLOSED:0	0	152	
 EC/projective.ml	@binding:EC/projective.ml:251:4:PROJECTIVE_POINT_ADD:0	0	145	
@@ -2381,6 +2382,7 @@ Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINAT
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30862:4:LIPSCHITZ_CONTINUOUS_MAP_PAIRWISE:0	0	30	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30887:4:UNIFORMLY_CONTINUOUS_MAP_PAIRWISE:0	0	30	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:39561:4:CFUNSPACE:0	0	30	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14420:15:__miz3_local_711932:0	0	30	
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:9935:4:REALLIM_SUBSEQ_SAME_LIMIT:0	0	30	
 sets.ml	@binding:sets.ml:286:4:UNIONS_GSPEC:0	0	30	
 sets.ml	@binding:sets.ml:297:4:INTERS_GSPEC:0	0	30	
@@ -2449,6 +2451,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:7573:4:BROUWER_INESSENTIA
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15622:4:INDEFINITE_INTEGRAL_CONTINUOUS:0	0	26	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:2198:4:HAS_INTEGRAL_LINEAR:0	0	26	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:39786:4:METRIZABLE_SPACE_COMPLETION:0	0	26	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:22216:30:__miz3_local_1100533:0	0	26	
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:13963:4:REAL_CONTINUOUS_REAL_POLYMONIAL_FUNCTION:0	0	26	
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:207:4:NEIGHBOURHOOD_BASE_OF_INDISCRETE_TOPOLOGY:0	0	26	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17190:25:HOMEOMORPHIC_CBALLS:0	0	26	

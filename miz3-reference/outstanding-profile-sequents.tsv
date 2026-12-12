@@ -1818,6 +1818,7 @@ source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	aa0efc8d48b3565c275f3ec32d2651f9
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0	7415e7b0949d7d5b6ec3e3a2548e2cda
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	38f74adab55e6ed55e70a66f26e36069
+source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	7387e5df5e45a75330d192eb428beec8
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0	6804d3fb7712515e1fb1d53bef0a8bd8
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0	48d65c83d6d54b5147c04fb3c854adb2
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0	7bb7e09e7b1e39ebef57ce73d81743ea
@@ -1875,3 +1876,7 @@ source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEO
 core/define.ml	@binding:define.ml:501:6:__miz3_local_22604:0	98aa9b7598cf9dc6cfb046e76b7819b6
 core/lists.ml	@binding:lists.ml:881:16:char_RECURSION:0	c974d8b72025cd1950e90c9b82342318
 core/lists.ml	@binding:lists.ml:881:4:char_INDUCT:0	9d3a4812f68750bece417de669143b30
+core/canon.ml	@binding:canon.ml:393:13:__miz3_local_19096:0	bdee6a2ce5047fe2f77193b28aa4bb50
+core/canon.ml	@binding:canon.ml:394:13:__miz3_local_19151:0	11b9709ccf4526056aedac23d5b0e50e
+core/canon.ml	@binding:canon.ml:435:13:__miz3_local_20954:0	160cf5146e439ed7dc7b0e8b700ed39e
+core/canon.ml	@binding:canon.ml:436:13:__miz3_local_21013:0	c1521b7c4d7ff3a94af8458845aa579e

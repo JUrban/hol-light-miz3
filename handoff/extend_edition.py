@@ -355,7 +355,7 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         (output / f'hol-light-miz3-original-file-coverage-{count}.csv').write_bytes(source.read(REFERENCE + 'original-file-coverage.csv'))
         files = set()
         with gzip.open(output / f'hol-light-miz3-file-evidence-{count}.jsonl.gz', 'wt') as report:
-            for row in evidence_rows(source, corpus, state, spans):
+            for row in evidence_rows(source, corpus, state, spans, stock):
                 files.add(row['file'])
                 report.write(json.dumps(row, sort_keys=True) + '\n')
         if len(files) != result['original_files']:

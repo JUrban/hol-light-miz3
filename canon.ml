@@ -124,11 +124,16 @@ let (GEN_NNF_CONV:bool->conv*(term->thm*thm)->conv) =
     REWRITE_TAC[NOT_EXISTS_THM; NOT_FORALL_THM; EXISTS_UNIQUE_DEF;
                 DE_MORGAN_THM; NOT_IMP] THEN
     REWRITE_TAC[CONJ_ASSOC; EQ_SYM_EQ])
-  and pth_exu = prove
+  and pth_exu = Miz3_inline.prove
    (`((?!) P) <=> (?x:A. P x) /\ !x y. ~(P x) \/ ~(P y) \/ (y = x)`,
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM ETA_AX] THEN
-    REWRITE_TAC[EXISTS_UNIQUE_DEF; TAUT `a /\ b ==> c <=> ~a \/ ~b \/ c`] THEN
-    REWRITE_TAC[EQ_SYM_EQ])
+    ("@binding:canon.ml:127:16:__miz3_local_6028:0", {miz|parameter P be A->bool;
+(existsunique) P <=>
+(exists x. P x) /\ (forall x y. ~P x \/ ~P y \/ y = x)
+proof
+  (existsunique x. P x) <=>
+  (exists x. P x) /\ (forall x y. ~P x \/ ~P y \/ y = x) [sufficient] by REWRITE_TAC [EXISTS_UNIQUE_DEF; TAUT `a /\ b ==> c <=> ~a \/ ~b \/ c`; EQ_SYM_EQ];
+qed by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX], sufficient;
+|miz}))
   and p_tm = `p:bool` and q_tm = `q:bool` in
   let rec NNF_DCONV cf baseconvs tm =
     match tm with
@@ -617,14 +622,32 @@ parameter Q be ?3726->bool;
 (* ------------------------------------------------------------------------- *)
 
 let CONDS_ELIM_CONV,CONDS_CELIM_CONV =
-  let th_cond = prove
+  let th_cond = Miz3_inline.prove
    (`((b <=> F) ==> x = x0) /\ ((b <=> T) ==> x = x1)
      ==> x = (b /\ x1 \/ ~b /\ x0)`,
-    BOOL_CASES_TAC `b:bool` THEN ASM_REWRITE_TAC[])
-  and th_cond' = prove
+    ("@binding:canon.ml:607:16:__miz3_local_28348:0", {miz|parameter x x1 b x0 be bool;
+((b <=> false) ==> (x <=> x0)) /\ ((b <=> true) ==> (x <=> x1))
+==> (x <=> b /\ x1 \/ ~b /\ x0)
+proof
+  ((true <=> false) ==> (x <=> x0)) /\ ((true <=> true) ==> (x <=> x1))
+  ==> (x <=> true /\ x1 \/ ~true /\ x0) [first] by ASM_REWRITE_TAC [];
+  ((false <=> false) ==> (x <=> x0)) /\ ((false <=> true) ==> (x <=> x1))
+  ==> (x <=> false /\ x1 \/ ~false /\ x0) [second] by ASM_REWRITE_TAC [];
+qed by BOOL_CASES_TAC `b:bool`, first, second;
+|miz}))
+  and th_cond' = Miz3_inline.prove
    (`((b <=> F) ==> x = x0) /\ ((b <=> T) ==> x = x1)
      ==> x = ((~b \/ x1) /\ (b \/ x0))`,
-    BOOL_CASES_TAC `b:bool` THEN ASM_REWRITE_TAC[])
+    ("@binding:canon.ml:611:17:__miz3_local_28514:0", {miz|parameter x x1 b x0 be bool;
+((b <=> false) ==> (x <=> x0)) /\ ((b <=> true) ==> (x <=> x1))
+==> (x <=> (~b \/ x1) /\ (b \/ x0))
+proof
+  ((true <=> false) ==> (x <=> x0)) /\ ((true <=> true) ==> (x <=> x1))
+  ==> (x <=> (~true \/ x1) /\ (true \/ x0)) [first] by ASM_REWRITE_TAC [];
+  ((false <=> false) ==> (x <=> x0)) /\ ((false <=> true) ==> (x <=> x1))
+  ==> (x <=> (~false \/ x1) /\ (false \/ x0)) [second] by ASM_REWRITE_TAC [];
+qed by BOOL_CASES_TAC `b:bool`, first, second;
+|miz}))
   and propsimps = basic_net()
   and false_tm = `F` and true_tm = `T` in
   let match_th = MATCH_MP th_cond and match_th' = MATCH_MP th_cond'

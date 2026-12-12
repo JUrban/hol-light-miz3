@@ -425,7 +425,7 @@ Multivariate/moretop.ml	140	0	140	0	0	0	0	0
 Multivariate/msum.ml	83	0	0	0	0	0	83	0
 Multivariate/multivariate_database.ml	0	0	0	0	0	0	0	0
 Multivariate/paracompact.ml	35	0	35	0	0	0	0	0
-Multivariate/paths.ml	1038	10	1028	0	0	0	0	0
+Multivariate/paths.ml	1058	30	1028	0	0	0	0	0
 Multivariate/polytope.ml	352	0	347	4	0	0	1	0
 Multivariate/realanalysis.ml	1351	0	1351	0	0	0	0	0
 Multivariate/specialtopologies.ml	45	0	45	0	0	0	0	0
@@ -583,7 +583,7 @@ bool.ml	1	0	0	0	0	0	1	0
 calc_int.ml	24	0	18	0	0	0	6	0
 calc_num.ml	26	0	20	0	0	0	6	0
 calc_rat.ml	30	0	0	0	0	0	30	0
-canon.ml	4	0	0	0	0	0	4	0
+canon.ml	7	3	0	0	0	0	4	0
 cart.ml	92	0	74	0	0	0	18	0
 class.ml	44	0	39	0	0	0	5	0
 compute.ml	0	0	0	0	0	0	0	0

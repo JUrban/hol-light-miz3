@@ -48051,119 +48051,838 @@ let HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL = prove
        ~(f(vec 1) = f(vec 0))
        ==> (IMAGE f (interval[vec 0,vec 1])) homeomorphic
            (interval[vec 0:real^1,vec 1])`,
-  let closure_dyadic_rationals_in_convex_set_pos_1 = prove
+  let closure_dyadic_rationals_in_convex_set_pos_1 = Miz3_inline.prove
    (`!s. convex s /\ ~(interior s = {}) /\ (!x. x IN s ==> &0 <= drop x)
          ==> closure(s INTER { lift(&m / &2 pow n) |
                                m IN (:num) /\ n IN (:num)}) =
              closure s`,
-    REPEAT STRIP_TAC THEN
-    MP_TAC(ISPEC `s:real^1->bool` CLOSURE_DYADIC_RATIONALS_IN_CONVEX_SET) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN AP_TERM_TAC THEN
-    MATCH_MP_TAC(SET_RULE
-     `(!x. x IN t ==> x IN u) /\ (!x. x IN u ==> x IN s ==> x IN t)
-      ==> s INTER t = s INTER u`) THEN
-    REWRITE_TAC[FORALL_IN_GSPEC; IN_UNIV; DIMINDEX_1; FORALL_1] THEN
-    REWRITE_TAC[IN_ELIM_THM; EXISTS_LIFT; GSYM drop; LIFT_DROP] THEN
-    REWRITE_TAC[REAL_ARITH `x / y:real = inv y * x`; LIFT_CMUL] THEN
-    CONJ_TAC THENL [MESON_TAC[INTEGER_CLOSED]; ALL_TAC] THEN
-    MAP_EVERY X_GEN_TAC [`n:num`; `x:real^1`] THEN REPEAT DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `inv(&2 pow n) % x:real^1`) THEN
-    ASM_SIMP_TAC[DROP_CMUL; REAL_LE_MUL_EQ; REAL_LT_POW2; REAL_LT_INV_EQ] THEN
-    ASM_MESON_TAC[INTEGER_POS; LIFT_DROP]) in
-  let function_on_dyadic_rationals = prove
+    ("@binding:Multivariate/paths.ml:4583:53:__miz3_local_217732:0", {miz|!s.
+    convex s /\
+    ~(interior s = {}) /\
+    (!x. x IN s ==> real_le (real_of_num 0) (drop x))
+    ==> closure
+        (s INTER
+         {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | 
+         m IN (:num) /\
+         n IN (:num)}) =
+        closure s [1]
+proof
+  !s.
+      (!x. x IN s ==> real_le (real_of_num 0) (drop x))
+      ==> ~(interior s = {})
+      ==> convex s
+      ==> closure
+          (s INTER
+           {lift
+            (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | m IN
+                                                                      (:num) /\
+                                                                      n IN
+                                                                      (:num)}) =
+          closure s [2]
+  proof
+    let s be real^1->bool;
+    assume !x. x IN s ==> real_le (real_of_num 0) (drop x) [3];
+    assume ~(interior s = {}) [4];
+    assume convex s [5];
+    !m n.
+    ?n' x.
+    integer x /\
+    real_inv (real_pow (real_of_num 2) n) % lift (real_of_num m) =
+    real_inv (real_pow (real_of_num 2) n') % lift x [6]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC [INTEGER_CLOSED]),5,4,3;
+    !n x.
+    integer (drop x)
+    ==> real_inv (real_pow (real_of_num 2) n) % x IN s
+    ==> (?m n'.
+       real_inv (real_pow (real_of_num 2) n) % x =
+       real_inv (real_pow (real_of_num 2) n') % lift (real_of_num m)) [7]
+    proof
+      let n be num;
+      let x be real^1;
+      real_inv (real_pow (real_of_num 2) n) % x IN s
+      ==> integer (drop x)
+      ==> (?m n'.
+               real_inv (real_pow (real_of_num 2) n) % x =
+               real_inv (real_pow (real_of_num 2) n') %
+               lift (real_of_num m)) [8]
+      proof
+        assume real_inv (real_pow (real_of_num 2) n) % x IN s [9];
+        assume integer (drop x) [10];
+        real_le (real_of_num 0) (drop x)
+        ==> (?m n'.
+                 real_inv (real_pow (real_of_num 2) n) % x =
+                 real_inv (real_pow (real_of_num 2) n') %
+                 lift (real_of_num m)) [11]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [INTEGER_POS; LIFT_DROP]),5,4,10,9;
+        (real_inv (real_pow (real_of_num 2) n) % x IN s
+         ==> real_le (real_of_num 0)
+             (drop (real_inv (real_pow (real_of_num 2) n) % x)))
+        ==> (?m n'.
+                 real_inv (real_pow (real_of_num 2) n) % x =
+                 real_inv (real_pow (real_of_num 2) n') %
+                 lift (real_of_num m)) [12]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [DROP_CMUL; REAL_LE_MUL_EQ; REAL_LT_POW2; REAL_LT_INV_EQ]),5,4,10,9,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "inv(&2 pow n) % x:real^1")))),5,4,3,10,9,12;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT DISCH_TAC),5,4,3,8;
+    (!m n.
+    ?n' x.
+    integer x /\
+    real_inv (real_pow (real_of_num 2) n) % lift (real_of_num m) =
+    real_inv (real_pow (real_of_num 2) n') % lift x) /\
+    (!n x.
+    integer (drop x)
+    ==> real_inv (real_pow (real_of_num 2) n) % x IN s
+    ==> (?m n'.
+        real_inv (real_pow (real_of_num 2) n) % x =
+        real_inv (real_pow (real_of_num 2) n') % lift (real_of_num m))) [13]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),5,4,3,6,7;
+    (!m n.
+    ?n' x.
+    integer x /\
+    lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) =
+    real_inv (real_pow (real_of_num 2) n') % lift x) /\
+    (!n x.
+    integer (drop x)
+    ==> real_inv (real_pow (real_of_num 2) n) % x IN s
+    ==> (?m n'.
+        real_inv (real_pow (real_of_num 2) n) % x =
+        lift (real_div (real_of_num m) (real_pow (real_of_num 2) n')))) [14]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "x / y:real = inv y * x"); LIFT_CMUL]),5,4,3,13;
+    (!m n.
+    lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) IN
+    {real_inv (real_pow (real_of_num 2) n) % x | n,x | integer (x$1)}) /\
+    (!n x.
+    integer (x$1)
+    ==> real_inv (real_pow (real_of_num 2) n) % x IN s
+    ==> real_inv (real_pow (real_of_num 2) n) % x IN
+    {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | T}) [15]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; EXISTS_LIFT; GSYM drop; LIFT_DROP]),5,4,3,14;
+    (!x.
+    x IN
+    {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | m IN
+                                                               (:num) /\
+                                                               n IN
+                                                               (:num)}
+    ==> x IN
+    {real_inv (real_pow (real_of_num 2) n) % x | n,x | !i.
+                                                          1 <= i /\
+                                                          i <=
+                                                          dimindex (:1)
+                                                          ==> integer
+                                                              (x$i)}) /\
+    (!x.
+    x IN
+    {real_inv (real_pow (real_of_num 2) n) % x | n,x | !i.
+                                                      1 <= i /\
+                                                      i <=
+                                                      dimindex (:1)
+                                                      ==> integer (x$i)}
+    ==> x IN s
+    ==> x IN
+    {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | m IN
+                                                                   (:num) /\
+                                                                   n IN
+                                                                   (:num)}) [16]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC; IN_UNIV; DIMINDEX_1; FORALL_1]),5,4,3,15;
+    s INTER
+    {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | m IN (:num) /\
+                                                          n IN (:num)} =
+    s INTER
+    {real_inv (real_pow (real_of_num 2) n) % x | n,x | !i.
+                                                 1 <= i /\
+                                                 i <= dimindex (:1)
+                                                 ==> integer (x$i)} [17]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "(!x. x IN t ==> x IN u) /\\ (!x. x IN u ==> x IN s ==> x IN t)\n      ==> s INTER t = s INTER u"))),5,4,3,16;
+    closure
+    (s INTER
+    {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | m IN (:num) /\
+                                                           n IN (:num)}) =
+    closure
+    (s INTER
+    {real_inv (real_pow (real_of_num 2) n) % x | n,x | !i.
+                                                  1 <= i /\
+                                                  i <= dimindex (:1)
+                                                  ==> integer (x$i)}) [18]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),5,4,3,17;
+    closure
+    (s INTER
+    {real_inv (real_pow (real_of_num 2) n) % x | n,x | !i.
+                                                  1 <= i /\
+                                                  i <= dimindex (:1)
+                                                  ==> integer (x$i)}) =
+    closure s
+    ==> closure
+    (s INTER
+    {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | m IN
+                                                               (:num) /\
+                                                               n IN
+                                                               (:num)}) =
+    closure s [19]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),5,4,3,18;
+    (convex s /\ ~(interior s = {})
+    ==> closure
+    (s INTER
+    {real_inv (real_pow (real_of_num 2) n) % x | n,x | !i.
+                                                       1 <= i /\
+                                                       i <=
+                                                       dimindex (:1)
+                                                       ==> integer
+                                                           (x$i)}) =
+    closure s)
+    ==> closure
+    (s INTER
+    {lift (real_div (real_of_num m) (real_pow (real_of_num 2) n)) | m IN
+                                                               (:num) /\
+                                                               n IN
+                                                               (:num)}) =
+    closure s [20]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,19;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+  (ISPEC (parse_term "s:real^1->bool") CLOSURE_DYADIC_RATIONALS_IN_CONVEX_SET)),5,4,3,20;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  let function_on_dyadic_rationals = Miz3_inline.prove
    (`!f:num->num->A.
           (!m n. f (2 * m) (n + 1) = f m n)
           ==> ?g. !m n. g(&m / &2 pow n) = f m n`,
-    REPEAT STRIP_TAC THEN ONCE_REWRITE_TAC[EQ_SYM_EQ] THEN MP_TAC(ISPECL
-     [`\(m,n). (f:num->num->A) m n`; `\(m,n). &m / &2 pow n`]
-     FUNCTION_FACTORS_LEFT) THEN
-    REWRITE_TAC[FORALL_PAIR_THM; FUN_EQ_THM; o_THM] THEN
-    DISCH_THEN (SUBST1_TAC o SYM) THEN
-    ONCE_REWRITE_TAC[MESON[]
-      `(!a b c d. P a b c d) <=> (!b d a c. P a b c d)`] THEN
-    MATCH_MP_TAC WLOG_LE THEN REPEAT CONJ_TAC THENL [MESON_TAC[]; ALL_TAC] THEN
-    SIMP_TAC[REAL_FIELD `~(y = &0) /\ ~(y' = &0)
-                         ==> (x / y = x' / y' <=> y' / y * x = x')`;
-       REAL_POW_EQ_0; REAL_OF_NUM_EQ; REAL_DIV_POW2; ARITH_EQ] THEN
-    SIMP_TAC[LE_EXISTS; LEFT_IMP_EXISTS_THM] THEN
-    SIMP_TAC[ADD_SUB2; REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; REAL_OF_NUM_POW] THEN
-    REWRITE_TAC[MESON[]
-     `(!n n' d. n' = f d n ==> !m m'. g d m = m' ==> P m m' n d) <=>
-      (!d m n. P m (g d m) n d)`] THEN
-    INDUCT_TAC THEN SIMP_TAC[EXP; MULT_CLAUSES; ADD_CLAUSES] THEN
-    REWRITE_TAC[GSYM MULT_ASSOC; ADD1] THEN ASM_MESON_TAC[]) in
-  let recursion_on_dyadic_rationals = prove
+    ("@binding:Multivariate/paths.ml:4602:37:__miz3_local_218835:0", {miz|!(f:num->num->A). ((forall m n. f (2 * m) (n + 1) = f m n)
+==> (exists g. forall m n. g (&m / &2 pow n) = f m n))
+proof
+  let f be num->num->A;
+  assume forall m n. f (2 * m) (n + 1) = f m n [hyp];
+  (forall p2 p2'.
+       (forall p1 p1'.
+            &p1 / &2 pow p2 = &p1' / &2 pow p2' ==> f p1 p2 = f p1' p2') <=>
+       (forall p1 p1'.
+            &p1 / &2 pow p2' = &p1' / &2 pow p2 ==> f p1 p2' = f p1' p2)) /\
+  (forall p2 p2'.
+       p2 <= p2'
+       ==> (forall p1 p1'.
+                &p1 / &2 pow p2 = &p1' / &2 pow p2'
+                ==> f p1 p2 = f p1' p2')) [sufficient6]
+  proof
+    thus forall p2 p2'.
+        (forall p1 p1'.
+             &p1 / &2 pow p2 = &p1' / &2 pow p2' ==> f p1 p2 = f p1' p2') <=>
+        (forall p1 p1'.
+             &p1 / &2 pow p2' = &p1' / &2 pow p2 ==> f p1 p2' = f p1' p2) by MESON_TAC [], hyp;
+    thus forall p2 p2'.
+        p2 <= p2'
+        ==> (forall p1 p1'.
+                 &p1 / &2 pow p2 = &p1' / &2 pow p2'
+                 ==> f p1 p2 = f p1' p2')
+    proof
+      forall p1 p2. f p1 p2 = f (2 EXP 0 * p1) (p2 + 0) [base] by SIMP_TAC [EXP; MULT_CLAUSES; ADD_CLAUSES];
+      now [step]
+        let d be num;
+        assume forall p1 p2. f p1 p2 = f (2 EXP d * p1) (p2 + d) [hyp2];
+        thus forall p1 p2. f p1 p2 = f (2 EXP SUC d * p1) (p2 + SUC d)
+        proof
+          forall p1 p2. f p1 p2 = f ((2 * 2 EXP d) * p1) (SUC (p2 + d)) [sufficient11] by (REWRITE_TAC [GSYM MULT_ASSOC; ADD1] THEN ASM_MESON_TAC []), hyp, hyp2;
+        qed by SIMP_TAC [EXP; MULT_CLAUSES; ADD_CLAUSES], hyp, hyp2, sufficient11;
+      end;
+      forall d p1 p2. f p1 p2 = f (2 EXP d * p1) (p2 + d) [sufficient10] by INDUCT_TAC, base, step;
+      forall p2 p2' d.
+          p2' = p2 + d
+          ==> (forall p1 p1'.
+                   2 EXP d * p1 = p1' ==> f p1 p2 = f p1' (p2 + d)) [sufficient9] by REWRITE_TAC
+        [MESON []
+           `(!n n' d. n' = f d n ==> !m m'. g d m = m' ==> P m m' n d) <=>
+            (!d m n. P m (g d m) n d)`], sufficient10;
+      forall p2 p2' d.
+          p2' = p2 + d
+          ==> (forall p1 p1'.
+                   &2 pow ((p2 + d) - p2) * &p1 = &p1'
+                   ==> f p1 p2 = f p1' (p2 + d)) [sufficient8] by SIMP_TAC [ADD_SUB2; REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; REAL_OF_NUM_POW], hyp, sufficient9;
+      forall p2 p2'.
+          p2 <= p2'
+          ==> (forall p1 p1'.
+                   &2 pow (p2' - p2) * &p1 = &p1' ==> f p1 p2 = f p1' p2') [sufficient7] by SIMP_TAC [LE_EXISTS; LEFT_IMP_EXISTS_THM], hyp, sufficient8;
+    qed by SIMP_TAC
+      [REAL_FIELD
+         `~(y = &0) /\ ~(y' = &0)
+                             ==> (x / y = x' / y' <=> y' / y * x = x')`;
+      REAL_POW_EQ_0;
+      REAL_OF_NUM_EQ;
+      REAL_DIV_POW2;
+      ARITH_EQ], hyp, sufficient7;
+  end;
+  forall p2 p2' p1 p1'.
+      &p1 / &2 pow p2 = &p1' / &2 pow p2' ==> f p1 p2 = f p1' p2' [sufficient5] by MATCH_MP_TAC WLOG_LE, sufficient6;
+  forall p1 p2 p1' p2'.
+      &p1 / &2 pow p2 = &p1' / &2 pow p2' ==> f p1 p2 = f p1' p2' [sufficient4] by ONCE_REWRITE_TAC
+    [MESON [] `(!a b c d. P a b c d) <=> (!b d a c. P a b c d)`], sufficient5;
+  ((forall p1 p2 p1' p2'.
+        &p1 / &2 pow p2 = &p1' / &2 pow p2' ==> f p1 p2 = f p1' p2') <=>
+   (exists h. forall p1 p2. f p1 p2 = h (&p1 / &2 pow p2)))
+  ==> (exists g. forall m n. f m n = g (&m / &2 pow n)) [sufficient3] by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, sufficient4;
+  ((forall x y.
+        (\(m,n). &m / &2 pow n) x = (\(m,n). &m / &2 pow n) y
+        ==> (\(m,n). f m n) x = (\(m,n). f m n) y) <=>
+   (exists h. (\(m,n). f m n) = h o (\(m,n). &m / &2 pow n)))
+  ==> (exists g. forall m n. f m n = g (&m / &2 pow n)) [sufficient2] by REWRITE_TAC [FORALL_PAIR_THM; FUN_EQ_THM; o_THM], sufficient3;
+  exists g. forall m n. f m n = g (&m / &2 pow n) [sufficient] by MP_TAC
+    (ISPECL
+       [`\(m,n). (f:num->num->A) m n`;
+       `\(m,n). &m / &2 pow n`] FUNCTION_FACTORS_LEFT), hyp, sufficient2;
+qed by ONCE_REWRITE_TAC [EQ_SYM_EQ], sufficient;
+|miz})) in
+  let recursion_on_dyadic_rationals = Miz3_inline.prove
    (`!b:num->A l r.
           ?f. (!m. f(&m) = b m) /\
               (!m n. f(&(4 * m + 1) / &2 pow (n + 1)) =
                      l(f(&(2 * m + 1) / &2 pow n))) /\
               (!m n. f(&(4 * m + 3) / &2 pow (n + 1)) =
                      r(f(&(2 * m + 1) / &2 pow n)))`,
-    REPEAT GEN_TAC THEN
-    SUBGOAL_THEN
-     `?f:num->num->A.
-          (!m n. f (2 * m) (n + 1) = f m n) /\
+    ("@binding:Multivariate/paths.ml:4624:38:__miz3_local_220006:0", {miz|!b l r.
+    (?(f :real->A).
+     (!m. f (real_of_num m) = b m) /\
+     (!m n.
+          f
+          (real_div (real_of_num (4 * m + 1))
+          (real_pow (real_of_num 2) (n + 1))) =
+          l
+          (f
+          (real_div (real_of_num (2 * m + 1))
+          (real_pow (real_of_num 2) n)))) /\
+     (!m n.
+          f
+          (real_div (real_of_num (4 * m + 3))
+          (real_pow (real_of_num 2) (n + 1))) =
+          r
+          (f
+          (real_div (real_of_num (2 * m + 1))
+          (real_pow (real_of_num 2) n))))) [1]
+proof
+  let b be num->A;
+  let l r be A->A;
+  !f.
+      (!m. f m 0 = b m) /\
+      (!m n.
+           f m (SUC n) =
+           (if EVEN m
+            then f (m DIV 2) n
+            else if EVEN (m DIV 2)
+                 then l (f ((m + 1) DIV 2) n)
+                 else r (f (m DIV 2) n)))
+      ==> (!m n. f (2 * m) (n + 1) = f m n) /\
           (!m. f m 0 = b m) /\
-          (!m n. f (4 * m + 1) (n + 1) = l(f (2 * m + 1) n)) /\
-          (!m n. f (4 * m + 3) (n + 1) = r(f (2 * m + 1) n))`
-    MP_TAC THENL
-     [MP_TAC(prove_recursive_functions_exist num_RECURSION
-       `(!m. f m 0 = (b:num->A) m) /\
-        (!m n. f m (SUC n) =
-                  if EVEN m then f (m DIV 2) n
-                  else if EVEN(m DIV 2)
-                       then l(f ((m + 1) DIV 2) n)
-                       else r(f (m DIV 2) n))`) THEN
-      MATCH_MP_TAC MONO_EXISTS THEN
-      X_GEN_TAC `f:num->num->A` THEN STRIP_TAC THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[ADD1]) THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[EVEN_MULT; ARITH_EVEN; ARITH_RULE `(2 * m) DIV 2 = m`] THEN
-      REWRITE_TAC[ARITH_RULE `(4 * m + 1) DIV 2 = 2 * m`;
-                  ARITH_RULE `(4 * m + 3) DIV 2 = 2 * m + 1`;
-                  ARITH_RULE `((4 * m + 1) + 1) DIV 2 = 2 * m + 1`;
-                  ARITH_RULE `((4 * m + 3) + 1) DIV 2 = 2 * m + 2`] THEN
-      REWRITE_TAC[EVEN_ADD; EVEN_MULT; EVEN; ARITH_EVEN; SND];
-      DISCH_THEN(X_CHOOSE_THEN `f:num->num->A`
-       (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)) THEN
-      DISCH_THEN(MP_TAC o MATCH_MP function_on_dyadic_rationals) THEN
-      MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN
-      DISCH_THEN(fun th -> RULE_ASSUM_TAC(REWRITE_RULE[GSYM th])) THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[REAL_ARITH `x / &2 pow 0 = x`]) THEN
-      ASM_REWRITE_TAC[]]) in
-  let recursion_on_dyadic_rationals_1 = prove
+          (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+          (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n)) [2]
+  proof
+    let f be num->num->A;
+    (!m n.
+    f m (SUC n) =
+    (if EVEN m
+     then f (m DIV 2) n
+     else if EVEN (m DIV 2)
+     then l (f ((m + 1) DIV 2) n)
+     else r (f (m DIV 2) n)))
+    ==> (!m. f m 0 = b m)
+    ==> (!m n. f (2 * m) (n + 1) = f m n) /\
+    (!m. f m 0 = b m) /\
+    (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+    (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n)) [3]
+    proof
+      assume !m n.
+                 f m (SUC n) =
+                 (if EVEN m
+                  then f (m DIV 2) n
+                  else if EVEN (m DIV 2)
+                       then l (f ((m + 1) DIV 2) n)
+                       else r (f (m DIV 2) n)) [4];
+      assume !m. f m 0 = b m [5];
+      (!m n.
+           f m (n + 1) =
+           (if EVEN m
+            then f (m DIV 2) n
+            else if EVEN (m DIV 2)
+                 then l (f ((m + 1) DIV 2) n)
+                 else r (f (m DIV 2) n)))
+      ==> (!m n. f (2 * m) (n + 1) = f m n) /\
+          (!m. f m 0 = b m) /\
+          (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+          (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n)) [6]
+      proof
+        assume !m n.
+                   f m (n + 1) =
+                   (if EVEN m
+                    then f (m DIV 2) n
+                    else if EVEN (m DIV 2)
+                         then l (f ((m + 1) DIV 2) n)
+                         else r (f (m DIV 2) n)) [7];
+        (!m n.
+             (if EVEN (4 * m + 1)
+              then f (2 * m) n
+              else if EVEN (2 * m)
+                   then l (f (2 * m + 1) n)
+                   else r (f (2 * m) n)) =
+             l (f (2 * m + 1) n)) /\
+        (!m n.
+             (if EVEN (4 * m + 3)
+              then f (2 * m + 1) n
+              else if EVEN (2 * m + 1)
+                   then l (f (2 * m + 2) n)
+                   else r (f (2 * m + 1) n)) =
+             r (f (2 * m + 1) n)) [8]
+          by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [EVEN_ADD; EVEN_MULT; EVEN; ARITH_EVEN; SND]),5,7;
+        (!m n.
+             (if EVEN (4 * m + 1)
+              then f ((4 * m + 1) DIV 2) n
+              else if EVEN ((4 * m + 1) DIV 2)
+                   then l (f (((4 * m + 1) + 1) DIV 2) n)
+                   else r (f ((4 * m + 1) DIV 2) n)) =
+             l (f (2 * m + 1) n)) /\
+        (!m n.
+             (if EVEN (4 * m + 3)
+              then f ((4 * m + 3) DIV 2) n
+              else if EVEN ((4 * m + 3) DIV 2)
+                   then l (f (((4 * m + 3) + 1) DIV 2) n)
+                   else r (f ((4 * m + 3) DIV 2) n)) =
+             r (f (2 * m + 1) n)) [9] by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [ARITH_RULE (parse_term "(4 * m + 1) DIV 2 = 2 * m");
+  ARITH_RULE (parse_term "(4 * m + 3) DIV 2 = 2 * m + 1");
+  ARITH_RULE (parse_term "((4 * m + 1) + 1) DIV 2 = 2 * m + 1");
+  ARITH_RULE (parse_term "((4 * m + 3) + 1) DIV 2 = 2 * m + 2")]),5,7,8;
+        (!m n.
+             (if EVEN (2 * m)
+              then f ((2 * m) DIV 2) n
+              else if EVEN ((2 * m) DIV 2)
+                   then l (f ((2 * m + 1) DIV 2) n)
+                   else r (f ((2 * m) DIV 2) n)) =
+             f m n) /\
+        (!m n.
+             (if EVEN (4 * m + 1)
+              then f ((4 * m + 1) DIV 2) n
+              else if EVEN ((4 * m + 1) DIV 2)
+                   then l (f (((4 * m + 1) + 1) DIV 2) n)
+                   else r (f ((4 * m + 1) DIV 2) n)) =
+             l (f (2 * m + 1) n)) /\
+        (!m n.
+             (if EVEN (4 * m + 3)
+              then f ((4 * m + 3) DIV 2) n
+              else if EVEN ((4 * m + 3) DIV 2)
+                   then l (f (((4 * m + 3) + 1) DIV 2) n)
+                   else r (f ((4 * m + 3) DIV 2) n)) =
+             r (f (2 * m + 1) n)) [10]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [EVEN_MULT; ARITH_EVEN; ARITH_RULE (parse_term "(2 * m) DIV 2 = m")]),5,7,9;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),5,7,10;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ADD1])),5,4,6;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  (?f.
+       (!m. f m 0 = b m) /\
+       (!m n.
+            f m (SUC n) =
+            (if EVEN m
+             then f (m DIV 2) n
+             else if EVEN (m DIV 2)
+                  then l (f ((m + 1) DIV 2) n)
+                  else r (f (m DIV 2) n))))
+  ==> (?f.
+           (!m n. f (2 * m) (n + 1) = f m n) /\
+           (!m. f m 0 = b m) /\
+           (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+           (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n))) [11]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_EXISTS),2;
+  ?f.
+      (!m n. f (2 * m) (n + 1) = f m n) /\
+      (!m. f m 0 = b m) /\
+      (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+      (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n)) [12]
+    by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
+  (prove_recursive_functions_exist num_RECURSION
+     (parse_term
+        "(!m. f m 0 = (b:num->A) m) /\\\n        (!m n. f m (SUC n) =\n                  if EVEN m then f (m DIV 2) n\n                  else if EVEN(m DIV 2)\n                       then l(f ((m + 1) DIV 2) n)\n                       else r(f (m DIV 2) n))"))),11;
+  !f.
+      (!m. f m 0 = b m) /\
+      (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+      (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n))
+      ==> (!m n. f (2 * m) (n + 1) = f m n)
+      ==> (?f.
+               (!m. f (real_of_num m) = b m) /\
+               (!m n.
+                    f
+                    (real_div (real_of_num (4 * m + 1))
+                    (real_pow (real_of_num 2) (n + 1))) =
+                    l
+                    (f
+                    (real_div (real_of_num (2 * m + 1))
+                    (real_pow (real_of_num 2) n)))) /\
+               (!m n.
+                    f
+                    (real_div (real_of_num (4 * m + 3))
+                    (real_pow (real_of_num 2) (n + 1))) =
+                    r
+                    (f
+                    (real_div (real_of_num (2 * m + 1))
+                    (real_pow (real_of_num 2) n))))) [13]
+  proof
+    let f be num->num->A;
+    assume (!m. f m 0 = b m) /\
+           (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+           (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n)) [14];
+    !g.
+    (!m n. g (real_div (real_of_num m) (real_pow (real_of_num 2) n)) = f m n)
+    ==> (!m. g (real_of_num m) = b m) /\
+    (!m n.
+       g
+       (real_div (real_of_num (4 * m + 1))
+       (real_pow (real_of_num 2) (n + 1))) =
+       l
+       (g
+       (real_div (real_of_num (2 * m + 1))
+       (real_pow (real_of_num 2) n)))) /\
+    (!m n.
+       g
+       (real_div (real_of_num (4 * m + 3))
+       (real_pow (real_of_num 2) (n + 1))) =
+       r
+       (g
+       (real_div (real_of_num (2 * m + 1))
+       (real_pow (real_of_num 2) n)))) [15]
+    proof
+      let g be real->A;
+      (!m.
+           g (real_div (real_of_num m) (real_pow (real_of_num 2) 0)) =
+           b m) /\
+      (!m n.
+           g
+           (real_div (real_of_num (4 * m + 1))
+           (real_pow (real_of_num 2) (n + 1))) =
+           l
+           (g
+           (real_div (real_of_num (2 * m + 1))
+           (real_pow (real_of_num 2) n)))) /\
+      (!m n.
+           g
+           (real_div (real_of_num (4 * m + 3))
+           (real_pow (real_of_num 2) (n + 1))) =
+           r
+           (g
+           (real_div (real_of_num (2 * m + 1))
+           (real_pow (real_of_num 2) n))))
+      ==> (!m. g (real_of_num m) = b m) /\
+          (!m n.
+               g
+               (real_div (real_of_num (4 * m + 1))
+               (real_pow (real_of_num 2) (n + 1))) =
+               l
+               (g
+               (real_div (real_of_num (2 * m + 1))
+               (real_pow (real_of_num 2) n)))) /\
+          (!m n.
+               g
+               (real_div (real_of_num (4 * m + 3))
+               (real_pow (real_of_num 2) (n + 1))) =
+               r
+               (g
+               (real_div (real_of_num (2 * m + 1))
+               (real_pow (real_of_num 2) n)))) [16]
+      proof
+        assume (!m.
+                    g
+                    (real_div (real_of_num m)
+                    (real_pow (real_of_num 2) 0)) =
+                    b m) /\
+               (!m n.
+                    g
+                    (real_div (real_of_num (4 * m + 1))
+                    (real_pow (real_of_num 2) (n + 1))) =
+                    l
+                    (g
+                    (real_div (real_of_num (2 * m + 1))
+                    (real_pow (real_of_num 2) n)))) /\
+               (!m n.
+                    g
+                    (real_div (real_of_num (4 * m + 3))
+                    (real_pow (real_of_num 2) (n + 1))) =
+                    r
+                    (g
+                    (real_div (real_of_num (2 * m + 1))
+                    (real_pow (real_of_num 2) n)))) [17];
+        (!m. g (real_of_num m) = b m) /\
+        (!m n.
+             g
+             (real_div (real_of_num (4 * m + 1))
+             (real_pow (real_of_num 2) (n + 1))) =
+             l
+             (g
+             (real_div (real_of_num (2 * m + 1))
+             (real_pow (real_of_num 2) n)))) /\
+        (!m n.
+             g
+             (real_div (real_of_num (4 * m + 3))
+             (real_pow (real_of_num 2) (n + 1))) =
+             r
+             (g
+             (real_div (real_of_num (2 * m + 1))
+             (real_pow (real_of_num 2) n))))
+        ==> (!m. g (real_of_num m) = b m) /\
+            (!m n.
+                 g
+                 (real_div (real_of_num (4 * m + 1))
+                 (real_pow (real_of_num 2) (n + 1))) =
+                 l
+                 (g
+                 (real_div (real_of_num (2 * m + 1))
+                 (real_pow (real_of_num 2) n)))) /\
+            (!m n.
+                 g
+                 (real_div (real_of_num (4 * m + 3))
+                 (real_pow (real_of_num 2) (n + 1))) =
+                 r
+                 (g
+                 (real_div (real_of_num (2 * m + 1))
+                 (real_pow (real_of_num 2) n)))) [18]
+        proof
+          assume (!m. g (real_of_num m) = b m) /\
+                 (!m n.
+                      g
+                      (real_div (real_of_num (4 * m + 1))
+                      (real_pow (real_of_num 2) (n + 1))) =
+                      l
+                      (g
+                      (real_div (real_of_num (2 * m + 1))
+                      (real_pow (real_of_num 2) n)))) /\
+                 (!m n.
+                      g
+                      (real_div (real_of_num (4 * m + 3))
+                      (real_pow (real_of_num 2) (n + 1))) =
+                      r
+                      (g
+                      (real_div (real_of_num (2 * m + 1))
+                      (real_pow (real_of_num 2) n)))) [19];
+        qed by ACCEPT_TAC,19;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_ARITH (parse_term "x / &2 pow 0 = x")])),17,18;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (fun th -> RULE_ASSUM_TAC (REWRITE_RULE [GSYM th]))),14,16;
+    (?g. !m n. g (real_div (real_of_num m) (real_pow (real_of_num 2) n)) = f m n)
+    ==> (?f.
+    (!m. f (real_of_num m) = b m) /\
+    (!m n.
+        f
+        (real_div (real_of_num (4 * m + 1))
+        (real_pow (real_of_num 2) (n + 1))) =
+        l
+        (f
+        (real_div (real_of_num (2 * m + 1))
+        (real_pow (real_of_num 2) n)))) /\
+    (!m n.
+        f
+        (real_div (real_of_num (4 * m + 3))
+        (real_pow (real_of_num 2) (n + 1))) =
+        r
+        (f
+        (real_div (real_of_num (2 * m + 1))
+        (real_pow (real_of_num 2) n))))) [20]
+      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),14,15;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "let function_on_dyadic_rationals =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:4602:37:__miz3_local_218835:0\" in\nDISCH_THEN ((o) MP_TAC (MATCH_MP function_on_dyadic_rationals))"),14,20;
+  (?f.
+       (!m n. f (2 * m) (n + 1) = f m n) /\
+       (!m. f m 0 = b m) /\
+       (!m n. f (4 * m + 1) (n + 1) = l (f (2 * m + 1) n)) /\
+       (!m n. f (4 * m + 3) (n + 1) = r (f (2 * m + 1) n)))
+  ==> (?f.
+           (!m. f (real_of_num m) = b m) /\
+           (!m n.
+                f
+                (real_div (real_of_num (4 * m + 1))
+                (real_pow (real_of_num 2) (n + 1))) =
+                l
+                (f
+                (real_div (real_of_num (2 * m + 1))
+                (real_pow (real_of_num 2) n)))) /\
+           (!m n.
+                f
+                (real_div (real_of_num (4 * m + 3))
+                (real_pow (real_of_num 2) (n + 1))) =
+                r
+                (f
+                (real_div (real_of_num (2 * m + 1))
+                (real_pow (real_of_num 2) n))))) [21] by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "f:num->num->A")
+     (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC))),13;
+qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN
+  (parse_term
+     "?f:num->num->A.\n          (!m n. f (2 * m) (n + 1) = f m n) /\\\n          (!m. f m 0 = b m) /\\\n          (!m n. f (4 * m + 1) (n + 1) = l(f (2 * m + 1) n)) /\\\n          (!m n. f (4 * m + 3) (n + 1) = r(f (2 * m + 1) n))")
+  MP_TAC),12,21;
+|miz})) in
+  let recursion_on_dyadic_rationals_1 = Miz3_inline.prove
    (`!b:A l r.
           ?f. (!m. f(&m / &2) = b) /\
               (!m n. 0 < n ==> f(&(4 * m + 1) / &2 pow (n + 1)) =
                                l(f(&(2 * m + 1) / &2 pow n))) /\
               (!m n. 0 < n ==> f(&(4 * m + 3) / &2 pow (n + 1)) =
                                r(f(&(2 * m + 1) / &2 pow n)))`,
-    REPEAT GEN_TAC THEN
-    MP_TAC(ISPECL [`(\n. b):num->A`; `l:A->A`; `r:A->A`]
-          recursion_on_dyadic_rationals) THEN
-    REWRITE_TAC[] THEN
-    DISCH_THEN(X_CHOOSE_THEN `f:real->A` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `\x. (f:real->A)(&2 * x)` THEN
-    ASM_REWRITE_TAC[REAL_ARITH `&2 * x / &2 = x`] THEN
-    CONJ_TAC THEN GEN_TAC THEN INDUCT_TAC THEN REWRITE_TAC[LT_REFL] THEN
-    ASM_SIMP_TAC[ADD_CLAUSES; real_pow; REAL_POW_EQ_0; REAL_OF_NUM_EQ;
-      ARITH_EQ; REAL_FIELD `~(y = &0) ==> &2 * x / (&2 * y) = x / y`]) in
-  let exists_function_unpair = prove
+    ("@binding:Multivariate/paths.ml:4662:40:__miz3_local_221874:0", {miz|!(b:A) l r. (exists f.
+    (forall m. f (&m / &2) = b) /\
+    (forall m n.
+         0 < n
+         ==> f (&(4 * m + 1) / &2 pow (n + 1)) =
+             l (f (&(2 * m + 1) / &2 pow n))) /\
+    (forall m n.
+         0 < n
+         ==> f (&(4 * m + 3) / &2 pow (n + 1)) =
+             r (f (&(2 * m + 1) / &2 pow n))))
+proof
+  let b be A;
+  let l r be A->A;
+  now [sufficient3]
+    let f be real->A;
+    assume forall m. f (&m) = b [hyp];
+    assume forall m n.
+        f (&(4 * m + 1) / &2 pow (n + 1)) = l (f (&(2 * m + 1) / &2 pow n)) [hyp2];
+    assume forall m n.
+        f (&(4 * m + 3) / &2 pow (n + 1)) = r (f (&(2 * m + 1) / &2 pow n)) [hyp3];
+    thus exists f.
+        (forall m. f (&m / &2) = b) /\
+        (forall m n.
+             0 < n
+             ==> f (&(4 * m + 1) / &2 pow (n + 1)) =
+                 l (f (&(2 * m + 1) / &2 pow n))) /\
+        (forall m n.
+             0 < n
+             ==> f (&(4 * m + 3) / &2 pow (n + 1)) =
+                 r (f (&(2 * m + 1) / &2 pow n)))
+    proof
+      take \x. f (&2 * x);
+      (forall m n.
+           0 < n
+           ==> f (&2 * &(4 * m + 1) / &2 pow (n + 1)) =
+               l (f (&2 * &(2 * m + 1) / &2 pow n))) /\
+      (forall m n.
+           0 < n
+           ==> f (&2 * &(4 * m + 3) / &2 pow (n + 1)) =
+               r (f (&2 * &(2 * m + 1) / &2 pow n))) [sufficient4]
+      proof
+        thus forall m n.
+            0 < n
+            ==> f (&2 * &(4 * m + 1) / &2 pow (n + 1)) =
+                l (f (&2 * &(2 * m + 1) / &2 pow n))
+        proof
+          let m be num;
+          0 < 0
+          ==> f (&2 * &(4 * m + 1) / &2 pow (0 + 1)) =
+              l (f (&2 * &(2 * m + 1) / &2 pow 0)) [base2] by REWRITE_TAC [LT_REFL];
+          now [step2]
+            let n be num;
+            thus 0 < SUC n
+            ==> f (&2 * &(4 * m + 1) / &2 pow (SUC n + 1)) =
+                l (f (&2 * &(2 * m + 1) / &2 pow SUC n)) by ASM_SIMP_TAC
+              [ADD_CLAUSES;
+              real_pow;
+              REAL_POW_EQ_0;
+              REAL_OF_NUM_EQ;
+              ARITH_EQ;
+              REAL_FIELD `~(y = &0) ==> &2 * x / (&2 * y) = x / y`], hyp2;
+          end;
+        qed by INDUCT_TAC, base2, step2;
+        thus forall m n.
+            0 < n
+            ==> f (&2 * &(4 * m + 3) / &2 pow (n + 1)) =
+                r (f (&2 * &(2 * m + 1) / &2 pow n))
+        proof
+          let m be num;
+          0 < 0
+          ==> f (&2 * &(4 * m + 3) / &2 pow (0 + 1)) =
+              r (f (&2 * &(2 * m + 1) / &2 pow 0)) [base] by REWRITE_TAC [LT_REFL];
+          now [step]
+            let n be num;
+            thus 0 < SUC n
+            ==> f (&2 * &(4 * m + 3) / &2 pow (SUC n + 1)) =
+                r (f (&2 * &(2 * m + 1) / &2 pow SUC n)) by ASM_SIMP_TAC
+              [ADD_CLAUSES;
+              real_pow;
+              REAL_POW_EQ_0;
+              REAL_OF_NUM_EQ;
+              ARITH_EQ;
+              REAL_FIELD `~(y = &0) ==> &2 * x / (&2 * y) = x / y`], hyp3;
+          end;
+        qed by INDUCT_TAC, base, step;
+      end;
+    qed by ASM_REWRITE_TAC [REAL_ARITH `&2 * x / &2 = x`], hyp, hyp2, hyp3, sufficient4;
+  end;
+  (exists f.
+       (forall m. f (&m) = b) /\
+       (forall m n.
+            f (&(4 * m + 1) / &2 pow (n + 1)) =
+            l (f (&(2 * m + 1) / &2 pow n))) /\
+       (forall m n.
+            f (&(4 * m + 3) / &2 pow (n + 1)) =
+            r (f (&(2 * m + 1) / &2 pow n))))
+  ==> (exists f.
+           (forall m. f (&m / &2) = b) /\
+           (forall m n.
+                0 < n
+                ==> f (&(4 * m + 1) / &2 pow (n + 1)) =
+                    l (f (&(2 * m + 1) / &2 pow n))) /\
+           (forall m n.
+                0 < n
+                ==> f (&(4 * m + 3) / &2 pow (n + 1)) =
+                    r (f (&(2 * m + 1) / &2 pow n)))) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `f:real->A` STRIP_ASSUME_TAC), sufficient3;
+  (exists f.
+       (forall m. f (&m) = (\n. b) m) /\
+       (forall m n.
+            f (&(4 * m + 1) / &2 pow (n + 1)) =
+            l (f (&(2 * m + 1) / &2 pow n))) /\
+       (forall m n.
+            f (&(4 * m + 3) / &2 pow (n + 1)) =
+            r (f (&(2 * m + 1) / &2 pow n))))
+  ==> (exists f.
+           (forall m. f (&m / &2) = b) /\
+           (forall m n.
+                0 < n
+                ==> f (&(4 * m + 1) / &2 pow (n + 1)) =
+                    l (f (&(2 * m + 1) / &2 pow n))) /\
+           (forall m n.
+                0 < n
+                ==> f (&(4 * m + 3) / &2 pow (n + 1)) =
+                    r (f (&(2 * m + 1) / &2 pow n)))) [sufficient] by REWRITE_TAC [], sufficient2;
+qed by exec_tactic "let recursion_on_dyadic_rationals =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:4624:38:__miz3_local_220006:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"(\\\\n. b):num->A\"; parse_term \"l:A->A\"; parse_term \"r:A->A\"]\n     recursion_on_dyadic_rationals)", sufficient;
+|miz})) in
+  let exists_function_unpair = Miz3_inline.prove
    (`(?f:A->B#C. P f) <=> (?f1 f2. P(\x. (f1 x,f2 x)))`,
-    EQ_TAC THENL [ALL_TAC; MESON_TAC[]] THEN STRIP_TAC THEN
-    EXISTS_TAC `\x. FST((f:A->B#C) x)` THEN
-    EXISTS_TAC `\x. SND((f:A->B#C) x)` THEN
-    ASM_REWRITE_TAC[PAIR; ETA_AX]) in
-  let dyadics_in_open_unit_interval = prove
+    ("@binding:Multivariate/paths.ml:4679:31:__miz3_local_222758:0", {miz|parameter P be (A->B#C)->bool;
+(exists f. P f) <=> (exists f1 f2. P (\x. f1 x,f2 x))
+proof
+  (exists f. P f) ==> (exists f1 f2. P (\x. f1 x,f2 x)) [forward]
+  proof
+    assume exists f. P f [given];
+    consider f such that P f [given_fact] by MESON_TAC, given;
+    take \x. FST (f x);
+    take \x. SND (f x);
+  qed by ASM_REWRITE_TAC [PAIR; ETA_AX], given_fact;
+  (exists f1 f2. P (\x. f1 x,f2 x)) ==> (exists f. P f) [backward] by MESON_TAC [];
+qed by EQ_TAC, forward, backward;
+|miz})) in
+  let dyadics_in_open_unit_interval = Miz3_inline.prove
    (`interval(vec 0,vec 1) INTER
       {lift(&m / &2 pow n) | m IN (:num) /\ n IN (:num)} =
       {lift(&m / &2 pow n) | 0 < m /\ m < 2 EXP n}`,
-    MATCH_MP_TAC(SET_RULE
+    ("@binding:Multivariate/paths.ml:4685:38:__miz3_local_223045:0", {miz|interval (vec 0,vec 1) INTER
+{lift (&m / &2 pow n) | m IN (:num) /\ n IN (:num)} =
+{lift (&m / &2 pow n) | 0 < m /\ m < 2 EXP n}
+proof
+  forall m n.
+      &0 < &m / &2 pow n /\ &m / &2 pow n < &1 <=> 0 < m /\ m < 2 EXP n [sufficient2] by SIMP_TAC [REAL_LT_RDIV_EQ; REAL_LT_LDIV_EQ; REAL_LT_POW2; REAL_MUL_LZERO; REAL_MUL_LID; REAL_OF_NUM_POW; REAL_OF_NUM_LT];
+  forall m n.
+      lift (&m / &2 pow n) IN interval (vec 0,vec 1) <=>
+      0 < m /\ m < 2 EXP n [sufficient] by REWRITE_TAC [IN_INTERVAL_1; LIFT_DROP; DROP_VEC], sufficient2;
+qed by MATCH_MP_TAC
+  (SET_RULE
      `(!m n. (f m n) IN s <=> P m n)
       ==> s INTER {f m n | m IN UNIV /\ n IN UNIV} =
-          {f m n | P m n}`) THEN
-    REWRITE_TAC[IN_INTERVAL_1; LIFT_DROP; DROP_VEC] THEN
-    SIMP_TAC[REAL_LT_RDIV_EQ; REAL_LT_LDIV_EQ; REAL_LT_POW2] THEN
-    SIMP_TAC[REAL_MUL_LZERO; REAL_MUL_LID; REAL_OF_NUM_POW; REAL_OF_NUM_LT]) in
+          {f m n | P m n}`), sufficient;
+|miz})) in
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN
    `!a b m. m IN interval[a,b] /\ interval[a,b] SUBSET interval[vec 0,vec 1]
@@ -109238,7 +109957,7 @@ let COMPONENT_INTERMEDIATE_CLOPEN = prove
         ==> ?c. closed_in (subtopology euclidean s) c /\
                 open_in (subtopology euclidean s) c /\
                 t SUBSET c /\ c SUBSET u`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!s t u:real^1->bool.
           bounded s /\ t IN components s /\
           open_in (subtopology euclidean s) u /\
@@ -109246,147 +109965,940 @@ let COMPONENT_INTERMEDIATE_CLOPEN = prove
           ==> ?c. closed_in (subtopology euclidean s) c /\
                   open_in (subtopology euclidean s) c /\
                   t SUBSET c /\ c SUBSET u`,
-    REPEAT STRIP_TAC THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP IN_COMPONENTS_NONEMPTY) THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP CLOSED_IN_COMPONENT) THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP IN_COMPONENTS_CONNECTED) THEN
-    REWRITE_TAC[GSYM IS_INTERVAL_CONNECTED_1] THEN DISCH_TAC THEN
-    SUBGOAL_THEN `?a b:real^1. s INTER interval[a,b] = t`
-    STRIP_ASSUME_TAC THENL
-     [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [CLOSED_IN_CLOSED]) THEN
-      DISCH_THEN(X_CHOOSE_THEN `d:real^1->bool` (STRIP_ASSUME_TAC o GSYM)) THEN
-      MP_TAC(ISPECL [`d:real^1->bool`; `t:real^1->bool`]
-       EXISTS_COMPONENT_SUPERSET) THEN
-      ASM_REWRITE_TAC[GSYM IS_INTERVAL_CONNECTED_1] THEN
-      ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      DISCH_THEN(X_CHOOSE_THEN `c:real^1->bool` STRIP_ASSUME_TAC) THEN
-      FIRST_ASSUM(X_CHOOSE_TAC `b:real^1` o MATCH_MP
-       BOUNDED_SUBSET_CLOSED_INTERVAL_SYMMETRIC) THEN
-      MP_TAC(ISPEC `c INTER interval[--b:real^1,b]`
-        CONNECTED_COMPACT_INTERVAL_1) THEN
-      MATCH_MP_TAC(TAUT `p /\ (q ==> r) ==> (p <=> q) ==> r`) THEN
-      CONJ_TAC THENL
-       [CONJ_TAC THENL
-         [REWRITE_TAC[GSYM IS_INTERVAL_CONNECTED_1] THEN
-          MATCH_MP_TAC IS_INTERVAL_INTER THEN
-          REWRITE_TAC[IS_INTERVAL_INTERVAL] THEN
-          ASM_MESON_TAC[IS_INTERVAL_CONNECTED_1; IN_COMPONENTS_CONNECTED];
-          MATCH_MP_TAC CLOSED_INTER_COMPACT THEN
-          ASM_MESON_TAC[CLOSED_COMPONENTS; COMPACT_INTERVAL]];
-        REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN
-        FIRST_ASSUM(MP_TAC o MATCH_MP IN_COMPONENTS_SUBSET) THEN ASM SET_TAC[]];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `drop a <= drop b` ASSUME_TAC THENL
-     [REWRITE_TAC[GSYM INTERVAL_NE_EMPTY_1] THEN ASM SET_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `?a'. drop a' <= drop a /\ ~(a' IN s) /\
-           s INTER interval[a',b] SUBSET u`
-    STRIP_ASSUME_TAC THENL
-     [ASM_CASES_TAC `(a:real^1) IN s` THENL
-       [ALL_TAC; ASM_MESON_TAC[REAL_LE_REFL]] THEN
-      FIRST_ASSUM(STRIP_ASSUME_TAC o
-        GEN_REWRITE_RULE I [OPEN_IN_CONTAINS_CBALL]) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `a:real^1`) THEN ANTS_TAC THENL
-       [FIRST_X_ASSUM(MATCH_MP_TAC o GEN_REWRITE_RULE I [SUBSET]) THEN
-        EXPAND_TAC "t" THEN REWRITE_TAC[IN_INTER] THEN
-        ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN ASM SET_TAC[];
-        REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-        X_GEN_TAC `r:real` THEN STRIP_TAC] THEN
-      SUBGOAL_THEN `~(interval[a - lift r,a] SUBSET s)` MP_TAC THENL
-       [DISCH_TAC THEN
-        MP_TAC(ISPECL [`s:real^1->bool`; `t UNION interval [a - lift r,a]`;
-                       `t:real^1->bool`] COMPONENTS_MAXIMAL) THEN
-        ASM_REWRITE_TAC[NOT_IMP] THEN REPEAT CONJ_TAC THENL
-         [MATCH_MP_TAC CONNECTED_UNION THEN
-          ASM_REWRITE_TAC[GSYM IS_INTERVAL_CONNECTED_1; IS_INTERVAL_INTERVAL;
-                          GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN
-          EXISTS_TAC `a:real^1` THEN EXPAND_TAC "t" THEN
-          REWRITE_TAC[IN_INTER; ENDS_IN_INTERVAL] THEN
-          ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-          REWRITE_TAC[INTERVAL_NE_EMPTY_1; DROP_SUB; LIFT_DROP] THEN
-          ASM_REAL_ARITH_TAC;
-          ASM_MESON_TAC[CLOSED_IN_IMP_SUBSET; UNION_SUBSET];
-          ASM SET_TAC[];
-          EXPAND_TAC "t" THEN REWRITE_TAC[UNION_SUBSET; SUBSET_INTER] THEN
-          DISCH_THEN(MP_TAC o last o CONJUNCTS) THEN
-          REWRITE_TAC[SUBSET_INTERVAL_1; DROP_SUB; LIFT_DROP] THEN
-          ASM_REAL_ARITH_TAC];
-        REWRITE_TAC[SUBSET; NOT_FORALL_THM] THEN MATCH_MP_TAC MONO_EXISTS THEN
-        X_GEN_TAC `a':real^1` THEN
-        REWRITE_TAC[NOT_IMP; IN_INTERVAL_1; DROP_SUB; LIFT_DROP] THEN
-        STRIP_TAC THEN ASM_REWRITE_TAC[GSYM SUBSET] THEN
-        MP_TAC(ISPECL [`a':real^1`; `b:real^1`; `a:real^1`]
-          UNION_INTERVAL_1) THEN
-        ASM_REWRITE_TAC[IN_INTERVAL_1; GSYM INTERVAL_NE_EMPTY_1] THEN
-        DISCH_THEN(SUBST1_TAC o SYM) THEN
-        ASM_REWRITE_TAC[UNION_OVER_INTER; UNION_SUBSET] THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-          `b INTER s SUBSET u ==> i SUBSET b ==> s INTER i SUBSET u`)) THEN
-        REWRITE_TAC[CBALL_INTERVAL; SUBSET_INTERVAL_1] THEN
-        REWRITE_TAC[DROP_ADD; DROP_SUB; LIFT_DROP] THEN
-        ASM_REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `?b'. drop b <= drop b' /\ ~(b' IN s) /\
-           s INTER interval[a',b'] SUBSET u`
-    STRIP_ASSUME_TAC THENL
-     [ASM_CASES_TAC `(b:real^1) IN s` THENL
-       [ALL_TAC; ASM_MESON_TAC[REAL_LE_REFL]] THEN
-      FIRST_ASSUM(STRIP_ASSUME_TAC o
-        GEN_REWRITE_RULE I [OPEN_IN_CONTAINS_CBALL]) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `b:real^1`) THEN ANTS_TAC THENL
-       [FIRST_X_ASSUM(MATCH_MP_TAC o GEN_REWRITE_RULE I [SUBSET]) THEN
-        EXPAND_TAC "t" THEN REWRITE_TAC[IN_INTER] THEN
-        ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN
-        REWRITE_TAC[INTERVAL_NE_EMPTY_1] THEN ASM_REAL_ARITH_TAC;
-        REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-        X_GEN_TAC `r:real` THEN STRIP_TAC] THEN
-      SUBGOAL_THEN `~(interval[b,b + lift r] SUBSET s)` MP_TAC THENL
-       [DISCH_TAC THEN
-        MP_TAC(ISPECL [`s:real^1->bool`; `t UNION interval [b,b + lift r]`;
-                       `t:real^1->bool`] COMPONENTS_MAXIMAL) THEN
-        ASM_REWRITE_TAC[NOT_IMP] THEN REPEAT CONJ_TAC THENL
-         [MATCH_MP_TAC CONNECTED_UNION THEN
-          ASM_REWRITE_TAC[GSYM IS_INTERVAL_CONNECTED_1; IS_INTERVAL_INTERVAL;
-                          GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN
-          EXISTS_TAC `b:real^1` THEN EXPAND_TAC "t" THEN
-          REWRITE_TAC[IN_INTER; ENDS_IN_INTERVAL] THEN
-          ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-          REWRITE_TAC[INTERVAL_NE_EMPTY_1; DROP_ADD; LIFT_DROP] THEN
-          ASM_REAL_ARITH_TAC;
-          ASM_MESON_TAC[CLOSED_IN_IMP_SUBSET; UNION_SUBSET];
-          ASM SET_TAC[];
-          EXPAND_TAC "t" THEN REWRITE_TAC[UNION_SUBSET; SUBSET_INTER] THEN
-          DISCH_THEN(MP_TAC o last o CONJUNCTS) THEN
-          REWRITE_TAC[SUBSET_INTERVAL_1; DROP_ADD; LIFT_DROP] THEN
-          ASM_REAL_ARITH_TAC];
-        REWRITE_TAC[SUBSET; NOT_FORALL_THM] THEN MATCH_MP_TAC MONO_EXISTS THEN
-        X_GEN_TAC `b':real^1` THEN
-        REWRITE_TAC[NOT_IMP; IN_INTERVAL_1; DROP_ADD; LIFT_DROP] THEN
-        STRIP_TAC THEN ASM_REWRITE_TAC[GSYM SUBSET] THEN
-        MP_TAC(ISPECL [`a':real^1`; `b':real^1`; `b:real^1`]
-          UNION_INTERVAL_1) THEN
-        ASM_REWRITE_TAC[IN_INTERVAL_1] THEN
-        ANTS_TAC THENL [ASM_REAL_ARITH_TAC; DISCH_THEN(SUBST1_TAC o SYM)] THEN
-        ASM_REWRITE_TAC[UNION_OVER_INTER; UNION_SUBSET] THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-          `b INTER s SUBSET u ==> i SUBSET b ==> s INTER i SUBSET u`)) THEN
-        REWRITE_TAC[CBALL_INTERVAL; SUBSET_INTERVAL_1] THEN
-        REWRITE_TAC[DROP_ADD; DROP_SUB; LIFT_DROP] THEN
-        ASM_REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    EXISTS_TAC `s INTER interval[a':real^1,b']` THEN
-    ASM_SIMP_TAC[CLOSED_IN_CLOSED_INTER; CLOSED_INTERVAL] THEN CONJ_TAC THENL
-     [REWRITE_TAC[OPEN_IN_OPEN] THEN EXISTS_TAC `interval(a':real^1,b')` THEN
-      REWRITE_TAC[OPEN_INTERVAL] THEN
-      MP_TAC(ISPECL [`a':real^1`; `b':real^1`] CLOSED_OPEN_INTERVAL_1) THEN
-      ANTS_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-      SUBGOAL_THEN `~(interval[a:real^1,b] = {})` MP_TAC THENL
-       [ASM SET_TAC[];
-        REWRITE_TAC[INTERVAL_EQ_EMPTY_1] THEN ASM_REAL_ARITH_TAC];
-      EXPAND_TAC "t" THEN
-      MATCH_MP_TAC(SET_RULE `s SUBSET t ==> a INTER s SUBSET a INTER t`) THEN
-      REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC]) in
+    ("@binding:Multivariate/paths.ml:10316:14:__miz3_local_504168:0", {miz|!s t u.
+    bounded s /\
+    t IN components s /\
+    open_in (subtopology (euclidean :(real^1)topology) s) u /\
+    t SUBSET u
+    ==> (?c.
+             closed_in (subtopology (euclidean :(real^1)topology) s) c /\
+             open_in (subtopology (euclidean :(real^1)topology) s) c /\
+             t SUBSET c /\
+             c SUBSET u) [1]
+proof
+  !s t u.
+      t SUBSET u
+      ==> open_in (subtopology (euclidean :(real^1)topology) s) u
+      ==> t IN components s
+      ==> bounded s
+      ==> (?c.
+               closed_in (subtopology (euclidean :(real^1)topology) s)
+               c /\
+               open_in (subtopology (euclidean :(real^1)topology) s) c /\
+               t SUBSET c /\
+               c SUBSET u) [2]
+  proof
+    let s t u be real^1->bool;
+    assume t SUBSET u [3];
+    assume open_in (subtopology euclidean s) u [4];
+    assume t IN components s [5];
+    assume bounded s [6];
+    ~(t = {})
+    ==> (?c.
+    closed_in (subtopology euclidean s) c /\
+    open_in (subtopology euclidean s) c /\
+    t SUBSET c /\
+    c SUBSET u) [7]
+    proof
+      assume ~(t = {}) [8];
+      closed_in (subtopology euclidean s) t
+      ==> (?c.
+               closed_in (subtopology euclidean s) c /\
+               open_in (subtopology euclidean s) c /\
+               t SUBSET c /\
+               c SUBSET u) [9]
+      proof
+        assume closed_in (subtopology euclidean s) t [10];
+        is_interval t
+        ==> (?c.
+                 closed_in (subtopology euclidean s) c /\
+                 open_in (subtopology euclidean s) c /\
+                 t SUBSET c /\
+                 c SUBSET u) [11]
+        proof
+          assume is_interval t [12];
+          !d.
+              s INTER d = t
+              ==> closed d
+              ==> (?a b. s INTER closed_interval [a,b] = t) [13]
+          proof
+            let d be real^1->bool;
+            assume s INTER d = t [14];
+            assume closed d [15];
+            t SUBSET d /\ ~(d = {}) [16]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,3,8,12,15,14;
+            !c.
+                t SUBSET c
+                ==> c IN components d
+                ==> (?a b. s INTER closed_interval [a,b] = t) [17]
+            proof
+              let c be real^1->bool;
+              assume t SUBSET c [18];
+              assume c IN components d [19];
+              !b.
+                  s SUBSET closed_interval [vector_neg b,b]
+                  ==> (?a b. s INTER closed_interval [a,b] = t) [20]
+              proof
+                let b be real^1;
+                assume (s SUBSET closed_interval [vector_neg b,b]) [21];
+                is_interval c [22]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IS_INTERVAL_CONNECTED_1; IN_COMPONENTS_CONNECTED]),6,5,4,3,8,12,15,14,19,18,21;
+                is_interval c /\
+                is_interval (closed_interval [vector_neg b,b]) [23]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IS_INTERVAL_INTERVAL]),6,5,4,3,8,12,15,14,19,18,21,22;
+                is_interval (c INTER closed_interval [vector_neg b,b]) [24]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IS_INTERVAL_INTER),6,5,4,3,8,12,15,14,19,18,21,23;
+                connected (c INTER closed_interval [vector_neg b,b]) [25]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM IS_INTERVAL_CONNECTED_1]),6,5,4,3,8,12,15,14,19,18,21,24;
+                closed c /\ compact (closed_interval [vector_neg b,b]) [26]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_COMPONENTS; COMPACT_INTERVAL]),6,5,4,3,8,12,15,14,19,18,21;
+                compact (c INTER closed_interval [vector_neg b,b]) [27]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_INTER_COMPACT),6,5,4,3,8,12,15,14,19,18,21,26;
+                connected (c INTER closed_interval [vector_neg b,b]) /\
+                compact (c INTER closed_interval [vector_neg b,b]) [28]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,8,12,15,14,19,18,21,25,27;
+                !a b'.
+                    c INTER closed_interval [vector_neg b,b] =
+                    closed_interval [a,b']
+                    ==> s INTER closed_interval [a,b'] = t [29]
+                proof
+                  let a b' be real^1;
+                  c SUBSET d
+                  ==> c INTER closed_interval [vector_neg b,b] =
+                      closed_interval [a,b']
+                  ==> s INTER closed_interval [a,b'] = t [30]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,3,8,12,15,14,19,18,21;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP IN_COMPONENTS_SUBSET))),6,5,4,3,8,12,15,14,19,18,21,30;
+                (?a b'.
+                     c INTER closed_interval [vector_neg b,b] =
+                     closed_interval [a,b'])
+                ==> (?a b. s INTER closed_interval [a,b] = t) [31]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (then_ (MATCH_MP_TAC MONO_EXISTS) GEN_TAC)),6,5,4,3,8,12,15,14,19,18,21,29;
+                (connected (c INTER closed_interval [vector_neg b,b]) /\
+                 compact (c INTER closed_interval [vector_neg b,b])) /\
+                ((?a b'.
+                      c INTER closed_interval [vector_neg b,b] =
+                      closed_interval [a,b'])
+                 ==> (?a b. s INTER closed_interval [a,b] = t)) [32]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,8,12,15,14,19,18,21,28,31;
+                (connected (c INTER closed_interval [vector_neg b,b]) /\
+                 compact (c INTER closed_interval [vector_neg b,b])) =
+                (?a b'.
+                     c INTER closed_interval [vector_neg b,b] =
+                     closed_interval [a,b'])
+                ==> (?a b. s INTER closed_interval [a,b] = t) [33]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "p /\\ (q ==> r) ==> (p <=> q) ==> r"))),6,5,4,3,8,12,15,14,19,18,21,32;
+              qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPEC (parse_term "c INTER interval[--b:real^1,b]")
+     CONNECTED_COMPACT_INTERVAL_1)),6,5,4,3,8,12,15,14,19,18,21,33;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) (X_CHOOSE_TAC (parse_term "b:real^1"))
+     (MATCH_MP BOUNDED_SUBSET_CLOSED_INTERVAL_SYMMETRIC))),6,5,4,3,8,12,15,14,19,18,20;
+            (?c. c IN components d /\ t SUBSET c)
+            ==> (?a b. s INTER closed_interval [a,b] = t) [34]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "c:real^1->bool") STRIP_ASSUME_TAC)),6,5,4,3,8,12,15,14,17;
+            (t SUBSET d /\ ~(d = {})
+             ==> (?c. c IN components d /\ t SUBSET c))
+            ==> (?a b. s INTER closed_interval [a,b] = t) [35]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,3,8,12,15,14,16,34;
+            (t SUBSET d /\ ~(d = {}) /\ connected t
+             ==> (?c. c IN components d /\ t SUBSET c))
+            ==> (?a b. s INTER closed_interval [a,b] = t) [36]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM IS_INTERVAL_CONNECTED_1]),6,5,4,3,8,12,15,14,35;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "d:real^1->bool"; parse_term "t:real^1->bool"]
+     EXISTS_COMPONENT_SUPERSET)),6,5,4,3,8,12,15,14,36;
+          (?t'. closed t' /\ t = s INTER t')
+          ==> (?a b. s INTER closed_interval [a,b] = t) [37]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "d:real^1->bool") ((o) STRIP_ASSUME_TAC GSYM))),6,5,4,3,8,12,13;
+          ?a b. s INTER closed_interval [a,b] = t [38]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [CLOSED_IN_CLOSED]))),6,5,4,3,8,10,12,37;
+          !a b.
+              s INTER closed_interval [a,b] = t
+              ==> (?c.
+                       closed_in (subtopology euclidean s) c /\
+                       open_in (subtopology euclidean s) c /\
+                       t SUBSET c /\
+                       c SUBSET u) [39]
+          proof
+            let a b be real^1;
+            assume s INTER closed_interval [a,b] = t [40];
+            ~(closed_interval [a,b] = {}) [41]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,3,8,10,12,40;
+            real_le (drop a) (drop b) [42]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM INTERVAL_NE_EMPTY_1]),6,5,4,3,8,10,12,40,41;
+            real_le (drop a) (drop b)
+            ==> (?c.
+                     closed_in (subtopology euclidean s) c /\
+                     open_in (subtopology euclidean s) c /\
+                     t SUBSET c /\
+                     c SUBSET u) [43]
+            proof
+              assume real_le (drop a) (drop b) [44];
+              a IN s
+              ==> (?a'.
+                       real_le (drop a') (drop a) /\
+                       ~(a' IN s) /\
+                       s INTER closed_interval [a',b] SUBSET u) [45]
+              proof
+                assume a IN s [46];
+                (!x.
+                     x IN u
+                     ==> (?e.
+                              real_lt (real_of_num 0) e /\
+                              cball (x,e) INTER s SUBSET u))
+                ==> u SUBSET s
+                ==> (?a'.
+                         real_le (drop a') (drop a) /\
+                         ~(a' IN s) /\
+                         s INTER closed_interval [a',b] SUBSET u) [47]
+                proof
+                  assume !x.
+                             x IN u
+                             ==> (?e.
+                                      real_lt (real_of_num 0) e /\
+                                      cball (x,e) INTER s SUBSET u) [48];
+                  assume u SUBSET s [49];
+                  (a IN s /\ a IN closed_interval [a,b]) [50]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ENDS_IN_INTERVAL]),6,5,4,8,10,12,40,44,46,49,41;
+                  (a IN s INTER closed_interval [a,b]) [51]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER]),6,5,4,8,10,12,40,44,46,49,50;
+                  a IN t [52]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,12,40,44,46,49,51;
+                  a IN u [53]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MATCH_MP_TAC (GEN_REWRITE_RULE I [SUBSET]))),6,5,4,3,8,10,12,40,44,46,49,52;
+                  !r.
+                      real_lt (real_of_num 0) r /\
+                      cball (a,r) INTER s SUBSET u
+                      ==> (?a'.
+                               real_le (drop a') (drop a) /\
+                               ~(a' IN s) /\
+                               s INTER closed_interval [a',b] SUBSET u) [54]
+                  proof
+                    let r be real;
+                    cball (a,r) INTER s SUBSET u
+                    ==> real_lt (real_of_num 0) r
+                    ==> (?a'.
+                             real_le (drop a') (drop a) /\
+                             ~(a' IN s) /\
+                             s INTER closed_interval [a',b] SUBSET u) [55]
+                    proof
+                      assume cball (a,r) INTER s SUBSET u [56];
+                      assume real_lt (real_of_num 0) r [57];
+                      closed_interval [vector_sub a (lift r),a] SUBSET
+                      s
+                      ==> F [58]
+                      proof
+                        assume closed_interval
+                               [vector_sub a (lift r),a] SUBSET
+                               s [59];
+                        real_le (real_sub (drop a) r) (drop a) [60]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,46,49,57,56,59;
+                        ~(closed_interval [vector_sub a (lift r),a] =
+                          {}) [61]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTERVAL_NE_EMPTY_1; DROP_SUB; LIFT_DROP]),6,5,4,3,8,10,12,40,44,46,49,57,56,59,60;
+                        ~(closed_interval [a,b] = {}) /\
+                        ~(closed_interval [vector_sub a (lift r),a] =
+                          {}) [62]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,8,10,12,40,44,46,49,57,56,59,41,61;
+                        (a IN s /\ ~(closed_interval [a,b] = {})) /\
+                        ~(closed_interval [vector_sub a (lift r),a] =
+                          {}) [63]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,8,10,12,40,44,46,49,57,56,59,62;
+                        (a IN s INTER closed_interval [a,b] /\
+                        a IN closed_interval [vector_sub a (lift r),a]) [64]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER; ENDS_IN_INTERVAL]),6,5,4,3,8,10,12,40,44,46,49,57,56,59,63;
+                        (a IN t /\
+                        a IN closed_interval [vector_sub a (lift r),a]) [65]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,3,8,10,12,40,44,46,49,57,56,59,64;
+                        (?x.
+                            x IN t /\
+                            x IN
+                            closed_interval [vector_sub a (lift r),a]) [66]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:real^1")),6,5,4,3,8,10,12,40,44,46,49,57,56,59,65;
+                        connected t /\
+                        connected
+                        (closed_interval [vector_sub a (lift r),a]) /\
+                        ~(t INTER
+                          closed_interval [vector_sub a (lift r),a] =
+                          {}) [67] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [GSYM IS_INTERVAL_CONNECTED_1;
+  IS_INTERVAL_INTERVAL;
+  GSYM MEMBER_NOT_EMPTY;
+  IN_INTER]),6,5,4,3,8,10,12,40,44,46,49,57,56,59,66;
+                        connected
+                        (t UNION
+                         closed_interval [vector_sub a (lift r),a]) [68]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONNECTED_UNION),6,5,4,3,8,10,12,40,44,46,49,57,56,59,67;
+                        t UNION
+                        closed_interval [vector_sub a (lift r),a] SUBSET
+                        s [69]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET; UNION_SUBSET]),6,5,4,3,8,10,12,40,44,46,49,57,56,59;
+                        ~(t INTER
+                          (t UNION
+                           closed_interval [vector_sub a (lift r),a]) =
+                          {}) [70]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,3,8,10,12,40,44,46,49,57,56,59;
+                        ~(real_lt (drop a) (real_sub (drop a) r) \/
+                          real_le (drop a) (real_sub (drop a) r) /\
+                          real_le (real_sub (drop a) r) (drop a) /\
+                          real_le (drop a) (drop b)) [71]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,46,49,57,56,59;
+                        closed_interval [vector_sub a (lift r),a] SUBSET
+                        closed_interval [a,b]
+                        ==> F [72]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1; DROP_SUB; LIFT_DROP]),6,5,4,3,8,10,12,40,44,46,49,57,56,59,71;
+                        ~((s INTER closed_interval [a,b] SUBSET s /\
+                           s INTER closed_interval [a,b] SUBSET
+                           closed_interval [a,b]) /\
+                          closed_interval [vector_sub a (lift r),a] SUBSET
+                          s /\
+                          closed_interval [vector_sub a (lift r),a] SUBSET
+                          closed_interval [a,b]) [73]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) MP_TAC last) CONJUNCTS)),6,5,4,3,8,10,12,40,44,46,49,57,56,59,72;
+                        ~(s INTER closed_interval [a,b] UNION
+                          closed_interval [vector_sub a (lift r),a] SUBSET
+                          s INTER closed_interval [a,b]) [74]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNION_SUBSET; SUBSET_INTER]),6,5,4,3,8,10,12,40,44,46,49,57,56,59,73;
+                        ~(t UNION
+                          closed_interval [vector_sub a (lift r),a] SUBSET
+                          t) [75]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,3,8,10,12,40,44,46,49,57,56,59,74;
+                        (connected
+                         (t UNION
+                          closed_interval [vector_sub a (lift r),a]) /\
+                         t UNION
+                         closed_interval [vector_sub a (lift r),a] SUBSET
+                         s /\
+                         ~(t INTER
+                           (t UNION
+                            closed_interval [vector_sub a (lift r),a]) =
+                           {})) /\
+                        ~(t UNION
+                          closed_interval [vector_sub a (lift r),a] SUBSET
+                          t) [76]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),6,5,4,3,8,10,12,40,44,46,49,57,56,59,68,69,70,75;
+                        (t IN components s /\
+                         connected
+                         (t UNION
+                          closed_interval [vector_sub a (lift r),a]) /\
+                         t UNION
+                         closed_interval [vector_sub a (lift r),a] SUBSET
+                         s /\
+                         ~(t INTER
+                           (t UNION
+                            closed_interval [vector_sub a (lift r),a]) =
+                           {})
+                         ==> t UNION
+                             closed_interval [vector_sub a (lift r),a] SUBSET
+                             t)
+                        ==> F [77]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_IMP]),6,5,4,3,8,10,12,40,44,46,49,57,56,59,76;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "s:real^1->bool";
+     parse_term "t UNION interval [a - lift r,a]";
+     parse_term "t:real^1->bool"] COMPONENTS_MAXIMAL)),6,5,4,3,8,10,12,40,44,46,49,57,56,59,77;
+                      ~(closed_interval [vector_sub a (lift r),a] SUBSET
+                        s) [78]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,3,8,10,12,40,44,46,49,57,56,58;
+                      !a'.
+                          ~(a' IN
+                            closed_interval [vector_sub a (lift r),a]
+                            ==> a' IN s)
+                          ==> real_le (drop a') (drop a) /\
+                              ~(a' IN s) /\
+                              (!x.
+                                   x IN s INTER closed_interval [a',b]
+                                   ==> x IN u) [79]
+                      proof
+                        let a' be real^1;
+                        ~(a' IN s)
+                        ==> real_le (drop a') (drop a)
+                        ==> real_le (real_sub (drop a) r) (drop a')
+                        ==> real_le (drop a') (drop a) /\
+                            ~(a' IN s) /\
+                            (!x.
+                                 x IN s INTER closed_interval [a',b]
+                                 ==> x IN u) [80]
+                        proof
+                          assume ~(a' IN s) [81];
+                          assume real_le (drop a') (drop a) [82];
+                          assume real_le (real_sub (drop a) r)
+                                 (drop a') [83];
+                          real_lt (drop a) (drop a') \/
+                          real_le (real_sub (drop a) r) (drop a') /\
+                          real_le (drop a') (drop a) /\
+                          real_le (drop a) (real_add (drop a) r) [84]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,46,49,57,83,82,81;
+                          real_lt (drop a) (drop a') \/
+                          real_le (drop (vector_sub a (lift r)))
+                          (drop a') /\
+                          real_le (drop a') (drop a) /\
+                          real_le (drop a)
+                          (drop (vector_add a (lift r))) [85]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DROP_ADD; DROP_SUB; LIFT_DROP]),6,5,4,3,8,10,12,40,44,46,49,57,83,82,81,84;
+                          closed_interval [a',a] SUBSET cball (a,r) [86]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CBALL_INTERVAL; SUBSET_INTERVAL_1]),6,5,4,3,8,10,12,40,44,46,49,57,83,82,81,85;
+                          s INTER closed_interval [a',a] SUBSET u [87]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (SET_RULE
+           (parse_term
+              "b INTER s SUBSET u ==> i SUBSET b ==> s INTER i SUBSET u"))))),6,5,4,3,8,10,12,40,44,46,49,57,56,83,82,81,86;
+                          s INTER
+                          (closed_interval [a',a] UNION
+                           closed_interval [a,b]) SUBSET
+                          u [88]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [UNION_OVER_INTER; UNION_SUBSET]),6,5,4,3,8,10,12,40,44,46,49,57,56,83,82,81,87;
+                          closed_interval [a',a] UNION
+                          closed_interval [a,b] =
+                          closed_interval [a',b]
+                          ==> s INTER closed_interval [a',b] SUBSET u [89]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),6,5,4,3,8,10,12,40,44,46,49,57,56,83,82,81,88;
+                          (a IN closed_interval [a',b]
+                           ==> closed_interval [a',a] UNION
+                               closed_interval [a,b] =
+                               closed_interval [a',b])
+                          ==> s INTER closed_interval [a',b] SUBSET u [90]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_INTERVAL_1; GSYM INTERVAL_NE_EMPTY_1]),6,5,4,3,8,10,12,40,44,46,49,57,56,83,82,81,89;
+                          s INTER closed_interval [a',b] SUBSET u [91] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "a':real^1"; parse_term "b:real^1"; parse_term "a:real^1"]
+     UNION_INTERVAL_1)),6,5,4,3,8,10,12,40,44,46,49,57,56,83,82,81,90;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM SUBSET]),6,5,4,3,8,10,12,40,44,46,49,57,56,83,82,81,91;
+                        (real_le (real_sub (drop a) r) (drop a') /\
+                         real_le (drop a') (drop a)) /\
+                        ~(a' IN s)
+                        ==> real_le (drop a') (drop a) /\
+                            ~(a' IN s) /\
+                            (!x.
+                                 x IN s INTER closed_interval [a',b]
+                                 ==> x IN u) [92]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,8,10,12,40,44,46,49,57,56,80;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_IMP; IN_INTERVAL_1; DROP_SUB; LIFT_DROP]),6,5,4,3,8,10,12,40,44,46,49,57,56,92;
+                      (?x.
+                           ~(x IN
+                             closed_interval [vector_sub a (lift r),a]
+                             ==> x IN s))
+                      ==> (?a'.
+                               real_le (drop a') (drop a) /\
+                               ~(a' IN s) /\
+                               (!x.
+                                    x IN s INTER closed_interval [a',b]
+                                    ==> x IN u)) [93]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),6,5,4,3,8,10,12,40,44,46,49,57,56,79;
+                      ~(closed_interval [vector_sub a (lift r),a] SUBSET
+                        s)
+                      ==> (?a'.
+                               real_le (drop a') (drop a) /\
+                               ~(a' IN s) /\
+                               s INTER closed_interval [a',b] SUBSET u) [94]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; NOT_FORALL_THM]),6,5,4,3,8,10,12,40,44,46,49,57,56,93;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(interval[a - lift r,a] SUBSET s)") MP_TAC),6,5,4,3,8,10,12,40,44,46,49,57,56,78,94;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,8,10,12,40,44,46,49,55;
+                  !e.
+                      real_lt (real_of_num 0) e /\
+                      cball (a,e) INTER s SUBSET u
+                      ==> (?a'.
+                               real_le (drop a') (drop a) /\
+                               ~(a' IN s) /\
+                               s INTER closed_interval [a',b] SUBSET u) [95]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "r:real")),6,5,4,3,8,10,12,40,44,46,49,54;
+                  (?e.
+                       real_lt (real_of_num 0) e /\
+                       cball (a,e) INTER s SUBSET u)
+                  ==> (?a'.
+                           real_le (drop a') (drop a) /\
+                           ~(a' IN s) /\
+                           s INTER closed_interval [a',b] SUBSET u) [96]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),6,5,4,3,8,10,12,40,44,46,49,95;
+                  (a IN u
+                   ==> (?e.
+                            real_lt (real_of_num 0) e /\
+                            cball (a,e) INTER s SUBSET u))
+                  ==> (?a'.
+                           real_le (drop a') (drop a) /\
+                           ~(a' IN s) /\
+                           s INTER closed_interval [a',b] SUBSET u) [97]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,3,8,10,12,40,44,46,49,53,96;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "a:real^1")))),6,5,4,3,8,10,12,40,44,46,49,48,97;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [OPEN_IN_CONTAINS_CBALL]))),6,5,4,3,8,10,12,40,44,46,47;
+              ~(a IN s)
+              ==> (?a'.
+                       real_le (drop a') (drop a) /\
+                       ~(a' IN s) /\
+                       s INTER closed_interval [a',b] SUBSET u) [98]
+              proof
+                assume ~(a IN s) [99];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_REFL]),6,5,4,3,8,10,12,40,44,99;
+              ?a'.
+                  real_le (drop a') (drop a) /\
+                  ~(a' IN s) /\
+                  s INTER closed_interval [a',b] SUBSET u [100]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(a:real^1) IN s")),6,5,4,3,8,10,12,40,44,45,98;
+              !a'.
+                  s INTER closed_interval [a',b] SUBSET u
+                  ==> ~(a' IN s)
+                  ==> real_le (drop a') (drop a)
+                  ==> (?c.
+                           closed_in (subtopology euclidean s) c /\
+                           open_in (subtopology euclidean s) c /\
+                           t SUBSET c /\
+                           c SUBSET u) [101]
+              proof
+                let a' be real^1;
+                assume s INTER closed_interval [a',b] SUBSET u [102];
+                assume ~(a' IN s) [103];
+                assume real_le (drop a') (drop a) [104];
+                b IN s
+                ==> (?b'.
+                         real_le (drop b) (drop b') /\
+                         ~(b' IN s) /\
+                         s INTER closed_interval [a',b'] SUBSET u) [105]
+                proof
+                  assume b IN s [106];
+                  (!x.
+                       x IN u
+                       ==> (?e.
+                                real_lt (real_of_num 0) e /\
+                                cball (x,e) INTER s SUBSET u))
+                  ==> u SUBSET s
+                  ==> (?b'.
+                           real_le (drop b) (drop b') /\
+                           ~(b' IN s) /\
+                           s INTER closed_interval [a',b'] SUBSET u) [107]
+                  proof
+                    assume !x.
+                               x IN u
+                               ==> (?e.
+                                        real_lt (real_of_num 0) e /\
+                                        cball (x,e) INTER s SUBSET u) [108];
+                    assume u SUBSET s [109];
+                    real_le (drop a') (drop b) [110]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,104,103,106,109;
+                    ~(closed_interval [a',b] = {}) [111]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTERVAL_NE_EMPTY_1]),6,5,4,3,8,10,12,40,44,104,103,106,109,110;
+                    (b IN s /\ b IN closed_interval [a',b]) [112]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ENDS_IN_INTERVAL]),6,5,4,3,8,10,12,40,44,104,103,106,109,111;
+                    (b IN s INTER closed_interval [a',b]) [113]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER]),6,5,4,3,8,10,12,40,44,104,103,106,109,112;
+                    b IN u [114]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MATCH_MP_TAC (GEN_REWRITE_RULE I [SUBSET]))),6,5,4,3,8,10,12,40,44,104,103,102,106,109,113;
+                    !r.
+                        real_lt (real_of_num 0) r /\
+                        cball (b,r) INTER s SUBSET u
+                        ==> (?b'.
+                                 real_le (drop b) (drop b') /\
+                                 ~(b' IN s) /\
+                                 s INTER closed_interval [a',b'] SUBSET
+                                 u) [115]
+                    proof
+                      let r be real;
+                      cball (b,r) INTER s SUBSET u
+                      ==> real_lt (real_of_num 0) r
+                      ==> (?b'.
+                               real_le (drop b) (drop b') /\
+                               ~(b' IN s) /\
+                               s INTER closed_interval [a',b'] SUBSET u) [116]
+                      proof
+                        assume cball (b,r) INTER s SUBSET u [117];
+                        assume real_lt (real_of_num 0) r [118];
+                        closed_interval [b,vector_add b (lift r)] SUBSET
+                        s
+                        ==> F [119]
+                        proof
+                          assume closed_interval
+                                 [b,vector_add b (lift r)] SUBSET
+                                 s [120];
+                          real_le (drop b) (real_add (drop b) r) [121]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120;
+                          ~(closed_interval [b,vector_add b (lift r)] =
+                            {}) [122]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTERVAL_NE_EMPTY_1; DROP_ADD; LIFT_DROP]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,121;
+                          ~(closed_interval [a,b] = {}) /\
+                          ~(closed_interval [b,vector_add b (lift r)] =
+                            {}) [123]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,41,122;
+                          (b IN s /\ ~(closed_interval [a,b] = {})) /\
+                          ~(closed_interval [b,vector_add b (lift r)] =
+                            {}) [124]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,123;
+                          (b IN s INTER closed_interval [a,b] /\
+                          b IN
+                          closed_interval [b,vector_add b (lift r)]) [125]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER; ENDS_IN_INTERVAL]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,124;
+                          (b IN t /\
+                          b IN
+                          closed_interval [b,vector_add b (lift r)]) [126]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,125;
+                          (?x.
+                              x IN t /\
+                              x IN
+                              closed_interval [b,vector_add b (lift r)]) [127]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "b:real^1")),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,126;
+                          connected t /\
+                          connected
+                          (closed_interval [b,vector_add b (lift r)]) /\
+                          ~(t INTER
+                            closed_interval [b,vector_add b (lift r)] =
+                            {}) [128] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [GSYM IS_INTERVAL_CONNECTED_1;
+  IS_INTERVAL_INTERVAL;
+  GSYM MEMBER_NOT_EMPTY;
+  IN_INTER]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,127;
+                          connected
+                          (t UNION
+                           closed_interval [b,vector_add b (lift r)]) [129]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONNECTED_UNION),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,128;
+                          t UNION
+                          closed_interval [b,vector_add b (lift r)] SUBSET
+                          s [130]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET; UNION_SUBSET]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120;
+                          ~(t INTER
+                            (t UNION
+                             closed_interval [b,vector_add b (lift r)]) =
+                            {}) [131]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120;
+                          ~(real_lt (real_add (drop b) r) (drop b) \/
+                            real_le (drop a) (drop b) /\
+                            real_le (drop b) (real_add (drop b) r) /\
+                            real_le (real_add (drop b) r) (drop b)) [132]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120;
+                          closed_interval [b,vector_add b (lift r)] SUBSET
+                          closed_interval [a,b]
+                          ==> F [133]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1; DROP_ADD; LIFT_DROP]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,132;
+                          ~((s INTER closed_interval [a,b] SUBSET s /\
+                             s INTER closed_interval [a,b] SUBSET
+                             closed_interval [a,b]) /\
+                            closed_interval [b,vector_add b (lift r)] SUBSET
+                            s /\
+                            closed_interval [b,vector_add b (lift r)] SUBSET
+                            closed_interval [a,b]) [134]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) MP_TAC last) CONJUNCTS)),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,133;
+                          ~(s INTER closed_interval [a,b] UNION
+                            closed_interval [b,vector_add b (lift r)] SUBSET
+                            s INTER closed_interval [a,b]) [135]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNION_SUBSET; SUBSET_INTER]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,134;
+                          ~(t UNION
+                            closed_interval [b,vector_add b (lift r)] SUBSET
+                            t) [136]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,135;
+                          (connected
+                           (t UNION
+                            closed_interval [b,vector_add b (lift r)]) /\
+                           t UNION
+                           closed_interval [b,vector_add b (lift r)] SUBSET
+                           s /\
+                           ~(t INTER
+                             (t UNION
+                              closed_interval [b,vector_add b (lift r)]) =
+                             {})) /\
+                          ~(t UNION
+                            closed_interval [b,vector_add b (lift r)] SUBSET
+                            t) [137]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,129,130,131,136;
+                          (t IN components s /\
+                           connected
+                           (t UNION
+                            closed_interval [b,vector_add b (lift r)]) /\
+                           t UNION
+                           closed_interval [b,vector_add b (lift r)] SUBSET
+                           s /\
+                           ~(t INTER
+                             (t UNION
+                              closed_interval [b,vector_add b (lift r)]) =
+                             {})
+                           ==> t UNION
+                               closed_interval
+                               [b,vector_add b (lift r)] SUBSET
+                               t)
+                          ==> F [138]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_IMP]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,137;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "s:real^1->bool";
+     parse_term "t UNION interval [b,b + lift r]";
+     parse_term "t:real^1->bool"] COMPONENTS_MAXIMAL)),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,120,138;
+                        ~(closed_interval [b,vector_add b (lift r)] SUBSET
+                          s) [139]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,119;
+                        !b'.
+                            ~(b' IN
+                              closed_interval [b,vector_add b (lift r)]
+                              ==> b' IN s)
+                            ==> real_le (drop b) (drop b') /\
+                                ~(b' IN s) /\
+                                (!x.
+                                     x IN
+                                     s INTER closed_interval [a',b']
+                                     ==> x IN u) [140]
+                        proof
+                          let b' be real^1;
+                          ~(b' IN s)
+                          ==> real_le (drop b') (real_add (drop b) r)
+                          ==> real_le (drop b) (drop b')
+                          ==> real_le (drop b) (drop b') /\
+                              ~(b' IN s) /\
+                              (!x.
+                                   x IN s INTER closed_interval [a',b']
+                                   ==> x IN u) [141]
+                          proof
+                            assume ~(b' IN s) [142];
+                            assume real_le (drop b')
+                                   (real_add (drop b) r) [143];
+                            assume real_le (drop b) (drop b') [144];
+                            real_lt (drop b') (drop b) \/
+                            real_le (real_sub (drop b) r) (drop b) /\
+                            real_le (drop b) (drop b') /\
+                            real_le (drop b') (real_add (drop b) r) [145]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,144,143,142;
+                            real_lt (drop b') (drop b) \/
+                            real_le (drop (vector_sub b (lift r)))
+                            (drop b) /\
+                            real_le (drop b) (drop b') /\
+                            real_le (drop b')
+                            (drop (vector_add b (lift r))) [146]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DROP_ADD; DROP_SUB; LIFT_DROP]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,144,143,142,145;
+                            closed_interval [b,b'] SUBSET cball (b,r) [147]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CBALL_INTERVAL; SUBSET_INTERVAL_1]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,144,143,142,146;
+                            s INTER closed_interval [b,b'] SUBSET u [148]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (SET_RULE
+           (parse_term
+              "b INTER s SUBSET u ==> i SUBSET b ==> s INTER i SUBSET u"))))),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,144,143,142,147;
+                            s INTER
+                            (closed_interval [a',b] UNION
+                             closed_interval [b,b']) SUBSET
+                            u [149]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [UNION_OVER_INTER; UNION_SUBSET]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,144,143,142,148;
+                            closed_interval [a',b] UNION
+                            closed_interval [b,b'] =
+                            closed_interval [a',b']
+                            ==> s INTER closed_interval [a',b'] SUBSET
+                                u [150]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,144,143,142,149;
+                            (real_le (drop a') (drop b)
+                             ==> closed_interval [a',b] UNION
+                                 closed_interval [b,b'] =
+                                 closed_interval [a',b'])
+                            ==> s INTER closed_interval [a',b'] SUBSET
+                                u [151]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,144,143,142,110,150;
+                            (b IN closed_interval [a',b']
+                             ==> closed_interval [a',b] UNION
+                                 closed_interval [b,b'] =
+                                 closed_interval [a',b'])
+                            ==> s INTER closed_interval [a',b'] SUBSET
+                                u [152]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_INTERVAL_1]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,144,143,142,151;
+                            s INTER closed_interval [a',b'] SUBSET u [153]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "a':real^1"; parse_term "b':real^1"; parse_term "b:real^1"]
+     UNION_INTERVAL_1)),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,144,143,142,152;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM SUBSET]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,144,143,142,153;
+                          (real_le (drop b) (drop b') /\
+                           real_le (drop b') (real_add (drop b) r)) /\
+                          ~(b' IN s)
+                          ==> real_le (drop b) (drop b') /\
+                              ~(b' IN s) /\
+                              (!x.
+                                   x IN s INTER closed_interval [a',b']
+                                   ==> x IN u) [154]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,141;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_IMP; IN_INTERVAL_1; DROP_ADD; LIFT_DROP]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,154;
+                        (?x.
+                             ~(x IN
+                               closed_interval
+                               [b,vector_add b (lift r)]
+                               ==> x IN s))
+                        ==> (?b'.
+                                 real_le (drop b) (drop b') /\
+                                 ~(b' IN s) /\
+                                 (!x.
+                                      x IN
+                                      s INTER closed_interval [a',b']
+                                      ==> x IN u)) [155]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,140;
+                        ~(closed_interval [b,vector_add b (lift r)] SUBSET
+                          s)
+                        ==> (?b'.
+                                 real_le (drop b) (drop b') /\
+                                 ~(b' IN s) /\
+                                 s INTER closed_interval [a',b'] SUBSET
+                                 u) [156]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; NOT_FORALL_THM]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,155;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(interval[b,b + lift r] SUBSET s)") MP_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,118,117,139,156;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,116;
+                    !e.
+                        real_lt (real_of_num 0) e /\
+                        cball (b,e) INTER s SUBSET u
+                        ==> (?b'.
+                                 real_le (drop b) (drop b') /\
+                                 ~(b' IN s) /\
+                                 s INTER closed_interval [a',b'] SUBSET
+                                 u) [157]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "r:real")),6,5,4,3,8,10,12,40,44,104,103,102,106,109,115;
+                    (?e.
+                         real_lt (real_of_num 0) e /\
+                         cball (b,e) INTER s SUBSET u)
+                    ==> (?b'.
+                             real_le (drop b) (drop b') /\
+                             ~(b' IN s) /\
+                             s INTER closed_interval [a',b'] SUBSET u) [158]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),6,5,4,3,8,10,12,40,44,104,103,102,106,109,157;
+                    (b IN u
+                     ==> (?e.
+                              real_lt (real_of_num 0) e /\
+                              cball (b,e) INTER s SUBSET u))
+                    ==> (?b'.
+                             real_le (drop b) (drop b') /\
+                             ~(b' IN s) /\
+                             s INTER closed_interval [a',b'] SUBSET u) [159]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,3,8,10,12,40,44,104,103,102,106,109,114,158;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "b:real^1")))),6,5,4,3,8,10,12,40,44,104,103,102,106,109,108,159;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [OPEN_IN_CONTAINS_CBALL]))),6,5,4,3,8,10,12,40,44,104,103,102,106,107;
+                ~(b IN s)
+                ==> (?b'.
+                         real_le (drop b) (drop b') /\
+                         ~(b' IN s) /\
+                         s INTER closed_interval [a',b'] SUBSET u) [160]
+                proof
+                  assume ~(b IN s) [161];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_REFL]),6,5,4,3,8,10,12,40,44,104,103,102,161;
+                ?b'.
+                    real_le (drop b) (drop b') /\
+                    ~(b' IN s) /\
+                    s INTER closed_interval [a',b'] SUBSET u [162]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(b:real^1) IN s")),6,5,4,3,8,10,12,40,44,104,103,102,105,160;
+                !b'.
+                    s INTER closed_interval [a',b'] SUBSET u
+                    ==> ~(b' IN s)
+                    ==> real_le (drop b) (drop b')
+                    ==> (?c.
+                             closed_in (subtopology euclidean s) c /\
+                             open_in (subtopology euclidean s) c /\
+                             t SUBSET c /\
+                             c SUBSET u) [163]
+                proof
+                  let b' be real^1;
+                  assume s INTER closed_interval [a',b'] SUBSET u [164];
+                  assume ~(b' IN s) [165];
+                  assume real_le (drop b) (drop b') [166];
+                  ~real_lt (drop b) (drop a)
+                  ==> real_le (drop a') (drop b') [167]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164;
+                  ~(closed_interval [a,b] = {})
+                  ==> real_le (drop a') (drop b') [168]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTERVAL_EQ_EMPTY_1]),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,167;
+                  real_le (drop a') (drop b') [169]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(interval[a:real^1,b] = {})") MP_TAC),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,41,168;
+                  closed_interval [a',b'] =
+                  open_interval (a',b') UNION {a', b'}
+                  ==> s INTER closed_interval [a',b'] =
+                      s INTER open_interval (a',b') [170]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164;
+                  (real_le (drop a') (drop b')
+                   ==> closed_interval [a',b'] =
+                       open_interval (a',b') UNION {a', b'})
+                  ==> s INTER closed_interval [a',b'] =
+                      s INTER open_interval (a',b') [171]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,169,170;
+                  s INTER closed_interval [a',b'] =
+                  s INTER open_interval (a',b') [172]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "a':real^1"; parse_term "b':real^1"]
+     CLOSED_OPEN_INTERVAL_1)),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,171;
+                  open (open_interval (a',b')) /\
+                  s INTER closed_interval [a',b'] =
+                  s INTER open_interval (a',b') [173]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_INTERVAL]),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,172;
+                  ?t.
+                      open t /\
+                      s INTER closed_interval [a',b'] = s INTER t [174]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval(a':real^1,b')")),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,173;
+                  open_in (subtopology euclidean s)
+                  (s INTER closed_interval [a',b']) [175]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_IN_OPEN]),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,174;
+                  real_lt (drop b) (drop a) \/
+                  real_le (drop a') (drop a) /\
+                  real_le (drop a) (drop b) /\
+                  real_le (drop b) (drop b') [176]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164;
+                  (closed_interval [a,b] SUBSET closed_interval [a',b']) [177]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_INTERVAL_1]),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,176;
+                  (s INTER closed_interval [a,b] SUBSET
+                  s INTER closed_interval [a',b']) [178]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE (parse_term "s SUBSET t ==> a INTER s SUBSET a INTER t"))),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,177;
+                  (t SUBSET s INTER closed_interval [a',b']) [179]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,178;
+                  (open_in (subtopology euclidean s)
+                  (s INTER closed_interval [a',b']) /\
+                  t SUBSET s INTER closed_interval [a',b']) [180]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,175,179;
+                  closed_in (subtopology euclidean s)
+                  (s INTER closed_interval [a',b']) /\
+                  open_in (subtopology euclidean s)
+                  (s INTER closed_interval [a',b']) /\
+                  t SUBSET s INTER closed_interval [a',b'] /\
+                  s INTER closed_interval [a',b'] SUBSET u [181]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_IN_CLOSED_INTER; CLOSED_INTERVAL]),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,180;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "s INTER interval[a':real^1,b']")),6,5,4,3,8,10,12,40,44,104,103,102,166,165,164,181;
+              qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?b'. drop b <= drop b' /\\ ~(b' IN s) /\\\n           s INTER interval[a',b'] SUBSET u")
+  STRIP_ASSUME_TAC),6,5,4,3,8,10,12,40,44,104,103,102,162,163;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?a'. drop a' <= drop a /\\ ~(a' IN s) /\\\n           s INTER interval[a',b] SUBSET u")
+  STRIP_ASSUME_TAC),6,5,4,3,8,10,12,40,44,100,101;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "drop a <= drop b") ASSUME_TAC),6,5,4,3,8,10,12,40,42,43;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?a b:real^1. s INTER interval[a,b] = t")
+  STRIP_ASSUME_TAC),6,5,4,3,8,10,12,38,39;
+        connected t
+        ==> (?c.
+                 closed_in (subtopology euclidean s) c /\
+                 open_in (subtopology euclidean s) c /\
+                 t SUBSET c /\
+                 c SUBSET u) [182]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM IS_INTERVAL_CONNECTED_1]),6,5,4,3,8,10,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP IN_COMPONENTS_CONNECTED))),6,5,4,3,8,10,182;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_COMPONENT))),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP IN_COMPONENTS_NONEMPTY))),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
   REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[DISJ_ASSOC] THEN
   REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP CLOSED_IN_COMPONENT) THEN
@@ -137511,41 +139023,140 @@ let HOMEOMORPHISM_GROUPING_POINTS_EXISTS = prove
                   {x | ~(f x = x /\ g x = x)} SUBSET s /\
                   bounded {x | ~(f x = x /\ g x = x)} /\
                   !x. x IN k ==> (f x) IN u`,
-  let lemma1 = prove
+  let lemma1 = Miz3_inline.prove
    (`!a b:real^1 c d:real^1.
           drop a < drop b /\ drop c < drop d
           ==> ?f g. homeomorphism (interval[a,b],interval[c,d]) (f,g) /\
                     f(a) = c /\ f(b) = d`,
-    REPEAT STRIP_TAC THEN EXISTS_TAC
-     `\x. c + (drop x - drop a) / (drop b - drop a) % (d - c:real^1)` THEN
-    ASM_SIMP_TAC[REAL_DIV_REFL; REAL_SUB_LT; REAL_LT_IMP_NZ;
-                 REAL_ARITH `(a - a) / x = &0`; LEFT_EXISTS_AND_THM] THEN
-    CONJ_TAC THENL [ALL_TAC; VECTOR_ARITH_TAC] THEN
-    MATCH_MP_TAC HOMEOMORPHISM_COMPACT THEN
-    REWRITE_TAC[COMPACT_INTERVAL] THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_ON_ADD THEN REWRITE_TAC[CONTINUOUS_ON_CONST] THEN
-      MATCH_MP_TAC CONTINUOUS_ON_VMUL THEN
-      REWRITE_TAC[LIFT_CMUL; real_div; o_DEF] THEN
-      MATCH_MP_TAC CONTINUOUS_ON_VMUL THEN
-      REWRITE_TAC[o_DEF; LIFT_SUB; LIFT_DROP] THEN
-      SIMP_TAC[CONTINUOUS_ON_SUB; CONTINUOUS_ON_CONST; CONTINUOUS_ON_ID];
-      REWRITE_TAC[EXTENSION; IN_INTERVAL_1; IN_IMAGE] THEN
-      ASM_SIMP_TAC[GSYM DROP_EQ; DROP_ADD; DROP_CMUL; DROP_SUB; REAL_FIELD
-       `a < b /\ c < d
-        ==> (x = c + (y - a) / (b - a) * (d - c) <=>
-             a + (x - c) / (d - c) * (b - a) = y)`] THEN
-      REWRITE_TAC[GSYM EXISTS_DROP; UNWIND_THM1] THEN
-      REWRITE_TAC[REAL_ARITH
-       `c <= c + x /\ c + x <= d <=> &0 <= x /\ x <= &1 * (d - c)`] THEN
-      ASM_SIMP_TAC[REAL_LE_MUL_EQ; REAL_LE_RMUL_EQ; REAL_SUB_LT] THEN
-      ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ; REAL_SUB_LT] THEN
-      REAL_ARITH_TAC;
-      ASM_SIMP_TAC[VECTOR_ARITH `a + x:real^N = a + y <=> x = y`;
-                  REAL_FIELD `a < b ==> (x / (b - a) = y / (b - a) <=> x = y)`;
-                  REAL_ARITH `x - a:real = y - a <=> x = y`;
-                  VECTOR_MUL_RCANCEL; DROP_EQ; VECTOR_SUB_EQ] THEN
-      ASM_MESON_TAC[REAL_LT_REFL]]) in
-  let lemma2 = prove
+    ("@binding:Multivariate/paths.ml:14270:15:__miz3_local_703624:0", {miz|forall a b c d.
+    drop a < drop b /\ drop c < drop d
+    ==> (exists f g.
+             homeomorphism (interval [a,b],interval [c,d]) (f,g) /\
+             f a = c /\
+             f b = d)
+proof
+  let a b c d be real^1;
+  assume drop a < drop b /\ drop c < drop d [hyp];
+  take \x. c + (drop x - drop a) / (drop b - drop a) % (d - c);
+  (exists g.
+       homeomorphism (interval [a,b],interval [c,d])
+       ((\x. c + (drop x - drop a) / (drop b - drop a) % (d - c)),g)) /\
+  c + &0 % (d - c) = c /\
+  c + &1 % (d - c) = d [sufficient]
+  proof
+    thus exists g.
+        homeomorphism (interval [a,b],interval [c,d])
+        ((\x. c + (drop x - drop a) / (drop b - drop a) % (d - c)),g)
+    proof
+      ((\x. c + (drop x - drop a) / (drop b - drop a) % (d - c)) continuous_on
+      interval [a,b]) [branch]
+      proof
+        (lift o (\x. drop x - drop a) continuous_on interval [a,b]) [sufficient8] by (REWRITE_TAC [o_DEF; LIFT_SUB; LIFT_DROP] THEN SIMP_TAC [CONTINUOUS_ON_SUB; CONTINUOUS_ON_CONST; CONTINUOUS_ON_ID]), hyp;
+        ((\x. (drop x - drop a) % lift (inv (drop b - drop a))) continuous_on
+        interval [a,b]) [sufficient7] by MATCH_MP_TAC CONTINUOUS_ON_VMUL, sufficient8;
+        (lift o (\x. (drop x - drop a) / (drop b - drop a)) continuous_on
+        interval [a,b]) [sufficient6] by REWRITE_TAC [LIFT_CMUL; real_div; o_DEF], sufficient7;
+        ((\x. (drop x - drop a) / (drop b - drop a) % (d - c)) continuous_on
+        interval [a,b]) [sufficient5] by MATCH_MP_TAC CONTINUOUS_ON_VMUL, sufficient6;
+        ((\x. c) continuous_on interval [a,b] /\
+        (\x. (drop x - drop a) / (drop b - drop a) % (d - c)) continuous_on
+        interval [a,b]) [sufficient4] by REWRITE_TAC [CONTINUOUS_ON_CONST], sufficient5;
+      qed by MATCH_MP_TAC CONTINUOUS_ON_ADD, sufficient4;
+      (IMAGE (\x. c + (drop x - drop a) / (drop b - drop a) % (d - c))
+      (interval [a,b]) =
+      interval [c,d]) [branch2]
+      proof
+        forall x.
+            &0 <= (drop x - drop c) / (drop d - drop c) /\
+            (drop x - drop c) / (drop d - drop c) <= &1 <=>
+            drop c <= drop x /\ drop x <= drop d [sufficient13] by (ASM_SIMP_TAC [REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ; REAL_SUB_LT] THEN REAL_ARITH_TAC), hyp;
+        forall x.
+            &0 <= (drop x - drop c) / (drop d - drop c) * (drop b - drop a) /\
+            (drop x - drop c) / (drop d - drop c) * (drop b - drop a) <=
+            &1 * (drop b - drop a) <=>
+            drop c <= drop x /\ drop x <= drop d [sufficient12] by ASM_SIMP_TAC [REAL_LE_MUL_EQ; REAL_LE_RMUL_EQ; REAL_SUB_LT], hyp, sufficient13;
+        forall x.
+            drop a <=
+            drop a + (drop x - drop c) / (drop d - drop c) * (drop b - drop a) /\
+            drop a + (drop x - drop c) / (drop d - drop c) * (drop b - drop a) <=
+            drop b <=>
+            drop c <= drop x /\ drop x <= drop d [sufficient11] by REWRITE_TAC
+          [REAL_ARITH
+             `c <= c + x /\ c + x <= d <=> &0 <= x /\ x <= &1 * (d - c)`], sufficient12;
+        forall x.
+            (exists x'.
+                 drop a +
+                 (drop x - drop c) / (drop d - drop c) * (drop b - drop a) =
+                 drop x' /\
+                 drop a <= drop x' /\
+                 drop x' <= drop b) <=>
+            drop c <= drop x /\ drop x <= drop d [sufficient10] by REWRITE_TAC [GSYM EXISTS_DROP; UNWIND_THM1], sufficient11;
+        forall x.
+            (exists x'.
+                 x = c + (drop x' - drop a) / (drop b - drop a) % (d - c) /\
+                 drop a <= drop x' /\
+                 drop x' <= drop b) <=>
+            drop c <= drop x /\ drop x <= drop d [sufficient9] by ASM_SIMP_TAC
+          [GSYM DROP_EQ;
+          DROP_ADD;
+          DROP_CMUL;
+          DROP_SUB;
+          REAL_FIELD
+            `a < b /\ c < d
+                ==> (x = c + (y - a) / (b - a) * (d - c) <=>
+                     a + (x - c) / (d - c) * (b - a) = y)`], hyp, sufficient10;
+      qed by REWRITE_TAC [EXTENSION; IN_INTERVAL_1; IN_IMAGE], sufficient9;
+      forall x y.
+          x IN interval [a,b] /\
+          y IN interval [a,b] /\
+          c + (drop x - drop a) / (drop b - drop a) % (d - c) =
+          c + (drop y - drop a) / (drop b - drop a) % (d - c)
+          ==> x = y [branch3]
+      proof
+        forall x y.
+            x IN interval [a,b] /\ y IN interval [a,b] /\ (x = y \/ d = c)
+            ==> x = y [sufficient14] by ASM_MESON_TAC [REAL_LT_REFL], hyp;
+      qed by ASM_SIMP_TAC
+        [VECTOR_ARITH `a + x:real^N = a + y <=> x = y`;
+        REAL_FIELD `a < b ==> (x / (b - a) = y / (b - a) <=> x = y)`;
+        REAL_ARITH `x - a:real = y - a <=> x = y`;
+        VECTOR_MUL_RCANCEL;
+        DROP_EQ;
+        VECTOR_SUB_EQ], hyp, sufficient14;
+      (\x. c + (drop x - drop a) / (drop b - drop a) % (d - c)) continuous_on
+      interval [a,b] /\
+      IMAGE (\x. c + (drop x - drop a) / (drop b - drop a) % (d - c))
+      (interval [a,b]) =
+      interval [c,d] /\
+      (forall x y.
+           x IN interval [a,b] /\
+           y IN interval [a,b] /\
+           c + (drop x - drop a) / (drop b - drop a) % (d - c) =
+           c + (drop y - drop a) / (drop b - drop a) % (d - c)
+           ==> x = y) [sufficient3] by REPEAT CONJ_TAC, hyp, branch, branch2, branch3;
+      compact (interval [a,b]) /\
+      (\x. c + (drop x - drop a) / (drop b - drop a) % (d - c)) continuous_on
+      interval [a,b] /\
+      IMAGE (\x. c + (drop x - drop a) / (drop b - drop a) % (d - c))
+      (interval [a,b]) =
+      interval [c,d] /\
+      (forall x y.
+           x IN interval [a,b] /\
+           y IN interval [a,b] /\
+           (\x. c + (drop x - drop a) / (drop b - drop a) % (d - c)) x =
+           (\x. c + (drop x - drop a) / (drop b - drop a) % (d - c)) y
+           ==> x = y) [sufficient2] by REWRITE_TAC [COMPACT_INTERVAL], sufficient3;
+    qed by MATCH_MP_TAC HOMEOMORPHISM_COMPACT, sufficient2;
+    thus c + &0 % (d - c) = c /\ c + &1 % (d - c) = d by VECTOR_ARITH_TAC, hyp;
+  end;
+qed by ASM_SIMP_TAC
+  [REAL_DIV_REFL;
+  REAL_SUB_LT;
+  REAL_LT_IMP_NZ;
+  REAL_ARITH `(a - a) / x = &0`;
+  LEFT_EXISTS_AND_THM], hyp, sufficient;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
    (`!a b c:real^1 u v w:real^1 f1 g1 f2 g2.
           homeomorphism (interval[a,b],interval[u,v]) (f1,g1) /\
           homeomorphism (interval[b,c],interval[v,w]) (f2,g2)
@@ -137555,68 +139166,844 @@ let HOMEOMORPHISM_GROUPING_POINTS_EXISTS = prove
                         f a = u /\ f c = w /\
                         (!x. x IN interval[a,b] ==> f x = f1 x) /\
                         (!x. x IN interval[b,c] ==> f x = f2 x)`,
-    REWRITE_TAC[IN_INTERVAL_1] THEN REPEAT STRIP_TAC THEN REPEAT(FIRST_X_ASSUM
-     (STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [homeomorphism])) THEN
-    EXISTS_TAC `\x. if drop x <= drop b then (f1:real^1->real^1) x
-                    else f2 x` THEN
-    ASM_REWRITE_TAC[LEFT_EXISTS_AND_THM; REAL_LE_REFL] THEN
-    ASM_SIMP_TAC[DROP_EQ; REAL_ARITH `b <= c ==> (c <= b <=> c = b)`] THEN
-    CONJ_TAC THENL [REWRITE_TAC[GSYM CONJ_ASSOC]; ASM_MESON_TAC[]] THEN
-    MATCH_MP_TAC HOMEOMORPHISM_COMPACT THEN
-    REWRITE_TAC[COMPACT_INTERVAL] THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_ON_CASES_LE THEN
-      ASM_SIMP_TAC[o_DEF; LIFT_DROP; CONTINUOUS_ON_ID; DROP_EQ] THEN
-      CONJ_TAC THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        CONTINUOUS_ON_SUBSET)) THEN
-      SIMP_TAC[SUBSET; FORALL_DROP; IN_ELIM_THM; IN_INTERVAL_1];
-      SUBGOAL_THEN
-       `interval[a:real^1,c] = interval[a,b] UNION interval[b,c] /\
-        interval[u:real^1,w] = interval[u,v] UNION interval[v,w]`
-      (CONJUNCTS_THEN SUBST1_TAC) THENL
-       [REWRITE_TAC[EXTENSION; IN_UNION; IN_INTERVAL_1] THEN
-        ASM_REAL_ARITH_TAC;
-        REWRITE_TAC[IMAGE_UNION] THEN BINOP_TAC THEN FIRST_X_ASSUM(fun th ->
-          GEN_REWRITE_TAC RAND_CONV [SYM th]) THEN
-        MATCH_MP_TAC IMAGE_EQ THEN
-        SIMP_TAC[IN_INTERVAL_1; REAL_ARITH
-           `b <= c ==> (c <= b <=> c = b)`] THEN
-        ASM_MESON_TAC[DROP_EQ]];
-      REWRITE_TAC[FORALL_LIFT] THEN MATCH_MP_TAC REAL_WLOG_LT THEN
-      REWRITE_TAC[] THEN CONJ_TAC THENL [MESON_TAC[]; ALL_TAC] THEN
-      REWRITE_TAC[FORALL_DROP; LIFT_DROP; IN_INTERVAL_1] THEN
-      MAP_EVERY X_GEN_TAC [`x:real^1`; `y:real^1`] THEN DISCH_TAC THEN
-      ASM_CASES_TAC `drop y <= drop b` THEN ASM_REWRITE_TAC[] THENL
-       [COND_CASES_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1; REAL_NOT_LE]) THEN
-        ASM_MESON_TAC[];
-        ALL_TAC] THEN
-      COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_INTERVAL_1; REAL_NOT_LE]) THENL
-       [ALL_TAC; ASM_MESON_TAC[REAL_LT_IMP_LE]] THEN
-      STRIP_TAC THEN
-      SUBGOAL_THEN `(f1:real^1->real^1) x IN interval[u,v] INTER interval[v,w]`
-      MP_TAC THENL
-       [REWRITE_TAC[IN_INTER] THEN CONJ_TAC THENL
-         [ALL_TAC; ASM_REWRITE_TAC[]] THEN
-        FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th]) THEN
-        MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[IN_INTERVAL_1] THEN
-        ASM_REAL_ARITH_TAC;
-        ALL_TAC] THEN
-      REWRITE_TAC[IN_INTER; IN_INTERVAL_1] THEN DISCH_THEN(MP_TAC o MATCH_MP
-       (REAL_ARITH `(a <= x /\ x <= b) /\ (b <= x /\ x <= c) ==> x = b`)) THEN
-      REWRITE_TAC[DROP_EQ] THEN DISCH_TAC THEN
-      SUBGOAL_THEN
-       `(f1:real^1->real^1) x = f1 b /\ (f2:real^1->real^1) y = f2 b`
-      MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-      MATCH_MP_TAC(MESON[]
-       `!g1:real^1->real^1 g2:real^1->real^1.
-          g1(f1 x) = x /\ g1(f1 b) = b /\ g2(f2 y) = y /\ g2(f2 b) = b
-          ==> f1 x = f1 b /\ f2 y = f2 b ==> x = y`) THEN
-      MAP_EVERY EXISTS_TAC [`g1:real^1->real^1`; `g2:real^1->real^1`] THEN
-      REPEAT CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-      ASM_REAL_ARITH_TAC]) in
-  let lemma3 = prove
+    ("@binding:Multivariate/paths.ml:14304:15:__miz3_local_705480:0", {miz|!a b c u v w f1 g1 f2 g2.
+    (homeomorphism :(real^1->bool)#(real^1->bool)->(real^1->real^1)#(real^1->real^1)->bool)
+    (closed_interval [a,b],closed_interval [u,v])
+    (f1,g1) /\
+    (homeomorphism :(real^1->bool)#(real^1->bool)->(real^1->real^1)#(real^1->real^1)->bool)
+    (closed_interval [b,c],closed_interval [v,w])
+    (f2,g2)
+    ==> b IN closed_interval [a,c] /\
+        v IN closed_interval [u,w] /\
+        f1 a = u /\
+        f1 b = v /\
+        f2 b = v /\
+        f2 c = w
+    ==> (?f g.
+             (homeomorphism :(real^1->bool)#(real^1->bool)->(real^1->real^1)#(real^1->real^1)->bool)
+             (closed_interval [a,c],closed_interval [u,w])
+             (f,g) /\
+             f a = u /\
+             f c = w /\
+             (!x. x IN closed_interval [a,b] ==> f x = f1 x) /\
+             (!x. x IN closed_interval [b,c] ==> f x = f2 x)) [1]
+proof
+  !g2 g1 f1 f2 v u w a b c.
+      f2 c = w
+      ==> f2 b = v
+      ==> f1 b = v
+      ==> f1 a = u
+      ==> real_le (drop v) (drop w)
+      ==> real_le (drop u) (drop v)
+      ==> real_le (drop b) (drop c)
+      ==> real_le (drop a) (drop b)
+      ==> homeomorphism (closed_interval [b,c],closed_interval [v,w])
+          (f2,g2)
+      ==> homeomorphism (closed_interval [a,b],closed_interval [u,v])
+          (f1,g1)
+      ==> (?f g.
+               homeomorphism
+               (closed_interval [a,c],closed_interval [u,w])
+               (f,g) /\
+               f a = u /\
+               f c = w /\
+               (!x.
+                    real_le (drop a) (drop x) /\
+                    real_le (drop x) (drop b)
+                    ==> f x = f1 x) /\
+               (!x.
+                    real_le (drop b) (drop x) /\
+                    real_le (drop x) (drop c)
+                    ==> f x = f2 x)) [2]
+  proof
+    let g2 g1 f1 f2 be real^1->real^1;
+    let v u w a b c be real^1;
+    assume f2 c = w [3];
+    assume f2 b = v [4];
+    assume f1 b = v [5];
+    assume f1 a = u [6];
+    assume real_le (drop v) (drop w) [7];
+    assume real_le (drop u) (drop v) [8];
+    assume real_le (drop b) (drop c) [9];
+    assume real_le (drop a) (drop b) [10];
+    assume homeomorphism (closed_interval [b,c],closed_interval [v,w])
+           (f2,g2) [11];
+    assume homeomorphism (closed_interval [a,b],closed_interval [u,v])
+           (f1,g1) [12];
+    g1 continuous_on closed_interval [u,v]
+    ==> IMAGE g1 (closed_interval [u,v]) = closed_interval [a,b]
+    ==> (!y. y IN closed_interval [u,v] ==> f1 (g1 y) = y)
+    ==> f1 continuous_on closed_interval [a,b]
+    ==> IMAGE f1 (closed_interval [a,b]) = closed_interval [u,v]
+    ==> (!x. x IN closed_interval [a,b] ==> g1 (f1 x) = x)
+    ==> g2 continuous_on closed_interval [v,w]
+    ==> IMAGE g2 (closed_interval [v,w]) = closed_interval [b,c]
+    ==> (!y. y IN closed_interval [v,w] ==> f2 (g2 y) = y)
+    ==> f2 continuous_on closed_interval [b,c]
+    ==> IMAGE f2 (closed_interval [b,c]) = closed_interval [v,w]
+    ==> (!x. x IN closed_interval [b,c] ==> g2 (f2 x) = x)
+    ==> (?f g.
+    homeomorphism (closed_interval [a,c],closed_interval [u,w]) (f,g) /\
+    f a = u /\
+    f c = w /\
+    (!x.
+        real_le (drop a) (drop x) /\ real_le (drop x) (drop b)
+        ==> f x = f1 x) /\
+    (!x.
+        real_le (drop b) (drop x) /\ real_le (drop x) (drop c)
+        ==> f x = f2 x)) [13]
+    proof
+      assume (g1 continuous_on closed_interval [u,v]) [14];
+      assume (IMAGE g1 (closed_interval [u,v]) = closed_interval [a,b]) [15];
+      assume !y. y IN closed_interval [u,v] ==> f1 (g1 y) = y [16];
+      assume (f1 continuous_on closed_interval [a,b]) [17];
+      assume (IMAGE f1 (closed_interval [a,b]) = closed_interval [u,v]) [18];
+      assume !x. x IN closed_interval [a,b] ==> g1 (f1 x) = x [19];
+      assume (g2 continuous_on closed_interval [v,w]) [20];
+      assume (IMAGE g2 (closed_interval [v,w]) = closed_interval [b,c]) [21];
+      assume !y. y IN closed_interval [v,w] ==> f2 (g2 y) = y [22];
+      assume (f2 continuous_on closed_interval [b,c]) [23];
+      assume (IMAGE f2 (closed_interval [b,c]) = closed_interval [v,w]) [24];
+      assume !x. x IN closed_interval [b,c] ==> g2 (f2 x) = x [25];
+      ({x | x IN closed_interval [a,c] /\ real_le (drop x) (drop b)} SUBSET
+      closed_interval [a,b]) [26]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [SUBSET; FORALL_DROP; IN_ELIM_THM; IN_INTERVAL_1]),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,16,15,14;
+      f1 continuous_on
+      {x | x IN closed_interval [a,c] /\ real_le (drop x) (drop b)} [27]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET)))),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,26;
+      ({x | x IN closed_interval [a,c] /\ real_le (drop b) (drop x)} SUBSET
+      closed_interval [b,c]) [28]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [SUBSET; FORALL_DROP; IN_ELIM_THM; IN_INTERVAL_1]),10,9,8,7,6,5,4,3,25,24,22,21,20,19,18,17,16,15,14;
+      f2 continuous_on
+      {x | x IN closed_interval [a,c] /\ real_le (drop b) (drop x)} [29]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET)))),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,28;
+      f1 continuous_on
+      {x | x IN closed_interval [a,c] /\ real_le (drop x) (drop b)} /\
+      f2 continuous_on
+      {x | x IN closed_interval [a,c] /\ real_le (drop b) (drop x)} [30]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,27,29;
+      f1 continuous_on
+      {x | x IN closed_interval [a,c] /\ real_le (drop x) (drop b)} /\
+      f2 continuous_on
+      {x | x IN closed_interval [a,c] /\ real_le (drop b) (drop x)} /\
+      lift o drop continuous_on closed_interval [a,c] /\
+      (!x.
+           x IN closed_interval [a,c] /\ drop x = drop b
+           ==> f1 x = f2 x) [31]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [o_DEF; LIFT_DROP; CONTINUOUS_ON_ID; DROP_EQ]),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,30;
+      ((\x. if real_le (drop x) (drop b) then f1 x else f2 x) continuous_on
+      closed_interval [a,c]) [32]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_ON_CASES_LE),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,31;
+      (!x.
+           (real_le (drop a) (drop x) /\ real_le (drop x) (drop c)) =
+           (real_le (drop a) (drop x) /\ real_le (drop x) (drop b) \/
+            real_le (drop b) (drop x) /\ real_le (drop x) (drop c))) /\
+      (!x.
+           (real_le (drop u) (drop x) /\ real_le (drop x) (drop w)) =
+           (real_le (drop u) (drop x) /\ real_le (drop x) (drop v) \/
+            real_le (drop v) (drop x) /\ real_le (drop x) (drop w))) [33]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14;
+      (closed_interval [a,c] =
+      closed_interval [a,b] UNION closed_interval [b,c] /\
+      closed_interval [u,w] =
+      closed_interval [u,v] UNION closed_interval [v,w]) [34]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_UNION; IN_INTERVAL_1]),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,33;
+      !x.
+          x IN closed_interval [a,b]
+          ==> (\x. if real_le (drop x) (drop b) then f1 x else f2 x) x =
+              f1 x [35]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC
+  [IN_INTERVAL_1; REAL_ARITH (parse_term "b <= c ==> (c <= b <=> c = b)")])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,17,16,15,14;
+      IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [a,b]) =
+      IMAGE f1 (closed_interval [a,b]) [36]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IMAGE_EQ),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,17,16,15,14,35;
+      (IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [a,b]) =
+      closed_interval [u,v]) [37]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,36;
+      !x.
+          real_le (drop b) (drop x) /\ real_le (drop x) (drop c)
+          ==> (if drop x = drop b then f1 x else f2 x) = f2 x [38]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [DROP_EQ]),10,9,8,7,6,5,4,3,25,23,22,21,20,19,18,17,16,15,14;
+      !x.
+          x IN closed_interval [b,c]
+          ==> (\x. if real_le (drop x) (drop b) then f1 x else f2 x) x =
+              f2 x [39]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC
+  [IN_INTERVAL_1; REAL_ARITH (parse_term "b <= c ==> (c <= b <=> c = b)")])),10,9,8,7,6,5,4,3,25,23,22,21,20,19,18,17,16,15,14,38;
+      IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [b,c]) =
+      IMAGE f2 (closed_interval [b,c]) [40]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IMAGE_EQ),10,9,8,7,6,5,4,3,25,23,22,21,20,19,18,17,16,15,14,39;
+      (IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [b,c]) =
+      closed_interval [v,w]) [41]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,40;
+      (IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [a,b]) UNION
+      IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [b,c]) =
+      closed_interval [u,v] UNION closed_interval [v,w]) [42]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (BINOP_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,37,41;
+      (IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [a,b] UNION closed_interval [b,c]) =
+      closed_interval [u,v] UNION closed_interval [v,w]) [43]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_UNION]),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,42;
+      (IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [a,c]) =
+      closed_interval [u,w]) [44]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval[a:real^1,c] = interval[a,b] UNION interval[b,c] /\\\n        interval[u:real^1,w] = interval[u,v] UNION interval[v,w]")
+  (CONJUNCTS_THEN SUBST1_TAC)),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,34,43;
+      !x y.
+          (lift x IN closed_interval [a,c] /\
+           lift y IN closed_interval [a,c] /\
+           (if real_le (drop (lift x)) (drop b)
+            then f1 (lift x)
+            else f2 (lift x)) =
+           (if real_le (drop (lift y)) (drop b)
+            then f1 (lift y)
+            else f2 (lift y))
+           ==> lift x = lift y) =
+          (lift y IN closed_interval [a,c] /\
+           lift x IN closed_interval [a,c] /\
+           (if real_le (drop (lift y)) (drop b)
+            then f1 (lift y)
+            else f2 (lift y)) =
+           (if real_le (drop (lift x)) (drop b)
+            then f1 (lift x)
+            else f2 (lift x))
+           ==> lift y = lift x) [45]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14;
+      !x y.
+          real_lt (drop x) (drop y)
+          ==> (real_le (drop a) (drop x) /\ real_le (drop x) (drop c)) /\
+              (real_le (drop a) (drop y) /\ real_le (drop y) (drop c)) /\
+              (if real_le (drop x) (drop b) then f1 x else f2 x) =
+              (if real_le (drop y) (drop b) then f1 y else f2 y)
+          ==> x = y [46]
+      proof
+        let x y be real^1;
+        real_lt (drop x) (drop y)
+        ==> (real_le (drop a) (drop x) /\ real_le (drop x) (drop c)) /\
+            (real_le (drop a) (drop y) /\ real_le (drop y) (drop c)) /\
+            (if real_le (drop x) (drop b) then f1 x else f2 x) =
+            (if real_le (drop y) (drop b) then f1 y else f2 y)
+        ==> x = y [47]
+        proof
+          assume real_lt (drop x) (drop y) [48];
+          real_le (drop y) (drop b)
+          ==> (real_le (drop a) (drop x) /\ real_le (drop x) (drop c)) /\
+              (real_le (drop a) (drop y) /\ real_le (drop y) (drop c)) /\
+              (if real_le (drop x) (drop b) then f1 x else f2 x) =
+              (if real_le (drop y) (drop b) then f1 y else f2 y)
+          ==> x = y [49]
+          proof
+            assume real_le (drop y) (drop b) [50];
+            real_le (drop x) (drop b)
+            ==> (real_le (drop a) (drop x) /\
+                 real_le (drop x) (drop c)) /\
+                (real_le (drop a) (drop y) /\
+                 real_le (drop y) (drop c)) /\
+                f1 x = f1 y
+            ==> x = y [51]
+            proof
+              assume real_le (drop x) (drop b) [52];
+              real_le (drop x) (drop b)
+              ==> real_le (drop y) (drop b)
+              ==> real_lt (drop x) (drop y)
+              ==> g1 continuous_on closed_interval [u,v]
+              ==> IMAGE g1 (closed_interval [u,v]) =
+                  closed_interval [a,b]
+              ==> (!y.
+                       real_le (drop u) (drop y) /\
+                       real_le (drop y) (drop v)
+                       ==> f1 (g1 y) = y)
+              ==> f1 continuous_on closed_interval [a,b]
+              ==> IMAGE f1 (closed_interval [a,b]) =
+                  closed_interval [u,v]
+              ==> (!x.
+                       real_le (drop a) (drop x) /\
+                       real_le (drop x) (drop b)
+                       ==> g1 (f1 x) = x)
+              ==> g2 continuous_on closed_interval [v,w]
+              ==> IMAGE g2 (closed_interval [v,w]) =
+                  closed_interval [b,c]
+              ==> (!y.
+                       real_le (drop v) (drop y) /\
+                       real_le (drop y) (drop w)
+                       ==> f2 (g2 y) = y)
+              ==> f2 continuous_on closed_interval [b,c]
+              ==> IMAGE f2 (closed_interval [b,c]) =
+                  closed_interval [v,w]
+              ==> (!x.
+                       real_le (drop b) (drop x) /\
+                       real_le (drop x) (drop c)
+                       ==> g2 (f2 x) = x)
+              ==> (real_le (drop a) (drop x) /\
+                   real_le (drop x) (drop c)) /\
+                  (real_le (drop a) (drop y) /\
+                   real_le (drop y) (drop c)) /\
+                  f1 x = f1 y
+              ==> x = y [53]
+              proof
+                assume real_le (drop x) (drop b) [54];
+                assume real_le (drop y) (drop b) [55];
+                assume real_lt (drop x) (drop y) [56];
+                assume (g1 continuous_on closed_interval [u,v]) [57];
+                assume (IMAGE g1 (closed_interval [u,v]) =
+                       closed_interval [a,b]) [58];
+                assume !y.
+                           real_le (drop u) (drop y) /\
+                           real_le (drop y) (drop v)
+                           ==> f1 (g1 y) = y [59];
+                assume (f1 continuous_on closed_interval [a,b]) [60];
+                assume (IMAGE f1 (closed_interval [a,b]) =
+                       closed_interval [u,v]) [61];
+                assume !x.
+                           real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop b)
+                           ==> g1 (f1 x) = x [62];
+                assume (g2 continuous_on closed_interval [v,w]) [63];
+                assume (IMAGE g2 (closed_interval [v,w]) =
+                       closed_interval [b,c]) [64];
+                assume !y.
+                           real_le (drop v) (drop y) /\
+                           real_le (drop y) (drop w)
+                           ==> f2 (g2 y) = y [65];
+                assume (f2 continuous_on closed_interval [b,c]) [66];
+                assume (IMAGE f2 (closed_interval [b,c]) =
+                       closed_interval [v,w]) [67];
+                assume !x.
+                           real_le (drop b) (drop x) /\
+                           real_le (drop x) (drop c)
+                           ==> g2 (f2 x) = x [68];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),10,9,8,7,6,5,4,3,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1; REAL_NOT_LE])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,50,52,53;
+            ~real_le (drop x) (drop b)
+            ==> (real_le (drop a) (drop x) /\
+                 real_le (drop x) (drop c)) /\
+                (real_le (drop a) (drop y) /\
+                 real_le (drop y) (drop c)) /\
+                f2 x = f1 y
+            ==> x = y [69]
+            proof
+              assume ~real_le (drop x) (drop b) [70];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,50,70;
+            (real_le (drop a) (drop x) /\ real_le (drop x) (drop c)) /\
+            (real_le (drop a) (drop y) /\ real_le (drop y) (drop c)) /\
+            (if real_le (drop x) (drop b) then f1 x else f2 x) = f1 y
+            ==> x = y [71]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,50,51,69;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,50,71;
+          ~real_le (drop y) (drop b)
+          ==> (real_le (drop a) (drop x) /\ real_le (drop x) (drop c)) /\
+              (real_le (drop a) (drop y) /\ real_le (drop y) (drop c)) /\
+              (if real_le (drop x) (drop b) then f1 x else f2 x) =
+              (if real_le (drop y) (drop b) then f1 y else f2 y)
+          ==> x = y [72]
+          proof
+            assume ~real_le (drop y) (drop b) [73];
+            real_le (drop x) (drop b)
+            ==> (real_le (drop a) (drop x) /\
+                 real_le (drop x) (drop c)) /\
+                (real_le (drop a) (drop y) /\
+                 real_le (drop y) (drop c)) /\
+                f1 x = f2 y
+            ==> x = y [74]
+            proof
+              assume real_le (drop x) (drop b) [75];
+              real_le (drop x) (drop b)
+              ==> real_lt (drop b) (drop y)
+              ==> real_lt (drop x) (drop y)
+              ==> g1 continuous_on closed_interval [u,v]
+              ==> IMAGE g1 (closed_interval [u,v]) =
+                  closed_interval [a,b]
+              ==> (!y.
+                       real_le (drop u) (drop y) /\
+                       real_le (drop y) (drop v)
+                       ==> f1 (g1 y) = y)
+              ==> f1 continuous_on closed_interval [a,b]
+              ==> IMAGE f1 (closed_interval [a,b]) =
+                  closed_interval [u,v]
+              ==> (!x.
+                       real_le (drop a) (drop x) /\
+                       real_le (drop x) (drop b)
+                       ==> g1 (f1 x) = x)
+              ==> g2 continuous_on closed_interval [v,w]
+              ==> IMAGE g2 (closed_interval [v,w]) =
+                  closed_interval [b,c]
+              ==> (!y.
+                       real_le (drop v) (drop y) /\
+                       real_le (drop y) (drop w)
+                       ==> f2 (g2 y) = y)
+              ==> f2 continuous_on closed_interval [b,c]
+              ==> IMAGE f2 (closed_interval [b,c]) =
+                  closed_interval [v,w]
+              ==> (!x.
+                       real_le (drop b) (drop x) /\
+                       real_le (drop x) (drop c)
+                       ==> g2 (f2 x) = x)
+              ==> (real_le (drop a) (drop x) /\
+                   real_le (drop x) (drop c)) /\
+                  (real_le (drop a) (drop y) /\
+                   real_le (drop y) (drop c)) /\
+                  f1 x = f2 y
+              ==> x = y [76]
+              proof
+                assume real_le (drop x) (drop b) [77];
+                assume real_lt (drop b) (drop y) [78];
+                assume real_lt (drop x) (drop y) [79];
+                assume (g1 continuous_on closed_interval [u,v]) [80];
+                assume (IMAGE g1 (closed_interval [u,v]) =
+                       closed_interval [a,b]) [81];
+                assume !y.
+                           real_le (drop u) (drop y) /\
+                           real_le (drop y) (drop v)
+                           ==> f1 (g1 y) = y [82];
+                assume (f1 continuous_on closed_interval [a,b]) [83];
+                assume (IMAGE f1 (closed_interval [a,b]) =
+                       closed_interval [u,v]) [84];
+                assume !x.
+                           real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop b)
+                           ==> g1 (f1 x) = x [85];
+                assume (g2 continuous_on closed_interval [v,w]) [86];
+                assume (IMAGE g2 (closed_interval [v,w]) =
+                       closed_interval [b,c]) [87];
+                assume !y.
+                           real_le (drop v) (drop y) /\
+                           real_le (drop y) (drop w)
+                           ==> f2 (g2 y) = y [88];
+                assume (f2 continuous_on closed_interval [b,c]) [89];
+                assume (IMAGE f2 (closed_interval [b,c]) =
+                       closed_interval [v,w]) [90];
+                assume !x.
+                           real_le (drop b) (drop x) /\
+                           real_le (drop x) (drop c)
+                           ==> g2 (f2 x) = x [91];
+                f1 x = f2 y
+                ==> real_le (drop y) (drop c)
+                ==> real_le (drop a) (drop y)
+                ==> real_le (drop x) (drop c)
+                ==> real_le (drop a) (drop x)
+                ==> x = y [92]
+                proof
+                  assume f1 x = f2 y [93];
+                  assume real_le (drop y) (drop c) [94];
+                  assume real_le (drop a) (drop y) [95];
+                  assume real_le (drop x) (drop c) [96];
+                  assume real_le (drop a) (drop x) [97];
+                  (x IN closed_interval [a,b]) [98]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [IN_INTERVAL_1]),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,83,82,81,80,79,78,77,97,96,95,94,93;
+                  f1 x IN IMAGE f1 (closed_interval [a,b]) [99]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FUN_IN_IMAGE),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,83,82,81,80,79,78,77,97,96,95,94,93,98;
+                  (f1 x IN closed_interval [u,v]) [100]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th])),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,99;
+                  real_le (drop b) (drop y) [101]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,91,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93;
+                  (y IN closed_interval [b,c]) [102]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_INTERVAL_1]),10,9,8,7,6,5,4,3,91,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,101;
+                  f2 y IN IMAGE f2 (closed_interval [b,c]) [103]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FUN_IN_IMAGE),10,9,8,7,6,5,4,3,91,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,102;
+                  (f2 y IN closed_interval [v,w]) [104]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th])),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,103;
+                  (f1 x IN closed_interval [v,w]) [105]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,104;
+                  (f1 x IN closed_interval [u,v] /\
+                  f1 x IN closed_interval [v,w]) [106]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,100,105;
+                  (f1 x IN
+                  closed_interval [u,v] INTER closed_interval [v,w]) [107]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER]),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,106;
+                  f1 x = v ==> x = y [108]
+                  proof
+                    assume f1 x = v [109];
+                    f1 x = f1 b /\ f2 y = f2 b [110]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109;
+                    real_le (drop a) (drop x) /\
+                    real_le (drop x) (drop b) [111]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,84,83,82,81,80,79,78,77,97,96,95,94,93,109;
+                    g1 (f1 x) = x [112]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,111;
+                    real_le (drop a) (drop b) /\
+                    real_le (drop b) (drop b) [113]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,84,83,82,81,80,79,78,77,97,96,95,94,93,109;
+                    g1 (f1 b) = b [114]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,113;
+                    real_le (drop b) (drop y) /\
+                    real_le (drop y) (drop c) [115]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109;
+                    g2 (f2 y) = y [116]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,115;
+                    real_le (drop b) (drop b) /\
+                    real_le (drop b) (drop c) [117]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109;
+                    g2 (f2 b) = b [118]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,117;
+                    g1 (f1 x) = x /\
+                    g1 (f1 b) = b /\
+                    g2 (f2 y) = y /\
+                    g2 (f2 b) = b [119]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,112,114,116,118;
+                    ?g1 g2.
+                        g1 (f1 x) = x /\
+                        g1 (f1 b) = b /\
+                        g2 (f2 y) = y /\
+                        g2 (f2 b) = b [120]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "g1:real^1->real^1"; parse_term "g2:real^1->real^1"]),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,119;
+                    f1 x = f1 b /\ f2 y = f2 b ==> x = y [121]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term
+        "!g1:real^1->real^1 g2:real^1->real^1.\n          g1(f1 x) = x /\\ g1(f1 b) = b /\\ g2(f2 y) = y /\\ g2(f2 b) = b\n          ==> f1 x = f1 b /\\ f2 y = f2 b ==> x = y"))),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,120;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(f1:real^1->real^1) x = f1 b /\\ (f2:real^1->real^1) y = f2 b")
+  MP_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,109,110,121;
+                  drop (f1 x) = drop v ==> x = y [122]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DROP_EQ]),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,108;
+                  (real_le (drop u) (drop (f1 x)) /\
+                   real_le (drop (f1 x)) (drop v)) /\
+                  real_le (drop v) (drop (f1 x)) /\
+                  real_le (drop (f1 x)) (drop w)
+                  ==> x = y [123]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) MP_TAC
+     (MATCH_MP
+        (REAL_ARITH
+           (parse_term
+              "(a <= x /\\ x <= b) /\\ (b <= x /\\ x <= c) ==> x = b"))))),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,122;
+                  f1 x IN
+                  closed_interval [u,v] INTER closed_interval [v,w]
+                  ==> x = y [124]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER; IN_INTERVAL_1]),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,123;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(f1:real^1->real^1) x IN interval[u,v] INTER interval[v,w]")
+  MP_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,97,96,95,94,93,107,124;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),10,9,8,7,6,5,4,3,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,92;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1; REAL_NOT_LE])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,73,75,76;
+            ~real_le (drop x) (drop b)
+            ==> (real_le (drop a) (drop x) /\
+                 real_le (drop x) (drop c)) /\
+                (real_le (drop a) (drop y) /\
+                 real_le (drop y) (drop c)) /\
+                f2 x = f2 y
+            ==> x = y [125]
+            proof
+              assume ~real_le (drop x) (drop b) [126];
+              real_lt (drop b) (drop x)
+              ==> real_lt (drop b) (drop y)
+              ==> real_lt (drop x) (drop y)
+              ==> g1 continuous_on closed_interval [u,v]
+              ==> IMAGE g1 (closed_interval [u,v]) =
+                  closed_interval [a,b]
+              ==> (!y.
+                       real_le (drop u) (drop y) /\
+                       real_le (drop y) (drop v)
+                       ==> f1 (g1 y) = y)
+              ==> f1 continuous_on closed_interval [a,b]
+              ==> IMAGE f1 (closed_interval [a,b]) =
+                  closed_interval [u,v]
+              ==> (!x.
+                       real_le (drop a) (drop x) /\
+                       real_le (drop x) (drop b)
+                       ==> g1 (f1 x) = x)
+              ==> g2 continuous_on closed_interval [v,w]
+              ==> IMAGE g2 (closed_interval [v,w]) =
+                  closed_interval [b,c]
+              ==> (!y.
+                       real_le (drop v) (drop y) /\
+                       real_le (drop y) (drop w)
+                       ==> f2 (g2 y) = y)
+              ==> f2 continuous_on closed_interval [b,c]
+              ==> IMAGE f2 (closed_interval [b,c]) =
+                  closed_interval [v,w]
+              ==> (!x.
+                       real_le (drop b) (drop x) /\
+                       real_le (drop x) (drop c)
+                       ==> g2 (f2 x) = x)
+              ==> (real_le (drop a) (drop x) /\
+                   real_le (drop x) (drop c)) /\
+                  (real_le (drop a) (drop y) /\
+                   real_le (drop y) (drop c)) /\
+                  f2 x = f2 y
+              ==> x = y [127]
+              proof
+                assume real_lt (drop b) (drop x) [128];
+                assume real_lt (drop b) (drop y) [129];
+                assume real_lt (drop x) (drop y) [130];
+                assume (g1 continuous_on closed_interval [u,v]) [131];
+                assume (IMAGE g1 (closed_interval [u,v]) =
+                       closed_interval [a,b]) [132];
+                assume !y.
+                           real_le (drop u) (drop y) /\
+                           real_le (drop y) (drop v)
+                           ==> f1 (g1 y) = y [133];
+                assume (f1 continuous_on closed_interval [a,b]) [134];
+                assume (IMAGE f1 (closed_interval [a,b]) =
+                       closed_interval [u,v]) [135];
+                assume !x.
+                           real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop b)
+                           ==> g1 (f1 x) = x [136];
+                assume (g2 continuous_on closed_interval [v,w]) [137];
+                assume (IMAGE g2 (closed_interval [v,w]) =
+                       closed_interval [b,c]) [138];
+                assume !y.
+                           real_le (drop v) (drop y) /\
+                           real_le (drop y) (drop w)
+                           ==> f2 (g2 y) = y [139];
+                assume (f2 continuous_on closed_interval [b,c]) [140];
+                assume (IMAGE f2 (closed_interval [b,c]) =
+                       closed_interval [v,w]) [141];
+                assume !x.
+                           real_le (drop b) (drop x) /\
+                           real_le (drop x) (drop c)
+                           ==> g2 (f2 x) = x [142];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LT_IMP_LE]),10,9,8,7,6,5,4,3,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_INTERVAL_1; REAL_NOT_LE])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,73,126,127;
+            (real_le (drop a) (drop x) /\ real_le (drop x) (drop c)) /\
+            (real_le (drop a) (drop y) /\ real_le (drop y) (drop c)) /\
+            (if real_le (drop x) (drop b) then f1 x else f2 x) = f2 y
+            ==> x = y [143]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,73,74,125;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,73,143;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "drop y <= drop b")),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,48,49,72;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,47;
+      !x y.
+          real_lt x y
+          ==> lift x IN closed_interval [a,c] /\
+              lift y IN closed_interval [a,c] /\
+              (if real_le (drop (lift x)) (drop b)
+               then f1 (lift x)
+               else f2 (lift x)) =
+              (if real_le (drop (lift y)) (drop b)
+               then f1 (lift y)
+               else f2 (lift y))
+          ==> lift x = lift y [144]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_DROP; LIFT_DROP; IN_INTERVAL_1]),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,46;
+      (!x y.
+           (lift x IN closed_interval [a,c] /\
+            lift y IN closed_interval [a,c] /\
+            (if real_le (drop (lift x)) (drop b)
+             then f1 (lift x)
+             else f2 (lift x)) =
+            (if real_le (drop (lift y)) (drop b)
+             then f1 (lift y)
+             else f2 (lift y))
+            ==> lift x = lift y) =
+           (lift y IN closed_interval [a,c] /\
+            lift x IN closed_interval [a,c] /\
+            (if real_le (drop (lift y)) (drop b)
+             then f1 (lift y)
+             else f2 (lift y)) =
+            (if real_le (drop (lift x)) (drop b)
+             then f1 (lift x)
+             else f2 (lift x))
+            ==> lift y = lift x)) /\
+      (!x y.
+           real_lt x y
+           ==> lift x IN closed_interval [a,c] /\
+               lift y IN closed_interval [a,c] /\
+               (if real_le (drop (lift x)) (drop b)
+                then f1 (lift x)
+                else f2 (lift x)) =
+               (if real_le (drop (lift y)) (drop b)
+                then f1 (lift y)
+                else f2 (lift y))
+           ==> lift x = lift y) [145]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,45,144;
+      (!x.
+           lift x IN closed_interval [a,c] /\
+           lift x IN closed_interval [a,c] /\
+           (if real_le (drop (lift x)) (drop b)
+            then f1 (lift x)
+            else f2 (lift x)) =
+           (if real_le (drop (lift x)) (drop b)
+            then f1 (lift x)
+            else f2 (lift x))
+           ==> lift x = lift x) /\
+      (!x y.
+           (lift x IN closed_interval [a,c] /\
+            lift y IN closed_interval [a,c] /\
+            (if real_le (drop (lift x)) (drop b)
+             then f1 (lift x)
+             else f2 (lift x)) =
+            (if real_le (drop (lift y)) (drop b)
+             then f1 (lift y)
+             else f2 (lift y))
+            ==> lift x = lift y) =
+           (lift y IN closed_interval [a,c] /\
+            lift x IN closed_interval [a,c] /\
+            (if real_le (drop (lift y)) (drop b)
+             then f1 (lift y)
+             else f2 (lift y)) =
+            (if real_le (drop (lift x)) (drop b)
+             then f1 (lift x)
+             else f2 (lift x))
+            ==> lift y = lift x)) /\
+      (!x y.
+           real_lt x y
+           ==> lift x IN closed_interval [a,c] /\
+               lift y IN closed_interval [a,c] /\
+               (if real_le (drop (lift x)) (drop b)
+                then f1 (lift x)
+                else f2 (lift x)) =
+               (if real_le (drop (lift y)) (drop b)
+                then f1 (lift y)
+                else f2 (lift y))
+           ==> lift x = lift y) [146]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,145;
+      !x y.
+          lift x IN closed_interval [a,c] /\
+          lift y IN closed_interval [a,c] /\
+          (if real_le (drop (lift x)) (drop b)
+           then f1 (lift x)
+           else f2 (lift x)) =
+          (if real_le (drop (lift y)) (drop b)
+           then f1 (lift y)
+           else f2 (lift y))
+          ==> lift x = lift y [147]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_WLOG_LT),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,146;
+      !x y.
+          x IN closed_interval [a,c] /\
+          y IN closed_interval [a,c] /\
+          (if real_le (drop x) (drop b) then f1 x else f2 x) =
+          (if real_le (drop y) (drop b) then f1 y else f2 y)
+          ==> x = y [148]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_LIFT]),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,147;
+      (\x. if real_le (drop x) (drop b) then f1 x else f2 x) continuous_on
+      closed_interval [a,c] /\
+      IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [a,c]) =
+      closed_interval [u,w] /\
+      (!x y.
+           x IN closed_interval [a,c] /\
+           y IN closed_interval [a,c] /\
+           (if real_le (drop x) (drop b) then f1 x else f2 x) =
+           (if real_le (drop y) (drop b) then f1 y else f2 y)
+           ==> x = y) [149]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,32,44,148;
+      compact (closed_interval [a,c]) /\
+      (\x. if real_le (drop x) (drop b) then f1 x else f2 x) continuous_on
+      closed_interval [a,c] /\
+      IMAGE (\x. if real_le (drop x) (drop b) then f1 x else f2 x)
+      (closed_interval [a,c]) =
+      closed_interval [u,w] /\
+      (!x y.
+           x IN closed_interval [a,c] /\
+           y IN closed_interval [a,c] /\
+           (\x. if real_le (drop x) (drop b) then f1 x else f2 x) x =
+           (\x. if real_le (drop x) (drop b) then f1 x else f2 x) y
+           ==> x = y) [150]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [COMPACT_INTERVAL])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,149;
+      ?g.
+          homeomorphism (closed_interval [a,c],closed_interval [u,w])
+          ((\x. if real_le (drop x) (drop b) then f1 x else f2 x),g) [151]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOMEOMORPHISM_COMPACT),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,150;
+      (if c = b then v else w) = w /\
+      (!x.
+           real_le (drop b) (drop x) /\ real_le (drop x) (drop c)
+           ==> (if x = b then v else f2 x) = f2 x) [152]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14;
+      (?g.
+           homeomorphism (closed_interval [a,c],closed_interval [u,w])
+           ((\x. if real_le (drop x) (drop b) then f1 x else f2 x),g)) /\
+      (if c = b then v else w) = w /\
+      (!x.
+           real_le (drop b) (drop x) /\ real_le (drop x) (drop c)
+           ==> (if x = b then v else f2 x) = f2 x) [153]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,151,152;
+      (?g.
+           homeomorphism (closed_interval [a,c],closed_interval [u,w])
+           ((\x. if real_le (drop x) (drop b) then f1 x else f2 x),g)) /\
+      (if real_le (drop c) (drop b) then f1 c else w) = w /\
+      (!x.
+           real_le (drop a) (drop x) /\ real_le (drop x) (drop b)
+           ==> (if real_le (drop x) (drop b) then f1 x else f2 x) =
+               f1 x) /\
+      (!x.
+           real_le (drop b) (drop x) /\ real_le (drop x) (drop c)
+           ==> (if real_le (drop x) (drop b) then f1 x else f2 x) =
+               f2 x) [154]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [DROP_EQ; REAL_ARITH (parse_term "b <= c ==> (c <= b <=> c = b)")]),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,153;
+      ?g.
+          homeomorphism (closed_interval [a,c],closed_interval [u,w])
+          ((\x. if real_le (drop x) (drop b) then f1 x else f2 x),g) /\
+          (\x. if real_le (drop x) (drop b) then f1 x else f2 x) a = u /\
+          (\x. if real_le (drop x) (drop b) then f1 x else f2 x) c = w /\
+          (!x.
+               real_le (drop a) (drop x) /\ real_le (drop x) (drop b)
+               ==> (\x.
+                        if real_le (drop x) (drop b)
+                        then f1 x
+                        else f2 x)
+                   x =
+                   f1 x) /\
+          (!x.
+               real_le (drop b) (drop x) /\ real_le (drop x) (drop c)
+               ==> (\x.
+                        if real_le (drop x) (drop b)
+                        then f1 x
+                        else f2 x)
+                   x =
+                   f2 x) [155]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_EXISTS_AND_THM; REAL_LE_REFL])),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,154;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\x. if drop x <= drop b then (f1:real^1->real^1) x\n                    else f2 x")),10,9,8,7,6,5,4,3,25,24,23,22,21,20,19,18,17,16,15,14,155;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
+  (FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [homeomorphism])))),12,11,10,9,8,7,6,5,4,3,13;
+  !a b c u v w f1 g1 f2 g2.
+      homeomorphism (closed_interval [a,b],closed_interval [u,v])
+      (f1,g1) /\
+      homeomorphism (closed_interval [b,c],closed_interval [v,w])
+      (f2,g2)
+      ==> (real_le (drop a) (drop b) /\ real_le (drop b) (drop c)) /\
+          (real_le (drop u) (drop v) /\ real_le (drop v) (drop w)) /\
+          f1 a = u /\
+          f1 b = v /\
+          f2 b = v /\
+          f2 c = w
+      ==> (?f g.
+               homeomorphism
+               (closed_interval [a,c],closed_interval [u,w])
+               (f,g) /\
+               f a = u /\
+               f c = w /\
+               (!x.
+                    real_le (drop a) (drop x) /\
+                    real_le (drop x) (drop b)
+                    ==> f x = f1 x) /\
+               (!x.
+                    real_le (drop b) (drop x) /\
+                    real_le (drop x) (drop c)
+                    ==> f x = f2 x)) [156]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_INTERVAL_1]),156;
+|miz})) in
+  let lemma3 = Miz3_inline.prove
    (`!a b c d u v:real^1.
           interval[c,d] SUBSET interval(a,b) /\
           interval[u,v] SUBSET interval(a,b) /\
@@ -137624,44 +140011,1028 @@ let HOMEOMORPHISM_GROUPING_POINTS_EXISTS = prove
           ==> ?f g. homeomorphism (interval[a,b],interval[a,b]) (f,g) /\
                     f a = a /\ f b = b /\
                     !x. x IN interval[c,d] ==> f(x) IN interval[u,v]`,
-    REPEAT GEN_TAC THEN
-    REWRITE_TAC[SUBSET_INTERVAL_1; INTERVAL_NE_EMPTY_1] THEN
-    ASM_CASES_TAC `drop u < drop v` THEN
-    ASM_SIMP_TAC[REAL_ARITH `u < v ==> ~(v < u)`] THEN
-    ASM_CASES_TAC `interval[c:real^1,d] = {}` THENL
-     [DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-      REPEAT(EXISTS_TAC `I:real^1->real^1`) THEN
-      REWRITE_TAC[HOMEOMORPHISM_I; NOT_IN_EMPTY; I_THM];
-      RULE_ASSUM_TAC(REWRITE_RULE[INTERVAL_NE_EMPTY_1]) THEN
-      ASM_SIMP_TAC[REAL_ARITH `c <= d ==> ~(d < c)`] THEN STRIP_TAC] THEN
-    MP_TAC(ISPECL [`d:real^1`; `b:real^1`; `v:real^1`; `b:real^1`] lemma1) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`f3:real^1->real^1`; `g3:real^1->real^1`] THEN
-    DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-    MP_TAC(ISPECL [`c:real^1`; `d:real^1`; `u:real^1`; `v:real^1`] lemma1) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`f2:real^1->real^1`; `g2:real^1->real^1`] THEN
-    DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-    MP_TAC(ISPECL [`a:real^1`; `c:real^1`; `a:real^1`; `u:real^1`] lemma1) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`f1:real^1->real^1`; `g1:real^1->real^1`] THEN
-    DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-    GEN_REWRITE_TAC I [IMP_IMP] THEN DISCH_THEN(fun th ->
-      ASSUME_TAC(CONJUNCT2 th) THEN MP_TAC(MATCH_MP lemma2 th)) THEN
-    ASM_SIMP_TAC[IN_INTERVAL_1; REAL_LT_IMP_LE; LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`f4:real^1->real^1`; `g4:real^1->real^1`] THEN
-    DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-    GEN_REWRITE_TAC I [IMP_IMP] THEN DISCH_THEN(MP_TAC o MATCH_MP lemma2) THEN
-    ASM_SIMP_TAC[IN_INTERVAL_1; REAL_LT_IMP_LE; LEFT_IMP_EXISTS_THM] THEN
-    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN SIMP_TAC[] THEN
-    DISCH_THEN(STRIP_ASSUME_TAC o CONJUNCT2) THEN
-    X_GEN_TAC `x:real^1` THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [HOMEOMORPHISM]) THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[SUBSET; FORALL_IN_IMAGE; IN_INTERVAL_1]) THEN
-    SUBGOAL_THEN `drop a <= drop x` ASSUME_TAC THENL
-     [ASM_REAL_ARITH_TAC; ASM_SIMP_TAC[]]) in
-  let lemma4 = prove
+    ("@binding:Multivariate/paths.ml:14375:15:__miz3_local_709289:0", {miz|!(a :real^1) b c d u v.
+    closed_interval [c,d] SUBSET open_interval ((a :real^1),b) /\
+    closed_interval [u,v] SUBSET open_interval ((a :real^1),b) /\
+    ~(open_interval (c,d) = {}) /\
+    ~(open_interval (u,v) = {})
+    ==> (?f g.
+             homeomorphism
+             (closed_interval [(a :real^1),b],
+              closed_interval [(a :real^1),b])
+             (f,g) /\
+             f (a :real^1) = (a :real^1) /\
+             f b = b /\
+             (!x.
+                  x IN closed_interval [c,d]
+                  ==> f x IN closed_interval [u,v])) [1]
+proof
+  let a b c d u v be real^1;
+  real_lt (drop u) (drop v)
+  ==> (real_lt (drop d) (drop c) \/
+       real_lt (drop a) (drop c) /\
+       real_le (drop c) (drop d) /\
+       real_lt (drop d) (drop b)) /\
+      (real_lt (drop v) (drop u) \/
+       real_lt (drop a) (drop u) /\
+       real_le (drop u) (drop v) /\
+       real_lt (drop v) (drop b)) /\
+      real_lt (drop c) (drop d) /\
+      real_lt (drop u) (drop v)
+  ==> (?f g.
+           homeomorphism (closed_interval [a,b],closed_interval [a,b])
+           (f,g) /\
+           f a = a /\
+           f b = b /\
+           (!x.
+                x IN closed_interval [c,d]
+                ==> f x IN closed_interval [u,v])) [2]
+  proof
+    assume real_lt (drop u) (drop v) [3];
+    closed_interval [c,d] = {}
+    ==> (real_lt (drop d) (drop c) \/
+    real_lt (drop a) (drop c) /\
+    real_le (drop c) (drop d) /\
+    real_lt (drop d) (drop b)) /\
+    (real_lt (drop a) (drop u) /\
+    real_le (drop u) (drop v) /\
+    real_lt (drop v) (drop b)) /\
+    real_lt (drop c) (drop d)
+    ==> (?f g.
+    homeomorphism (closed_interval [a,b],closed_interval [a,b]) (f,g) /\
+    f a = a /\
+    f b = b /\
+    (!x. x IN closed_interval [c,d] ==> f x IN closed_interval [u,v])) [4]
+    proof
+      assume closed_interval [c,d] = {} [5];
+      (real_lt (drop d) (drop c) \/
+       real_lt (drop a) (drop c) /\
+       real_le (drop c) (drop d) /\
+       real_lt (drop d) (drop b)) /\
+      (real_lt (drop a) (drop u) /\
+       real_le (drop u) (drop v) /\
+       real_lt (drop v) (drop b)) /\
+      real_lt (drop c) (drop d)
+      ==> (?f g.
+               homeomorphism
+               (closed_interval [a,b],closed_interval [a,b])
+               (f,g) /\
+               f a = a /\
+               f b = b /\
+               (!x.
+                    x IN closed_interval [c,d]
+                    ==> f x IN closed_interval [u,v])) [6]
+      proof
+        assume (real_lt (drop d) (drop c) \/
+                real_lt (drop a) (drop c) /\
+                real_le (drop c) (drop d) /\
+                real_lt (drop d) (drop b)) /\
+               (real_lt (drop a) (drop u) /\
+                real_le (drop u) (drop v) /\
+                real_lt (drop v) (drop b)) /\
+               real_lt (drop c) (drop d) [7];
+        homeomorphism (closed_interval [a,b],closed_interval [a,b])
+        (I,I) /\
+        I a = a /\
+        I b = b /\
+        (!x. x IN {} ==> I x IN closed_interval [u,v]) [8]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [HOMEOMORPHISM_I; NOT_IN_EMPTY; I_THM]),3,5,7;
+        ?f g.
+            homeomorphism (closed_interval [a,b],closed_interval [a,b])
+            (f,g) /\
+            f a = a /\
+            f b = b /\
+            (!x. x IN {} ==> f x IN closed_interval [u,v]) [9]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (EXISTS_TAC (parse_term "I:real^1->real^1"))),3,5,7,8;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),3,5,7,9;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),3,5,6;
+    ~(closed_interval [c,d] = {})
+    ==> (real_lt (drop d) (drop c) \/
+    real_lt (drop a) (drop c) /\
+    real_le (drop c) (drop d) /\
+    real_lt (drop d) (drop b)) /\
+    (real_lt (drop a) (drop u) /\
+    real_le (drop u) (drop v) /\
+    real_lt (drop v) (drop b)) /\
+    real_lt (drop c) (drop d)
+    ==> (?f g.
+    homeomorphism (closed_interval [a,b],closed_interval [a,b]) (f,g) /\
+    f a = a /\
+    f b = b /\
+    (!x. x IN closed_interval [c,d] ==> f x IN closed_interval [u,v])) [10]
+    proof
+      assume ~(closed_interval [c,d] = {}) [11];
+      real_le (drop c) (drop d)
+      ==> (real_lt (drop d) (drop c) \/
+           real_lt (drop a) (drop c) /\
+           real_le (drop c) (drop d) /\
+           real_lt (drop d) (drop b)) /\
+          (real_lt (drop a) (drop u) /\
+           real_le (drop u) (drop v) /\
+           real_lt (drop v) (drop b)) /\
+          real_lt (drop c) (drop d)
+      ==> (?f g.
+               homeomorphism
+               (closed_interval [a,b],closed_interval [a,b])
+               (f,g) /\
+               f a = a /\
+               f b = b /\
+               (!x.
+                    x IN closed_interval [c,d]
+                    ==> f x IN closed_interval [u,v])) [12]
+      proof
+        assume real_le (drop c) (drop d) [13];
+        real_lt (drop c) (drop d)
+        ==> real_lt (drop v) (drop b)
+        ==> real_le (drop u) (drop v)
+        ==> real_lt (drop a) (drop u)
+        ==> real_lt (drop d) (drop b)
+        ==> real_lt (drop a) (drop c)
+        ==> (?f g.
+                 homeomorphism
+                 (closed_interval [a,b],closed_interval [a,b])
+                 (f,g) /\
+                 f a = a /\
+                 f b = b /\
+                 (!x.
+                      x IN closed_interval [c,d]
+                      ==> f x IN closed_interval [u,v])) [14]
+        proof
+          assume real_lt (drop c) (drop d) [15];
+          assume real_lt (drop v) (drop b) [16];
+          assume real_le (drop u) (drop v) [17];
+          assume real_lt (drop a) (drop u) [18];
+          assume real_lt (drop d) (drop b) [19];
+          assume real_lt (drop a) (drop c) [20];
+          !g3 f3.
+              homeomorphism
+              (closed_interval [d,b],closed_interval [v,b])
+              (f3,g3) /\
+              f3 d = v /\
+              f3 b = b
+              ==> (?f g.
+                       homeomorphism
+                       (closed_interval [a,b],closed_interval [a,b])
+                       (f,g) /\
+                       f a = a /\
+                       f b = b /\
+                       (!x.
+                            x IN closed_interval [c,d]
+                            ==> f x IN closed_interval [u,v])) [21]
+          proof
+            let g3 f3 be real^1->real^1;
+            f3 b = b
+            ==> f3 d = v
+            ==> homeomorphism
+                (closed_interval [d,b],closed_interval [v,b])
+                (f3,g3)
+            ==> (?f g.
+                     homeomorphism
+                     (closed_interval [a,b],closed_interval [a,b])
+                     (f,g) /\
+                     f a = a /\
+                     f b = b /\
+                     (!x.
+                          x IN closed_interval [c,d]
+                          ==> f x IN closed_interval [u,v])) [22]
+            proof
+              assume f3 b = b [23];
+              assume f3 d = v [24];
+              !g2 f2.
+                  homeomorphism
+                  (closed_interval [c,d],closed_interval [u,v])
+                  (f2,g2) /\
+                  f2 c = u /\
+                  f2 d = v
+                  ==> homeomorphism
+                      (closed_interval [d,b],closed_interval [v,b])
+                      (f3,g3)
+                  ==> (?f g.
+                           homeomorphism
+                           (closed_interval [a,b],
+                            closed_interval [a,b])
+                           (f,g) /\
+                           f a = a /\
+                           f b = b /\
+                           (!x.
+                                x IN closed_interval [c,d]
+                                ==> f x IN closed_interval [u,v])) [25]
+              proof
+                let g2 f2 be real^1->real^1;
+                f2 d = v
+                ==> f2 c = u
+                ==> homeomorphism
+                    (closed_interval [c,d],closed_interval [u,v])
+                    (f2,g2)
+                ==> homeomorphism
+                    (closed_interval [d,b],closed_interval [v,b])
+                    (f3,g3)
+                ==> (?f g.
+                         homeomorphism
+                         (closed_interval [a,b],closed_interval [a,b])
+                         (f,g) /\
+                         f a = a /\
+                         f b = b /\
+                         (!x.
+                              x IN closed_interval [c,d]
+                              ==> f x IN closed_interval [u,v])) [26]
+                proof
+                  assume f2 d = v [27];
+                  assume f2 c = u [28];
+                  !g1 f1.
+                      homeomorphism
+                      (closed_interval [a,c],closed_interval [a,u])
+                      (f1,g1) /\
+                      f1 a = a /\
+                      f1 c = u
+                      ==> homeomorphism
+                          (closed_interval [c,d],closed_interval [u,v])
+                          (f2,g2)
+                      ==> homeomorphism
+                          (closed_interval [d,b],closed_interval [v,b])
+                          (f3,g3)
+                      ==> (?f g.
+                               homeomorphism
+                               (closed_interval [a,b],
+                                closed_interval [a,b])
+                               (f,g) /\
+                               f a = a /\
+                               f b = b /\
+                               (!x.
+                                    x IN closed_interval [c,d]
+                                    ==> f x IN closed_interval [u,v])) [29]
+                  proof
+                    let g1 f1 be real^1->real^1;
+                    f1 c = u
+                    ==> f1 a = a
+                    ==> homeomorphism
+                        (closed_interval [a,c],closed_interval [a,u])
+                        (f1,g1)
+                    ==> homeomorphism
+                        (closed_interval [c,d],closed_interval [u,v])
+                        (f2,g2)
+                    ==> homeomorphism
+                        (closed_interval [d,b],closed_interval [v,b])
+                        (f3,g3)
+                    ==> (?f g.
+                             homeomorphism
+                             (closed_interval [a,b],
+                              closed_interval [a,b])
+                             (f,g) /\
+                             f a = a /\
+                             f b = b /\
+                             (!x.
+                                  x IN closed_interval [c,d]
+                                  ==> f x IN closed_interval [u,v])) [30]
+                    proof
+                      assume f1 c = u [31];
+                      assume f1 a = a [32];
+                      homeomorphism
+                      (closed_interval [c,d],closed_interval [u,v])
+                      (f2,g2)
+                      ==> (c IN closed_interval [a,d] /\
+                           u IN closed_interval [a,v] /\
+                           f1 a = a /\
+                           f1 c = u /\
+                           f2 c = u /\
+                           f2 d = v
+                           ==> (?f g.
+                                    homeomorphism
+                                    (closed_interval [a,d],
+                                     closed_interval [a,v])
+                                    (f,g) /\
+                                    f a = a /\
+                                    f d = v /\
+                                    (!x.
+                                         x IN closed_interval [a,c]
+                                         ==> f x = f1 x) /\
+                                    (!x.
+                                         x IN closed_interval [c,d]
+                                         ==> f x = f2 x)))
+                      ==> homeomorphism
+                          (closed_interval [d,b],closed_interval [v,b])
+                          (f3,g3)
+                      ==> (?f g.
+                               homeomorphism
+                               (closed_interval [a,b],
+                                closed_interval [a,b])
+                               (f,g) /\
+                               f a = a /\
+                               f b = b /\
+                               (!x.
+                                    x IN closed_interval [c,d]
+                                    ==> f x IN closed_interval [u,v])) [33]
+                      proof
+                        assume homeomorphism
+                               (closed_interval [c,d],
+                                closed_interval [u,v])
+                               (f2,g2) [34];
+                        !g4 f4.
+                            homeomorphism
+                            (closed_interval [a,d],
+                             closed_interval [a,v])
+                            (f4,g4) /\
+                            f4 a = a /\
+                            f4 d = v /\
+                            (!x.
+                                 real_le (drop a) (drop x) /\
+                                 real_le (drop x) (drop c)
+                                 ==> f4 x = f1 x) /\
+                            (!x.
+                                 real_le (drop c) (drop x) /\
+                                 real_le (drop x) (drop d)
+                                 ==> f4 x = f2 x)
+                            ==> homeomorphism
+                                (closed_interval [d,b],
+                                 closed_interval [v,b])
+                                (f3,g3)
+                            ==> (?f g.
+                                     homeomorphism
+                                     (closed_interval [a,b],
+                                      closed_interval [a,b])
+                                     (f,g) /\
+                                     f a = a /\
+                                     f b = b /\
+                                     (!x.
+                                          real_le (drop c) (drop x) /\
+                                          real_le (drop x) (drop d)
+                                          ==> real_le (drop u)
+                                              (drop (f x)) /\
+                                              real_le (drop (f x))
+                                              (drop v))) [35]
+                        proof
+                          let g4 f4 be real^1->real^1;
+                          (!x.
+                               real_le (drop c) (drop x) /\
+                               real_le (drop x) (drop d)
+                               ==> f4 x = f2 x)
+                          ==> (!x.
+                                   real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop c)
+                                   ==> f4 x = f1 x)
+                          ==> f4 d = v
+                          ==> f4 a = a
+                          ==> homeomorphism
+                              (closed_interval [a,d],
+                               closed_interval [a,v])
+                              (f4,g4)
+                          ==> homeomorphism
+                              (closed_interval [d,b],
+                               closed_interval [v,b])
+                              (f3,g3)
+                          ==> (?f g.
+                                   homeomorphism
+                                   (closed_interval [a,b],
+                                    closed_interval [a,b])
+                                   (f,g) /\
+                                   f a = a /\
+                                   f b = b /\
+                                   (!x.
+                                        real_le (drop c) (drop x) /\
+                                        real_le (drop x) (drop d)
+                                        ==> real_le (drop u)
+                                            (drop (f x)) /\
+                                            real_le (drop (f x))
+                                            (drop v))) [36]
+                          proof
+                            assume !x.
+                                       real_le (drop c) (drop x) /\
+                                       real_le (drop x) (drop d)
+                                       ==> f4 x = f2 x [37];
+                            assume !x.
+                                       real_le (drop a) (drop x) /\
+                                       real_le (drop x) (drop c)
+                                       ==> f4 x = f1 x [38];
+                            assume f4 d = v [39];
+                            assume f4 a = a [40];
+                            real_le (drop a) (drop d) /\
+                            real_le (drop a) (drop v) [41]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37;
+                            !g f.
+                                homeomorphism
+                                (closed_interval [a,b],
+                                 closed_interval [a,b])
+                                (f,g) /\
+                                f a = a /\
+                                f b = b /\
+                                (!x.
+                                     real_le (drop a) (drop x) /\
+                                     real_le (drop x) (drop d)
+                                     ==> f x = f4 x) /\
+                                (!x.
+                                     real_le (drop d) (drop x) /\
+                                     real_le (drop x) (drop b)
+                                     ==> f x = f3 x)
+                                ==> homeomorphism
+                                    (closed_interval [a,b],
+                                     closed_interval [a,b])
+                                    (f,g) /\
+                                    f a = a /\
+                                    f b = b /\
+                                    (!x.
+                                         real_le (drop c) (drop x) /\
+                                         real_le (drop x) (drop d)
+                                         ==> real_le (drop u)
+                                             (drop (f x)) /\
+                                             real_le (drop (f x))
+                                             (drop v)) [42]
+                            proof
+                              let g f be real^1->real^1;
+                              (!x.
+                                   real_le (drop d) (drop x) /\
+                                   real_le (drop x) (drop b)
+                                   ==> f x = f3 x)
+                              ==> (!x.
+                                       real_le (drop a) (drop x) /\
+                                       real_le (drop x) (drop d)
+                                       ==> f x = f4 x)
+                              ==> f b = b
+                              ==> f a = a
+                              ==> (!x.
+                                       real_le (drop c) (drop x) /\
+                                       real_le (drop x) (drop d)
+                                       ==> real_le (drop u)
+                                           (drop (f x)) /\
+                                           real_le (drop (f x))
+                                           (drop v)) [43]
+                              proof
+                                assume !x.
+                                           real_le (drop d) (drop x) /\
+                                           real_le (drop x) (drop b)
+                                           ==> f x = f3 x [44];
+                                assume !x.
+                                           real_le (drop a) (drop x) /\
+                                           real_le (drop x) (drop d)
+                                           ==> f x = f4 x [45];
+                                assume f b = b [46];
+                                assume f a = a [47];
+                                !x.
+                                    real_le (drop c) (drop x) /\
+                                    real_le (drop x) (drop d)
+                                    ==> real_le (drop u) (drop (f x)) /\
+                                        real_le (drop (f x)) (drop v) [48]
+                                proof
+                                  let x be real^1;
+                                  real_le (drop x) (drop d)
+                                  ==> real_le (drop c) (drop x)
+                                  ==> real_le (drop u) (drop (f x)) /\
+                                      real_le (drop (f x)) (drop v) [49]
+                                  proof
+                                    assume real_le (drop x) (drop d) [50];
+                                    assume real_le (drop c) (drop x) [51];
+                                    (!y.
+                                         y IN closed_interval [u,v]
+                                         ==> f2 (g2 y) = y)
+                                    ==> (!x.
+                                             x IN closed_interval [c,d]
+                                             ==> g2 (f2 x) = x)
+                                    ==> IMAGE g2
+                                        (closed_interval [u,v]) SUBSET
+                                        closed_interval [c,d]
+                                    ==> g2 continuous_on
+                                        closed_interval [u,v]
+                                    ==> IMAGE f2
+                                        (closed_interval [c,d]) SUBSET
+                                        closed_interval [u,v]
+                                    ==> f2 continuous_on
+                                        closed_interval [c,d]
+                                    ==> real_le (drop u) (drop (f x)) /\
+                                        real_le (drop (f x)) (drop v) [52]
+                                    proof
+                                      assume !y.
+                                                 y IN
+                                                 closed_interval [u,v]
+                                                 ==> f2 (g2 y) = y [53];
+                                      assume !x.
+                                                 x IN
+                                                 closed_interval [c,d]
+                                                 ==> g2 (f2 x) = x [54];
+                                      assume (IMAGE g2
+                                             (closed_interval [u,v]) SUBSET
+                                             closed_interval [c,d]) [55];
+                                      assume (g2 continuous_on
+                                             closed_interval [u,v]) [56];
+                                      assume (IMAGE f2
+                                             (closed_interval [c,d]) SUBSET
+                                             closed_interval [u,v]) [57];
+                                      assume (f2 continuous_on
+                                             closed_interval [c,d]) [58];
+                                      (!y.
+                                           real_le (drop u) (drop y) /\
+                                           real_le (drop y) (drop v)
+                                           ==> f2 (g2 y) = y)
+                                      ==> (!x.
+                                               real_le (drop c)
+                                               (drop x) /\
+                                               real_le (drop x)
+                                               (drop d)
+                                               ==> g2 (f2 x) = x)
+                                      ==> (!x.
+                                               real_le (drop u)
+                                               (drop x) /\
+                                               real_le (drop x)
+                                               (drop v)
+                                               ==> real_le (drop c)
+                                                   (drop (g2 x)) /\
+                                                   real_le
+                                                   (drop (g2 x))
+                                                   (drop d))
+                                      ==> g2 continuous_on
+                                          closed_interval [u,v]
+                                      ==> (!x.
+                                               real_le (drop c)
+                                               (drop x) /\
+                                               real_le (drop x)
+                                               (drop d)
+                                               ==> real_le (drop u)
+                                                   (drop (f2 x)) /\
+                                                   real_le
+                                                   (drop (f2 x))
+                                                   (drop v))
+                                      ==> real_le (drop u) (drop (f x)) /\
+                                          real_le (drop (f x)) (drop v) [59]
+                                      proof
+                                        assume !y.
+                                                   real_le (drop u)
+                                                   (drop y) /\
+                                                   real_le (drop y)
+                                                   (drop v)
+                                                   ==> f2 (g2 y) = y [60];
+                                        assume !x.
+                                                   real_le (drop c)
+                                                   (drop x) /\
+                                                   real_le (drop x)
+                                                   (drop d)
+                                                   ==> g2 (f2 x) = x [61];
+                                        assume !x.
+                                                   real_le (drop u)
+                                                   (drop x) /\
+                                                   real_le (drop x)
+                                                   (drop v)
+                                                   ==> real_le (drop c)
+                                                       (drop (g2 x)) /\
+                                                       real_le
+                                                       (drop (g2 x))
+                                                       (drop d) [62];
+                                        assume (g2 continuous_on
+                                               closed_interval [u,v]) [63];
+                                        assume !x.
+                                                   real_le (drop c)
+                                                   (drop x) /\
+                                                   real_le (drop x)
+                                                   (drop d)
+                                                   ==> real_le (drop u)
+                                                       (drop (f2 x)) /\
+                                                       real_le
+                                                       (drop (f2 x))
+                                                       (drop v) [64];
+                                        real_le (drop a) (drop x) [65]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),3,13,20,19,18,17,16,15,24,23,28,27,32,31,40,39,38,37,47,46,45,44,51,50,58,64,63,62,61,60;
+                                        real_le (drop a) (drop x)
+                                        ==> real_le (drop u)
+                                            (drop (f x)) /\
+                                            real_le (drop (f x))
+                                            (drop v) [66]
+                                        proof
+                                          assume real_le (drop a)
+                                                 (drop x) [67];
+                                        qed
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),3,13,20,19,18,17,16,15,24,23,28,27,32,31,40,39,38,37,47,46,45,44,51,50,58,64,63,62,61,60,67;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "drop a <= drop x") ASSUME_TAC),3,13,20,19,18,17,16,15,24,23,28,27,32,31,40,39,38,37,47,46,45,44,51,50,58,64,63,62,61,60,65,66;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET; FORALL_IN_IMAGE; IN_INTERVAL_1])),3,13,20,19,18,17,16,15,24,23,28,27,32,31,40,39,38,37,47,46,45,44,51,50,58,57,56,55,54,53,59;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [HOMEOMORPHISM]))),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,47,46,45,44,51,50,52;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,47,46,45,44,49;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x:real^1")),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,47,46,45,44,48;
+                              homeomorphism
+                              (closed_interval [a,b],
+                               closed_interval [a,b])
+                              (f,g) /\
+                              f a = a /\
+                              f b = b /\
+                              (!x.
+                                   real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop d)
+                                   ==> f x = f4 x) /\
+                              (!x.
+                                   real_le (drop d) (drop x) /\
+                                   real_le (drop x) (drop b)
+                                   ==> f x = f3 x)
+                              ==> (!x.
+                                       real_le (drop c) (drop x) /\
+                                       real_le (drop x) (drop d)
+                                       ==> real_le (drop u)
+                                           (drop (f x)) /\
+                                           real_le (drop (f x))
+                                           (drop v)) [68]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) STRIP_ASSUME_TAC CONJUNCT2)),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,43;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC []),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,68;
+                            (?f g.
+                                 homeomorphism
+                                 (closed_interval [a,b],
+                                  closed_interval [a,b])
+                                 (f,g) /\
+                                 f a = a /\
+                                 f b = b /\
+                                 (!x.
+                                      real_le (drop a) (drop x) /\
+                                      real_le (drop x) (drop d)
+                                      ==> f x = f4 x) /\
+                                 (!x.
+                                      real_le (drop d) (drop x) /\
+                                      real_le (drop x) (drop b)
+                                      ==> f x = f3 x))
+                            ==> (?f g.
+                                     homeomorphism
+                                     (closed_interval [a,b],
+                                      closed_interval [a,b])
+                                     (f,g) /\
+                                     f a = a /\
+                                     f b = b /\
+                                     (!x.
+                                          real_le (drop c) (drop x) /\
+                                          real_le (drop x) (drop d)
+                                          ==> real_le (drop u)
+                                              (drop (f x)) /\
+                                              real_le (drop (f x))
+                                              (drop v))) [69]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (then_ (MATCH_MP_TAC MONO_EXISTS) GEN_TAC)),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,42;
+                            (real_le (drop a) (drop d) /\
+                             real_le (drop a) (drop v)
+                             ==> (?f g.
+                                      homeomorphism
+                                      (closed_interval [a,b],
+                                       closed_interval [a,b])
+                                      (f,g) /\
+                                      f a = a /\
+                                      f b = b /\
+                                      (!x.
+                                           real_le (drop a) (drop x) /\
+                                           real_le (drop x) (drop d)
+                                           ==> f x = f4 x) /\
+                                      (!x.
+                                           real_le (drop d) (drop x) /\
+                                           real_le (drop x) (drop b)
+                                           ==> f x = f3 x)))
+                            ==> (?f g.
+                                     homeomorphism
+                                     (closed_interval [a,b],
+                                      closed_interval [a,b])
+                                     (f,g) /\
+                                     f a = a /\
+                                     f b = b /\
+                                     (!x.
+                                          real_le (drop c) (drop x) /\
+                                          real_le (drop x) (drop d)
+                                          ==> real_le (drop u)
+                                              (drop (f x)) /\
+                                              real_le (drop (f x))
+                                              (drop v))) [70]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,41,69;
+                            (d IN closed_interval [a,b] /\
+                             v IN closed_interval [a,b] /\
+                             f4 a = a /\
+                             f4 d = v /\
+                             f3 d = v /\
+                             f3 b = b
+                             ==> (?f g.
+                                      homeomorphism
+                                      (closed_interval [a,b],
+                                       closed_interval [a,b])
+                                      (f,g) /\
+                                      f a = a /\
+                                      f b = b /\
+                                      (!x.
+                                           x IN closed_interval [a,d]
+                                           ==> f x = f4 x) /\
+                                      (!x.
+                                           x IN closed_interval [d,b]
+                                           ==> f x = f3 x)))
+                            ==> (?f g.
+                                     homeomorphism
+                                     (closed_interval [a,b],
+                                      closed_interval [a,b])
+                                     (f,g) /\
+                                     f a = a /\
+                                     f b = b /\
+                                     (!x.
+                                          real_le (drop c) (drop x) /\
+                                          real_le (drop x) (drop d)
+                                          ==> real_le (drop u)
+                                              (drop (f x)) /\
+                                              real_le (drop (f x))
+                                              (drop v))) [71]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_INTERVAL_1; REAL_LT_IMP_LE; LEFT_IMP_EXISTS_THM]),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,70;
+                            homeomorphism
+                            (closed_interval [a,d],
+                             closed_interval [a,v])
+                            (f4,g4) /\
+                            homeomorphism
+                            (closed_interval [d,b],
+                             closed_interval [v,b])
+                            (f3,g3)
+                            ==> (?f g.
+                                     homeomorphism
+                                     (closed_interval [a,b],
+                                      closed_interval [a,b])
+                                     (f,g) /\
+                                     f a = a /\
+                                     f b = b /\
+                                     (!x.
+                                          real_le (drop c) (drop x) /\
+                                          real_le (drop x) (drop d)
+                                          ==> real_le (drop u)
+                                              (drop (f x)) /\
+                                              real_le (drop (f x))
+                                              (drop v))) [72]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:14304:15:__miz3_local_705480:0\" in\nDISCH_THEN ((o) MP_TAC (MATCH_MP lemma2))"),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,71;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC I [IMP_IMP]),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,40,39,38,37,72;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,36;
+                        !f g.
+                            homeomorphism
+                            (closed_interval [a,d],
+                             closed_interval [a,v])
+                            (f,g) /\
+                            f a = a /\
+                            f d = v /\
+                            (!x.
+                                 real_le (drop a) (drop x) /\
+                                 real_le (drop x) (drop c)
+                                 ==> f x = f1 x) /\
+                            (!x.
+                                 real_le (drop c) (drop x) /\
+                                 real_le (drop x) (drop d)
+                                 ==> f x = f2 x)
+                            ==> homeomorphism
+                                (closed_interval [d,b],
+                                 closed_interval [v,b])
+                                (f3,g3)
+                            ==> (?f g.
+                                     homeomorphism
+                                     (closed_interval [a,b],
+                                      closed_interval [a,b])
+                                     (f,g) /\
+                                     f a = a /\
+                                     f b = b /\
+                                     (!x.
+                                          real_le (drop c) (drop x) /\
+                                          real_le (drop x) (drop d)
+                                          ==> real_le (drop u)
+                                              (drop (f x)) /\
+                                              real_le (drop (f x))
+                                              (drop v))) [73]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "f4:real^1->real^1"; parse_term "g4:real^1->real^1"]),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,35;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_INTERVAL_1; REAL_LT_IMP_LE; LEFT_IMP_EXISTS_THM]),3,13,20,19,18,17,16,15,24,23,28,27,32,31,34,73;
+                      homeomorphism
+                      (closed_interval [a,c],closed_interval [a,u])
+                      (f1,g1) /\
+                      homeomorphism
+                      (closed_interval [c,d],closed_interval [u,v])
+                      (f2,g2)
+                      ==> homeomorphism
+                          (closed_interval [d,b],closed_interval [v,b])
+                          (f3,g3)
+                      ==> (?f g.
+                               homeomorphism
+                               (closed_interval [a,b],
+                                closed_interval [a,b])
+                               (f,g) /\
+                               f a = a /\
+                               f b = b /\
+                               (!x.
+                                    x IN closed_interval [c,d]
+                                    ==> f x IN closed_interval [u,v])) [74]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:14304:15:__miz3_local_705480:0\" in\nDISCH_THEN\n  (fun th -> then_ (ASSUME_TAC (CONJUNCT2 th)) (MP_TAC (MATCH_MP lemma2 th)))"),3,13,20,19,18,17,16,15,24,23,28,27,32,31,33;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC I [IMP_IMP]),3,13,20,19,18,17,16,15,24,23,28,27,32,31,74;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),3,13,20,19,18,17,16,15,24,23,28,27,30;
+                  !f g.
+                      homeomorphism
+                      (closed_interval [a,c],closed_interval [a,u])
+                      (f,g) /\
+                      f a = a /\
+                      f c = u
+                      ==> homeomorphism
+                          (closed_interval [c,d],closed_interval [u,v])
+                          (f2,g2)
+                      ==> homeomorphism
+                          (closed_interval [d,b],closed_interval [v,b])
+                          (f3,g3)
+                      ==> (?f g.
+                               homeomorphism
+                               (closed_interval [a,b],
+                                closed_interval [a,b])
+                               (f,g) /\
+                               f a = a /\
+                               f b = b /\
+                               (!x.
+                                    x IN closed_interval [c,d]
+                                    ==> f x IN closed_interval [u,v])) [75]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "f1:real^1->real^1"; parse_term "g1:real^1->real^1"]),3,13,20,19,18,17,16,15,24,23,28,27,29;
+                  (real_lt (drop a) (drop c) /\
+                   real_lt (drop a) (drop u)
+                   ==> (?f g.
+                            homeomorphism
+                            (closed_interval [a,c],
+                             closed_interval [a,u])
+                            (f,g) /\
+                            f a = a /\
+                            f c = u))
+                  ==> homeomorphism
+                      (closed_interval [c,d],closed_interval [u,v])
+                      (f2,g2)
+                  ==> homeomorphism
+                      (closed_interval [d,b],closed_interval [v,b])
+                      (f3,g3)
+                  ==> (?f g.
+                           homeomorphism
+                           (closed_interval [a,b],
+                            closed_interval [a,b])
+                           (f,g) /\
+                           f a = a /\
+                           f b = b /\
+                           (!x.
+                                x IN closed_interval [c,d]
+                                ==> f x IN closed_interval [u,v])) [76]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),3,13,20,19,18,17,16,15,24,23,28,27,75;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:14270:15:__miz3_local_703624:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"a:real^1\";\n     parse_term \"c:real^1\";\n     parse_term \"a:real^1\";\n     parse_term \"u:real^1\"] lemma1)"),3,13,20,19,18,17,16,15,24,23,28,27,76;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),3,13,20,19,18,17,16,15,24,23,26;
+              !f g.
+                  homeomorphism
+                  (closed_interval [c,d],closed_interval [u,v])
+                  (f,g) /\
+                  f c = u /\
+                  f d = v
+                  ==> homeomorphism
+                      (closed_interval [d,b],closed_interval [v,b])
+                      (f3,g3)
+                  ==> (?f g.
+                           homeomorphism
+                           (closed_interval [a,b],
+                            closed_interval [a,b])
+                           (f,g) /\
+                           f a = a /\
+                           f b = b /\
+                           (!x.
+                                x IN closed_interval [c,d]
+                                ==> f x IN closed_interval [u,v])) [77]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "f2:real^1->real^1"; parse_term "g2:real^1->real^1"]),3,13,20,19,18,17,16,15,24,23,25;
+              (real_lt (drop c) (drop d) /\ real_lt (drop u) (drop v)
+               ==> (?f g.
+                        homeomorphism
+                        (closed_interval [c,d],closed_interval [u,v])
+                        (f,g) /\
+                        f c = u /\
+                        f d = v))
+              ==> homeomorphism
+                  (closed_interval [d,b],closed_interval [v,b])
+                  (f3,g3)
+              ==> (?f g.
+                       homeomorphism
+                       (closed_interval [a,b],closed_interval [a,b])
+                       (f,g) /\
+                       f a = a /\
+                       f b = b /\
+                       (!x.
+                            x IN closed_interval [c,d]
+                            ==> f x IN closed_interval [u,v])) [78]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),3,13,20,19,18,17,16,15,24,23,77;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:14270:15:__miz3_local_703624:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"c:real^1\";\n     parse_term \"d:real^1\";\n     parse_term \"u:real^1\";\n     parse_term \"v:real^1\"] lemma1)"),3,13,20,19,18,17,16,15,24,23,78;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),3,13,20,19,18,17,16,15,22;
+          !f g.
+              homeomorphism
+              (closed_interval [d,b],closed_interval [v,b])
+              (f,g) /\
+              f d = v /\
+              f b = b
+              ==> (?f g.
+                       homeomorphism
+                       (closed_interval [a,b],closed_interval [a,b])
+                       (f,g) /\
+                       f a = a /\
+                       f b = b /\
+                       (!x.
+                            x IN closed_interval [c,d]
+                            ==> f x IN closed_interval [u,v])) [79]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "f3:real^1->real^1"; parse_term "g3:real^1->real^1"]),3,13,20,19,18,17,16,15,21;
+          (real_lt (drop d) (drop b) /\ real_lt (drop v) (drop b)
+           ==> (?f g.
+                    homeomorphism
+                    (closed_interval [d,b],closed_interval [v,b])
+                    (f,g) /\
+                    f d = v /\
+                    f b = b))
+          ==> (?f g.
+                   homeomorphism
+                   (closed_interval [a,b],closed_interval [a,b])
+                   (f,g) /\
+                   f a = a /\
+                   f b = b /\
+                   (!x.
+                        x IN closed_interval [c,d]
+                        ==> f x IN closed_interval [u,v])) [80]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),3,13,20,19,18,17,16,15,79;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:14270:15:__miz3_local_703624:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"d:real^1\";\n     parse_term \"b:real^1\";\n     parse_term \"v:real^1\";\n     parse_term \"b:real^1\"] lemma1)"),3,13,20,19,18,17,16,15,80;
+        (real_lt (drop a) (drop c) /\ real_lt (drop d) (drop b)) /\
+        (real_lt (drop a) (drop u) /\
+         real_le (drop u) (drop v) /\
+         real_lt (drop v) (drop b)) /\
+        real_lt (drop c) (drop d)
+        ==> (?f g.
+                 homeomorphism
+                 (closed_interval [a,b],closed_interval [a,b])
+                 (f,g) /\
+                 f a = a /\
+                 f b = b /\
+                 (!x.
+                      x IN closed_interval [c,d]
+                      ==> f x IN closed_interval [u,v])) [81]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),3,13,14;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [REAL_ARITH (parse_term "c <= d ==> ~(d < c)")]),3,13,81;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [INTERVAL_NE_EMPTY_1])),3,11,12;
+    (real_lt (drop d) (drop c) \/
+    real_lt (drop a) (drop c) /\
+    real_le (drop c) (drop d) /\
+    real_lt (drop d) (drop b)) /\
+    (real_lt (drop a) (drop u) /\
+    real_le (drop u) (drop v) /\
+    real_lt (drop v) (drop b)) /\
+    real_lt (drop c) (drop d)
+    ==> (?f g.
+    homeomorphism (closed_interval [a,b],closed_interval [a,b]) (f,g) /\
+    f a = a /\
+    f b = b /\
+    (!x. x IN closed_interval [c,d] ==> f x IN closed_interval [u,v])) [82]
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "interval[c:real^1,d] = {}")),3,4,10;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [REAL_ARITH (parse_term "u < v ==> ~(v < u)")]),3,82;
+  ~real_lt (drop u) (drop v)
+  ==> (real_lt (drop d) (drop c) \/
+       real_lt (drop a) (drop c) /\
+       real_le (drop c) (drop d) /\
+       real_lt (drop d) (drop b)) /\
+      (real_lt (drop v) (drop u) \/
+       real_lt (drop a) (drop u) /\
+       real_le (drop u) (drop v) /\
+       real_lt (drop v) (drop b)) /\
+      real_lt (drop c) (drop d) /\
+      real_lt (drop u) (drop v)
+  ==> (?f g.
+           homeomorphism (closed_interval [a,b],closed_interval [a,b])
+           (f,g) /\
+           f a = a /\
+           f b = b /\
+           (!x.
+                x IN closed_interval [c,d]
+                ==> f x IN closed_interval [u,v])) [83]
+  proof
+    assume ~real_lt (drop u) (drop v) [84];
+  qed
+    by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [REAL_ARITH (parse_term "u < v ==> ~(v < u)")]),84;
+  (real_lt (drop d) (drop c) \/
+   real_lt (drop a) (drop c) /\
+   real_le (drop c) (drop d) /\
+   real_lt (drop d) (drop b)) /\
+  (real_lt (drop v) (drop u) \/
+   real_lt (drop a) (drop u) /\
+   real_le (drop u) (drop v) /\
+   real_lt (drop v) (drop b)) /\
+  real_lt (drop c) (drop d) /\
+  real_lt (drop u) (drop v)
+  ==> (?f g.
+           homeomorphism (closed_interval [a,b],closed_interval [a,b])
+           (f,g) /\
+           f a = a /\
+           f b = b /\
+           (!x.
+                x IN closed_interval [c,d]
+                ==> f x IN closed_interval [u,v])) [85]
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "drop u < drop v")),2,83;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET_INTERVAL_1; INTERVAL_NE_EMPTY_1]),85;
+|miz})) in
+  let lemma4 = Miz3_inline.prove
    (`!s k u t:real^1->bool.
           open u /\ open s /\ connected s /\ ~(u = {}) /\
           FINITE k /\ k SUBSET s /\ u SUBSET s /\ s SUBSET t
@@ -137669,130 +141040,1709 @@ let HOMEOMORPHISM_GROUPING_POINTS_EXISTS = prove
                     (!x. x IN k ==> f(x) IN u) /\
                     {x | ~(f x = x /\ g x = x)} SUBSET s /\
                     bounded {x | ~(f x = x /\ g x = x)}`,
-    REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN
-     `?c d:real^1. ~(interval(c,d) = {}) /\ interval[c,d] SUBSET u`
-    STRIP_ASSUME_TAC THENL
-     [UNDISCH_TAC `open(u:real^1->bool)` THEN
-      REWRITE_TAC[OPEN_CONTAINS_INTERVAL] THEN
-      FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
-      DISCH_THEN(X_CHOOSE_TAC `y:real^1`) THEN
-      DISCH_THEN(MP_TAC o SPEC `y:real^1`) THEN
-      ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN MESON_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `?a b:real^1. ~(interval(a,b) = {}) /\
-                   k SUBSET interval[a,b] /\
-                   interval[a,b] SUBSET s`
-    STRIP_ASSUME_TAC THENL
-     [ASM_CASES_TAC `k:real^1->bool = {}` THENL
-       [ASM_MESON_TAC[SUBSET_TRANS; EMPTY_SUBSET]; ALL_TAC] THEN
-      MP_TAC(SPEC `IMAGE drop k` COMPACT_ATTAINS_SUP) THEN
-      MP_TAC(SPEC `IMAGE drop k` COMPACT_ATTAINS_INF) THEN
-      ASM_SIMP_TAC[GSYM IMAGE_o; o_DEF; LIFT_DROP; IMAGE_EQ_EMPTY;
-        IMAGE_ID; FINITE_IMP_COMPACT; EXISTS_IN_IMAGE; FORALL_IN_IMAGE] THEN
-      DISCH_THEN(X_CHOOSE_THEN `a:real^1` STRIP_ASSUME_TAC) THEN
-      DISCH_THEN(X_CHOOSE_THEN `b:real^1` STRIP_ASSUME_TAC) THEN
-      UNDISCH_TAC `open(s:real^1->bool)` THEN
-      REWRITE_TAC[OPEN_CONTAINS_INTERVAL] THEN
-      DISCH_THEN(MP_TAC o SPEC `b:real^1`) THEN
-      ANTS_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-      MAP_EVERY X_GEN_TAC [`u:real^1`; `v:real^1`] THEN
-      REWRITE_TAC[SUBSET; IN_INTERVAL_1] THEN STRIP_TAC THEN
-      MAP_EVERY EXISTS_TAC [`a:real^1`; `v:real^1`] THEN
-      REWRITE_TAC[INTERVAL_NE_EMPTY_1] THEN FIRST_X_ASSUM(MP_TAC o
-        GEN_REWRITE_RULE I [GSYM IS_INTERVAL_CONNECTED_1]) THEN
-      REWRITE_TAC[IS_INTERVAL_1] THEN
-      ASM_MESON_TAC[GSYM MEMBER_NOT_EMPTY; REAL_LET_TRANS; REAL_LE_TRANS;
-                    REAL_LT_IMP_LE; SUBSET; REAL_LE_TOTAL];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `?w z:real^1. interval[w,z] SUBSET s /\
-                   interval[a,b] UNION interval[c,d] SUBSET interval(w,z)`
-    STRIP_ASSUME_TAC THENL
-     [SUBGOAL_THEN
-        `?w z:real^1. interval[w,z] SUBSET s /\
-                      interval[a,b] UNION interval[c,d] SUBSET interval[w,z]`
-      STRIP_ASSUME_TAC THENL
-       [EXISTS_TAC `lift(min (drop a) (drop c))` THEN
-        EXISTS_TAC `lift(max (drop b) (drop d))` THEN
-        REWRITE_TAC[UNION_SUBSET; SUBSET_INTERVAL_1; LIFT_DROP] THEN
-        CONJ_TAC THENL
-         [FIRST_X_ASSUM(MP_TAC o
-           GEN_REWRITE_RULE I [GSYM IS_INTERVAL_CONNECTED_1]) THEN
-          REWRITE_TAC[IS_INTERVAL_1; SUBSET; IN_INTERVAL_1; LIFT_DROP] THEN
-          REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-          EXISTS_TAC `lift(min (drop a) (drop c))` THEN
-          EXISTS_TAC `lift(max (drop b) (drop d))` THEN
-          ASM_REWRITE_TAC[LIFT_DROP] THEN
-          REWRITE_TAC[real_min; real_max] THEN CONJ_TAC THEN
-          COND_CASES_TAC THEN ASM_REWRITE_TAC[LIFT_DROP] THEN
-          ASM_MESON_TAC[ENDS_IN_INTERVAL; SUBSET; INTERVAL_EQ_EMPTY_1;
-                        REAL_LT_IMP_LE];
-          ASM_REAL_ARITH_TAC];
-        UNDISCH_TAC `open(s:real^1->bool)` THEN
-        REWRITE_TAC[OPEN_CONTAINS_INTERVAL] THEN DISCH_THEN(fun th ->
-          MP_TAC(SPEC `z:real^1` th) THEN MP_TAC(SPEC `w:real^1` th)) THEN
-        SUBGOAL_THEN `(w:real^1) IN interval[w,z] /\ z IN interval[w,z]`
-        STRIP_ASSUME_TAC THENL
-         [REWRITE_TAC[ENDS_IN_INTERVAL] THEN MP_TAC
-           (ISPECL [`a:real^1`; `b:real^1`] INTERVAL_OPEN_SUBSET_CLOSED) THEN
-          ASM SET_TAC[];
-          REWRITE_TAC[UNION_SUBSET]] THEN
-        ANTS_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-        MAP_EVERY X_GEN_TAC [`w0:real^1`; `w1:real^1`] THEN
-        REWRITE_TAC[IN_INTERVAL_1; SUBSET] THEN STRIP_TAC THEN
-        ANTS_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-        MAP_EVERY X_GEN_TAC [`z0:real^1`; `z1:real^1`] THEN
-        STRIP_TAC THEN MAP_EVERY EXISTS_TAC [`w0:real^1`; `z1:real^1`] THEN
-        RULE_ASSUM_TAC
-         (REWRITE_RULE[ENDS_IN_UNIT_INTERVAL; INTERVAL_NE_EMPTY_1;
-                       UNION_SUBSET; SUBSET_INTERVAL_1]) THEN
-        CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[SUBSET; IN_INTERVAL_1]) THEN
-        X_GEN_TAC `x:real^1` THEN
-        REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`)) THEN
-        ASM_CASES_TAC `(x:real^1) IN s` THEN ASM_REWRITE_TAC[] THEN
-        ASM_REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    FIRST_X_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [UNION_SUBSET]) THEN
-    MP_TAC(ISPECL
-     [`w:real^1`; `z:real^1`; `a:real^1`; `b:real^1`; `c:real^1`; `d:real^1`]
-     lemma3) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`f:real^1->real^1`; `g:real^1->real^1`] THEN
-    REWRITE_TAC[homeomorphism] THEN STRIP_TAC THEN
-    EXISTS_TAC `\x:real^1. if x IN interval[w,z] then f x else x` THEN
-    EXISTS_TAC `\x:real^1. if x IN interval[w,z] then g x else x` THEN
-    ASSUME_TAC(ISPECL [`w:real^1`; `z:real^1`]INTERVAL_OPEN_SUBSET_CLOSED) THEN
-    REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM SET_TAC[];
-      ASM SET_TAC[];
-      ALL_TAC;
-      ASM SET_TAC[];
-      ASM SET_TAC[];
-      ALL_TAC;
-      ASM SET_TAC[];
-      ASM SET_TAC[];
-      MATCH_MP_TAC BOUNDED_SUBSET THEN EXISTS_TAC `interval[w:real^1,z]` THEN
-      REWRITE_TAC[BOUNDED_INTERVAL] THEN ASM SET_TAC[]] THEN
-    (SUBGOAL_THEN
-      `t = interval[w:real^1,z] UNION (t DIFF interval(w,z))`
-      (fun th -> SUBST1_TAC th THEN
-                 MATCH_MP_TAC CONTINUOUS_ON_CASES_LOCAL THEN
-                 ASSUME_TAC(SYM th))
-     THENL [ASM SET_TAC[]; ASM_REWRITE_TAC[]] THEN
-     ASM_REWRITE_TAC[CONTINUOUS_ON_ID] THEN REPEAT CONJ_TAC THENL
-      [MATCH_MP_TAC CLOSED_SUBSET THEN REWRITE_TAC[CLOSED_INTERVAL] THEN
-       ASM SET_TAC[];
-       MATCH_MP_TAC CLOSED_IN_DIFF THEN REWRITE_TAC[CLOSED_IN_REFL] THEN
-       MATCH_MP_TAC OPEN_SUBSET THEN REWRITE_TAC[OPEN_INTERVAL] THEN
-       ASM SET_TAC[];
-       REWRITE_TAC[CLOSED_DIFF_OPEN_INTERVAL_1; SET_RULE
-        `p /\ ~p \/ x IN t DIFF s /\ x IN u <=> x IN t /\ x IN u DIFF s`] THEN
-       MAP_EVERY (MP_TAC o ISPECL [`w:real^1`; `z:real^1`])
-                 (CONJUNCTS ENDS_IN_INTERVAL) THEN
-       ASM SET_TAC[]])) in
+    ("@binding:Multivariate/paths.ml:14420:15:__miz3_local_711932:0", {miz|!s k u t.
+    open u /\
+    open s /\
+    connected s /\
+    ~(u = {}) /\
+    FINITE k /\
+    k SUBSET s /\
+    u SUBSET s /\
+    s SUBSET t
+    ==> (?f g.
+             homeomorphism (t,t) (f,g) /\
+             (!(x :real^1). (x :real^1) IN k ==> f (x :real^1) IN u) /\
+             {(x :real^1) | ~(f (x :real^1) = (x :real^1) /\
+                              g (x :real^1) = (x :real^1))} SUBSET
+             s /\
+             bounded
+             {(x :real^1) | ~(f (x :real^1) = (x :real^1) /\
+                              g (x :real^1) = (x :real^1))}) [1]
+proof
+  !t k u s.
+      s SUBSET t
+      ==> u SUBSET s
+      ==> k SUBSET s
+      ==> FINITE k
+      ==> ~(u = {})
+      ==> connected s
+      ==> open s
+      ==> open u
+      ==> (?f g.
+               homeomorphism (t,t) (f,g) /\
+               (!(x :real^1). (x :real^1) IN k ==> f (x :real^1) IN u) /\
+               {(x :real^1) | ~(f (x :real^1) = (x :real^1) /\
+                                g (x :real^1) = (x :real^1))} SUBSET
+               s /\
+               bounded
+               {(x :real^1) | ~(f (x :real^1) = (x :real^1) /\
+                                g (x :real^1) = (x :real^1))}) [2]
+  proof
+    let t k u s be real^1->bool;
+    assume s SUBSET t [3];
+    assume u SUBSET s [4];
+    assume k SUBSET s [5];
+    assume FINITE k [6];
+    assume ~(u = {}) [7];
+    assume connected s [8];
+    assume open s [9];
+    assume open u [10];
+    !y.
+    y IN u
+    ==> (!x.
+       x IN u
+       ==> (?a b.
+                x IN open_interval (a,b) /\
+                closed_interval [a,b] SUBSET u))
+    ==> (?c d. ~(open_interval (c,d) = {}) /\ closed_interval [c,d] SUBSET u) [11]
+    proof
+      let y be real^1;
+      assume y IN u [12];
+      (?a b.
+           y IN open_interval (a,b) /\ closed_interval [a,b] SUBSET u)
+      ==> (?c d.
+               (?x. x IN open_interval (c,d)) /\
+               closed_interval [c,d] SUBSET u) [13]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),9,8,7,6,5,4,3,12;
+      (y IN u
+       ==> (?a b.
+                y IN open_interval (a,b) /\
+                closed_interval [a,b] SUBSET u))
+      ==> (?c d.
+               ~(open_interval (c,d) = {}) /\
+               closed_interval [c,d] SUBSET u) [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM MEMBER_NOT_EMPTY]),9,8,7,6,5,4,3,12,13;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "y:real^1")))),9,8,7,6,5,4,3,12,14;
+    (?x. x IN u)
+    ==> (!x.
+    x IN u
+    ==> (?a b.
+            x IN open_interval (a,b) /\ closed_interval [a,b] SUBSET u))
+    ==> (?c d. ~(open_interval (c,d) = {}) /\ closed_interval [c,d] SUBSET u) [15]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "y:real^1"))),9,8,7,6,5,4,3,11;
+    (!x.
+    x IN u
+    ==> (?a b. x IN open_interval (a,b) /\ closed_interval [a,b] SUBSET u))
+    ==> (?c d. ~(open_interval (c,d) = {}) /\ closed_interval [c,d] SUBSET u) [16]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]))),9,8,7,6,5,4,3,15;
+    open u
+    ==> (?c d. ~(open_interval (c,d) = {}) /\ closed_interval [c,d] SUBSET u) [17]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_CONTAINS_INTERVAL]),9,8,7,6,5,4,3,16;
+    ?c d. ~(open_interval (c,d) = {}) /\ closed_interval [c,d] SUBSET u [18]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "open(u:real^1->bool)")),10,9,8,7,6,5,4,3,17;
+    !c d.
+    closed_interval [c,d] SUBSET u
+    ==> ~(open_interval (c,d) = {})
+    ==> (?f g.
+       homeomorphism (t,t) (f,g) /\
+       (!x. x IN k ==> f x IN u) /\
+       {x | ~(f x = x /\ g x = x)} SUBSET s /\
+       bounded {x | ~(f x = x /\ g x = x)}) [19]
+    proof
+      let c d be real^1;
+      assume closed_interval [c,d] SUBSET u [20];
+      assume ~(open_interval (c,d) = {}) [21];
+      k = {}
+      ==> (?a b.
+               ~(open_interval (a,b) = {}) /\
+               k SUBSET closed_interval [a,b] /\
+               closed_interval [a,b] SUBSET s) [22]
+      proof
+        assume k = {} [23];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET_TRANS; EMPTY_SUBSET]),10,9,8,7,6,5,4,3,21,20,23;
+      ~(k = {})
+      ==> (?a b.
+               ~(open_interval (a,b) = {}) /\
+               k SUBSET closed_interval [a,b] /\
+               closed_interval [a,b] SUBSET s) [24]
+      proof
+        assume ~(k = {}) [25];
+        !a.
+            (!x'. x' IN k ==> real_le (drop a) (drop x'))
+            ==> a IN k
+            ==> (?x.
+                     x IN k /\
+                     (!x'. x' IN k ==> real_le (drop x') (drop x)))
+            ==> (?a b.
+                     ~(open_interval (a,b) = {}) /\
+                     k SUBSET closed_interval [a,b] /\
+                     closed_interval [a,b] SUBSET s) [26]
+        proof
+          let a be real^1;
+          assume !x'. x' IN k ==> real_le (drop a) (drop x') [27];
+          assume a IN k [28];
+          !b.
+              (!x'. x' IN k ==> real_le (drop x') (drop b))
+              ==> b IN k
+              ==> (?a b.
+                       ~(open_interval (a,b) = {}) /\
+                       k SUBSET closed_interval [a,b] /\
+                       closed_interval [a,b] SUBSET s) [29]
+          proof
+            let b be real^1;
+            assume !x'. x' IN k ==> real_le (drop x') (drop b) [30];
+            assume b IN k [31];
+            b IN s [32]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,8,7,6,5,4,3,21,20,25,28,27,31,30;
+            !u v.
+                b IN open_interval (u,v) /\
+                closed_interval [u,v] SUBSET s
+                ==> (?a b.
+                         ~(open_interval (a,b) = {}) /\
+                         k SUBSET closed_interval [a,b] /\
+                         closed_interval [a,b] SUBSET s) [33]
+            proof
+              let u v be real^1;
+              (!x.
+                   real_le (drop (u :real^1)) (drop x) /\
+                   real_le (drop x) (drop v)
+                   ==> x IN s)
+              ==> real_lt (drop b) (drop v)
+              ==> real_lt (drop (u :real^1)) (drop b)
+              ==> (?a b.
+                       ~(open_interval (a,b) = {}) /\
+                       (!x.
+                            x IN k
+                            ==> real_le (drop a) (drop x) /\
+                                real_le (drop x) (drop b)) /\
+                       (!x.
+                            real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b)
+                            ==> x IN s)) [34]
+              proof
+                assume !x.
+                           real_le (drop (u :real^1)) (drop x) /\
+                           real_le (drop x) (drop v)
+                           ==> x IN s [35];
+                assume real_lt (drop b) (drop v) [36];
+                assume real_lt (drop (u :real^1)) (drop b) [37];
+                (!a b x.
+                     a IN s /\
+                     b IN s /\
+                     real_le (drop a) (drop x) /\
+                     real_le (drop x) (drop b)
+                     ==> x IN s)
+                ==> real_lt (drop a) (drop v) /\
+                    (!x.
+                         x IN k
+                         ==> real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop v)) /\
+                    (!x.
+                         real_le (drop a) (drop x) /\
+                         real_le (drop x) (drop v)
+                         ==> x IN s) [38] by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [GSYM MEMBER_NOT_EMPTY;
+  REAL_LET_TRANS;
+  REAL_LE_TRANS;
+  REAL_LT_IMP_LE;
+  SUBSET;
+  REAL_LE_TOTAL]),10,7,6,5,4,3,21,20,25,28,27,31,30,37,36,35;
+                is_interval s
+                ==> real_lt (drop a) (drop v) /\
+                    (!x.
+                         x IN k
+                         ==> real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop v)) /\
+                    (!x.
+                         real_le (drop a) (drop x) /\
+                         real_le (drop x) (drop v)
+                         ==> x IN s) [39]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IS_INTERVAL_1]),10,7,6,5,4,3,21,20,25,28,27,31,30,37,36,35,38;
+                real_lt (drop a) (drop v) /\
+                (!x.
+                     x IN k
+                     ==> real_le (drop a) (drop x) /\
+                         real_le (drop x) (drop v)) /\
+                (!x.
+                     real_le (drop a) (drop x) /\
+                     real_le (drop x) (drop v)
+                     ==> x IN s) [40]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM IS_INTERVAL_CONNECTED_1]))),10,8,7,6,5,4,3,21,20,25,28,27,31,30,37,36,35,39;
+                ~(open_interval (a,v) = {}) /\
+                (!x.
+                     x IN k
+                     ==> real_le (drop a) (drop x) /\
+                         real_le (drop x) (drop v)) /\
+                (!x.
+                     real_le (drop a) (drop x) /\
+                     real_le (drop x) (drop v)
+                     ==> x IN s) [41]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTERVAL_NE_EMPTY_1]),10,8,7,6,5,4,3,21,20,25,28,27,31,30,37,36,35,40;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "a:real^1"; parse_term "v:real^1"]),10,8,7,6,5,4,3,21,20,25,28,27,31,30,37,36,35,41;
+              (real_lt (drop (u :real^1)) (drop b) /\
+               real_lt (drop b) (drop v)) /\
+              (!x.
+                   real_le (drop (u :real^1)) (drop x) /\
+                   real_le (drop x) (drop v)
+                   ==> x IN s)
+              ==> (?a b.
+                       ~(open_interval (a,b) = {}) /\
+                       (!x.
+                            x IN k
+                            ==> real_le (drop a) (drop x) /\
+                                real_le (drop x) (drop b)) /\
+                       (!x.
+                            real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b)
+                            ==> x IN s)) [42]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),10,8,7,6,5,4,3,21,20,25,28,27,31,30,34;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_INTERVAL_1]),10,8,7,6,5,4,3,21,20,25,28,27,31,30,42;
+            !a b'.
+                b IN open_interval (a,b') /\
+                closed_interval [a,b'] SUBSET s
+                ==> (?a b.
+                         ~(open_interval (a,b) = {}) /\
+                         k SUBSET closed_interval [a,b] /\
+                         closed_interval [a,b] SUBSET s) [43]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "u:real^1"; parse_term "v:real^1"]),10,8,7,6,5,4,3,21,20,25,28,27,31,30,33;
+            (?a b'.
+                 b IN open_interval (a,b') /\
+                 closed_interval [a,b'] SUBSET s)
+            ==> (?a b.
+                     ~(open_interval (a,b) = {}) /\
+                     k SUBSET closed_interval [a,b] /\
+                     closed_interval [a,b] SUBSET s) [44]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),10,8,7,6,5,4,3,21,20,25,28,27,31,30,43;
+            (b IN s
+             ==> (?a b'.
+                      b IN open_interval (a,b') /\
+                      closed_interval [a,b'] SUBSET s))
+            ==> (?a b.
+                     ~(open_interval (a,b) = {}) /\
+                     k SUBSET closed_interval [a,b] /\
+                     closed_interval [a,b] SUBSET s) [45]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),10,8,7,6,5,4,3,21,20,25,28,27,31,30,32,44;
+            (!x.
+                 x IN s
+                 ==> (?a b.
+                          x IN open_interval (a,b) /\
+                          closed_interval [a,b] SUBSET s))
+            ==> (?a b.
+                     ~(open_interval (a,b) = {}) /\
+                     k SUBSET closed_interval [a,b] /\
+                     closed_interval [a,b] SUBSET s) [46]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "b:real^1")))),10,8,7,6,5,4,3,21,20,25,28,27,31,30,45;
+            open s
+            ==> (?a b.
+                     ~(open_interval (a,b) = {}) /\
+                     k SUBSET closed_interval [a,b] /\
+                     closed_interval [a,b] SUBSET s) [47]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_CONTAINS_INTERVAL]),10,8,7,6,5,4,3,21,20,25,28,27,31,30,46;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "open(s:real^1->bool)")),10,9,8,7,6,5,4,3,21,20,25,28,27,31,30,47;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "b:real^1") STRIP_ASSUME_TAC)),10,9,8,7,6,5,4,3,21,20,25,28,27,29;
+        (?x. x IN k /\ (!x'. x' IN k ==> real_le (drop x) (drop x')))
+        ==> (?x.
+                 x IN k /\
+                 (!x'. x' IN k ==> real_le (drop x') (drop x)))
+        ==> (?a b.
+                 ~(open_interval (a,b) = {}) /\
+                 k SUBSET closed_interval [a,b] /\
+                 closed_interval [a,b] SUBSET s) [48]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "a:real^1") STRIP_ASSUME_TAC)),10,9,8,7,6,5,4,3,21,20,25,26;
+        (compact (IMAGE lift (IMAGE drop k)) /\ ~(IMAGE drop k = {})
+         ==> (?x.
+                  x IN IMAGE drop k /\
+                  (!y. y IN IMAGE drop k ==> real_le x y)))
+        ==> (compact (IMAGE lift (IMAGE drop k)) /\
+             ~(IMAGE drop k = {})
+             ==> (?x.
+                      x IN IMAGE drop k /\
+                      (!y. y IN IMAGE drop k ==> real_le y x)))
+        ==> (?a b.
+                 ~(open_interval (a,b) = {}) /\
+                 k SUBSET closed_interval [a,b] /\
+                 closed_interval [a,b] SUBSET s) [49] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [GSYM IMAGE_o;
+  o_DEF;
+  LIFT_DROP;
+  IMAGE_EQ_EMPTY;
+  IMAGE_ID;
+  FINITE_IMP_COMPACT;
+  EXISTS_IN_IMAGE;
+  FORALL_IN_IMAGE]),10,9,8,7,6,5,4,3,21,20,25,48;
+        (compact (IMAGE lift (IMAGE drop k)) /\ ~(IMAGE drop k = {})
+         ==> (?x.
+                  x IN IMAGE drop k /\
+                  (!y. y IN IMAGE drop k ==> real_le y x)))
+        ==> (?a b.
+                 ~(open_interval (a,b) = {}) /\
+                 k SUBSET closed_interval [a,b] /\
+                 closed_interval [a,b] SUBSET s) [50]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "IMAGE drop k") COMPACT_ATTAINS_INF)),10,9,8,7,6,5,4,3,21,20,25,49;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "IMAGE drop k") COMPACT_ATTAINS_SUP)),10,9,8,7,6,5,4,3,21,20,25,50;
+      ?a b.
+          ~(open_interval (a,b) = {}) /\
+          k SUBSET closed_interval [a,b] /\
+          closed_interval [a,b] SUBSET s [51]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "k:real^1->bool = {}")),10,9,8,7,6,5,4,3,21,20,22,24;
+      !a b.
+          closed_interval [a,b] SUBSET s
+          ==> k SUBSET closed_interval [a,b]
+          ==> ~(open_interval (a,b) = {})
+          ==> (?f g.
+                   homeomorphism (t,t) (f,g) /\
+                   (!x. x IN k ==> f x IN u) /\
+                   {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                   bounded {x | ~(f x = x /\ g x = x)}) [52]
+      proof
+        let a b be real^1;
+        assume closed_interval [a,b] SUBSET s [53];
+        assume (k SUBSET closed_interval [a,b]) [54];
+        assume ~(open_interval (a,b) = {}) [55];
+        !x.
+            real_le (drop x) (real_max (drop b) (drop d))
+            ==> real_le (real_min (drop a) (drop c)) (drop x)
+            ==> (!a b x.
+                     a IN s /\
+                     b IN s /\
+                     real_le (drop a) (drop x) /\
+                     real_le (drop x) (drop b)
+                     ==> x IN s)
+            ==> x IN s [56]
+        proof
+          let x be real^1;
+          assume real_le (drop x) (real_max (drop b) (drop d)) [57];
+          assume real_le (real_min (drop a) (drop c)) (drop x) [58];
+          assume !a b x.
+                     a IN s /\
+                     b IN s /\
+                     real_le (drop a) (drop x) /\
+                     real_le (drop x) (drop b)
+                     ==> x IN s [59];
+          real_le (drop a) (drop c) ==> lift (drop a) IN s [60]
+          proof
+            assume real_le (drop a) (drop c) [61];
+            a IN s [62]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ENDS_IN_INTERVAL; SUBSET; INTERVAL_EQ_EMPTY_1; REAL_LT_IMP_LE]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,61;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LIFT_DROP]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,61,62;
+          ~real_le (drop a) (drop c) ==> lift (drop c) IN s [63]
+          proof
+            assume ~real_le (drop a) (drop c) [64];
+            c IN s [65]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ENDS_IN_INTERVAL; SUBSET; INTERVAL_EQ_EMPTY_1; REAL_LT_IMP_LE]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,64;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LIFT_DROP]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,64,65;
+          lift (if real_le (drop a) (drop c) then drop a else drop c) IN
+          s [66]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),10,9,7,6,5,4,3,21,20,55,54,53,58,57,60,63;
+          real_le (drop b) (drop d) ==> lift (drop d) IN s [67]
+          proof
+            assume real_le (drop b) (drop d) [68];
+            d IN s [69]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ENDS_IN_INTERVAL; SUBSET; INTERVAL_EQ_EMPTY_1; REAL_LT_IMP_LE]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,68;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LIFT_DROP]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,68,69;
+          ~real_le (drop b) (drop d) ==> lift (drop b) IN s [70]
+          proof
+            assume ~real_le (drop b) (drop d) [71];
+            b IN s [72]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ENDS_IN_INTERVAL; SUBSET; INTERVAL_EQ_EMPTY_1; REAL_LT_IMP_LE]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,71;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LIFT_DROP]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,71,72;
+          lift (if real_le (drop b) (drop d) then drop d else drop b) IN
+          s [73]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),10,9,7,6,5,4,3,21,20,55,54,53,58,57,67,70;
+          lift (if real_le (drop a) (drop c) then drop a else drop c) IN
+          s /\
+          lift (if real_le (drop b) (drop d) then drop d else drop b) IN
+          s [74]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,7,6,5,4,3,21,20,55,54,53,58,57,66,73;
+          lift (real_min (drop a) (drop c)) IN s /\
+          lift (real_max (drop b) (drop d)) IN s [75]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_min; real_max]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,74;
+          lift (real_min (drop a) (drop c)) IN s /\
+          lift (real_max (drop b) (drop d)) IN s /\
+          real_le (drop (lift (real_min (drop a) (drop c)))) (drop x) /\
+          real_le (drop x) (drop (lift (real_max (drop b) (drop d)))) [76]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LIFT_DROP]),10,9,7,6,5,4,3,21,20,55,54,53,58,57,75;
+          ?b.
+              lift (real_min (drop a) (drop c)) IN s /\
+              b IN s /\
+              real_le (drop (lift (real_min (drop a) (drop c))))
+              (drop x) /\
+              real_le (drop x) (drop b) [77]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "lift(max (drop b) (drop d))")),10,9,7,6,5,4,3,21,20,55,54,53,58,57,76;
+          ?a b.
+              a IN s /\
+              b IN s /\
+              real_le (drop a) (drop x) /\
+              real_le (drop x) (drop b) [78]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "lift(min (drop a) (drop c))")),10,9,7,6,5,4,3,21,20,55,54,53,58,57,77;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),10,9,7,6,5,4,3,21,20,55,54,53,59,58,57,78;
+        (!a b x.
+             a IN s /\
+             b IN s /\
+             real_le (drop a) (drop x) /\
+             real_le (drop x) (drop b)
+             ==> x IN s)
+        ==> (!x.
+                 real_le (real_min (drop a) (drop c)) (drop x) /\
+                 real_le (drop x) (real_max (drop b) (drop d))
+                 ==> x IN s) [79]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),10,9,7,6,5,4,3,21,20,55,54,53,56;
+        is_interval s
+        ==> closed_interval
+            [lift (real_min (drop a) (drop c)),
+             lift (real_max (drop b) (drop d))] SUBSET
+            s [80]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IS_INTERVAL_1; SUBSET; IN_INTERVAL_1; LIFT_DROP]),10,9,7,6,5,4,3,21,20,55,54,53,79;
+        closed_interval
+        [lift (real_min (drop a) (drop c)),
+         lift (real_max (drop b) (drop d))] SUBSET
+        s [81]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM IS_INTERVAL_CONNECTED_1]))),10,9,8,7,6,5,4,3,21,20,55,54,53,80;
+        (real_lt (drop b) (drop a) \/
+         real_le (real_min (drop a) (drop c)) (drop a) /\
+         real_le (drop a) (drop b) /\
+         real_le (drop b) (real_max (drop b) (drop d))) /\
+        (real_lt (drop d) (drop c) \/
+         real_le (real_min (drop a) (drop c)) (drop c) /\
+         real_le (drop c) (drop d) /\
+         real_le (drop d) (real_max (drop b) (drop d))) [82]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,9,8,7,6,5,4,3,21,20,55,54,53;
+        closed_interval
+        [lift (real_min (drop a) (drop c)),
+         lift (real_max (drop b) (drop d))] SUBSET
+        s /\
+        (real_lt (drop b) (drop a) \/
+         real_le (real_min (drop a) (drop c)) (drop a) /\
+         real_le (drop a) (drop b) /\
+         real_le (drop b) (real_max (drop b) (drop d))) /\
+        (real_lt (drop d) (drop c) \/
+         real_le (real_min (drop a) (drop c)) (drop c) /\
+         real_le (drop c) (drop d) /\
+         real_le (drop d) (real_max (drop b) (drop d))) [83]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,8,7,6,5,4,3,21,20,55,54,53,81,82;
+        (closed_interval
+        [lift (real_min (drop a) (drop c)),
+         lift (real_max (drop b) (drop d))] SUBSET
+        s /\
+        closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+        closed_interval
+        [lift (real_min (drop a) (drop c)),
+         lift (real_max (drop b) (drop d))]) [84]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNION_SUBSET; SUBSET_INTERVAL_1; LIFT_DROP]),10,9,8,7,6,5,4,3,21,20,55,54,53,83;
+        (?z.
+            closed_interval [lift (real_min (drop a) (drop c)),z] SUBSET
+            s /\
+            closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+            closed_interval [lift (real_min (drop a) (drop c)),z]) [85]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "lift(max (drop b) (drop d))")),10,9,8,7,6,5,4,3,21,20,55,54,53,84;
+        (?w z.
+            closed_interval [w,z] SUBSET s /\
+            closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+            closed_interval [w,z]) [86]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "lift(min (drop a) (drop c))")),10,9,8,7,6,5,4,3,21,20,55,54,53,85;
+        !w z.
+            closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+            closed_interval [w,z]
+            ==> closed_interval [w,z] SUBSET s
+            ==> (?w z.
+                     closed_interval [w,z] SUBSET s /\
+                     closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+                     open_interval (w,z)) [87]
+        proof
+          let w z be real^1;
+          assume (closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+                 closed_interval [w,z]) [88];
+          assume closed_interval [w,z] SUBSET s [89];
+          open_interval (a,b) SUBSET closed_interval [a,b]
+          ==> ~(closed_interval [w,z] = {}) [90]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,8,7,6,5,4,3,21,20,55,54,53,89,88;
+          ~(closed_interval [w,z] = {}) [91]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "a:real^1"; parse_term "b:real^1"]
+     INTERVAL_OPEN_SUBSET_CLOSED)),10,8,7,6,5,4,3,21,20,55,54,53,89,88,90;
+          (w IN closed_interval [w,z] /\ z IN closed_interval [w,z]) [92]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ENDS_IN_INTERVAL]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,91;
+          z IN closed_interval [w,z]
+          ==> w IN closed_interval [w,z]
+          ==> (w IN s
+               ==> (?a b.
+                        w IN open_interval (a,b) /\
+                        closed_interval [a,b] SUBSET s))
+          ==> (z IN s
+               ==> (?a b.
+                        z IN open_interval (a,b) /\
+                        closed_interval [a,b] SUBSET s))
+          ==> (?w z.
+                   closed_interval [w,z] SUBSET s /\
+                   closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+                   open_interval (w,z)) [93]
+          proof
+            assume (z IN closed_interval [w,z]) [94];
+            assume (w IN closed_interval [w,z]) [95];
+            w IN s [96]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94;
+            !w0 w1.
+                w IN open_interval (w0,w1) /\
+                closed_interval [w0,w1] SUBSET s
+                ==> (z IN s
+                     ==> (?a b.
+                              z IN open_interval (a,b) /\
+                              closed_interval [a,b] SUBSET s))
+                ==> (?w z.
+                         closed_interval [w,z] SUBSET s /\
+                         closed_interval [a,b] SUBSET
+                         open_interval (w,z) /\
+                         closed_interval [c,d] SUBSET
+                         open_interval (w,z)) [97]
+            proof
+              let w0 w1 be real^1;
+              (!x.
+                   real_le (drop w0) (drop x) /\
+                   real_le (drop x) (drop w1)
+                   ==> x IN s)
+              ==> real_lt (drop w) (drop w1)
+              ==> real_lt (drop w0) (drop w)
+              ==> (z IN s
+                   ==> (?a b.
+                            (real_lt (drop a) (drop z) /\
+                             real_lt (drop z) (drop b)) /\
+                            (!x.
+                                 real_le (drop a) (drop x) /\
+                                 real_le (drop x) (drop b)
+                                 ==> x IN s)))
+              ==> (?w z.
+                       (!x.
+                            real_le (drop w) (drop x) /\
+                            real_le (drop x) (drop z)
+                            ==> x IN s) /\
+                       (!x.
+                            real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b)
+                            ==> real_lt (drop w) (drop x) /\
+                                real_lt (drop x) (drop z)) /\
+                       (!x.
+                            real_le (drop c) (drop x) /\
+                            real_le (drop x) (drop d)
+                            ==> real_lt (drop w) (drop x) /\
+                                real_lt (drop x) (drop z))) [98]
+              proof
+                assume !x.
+                           real_le (drop w0) (drop x) /\
+                           real_le (drop x) (drop w1)
+                           ==> x IN s [99];
+                assume real_lt (drop w) (drop w1) [100];
+                assume real_lt (drop w0) (drop w) [101];
+                z IN s [102]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,101,100,99;
+                !z0 z1.
+                    (real_lt (drop z0) (drop z) /\
+                     real_lt (drop z) (drop z1)) /\
+                    (!x.
+                         real_le (drop z0) (drop x) /\
+                         real_le (drop x) (drop z1)
+                         ==> x IN s)
+                    ==> (?w z.
+                             (!x.
+                                  real_le (drop w) (drop x) /\
+                                  real_le (drop x) (drop z)
+                                  ==> x IN s) /\
+                             (!x.
+                                  real_le (drop a) (drop x) /\
+                                  real_le (drop x) (drop b)
+                                  ==> real_lt (drop w) (drop x) /\
+                                      real_lt (drop x) (drop z)) /\
+                             (!x.
+                                  real_le (drop c) (drop x) /\
+                                  real_le (drop x) (drop d)
+                                  ==> real_lt (drop w) (drop x) /\
+                                      real_lt (drop x) (drop z))) [103]
+                proof
+                  let z0 z1 be real^1;
+                  (!x.
+                       real_le (drop z0) (drop x) /\
+                       real_le (drop x) (drop z1)
+                       ==> x IN s)
+                  ==> real_lt (drop z) (drop z1)
+                  ==> real_lt (drop z0) (drop z)
+                  ==> (?w z.
+                           (!x.
+                                real_le (drop w) (drop x) /\
+                                real_le (drop x) (drop z)
+                                ==> x IN s) /\
+                           (!x.
+                                real_le (drop a) (drop x) /\
+                                real_le (drop x) (drop b)
+                                ==> real_lt (drop w) (drop x) /\
+                                    real_lt (drop x) (drop z)) /\
+                           (!x.
+                                real_le (drop c) (drop x) /\
+                                real_le (drop x) (drop d)
+                                ==> real_lt (drop w) (drop x) /\
+                                    real_lt (drop x) (drop z))) [104]
+                  proof
+                    assume !x.
+                               real_le (drop z0) (drop x) /\
+                               real_le (drop x) (drop z1)
+                               ==> x IN s [105];
+                    assume real_lt (drop z) (drop z1) [106];
+                    assume real_lt (drop z0) (drop z) [107];
+                    (!x.
+                         real_le (drop z0) (drop x) /\
+                         real_le (drop x) (drop z1)
+                         ==> x IN s)
+                    ==> real_lt (drop z) (drop z1)
+                    ==> real_lt (drop z0) (drop z)
+                    ==> (!x.
+                             real_le (drop w0) (drop x) /\
+                             real_le (drop x) (drop w1)
+                             ==> x IN s)
+                    ==> real_lt (drop w) (drop w1)
+                    ==> real_lt (drop w0) (drop w)
+                    ==> z IN closed_interval [w,z]
+                    ==> w IN closed_interval [w,z]
+                    ==> (real_lt (drop b) (drop a) \/
+                         real_le (drop w) (drop a) /\
+                         real_le (drop a) (drop b) /\
+                         real_le (drop b) (drop z)) /\
+                        (real_lt (drop d) (drop c) \/
+                         real_le (drop w) (drop c) /\
+                         real_le (drop c) (drop d) /\
+                         real_le (drop d) (drop z))
+                    ==> closed_interval [w,z] SUBSET s
+                    ==> closed_interval [a,b] SUBSET s
+                    ==> k SUBSET closed_interval [a,b]
+                    ==> real_lt (drop a) (drop b)
+                    ==> closed_interval [c,d] SUBSET u
+                    ==> real_lt (drop c) (drop d)
+                    ==> (!x.
+                             real_le (drop w0) (drop x) /\
+                             real_le (drop x) (drop z1)
+                             ==> x IN s) /\
+                        (!x.
+                             real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop b)
+                             ==> real_lt (drop w0) (drop x) /\
+                                 real_lt (drop x) (drop z1)) /\
+                        (!x.
+                             real_le (drop c) (drop x) /\
+                             real_le (drop x) (drop d)
+                             ==> real_lt (drop w0) (drop x) /\
+                                 real_lt (drop x) (drop z1)) [108]
+                    proof
+                      assume !x.
+                                 real_le (drop z0) (drop x) /\
+                                 real_le (drop x) (drop z1)
+                                 ==> x IN s [109];
+                      assume real_lt (drop z) (drop z1) [110];
+                      assume real_lt (drop z0) (drop z) [111];
+                      assume !x.
+                                 real_le (drop w0) (drop x) /\
+                                 real_le (drop x) (drop w1)
+                                 ==> x IN s [112];
+                      assume real_lt (drop w) (drop w1) [113];
+                      assume real_lt (drop w0) (drop w) [114];
+                      assume (z IN closed_interval [w,z]) [115];
+                      assume (w IN closed_interval [w,z]) [116];
+                      assume (real_lt (drop b) (drop a) \/
+                              real_le (drop w) (drop a) /\
+                              real_le (drop a) (drop b) /\
+                              real_le (drop b) (drop z)) /\
+                             (real_lt (drop d) (drop c) \/
+                              real_le (drop w) (drop c) /\
+                              real_le (drop c) (drop d) /\
+                              real_le (drop d) (drop z)) [117];
+                      assume closed_interval [w,z] SUBSET s [118];
+                      assume closed_interval [a,b] SUBSET s [119];
+                      assume (k SUBSET closed_interval [a,b]) [120];
+                      assume real_lt (drop a) (drop b) [121];
+                      assume closed_interval [c,d] SUBSET u [122];
+                      assume real_lt (drop c) (drop d) [123];
+                      (!x.
+                           real_le (drop z0) (drop x) /\
+                           real_le (drop x) (drop z1)
+                           ==> x IN s)
+                      ==> real_lt (drop z) (drop z1)
+                      ==> real_lt (drop z0) (drop z)
+                      ==> (!x.
+                               real_le (drop w0) (drop x) /\
+                               real_le (drop x) (drop w1)
+                               ==> x IN s)
+                      ==> real_lt (drop w) (drop w1)
+                      ==> real_lt (drop w0) (drop w)
+                      ==> real_le (drop w) (drop z) /\
+                          real_le (drop z) (drop z)
+                      ==> real_le (drop w) (drop w) /\
+                          real_le (drop w) (drop z)
+                      ==> (real_lt (drop b) (drop a) \/
+                           real_le (drop w) (drop a) /\
+                           real_le (drop a) (drop b) /\
+                           real_le (drop b) (drop z)) /\
+                          (real_lt (drop d) (drop c) \/
+                           real_le (drop w) (drop c) /\
+                           real_le (drop c) (drop d) /\
+                           real_le (drop d) (drop z))
+                      ==> (!x.
+                               real_le (drop w) (drop x) /\
+                               real_le (drop x) (drop z)
+                               ==> x IN s)
+                      ==> (!x.
+                               real_le (drop a) (drop x) /\
+                               real_le (drop x) (drop b)
+                               ==> x IN s)
+                      ==> (!x.
+                               x IN k
+                               ==> real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop b))
+                      ==> real_lt (drop a) (drop b)
+                      ==> (!x.
+                               real_le (drop c) (drop x) /\
+                               real_le (drop x) (drop d)
+                               ==> x IN u)
+                      ==> real_lt (drop c) (drop d)
+                      ==> (!x. x IN s ==> x IN t)
+                      ==> (!x. x IN u ==> x IN s)
+                      ==> (!x. x IN k ==> x IN s)
+                      ==> (!x.
+                               real_le (drop w0) (drop x) /\
+                               real_le (drop x) (drop z1)
+                               ==> x IN s) [124]
+                      proof
+                        assume !x.
+                                   real_le (drop z0) (drop x) /\
+                                   real_le (drop x) (drop z1)
+                                   ==> x IN s [125];
+                        assume real_lt (drop z) (drop z1) [126];
+                        assume real_lt (drop z0) (drop z) [127];
+                        assume !x.
+                                   real_le (drop w0) (drop x) /\
+                                   real_le (drop x) (drop w1)
+                                   ==> x IN s [128];
+                        assume real_lt (drop w) (drop w1) [129];
+                        assume real_lt (drop w0) (drop w) [130];
+                        assume real_le (drop w) (drop z) /\
+                               real_le (drop z) (drop z) [131];
+                        assume real_le (drop w) (drop w) /\
+                               real_le (drop w) (drop z) [132];
+                        assume (real_lt (drop b) (drop a) \/
+                                real_le (drop w) (drop a) /\
+                                real_le (drop a) (drop b) /\
+                                real_le (drop b) (drop z)) /\
+                               (real_lt (drop d) (drop c) \/
+                                real_le (drop w) (drop c) /\
+                                real_le (drop c) (drop d) /\
+                                real_le (drop d) (drop z)) [133];
+                        assume !x.
+                                   real_le (drop w) (drop x) /\
+                                   real_le (drop x) (drop z)
+                                   ==> x IN s [134];
+                        assume !x.
+                                   real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop b)
+                                   ==> x IN s [135];
+                        assume !x.
+                                   x IN k
+                                   ==> real_le (drop a) (drop x) /\
+                                       real_le (drop x) (drop b) [136];
+                        assume real_lt (drop a) (drop b) [137];
+                        assume !x.
+                                   real_le (drop c) (drop x) /\
+                                   real_le (drop x) (drop d)
+                                   ==> x IN u [138];
+                        assume real_lt (drop c) (drop d) [139];
+                        assume !x. x IN s ==> x IN t [140];
+                        assume !x. x IN u ==> x IN s [141];
+                        assume !x. x IN k ==> x IN s [142];
+                        !x.
+                            real_le (drop w0) (drop x) /\
+                            real_le (drop x) (drop z1)
+                            ==> x IN s [143]
+                        proof
+                          let x be real^1;
+                          x IN s
+                          ==> (x IN k ==> x IN s)
+                          ==> (x IN u ==> x IN s)
+                          ==> (x IN s ==> x IN t)
+                          ==> (real_le (drop c) (drop x) /\
+                               real_le (drop x) (drop d)
+                               ==> x IN u)
+                          ==> (x IN k
+                               ==> real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop b))
+                          ==> (real_le (drop a) (drop x) /\
+                               real_le (drop x) (drop b)
+                               ==> x IN s)
+                          ==> (real_le (drop w) (drop x) /\
+                               real_le (drop x) (drop z)
+                               ==> x IN s)
+                          ==> (real_le (drop w0) (drop x) /\
+                               real_le (drop x) (drop w1)
+                               ==> x IN s)
+                          ==> (real_le (drop z0) (drop x) /\
+                               real_le (drop x) (drop z1)
+                               ==> x IN s)
+                          ==> real_le (drop w0) (drop x) /\
+                              real_le (drop x) (drop z1)
+                          ==> x IN s [144]
+                          proof
+                            assume x IN s [145];
+                          qed
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),10,8,7,6,139,137,133,132,131,130,129,127,126,145;
+                          ~(x IN s)
+                          ==> (x IN k ==> x IN s)
+                          ==> (x IN u ==> x IN s)
+                          ==> (x IN s ==> x IN t)
+                          ==> (real_le (drop c) (drop x) /\
+                               real_le (drop x) (drop d)
+                               ==> x IN u)
+                          ==> (x IN k
+                               ==> real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop b))
+                          ==> (real_le (drop a) (drop x) /\
+                               real_le (drop x) (drop b)
+                               ==> x IN s)
+                          ==> (real_le (drop w) (drop x) /\
+                               real_le (drop x) (drop z)
+                               ==> x IN s)
+                          ==> (real_le (drop w0) (drop x) /\
+                               real_le (drop x) (drop w1)
+                               ==> x IN s)
+                          ==> (real_le (drop z0) (drop x) /\
+                               real_le (drop x) (drop z1)
+                               ==> x IN s)
+                          ==> real_le (drop w0) (drop x) /\
+                              real_le (drop x) (drop z1)
+                          ==> x IN s [146]
+                          proof
+                            assume ~(x IN s) [147];
+                            ~(x IN k)
+                            ==> ~(x IN u)
+                            ==> (real_le (drop c) (drop x) /\
+                                 real_le (drop x) (drop d)
+                                 ==> x IN u)
+                            ==> (x IN k
+                                 ==> real_le (drop a) (drop x) /\
+                                     real_le (drop x) (drop b))
+                            ==> ~(real_le (drop a) (drop x) /\
+                                  real_le (drop x) (drop b))
+                            ==> ~(real_le (drop w) (drop x) /\
+                                  real_le (drop x) (drop z))
+                            ==> ~(real_le (drop w0) (drop x) /\
+                                  real_le (drop x) (drop w1))
+                            ==> ~(real_le (drop z0) (drop x) /\
+                                  real_le (drop x) (drop z1))
+                            ==> ~(real_le (drop w0) (drop x) /\
+                                  real_le (drop x) (drop z1)) [148]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,8,7,6,139,137,133,132,131,130,129,127,126,147;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,8,7,6,139,137,133,132,131,130,129,127,126,147,148;
+                          (x IN k ==> x IN s)
+                          ==> (x IN u ==> x IN s)
+                          ==> (x IN s ==> x IN t)
+                          ==> (real_le (drop c) (drop x) /\
+                               real_le (drop x) (drop d)
+                               ==> x IN u)
+                          ==> (x IN k
+                               ==> real_le (drop a) (drop x) /\
+                                   real_le (drop x) (drop b))
+                          ==> (real_le (drop a) (drop x) /\
+                               real_le (drop x) (drop b)
+                               ==> x IN s)
+                          ==> (real_le (drop w) (drop x) /\
+                               real_le (drop x) (drop z)
+                               ==> x IN s)
+                          ==> (real_le (drop w0) (drop x) /\
+                               real_le (drop x) (drop w1)
+                               ==> x IN s)
+                          ==> (real_le (drop z0) (drop x) /\
+                               real_le (drop x) (drop z1)
+                               ==> x IN s)
+                          ==> real_le (drop w0) (drop x) /\
+                              real_le (drop x) (drop z1)
+                          ==> x IN s [149]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(x:real^1) IN s")),10,8,7,6,139,137,133,132,131,130,129,127,126,144,146;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:real^1"))))),10,8,7,6,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,149;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x:real^1")),10,8,7,6,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,143;
+                      !x.
+                          real_le (drop w0) (drop x) /\
+                          real_le (drop x) (drop z1)
+                          ==> x IN s [150]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET; IN_INTERVAL_1])),10,8,7,6,5,4,3,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109,124;
+                      (!x.
+                           real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop b)
+                           ==> real_lt (drop w0) (drop x) /\
+                               real_lt (drop x) (drop z1)) /\
+                      (!x.
+                           real_le (drop c) (drop x) /\
+                           real_le (drop x) (drop d)
+                           ==> real_lt (drop w0) (drop x) /\
+                               real_lt (drop x) (drop z1)) [151]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),10,8,7,6,5,4,3,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,8,7,6,5,4,3,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109,150,151;
+                    (!x.
+                         real_le (drop w0) (drop x) /\
+                         real_le (drop x) (drop z1)
+                         ==> x IN s) /\
+                    (!x.
+                         real_le (drop a) (drop x) /\
+                         real_le (drop x) (drop b)
+                         ==> real_lt (drop w0) (drop x) /\
+                             real_lt (drop x) (drop z1)) /\
+                    (!x.
+                         real_le (drop c) (drop x) /\
+                         real_le (drop x) (drop d)
+                         ==> real_lt (drop w0) (drop x) /\
+                             real_lt (drop x) (drop z1)) [152]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [ENDS_IN_UNIT_INTERVAL;
+     INTERVAL_NE_EMPTY_1;
+     UNION_SUBSET;
+     SUBSET_INTERVAL_1])),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,101,100,99,107,106,105,108;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "w0:real^1"; parse_term "z1:real^1"]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,101,100,99,107,106,105,152;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,101,100,99,104;
+                !a' b'.
+                    (real_lt (drop a') (drop z) /\
+                     real_lt (drop z) (drop b')) /\
+                    (!x.
+                         real_le (drop a') (drop x) /\
+                         real_le (drop x) (drop b')
+                         ==> x IN s)
+                    ==> (?w z.
+                             (!x.
+                                  real_le (drop w) (drop x) /\
+                                  real_le (drop x) (drop z)
+                                  ==> x IN s) /\
+                             (!x.
+                                  real_le (drop a) (drop x) /\
+                                  real_le (drop x) (drop b)
+                                  ==> real_lt (drop w) (drop x) /\
+                                      real_lt (drop x) (drop z)) /\
+                             (!x.
+                                  real_le (drop c) (drop x) /\
+                                  real_le (drop x) (drop d)
+                                  ==> real_lt (drop w) (drop x) /\
+                                      real_lt (drop x) (drop z))) [153]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "z0:real^1"; parse_term "z1:real^1"]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,101,100,99,103;
+                (?a b.
+                     (real_lt (drop a) (drop z) /\
+                      real_lt (drop z) (drop b)) /\
+                     (!x.
+                          real_le (drop a) (drop x) /\
+                          real_le (drop x) (drop b)
+                          ==> x IN s))
+                ==> (?w z.
+                         (!x.
+                              real_le (drop w) (drop x) /\
+                              real_le (drop x) (drop z)
+                              ==> x IN s) /\
+                         (!x.
+                              real_le (drop a) (drop x) /\
+                              real_le (drop x) (drop b)
+                              ==> real_lt (drop w) (drop x) /\
+                                  real_lt (drop x) (drop z)) /\
+                         (!x.
+                              real_le (drop c) (drop x) /\
+                              real_le (drop x) (drop d)
+                              ==> real_lt (drop w) (drop x) /\
+                                  real_lt (drop x) (drop z))) [154]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,101,100,99,153;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,101,100,99,102,154;
+              (real_lt (drop w0) (drop w) /\
+               real_lt (drop w) (drop w1)) /\
+              (!x.
+                   real_le (drop w0) (drop x) /\
+                   real_le (drop x) (drop w1)
+                   ==> x IN s)
+              ==> (z IN s
+                   ==> (?a b.
+                            (real_lt (drop a) (drop z) /\
+                             real_lt (drop z) (drop b)) /\
+                            (!x.
+                                 real_le (drop a) (drop x) /\
+                                 real_le (drop x) (drop b)
+                                 ==> x IN s)))
+              ==> (?w z.
+                       (!x.
+                            real_le (drop w) (drop x) /\
+                            real_le (drop x) (drop z)
+                            ==> x IN s) /\
+                       (!x.
+                            real_le (drop a) (drop x) /\
+                            real_le (drop x) (drop b)
+                            ==> real_lt (drop w) (drop x) /\
+                                real_lt (drop x) (drop z)) /\
+                       (!x.
+                            real_le (drop c) (drop x) /\
+                            real_le (drop x) (drop d)
+                            ==> real_lt (drop w) (drop x) /\
+                                real_lt (drop x) (drop z))) [155]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,98;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1; SUBSET]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,155;
+            !a' b'.
+                w IN open_interval (a',b') /\
+                closed_interval [a',b'] SUBSET s
+                ==> (z IN s
+                     ==> (?a b.
+                              z IN open_interval (a,b) /\
+                              closed_interval [a,b] SUBSET s))
+                ==> (?w z.
+                         closed_interval [w,z] SUBSET s /\
+                         closed_interval [a,b] SUBSET
+                         open_interval (w,z) /\
+                         closed_interval [c,d] SUBSET
+                         open_interval (w,z)) [156]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "w0:real^1"; parse_term "w1:real^1"]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,97;
+            (?a b.
+                 w IN open_interval (a,b) /\
+                 closed_interval [a,b] SUBSET s)
+            ==> (z IN s
+                 ==> (?a b.
+                          z IN open_interval (a,b) /\
+                          closed_interval [a,b] SUBSET s))
+            ==> (?w z.
+                     closed_interval [w,z] SUBSET s /\
+                     closed_interval [a,b] SUBSET open_interval (w,z) /\
+                     closed_interval [c,d] SUBSET open_interval (w,z)) [157]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,156;
+            (w IN s
+             ==> (?a b.
+                      w IN open_interval (a,b) /\
+                      closed_interval [a,b] SUBSET s))
+            ==> (z IN s
+                 ==> (?a b.
+                          z IN open_interval (a,b) /\
+                          closed_interval [a,b] SUBSET s))
+            ==> (?w z.
+                     closed_interval [w,z] SUBSET s /\
+                     closed_interval [a,b] SUBSET open_interval (w,z) /\
+                     closed_interval [c,d] SUBSET open_interval (w,z)) [158]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,96,157;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNION_SUBSET]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,95,94,158;
+          (w IN s
+           ==> (?a b.
+                    w IN open_interval (a,b) /\
+                    closed_interval [a,b] SUBSET s))
+          ==> (z IN s
+               ==> (?a b.
+                        z IN open_interval (a,b) /\
+                        closed_interval [a,b] SUBSET s))
+          ==> (?w z.
+                   closed_interval [w,z] SUBSET s /\
+                   closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+                   open_interval (w,z)) [159] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(w:real^1) IN interval[w,z] /\\ z IN interval[w,z]")
+  STRIP_ASSUME_TAC),10,8,7,6,5,4,3,21,20,55,54,53,89,88,92,93;
+          (!x.
+               x IN s
+               ==> (?a b.
+                        x IN open_interval (a,b) /\
+                        closed_interval [a,b] SUBSET s))
+          ==> (?w z.
+                   closed_interval [w,z] SUBSET s /\
+                   closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+                   open_interval (w,z)) [160]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_ (MP_TAC (SPEC (parse_term "z:real^1") th))
+       (MP_TAC (SPEC (parse_term "w:real^1") th)))),10,8,7,6,5,4,3,21,20,55,54,53,89,88,159;
+          open s
+          ==> (?w z.
+                   closed_interval [w,z] SUBSET s /\
+                   closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+                   open_interval (w,z)) [161]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_CONTAINS_INTERVAL]),10,8,7,6,5,4,3,21,20,55,54,53,89,88,160;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "open(s:real^1->bool)")),10,9,8,7,6,5,4,3,21,20,55,54,53,89,88,161;
+        ?w z.
+            closed_interval [w,z] SUBSET s /\
+            closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+            open_interval (w,z) [162] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?w z:real^1. interval[w,z] SUBSET s /\\\n                      interval[a,b] UNION interval[c,d] SUBSET interval[w,z]")
+  STRIP_ASSUME_TAC),10,9,8,7,6,5,4,3,21,20,55,54,53,86,87;
+        !w z.
+            closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+            open_interval (w,z)
+            ==> closed_interval [w,z] SUBSET s
+            ==> (?f g.
+                     homeomorphism (t,t) (f,g) /\
+                     (!x. x IN k ==> f x IN u) /\
+                     {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                     bounded {x | ~(f x = x /\ g x = x)}) [163]
+        proof
+          let w z be real^1;
+          assume closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+                 open_interval (w,z) [164];
+          assume closed_interval [w,z] SUBSET s [165];
+          closed_interval [c,d] SUBSET open_interval (w,z)
+          ==> closed_interval [a,b] SUBSET open_interval (w,z)
+          ==> (?f g.
+                   homeomorphism (t,t) (f,g) /\
+                   (!x. x IN k ==> f x IN u) /\
+                   {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                   bounded {x | ~(f x = x /\ g x = x)}) [166]
+          proof
+            assume closed_interval [c,d] SUBSET open_interval (w,z) [167];
+            assume closed_interval [a,b] SUBSET open_interval (w,z) [168];
+            !g f.
+                homeomorphism
+                (closed_interval [w,z],closed_interval [w,z])
+                (f,g) /\
+                f w = w /\
+                f z = z /\
+                (!x.
+                     x IN closed_interval [a,b]
+                     ==> f x IN closed_interval [c,d])
+                ==> (?f g.
+                         homeomorphism (t,t) (f,g) /\
+                         (!x. x IN k ==> f x IN u) /\
+                         {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                         bounded {x | ~(f x = x /\ g x = x)}) [169]
+            proof
+              let g f be real^1->real^1;
+              (!x.
+                   x IN closed_interval [a,b]
+                   ==> f x IN closed_interval [c,d])
+              ==> f z = z
+              ==> f w = w
+              ==> g continuous_on closed_interval [w,z]
+              ==> IMAGE g (closed_interval [w,z]) =
+                  closed_interval [w,z]
+              ==> (!y. y IN closed_interval [w,z] ==> f (g y) = y)
+              ==> f continuous_on closed_interval [w,z]
+              ==> IMAGE f (closed_interval [w,z]) =
+                  closed_interval [w,z]
+              ==> (!x. x IN closed_interval [w,z] ==> g (f x) = x)
+              ==> (?f g.
+                       ((!x. x IN t ==> g (f x) = x) /\
+                        IMAGE f t = t /\
+                        f continuous_on t /\
+                        (!y. y IN t ==> f (g y) = y) /\
+                        IMAGE g t = t /\
+                        g continuous_on t) /\
+                       (!x. x IN k ==> f x IN u) /\
+                       {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                       bounded {x | ~(f x = x /\ g x = x)}) [170]
+              proof
+                assume (!x.
+                           x IN closed_interval [a,b]
+                           ==> f x IN closed_interval [c,d]) [171];
+                assume f z = z [172];
+                assume f w = w [173];
+                assume (g continuous_on closed_interval [w,z]) [174];
+                assume (IMAGE g (closed_interval [w,z]) =
+                       closed_interval [w,z]) [175];
+                assume !y. y IN closed_interval [w,z] ==> f (g y) = y [176];
+                assume (f continuous_on closed_interval [w,z]) [177];
+                assume (IMAGE f (closed_interval [w,z]) =
+                       closed_interval [w,z]) [178];
+                assume !x. x IN closed_interval [w,z] ==> g (f x) = x [179];
+                open_interval (w,z) SUBSET closed_interval [w,z]
+                ==> ((!x.
+                          x IN t
+                          ==> (\x.
+                                   if x IN closed_interval [w,z]
+                                   then g x
+                                   else x)
+                              ((\x.
+                                    if x IN closed_interval [w,z]
+                                    then f x
+                                    else x)
+                              x) =
+                              x) /\
+                     IMAGE
+                     (\x.
+                          if x IN closed_interval [w,z] then f x else x)
+                     t =
+                     t /\
+                     (\x.
+                          if x IN closed_interval [w,z] then f x else x) continuous_on
+                     t /\
+                     (!y.
+                          y IN t
+                          ==> (\x.
+                                   if x IN closed_interval [w,z]
+                                   then f x
+                                   else x)
+                              ((\x.
+                                    if x IN closed_interval [w,z]
+                                    then g x
+                                    else x)
+                              y) =
+                              y) /\
+                     IMAGE
+                     (\x.
+                          if x IN closed_interval [w,z] then g x else x)
+                     t =
+                     t /\
+                     (\x.
+                          if x IN closed_interval [w,z] then g x else x) continuous_on
+                     t) /\
+                    (!x.
+                         x IN k
+                         ==> (\x.
+                                  if x IN closed_interval [w,z]
+                                  then f x
+                                  else x)
+                             x IN
+                             u) /\
+                    {x | ~((\x.
+                                if x IN closed_interval [w,z]
+                                then f x
+                                else x)
+                           x =
+                           x /\
+                           (\x.
+                                if x IN closed_interval [w,z]
+                                then g x
+                                else x)
+                           x =
+                           x)} SUBSET
+                    s /\
+                    bounded
+                    {x | ~((\x.
+                                if x IN closed_interval [w,z]
+                                then f x
+                                else x)
+                           x =
+                           x /\
+                           (\x.
+                                if x IN closed_interval [w,z]
+                                then g x
+                                else x)
+                           x =
+                           x)} [180]
+                proof
+                  assume (open_interval (w,z) SUBSET
+                         closed_interval [w,z]) [181];
+                  !x.
+                      x IN t
+                      ==> (if (if x IN closed_interval [w,z]
+                               then f x
+                               else x) IN
+                              closed_interval [w,z]
+                           then g
+                                (if x IN closed_interval [w,z]
+                                 then f x
+                                 else x)
+                           else if x IN closed_interval [w,z]
+                                then f x
+                                else x) =
+                          x [182]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  IMAGE
+                  (\x. if x IN closed_interval [w,z] then f x else x)
+                  t =
+                  t [183]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  (\x. if x IN closed_interval [w,z] then f x else x) continuous_on
+                  t [184]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (thenl_
+  (then_
+     (then_
+        (thenl_
+           (SUBGOAL_THEN
+              (parse_term
+                 "t = interval[w:real^1,z] UNION (t DIFF interval(w,z))")
+              (fun th ->
+                 then_
+                   (then_ (SUBST1_TAC th)
+                      (MATCH_MP_TAC CONTINUOUS_ON_CASES_LOCAL))
+                   (ASSUME_TAC (SYM th))))
+           [ASM SET_TAC []; ASM_REWRITE_TAC []])
+        (ASM_REWRITE_TAC [CONTINUOUS_ON_ID])) (REPEAT CONJ_TAC))
+  [then_ (then_ (MATCH_MP_TAC CLOSED_SUBSET) (REWRITE_TAC [CLOSED_INTERVAL]))
+     (ASM SET_TAC []);
+  then_
+    (then_
+       (then_
+          (then_ (MATCH_MP_TAC CLOSED_IN_DIFF) (REWRITE_TAC [CLOSED_IN_REFL]))
+          (MATCH_MP_TAC OPEN_SUBSET)) (REWRITE_TAC [OPEN_INTERVAL]))
+    (ASM SET_TAC []);
+  then_
+    (then_
+       (REWRITE_TAC
+          [CLOSED_DIFF_OPEN_INTERVAL_1;
+          SET_RULE
+            (parse_term
+               "p /\\ ~p \\/ x IN t DIFF s /\\ x IN u <=> x IN t /\\ x IN u DIFF s")])
+       (MAP_EVERY
+          ((o) MP_TAC (ISPECL [parse_term "w:real^1"; parse_term "z:real^1"]))
+          (CONJUNCTS ENDS_IN_INTERVAL))) (ASM SET_TAC [])]),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  !y.
+                      y IN t
+                      ==> (if (if y IN closed_interval [w,z]
+                               then g y
+                               else y) IN
+                              closed_interval [w,z]
+                           then f
+                                (if y IN closed_interval [w,z]
+                                 then g y
+                                 else y)
+                           else if y IN closed_interval [w,z]
+                                then g y
+                                else y) =
+                          y [185]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  IMAGE
+                  (\x. if x IN closed_interval [w,z] then g x else x)
+                  t =
+                  t [186]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  (\x. if x IN closed_interval [w,z] then g x else x) continuous_on
+                  t [187]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (thenl_
+  (then_
+     (then_
+        (thenl_
+           (SUBGOAL_THEN
+              (parse_term
+                 "t = interval[w:real^1,z] UNION (t DIFF interval(w,z))")
+              (fun th ->
+                 then_
+                   (then_ (SUBST1_TAC th)
+                      (MATCH_MP_TAC CONTINUOUS_ON_CASES_LOCAL))
+                   (ASSUME_TAC (SYM th))))
+           [ASM SET_TAC []; ASM_REWRITE_TAC []])
+        (ASM_REWRITE_TAC [CONTINUOUS_ON_ID])) (REPEAT CONJ_TAC))
+  [then_ (then_ (MATCH_MP_TAC CLOSED_SUBSET) (REWRITE_TAC [CLOSED_INTERVAL]))
+     (ASM SET_TAC []);
+  then_
+    (then_
+       (then_
+          (then_ (MATCH_MP_TAC CLOSED_IN_DIFF) (REWRITE_TAC [CLOSED_IN_REFL]))
+          (MATCH_MP_TAC OPEN_SUBSET)) (REWRITE_TAC [OPEN_INTERVAL]))
+    (ASM SET_TAC []);
+  then_
+    (then_
+       (REWRITE_TAC
+          [CLOSED_DIFF_OPEN_INTERVAL_1;
+          SET_RULE
+            (parse_term
+               "p /\\ ~p \\/ x IN t DIFF s /\\ x IN u <=> x IN t /\\ x IN u DIFF s")])
+       (MAP_EVERY
+          ((o) MP_TAC (ISPECL [parse_term "w:real^1"; parse_term "z:real^1"]))
+          (CONJUNCTS ENDS_IN_INTERVAL))) (ASM SET_TAC [])]),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  !x.
+                      x IN k
+                      ==> (if x IN closed_interval [w,z]
+                           then f x
+                           else x) IN
+                          u [188]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  {x | ~((if x IN closed_interval [w,z] then f x else x) =
+                         x /\
+                         (if x IN closed_interval [w,z] then g x else x) =
+                         x)} SUBSET
+                  s [189]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  ({x | ~((if x IN closed_interval [w,z] then f x else x) =
+                         x /\
+                         (if x IN closed_interval [w,z] then g x else x) =
+                         x)} SUBSET
+                  closed_interval [w,z]) [190]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181;
+                  (bounded (closed_interval [w,z]) /\
+                  {x | ~((if x IN closed_interval [w,z] then f x else x) =
+                         x /\
+                         (if x IN closed_interval [w,z] then g x else x) =
+                         x)} SUBSET
+                  closed_interval [w,z]) [191]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [BOUNDED_INTERVAL]),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181,190;
+                  ?t.
+                      bounded t /\
+                      {x | ~((if x IN closed_interval [w,z]
+                              then f x
+                              else x) =
+                             x /\
+                             (if x IN closed_interval [w,z]
+                              then g x
+                              else x) =
+                             x)} SUBSET
+                      t [192]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval[w:real^1,z]")),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181,191;
+                  bounded
+                  {x | ~((if x IN closed_interval [w,z] then f x else x) =
+                         x /\
+                         (if x IN closed_interval [w,z] then g x else x) =
+                         x)} [193]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC BOUNDED_SUBSET),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181,192;
+                  ((!x.
+                        x IN t
+                        ==> (if (if x IN closed_interval [w,z]
+                                 then f x
+                                 else x) IN
+                                closed_interval [w,z]
+                             then g
+                                  (if x IN closed_interval [w,z]
+                                   then f x
+                                   else x)
+                             else if x IN closed_interval [w,z]
+                                  then f x
+                                  else x) =
+                            x) /\
+                   IMAGE
+                   (\x. if x IN closed_interval [w,z] then f x else x)
+                   t =
+                   t /\
+                   (\x. if x IN closed_interval [w,z] then f x else x) continuous_on
+                   t /\
+                   (!y.
+                        y IN t
+                        ==> (if (if y IN closed_interval [w,z]
+                                 then g y
+                                 else y) IN
+                                closed_interval [w,z]
+                             then f
+                                  (if y IN closed_interval [w,z]
+                                   then g y
+                                   else y)
+                             else if y IN closed_interval [w,z]
+                                  then g y
+                                  else y) =
+                            y) /\
+                   IMAGE
+                   (\x. if x IN closed_interval [w,z] then g x else x)
+                   t =
+                   t /\
+                   (\x. if x IN closed_interval [w,z] then g x else x) continuous_on
+                   t) /\
+                  (!x.
+                       x IN k
+                       ==> (if x IN closed_interval [w,z]
+                            then f x
+                            else x) IN
+                           u) /\
+                  {x | ~((if x IN closed_interval [w,z] then f x else x) =
+                         x /\
+                         (if x IN closed_interval [w,z] then g x else x) =
+                         x)} SUBSET
+                  s /\
+                  bounded
+                  {x | ~((if x IN closed_interval [w,z] then f x else x) =
+                         x /\
+                         (if x IN closed_interval [w,z] then g x else x) =
+                         x)} [194]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 9 (REPEAT CONJ_TAC),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181,182,183,184,185,186,187,188,189,193;
+                qed
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,181,194;
+                ((!x.
+                      x IN t
+                      ==> (\x.
+                               if x IN closed_interval [w,z]
+                               then g x
+                               else x)
+                          ((\x.
+                                if x IN closed_interval [w,z]
+                                then f x
+                                else x)
+                          x) =
+                          x) /\
+                 IMAGE
+                 (\x. if x IN closed_interval [w,z] then f x else x)
+                 t =
+                 t /\
+                 (\x. if x IN closed_interval [w,z] then f x else x) continuous_on
+                 t /\
+                 (!y.
+                      y IN t
+                      ==> (\x.
+                               if x IN closed_interval [w,z]
+                               then f x
+                               else x)
+                          ((\x.
+                                if x IN closed_interval [w,z]
+                                then g x
+                                else x)
+                          y) =
+                          y) /\
+                 IMAGE
+                 (\x. if x IN closed_interval [w,z] then g x else x)
+                 t =
+                 t /\
+                 (\x. if x IN closed_interval [w,z] then g x else x) continuous_on
+                 t) /\
+                (!x.
+                     x IN k
+                     ==> (\x.
+                              if x IN closed_interval [w,z]
+                              then f x
+                              else x)
+                         x IN
+                         u) /\
+                {x | ~((\x.
+                            if x IN closed_interval [w,z]
+                            then f x
+                            else x)
+                       x =
+                       x /\
+                       (\x.
+                            if x IN closed_interval [w,z]
+                            then g x
+                            else x)
+                       x =
+                       x)} SUBSET
+                s /\
+                bounded
+                {x | ~((\x.
+                            if x IN closed_interval [w,z]
+                            then f x
+                            else x)
+                       x =
+                       x /\
+                       (\x.
+                            if x IN closed_interval [w,z]
+                            then g x
+                            else x)
+                       x =
+                       x)} [195]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASSUME_TAC
+  (ISPECL [parse_term "w:real^1"; parse_term "z:real^1"]
+     INTERVAL_OPEN_SUBSET_CLOSED))),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,180;
+                ?g.
+                    ((!x.
+                          x IN t
+                          ==> g
+                              ((\x.
+                                    if x IN closed_interval [w,z]
+                                    then f x
+                                    else x)
+                              x) =
+                              x) /\
+                     IMAGE
+                     (\x.
+                          if x IN closed_interval [w,z] then f x else x)
+                     t =
+                     t /\
+                     (\x.
+                          if x IN closed_interval [w,z] then f x else x) continuous_on
+                     t /\
+                     (!y.
+                          y IN t
+                          ==> (\x.
+                                   if x IN closed_interval [w,z]
+                                   then f x
+                                   else x)
+                              (g y) =
+                              y) /\
+                     IMAGE g t = t /\
+                     g continuous_on t) /\
+                    (!x.
+                         x IN k
+                         ==> (\x.
+                                  if x IN closed_interval [w,z]
+                                  then f x
+                                  else x)
+                             x IN
+                             u) /\
+                    {x | ~((\x.
+                                if x IN closed_interval [w,z]
+                                then f x
+                                else x)
+                           x =
+                           x /\
+                           g x = x)} SUBSET
+                    s /\
+                    bounded
+                    {x | ~((\x.
+                                if x IN closed_interval [w,z]
+                                then f x
+                                else x)
+                           x =
+                           x /\
+                           g x = x)} [196]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\x:real^1. if x IN interval[w,z] then g x else x"))),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,195;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\x:real^1. if x IN interval[w,z] then f x else x")),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,179,178,177,176,175,174,173,172,171,196;
+              ((!x. x IN closed_interval [w,z] ==> g (f x) = x) /\
+               IMAGE f (closed_interval [w,z]) = closed_interval [w,z] /\
+               f continuous_on closed_interval [w,z] /\
+               (!y. y IN closed_interval [w,z] ==> f (g y) = y) /\
+               IMAGE g (closed_interval [w,z]) = closed_interval [w,z] /\
+               g continuous_on closed_interval [w,z]) /\
+              f w = w /\
+              f z = z /\
+              (!x.
+                   x IN closed_interval [a,b]
+                   ==> f x IN closed_interval [c,d])
+              ==> (?f g.
+                       ((!x. x IN t ==> g (f x) = x) /\
+                        IMAGE f t = t /\
+                        f continuous_on t /\
+                        (!y. y IN t ==> f (g y) = y) /\
+                        IMAGE g t = t /\
+                        g continuous_on t) /\
+                       (!x. x IN k ==> f x IN u) /\
+                       {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                       bounded {x | ~(f x = x /\ g x = x)}) [197]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,170;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [homeomorphism]),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,197;
+            !f g.
+                homeomorphism
+                (closed_interval [w,z],closed_interval [w,z])
+                (f,g) /\
+                f w = w /\
+                f z = z /\
+                (!x.
+                     x IN closed_interval [a,b]
+                     ==> f x IN closed_interval [c,d])
+                ==> (?f g.
+                         homeomorphism (t,t) (f,g) /\
+                         (!x. x IN k ==> f x IN u) /\
+                         {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                         bounded {x | ~(f x = x /\ g x = x)}) [198]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "f:real^1->real^1"; parse_term "g:real^1->real^1"]),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,169;
+            (closed_interval [a,b] SUBSET open_interval (w,z) /\
+             closed_interval [c,d] SUBSET open_interval (w,z) /\
+             ~(open_interval (a,b) = {}) /\
+             ~(open_interval (c,d) = {})
+             ==> (?f g.
+                      homeomorphism
+                      (closed_interval [w,z],closed_interval [w,z])
+                      (f,g) /\
+                      f w = w /\
+                      f z = z /\
+                      (!x.
+                           x IN closed_interval [a,b]
+                           ==> f x IN closed_interval [c,d])))
+            ==> (?f g.
+                     homeomorphism (t,t) (f,g) /\
+                     (!x. x IN k ==> f x IN u) /\
+                     {x | ~(f x = x /\ g x = x)} SUBSET s /\
+                     bounded {x | ~(f x = x /\ g x = x)}) [199]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,198;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma3 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:14375:15:__miz3_local_709289:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"w:real^1\";\n     parse_term \"z:real^1\";\n     parse_term \"a:real^1\";\n     parse_term \"b:real^1\";\n     parse_term \"c:real^1\";\n     parse_term \"d:real^1\"] lemma3)"),10,9,8,7,6,5,4,3,21,20,55,54,53,165,168,167,199;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [UNION_SUBSET]))),10,9,8,7,6,5,4,3,21,20,55,54,53,165,164,166;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?w z:real^1. interval[w,z] SUBSET s /\\\n                   interval[a,b] UNION interval[c,d] SUBSET interval(w,z)")
+  STRIP_ASSUME_TAC),10,9,8,7,6,5,4,3,21,20,55,54,53,162,163;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?a b:real^1. ~(interval(a,b) = {}) /\\\n                   k SUBSET interval[a,b] /\\\n                   interval[a,b] SUBSET s")
+  STRIP_ASSUME_TAC),10,9,8,7,6,5,4,3,21,20,51,52;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "?c d:real^1. ~(interval(c,d) = {}) /\\ interval[c,d] SUBSET u")
+  STRIP_ASSUME_TAC),10,9,8,7,6,5,4,3,18,19;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
   REPEAT STRIP_TAC THEN ASM_CASES_TAC `2 <= dimindex(:N)` THENL
    [MP_TAC(ISPECL
      [`CARD(k:real^N->bool)`; `u:real^N->bool`] CHOOSE_SUBSET_STRONG) THEN
@@ -184241,7 +189191,7 @@ let NULLHOMOTOPIC_FROM_SPHERE_EXTENSION = prove
                subtopology euclidean s) f (\x. c)) <=>
         (?g. g continuous_on cball(a,r) /\ IMAGE g (cball(a,r)) SUBSET s /\
              !x. x IN sphere(a,r) ==> g x = f x)`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!f:real^M->real^N g a r.
         (!e. &0 < e
              ==> ?d. &0 < d /\
@@ -184249,34 +189199,548 @@ let NULLHOMOTOPIC_FROM_SPHERE_EXTENSION = prove
         g continuous_on (cball(a,r) DELETE a) /\
         (!x. x IN cball(a,r) /\ ~(x = a) ==> f x = g x)
         ==> f continuous_on cball(a,r)`,
-    REPEAT STRIP_TAC THEN REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
-    X_GEN_TAC `x:real^M` THEN REWRITE_TAC[IN_CBALL; dist] THEN STRIP_TAC THEN
-    ASM_CASES_TAC `x:real^M = a` THENL
-     [ASM_REWRITE_TAC[continuous_within; IN_CBALL; dist] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN_CBALL; dist]) THEN
-      X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `e:real`) THEN
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
-      GEN_TAC THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-      X_GEN_TAC `y:real^M` THEN ASM_CASES_TAC `y:real^M = a` THEN
-      ASM_MESON_TAC[VECTOR_SUB_REFL; NORM_0];
-      MATCH_MP_TAC CONTINUOUS_TRANSFORM_WITHIN THEN
-      EXISTS_TAC `g:real^M->real^N` THEN EXISTS_TAC `norm(x - a:real^M)` THEN
-      ASM_SIMP_TAC[NORM_POS_LT; VECTOR_SUB_EQ; IN_CBALL; dist] THEN
-      CONJ_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[IN_CBALL; dist]);
-        UNDISCH_TAC
-         `(g:real^M->real^N) continuous_on (cball(a,r) DELETE a)` THEN
-        REWRITE_TAC[continuous_on; continuous_within] THEN
-        DISCH_THEN(MP_TAC o SPEC `x:real^M`) THEN
-        ASM_REWRITE_TAC[IN_DELETE; IN_CBALL; dist] THEN
-        MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `e:real` THEN
-        ASM_CASES_TAC `&0 < e` THEN ASM_REWRITE_TAC[] THEN
-        DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
-        EXISTS_TAC `min d (norm(x - a:real^M))` THEN
-        ASM_REWRITE_TAC[REAL_LT_MIN; NORM_POS_LT; VECTOR_SUB_EQ]] THEN
-       ASM_MESON_TAC[NORM_SUB; NORM_ARITH
-        `norm(y - x:real^N) < norm(x - a) ==> ~(y = a)`]]) in
+    ("@binding:Multivariate/paths.ml:19636:14:__miz3_local_972519:0", {miz|!f (g :real^M->real^N) a r.
+    (!e.
+         real_lt (real_of_num 0) e
+         ==> (?d.
+                  real_lt (real_of_num 0) d /\
+                  (!x.
+                       ~(x = a) /\
+                       real_lt (vector_norm (vector_sub x a)) d
+                       ==> real_lt
+                           (vector_norm
+                           (vector_sub ((g :real^M->real^N) x) (f a)))
+                           e))) /\
+    (g :real^M->real^N) continuous_on cball (a,r) DELETE a /\
+    (!x. x IN cball (a,r) /\ ~(x = a) ==> f x = (g :real^M->real^N) x)
+    ==> f continuous_on cball (a,r) [1]
+proof
+  !g (f :real^M->real^N) a r.
+      (!x.
+           x IN cball (a,r) /\ ~(x = a) ==> (f :real^M->real^N) x = g x)
+      ==> g continuous_on cball (a,r) DELETE a
+      ==> (!e.
+               real_lt (real_of_num 0) e
+               ==> (?d.
+                        real_lt (real_of_num 0) d /\
+                        (!x.
+                             ~(x = a) /\
+                             real_lt (vector_norm (vector_sub x a)) d
+                             ==> real_lt
+                                 (vector_norm
+                                 (vector_sub (g x)
+                                 ((f :real^M->real^N) a)))
+                                 e)))
+      ==> (f :real^M->real^N) continuous_on cball (a,r) [2]
+  proof
+    let g f be real^M->real^N;
+    let a be real^M;
+    let r be real;
+    assume !x. x IN cball (a,r) /\ ~(x = a) ==> f x = g x [3];
+    assume g continuous_on cball (a,r) DELETE a [4];
+    assume !e.
+               real_lt (real_of_num 0) e
+               ==> (?d.
+                        real_lt (real_of_num 0) d /\
+                        (!x.
+                             ~(x = a) /\
+                             real_lt (vector_norm (vector_sub x a)) d
+                             ==> real_lt
+                                 (vector_norm (vector_sub (g x) (f a)))
+                                 e)) [5];
+    !x. x IN cball (a,r) ==> f continuous at x within cball (a,r) [6]
+    proof
+      let x be real^M;
+      real_le (vector_norm (vector_sub a x)) r
+      ==> f continuous at x within cball (a,r) [7]
+      proof
+        assume real_le (vector_norm (vector_sub a x)) r [8];
+        x = a ==> f continuous at x within cball (a,r) [9]
+        proof
+          assume x = a [10];
+          x = a
+          ==> real_le (vector_norm (vector_sub a x)) r
+          ==> (!x.
+                   real_le (vector_norm (vector_sub a x)) r /\ ~(x = a)
+                   ==> f x = g x)
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?d.
+                            real_lt (real_of_num 0) d /\
+                            (!x'.
+                                 real_le
+                                 (vector_norm (vector_sub a x'))
+                                 r /\
+                                 real_lt
+                                 (vector_norm (vector_sub x' a))
+                                 d
+                                 ==> real_lt
+                                     (vector_norm
+                                     (vector_sub (f x') (f a)))
+                                     e))) [11]
+          proof
+            assume x = a [12];
+            assume real_le (vector_norm (vector_sub a x)) r [13];
+            assume !x.
+                       real_le (vector_norm (vector_sub a x)) r /\
+                       ~(x = a)
+                       ==> f x = g x [14];
+            !e.
+                real_lt (real_of_num 0) e
+                ==> (?d.
+                         real_lt (real_of_num 0) d /\
+                         (!x'.
+                              real_le (vector_norm (vector_sub a x')) r /\
+                              real_lt (vector_norm (vector_sub x' a)) d
+                              ==> real_lt
+                                  (vector_norm
+                                  (vector_sub (f x') (f a)))
+                                  e)) [15]
+            proof
+              let e be real;
+              real_lt (real_of_num 0) e
+              ==> (?d.
+                       real_lt (real_of_num 0) d /\
+                       (!x'.
+                            real_le (vector_norm (vector_sub a x')) r /\
+                            real_lt (vector_norm (vector_sub x' a)) d
+                            ==> real_lt
+                                (vector_norm (vector_sub (f x') (f a)))
+                                e)) [16]
+              proof
+                assume real_lt (real_of_num 0) e [17];
+                !d.
+                    real_lt (real_of_num 0) d /\
+                    (!x.
+                         ~(x = a) /\
+                         real_lt (vector_norm (vector_sub x a)) d
+                         ==> real_lt
+                             (vector_norm (vector_sub (g x) (f a)))
+                             e)
+                    ==> real_lt (real_of_num 0) d /\
+                        (!x'.
+                             real_le (vector_norm (vector_sub a x')) r /\
+                             real_lt (vector_norm (vector_sub x' a)) d
+                             ==> real_lt
+                                 (vector_norm
+                                 (vector_sub (f x') (f a)))
+                                 e) [18]
+                proof
+                  let d be real;
+                  real_lt (real_of_num 0) d /\
+                  (!x.
+                       ~(x = a) /\
+                       real_lt (vector_norm (vector_sub x a)) d
+                       ==> real_lt
+                           (vector_norm (vector_sub (g x) (f a)))
+                           e)
+                  ==> real_lt (real_of_num 0) d /\
+                      (!x'.
+                           real_le (vector_norm (vector_sub a x')) r /\
+                           real_lt (vector_norm (vector_sub x' a)) d
+                           ==> real_lt
+                               (vector_norm (vector_sub (f x') (f a)))
+                               e) [19]
+                  proof
+                    assume real_lt (real_of_num 0) d /\
+                           (!x.
+                                ~(x = a) /\
+                                real_lt (vector_norm (vector_sub x a))
+                                d
+                                ==> real_lt
+                                    (vector_norm
+                                    (vector_sub (g x) (f a)))
+                                    e) [20];
+                    !y.
+                        real_le (vector_norm (vector_sub a y)) r /\
+                        real_lt (vector_norm (vector_sub y a)) d
+                        ==> real_lt
+                            (vector_norm (vector_sub (f y) (f a)))
+                            e [21]
+                    proof
+                      let y be real^M;
+                      y = a
+                      ==> real_le (vector_norm (vector_sub a y)) r /\
+                          real_lt (vector_norm (vector_sub y a)) d
+                      ==> real_lt
+                          (vector_norm (vector_sub (f y) (f a)))
+                          e [22]
+                      proof
+                        assume y = a [23];
+                      qed
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [VECTOR_SUB_REFL; NORM_0]),4,14,13,12,17,20,23;
+                      ~(y = a)
+                      ==> real_le (vector_norm (vector_sub a y)) r /\
+                          real_lt (vector_norm (vector_sub y a)) d
+                      ==> real_lt
+                          (vector_norm (vector_sub (f y) (f a)))
+                          e [24]
+                      proof
+                        assume ~(y = a) [25];
+                      qed
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [VECTOR_SUB_REFL; NORM_0]),4,14,13,12,17,20,25;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "y:real^M = a")),4,14,13,12,17,20,22,24;
+                    !x'.
+                        real_le (vector_norm (vector_sub a x')) r /\
+                        real_lt (vector_norm (vector_sub x' a)) d
+                        ==> real_lt
+                            (vector_norm (vector_sub (f x') (f a)))
+                            e [26]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:real^M")),4,14,13,12,17,20,21;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,14,13,12,17,20,26;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),4,14,13,12,17,19;
+                (?d.
+                     real_lt (real_of_num 0) d /\
+                     (!x.
+                          ~(x = a) /\
+                          real_lt (vector_norm (vector_sub x a)) d
+                          ==> real_lt
+                              (vector_norm (vector_sub (g x) (f a)))
+                              e))
+                ==> (?d.
+                         real_lt (real_of_num 0) d /\
+                         (!x'.
+                              real_le (vector_norm (vector_sub a x')) r /\
+                              real_lt (vector_norm (vector_sub x' a)) d
+                              ==> real_lt
+                                  (vector_norm
+                                  (vector_sub (f x') (f a)))
+                                  e)) [27]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,14,13,12,17,18;
+                (real_lt (real_of_num 0) e
+                 ==> (?d.
+                          real_lt (real_of_num 0) d /\
+                          (!x.
+                               ~(x = a) /\
+                               real_lt (vector_norm (vector_sub x a)) d
+                               ==> real_lt
+                                   (vector_norm
+                                   (vector_sub (g x) (f a)))
+                                   e)))
+                ==> (?d.
+                         real_lt (real_of_num 0) d /\
+                         (!x'.
+                              real_le (vector_norm (vector_sub a x')) r /\
+                              real_lt (vector_norm (vector_sub x' a)) d
+                              ==> real_lt
+                                  (vector_norm
+                                  (vector_sub (f x') (f a)))
+                                  e)) [28]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,14,13,12,17,27;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "e:real")))),5,4,14,13,12,17,28;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,14,13,12,16;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "e:real")),5,4,14,13,12,15;
+          !e.
+              real_lt (real_of_num 0) e
+              ==> (?d.
+                       real_lt (real_of_num 0) d /\
+                       (!x'.
+                            real_le (vector_norm (vector_sub a x')) r /\
+                            real_lt (vector_norm (vector_sub x' a)) d
+                            ==> real_lt
+                                (vector_norm (vector_sub (f x') (f a)))
+                                e)) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_CBALL; dist])),5,4,3,8,10,11;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [continuous_within; IN_CBALL; dist]),5,4,3,8,10,29;
+        ~(x = a) ==> f continuous at x within cball (a,r) [30]
+        proof
+          assume ~(x = a) [31];
+          ~(x = a)
+          ==> real_le (vector_norm (vector_sub a x)) r
+          ==> (!x.
+                   real_le (vector_norm (vector_sub a x)) r /\ ~(x = a)
+                   ==> f x = g x)
+          ==> (!x'.
+                   real_le (vector_norm (vector_sub a x')) r /\
+                   real_lt (vector_norm (vector_sub x' x))
+                   (vector_norm (vector_sub x a))
+                   ==> g x' = f x') [32]
+          proof
+            assume ~(x = a) [33];
+            assume real_le (vector_norm (vector_sub a x)) r [34];
+            assume !x.
+                       real_le (vector_norm (vector_sub a x)) r /\
+                       ~(x = a)
+                       ==> f x = g x [35];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [NORM_SUB;
+  NORM_ARITH (parse_term "norm(y - x:real^N) < norm(x - a) ==> ~(y = a)")]),5,4,35,34,33;
+          !x'.
+              real_le (vector_norm (vector_sub a x')) r /\
+              real_lt (vector_norm (vector_sub x' x))
+              (vector_norm (vector_sub x a))
+              ==> g x' = f x' [36]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_CBALL; dist])),5,4,3,8,31,32;
+          !e.
+              (real_lt (real_of_num 0) e
+               ==> (?d.
+                        real_lt (real_of_num 0) d /\
+                        (!x'.
+                             (real_le (vector_norm (vector_sub a x')) r /\
+                              ~(x' = a)) /\
+                             real_lt (vector_norm (vector_sub x' x)) d
+                             ==> real_lt
+                                 (vector_norm
+                                 (vector_sub (g x') (g x)))
+                                 e)))
+              ==> real_lt (real_of_num 0) e
+              ==> (?d.
+                       real_lt (real_of_num 0) d /\
+                       (!x'.
+                            real_le (vector_norm (vector_sub a x')) r /\
+                            real_lt (vector_norm (vector_sub x' x)) d
+                            ==> real_lt
+                                (vector_norm (vector_sub (g x') (g x)))
+                                e)) [37]
+          proof
+            let e be real;
+            real_lt (real_of_num 0) e
+            ==> (real_lt (real_of_num 0) e
+                 ==> (?d.
+                          real_lt (real_of_num 0) d /\
+                          (!x'.
+                               (real_le (vector_norm (vector_sub a x'))
+                                r /\
+                                ~(x' = a)) /\
+                               real_lt (vector_norm (vector_sub x' x))
+                               d
+                               ==> real_lt
+                                   (vector_norm
+                                   (vector_sub (g x') (g x)))
+                                   e)))
+            ==> real_lt (real_of_num 0) e
+            ==> (?d.
+                     real_lt (real_of_num 0) d /\
+                     (!x'.
+                          real_le (vector_norm (vector_sub a x')) r /\
+                          real_lt (vector_norm (vector_sub x' x)) d
+                          ==> real_lt
+                              (vector_norm (vector_sub (g x') (g x)))
+                              e)) [38]
+            proof
+              assume real_lt (real_of_num 0) e [39];
+              !d.
+                  (!x'.
+                       (real_le (vector_norm (vector_sub a x')) r /\
+                        ~(x' = a)) /\
+                       real_lt (vector_norm (vector_sub x' x)) d
+                       ==> real_lt
+                           (vector_norm (vector_sub (g x') (g x)))
+                           e)
+                  ==> real_lt (real_of_num 0) d
+                  ==> (?d.
+                           real_lt (real_of_num 0) d /\
+                           (!x'.
+                                real_le (vector_norm (vector_sub a x'))
+                                r /\
+                                real_lt (vector_norm (vector_sub x' x))
+                                d
+                                ==> real_lt
+                                    (vector_norm
+                                    (vector_sub (g x') (g x)))
+                                    e)) [40]
+              proof
+                let d be real;
+                assume !x'.
+                           (real_le (vector_norm (vector_sub a x')) r /\
+                            ~(x' = a)) /\
+                           real_lt (vector_norm (vector_sub x' x)) d
+                           ==> real_lt
+                               (vector_norm (vector_sub (g x') (g x)))
+                               e [41];
+                assume real_lt (real_of_num 0) d [42];
+                !x'.
+                    real_le (vector_norm (vector_sub a x')) r /\
+                    real_lt (vector_norm (vector_sub x' x)) d /\
+                    real_lt (vector_norm (vector_sub x' x))
+                    (vector_norm (vector_sub x a))
+                    ==> real_lt (vector_norm (vector_sub (g x') (g x)))
+                        e [43]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [NORM_SUB;
+  NORM_ARITH (parse_term "norm(y - x:real^N) < norm(x - a) ==> ~(y = a)")]),5,3,8,31,39,42,41;
+                real_lt (real_of_num 0)
+                (real_min d (vector_norm (vector_sub x a))) /\
+                (!x'.
+                     real_le (vector_norm (vector_sub a x')) r /\
+                     real_lt (vector_norm (vector_sub x' x))
+                     (real_min d (vector_norm (vector_sub x a)))
+                     ==> real_lt
+                         (vector_norm (vector_sub (g x') (g x)))
+                         e) [44]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_MIN; NORM_POS_LT; VECTOR_SUB_EQ]),5,3,8,31,39,42,41,43;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "min d (norm(x - a:real^M))")),5,3,8,31,39,42,41,44;
+              (?d.
+                   real_lt (real_of_num 0) d /\
+                   (!x'.
+                        (real_le (vector_norm (vector_sub a x')) r /\
+                         ~(x' = a)) /\
+                        real_lt (vector_norm (vector_sub x' x)) d
+                        ==> real_lt
+                            (vector_norm (vector_sub (g x') (g x)))
+                            e))
+              ==> (?d.
+                       real_lt (real_of_num 0) d /\
+                       (!x'.
+                            real_le (vector_norm (vector_sub a x')) r /\
+                            real_lt (vector_norm (vector_sub x' x)) d
+                            ==> real_lt
+                                (vector_norm (vector_sub (g x') (g x)))
+                                e)) [45]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d:real") STRIP_ASSUME_TAC)),5,3,8,31,39,40;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,3,8,31,39,45;
+            ~real_lt (real_of_num 0) e
+            ==> (real_lt (real_of_num 0) e
+                 ==> (?d.
+                          real_lt (real_of_num 0) d /\
+                          (!x'.
+                               (real_le (vector_norm (vector_sub a x'))
+                                r /\
+                                ~(x' = a)) /\
+                               real_lt (vector_norm (vector_sub x' x))
+                               d
+                               ==> real_lt
+                                   (vector_norm
+                                   (vector_sub (g x') (g x)))
+                                   e)))
+            ==> real_lt (real_of_num 0) e
+            ==> (?d.
+                     real_lt (real_of_num 0) d /\
+                     (!x'.
+                          real_le (vector_norm (vector_sub a x')) r /\
+                          real_lt (vector_norm (vector_sub x' x)) d
+                          ==> real_lt
+                              (vector_norm (vector_sub (g x') (g x)))
+                              e)) [46]
+            proof
+              assume ~real_lt (real_of_num 0) e [47];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,3,8,31,47;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "&0 < e")),5,3,8,31,38,46;
+          (!e.
+               real_lt (real_of_num 0) e
+               ==> (?d.
+                        real_lt (real_of_num 0) d /\
+                        (!x'.
+                             (real_le (vector_norm (vector_sub a x')) r /\
+                              ~(x' = a)) /\
+                             real_lt (vector_norm (vector_sub x' x)) d
+                             ==> real_lt
+                                 (vector_norm
+                                 (vector_sub (g x') (g x)))
+                                 e)))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?d.
+                            real_lt (real_of_num 0) d /\
+                            (!x'.
+                                 real_le
+                                 (vector_norm (vector_sub a x'))
+                                 r /\
+                                 real_lt
+                                 (vector_norm (vector_sub x' x))
+                                 d
+                                 ==> real_lt
+                                     (vector_norm
+                                     (vector_sub (g x') (g x)))
+                                     e))) [48]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_FORALL),5,3,8,31,37;
+          (x IN cball (a,r) DELETE a
+           ==> (!e.
+                    real_lt (real_of_num 0) e
+                    ==> (?d.
+                             real_lt (real_of_num 0) d /\
+                             (!x'.
+                                  x' IN cball (a,r) DELETE a /\
+                                  real_lt (distance (x',x)) d
+                                  ==> real_lt (distance (g x',g x)) e))))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?d.
+                            real_lt (real_of_num 0) d /\
+                            (!x'.
+                                 x' IN cball (a,r) /\
+                                 real_lt (distance (x',x)) d
+                                 ==> real_lt (distance (g x',g x)) e))) [49]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_DELETE; IN_CBALL; dist]),5,3,8,31,48;
+          (!x.
+               x IN cball (a,r) DELETE a
+               ==> (!e.
+                        real_lt (real_of_num 0) e
+                        ==> (?d.
+                                 real_lt (real_of_num 0) d /\
+                                 (!x'.
+                                      x' IN cball (a,r) DELETE a /\
+                                      real_lt (distance (x',x)) d
+                                      ==> real_lt (distance (g x',g x))
+                                          e))))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?d.
+                            real_lt (real_of_num 0) d /\
+                            (!x'.
+                                 x' IN cball (a,r) /\
+                                 real_lt (distance (x',x)) d
+                                 ==> real_lt (distance (g x',g x)) e))) [50]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "x:real^M")))),5,3,8,31,49;
+          g continuous_on cball (a,r) DELETE a
+          ==> g continuous at x within cball (a,r) [51]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [continuous_on; continuous_within]),5,3,8,31,50;
+          g continuous at x within cball (a,r) [52]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term "(g:real^M->real^N) continuous_on (cball(a,r) DELETE a)")),5,4,3,8,31,51;
+          (!x'.
+               real_le (vector_norm (vector_sub a x')) r /\
+               real_lt (vector_norm (vector_sub x' x))
+               (vector_norm (vector_sub x a))
+               ==> g x' = f x') /\
+          g continuous at x within cball (a,r) [53]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,8,31,36,52;
+          real_lt (real_of_num 0) (vector_norm (vector_sub x a)) /\
+          x IN cball (a,r) /\
+          (!x'.
+               x' IN cball (a,r) /\
+               real_lt (distance (x',x)) (vector_norm (vector_sub x a))
+               ==> g x' = f x') /\
+          g continuous at x within cball (a,r) [54]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [NORM_POS_LT; VECTOR_SUB_EQ; IN_CBALL; dist]),5,4,3,8,31,53;
+          ?d.
+              real_lt (real_of_num 0) d /\
+              x IN cball (a,r) /\
+              (!x'.
+                   x' IN cball (a,r) /\ real_lt (distance (x',x)) d
+                   ==> g x' = f x') /\
+              g continuous at x within cball (a,r) [55]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "norm(x - a:real^M)")),5,4,3,8,31,54;
+          ?f' d.
+              real_lt (real_of_num 0) d /\
+              x IN cball (a,r) /\
+              (!x'.
+                   x' IN cball (a,r) /\ real_lt (distance (x',x)) d
+                   ==> f' x' = f x') /\
+              f' continuous at x within cball (a,r) [56]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "g:real^M->real^N")),5,4,3,8,31,55;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_TRANSFORM_WITHIN),5,4,3,8,31,56;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "x:real^M = a")),5,4,3,8,9,30;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_CBALL; dist]),5,4,3,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]),5,4,3,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
   REWRITE_TAC[sphere; ONCE_REWRITE_RULE[DIST_SYM] dist] THEN
   REPEAT GEN_TAC THEN REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC
    (REAL_ARITH `r < &0 \/ r = &0 \/ &0 < r`)
@@ -202581,14 +208045,16 @@ let DIMENSION_LE_IMP_GE = Miz3_inline.prove
 
 let (HOMEOMORPHIC_DIMENSION,DIMENSION_LE_EQ, LOCALLY_DIMENSION_LE,
      DIMENSION_LE_AFF_DIM,DIMENSION_DIMENSION_LE) =
-  let HOMEOMORPHIC_DIMENSION_LE' = prove
+  let HOMEOMORPHIC_DIMENSION_LE' = Miz3_inline.prove
    (`!s:real^M->bool t:real^N->bool n.
           s homeomorphic t
           ==> (subtopology euclidean s dimension_le n <=>
                subtopology euclidean t dimension_le n)`,
-    REWRITE_TAC[GSYM HOMEOMORPHIC_SPACE_EUCLIDEAN] THEN
-    REWRITE_TAC[HOMEOMORPHIC_SPACE_DIMENSION_LE]) in
-  let DIMENSION_LE_EQ' = prove
+    ("@binding:Multivariate/paths.ml:22082:35:__miz3_local_1093936:0", {miz|!(s:real^M->bool) (t:real^N->bool) n. (s homeomorphic t
+==> (subtopology euclidean s dimension_le n <=>
+     subtopology euclidean t dimension_le n)) by REWRITE_TAC [GSYM HOMEOMORPHIC_SPACE_EUCLIDEAN; HOMEOMORPHIC_SPACE_DIMENSION_LE];
+|miz})) in
+  let DIMENSION_LE_EQ' = Miz3_inline.prove
    (`!s:real^N->bool n.
           (subtopology euclidean s) dimension_le n <=>
           -- &1 <= n /\
@@ -202596,222 +208062,1843 @@ let (HOMEOMORPHIC_DIMENSION,DIMENSION_LE_EQ, LOCALLY_DIMENSION_LE,
                 ==> ?u. a IN u /\ u SUBSET v /\ open u /\
                         subtopology euclidean (s INTER frontier u)
                         dimension_le (n - &1)`,
-    REPEAT GEN_TAC THEN
-    GEN_REWRITE_TAC LAND_CONV [DIMENSION_LE_EQ_SUBTOPOLOGY] THEN
-    REWRITE_TAC[GSYM OPEN_IN] THEN AP_TERM_TAC THEN
-    GEN_REWRITE_TAC
-      (BINOP_CONV o funpow 2 BINDER_CONV o RAND_CONV o ONCE_DEPTH_CONV)
-     [TAUT `open(u:real^N->bool) /\ p <=> ~(open u ==> ~p)`] THEN
-    SIMP_TAC[frontier; INTERIOR_OPEN; FRONTIER_OF_CLOSURES] THEN
-    REWRITE_TAC[TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
-    REWRITE_TAC[SET_RULE `s DIFF s INTER u = s INTER (UNIV DIFF u)`] THEN
-    SIMP_TAC[CLOSURE_OF_CLOSED_IN; CLOSED_IN_CLOSED_INTER;
-             GSYM OPEN_CLOSED] THEN
-    REWRITE_TAC[CLOSURE_OF_SUBTOPOLOGY] THEN
-    REWRITE_TAC[TAUT `~(p ==> ~q) <=> p /\ q`] THEN
-    REWRITE_TAC[SET_RULE `s INTER s INTER u = s INTER u`] THEN
-    REWRITE_TAC[SET_RULE
-     `(s INTER t) INTER (s INTER (UNIV DIFF u)) = (s INTER t) DIFF u`] THEN
-    REWRITE_TAC[EUCLIDEAN_CLOSURE_OF] THEN
-    EQ_TAC THEN DISCH_TAC THEN
-    MAP_EVERY X_GEN_TAC [`v:real^N->bool`; `a:real^N`] THEN STRIP_TAC THENL
-     [ALL_TAC;
-      FIRST_X_ASSUM(MP_TAC o SPECL [`v:real^N->bool`; `a:real^N`]) THEN
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
-      X_GEN_TAC `u:real^N->bool` THEN
-      REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-      ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] DIMENSION_LE_SUBTOPOLOGIES) THEN
-      MATCH_MP_TAC(SET_RULE
-       `t SUBSET t' ==> s INTER t DIFF u SUBSET s INTER (t' DIFF u)`) THEN
-      MATCH_MP_TAC SUBSET_CLOSURE THEN REWRITE_TAC[INTER_SUBSET]] THEN
-    SUBGOAL_THEN
-     `?w:real^N->bool. a IN w /\ open w /\ closure w SUBSET v`
-    STRIP_ASSUME_TAC THENL
-     [MP_TAC(ISPECL [`(:real^N)`; `v:real^N->bool`; `a:real^N`]
-        LOCALLY_CLOSED_IN_EXPLICIT) THEN
-      ASM_SIMP_TAC[GSYM OPEN_IN; SUBTOPOLOGY_UNIV; EUCLIDEAN_CLOSURE_OF] THEN
-      MESON_TAC[];
-      ALL_TAC] THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`w:real^N->bool`; `a:real^N`]) THEN
-    ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(X_CHOOSE_THEN `u:real^N->bool` STRIP_ASSUME_TAC) THEN
-    MP_TAC(ISPECL
-     [`s INTER u:real^N->bool`; `s DIFF closure(s INTER u):real^N->bool`]
-     SEPARATION_CLOSURES) THEN
-    ANTS_TAC THENL
-     [REWRITE_TAC[SEPARATION_OPEN_IN_UNION] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC(SET_RULE
-          `s INTER t SUBSET u ==> DISJOINT (s INTER t) (s DIFF u)`) THEN
-        REWRITE_TAC[CLOSURE_SUBSET];
-        REWRITE_TAC[OPEN_IN_OPEN] THEN CONJ_TAC THENL
-         [EXISTS_TAC `u:real^N->bool`;
-          EXISTS_TAC `(:real^N) DIFF closure(s INTER u)`] THEN
-        ASM_REWRITE_TAC[GSYM closed; CLOSED_CLOSURE] THEN SET_TAC[]];
-      REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-    MAP_EVERY X_GEN_TAC [`t:real^N->bool`; `c:real^N->bool`] THEN
-    STRIP_TAC THEN EXISTS_TAC `t INTER v:real^N->bool` THEN
-    ASM_SIMP_TAC[IN_INTER; INTER_SUBSET; OPEN_INTER] THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ_ALT]
-          DIMENSION_LE_SUBTOPOLOGIES)) THEN
-    MATCH_MP_TAC(SET_RULE
-     `s DIFF d SUBSET s DIFF c /\ s INTER u SUBSET t
-      ==> s INTER (c DIFF t) SUBSET s INTER d DIFF u`) THEN
-    CONJ_TAC THENL
-     [ALL_TAC;
-      MP_TAC(ISPEC `w:real^N->bool` CLOSURE_SUBSET) THEN
-      ASM SET_TAC[]] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-     `s DIFF t SUBSET u ==> s INTER u SUBSET v ==> s DIFF t SUBSET v`)) THEN
-    MATCH_MP_TAC(SET_RULE
-     `d SUBSET UNIV DIFF c ==> s INTER c SUBSET s DIFF d`) THEN
-    ASM_SIMP_TAC[CLOSURE_MINIMAL_EQ; GSYM OPEN_CLOSED] THEN
-    ASM SET_TAC[]) in
-  let LOCALLY_DIMENSION_LE' = prove
+    ("@binding:Multivariate/paths.ml:22089:25:__miz3_local_1094257:0", {miz|!(s:real^N->bool) n. (subtopology euclidean s dimension_le n <=>
+-- &1 <= n /\
+(forall v a.
+     open v /\ a IN v /\ a IN s
+     ==> (exists u.
+              a IN u /\
+              u SUBSET v /\
+              open u /\
+              subtopology euclidean (s INTER frontier u) dimension_le
+              n - &1)))
+proof
+  let s be real^N->bool;
+  let n be int;
+  now [forward]
+    assume forall v a.
+        open v /\ a IN v /\ a IN s
+        ==> (exists u.
+                 a IN u /\
+                 u SUBSET v /\
+                 open u /\
+                 subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+                 n - &1) [hyp];
+    thus forall v a.
+        open v /\ a IN v /\ a IN s
+        ==> (exists u.
+                 a IN u /\
+                 u SUBSET v /\
+                 open u /\
+                 subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                 n - &1)
+    proof
+      let v be real^N->bool;
+      let a be real^N;
+      assume open v /\ a IN v /\ a IN s [hyp2];
+      open v [part] by MESON_TAC, hyp2;
+      a IN v [part2] by MESON_TAC, hyp2;
+      a IN s [part3] by MESON_TAC, hyp2;
+      exists w. a IN w /\ open w /\ closure w SUBSET v [first]
+      proof
+        (a IN v /\ open_in (subtopology euclidean (:real^N)) v
+         ==> (exists u.
+                  a IN u /\
+                  open_in (subtopology euclidean (:real^N)) u /\
+                  u SUBSET v /\
+                  subtopology euclidean (:real^N) closure_of u SUBSET v))
+        ==> (exists w. a IN w /\ open w /\ closure w SUBSET v) [sufficient14] by (ASM_SIMP_TAC [GSYM OPEN_IN; SUBTOPOLOGY_UNIV; EUCLIDEAN_CLOSURE_OF] THEN MESON_TAC []), hyp, part, part2, part3;
+      qed by MP_TAC
+        (ISPECL
+           [`(:real^N)`;
+           `v:real^N->bool`;
+           `a:real^N`] LOCALLY_CLOSED_IN_EXPLICIT), hyp, part, part2, part3, sufficient14;
+      now [second]
+        let w be real^N->bool;
+        assume a IN w [hyp3];
+        assume open w [hyp4];
+        assume closure w SUBSET v [hyp5];
+        thus exists u.
+            a IN u /\
+            u SUBSET v /\
+            open u /\
+            subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+            n - &1
+        proof
+          open w /\ a IN w /\ a IN s
+          ==> (exists u.
+                   a IN u /\
+                   u SUBSET w /\
+                   open u /\
+                   subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+                   n - &1) [fact] by SPECL [`w:real^N->bool`; `a:real^N`], hyp;
+          now [sufficient17]
+            let u be real^N->bool;
+            assume a IN u [hyp6];
+            assume u SUBSET w [hyp7];
+            assume open u [hyp8];
+            assume subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+            n - &1 [hyp9];
+            thus exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                n - &1
+            proof
+              (s INTER u) INTER closure (s DIFF closure (s INTER u)) = {} /\
+              (s DIFF closure (s INTER u)) INTER closure (s INTER u) = {} [first2]
+              proof
+                DISJOINT (s INTER u) (s DIFF closure (s INTER u)) /\
+                open_in
+                (subtopology euclidean (s INTER u UNION s DIFF closure (s INTER u)))
+                (s INTER u) /\
+                open_in
+                (subtopology euclidean (s INTER u UNION s DIFF closure (s INTER u)))
+                (s DIFF closure (s INTER u)) [sufficient19]
+                proof
+                  thus DISJOINT (s INTER u) (s DIFF closure (s INTER u))
+                  proof
+                    s INTER u SUBSET closure (s INTER u) [sufficient21] by REWRITE_TAC [CLOSURE_SUBSET];
+                  qed by MATCH_MP_TAC
+                    (SET_RULE
+                       `s INTER t SUBSET u ==> DISJOINT (s INTER t) (s DIFF u)`), sufficient21;
+                  thus open_in
+                  (subtopology euclidean (s INTER u UNION s DIFF closure (s INTER u)))
+                  (s INTER u) /\
+                  open_in
+                  (subtopology euclidean (s INTER u UNION s DIFF closure (s INTER u)))
+                  (s DIFF closure (s INTER u))
+                  proof
+                    (exists t.
+                         open t /\
+                         s INTER u = (s INTER u UNION s DIFF closure (s INTER u)) INTER t) /\
+                    (exists t.
+                         open t /\
+                         s DIFF closure (s INTER u) =
+                         (s INTER u UNION s DIFF closure (s INTER u)) INTER t) [sufficient20]
+                    proof
+                      thus exists t.
+                          open t /\
+                          s INTER u = (s INTER u UNION s DIFF closure (s INTER u)) INTER t
+                      proof
+                        take u;
+                      qed by (ASM_REWRITE_TAC [GSYM closed; CLOSED_CLOSURE] THEN SET_TAC []), part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9;
+                      thus exists t.
+                          open t /\
+                          s DIFF closure (s INTER u) =
+                          (s INTER u UNION s DIFF closure (s INTER u)) INTER t
+                      proof
+                        take (:real^N) DIFF closure (s INTER u);
+                      qed by (ASM_REWRITE_TAC [GSYM closed; CLOSED_CLOSURE] THEN SET_TAC []), part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9;
+                    end;
+                  qed by REWRITE_TAC [OPEN_IN_OPEN], sufficient20;
+                end;
+              qed by REWRITE_TAC [SEPARATION_OPEN_IN_UNION], sufficient19;
+              (exists u' v.
+                   DISJOINT u' v /\
+                   open u' /\
+                   open v /\
+                   s INTER u SUBSET u' /\
+                   s DIFF closure (s INTER u) SUBSET v)
+              ==> (exists u.
+                       a IN u /\
+                       u SUBSET v /\
+                       open u /\
+                       subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                       n - &1) [second2]
+              proof
+                now [sufficient23]
+                  let t c be real^N->bool;
+                  thus DISJOINT t c /\
+                  open t /\
+                  open c /\
+                  s INTER u SUBSET t /\
+                  s DIFF closure (s INTER u) SUBSET c
+                  ==> (exists u.
+                           a IN u /\
+                           u SUBSET v /\
+                           open u /\
+                           subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                           n - &1)
+                  proof
+                    assume DISJOINT t c /\
+                    open t /\
+                    open c /\
+                    s INTER u SUBSET t /\
+                    s DIFF closure (s INTER u) SUBSET c [hyp10];
+                    DISJOINT t c [part4] by MESON_TAC, hyp10;
+                    open t [part5] by MESON_TAC, hyp10;
+                    open c [part6] by MESON_TAC, hyp10;
+                    s INTER u SUBSET t [part7] by MESON_TAC, hyp10;
+                    s DIFF closure (s INTER u) SUBSET c [part8] by MESON_TAC, hyp10;
+                    take t INTER v;
+                    a IN t /\
+                    subtopology euclidean (s INTER (closure (t INTER v) DIFF t INTER v)) dimension_le
+                    n - &1 [sufficient24]
+                    proof
+                      thus a IN t by ASM SET_TAC [], part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, part4, part5, part6, part7, part8;
+                      thus subtopology euclidean (s INTER (closure (t INTER v) DIFF t INTER v)) dimension_le
+                      n - &1
+                      proof
+                        s DIFF closure (s INTER u) SUBSET s DIFF closure (t INTER v) /\
+                        s INTER u SUBSET t INTER v [sufficient26]
+                        proof
+                          thus s DIFF closure (s INTER u) SUBSET s DIFF closure (t INTER v)
+                          proof
+                            closure (t INTER v) SUBSET (:real^N) DIFF c [sufficient28] by (ASM_SIMP_TAC [CLOSURE_MINIMAL_EQ; GSYM OPEN_CLOSED] THEN ASM SET_TAC []), part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, part4, part5, part6, part7;
+                            s INTER c SUBSET s DIFF closure (t INTER v) [sufficient27] by MATCH_MP_TAC
+                              (SET_RULE `d SUBSET UNIV DIFF c ==> s INTER c SUBSET s DIFF d`), sufficient28;
+                          qed by FIRST_X_ASSUM
+                            ((o) MATCH_MP_TAC
+                               (MATCH_MP
+                                  (SET_RULE
+                                     `s DIFF t SUBSET u ==> s INTER u SUBSET v ==> s DIFF t SUBSET v`))), part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, part4, part5, part6, part7, part8, sufficient27;
+                          thus s INTER u SUBSET t INTER v by (MP_TAC (ISPEC `w:real^N->bool` CLOSURE_SUBSET) THEN ASM SET_TAC []), part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, part4, part5, part6, part7, part8;
+                        end;
+                        s INTER (closure (t INTER v) DIFF t INTER v) SUBSET
+                        s INTER closure (s INTER u) DIFF u [sufficient25] by MATCH_MP_TAC
+                          (SET_RULE
+                             `s DIFF d SUBSET s DIFF c /\ s INTER u SUBSET t
+                              ==> s INTER (c DIFF t) SUBSET s INTER d DIFF u`), sufficient26;
+                      qed by FIRST_X_ASSUM
+                        ((o) MATCH_MP_TAC
+                           (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] DIMENSION_LE_SUBTOPOLOGIES))), part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, part4, part5, part6, part7, part8, sufficient25;
+                    end;
+                  qed by ASM_SIMP_TAC [IN_INTER; INTER_SUBSET; OPEN_INTER], part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, part4, part5, part6, part7, part8, sufficient24;
+                end;
+                forall u' v'.
+                    DISJOINT u' v' /\
+                    open u' /\
+                    open v' /\
+                    s INTER u SUBSET u' /\
+                    s DIFF closure (s INTER u) SUBSET v'
+                    ==> (exists u.
+                             a IN u /\
+                             u SUBSET v /\
+                             open u /\
+                             subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                             n - &1) [sufficient22] by MAP_EVERY X_GEN_TAC
+                  [`t:real^N->bool`; `c:real^N->bool`], part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient23;
+              qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient22;
+              ((s INTER u) INTER closure (s DIFF closure (s INTER u)) = {} /\
+               (s DIFF closure (s INTER u)) INTER closure (s INTER u) = {}
+               ==> (exists u' v.
+                        DISJOINT u' v /\
+                        open u' /\
+                        open v /\
+                        s INTER u SUBSET u' /\
+                        s DIFF closure (s INTER u) SUBSET v))
+              ==> (exists u.
+                       a IN u /\
+                       u SUBSET v /\
+                       open u /\
+                       subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                       n - &1) [sufficient18] by ANTS_TAC, part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, first2, second2;
+            qed by MP_TAC
+              (ISPECL
+                 [`s INTER u:real^N->bool`;
+                 `s DIFF closure(s INTER u):real^N->bool`] SEPARATION_CLOSURES), part, part2, part3, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient18;
+          end;
+          (exists u.
+               a IN u /\
+               u SUBSET w /\
+               open u /\
+               subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+               n - &1)
+          ==> (exists u.
+                   a IN u /\
+                   u SUBSET v /\
+                   open u /\
+                   subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                   n - &1) [sufficient16] by DISCH_THEN (X_CHOOSE_THEN `u:real^N->bool` STRIP_ASSUME_TAC), part, part2, part3, hyp3, hyp4, hyp5, sufficient17;
+          (open w /\ a IN w /\ a IN s
+           ==> (exists u.
+                    a IN u /\
+                    u SUBSET w /\
+                    open u /\
+                    subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+                    n - &1))
+          ==> (exists u.
+                   a IN u /\
+                   u SUBSET v /\
+                   open u /\
+                   subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                   n - &1) [sufficient15] by ASM_REWRITE_TAC [], part, part2, part3, hyp3, hyp4, hyp5, sufficient16;
+        qed by MATCH_MP_TAC, sufficient15, fact;
+      end;
+    qed by SUBGOAL_THEN
+      `?w:real^N->bool. a IN w /\ open w /\ closure w SUBSET v`
+      STRIP_ASSUME_TAC, hyp, part, part2, part3, first, second;
+  end;
+  now [backward]
+    assume forall v a.
+        open v /\ a IN v /\ a IN s
+        ==> (exists u.
+                 a IN u /\
+                 u SUBSET v /\
+                 open u /\
+                 subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                 n - &1) [hyp11];
+    thus forall v a.
+        open v /\ a IN v /\ a IN s
+        ==> (exists u.
+                 a IN u /\
+                 u SUBSET v /\
+                 open u /\
+                 subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+                 n - &1)
+    proof
+      let v be real^N->bool;
+      let a be real^N;
+      assume open v /\ a IN v /\ a IN s [hyp12];
+      open v [part9] by MESON_TAC, hyp12;
+      a IN v [part10] by MESON_TAC, hyp12;
+      a IN s [part11] by MESON_TAC, hyp12;
+      open v /\ a IN v /\ a IN s
+      ==> (exists u.
+               a IN u /\
+               u SUBSET v /\
+               open u /\
+               subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+               n - &1) [fact2] by SPECL [`v:real^N->bool`; `a:real^N`], hyp11;
+      forall u.
+          a IN u /\
+          u SUBSET v /\
+          open u /\
+          subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+          n - &1
+          ==> a IN u /\
+              u SUBSET v /\
+              open u /\
+              subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+              n - &1 [sufficient31]
+      proof
+        let u be real^N->bool;
+        now [sufficient32]
+          assume a IN u [hyp13];
+          assume u SUBSET v [hyp14];
+          assume open u [hyp15];
+          thus subtopology euclidean (s INTER (closure u DIFF u)) dimension_le n - &1
+          ==> a IN u /\
+              u SUBSET v /\
+              open u /\
+              subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+              n - &1
+          proof
+            s INTER u SUBSET u [sufficient36] by REWRITE_TAC [INTER_SUBSET];
+            closure (s INTER u) SUBSET closure u [sufficient35] by MATCH_MP_TAC SUBSET_CLOSURE, sufficient36;
+            s INTER closure (s INTER u) DIFF u SUBSET s INTER (closure u DIFF u) [sufficient34] by MATCH_MP_TAC
+              (SET_RULE
+                 `t SUBSET t' ==> s INTER t DIFF u SUBSET s INTER (t' DIFF u)`), sufficient35;
+            subtopology euclidean (s INTER (closure u DIFF u)) dimension_le n - &1
+            ==> subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+                n - &1 [sufficient33] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] DIMENSION_LE_SUBTOPOLOGIES), sufficient34;
+          qed by ASM_REWRITE_TAC [], part9, part10, part11, hyp13, hyp14, hyp15, sufficient33;
+        end;
+      qed by REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)), part9, part10, part11, sufficient32;
+      (exists u.
+           a IN u /\
+           u SUBSET v /\
+           open u /\
+           subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+           n - &1)
+      ==> (exists u.
+               a IN u /\
+               u SUBSET v /\
+               open u /\
+               subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+               n - &1) [sufficient30] by MATCH_MP_TAC MONO_EXISTS, sufficient31;
+      (open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                n - &1))
+      ==> (exists u.
+               a IN u /\
+               u SUBSET v /\
+               open u /\
+               subtopology euclidean (s INTER closure (s INTER u) DIFF u) dimension_le
+               n - &1) [sufficient29] by ASM_REWRITE_TAC [], part9, part10, part11, sufficient30;
+    qed by MATCH_MP_TAC, sufficient29, fact2;
+  end;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean
+                (s INTER closure (s INTER u) DIFF u) dimension_le
+                n - &1)) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                n - &1)) [sufficient13] by EQ_TAC, forward, backward;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean
+                (s INTER euclidean closure_of (s INTER u) DIFF u) dimension_le
+                n - &1)) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                n - &1)) [sufficient12] by REWRITE_TAC [EUCLIDEAN_CLOSURE_OF], sufficient13;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean
+                ((s INTER euclidean closure_of (s INTER u)) INTER
+                 s INTER
+                 ((:real^N) DIFF u)) dimension_le
+                n - &1)) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                n - &1)) [sufficient11] by REWRITE_TAC
+    [SET_RULE
+       `(s INTER t) INTER (s INTER (UNIV DIFF u)) = (s INTER t) DIFF u`], sufficient12;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean
+                ((s INTER euclidean closure_of (s INTER s INTER u)) INTER
+                 s INTER
+                 ((:real^N) DIFF u)) dimension_le
+                n - &1)) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER (closure u DIFF u)) dimension_le
+                n - &1)) [sufficient10] by REWRITE_TAC [SET_RULE `s INTER s INTER u = s INTER u`], sufficient11;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        ((s INTER
+                          euclidean closure_of (s INTER s INTER u)) INTER
+                         s INTER
+                         ((:real^N) DIFF u)) dimension_le
+                        n - &1)))) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (s INTER (closure u DIFF u)) dimension_le
+                        n - &1)))) [sufficient9] by REWRITE_TAC [TAUT `~(p ==> ~q) <=> p /\ q`], sufficient10;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (subtopology euclidean s closure_of (s INTER u) INTER
+                         s INTER
+                         ((:real^N) DIFF u)) dimension_le
+                        n - &1)))) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (s INTER (closure u DIFF u)) dimension_le
+                        n - &1)))) [sufficient8] by REWRITE_TAC [CLOSURE_OF_SUBTOPOLOGY], sufficient9;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (subtopology euclidean s closure_of (s INTER u) INTER
+                         subtopology euclidean s closure_of
+                         (s INTER ((:real^N) DIFF u))) dimension_le
+                        n - &1)))) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (s INTER (closure u DIFF u)) dimension_le
+                        n - &1)))) [sufficient7] by SIMP_TAC [CLOSURE_OF_CLOSED_IN; CLOSED_IN_CLOSED_INTER; GSYM OPEN_CLOSED], sufficient8;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (subtopology euclidean s closure_of (s INTER u) INTER
+                         subtopology euclidean s closure_of
+                         (s DIFF s INTER u)) dimension_le
+                        n - &1)))) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (s INTER (closure u DIFF u)) dimension_le
+                        n - &1)))) [sufficient6] by REWRITE_TAC
+    [SET_RULE `s DIFF s INTER u = s INTER (UNIV DIFF u)`], sufficient7;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (subtopology euclidean s closure_of (s INTER u) INTER
+                         subtopology euclidean s closure_of
+                         (topspace (subtopology euclidean s) DIFF
+                          s INTER u)) dimension_le
+                        n - &1)))) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (s INTER (closure u DIFF u)) dimension_le
+                        n - &1)))) [sufficient5] by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SUBTOPOLOGY], sufficient6;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean
+                        (subtopology euclidean s frontier_of (s INTER u)) dimension_le
+                        n - &1)))) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                ~(open u
+                  ==> ~(subtopology euclidean (s INTER frontier u) dimension_le
+                        n - &1)))) [sufficient4] by SIMP_TAC [frontier; INTERIOR_OPEN; FRONTIER_OF_CLOSURES], sufficient5;
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean
+                (subtopology euclidean s frontier_of (s INTER u)) dimension_le
+                n - &1)) <=>
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER frontier u) dimension_le
+                n - &1)) [sufficient3] by GEN_REWRITE_TAC
+    ((o) ((o) ((o) BINOP_CONV (funpow 2 BINDER_CONV)) RAND_CONV)
+       ONCE_DEPTH_CONV)
+    [TAUT `open(u:real^N->bool) /\ p <=> ~(open u ==> ~p)`], sufficient4;
+  -- &1 <= n /\
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean
+                (subtopology euclidean s frontier_of (s INTER u)) dimension_le
+                n - &1)) <=>
+  -- &1 <= n /\
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER frontier u) dimension_le
+                n - &1)) [sufficient2] by AP_TERM_TAC, sufficient3;
+  -- &1 <= n /\
+  (forall v a.
+       open_in euclidean v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open_in euclidean u /\
+                subtopology euclidean
+                (subtopology euclidean s frontier_of (s INTER u)) dimension_le
+                n - &1)) <=>
+  -- &1 <= n /\
+  (forall v a.
+       open v /\ a IN v /\ a IN s
+       ==> (exists u.
+                a IN u /\
+                u SUBSET v /\
+                open u /\
+                subtopology euclidean (s INTER frontier u) dimension_le
+                n - &1)) [sufficient] by REWRITE_TAC [GSYM OPEN_IN], sufficient2;
+qed by GEN_REWRITE_TAC LAND_CONV [DIMENSION_LE_EQ_SUBTOPOLOGY], sufficient;
+|miz})) in
+  let LOCALLY_DIMENSION_LE' = Miz3_inline.prove
    (`!s:real^N->bool n.
           (subtopology euclidean s) dimension_le n <=>
           -- &1 <= n /\
           locally (\u. (subtopology euclidean u) dimension_le n) s`,
-    REPEAT GEN_TAC THEN EQ_TAC THENL
-     [DISCH_TAC THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[DIMENSION_LE_BOUND]; ALL_TAC] THEN
-      REWRITE_TAC[locally] THEN
-      MAP_EVERY X_GEN_TAC [`v:real^N->bool`; `a:real^N`] THEN STRIP_TAC THEN
-      MAP_EVERY EXISTS_TAC [`v:real^N->bool`; `v:real^N->bool`] THEN
-      ASM_REWRITE_TAC[SUBSET_REFL] THEN
-      FIRST_ASSUM(MP_TAC o SPEC `v:real^N->bool` o MATCH_MP
-        DIMENSION_LE_SUBTOPOLOGY) THEN
-      REWRITE_TAC[SUBTOPOLOGY_SUBTOPOLOGY] THEN
-      MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN
-      AP_TERM_TAC THEN AP_TERM_TAC THEN
-      FIRST_ASSUM(MP_TAC o MATCH_MP OPEN_IN_IMP_SUBSET) THEN SET_TAC[];
-      ALL_TAC] THEN
-    ONCE_REWRITE_TAC[DIMENSION_LE_EQ'] THEN
-    REWRITE_TAC[locally] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    MAP_EVERY X_GEN_TAC [`v:real^N->bool`; `a:real^N`] THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`s INTER v:real^N->bool`; `a:real^N`]) THEN
-    ASM_SIMP_TAC[OPEN_IN_OPEN_INTER; LEFT_IMP_EXISTS_THM; IN_INTER] THEN
-    MAP_EVERY X_GEN_TAC [`w:real^N->bool`; `u:real^N->bool`] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN
-     `?b:real^N->bool. a IN b /\ open b /\ s INTER closure b SUBSET w`
-    STRIP_ASSUME_TAC THENL
-     [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [OPEN_IN_CONTAINS_CBALL]) THEN
-      DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `a:real^N`)) THEN
-      ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC) THEN
-      EXISTS_TAC `ball(a:real^N,r)` THEN
-      ASM_SIMP_TAC[CLOSURE_BALL; OPEN_BALL; CENTRE_IN_BALL] THEN
-      ASM SET_TAC[];
-      ALL_TAC] THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`b INTER v:real^N->bool`; `a:real^N`]) THEN
-    ASM_SIMP_TAC[OPEN_INTER; IN_INTER] THEN
-    ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN
-    X_GEN_TAC `c:real^N->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN `s INTER frontier c:real^N->bool = u INTER frontier c`
-     (fun th -> ASM_REWRITE_TAC[th]) THEN
-    MP_TAC(ISPECL [`c:real^N->bool`; `b:real^N->bool`] SUBSET_CLOSURE) THEN
-    REWRITE_TAC[frontier] THEN ASM SET_TAC[]) in
-  let DIMENSION_LE_AFF_DIM' = prove
+    ("@binding:Multivariate/paths.ml:22169:30:__miz3_local_1098152:0", {miz|(!(s :real^N->bool).
+ !n.
+     (subtopology euclidean s dimension_le n) =
+     (int_le (int_neg (int_of_num 1)) n /\
+      locally (\u. subtopology euclidean u dimension_le n) s)) [1]
+proof
+  !n (s :real^N->bool).
+      (subtopology euclidean (s :real^N->bool) dimension_le n) =
+      (int_le (int_neg (int_of_num 1)) n /\
+       locally (\u. subtopology euclidean u dimension_le n)
+       (s :real^N->bool)) [2]
+  proof
+    let n be int;
+    let s be real^N->bool;
+    subtopology euclidean s dimension_le n
+    ==> int_le (int_neg (int_of_num 1)) n /\
+    locally (\u. subtopology euclidean u dimension_le n) s [3]
+    proof
+      assume subtopology euclidean s dimension_le n [4];
+      int_le (int_neg (int_of_num 1)) n [5]
+        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [DIMENSION_LE_BOUND]),4;
+      !a v.
+          open_in (subtopology euclidean s) v /\ a IN v
+          ==> (?u v'.
+                   open_in (subtopology euclidean s) u /\
+                   subtopology euclidean v' dimension_le n /\
+                   a IN u /\
+                   u SUBSET v' /\
+                   v' SUBSET v) [6]
+      proof
+        let a be real^N;
+        let v be real^N->bool;
+        a IN v
+        ==> open_in (subtopology euclidean s) v
+        ==> (?u v'.
+                 open_in (subtopology euclidean s) u /\
+                 subtopology euclidean v' dimension_le n /\
+                 a IN u /\
+                 u SUBSET v' /\
+                 v' SUBSET v) [7]
+        proof
+          assume a IN v [8];
+          assume open_in (subtopology euclidean s) v [9];
+          v SUBSET s ==> s INTER v = v [10]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (SET_TAC []),4,9,8;
+          s INTER v = v [11]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP OPEN_IN_IMP_SUBSET))),4,9,8,10;
+          subtopology euclidean (s INTER v) = subtopology euclidean v [12]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),4,9,8,11;
+          (dimension_le) (subtopology euclidean (s INTER v)) =
+          (dimension_le) (subtopology euclidean v) [13]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),4,9,8,12;
+          (subtopology euclidean (s INTER v) dimension_le n) =
+          (subtopology euclidean v dimension_le n) [14]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_THM_TAC),4,9,8,13;
+          subtopology euclidean (s INTER v) dimension_le n
+          ==> subtopology euclidean v dimension_le n [15]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),4,9,8,14;
+          subtopology (subtopology euclidean s) v dimension_le n
+          ==> subtopology euclidean v dimension_le n [16]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBTOPOLOGY_SUBTOPOLOGY]),4,9,8,15;
+          subtopology euclidean v dimension_le n [17] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (SPEC (parse_term "v:real^N->bool")))
+     (MATCH_MP DIMENSION_LE_SUBTOPOLOGY))),4,9,8,16;
+          open_in (subtopology euclidean s) v /\
+          subtopology euclidean v dimension_le n /\
+          a IN v /\
+          v SUBSET v /\
+          v SUBSET v [18]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET_REFL]),4,9,8,17;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "v:real^N->bool"; parse_term "v:real^N->bool"]),4,9,8,18;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),4,7;
+      !w x.
+          open_in (subtopology euclidean s) w /\ x IN w
+          ==> (?u v.
+                   open_in (subtopology euclidean s) u /\
+                   subtopology euclidean v dimension_le n /\
+                   x IN u /\
+                   u SUBSET v /\
+                   v SUBSET w) [19]
+        by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "v:real^N->bool"; parse_term "a:real^N"]),4,6;
+      locally (\u. subtopology euclidean u dimension_le n) s [20]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [locally]),4,19;
+    qed by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,5,20;
+    (!w x.
+    open_in (subtopology euclidean s) w /\ x IN w
+    ==> (?u v.
+        open_in (subtopology euclidean s) u /\
+        (int_le (int_neg (int_of_num 1)) n /\
+         (!v' a.
+              open v' /\ a IN v' /\ a IN v
+              ==> (?u'.
+                       a IN u' /\
+                       u' SUBSET v' /\
+                       open u' /\
+                       subtopology euclidean (v INTER frontier u') dimension_le
+                       int_sub n (int_of_num 1)))) /\
+        x IN u /\
+        u SUBSET v /\
+        v SUBSET w))
+    ==> int_le (int_neg (int_of_num 1)) n
+    ==> int_le (int_neg (int_of_num 1)) n /\
+    (!v a.
+    open v /\ a IN v /\ a IN s
+    ==> (?u.
+            a IN u /\
+            u SUBSET v /\
+            open u /\
+            subtopology euclidean (s INTER frontier u) dimension_le
+            int_sub n (int_of_num 1))) [21]
+    proof
+      assume !w x.
+                 open_in (subtopology euclidean s) w /\ x IN w
+                 ==> (?u v.
+                          open_in (subtopology euclidean s) u /\
+                          (int_le (int_neg (int_of_num 1)) n /\
+                           (!v' a.
+                                open v' /\ a IN v' /\ a IN v
+                                ==> (?u'.
+                                         a IN u' /\
+                                         u' SUBSET v' /\
+                                         open u' /\
+                                         subtopology euclidean
+                                         (v INTER frontier u') dimension_le
+                                         int_sub n (int_of_num 1)))) /\
+                          x IN u /\
+                          u SUBSET v /\
+                          v SUBSET w) [22];
+      assume int_le (int_neg (int_of_num 1)) n [23];
+      !a v.
+          open v /\ a IN v /\ a IN s
+          ==> (?u.
+                   a IN u /\
+                   u SUBSET v /\
+                   open u /\
+                   subtopology euclidean (s INTER frontier u) dimension_le
+                   int_sub n (int_of_num 1)) [24]
+      proof
+        let a be real^N;
+        let v be real^N->bool;
+        a IN s
+        ==> a IN v
+        ==> open v
+        ==> (?u.
+                 a IN u /\
+                 u SUBSET v /\
+                 open u /\
+                 subtopology euclidean (s INTER frontier u) dimension_le
+                 int_sub n (int_of_num 1)) [25]
+        proof
+          assume a IN s [26];
+          assume a IN v [27];
+          assume open v [28];
+          !w u.
+              open_in (subtopology euclidean s) w /\
+              (!v'' a.
+                   open v'' /\ a IN v'' /\ a IN u
+                   ==> (?u'.
+                            a IN u' /\
+                            u' SUBSET v'' /\
+                            open u' /\
+                            subtopology euclidean (u INTER frontier u') dimension_le
+                            int_sub n (int_of_num 1))) /\
+              a IN w /\
+              w SUBSET u /\
+              u SUBSET s INTER v
+              ==> (?u.
+                       a IN u /\
+                       u SUBSET v /\
+                       open u /\
+                       subtopology euclidean (s INTER frontier u) dimension_le
+                       int_sub n (int_of_num 1)) [29]
+          proof
+            let w u be real^N->bool;
+            u SUBSET s INTER v
+            ==> w SUBSET u
+            ==> a IN w
+            ==> (!v'' a.
+                     open v'' /\ a IN v'' /\ a IN u
+                     ==> (?u'.
+                              a IN u' /\
+                              u' SUBSET v'' /\
+                              open u' /\
+                              subtopology euclidean
+                              (u INTER frontier u') dimension_le
+                              int_sub n (int_of_num 1)))
+            ==> open_in (subtopology euclidean s) w
+            ==> (?u.
+                     a IN u /\
+                     u SUBSET v /\
+                     open u /\
+                     subtopology euclidean (s INTER frontier u) dimension_le
+                     int_sub n (int_of_num 1)) [30]
+            proof
+              assume u SUBSET s INTER v [31];
+              assume w SUBSET u [32];
+              assume a IN w [33];
+              assume !v'' a.
+                         open v'' /\ a IN v'' /\ a IN u
+                         ==> (?u'.
+                                  a IN u' /\
+                                  u' SUBSET v'' /\
+                                  open u' /\
+                                  subtopology euclidean
+                                  (u INTER frontier u') dimension_le
+                                  int_sub n (int_of_num 1)) [34];
+              assume open_in (subtopology euclidean s) w [35];
+              w SUBSET s
+              ==> (a IN w
+                   ==> (?e.
+                            real_lt (real_of_num 0) e /\
+                            cball (a,e) INTER s SUBSET w))
+              ==> (?b. a IN b /\ open b /\ s INTER closure b SUBSET w) [36]
+              proof
+                assume w SUBSET s [37];
+                !r.
+                    cball (a,r) INTER s SUBSET w
+                    ==> real_lt (real_of_num 0) r
+                    ==> (?b.
+                             a IN b /\
+                             open b /\
+                             s INTER closure b SUBSET w) [38]
+                proof
+                  let r be real;
+                  assume cball (a,r) INTER s SUBSET w [39];
+                  assume real_lt (real_of_num 0) r [40];
+                  s INTER cball (a,r) SUBSET w [41]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),23,28,27,26,34,33,32,31,37,40,39;
+                  a IN ball (a,r) /\
+                  open (ball (a,r)) /\
+                  s INTER closure (ball (a,r)) SUBSET w [42]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSURE_BALL; OPEN_BALL; CENTRE_IN_BALL]),23,28,27,26,34,33,32,31,37,40,39,41;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "ball(a:real^N,r)")),23,28,27,26,34,33,32,31,37,40,39,42;
+                (?e.
+                     real_lt (real_of_num 0) e /\
+                     cball (a,e) INTER s SUBSET w)
+                ==> (?b.
+                         a IN b /\ open b /\ s INTER closure b SUBSET w) [43]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "r:real") STRIP_ASSUME_TAC)),23,28,27,26,34,33,32,31,37,38;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),23,28,27,26,34,33,32,31,37,43;
+              w SUBSET s /\
+              (!x.
+                   x IN w
+                   ==> (?e.
+                            real_lt (real_of_num 0) e /\
+                            cball (x,e) INTER s SUBSET w))
+              ==> (?b. a IN b /\ open b /\ s INTER closure b SUBSET w) [44]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 ASSUME_TAC ((o) MP_TAC (SPEC (parse_term "a:real^N"))))),23,28,27,26,34,33,32,31,36;
+              ?b. a IN b /\ open b /\ s INTER closure b SUBSET w [45]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [OPEN_IN_CONTAINS_CBALL]))),23,28,27,26,35,34,33,32,31,44;
+              !b.
+                  s INTER closure b SUBSET w
+                  ==> open b
+                  ==> a IN b
+                  ==> (?u.
+                           a IN u /\
+                           u SUBSET v /\
+                           open u /\
+                           subtopology euclidean (s INTER frontier u) dimension_le
+                           int_sub n (int_of_num 1)) [46]
+              proof
+                let b be real^N->bool;
+                assume s INTER closure b SUBSET w [47];
+                assume open b [48];
+                assume a IN b [49];
+                a IN u [50]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),23,28,27,26,35,33,32,31,49,48,47;
+                !c.
+                    a IN c /\
+                    c SUBSET b INTER v /\
+                    open c /\
+                    subtopology euclidean (u INTER frontier c) dimension_le
+                    int_sub n (int_of_num 1)
+                    ==> a IN c /\
+                        c SUBSET v /\
+                        open c /\
+                        subtopology euclidean (s INTER frontier c) dimension_le
+                        int_sub n (int_of_num 1) [51]
+                proof
+                  let c be real^N->bool;
+                  subtopology euclidean (u INTER frontier c) dimension_le
+                  int_sub n (int_of_num 1)
+                  ==> open c
+                  ==> c SUBSET b INTER v
+                  ==> a IN c
+                  ==> a IN c /\
+                      c SUBSET v /\
+                      open c /\
+                      subtopology euclidean (s INTER frontier c) dimension_le
+                      int_sub n (int_of_num 1) [52]
+                  proof
+                    assume subtopology euclidean (u INTER frontier c) dimension_le
+                           int_sub n (int_of_num 1) [53];
+                    assume open c [54];
+                    assume c SUBSET b INTER v [55];
+                    assume a IN c [56];
+                    c SUBSET v [57]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),23,28,27,26,35,33,32,31,49,48,47,56,55,54,53;
+                    (c SUBSET b ==> closure c SUBSET closure b)
+                    ==> s INTER (closure c DIFF interior c) =
+                        u INTER (closure c DIFF interior c) [58]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),23,28,27,26,35,33,32,31,49,48,47,56,55,54,53;
+                    (c SUBSET b ==> closure c SUBSET closure b)
+                    ==> s INTER frontier c = u INTER frontier c [59]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [frontier]),23,28,27,26,35,33,32,31,49,48,47,56,55,54,53,58;
+                    s INTER frontier c = u INTER frontier c [60] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "c:real^N->bool"; parse_term "b:real^N->bool"]
+     SUBSET_CLOSURE)),23,28,27,26,35,33,32,31,49,48,47,56,55,54,53,59;
+                    subtopology euclidean (s INTER frontier c) dimension_le
+                    int_sub n (int_of_num 1) [61]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN
+  (parse_term "s INTER frontier c:real^N->bool = u INTER frontier c")
+  (fun th -> ASM_REWRITE_TAC [th])),23,28,27,26,35,33,32,31,49,48,47,56,55,54,53,60;
+                    c SUBSET v /\
+                    subtopology euclidean (s INTER frontier c) dimension_le
+                    int_sub n (int_of_num 1) [62]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),23,28,27,26,35,33,32,31,49,48,47,56,55,54,53,57,61;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),23,28,27,26,35,33,32,31,49,48,47,56,55,54,53,62;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),23,28,27,26,35,33,32,31,49,48,47,52;
+                !u'.
+                    a IN u' /\
+                    u' SUBSET b INTER v /\
+                    open u' /\
+                    subtopology euclidean (u INTER frontier u') dimension_le
+                    int_sub n (int_of_num 1)
+                    ==> a IN u' /\
+                        u' SUBSET v /\
+                        open u' /\
+                        subtopology euclidean (s INTER frontier u') dimension_le
+                        int_sub n (int_of_num 1) [63]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "c:real^N->bool")),23,28,27,26,35,33,32,31,49,48,47,51;
+                (?u'.
+                     a IN u' /\
+                     u' SUBSET b INTER v /\
+                     open u' /\
+                     subtopology euclidean (u INTER frontier u') dimension_le
+                     int_sub n (int_of_num 1))
+                ==> (?u.
+                         a IN u /\
+                         u SUBSET v /\
+                         open u /\
+                         subtopology euclidean (s INTER frontier u) dimension_le
+                         int_sub n (int_of_num 1)) [64]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),23,28,27,26,35,33,32,31,49,48,47,63;
+                (a IN u
+                 ==> (?u'.
+                          a IN u' /\
+                          u' SUBSET b INTER v /\
+                          open u' /\
+                          subtopology euclidean (u INTER frontier u') dimension_le
+                          int_sub n (int_of_num 1)))
+                ==> (?u.
+                         a IN u /\
+                         u SUBSET v /\
+                         open u /\
+                         subtopology euclidean (s INTER frontier u) dimension_le
+                         int_sub n (int_of_num 1)) [65]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),23,28,27,26,35,33,32,31,49,48,47,50,64;
+                (open (b INTER v) /\ a IN b INTER v /\ a IN u
+                 ==> (?u'.
+                          a IN u' /\
+                          u' SUBSET b INTER v /\
+                          open u' /\
+                          subtopology euclidean (u INTER frontier u') dimension_le
+                          int_sub n (int_of_num 1)))
+                ==> (?u.
+                         a IN u /\
+                         u SUBSET v /\
+                         open u /\
+                         subtopology euclidean (s INTER frontier u) dimension_le
+                         int_sub n (int_of_num 1)) [66]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [OPEN_INTER; IN_INTER]),23,28,27,26,35,33,32,31,49,48,47,65;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (SPECL [parse_term "b INTER v:real^N->bool"; parse_term "a:real^N"]))),23,28,27,26,35,34,33,32,31,49,48,47,66;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?b:real^N->bool. a IN b /\\ open b /\\ s INTER closure b SUBSET w")
+  STRIP_ASSUME_TAC),23,28,27,26,35,34,33,32,31,45,46;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),23,28,27,26,30;
+          !u v'.
+              open_in (subtopology euclidean s) u /\
+              (!v'' a.
+                   open v'' /\ a IN v'' /\ a IN v'
+                   ==> (?u'.
+                            a IN u' /\
+                            u' SUBSET v'' /\
+                            open u' /\
+                            subtopology euclidean
+                            (v' INTER frontier u') dimension_le
+                            int_sub n (int_of_num 1))) /\
+              a IN u /\
+              u SUBSET v' /\
+              v' SUBSET s INTER v
+              ==> (?u.
+                       a IN u /\
+                       u SUBSET v /\
+                       open u /\
+                       subtopology euclidean (s INTER frontier u) dimension_le
+                       int_sub n (int_of_num 1)) [67]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "w:real^N->bool"; parse_term "u:real^N->bool"]),23,28,27,26,29;
+          (open_in (subtopology euclidean s) (s INTER v) /\
+           a IN s INTER v
+           ==> (?u v'.
+                    open_in (subtopology euclidean s) u /\
+                    (int_le (int_neg (int_of_num 1)) n /\
+                     (!v'' a.
+                          open v'' /\ a IN v'' /\ a IN v'
+                          ==> (?u'.
+                                   a IN u' /\
+                                   u' SUBSET v'' /\
+                                   open u' /\
+                                   subtopology euclidean
+                                   (v' INTER frontier u') dimension_le
+                                   int_sub n (int_of_num 1)))) /\
+                    a IN u /\
+                    u SUBSET v' /\
+                    v' SUBSET s INTER v))
+          ==> (?u.
+                   a IN u /\
+                   u SUBSET v /\
+                   open u /\
+                   subtopology euclidean (s INTER frontier u) dimension_le
+                   int_sub n (int_of_num 1)) [68]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [OPEN_IN_OPEN_INTER; LEFT_IMP_EXISTS_THM; IN_INTER]),23,28,27,26,67;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (SPECL [parse_term "s INTER v:real^N->bool"; parse_term "a:real^N"]))),23,22,28,27,26,68;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),23,22,25;
+      !v a.
+          open v /\ a IN v /\ a IN s
+          ==> (?u.
+                   a IN u /\
+                   u SUBSET v /\
+                   open u /\
+                   subtopology euclidean (s INTER frontier u) dimension_le
+                   int_sub n (int_of_num 1)) [69]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "v:real^N->bool"; parse_term "a:real^N"]),23,22,24;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),23,22,69;
+    int_le (int_neg (int_of_num 1)) n /\
+    (!w x.
+    open_in (subtopology euclidean s) w /\ x IN w
+    ==> (?u v.
+        open_in (subtopology euclidean s) u /\
+        (int_le (int_neg (int_of_num 1)) n /\
+         (!v' a.
+              open v' /\ a IN v' /\ a IN v
+              ==> (?u'.
+                       a IN u' /\
+                       u' SUBSET v' /\
+                       open u' /\
+                       subtopology euclidean (v INTER frontier u') dimension_le
+                       int_sub n (int_of_num 1)))) /\
+        x IN u /\
+        u SUBSET v /\
+        v SUBSET w))
+    ==> int_le (int_neg (int_of_num 1)) n /\
+    (!v a.
+    open v /\ a IN v /\ a IN s
+    ==> (?u.
+            a IN u /\
+            u SUBSET v /\
+            open u /\
+            subtopology euclidean (s INTER frontier u) dimension_le
+            int_sub n (int_of_num 1))) [70]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),21;
+    int_le (int_neg (int_of_num 1)) n /\
+    locally
+    (\u.
+    int_le (int_neg (int_of_num 1)) n /\
+    (!v a.
+    open v /\ a IN v /\ a IN u
+    ==> (?u'.
+             a IN u' /\
+             u' SUBSET v /\
+             open u' /\
+             subtopology euclidean (u INTER frontier u') dimension_le
+             int_sub n (int_of_num 1))))
+    s
+    ==> int_le (int_neg (int_of_num 1)) n /\
+    (!v a.
+    open v /\ a IN v /\ a IN s
+    ==> (?u.
+            a IN u /\
+            u SUBSET v /\
+            open u /\
+            subtopology euclidean (s INTER frontier u) dimension_le
+            int_sub n (int_of_num 1))) [71]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [locally]),70;
+    int_le (int_neg (int_of_num 1)) n /\
+    locally (\u. subtopology euclidean u dimension_le n) s
+    ==> subtopology euclidean s dimension_le n [72]
+      by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let DIMENSION_LE_EQ' =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22089:25:__miz3_local_1094257:0\" in\nONCE_REWRITE_TAC [DIMENSION_LE_EQ']"),71;
+  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,72;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz})) in
+  let DIMENSION_LE_AFF_DIM' = Miz3_inline.prove
    (`!s:real^N->bool. (subtopology euclidean s) dimension_le aff_dim s`,
-    SUBGOAL_THEN
-     `!n s:real^N->bool.
-          -- &1 <= n
-          ==> aff_dim s = n ==> (subtopology euclidean s) dimension_le n`
-    MP_TAC THENL [ALL_TAC; MESON_TAC[AFF_DIM_GE]] THEN
-    SIMP_TAC[RIGHT_FORALL_IMP_THM; INT_ARITH
-     `--w:int <= x <=> &0 <= x + w`] THEN
-    REWRITE_TAC[GSYM INT_OF_NUM_EXISTS; LEFT_IMP_EXISTS_THM] THEN
-    ONCE_REWRITE_TAC[SWAP_FORALL_THM] THEN
-    SIMP_TAC[INT_ARITH `x + &1:int = &n <=> x = &n - &1`] THEN
-    REWRITE_TAC[LEFT_FORALL_IMP_THM; EXISTS_REFL] THEN
-    INDUCT_TAC THEN CONV_TAC INT_REDUCE_CONV THEN
-    SIMP_TAC[AFF_DIM_EQ_MINUS1; DIMENSION_LE_EQ_EMPTY] THEN
-    REWRITE_TAC[TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; GSYM INT_OF_NUM_SUC] THEN
-    REWRITE_TAC[INT_ARITH `(x + &1) - &1:int = x`] THEN
-    X_GEN_TAC `s:real^N->bool` THEN DISCH_TAC THEN
-    MATCH_MP_TAC DIMENSION_LE_SUBTOPOLOGIES THEN
-    EXISTS_TAC `affine hull s:real^N->bool` THEN
-    REWRITE_TAC[HULL_SUBSET] THEN
-    ONCE_REWRITE_TAC[DIMENSION_LE_EQ'] THEN
-    CONJ_TAC THENL [INT_ARITH_TAC; ALL_TAC] THEN
-    MAP_EVERY X_GEN_TAC [`v:real^N->bool`; `a:real^N`] THEN STRIP_TAC THEN
-    FIRST_ASSUM(MP_TAC o SPEC `a:real^N` o
-      REWRITE_RULE[OPEN_CONTAINS_BALL]) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `r:real` THEN STRIP_TAC THEN
-    EXISTS_TAC `ball(a:real^N,r)` THEN
-    ASM_SIMP_TAC[OPEN_BALL; CENTRE_IN_BALL; FRONTIER_BALL] THEN
-    ONCE_REWRITE_TAC[LOCALLY_DIMENSION_LE'] THEN
-    CONJ_TAC THENL [INT_ARITH_TAC; ALL_TAC] THEN
-    ONCE_REWRITE_TAC[LOCALLY_ON_OPEN_SUBSETS] THEN
-    X_GEN_TAC `b:real^N` THEN REWRITE_TAC[IN_INTER] THEN STRIP_TAC THEN
-    EXISTS_TAC
-      `(affine hull s INTER sphere(a,r)) DELETE (&2 % a - b:real^N)` THEN
-    ASM_SIMP_TAC[OPEN_IN_DELETE; OPEN_IN_REFL; IN_DELETE; IN_INTER] THEN
-    REWRITE_TAC[NORM_ARITH `b:real^N = &2 % a - b <=> dist(a,b) = &0`] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[IN_SPHERE; REAL_LT_REFL]; ALL_TAC] THEN
-    MATCH_MP_TAC(TAUT `!p. p /\ q ==> q`) THEN
-    EXISTS_TAC `-- &1:int <= &n - &1` THEN
-    REWRITE_TAC[GSYM LOCALLY_DIMENSION_LE'] THEN MATCH_MP_TAC
-     (MESON[HOMEOMORPHIC_DIMENSION_LE']
-       `!s:real^N->bool t:real^N->bool n.
-          s homeomorphic t /\ subtopology euclidean t dimension_le n
-          ==> subtopology euclidean s dimension_le n`) THEN
-    SUBGOAL_THEN `?s:real^N->bool. affine s /\ aff_dim s = &n - &1`
-    MP_TAC THENL
-     [MATCH_MP_TAC AFFINE_EXISTS THEN
-      MP_TAC(ISPEC `s:real^N->bool` AFF_DIM_LE_UNIV) THEN
-      ASM_REWRITE_TAC[] THEN INT_ARITH_TAC;
-      MATCH_MP_TAC MONO_EXISTS] THEN
-    X_GEN_TAC `t:real^N->bool` THEN STRIP_TAC THEN ASM_SIMP_TAC[] THEN
-    ONCE_REWRITE_TAC[INTER_COMM] THEN
-    MATCH_MP_TAC HOMEOMORPHIC_PUNCTURED_AFFINE_SPHERE_AFFINE THEN
-    ASM_REWRITE_TAC[AFFINE_AFFINE_HULL; AFF_DIM_AFFINE_HULL] THEN
-    SIMP_TAC[IN_SPHERE; NORM_ARITH
-     `dist(a:real^N,&2 % a - b) = dist(a,b)`] THEN
-    ASM_REWRITE_TAC[GSYM IN_SPHERE] THEN
-    CONJ_TAC THENL [ALL_TAC; INT_ARITH_TAC] THEN
-    REWRITE_TAC[VECTOR_ARITH `&2 % a - b:real^N = a - &1 % (b - a)`] THEN
-    MATCH_MP_TAC IN_AFFINE_SUB_MUL_DIFF THEN
-    ASM_REWRITE_TAC[AFFINE_AFFINE_HULL]) in
-  let DIMENSION_DIMENSION_LE = prove
+    ("@binding:Multivariate/paths.ml:22216:30:__miz3_local_1100533:0", {miz|(!(s :real^N->bool). subtopology euclidean s dimension_le aff_dim s) [1]
+proof
+  !s.
+      s = ({} :real^N->bool)
+      ==> topspace (subtopology euclidean ({} :real^N->bool)) =
+          ({} :real^N->bool) [2]
+    by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; GSYM INT_OF_NUM_SUC];
+  (!(s :real^N->bool).
+   aff_dim s = int_neg (int_of_num 1)
+   ==> subtopology euclidean s dimension_le int_neg (int_of_num 1)) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [AFF_DIM_EQ_MINUS1; DIMENSION_LE_EQ_EMPTY]),2;
+  (!(s :real^N->bool).
+   aff_dim s = int_sub (int_of_num 0) (int_of_num 1)
+   ==> subtopology euclidean s dimension_le
+       int_sub (int_of_num 0) (int_of_num 1)) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC INT_REDUCE_CONV),3;
+  !n.
+      (!(s :real^N->bool).
+       aff_dim s = int_sub (int_of_num n) (int_of_num 1)
+       ==> subtopology euclidean s dimension_le
+           int_sub (int_of_num n) (int_of_num 1))
+      ==> (!(s :real^N->bool).
+           aff_dim s = int_sub (int_of_num (SUC n)) (int_of_num 1)
+           ==> subtopology euclidean s dimension_le
+               int_sub (int_of_num (SUC n)) (int_of_num 1)) [5]
+  proof
+    let n be num;
+    assume (!(s :real^N->bool).
+            aff_dim s = int_sub (int_of_num n) (int_of_num 1)
+            ==> subtopology euclidean s dimension_le
+                int_sub (int_of_num n) (int_of_num 1)) [6];
+    (!(s :real^N->bool).
+    aff_dim s = (int_of_num n)
+    ==> subtopology euclidean s dimension_le (int_of_num n)) [7]
+    proof
+      let s be real^N->bool;
+      aff_dim s = (int_of_num n)
+      ==> subtopology euclidean s dimension_le (int_of_num n) [8]
+      proof
+        assume aff_dim s = (int_of_num n) [9];
+        int_le (int_neg (int_of_num 1)) (int_of_num n) [10]
+          by MIZ3_HOL_CONTEXT [""; ""] (INT_ARITH_TAC),6,9;
+        !a v.
+            open v /\ a IN v /\ a IN affine hull s
+            ==> (?u.
+                     a IN u /\
+                     u SUBSET v /\
+                     open u /\
+                     subtopology euclidean
+                     (affine hull s INTER frontier u) dimension_le
+                     int_sub (int_of_num n) (int_of_num 1)) [11]
+        proof
+          let a be real^N;
+          let v be real^N->bool;
+          a IN affine hull s
+          ==> a IN v
+          ==> open v
+          ==> (?u.
+                   a IN u /\
+                   u SUBSET v /\
+                   open u /\
+                   subtopology euclidean
+                   (affine hull s INTER frontier u) dimension_le
+                   int_sub (int_of_num n) (int_of_num 1)) [12]
+          proof
+            assume a IN affine hull s [13];
+            assume a IN v [14];
+            assume open v [15];
+            !r.
+                real_lt (real_of_num 0) r /\ ball (a,r) SUBSET v
+                ==> (?u.
+                         a IN u /\
+                         u SUBSET v /\
+                         open u /\
+                         subtopology euclidean
+                         (affine hull s INTER frontier u) dimension_le
+                         int_sub (int_of_num n) (int_of_num 1)) [16]
+            proof
+              let r be real;
+              ball (a,r) SUBSET v
+              ==> real_lt (real_of_num 0) r
+              ==> (?u.
+                       a IN u /\
+                       u SUBSET v /\
+                       open u /\
+                       subtopology euclidean
+                       (affine hull s INTER frontier u) dimension_le
+                       int_sub (int_of_num n) (int_of_num 1)) [17]
+              proof
+                assume ball (a,r) SUBSET v [18];
+                assume real_lt (real_of_num 0) r [19];
+                int_le (int_neg (int_of_num 1))
+                (int_sub (int_of_num n) (int_of_num 1)) [20]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (INT_ARITH_TAC),6,9,15,14,13,19,18;
+                !b.
+                    b IN affine hull s INTER sphere (a,r)
+                    ==> (?v.
+                             open_in
+                             (subtopology euclidean
+                             (affine hull s INTER sphere (a,r)))
+                             v /\
+                             b IN v /\
+                             locally
+                             (\u.
+                                  subtopology euclidean u dimension_le
+                                  int_sub (int_of_num n) (int_of_num 1))
+                             v) [21]
+                proof
+                  let b be real^N;
+                  b IN sphere (a,r)
+                  ==> b IN affine hull s
+                  ==> (?v.
+                           open_in
+                           (subtopology euclidean
+                           (affine hull s INTER sphere (a,r)))
+                           v /\
+                           b IN v /\
+                           locally
+                           (\u.
+                                subtopology euclidean u dimension_le
+                                int_sub (int_of_num n) (int_of_num 1))
+                           v) [22]
+                  proof
+                    assume b IN sphere (a,r) [23];
+                    assume b IN affine hull s [24];
+                    ~(distance (a,b) = (real_of_num 0)) [25]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IN_SPHERE; REAL_LT_REFL]),6,9,15,14,13,19,18,24,23;
+                    int_le (int_of_num n) (int_of_num (dimindex (:N)))
+                    ==> int_le (int_neg (int_of_num 1))
+                        (int_sub (int_of_num n) (int_of_num 1)) /\
+                        int_le (int_sub (int_of_num n) (int_of_num 1))
+                        (int_of_num (dimindex (:N))) [26]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (INT_ARITH_TAC),6,9,15,14,13,19,18,24,23;
+                    int_le (aff_dim s) (int_of_num (dimindex (:N)))
+                    ==> int_le (int_neg (int_of_num 1))
+                        (int_sub (int_of_num n) (int_of_num 1)) /\
+                        int_le (int_sub (int_of_num n) (int_of_num 1))
+                        (int_of_num (dimindex (:N))) [27]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,9,15,14,13,19,18,24,23,26;
+                    int_le (int_neg (int_of_num 1))
+                    (int_sub (int_of_num n) (int_of_num 1)) /\
+                    int_le (int_sub (int_of_num n) (int_of_num 1))
+                    (int_of_num (dimindex (:N))) [28]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "s:real^N->bool") AFF_DIM_LE_UNIV)),6,9,15,14,13,19,18,24,23,27;
+                    (?(s :real^N->bool).
+                     affine s /\
+                     aff_dim s = int_sub (int_of_num n) (int_of_num 1)) [29]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC AFFINE_EXISTS),6,9,15,14,13,19,18,24,23,28;
+                    (!(t :real^N->bool).
+                     affine t /\
+                     aff_dim t = int_sub (int_of_num n) (int_of_num 1)
+                     ==> (affine hull s INTER sphere (a,r)) DELETE
+                         vector_sub ((real_of_num 2) % a) b homeomorphic
+                         t /\
+                         subtopology euclidean t dimension_le
+                         int_sub (int_of_num n) (int_of_num 1)) [30]
+                    proof
+                      let t be real^N->bool;
+                      aff_dim t = int_sub (int_of_num n) (int_of_num 1)
+                      ==> affine t
+                      ==> (affine hull s INTER sphere (a,r)) DELETE
+                          vector_sub ((real_of_num 2) % a) b homeomorphic
+                          t /\
+                          subtopology euclidean t dimension_le
+                          int_sub (int_of_num n) (int_of_num 1) [31]
+                      proof
+                        assume aff_dim t =
+                               int_sub (int_of_num n) (int_of_num 1) [32];
+                        assume affine t [33];
+                        affine (affine hull s) /\
+                        a IN affine hull s /\
+                        b IN affine hull s /\
+                        a IN affine hull s [34]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [AFFINE_AFFINE_HULL]),6,9,15,14,13,19,18,24,23,33,32;
+                        vector_sub a ((real_of_num 1) % vector_sub b a) IN
+                        affine hull s [35]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IN_AFFINE_SUB_MUL_DIFF),6,9,15,14,13,19,18,24,23,33,32,34;
+                        vector_sub ((real_of_num 2) % a) b IN
+                        affine hull s [36]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [VECTOR_ARITH (parse_term "&2 % a - b:real^N = a - &1 % (b - a)")]),6,9,15,14,13,19,18,24,23,33,32,35;
+                        (int_of_num n) =
+                        int_add (int_sub (int_of_num n) (int_of_num 1))
+                        (int_of_num 1) [37]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (INT_ARITH_TAC),6,9,15,14,13,19,18,24,23,33,32;
+                        vector_sub ((real_of_num 2) % a) b IN
+                        affine hull s /\
+                        (int_of_num n) =
+                        int_add (int_sub (int_of_num n) (int_of_num 1))
+                        (int_of_num 1) [38]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,9,15,14,13,19,18,24,23,33,32,36,37;
+                        distance (a,b) = r /\
+                        vector_sub ((real_of_num 2) % a) b IN
+                        affine hull s /\
+                        (int_of_num n) =
+                        int_add (int_sub (int_of_num n) (int_of_num 1))
+                        (int_of_num 1) [39]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM IN_SPHERE]),6,9,15,14,13,19,18,24,23,33,32,38;
+                        vector_sub ((real_of_num 2) % a) b IN
+                        sphere (a,r) /\
+                        vector_sub ((real_of_num 2) % a) b IN
+                        affine hull s /\
+                        (int_of_num n) =
+                        int_add (int_sub (int_of_num n) (int_of_num 1))
+                        (int_of_num 1) [40]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC
+  [IN_SPHERE;
+  NORM_ARITH (parse_term "dist(a:real^N,&2 % a - b) = dist(a,b)")]),6,9,15,14,13,19,18,24,23,33,32,39;
+                        real_lt (real_of_num 0) r /\
+                        vector_sub ((real_of_num 2) % a) b IN
+                        sphere (a,r) /\
+                        affine (affine hull s) /\
+                        a IN affine hull s /\
+                        vector_sub ((real_of_num 2) % a) b IN
+                        affine hull s /\
+                        affine t /\
+                        aff_dim (affine hull s) =
+                        int_add (aff_dim t) (int_of_num 1) [41]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [AFFINE_AFFINE_HULL; AFF_DIM_AFFINE_HULL]),6,9,15,14,13,19,18,24,23,33,32,40;
+                        (sphere (a,r) INTER affine hull s) DELETE
+                        vector_sub ((real_of_num 2) % a) b homeomorphic
+                        t [42]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOMEOMORPHIC_PUNCTURED_AFFINE_SPHERE_AFFINE),6,9,15,14,13,19,18,24,23,33,32,41;
+                        (affine hull s INTER sphere (a,r)) DELETE
+                        vector_sub ((real_of_num 2) % a) b homeomorphic
+                        t [43]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [INTER_COMM]),6,9,15,14,13,19,18,24,23,33,32,42;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),6,9,15,14,13,19,18,24,23,33,32,43;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,9,15,14,13,19,18,24,23,31;
+                    (!(s' :real^N->bool).
+                     affine s' /\
+                     aff_dim s' = int_sub (int_of_num n) (int_of_num 1)
+                     ==> (affine hull s INTER sphere (a,r)) DELETE
+                         vector_sub ((real_of_num 2) % a) b homeomorphic
+                         s' /\
+                         subtopology euclidean s' dimension_le
+                         int_sub (int_of_num n) (int_of_num 1)) [44]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "t:real^N->bool")),6,9,15,14,13,19,18,24,23,30;
+                    (?(s :real^N->bool).
+                     affine s /\
+                     aff_dim s = int_sub (int_of_num n) (int_of_num 1))
+                    ==> (?(t :real^N->bool).
+                         (affine hull (s :real^N->bool) INTER
+                          sphere (a,r)) DELETE
+                         vector_sub ((real_of_num 2) % a) b homeomorphic
+                         t /\
+                         subtopology euclidean t dimension_le
+                         int_sub (int_of_num n) (int_of_num 1)) [45]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),6,9,15,14,13,19,18,24,23,44;
+                    (?(t :real^N->bool).
+                     (affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b homeomorphic
+                     t /\
+                     subtopology euclidean t dimension_le
+                     int_sub (int_of_num n) (int_of_num 1)) [46] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?s:real^N->bool. affine s /\\ aff_dim s = &n - &1")
+  MP_TAC),6,9,15,14,13,19,18,24,23,29,45;
+                    subtopology euclidean
+                    ((affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b) dimension_le
+                    int_sub (int_of_num n) (int_of_num 1) [47]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let HOMEOMORPHIC_DIMENSION_LE' =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22082:35:__miz3_local_1093936:0\" in\nMATCH_MP_TAC\n  (MESON [HOMEOMORPHIC_DIMENSION_LE']\n     (parse_term\n        \"!s:real^N->bool t:real^N->bool n.\\n          s homeomorphic t /\\\\ subtopology euclidean t dimension_le n\\n          ==> subtopology euclidean s dimension_le n\"))"),6,9,15,14,13,19,18,24,23,46;
+                    int_le (int_neg (int_of_num 1))
+                    (int_sub (int_of_num n) (int_of_num 1)) /\
+                    locally
+                    (\u.
+                         subtopology euclidean u dimension_le
+                         int_sub (int_of_num n) (int_of_num 1))
+                    ((affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b) [48]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let LOCALLY_DIMENSION_LE' =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22169:30:__miz3_local_1098152:0\" in\nREWRITE_TAC [GSYM LOCALLY_DIMENSION_LE']"),6,9,15,14,13,19,18,24,23,47;
+                    ?p.
+                        p /\
+                        locally
+                        (\u.
+                             subtopology euclidean u dimension_le
+                             int_sub (int_of_num n) (int_of_num 1))
+                        ((affine hull s INTER sphere (a,r)) DELETE
+                         vector_sub ((real_of_num 2) % a) b) [49]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "-- &1:int <= &n - &1")),6,9,15,14,13,19,18,24,23,48;
+                    locally
+                    (\u.
+                         subtopology euclidean u dimension_le
+                         int_sub (int_of_num n) (int_of_num 1))
+                    ((affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b) [50]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "!p. p /\\ q ==> q"))),6,9,15,14,13,19,18,24,23,49;
+                    ~(distance (a,b) = (real_of_num 0)) /\
+                    locally
+                    (\u.
+                         subtopology euclidean u dimension_le
+                         int_sub (int_of_num n) (int_of_num 1))
+                    ((affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b) [51]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,9,15,14,13,19,18,24,23,25,50;
+                    ~(b = vector_sub ((real_of_num 2) % a) b) /\
+                    locally
+                    (\u.
+                         subtopology euclidean u dimension_le
+                         int_sub (int_of_num n) (int_of_num 1))
+                    ((affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b) [52]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [NORM_ARITH (parse_term "b:real^N = &2 % a - b <=> dist(a,b) = &0")]),6,9,15,14,13,19,18,24,23,51;
+                    open_in
+                    (subtopology euclidean
+                    (affine hull s INTER sphere (a,r)))
+                    ((affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b) /\
+                    b IN
+                    (affine hull s INTER sphere (a,r)) DELETE
+                    vector_sub ((real_of_num 2) % a) b /\
+                    locally
+                    (\u.
+                         subtopology euclidean u dimension_le
+                         int_sub (int_of_num n) (int_of_num 1))
+                    ((affine hull s INTER sphere (a,r)) DELETE
+                     vector_sub ((real_of_num 2) % a) b) [53]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [OPEN_IN_DELETE; OPEN_IN_REFL; IN_DELETE; IN_INTER]),6,9,15,14,13,19,18,24,23,52;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term "(affine hull s INTER sphere(a,r)) DELETE (&2 % a - b:real^N)")),6,9,15,14,13,19,18,24,23,53;
+                  b IN affine hull s /\ b IN sphere (a,r)
+                  ==> (?v.
+                           open_in
+                           (subtopology euclidean
+                           (affine hull s INTER sphere (a,r)))
+                           v /\
+                           b IN v /\
+                           locally
+                           (\u.
+                                subtopology euclidean u dimension_le
+                                int_sub (int_of_num n) (int_of_num 1))
+                           v) [54]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,9,15,14,13,19,18,22;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER]),6,9,15,14,13,19,18,54;
+                !a'.
+                    a' IN affine hull s INTER sphere (a,r)
+                    ==> (?v.
+                             open_in
+                             (subtopology euclidean
+                             (affine hull s INTER sphere (a,r)))
+                             v /\
+                             a' IN v /\
+                             locally
+                             (\u.
+                                  subtopology euclidean u dimension_le
+                                  int_sub (int_of_num n) (int_of_num 1))
+                             v) [55]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "b:real^N")),6,9,15,14,13,19,18,21;
+                locally
+                (\u.
+                     subtopology euclidean u dimension_le
+                     int_sub (int_of_num n) (int_of_num 1))
+                (affine hull s INTER sphere (a,r)) [56]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [LOCALLY_ON_OPEN_SUBSETS]),6,9,15,14,13,19,18,55;
+                int_le (int_neg (int_of_num 1))
+                (int_sub (int_of_num n) (int_of_num 1)) /\
+                locally
+                (\u.
+                     subtopology euclidean u dimension_le
+                     int_sub (int_of_num n) (int_of_num 1))
+                (affine hull s INTER sphere (a,r)) [57]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,9,15,14,13,19,18,20,56;
+                subtopology euclidean
+                (affine hull s INTER sphere (a,r)) dimension_le
+                int_sub (int_of_num n) (int_of_num 1) [58]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let LOCALLY_DIMENSION_LE' =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22169:30:__miz3_local_1098152:0\" in\nONCE_REWRITE_TAC [LOCALLY_DIMENSION_LE']"),6,9,15,14,13,19,18,57;
+                a IN ball (a,r) /\
+                ball (a,r) SUBSET v /\
+                open (ball (a,r)) /\
+                subtopology euclidean
+                (affine hull s INTER frontier (ball (a,r))) dimension_le
+                int_sub (int_of_num n) (int_of_num 1) [59]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [OPEN_BALL; CENTRE_IN_BALL; FRONTIER_BALL]),6,9,15,14,13,19,18,58;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "ball(a:real^N,r)")),6,9,15,14,13,19,18,59;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),6,9,15,14,13,17;
+            !e.
+                real_lt (real_of_num 0) e /\ ball (a,e) SUBSET v
+                ==> (?u.
+                         a IN u /\
+                         u SUBSET v /\
+                         open u /\
+                         subtopology euclidean
+                         (affine hull s INTER frontier u) dimension_le
+                         int_sub (int_of_num n) (int_of_num 1)) [60]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "r:real")),6,9,15,14,13,16;
+            (a IN v
+             ==> (?e. real_lt (real_of_num 0) e /\ ball (a,e) SUBSET v))
+            ==> (?u.
+                     a IN u /\
+                     u SUBSET v /\
+                     open u /\
+                     subtopology euclidean
+                     (affine hull s INTER frontier u) dimension_le
+                     int_sub (int_of_num n) (int_of_num 1)) [61]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),6,9,15,14,13,60;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (SPEC (parse_term "a:real^N")))
+     (REWRITE_RULE [OPEN_CONTAINS_BALL]))),6,9,15,14,13,61;
+        qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),6,9,12;
+        !v a.
+            open v /\ a IN v /\ a IN affine hull s
+            ==> (?u.
+                     a IN u /\
+                     u SUBSET v /\
+                     open u /\
+                     subtopology euclidean
+                     (affine hull s INTER frontier u) dimension_le
+                     int_sub (int_of_num n) (int_of_num 1)) [62]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "v:real^N->bool"; parse_term "a:real^N"]),6,9,11;
+        int_le (int_neg (int_of_num 1)) (int_of_num n) /\
+        (!v a.
+             open v /\ a IN v /\ a IN affine hull s
+             ==> (?u.
+                      a IN u /\
+                      u SUBSET v /\
+                      open u /\
+                      subtopology euclidean
+                      (affine hull s INTER frontier u) dimension_le
+                      int_sub (int_of_num n) (int_of_num 1))) [63]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),6,9,10,62;
+        subtopology euclidean (affine hull s) dimension_le
+        (int_of_num n) [64]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let DIMENSION_LE_EQ' =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22089:25:__miz3_local_1094257:0\" in\nONCE_REWRITE_TAC [DIMENSION_LE_EQ']"),6,9,63;
+        s SUBSET affine hull s /\
+        subtopology euclidean (affine hull s) dimension_le
+        (int_of_num n) [65]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [HULL_SUBSET]),6,9,64;
+        ?t.
+            s SUBSET t /\
+            subtopology euclidean t dimension_le (int_of_num n) [66]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "affine hull s:real^N->bool")),6,9,65;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIMENSION_LE_SUBTOPOLOGIES),6,9,66;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),6,8;
+    (!(s :real^N->bool).
+    aff_dim s = int_sub (int_add (int_of_num n) (int_of_num 1)) (int_of_num 1)
+    ==> subtopology euclidean s dimension_le
+    int_sub (int_add (int_of_num n) (int_of_num 1)) (int_of_num 1)) [67]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_ARITH (parse_term "(x + &1) - &1:int = x")]),6,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; GSYM INT_OF_NUM_SUC]),6,67;
+  !n (s :real^N->bool).
+      aff_dim (s :real^N->bool) = int_sub (int_of_num n) (int_of_num 1)
+      ==> subtopology euclidean (s :real^N->bool) dimension_le
+          int_sub (int_of_num n) (int_of_num 1) [68]
+    by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),4,5;
+  !n n'.
+      n' = int_sub (int_of_num n) (int_of_num 1)
+      ==> (!(s :real^N->bool).
+           aff_dim s = int_sub (int_of_num n) (int_of_num 1)
+           ==> subtopology euclidean s dimension_le
+               int_sub (int_of_num n) (int_of_num 1)) [69]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_FORALL_IMP_THM; EXISTS_REFL]),68;
+  !n n'.
+      int_add n' (int_of_num 1) = (int_of_num n)
+      ==> (!(s :real^N->bool).
+           aff_dim s = n' ==> subtopology euclidean s dimension_le n') [70]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [INT_ARITH (parse_term "x + &1:int = &n <=> x = &n - &1")]),69;
+  !n n'.
+      int_add n (int_of_num 1) = (int_of_num n')
+      ==> (!(s :real^N->bool).
+           aff_dim s = n ==> subtopology euclidean s dimension_le n) [71]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),70;
+  !n.
+      int_le (int_of_num 0) (int_add n (int_of_num 1))
+      ==> (!(s :real^N->bool).
+           aff_dim s = n ==> subtopology euclidean s dimension_le n) [72]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM INT_OF_NUM_EXISTS; LEFT_IMP_EXISTS_THM]),71;
+  !n (s :real^N->bool).
+      int_le (int_neg (int_of_num 1)) n
+      ==> aff_dim (s :real^N->bool) = n
+      ==> subtopology euclidean (s :real^N->bool) dimension_le n [73] by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
+  [RIGHT_FORALL_IMP_THM;
+  INT_ARITH (parse_term "--w:int <= x <=> &0 <= x + w")]),72;
+  (!n (s :real^N->bool).
+       int_le (int_neg (int_of_num 1)) n
+       ==> aff_dim (s :real^N->bool) = n
+       ==> subtopology euclidean (s :real^N->bool) dimension_le n)
+  ==> (!(s :real^N->bool).
+       subtopology euclidean s dimension_le aff_dim s) [74]
+    from MESON_TAC [AFF_DIM_GE];
+qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN
+  (parse_term
+     "!n s:real^N->bool.\n          -- &1 <= n\n          ==> aff_dim s = n ==> (subtopology euclidean s) dimension_le n")
+  MP_TAC),73,74;
+|miz})) in
+  let DIMENSION_DIMENSION_LE = Miz3_inline.prove
    (`!s:real^N->bool n.
           dimension s <= n <=> (subtopology euclidean s) dimension_le n`,
-    REPEAT GEN_TAC THEN ASM_CASES_TAC `s:real^N->bool = {}` THEN
-    ASM_REWRITE_TAC[dimension] THENL
-     [EQ_TAC THEN REWRITE_TAC[DIMENSION_LE_BOUND] THEN
-      DISCH_TAC THEN MATCH_MP_TAC DIMENSION_LE_MONO THEN
-      EXISTS_TAC `-- &1:int` THEN
-      ASM_REWRITE_TAC[DIMENSION_LE_EQ_EMPTY; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY];
-      ALL_TAC] THEN
-    ASM_CASES_TAC `--(&1):int <= n` THENL
-     [ALL_TAC;
-      ASM_MESON_TAC[DIMENSION_LE_BOUND;
-                    INT_ARITH `&n:int <= x ==> --(&1):int <= x `]] THEN
-    ASM_CASES_TAC `n:int = --(&1)` THENL
-     [ASM_REWRITE_TAC[DIMENSION_LE_EQ_EMPTY;
-                      TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
-      ASM_INT_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN `?k. n:int = &k` (CHOOSE_THEN SUBST1_TAC) THENL
-     [REWRITE_TAC[INT_OF_NUM_EXISTS] THEN ASM_INT_ARITH_TAC; ALL_TAC] THEN
-    MP_TAC(fst(EQ_IMP_RULE(ISPEC
-      `\n. subtopology euclidean (s:real^N->bool) dimension_le &n`
-          MINIMAL))) THEN
-    REWRITE_TAC[] THEN ANTS_TAC THENL
-     [FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM AFF_DIM_POS_LE]) THEN
-      REWRITE_TAC[GSYM INT_OF_NUM_EXISTS] THEN MATCH_MP_TAC MONO_EXISTS THEN
-      ASM_MESON_TAC[DIMENSION_LE_AFF_DIM'];
-      ALL_TAC] THEN
-    ABBREV_TAC
-     `d = minimal n.
-           subtopology euclidean (s:real^N->bool) dimension_le &n` THEN
-    REWRITE_TAC[GSYM NOT_LE; CONTRAPOS_THM; INT_OF_NUM_LE] THEN
-    MESON_TAC[INT_OF_NUM_LE; INT_LE_TRANS; DIMENSION_LE_MONO]) in
+    ("@binding:Multivariate/paths.ml:22279:31:__miz3_local_1103758:0", {miz|(!(s :real^N->bool).
+ !n. int_le (dimension s) n = (subtopology euclidean s dimension_le n)) [1]
+proof
+  let s be real^N->bool;
+  let n be int;
+  s = {}
+  ==> int_le (dimension s) n = (subtopology euclidean s dimension_le n) [2]
+  proof
+    assume s = {} [3];
+    int_le (int_neg (int_of_num 1)) n
+    ==> subtopology (euclidean :(real^N)topology) {} dimension_le n [4]
+    proof
+      assume int_le (int_neg (int_of_num 1)) n [5];
+      subtopology (euclidean :(real^N)topology) {} dimension_le
+      int_neg (int_of_num 1) /\
+      int_le (int_neg (int_of_num 1)) n [6]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [DIMENSION_LE_EQ_EMPTY; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY]),3,5;
+      ?m.
+          subtopology (euclidean :(real^N)topology) {} dimension_le m /\
+          int_le m n [7]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "-- &1:int")),3,5,6;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIMENSION_LE_MONO),3,5,7;
+    subtopology (euclidean :(real^N)topology) {} dimension_le n
+    ==> int_le (int_neg (int_of_num 1)) n [8]
+      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [DIMENSION_LE_BOUND]),3;
+    int_le (int_neg (int_of_num 1)) n =
+    (subtopology (euclidean :(real^N)topology) {} dimension_le n) [9]
+      by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),3,4,8;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [dimension]),3,9;
+  ~(s = {})
+  ==> int_le (dimension s) n = (subtopology euclidean s dimension_le n) [10]
+  proof
+    assume ~(s = {}) [11];
+    int_le (int_neg (int_of_num 1)) n
+    ==> int_le
+    (int_of_num (minimal n.
+               subtopology euclidean s dimension_le (int_of_num n)))
+    n =
+    (subtopology euclidean s dimension_le n) [12]
+    proof
+      assume int_le (int_neg (int_of_num 1)) n [13];
+      n = int_neg (int_of_num 1)
+      ==> int_le
+          (int_of_num (minimal n.
+                           subtopology euclidean s dimension_le
+                           (int_of_num n)))
+          n =
+          (subtopology euclidean s dimension_le n) [14]
+      proof
+        assume n = int_neg (int_of_num 1) [15];
+        ~int_le
+         (int_of_num (minimal n.
+                          subtopology euclidean s dimension_le
+                          (int_of_num n)))
+         (int_neg (int_of_num 1)) [16]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_INT_ARITH_TAC),11,13,15;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [DIMENSION_LE_EQ_EMPTY; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY]),11,13,15,16;
+      ~(n = int_neg (int_of_num 1))
+      ==> int_le
+          (int_of_num (minimal n.
+                           subtopology euclidean s dimension_le
+                           (int_of_num n)))
+          n =
+          (subtopology euclidean s dimension_le n) [17]
+      proof
+        assume ~(n = int_neg (int_of_num 1)) [18];
+        int_le (int_of_num 0) n [19]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_INT_ARITH_TAC),11,13,18;
+        ?k. n = (int_of_num k) [20]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [INT_OF_NUM_EXISTS]),11,13,18,19;
+        !k.
+            int_le
+            (int_of_num (minimal n.
+                             subtopology euclidean s dimension_le
+                             (int_of_num n)))
+            (int_of_num k) =
+            (subtopology euclidean s dimension_le (int_of_num k)) [21]
+        proof
+          let k be num;
+          !n.
+              aff_dim s = (int_of_num n)
+              ==> subtopology euclidean s dimension_le (int_of_num n) [22]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (exec_tactic "let DIMENSION_LE_AFF_DIM' =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22216:30:__miz3_local_1100533:0\" in\nASM_MESON_TAC [DIMENSION_LE_AFF_DIM']"),11,13,18;
+          (?n. aff_dim s = (int_of_num n))
+          ==> (?n. subtopology euclidean s dimension_le (int_of_num n)) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),11,13,18,22;
+          int_le (int_of_num 0) (aff_dim s)
+          ==> (?n. subtopology euclidean s dimension_le (int_of_num n)) [24]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM INT_OF_NUM_EXISTS]),11,13,18,23;
+          ?n. subtopology euclidean s dimension_le (int_of_num n) [25]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM AFF_DIM_POS_LE]))),11,13,18,24;
+          !d.
+              (minimal n.
+                   subtopology euclidean s dimension_le (int_of_num n)) =
+              d
+              ==> subtopology euclidean s dimension_le (int_of_num d) /\
+                  (!m.
+                       m < d
+                       ==> ~(subtopology euclidean s dimension_le
+                             (int_of_num m)))
+              ==> int_le (int_of_num d) (int_of_num k) =
+                  (subtopology euclidean s dimension_le (int_of_num k)) [26]
+          proof
+            let d be num;
+            assume (minimal n.
+                        subtopology euclidean s dimension_le
+                        (int_of_num n)) =
+                   d [27];
+            subtopology euclidean s dimension_le (int_of_num d) /\
+            (!m.
+                 subtopology euclidean s dimension_le (int_of_num m)
+                 ==> d <= m)
+            ==> (d <= k) =
+                (subtopology euclidean s dimension_le (int_of_num k)) [28]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (MESON_TAC [INT_OF_NUM_LE; INT_LE_TRANS; DIMENSION_LE_MONO]),11,13,18,27;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM NOT_LE; CONTRAPOS_THM; INT_OF_NUM_LE]),11,13,18,27,28;
+          subtopology euclidean s dimension_le
+          (int_of_num (minimal n.
+                           subtopology euclidean s dimension_le
+                           (int_of_num n))) /\
+          (!m.
+               m <
+               (minimal n.
+                    subtopology euclidean s dimension_le (int_of_num n))
+               ==> ~(subtopology euclidean s dimension_le
+                     (int_of_num m)))
+          ==> int_le
+              (int_of_num (minimal n.
+                               subtopology euclidean s dimension_le
+                               (int_of_num n)))
+              (int_of_num k) =
+              (subtopology euclidean s dimension_le (int_of_num k)) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "d = minimal n.\n           subtopology euclidean (s:real^N->bool) dimension_le &n")),11,13,18,26;
+          ((?n. subtopology euclidean s dimension_le (int_of_num n))
+           ==> subtopology euclidean s dimension_le
+               (int_of_num (minimal n.
+                                subtopology euclidean s dimension_le
+                                (int_of_num n))) /\
+               (!m.
+                    m <
+                    (minimal n.
+                         subtopology euclidean s dimension_le
+                         (int_of_num n))
+                    ==> ~(subtopology euclidean s dimension_le
+                          (int_of_num m))))
+          ==> int_le
+              (int_of_num (minimal n.
+                               subtopology euclidean s dimension_le
+                               (int_of_num n)))
+              (int_of_num k) =
+              (subtopology euclidean s dimension_le (int_of_num k)) [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),11,13,18,25,29;
+          ((?n.
+                (\n.
+                     subtopology euclidean s dimension_le
+                     (int_of_num n))
+                n)
+           ==> (\n.
+                    subtopology euclidean s dimension_le (int_of_num n))
+               (minimal n.
+                    subtopology euclidean s dimension_le (int_of_num n)) /\
+               (!m.
+                    m <
+                    (minimal n.
+                         subtopology euclidean s dimension_le
+                         (int_of_num n))
+                    ==> ~(\n.
+                              subtopology euclidean s dimension_le
+                              (int_of_num n))
+                         m))
+          ==> int_le
+              (int_of_num (minimal n.
+                               subtopology euclidean s dimension_le
+                               (int_of_num n)))
+              (int_of_num k) =
+              (subtopology euclidean s dimension_le (int_of_num k)) [31]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [])),11,13,18,30;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+  (fst
+     (EQ_IMP_RULE
+        (ISPEC
+           (parse_term
+              "\\n. subtopology euclidean (s:real^N->bool) dimension_le &n")
+           MINIMAL)))),11,13,18,31;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?k. n:int = &k") (CHOOSE_THEN SUBST1_TAC)),11,13,18,20,21;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "n:int = --(&1)")),11,13,14,17;
+    ~int_le (int_neg (int_of_num 1)) n
+    ==> int_le
+    (int_of_num (minimal n.
+               subtopology euclidean s dimension_le (int_of_num n)))
+    n =
+    (subtopology euclidean s dimension_le n) [32]
+    proof
+      assume ~int_le (int_neg (int_of_num 1)) n [33];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC
+  [DIMENSION_LE_BOUND;
+  INT_ARITH (parse_term "&n:int <= x ==> --(&1):int <= x ")]),11,33;
+    int_le
+    (int_of_num (minimal n. subtopology euclidean s dimension_le (int_of_num n)))
+    n =
+    (subtopology euclidean s dimension_le n) [34]
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "--(&1):int <= n")),11,12,32;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [dimension]),11,34;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "s:real^N->bool = {}")),2,10;
+|miz})) in
   let HOMEOMORPHIC_DIMENSION = Miz3_inline.prove
    (`!s:real^M->bool t:real^N->bool.
           s homeomorphic t ==> dimension s = dimension t`,
@@ -207278,312 +214365,3208 @@ qed by MP_TAC
 |miz}));;
 
 let DIMENSION_LE_CLOSED_IN_UNIONS,DIMENSION_DECOMPOSITION =
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!s:real^N->bool n.
           dimension s <= n /\ &0 <= n
           ==> ?t. (COUNTABLE UNION_OF
                    (\c. closed_in (subtopology euclidean s) c /\
                         dimension c <= n - &1)) t /\
                   dimension(s DIFF t) <= &0`,
-    REPEAT STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [DIMENSION_LE_EQ_LOCALLY]) THEN
-    DISCH_THEN(MP_TAC o REWRITE_RULE[LOCALLY_OPEN_BASIS] o CONJUNCT2) THEN
-    DISCH_THEN(X_CHOOSE_THEN `b:(real^N->bool)->bool` STRIP_ASSUME_TAC) THEN
-    ABBREV_TAC
-     `t = UNIONS(IMAGE
-        (\c:real^N->bool. subtopology euclidean s frontier_of c) b)` THEN
-    EXISTS_TAC `t:real^N->bool` THEN CONJ_TAC THENL
-     [EXPAND_TAC "t" THEN MATCH_MP_TAC COUNTABLE_UNION_OF_UNIONS THEN
-      ASM_SIMP_TAC[COUNTABLE_IMAGE; FORALL_IN_IMAGE] THEN
-      X_GEN_TAC `c:real^N->bool` THEN DISCH_TAC THEN
-      MATCH_MP_TAC COUNTABLE_UNION_OF_INC THEN
-      ASM_SIMP_TAC[CLOSED_IN_FRONTIER_OF];
-      GEN_REWRITE_TAC I [DIMENSION_LE_EQ_LOCAL] THEN
-      CONV_TAC INT_REDUCE_CONV THEN REWRITE_TAC[DIMENSION_LE_MINUS1] THEN
-      MAP_EVERY X_GEN_TAC [`v:real^N->bool`; `a:real^N`] THEN STRIP_TAC THEN
-      FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [OPEN_IN_OPEN]) THEN
-      DISCH_THEN(X_CHOOSE_THEN `w:real^N->bool`
-       (CONJUNCTS_THEN2 ASSUME_TAC SUBST_ALL_TAC)) THEN
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_INTER]) THEN
-      REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
-      SUBGOAL_THEN `?c. c SUBSET b /\ s INTER w:real^N->bool = UNIONS c`
-      MP_TAC THENL [ASM_SIMP_TAC[OPEN_IN_OPEN_INTER]; ALL_TAC] THEN
-      DISCH_THEN(MP_TAC o SPEC `a:real^N` o MATCH_MP (SET_RULE
-       `(?c. c SUBSET b /\ x = UNIONS c)
-        ==> !a. a IN x ==> ?d. d IN b /\ d SUBSET x /\ a IN d`)) THEN
-      ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM; IN_INTER; SUBSET_INTER] THEN
-      X_GEN_TAC `d:real^N->bool` THEN STRIP_TAC THEN
-      ANTE_RES_THEN MP_TAC (ASSUME `(d:real^N->bool) IN b`) THEN
-      REPEAT(FIRST_X_ASSUM(K ALL_TAC o check (is_forall o concl))) THEN
-      STRIP_TAC THEN EXISTS_TAC `d DIFF t:real^N->bool` THEN
-      REPLICATE_TAC 2 (CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
-      CONJ_TAC THENL
-       [UNDISCH_TAC `open_in (subtopology euclidean s) (d:real^N->bool)` THEN
-        REWRITE_TAC[OPEN_IN_OPEN] THEN MATCH_MP_TAC MONO_EXISTS THEN
-        SET_TAC[];
-        ALL_TAC] THEN
-      REWRITE_TAC[FRONTIER_OF_CLOSURES; CLOSURE_OF_SUBTOPOLOGY;
-                  EUCLIDEAN_CLOSURE_OF; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
-      ASM_SIMP_TAC[SET_RULE
-       `d SUBSET s ==> (s DIFF t) INTER (d DIFF t) = d DIFF t`] THEN
-      ASM_SIMP_TAC[SET_RULE
-       `d SUBSET s
-        ==> (s DIFF t) INTER (s DIFF t DIFF (d DIFF t)) =
-            s DIFF (t UNION d)`] THEN
-      REWRITE_TAC[EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_DIFF] THEN
-      X_GEN_TAC `x:real^N` THEN STRIP_TAC THEN
-      MP_TAC(ASSUME `~((x:real^N) IN t)`) THEN EXPAND_TAC "t" THEN
-      REWRITE_TAC[UNIONS_IMAGE; IN_ELIM_THM] THEN
-      EXISTS_TAC `d:real^N->bool` THEN
-      ASM_REWRITE_TAC[CLOSURE_OF_SUBTOPOLOGY; EUCLIDEAN_CLOSURE_OF;
-        FRONTIER_OF_CLOSURES; IN_INTER; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY] THEN
-      ASM_SIMP_TAC[SET_RULE
-       `d SUBSET s ==> s INTER d = d /\ s INTER (s DIFF d) = s DIFF d`] THEN
-      CONJ_TAC THENL
-       [UNDISCH_TAC `(x:real^N) IN closure (d DIFF t)`;
-        UNDISCH_TAC `(x:real^N) IN closure (s DIFF (t UNION d))`] THEN
-      MATCH_MP_TAC(SET_RULE `s SUBSET t ==> x IN s ==> x IN t`) THEN
-      MATCH_MP_TAC SUBSET_CLOSURE THEN SET_TAC[]])
-  and case0 = prove
+    ("@binding:Multivariate/paths.ml:22910:14:__miz3_local_1133027:0", {miz|!(s:real^N->bool) n. (dimension s <= n /\ &0 <= n
+==> (exists t.
+         (COUNTABLE UNION_OF
+          (\c.
+               closed_in (subtopology euclidean s) c /\
+               dimension c <= n - &1))
+         t /\
+         dimension (s DIFF t) <= &0))
+proof
+  let s be real^N->bool;
+  let n be int;
+  assume dimension s <= n /\ &0 <= n [hyp];
+  dimension s <= n [part] by MESON_TAC, hyp;
+  &0 <= n [part2] by MESON_TAC, hyp;
+  now [sufficient3]
+    let b be (real^N->bool)->bool;
+    assume COUNTABLE b [hyp2];
+    assume forall c.
+        c IN b
+        ==> ~(c = {}) /\
+            open_in (subtopology euclidean s) c /\
+            dimension (subtopology euclidean s frontier_of c) <= n - &1 [hyp3];
+    assume forall t.
+        open_in (subtopology euclidean s) t
+        ==> (exists u. u SUBSET b /\ t = UNIONS u) [hyp4];
+    thus exists t.
+        (COUNTABLE UNION_OF
+         (\c.
+              closed_in (subtopology euclidean s) c /\
+              dimension c <= n - &1))
+        t /\
+        dimension (s DIFF t) <= &0
+    proof
+      set t = UNIONS (IMAGE (\c. subtopology euclidean s frontier_of c) b) [definition];
+      UNIONS (IMAGE (\c. subtopology euclidean s frontier_of c) b) = t [fold] by SYM, definition;
+      (COUNTABLE UNION_OF
+       (\c. closed_in (subtopology euclidean s) c /\ dimension c <= n - &1))
+      t /\
+      dimension (s DIFF t) <= &0 [sufficient4]
+      proof
+        thus (COUNTABLE UNION_OF
+         (\c. closed_in (subtopology euclidean s) c /\ dimension c <= n - &1))
+        t
+        proof
+          now [sufficient39]
+            let c be real^N->bool;
+            thus c IN b
+            ==> (COUNTABLE UNION_OF
+                 (\c.
+                      closed_in (subtopology euclidean s) c /\
+                      dimension c <= n - &1))
+                (subtopology euclidean s frontier_of c)
+            proof
+              assume c IN b [hyp16];
+              (\c. closed_in (subtopology euclidean s) c /\ dimension c <= n - &1)
+              (subtopology euclidean s frontier_of c) [sufficient40] by ASM_SIMP_TAC [CLOSED_IN_FRONTIER_OF], part2, hyp2, hyp3, hyp4, fold, hyp16;
+            qed by MATCH_MP_TAC COUNTABLE_UNION_OF_INC, sufficient40;
+          end;
+          forall x.
+              x IN b
+              ==> (COUNTABLE UNION_OF
+                   (\c.
+                        closed_in (subtopology euclidean s) c /\
+                        dimension c <= n - &1))
+                  (subtopology euclidean s frontier_of x) [sufficient38] by X_GEN_TAC `c:real^N->bool`, part2, hyp2, hyp3, hyp4, fold, sufficient39;
+          COUNTABLE (IMAGE (\c. subtopology euclidean s frontier_of c) b) /\
+          (forall s'.
+               s' IN IMAGE (\c. subtopology euclidean s frontier_of c) b
+               ==> (COUNTABLE UNION_OF
+                    (\c.
+                         closed_in (subtopology euclidean s) c /\
+                         dimension c <= n - &1))
+                   s') [sufficient37] by ASM_SIMP_TAC [COUNTABLE_IMAGE; FORALL_IN_IMAGE], part2, hyp2, hyp3, hyp4, fold, sufficient38;
+          (COUNTABLE UNION_OF
+           (\c. closed_in (subtopology euclidean s) c /\ dimension c <= n - &1))
+          (UNIONS (IMAGE (\c. subtopology euclidean s frontier_of c) b)) [sufficient36] by MATCH_MP_TAC COUNTABLE_UNION_OF_UNIONS, sufficient37;
+        qed by EXPAND_TAC "t", part2, hyp2, hyp3, hyp4, fold, sufficient36;
+        thus dimension (s DIFF t) <= &0
+        proof
+          forall v a.
+              open_in (subtopology euclidean (s DIFF t)) v /\ a IN v
+              ==> (exists u.
+                       a IN u /\
+                       u SUBSET v /\
+                       open_in (subtopology euclidean (s DIFF t)) u /\
+                       subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient7]
+          proof
+            let v be real^N->bool;
+            let a be real^N;
+            assume open_in (subtopology euclidean (s DIFF t)) v /\ a IN v [hyp5];
+            open_in (subtopology euclidean (s DIFF t)) v [part3] by MESON_TAC, hyp5;
+            a IN v [part4] by MESON_TAC, hyp5;
+            now [sufficient9]
+              let w be real^N->bool;
+              assume open_in (subtopology euclidean (s DIFF t)) ((s DIFF t) INTER w) [hyp6];
+              assume a IN (s DIFF t) INTER w [hyp7];
+              assume open w [hyp8];
+              thus exists u.
+                  a IN u /\
+                  u SUBSET (s DIFF t) INTER w /\
+                  open_in (subtopology euclidean (s DIFF t)) u /\
+                  subtopology euclidean (s DIFF t) frontier_of u = {}
+              proof
+                (a IN s /\ ~(a IN t)) /\ a IN w
+                ==> (exists u.
+                         a IN u /\
+                         u SUBSET (s DIFF t) INTER w /\
+                         open_in (subtopology euclidean (s DIFF t)) u /\
+                         subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient11]
+                proof
+                  assume (a IN s /\ ~(a IN t)) /\ a IN w [hyp9];
+                  a IN s [part5] by MESON_TAC, hyp9;
+                  ~(a IN t) [part6] by MESON_TAC, hyp9;
+                  a IN w [part7] by MESON_TAC, hyp9;
+                  exists c. c SUBSET b /\ s INTER w = UNIONS c [first] by ASM_SIMP_TAC [OPEN_IN_OPEN_INTER], part2, hyp2, hyp3, hyp4, fold, hyp6, hyp8, part5, part6, part7;
+                  (exists c. c SUBSET b /\ s INTER w = UNIONS c)
+                  ==> (exists u.
+                           a IN u /\
+                           u SUBSET (s DIFF t) INTER w /\
+                           open_in (subtopology euclidean (s DIFF t)) u /\
+                           subtopology euclidean (s DIFF t) frontier_of u = {}) [second]
+                  proof
+                    forall d.
+                        d IN b /\ (d SUBSET s /\ d SUBSET w) /\ a IN d
+                        ==> (exists u.
+                                 a IN u /\
+                                 (u SUBSET s DIFF t /\ u SUBSET w) /\
+                                 open_in (subtopology euclidean (s DIFF t)) u /\
+                                 subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient13]
+                    proof
+                      let d be real^N->bool;
+                      assume d IN b /\ (d SUBSET s /\ d SUBSET w) /\ a IN d [hyp10];
+                      d IN b [part8] by MESON_TAC, hyp10;
+                      d SUBSET s [part9] by MESON_TAC, hyp10;
+                      d SUBSET w [part10] by MESON_TAC, hyp10;
+                      a IN d [part11] by MESON_TAC, hyp10;
+                      ~(d = {}) /\
+                      open_in (subtopology euclidean s) d /\
+                      dimension (subtopology euclidean s frontier_of d) <= n - &1
+                      ==> (exists u.
+                               a IN u /\
+                               (u SUBSET s DIFF t /\ u SUBSET w) /\
+                               open_in (subtopology euclidean (s DIFF t)) u /\
+                               subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient15]
+                      proof
+                        assume ~(d = {}) /\
+                        open_in (subtopology euclidean s) d /\
+                        dimension (subtopology euclidean s frontier_of d) <= n - &1 [hyp11];
+                        ~(d = {}) [part12] by MESON_TAC, hyp11;
+                        open_in (subtopology euclidean s) d [part13] by MESON_TAC, hyp11;
+                        dimension (subtopology euclidean s frontier_of d) <= n - &1 [part14] by MESON_TAC, hyp11;
+                        take d DIFF t;
+                        open_in (subtopology euclidean (s DIFF t)) (d DIFF t) /\
+                        subtopology euclidean (s DIFF t) frontier_of (d DIFF t) = {} [sufficient16]
+                        proof
+                          thus open_in (subtopology euclidean (s DIFF t)) (d DIFF t)
+                          proof
+                            forall t'.
+                                open t' /\ d = s INTER t'
+                                ==> open t' /\ d DIFF t = (s DIFF t) INTER t' [sufficient35] by SET_TAC [], part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part14;
+                            (exists t. open t /\ d = s INTER t)
+                            ==> (exists t'. open t' /\ d DIFF t = (s DIFF t) INTER t') [sufficient34] by MATCH_MP_TAC MONO_EXISTS, sufficient35;
+                            open_in (subtopology euclidean s) d
+                            ==> open_in (subtopology euclidean (s DIFF t)) (d DIFF t) [sufficient33] by REWRITE_TAC [OPEN_IN_OPEN], sufficient34;
+                          qed by MATCH_MP_TAC, sufficient33, part13;
+                          thus subtopology euclidean (s DIFF t) frontier_of (d DIFF t) = {}
+                          proof
+                            forall x.
+                                ~(((x IN s /\ ~(x IN t)) /\ x IN closure (d DIFF t)) /\
+                                  (x IN s /\ ~(x IN t)) /\
+                                  x IN closure (s DIFF (t UNION d))) [sufficient20]
+                            proof
+                              let x be real^N;
+                              now [sufficient21]
+                                assume x IN s [hyp12];
+                                assume ~(x IN t) [hyp13];
+                                assume x IN closure (d DIFF t) [hyp14];
+                                assume x IN closure (s DIFF (t UNION d)) [hyp15];
+                                thus false
+                                proof
+                                  exists x'. x' IN b /\ x IN subtopology euclidean s frontier_of x' [sufficient24]
+                                  proof
+                                    take d;
+                                    x IN closure d /\ x IN closure (s DIFF d) [sufficient26]
+                                    proof
+                                      thus x IN closure d
+                                      proof
+                                        d DIFF t SUBSET d [sufficient32] by SET_TAC [], part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp12, hyp13, hyp15;
+                                        closure (d DIFF t) SUBSET closure d [sufficient31] by MATCH_MP_TAC SUBSET_CLOSURE, sufficient32;
+                                        x IN closure (d DIFF t) ==> x IN closure d [sufficient30] by MATCH_MP_TAC (SET_RULE `s SUBSET t ==> x IN s ==> x IN t`), sufficient31;
+                                      qed by MATCH_MP_TAC, sufficient30, hyp14;
+                                      thus x IN closure (s DIFF d)
+                                      proof
+                                        s DIFF (t UNION d) SUBSET s DIFF d [sufficient29] by SET_TAC [], part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp12, hyp13, hyp14;
+                                        closure (s DIFF (t UNION d)) SUBSET closure (s DIFF d) [sufficient28] by MATCH_MP_TAC SUBSET_CLOSURE, sufficient29;
+                                        x IN closure (s DIFF (t UNION d)) ==> x IN closure (s DIFF d) [sufficient27] by MATCH_MP_TAC (SET_RULE `s SUBSET t ==> x IN s ==> x IN t`), sufficient28;
+                                      qed by MATCH_MP_TAC, sufficient27, hyp15;
+                                    end;
+                                    x IN closure (s INTER d) /\ x IN closure (s INTER (s DIFF d)) [sufficient25] by ASM_SIMP_TAC
+                                      [SET_RULE
+                                         `d SUBSET s ==> s INTER d = d /\ s INTER (s DIFF d) = s DIFF d`], part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp12, hyp13, hyp14, hyp15, sufficient26;
+                                  qed by ASM_REWRITE_TAC
+                                    [CLOSURE_OF_SUBTOPOLOGY;
+                                    EUCLIDEAN_CLOSURE_OF;
+                                    FRONTIER_OF_CLOSURES;
+                                    IN_INTER;
+                                    TOPSPACE_EUCLIDEAN_SUBTOPOLOGY], part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp12, hyp13, hyp14, hyp15, sufficient25;
+                                  ~(x IN UNIONS (IMAGE (\c. subtopology euclidean s frontier_of c) b))
+                                  ==> false [sufficient23] by REWRITE_TAC [UNIONS_IMAGE; IN_ELIM_THM], sufficient24;
+                                  ~(x IN t) ==> false [sufficient22] by EXPAND_TAC "t", part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp12, hyp13, hyp14, hyp15, sufficient23;
+                                qed by MP_TAC (ASSUME `~((x:real^N) IN t)`), part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp12, hyp13, hyp14, hyp15, sufficient22;
+                              end;
+                            qed by STRIP_TAC, part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, sufficient21;
+                            ((s DIFF t) INTER closure (d DIFF t)) INTER
+                            (s DIFF t) INTER
+                            closure (s DIFF (t UNION d)) =
+                            {} [sufficient19] by REWRITE_TAC [EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_DIFF], sufficient20;
+                            ((s DIFF t) INTER closure (d DIFF t)) INTER
+                            (s DIFF t) INTER
+                            closure ((s DIFF t) INTER (s DIFF t DIFF (d DIFF t))) =
+                            {} [sufficient18] by ASM_SIMP_TAC
+                              [SET_RULE
+                                 `d SUBSET s
+                                    ==> (s DIFF t) INTER (s DIFF t DIFF (d DIFF t)) =
+                                        s DIFF (t UNION d)`], part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, sufficient19;
+                            ((s DIFF t) INTER closure ((s DIFF t) INTER (d DIFF t))) INTER
+                            (s DIFF t) INTER
+                            closure ((s DIFF t) INTER (s DIFF t DIFF (d DIFF t))) =
+                            {} [sufficient17] by ASM_SIMP_TAC
+                              [SET_RULE
+                                 `d SUBSET s ==> (s DIFF t) INTER (d DIFF t) = d DIFF t`], part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, sufficient18;
+                          qed by REWRITE_TAC
+                            [FRONTIER_OF_CLOSURES;
+                            CLOSURE_OF_SUBTOPOLOGY;
+                            EUCLIDEAN_CLOSURE_OF;
+                            TOPSPACE_EUCLIDEAN_SUBTOPOLOGY], sufficient17;
+                        end;
+                      qed by REPLICATE_TAC 2 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]), part2, hyp2, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, sufficient16;
+                      ~(d = {}) /\
+                      open_in (subtopology euclidean s) d /\
+                      dimension (subtopology euclidean s frontier_of d) <= n - &1
+                      ==> (exists u.
+                               a IN u /\
+                               (u SUBSET s DIFF t /\ u SUBSET w) /\
+                               open_in (subtopology euclidean (s DIFF t)) u /\
+                               subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient14] by REPEAT (FIRST_X_ASSUM ((o) (K ALL_TAC) (check ((o) is_forall concl)))), part2, hyp2, hyp3, hyp4, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, sufficient15;
+                    qed by ANTE_RES_THEN MP_TAC (ASSUME `(d:real^N->bool) IN b`), part2, hyp2, hyp3, hyp4, fold, hyp6, hyp8, part5, part6, part7, part8, part9, part10, part11, sufficient14;
+                    (a IN s INTER w ==> (exists d. d IN b /\ d SUBSET s INTER w /\ a IN d))
+                    ==> (exists u.
+                             a IN u /\
+                             u SUBSET (s DIFF t) INTER w /\
+                             open_in (subtopology euclidean (s DIFF t)) u /\
+                             subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient12] by ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM; IN_INTER; SUBSET_INTER], part2, hyp2, hyp3, hyp4, fold, hyp6, hyp8, part5, part6, part7, sufficient13;
+                  qed by DISCH_THEN
+                    ((o) ((o) MP_TAC (SPEC `a:real^N`))
+                       (MATCH_MP
+                          (SET_RULE
+                             `(?c. c SUBSET b /\ x = UNIONS c)
+                          ==> !a. a IN x ==> ?d. d IN b /\ d SUBSET x /\ a IN d`))), part2, hyp2, hyp3, hyp4, fold, hyp6, hyp8, part5, part6, part7, sufficient12;
+                qed by SUBGOAL_THEN
+                  `?c. c SUBSET b /\ s INTER w:real^N->bool = UNIONS c` MP_TAC, part2, hyp2, hyp3, hyp4, fold, hyp6, hyp8, part5, part6, part7, first, second;
+                a IN s DIFF t /\ a IN w
+                ==> (exists u.
+                         a IN u /\
+                         u SUBSET (s DIFF t) INTER w /\
+                         open_in (subtopology euclidean (s DIFF t)) u /\
+                         subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient10] by REWRITE_TAC [IN_DIFF], sufficient11;
+              qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [IN_INTER])), part2, hyp2, hyp3, hyp4, fold, hyp6, hyp7, hyp8, sufficient10;
+            end;
+            (exists t'. open t' /\ v = (s DIFF t) INTER t')
+            ==> (exists u.
+                     a IN u /\
+                     u SUBSET v /\
+                     open_in (subtopology euclidean (s DIFF t)) u /\
+                     subtopology euclidean (s DIFF t) frontier_of u = {}) [sufficient8] by DISCH_THEN
+              (X_CHOOSE_THEN `w:real^N->bool`
+                 (CONJUNCTS_THEN2 ASSUME_TAC SUBST_ALL_TAC)), part2, hyp2, hyp3, hyp4, fold, part3, part4, sufficient9;
+          qed by FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [OPEN_IN_OPEN])), part2, hyp2, hyp3, hyp4, fold, part3, part4, sufficient8;
+          forall v a.
+              open_in (subtopology euclidean (s DIFF t)) v /\ a IN v
+              ==> (exists u.
+                       a IN u /\
+                       u SUBSET v /\
+                       open_in (subtopology euclidean (s DIFF t)) u /\
+                       dimension (subtopology euclidean (s DIFF t) frontier_of u) <=
+                       -- &1) [sufficient6] by REWRITE_TAC [DIMENSION_LE_MINUS1], sufficient7;
+          -- (&1 :int) <= &0 /\
+          (forall v a.
+               open_in (subtopology euclidean (s DIFF t)) v /\ a IN v
+               ==> (exists u.
+                        a IN u /\
+                        u SUBSET v /\
+                        open_in (subtopology euclidean (s DIFF t)) u /\
+                        dimension
+                        (subtopology euclidean (s DIFF t) frontier_of u) <=
+                        &0 - (&1 :int))) [sufficient5] by CONV_TAC INT_REDUCE_CONV, part2, hyp2, hyp3, hyp4, fold, sufficient6;
+        qed by GEN_REWRITE_TAC I [DIMENSION_LE_EQ_LOCAL], part2, hyp2, hyp3, hyp4, fold, sufficient5;
+      end;
+    qed by EXISTS_TAC `t:real^N->bool`, part2, hyp2, hyp3, hyp4, fold, sufficient4;
+  end;
+  (exists b.
+       COUNTABLE b /\
+       (forall c.
+            c IN b
+            ==> ~(c = {}) /\
+                open_in (subtopology euclidean s) c /\
+                dimension (subtopology euclidean s frontier_of c) <=
+                n - &1) /\
+       (forall t.
+            open_in (subtopology euclidean s) t
+            ==> (exists u. u SUBSET b /\ t = UNIONS u)))
+  ==> (exists t.
+           (COUNTABLE UNION_OF
+            (\c.
+                 closed_in (subtopology euclidean s) c /\
+                 dimension c <= n - &1))
+           t /\
+           dimension (s DIFF t) <= &0) [sufficient2] by DISCH_THEN
+    (X_CHOOSE_THEN `b:(real^N->bool)->bool` STRIP_ASSUME_TAC), part2, sufficient3;
+  -- &1 <= n /\
+  locally
+  (\u.
+       open_in (subtopology euclidean s) u /\
+       dimension (subtopology euclidean s frontier_of u) <= n - &1)
+  s
+  ==> (exists t.
+           (COUNTABLE UNION_OF
+            (\c.
+                 closed_in (subtopology euclidean s) c /\
+                 dimension c <= n - &1))
+           t /\
+           dimension (s DIFF t) <= &0) [sufficient] by DISCH_THEN ((o) ((o) MP_TAC (REWRITE_RULE [LOCALLY_OPEN_BASIS])) CONJUNCT2), part2, sufficient2;
+qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [DIMENSION_LE_EQ_LOCALLY])), part, part2, sufficient;
+|miz}))
+  and case0 = Miz3_inline.prove
    (`!u:real^N->bool c.
           COUNTABLE c /\
           (!s. s IN c
                ==> closed_in (subtopology euclidean u) s /\ dimension s <= &0)
           ==> dimension(UNIONS c) <= &0`,
-    MAP_EVERY X_GEN_TAC [`uu:real^N->bool`; `cc:(real^N->bool)->bool`] THEN
-    ASM_CASES_TAC `cc:(real^N->bool)->bool = {}` THEN
-    ASM_REWRITE_TAC[UNIONS_0; DIMENSION_EMPTY] THEN
-    CONV_TAC INT_REDUCE_CONV THEN
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-    MP_TAC(ISPEC `cc:(real^N->bool)->bool` COUNTABLE_AS_IMAGE) THEN
-    ASM_REWRITE_TAC[] THEN POP_ASSUM_LIST(K ALL_TAC) THEN
-    DISCH_THEN(X_CHOOSE_THEN `c:num->real^N->bool` SUBST1_TAC) THEN
-    REWRITE_TAC[FORALL_IN_IMAGE; IN_UNIV; FORALL_AND_THM] THEN STRIP_TAC THEN
-    REWRITE_TAC[GSYM SIMPLE_IMAGE] THEN
-    ABBREV_TAC `u:real^N->bool = UNIONS {c n | n IN (:num)}` THEN
-    SUBGOAL_THEN
-     `!n. closed_in (subtopology euclidean u) ((c:num->real^N->bool) n)`
-    ASSUME_TAC THENL
-     [GEN_TAC THEN MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS THEN
-      EXISTS_TAC `uu:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
-      FIRST_ASSUM(MP_TAC o GEN `n:num` o MATCH_MP CLOSED_IN_IMP_SUBSET o
-          SPEC `n:num`) THEN ASM SET_TAC[];
-      UNDISCH_THEN
-       `!n. closed_in (subtopology euclidean uu) ((c:num->real^N->bool) n)`
-       (K ALL_TAC)] THEN
-    GEN_REWRITE_TAC I [SMALL_INDUCTIVE_DIMENSION] THEN
-    CONV_TAC INT_REDUCE_CONV THEN
-    MAP_EVERY X_GEN_TAC [`l:real^N->bool`; `aa:real^N`] THEN
-    REWRITE_TAC[SET_RULE `~(a IN l) <=> DISJOINT {a} l`] THEN
-    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [GSYM CLOSED_IN_SING] THEN
-    REWRITE_TAC[GSYM SING_SUBSET] THEN
-    SPEC_TAC(`{aa:real^N}`,`k:real^N->bool`) THEN
-    REPEAT STRIP_TAC THEN REWRITE_TAC[DIMENSION_LE_MINUS1] THEN
-    ONCE_REWRITE_TAC[TAUT `p /\ q /\ r <=> q /\ p /\ r`] THEN
-    REWRITE_TAC[UNWIND_THM2; CLOSED_IN_EMPTY; DIFF_EMPTY] THEN
-    SUBGOAL_THEN
-     `?g h:num->real^N->bool.
-          (!n. open_in (subtopology euclidean u) (g n) /\
-               open_in (subtopology euclidean u) (h n) /\
-               DISJOINT (g n) (h n) /\
-               DISJOINT ((subtopology euclidean u) closure_of g n)
-                        ((subtopology euclidean u) closure_of h n) /\
-               k SUBSET g n /\ l SUBSET h n /\ c n SUBSET g n UNION h n) /\
-          (!n. (subtopology euclidean u) closure_of (g n) SUBSET g(SUC n) /\
-               (subtopology euclidean u) closure_of (h n) SUBSET h(SUC n))`
-    STRIP_ASSUME_TAC THENL
-     [ALL_TAC;
-      MAP_EVERY EXISTS_TAC
-       [`UNIONS {g n | n IN (:num)}:real^N->bool`;
-        `UNIONS {h n | n IN (:num)}:real^N->bool`] THEN
-      ASM_SIMP_TAC[OPEN_IN_UNIONS; FORALL_IN_GSPEC] THEN
-      ONCE_REWRITE_TAC[CONJ_ASSOC] THEN
-      CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN CONJ_TAC THENL
-       [REWRITE_TAC[SET_RULE
-         `DISJOINT (UNIONS a) (UNIONS b) <=>
-          !s. s IN a ==> !t. t IN b ==> DISJOINT s t`] THEN
-        REWRITE_TAC[FORALL_IN_GSPEC; IN_UNIV] THEN
-        MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN
-        DISJ_CASES_TAC(ARITH_RULE `i:num <= j \/ j <= i`) THENL
-         [MATCH_MP_TAC(SET_RULE
-           `!s'. DISJOINT s' t /\ s SUBSET s' ==> DISJOINT s t`) THEN
-          EXISTS_TAC `(g:num->real^N->bool) j` THEN ASM_REWRITE_TAC[] THEN
-          UNDISCH_TAC `i:num <= j` THEN
-          MAP_EVERY (fun t -> SPEC_TAC(t,t)) [`j:num`; `i:num`];
-          MATCH_MP_TAC(SET_RULE
-           `!t'. DISJOINT s t' /\ t SUBSET t' ==> DISJOINT s t`) THEN
-          EXISTS_TAC `(h:num->real^N->bool) i` THEN ASM_REWRITE_TAC[] THEN
-          UNDISCH_TAC `j:num <= i` THEN
-          MAP_EVERY (fun t -> SPEC_TAC(t,t)) [`i:num`; `j:num`]] THEN
-        MATCH_MP_TAC TRANSITIVE_STEPWISE_LE THEN
-        REWRITE_TAC[SUBSET_TRANS; SUBSET_REFL] THEN
-        ASM_MESON_TAC[CLOSURE_OF_SUBSET; SUBSET_TRANS; OPEN_IN_SUBSET];
-        REWRITE_TAC[GSYM SUBSET_ANTISYM_EQ; UNION_SUBSET; UNIONS_SUBSET] THEN
-        REWRITE_TAC[FORALL_IN_GSPEC; IN_UNIV] THEN CONJ_TAC THENL
-         [ASM_MESON_TAC[OPEN_IN_IMP_SUBSET]; ASM SET_TAC[]]]] THEN
-    MATCH_MP_TAC(MESON[] `(?f. R (FST o f) (SND o f)) ==> ?g h. R g h`) THEN
-    REWRITE_TAC[o_THM] THEN MATCH_MP_TAC DEPENDENT_CHOICE THEN
-    REWRITE_TAC[NOT_SUC; EXISTS_PAIR_THM; FORALL_PAIR_THM] THEN CONJ_TAC THENL
-     [MP_TAC(ISPECL [`c 0:real^N->bool`;
-                     `c 0 INTER k:real^N->bool`; `c 0 INTER l:real^N->bool`]
-          DIMENSION_ZERO_SEPARATION_THEOREM) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-       [ONCE_REWRITE_TAC[CONJ_ASSOC] THEN
-        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-        CONJ_TAC THEN MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS THEN
-        EXISTS_TAC `u:real^N->bool` THEN ASM_SIMP_TAC[CLOSED_IN_INTER] THEN
-        ASM_MESON_TAC[CLOSED_IN_IMP_SUBSET; INTER_SUBSET];
-        REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-      MAP_EVERY X_GEN_TAC [`a:real^N->bool`; `b:real^N->bool`] THEN
-      STRIP_TAC THEN
-      MP_TAC(ISPECL [`k UNION a:real^N->bool`; `l UNION b:real^N->bool`;
-                  `u:real^N->bool`] SEPARATION_NORMAL_LOCAL_CLOSURES) THEN
-      ANTS_TAC THENL
-       [ONCE_REWRITE_TAC[CONJ_ASSOC] THEN
-        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN CONJ_TAC THEN
-        MATCH_MP_TAC CLOSED_IN_UNION THEN ASM_REWRITE_TAC[] THEN
-        MATCH_MP_TAC CLOSED_IN_TRANS THEN EXISTS_TAC `c 0:real^N->bool` THEN
-        ASM_REWRITE_TAC[];
-        REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN ASM SET_TAC[]];
-      MAP_EVERY X_GEN_TAC [`n:num`; `g:real^N->bool`; `h:real^N->bool`] THEN
-      STRIP_TAC THEN
-      MP_TAC(ISPECL [`c (SUC n):real^N->bool`;
-       `c(SUC n) INTER (subtopology euclidean u closure_of g):real^N->bool`;
-       `c(SUC n) INTER (subtopology euclidean u closure_of h):real^N->bool`]
-          DIMENSION_ZERO_SEPARATION_THEOREM) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-       [ONCE_REWRITE_TAC[CONJ_ASSOC] THEN
-        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-        CONJ_TAC THEN MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS THEN
-        EXISTS_TAC `u:real^N->bool` THEN
-        ASM_SIMP_TAC[CLOSED_IN_INTER; CLOSED_IN_CLOSURE_OF] THEN
-        ASM_MESON_TAC[CLOSED_IN_IMP_SUBSET; INTER_SUBSET];
-        REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-      MAP_EVERY X_GEN_TAC [`a:real^N->bool`; `b:real^N->bool`] THEN
-      STRIP_TAC THEN
-      MP_TAC(ISPECL
-       [`(subtopology euclidean u closure_of g) UNION a:real^N->bool`;
-        `(subtopology euclidean u closure_of h) UNION b:real^N->bool`;
-        `u:real^N->bool`] SEPARATION_NORMAL_LOCAL_CLOSURES) THEN
-      ANTS_TAC THENL
-       [ONCE_REWRITE_TAC[CONJ_ASSOC] THEN
-        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN CONJ_TAC THEN
-        MATCH_MP_TAC CLOSED_IN_UNION THEN
-        REWRITE_TAC[CLOSED_IN_CLOSURE_OF] THEN
-        MATCH_MP_TAC CLOSED_IN_TRANS THEN
-        EXISTS_TAC `c(SUC n):real^N->bool` THEN ASM_REWRITE_TAC[];
-        REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN STRIP_TAC THEN
-        ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-        ONCE_REWRITE_TAC[CONJ_ASSOC] THEN
-        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN CONJ_TAC THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          SUBSET_TRANS)) THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ_ALT]
-          SUBSET_TRANS)) THEN
-        MATCH_MP_TAC(SET_RULE `s SUBSET t ==> s SUBSET t UNION u`) THEN
-        MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_MESON_TAC[OPEN_IN_SUBSET]]]) in
-  let DIMENSION_LE_CLOSED_IN_UNIONS = prove
+    ("@binding:Multivariate/paths.ml:22976:14:__miz3_local_1136574:0", {miz|!u (c :(real^N->bool)->bool).
+    COUNTABLE (c :(real^N->bool)->bool) /\
+    (!s.
+         s IN (c :(real^N->bool)->bool)
+         ==> closed_in (subtopology euclidean u) s /\
+             int_le (dimension s) (int_of_num 0))
+    ==> int_le (dimension (UNIONS (c :(real^N->bool)->bool)))
+        (int_of_num 0) [1]
+proof
+  !uu (cc :(real^N->bool)->bool).
+      COUNTABLE (cc :(real^N->bool)->bool) /\
+      (!s.
+           s IN (cc :(real^N->bool)->bool)
+           ==> closed_in (subtopology euclidean uu) s /\
+               int_le (dimension s) (int_of_num 0))
+      ==> int_le (dimension (UNIONS (cc :(real^N->bool)->bool)))
+          (int_of_num 0) [2]
+  proof
+    let uu be real^N->bool;
+    let cc be (real^N->bool)->bool;
+    cc = {}
+    ==> COUNTABLE cc /\
+    (!s.
+    s IN cc
+    ==> closed_in (subtopology euclidean uu) s /\
+       int_le (dimension s) (int_of_num 0))
+    ==> int_le (dimension (UNIONS cc)) (int_of_num 0) [3]
+    proof
+      assume cc = {} [4];
+      (COUNTABLE :((real^N->bool)->bool)->bool) {} /\
+      (!s.
+           s IN {}
+           ==> closed_in (subtopology euclidean uu) s /\
+               int_le (dimension s) (int_of_num 0))
+      ==> int_le (int_neg (int_of_num 1)) (int_of_num 0) [5]
+        by MIZ3_HOL_CONTEXT [""] (CONV_TAC INT_REDUCE_CONV),4;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [UNIONS_0; DIMENSION_EMPTY]),4,5;
+    ~(cc = {})
+    ==> COUNTABLE cc /\
+    (!s.
+    s IN cc
+    ==> closed_in (subtopology euclidean uu) s /\
+       int_le (dimension s) (int_of_num 0))
+    ==> int_le (dimension (UNIONS cc)) (int_of_num 0) [6]
+    proof
+      assume ~(cc = {}) [7];
+      COUNTABLE cc
+      ==> (!s.
+               s IN cc
+               ==> closed_in (subtopology euclidean uu) s /\
+                   int_le (dimension s) (int_of_num 0))
+      ==> int_le (dimension (UNIONS cc)) (int_of_num 0) [8]
+      proof
+        assume COUNTABLE cc [9];
+        !c.
+            (!s.
+                 s IN IMAGE c (:num)
+                 ==> closed_in (subtopology euclidean uu) s /\
+                     int_le (dimension s) (int_of_num 0))
+            ==> int_le (dimension (UNIONS (IMAGE c (:num))))
+                (int_of_num 0) [10]
+        proof
+          let c be num->real^N->bool;
+          (!x. int_le (dimension (c x)) (int_of_num 0))
+          ==> (!x. closed_in (subtopology euclidean uu) (c x))
+          ==> int_le (dimension (UNIONS (IMAGE c (:num))))
+              (int_of_num 0) [11]
+          proof
+            assume !x. int_le (dimension (c x)) (int_of_num 0) [12];
+            assume !x. closed_in (subtopology euclidean uu) (c x) [13];
+            !u.
+                UNIONS {c n | n IN (:num)} = u
+                ==> int_le (dimension u) (int_of_num 0) [14]
+            proof
+              let u be real^N->bool;
+              assume UNIONS {c n | n IN (:num)} = u [15];
+              !n. closed_in (subtopology euclidean u) (c n) [16]
+              proof
+                let n be num;
+                (!n. c n SUBSET uu) ==> c n SUBSET u /\ u SUBSET uu [17]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),13,12,15;
+                c n SUBSET u /\ u SUBSET uu [18]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
+  ((o)
+     ((o) ((o) MP_TAC (GEN (parse_term "n:num")))
+        (MATCH_MP CLOSED_IN_IMP_SUBSET)) (SPEC (parse_term "n:num")))),13,12,15,17;
+                closed_in (subtopology euclidean uu) (c n) /\
+                c n SUBSET u /\
+                u SUBSET uu [19]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),13,12,15,18;
+                ?u'.
+                    closed_in (subtopology euclidean u') (c n) /\
+                    c n SUBSET u /\
+                    u SUBSET u' [20]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "uu:real^N->bool")),13,12,15,19;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS),13,12,15,20;
+              (!n. closed_in (subtopology euclidean u) (c n))
+              ==> int_le (dimension u) (int_of_num 0) [21]
+              proof
+                assume !n. closed_in (subtopology euclidean u) (c n) [22];
+                !aa l.
+                    aa IN u /\
+                    closed_in (subtopology euclidean u) l /\
+                    ~(aa IN l)
+                    ==> (?b.
+                             closed_in (subtopology euclidean u) b /\
+                             int_le (dimension b)
+                             (int_neg (int_of_num 1)) /\
+                             (?u' v.
+                                  open_in (subtopology euclidean u) u' /\
+                                  open_in (subtopology euclidean u) v /\
+                                  DISJOINT u' v /\
+                                  u' UNION v = u DIFF b /\
+                                  aa IN u' /\
+                                  l SUBSET v)) [23]
+                proof
+                  let aa be real^N;
+                  let l be real^N->bool;
+                  !k.
+                      DISJOINT k l
+                      ==> closed_in (subtopology euclidean u) l
+                      ==> closed_in (subtopology euclidean u) k
+                      ==> (?b.
+                               closed_in (subtopology euclidean u) b /\
+                               int_le (dimension b)
+                               (int_neg (int_of_num 1)) /\
+                               (?u' v.
+                                    open_in (subtopology euclidean u)
+                                    u' /\
+                                    open_in (subtopology euclidean u) v /\
+                                    DISJOINT u' v /\
+                                    u' UNION v = u DIFF b /\
+                                    k SUBSET u' /\
+                                    l SUBSET v)) [24]
+                  proof
+                    let k be real^N->bool;
+                    assume DISJOINT k l [25];
+                    assume closed_in (subtopology euclidean u) l [26];
+                    assume closed_in (subtopology euclidean u) k [27];
+                    c 0 INTER k SUBSET c 0 /\ c 0 SUBSET u [28]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET; INTER_SUBSET]),12,15,22,27,26,25;
+                    closed_in (subtopology euclidean u) (c 0 INTER k) /\
+                    c 0 INTER k SUBSET c 0 /\
+                    c 0 SUBSET u [29]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_IN_INTER]),12,15,22,27,26,25,28;
+                    ?u.
+                        closed_in (subtopology euclidean u)
+                        (c 0 INTER k) /\
+                        c 0 INTER k SUBSET c 0 /\
+                        c 0 SUBSET u [30]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^N->bool")),12,15,22,27,26,25,29;
+                    closed_in (subtopology euclidean (c 0))
+                    (c 0 INTER k) [31]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS),12,15,22,27,26,25,30;
+                    c 0 INTER l SUBSET c 0 /\ c 0 SUBSET u [32]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET; INTER_SUBSET]),12,15,22,27,26,25;
+                    closed_in (subtopology euclidean u) (c 0 INTER l) /\
+                    c 0 INTER l SUBSET c 0 /\
+                    c 0 SUBSET u [33]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_IN_INTER]),12,15,22,27,26,25,32;
+                    ?u.
+                        closed_in (subtopology euclidean u)
+                        (c 0 INTER l) /\
+                        c 0 INTER l SUBSET c 0 /\
+                        c 0 SUBSET u [34]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^N->bool")),12,15,22,27,26,25,33;
+                    closed_in (subtopology euclidean (c 0))
+                    (c 0 INTER l) [35]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS),12,15,22,27,26,25,34;
+                    closed_in (subtopology euclidean (c 0))
+                    (c 0 INTER k) /\
+                    closed_in (subtopology euclidean (c 0))
+                    (c 0 INTER l) [36]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,31,35;
+                    DISJOINT (c 0 INTER k) (c 0 INTER l) [37]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25;
+                    (closed_in (subtopology euclidean (c 0))
+                     (c 0 INTER k) /\
+                     closed_in (subtopology euclidean (c 0))
+                     (c 0 INTER l)) /\
+                    DISJOINT (c 0 INTER k) (c 0 INTER l) [38]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,36,37;
+                    closed_in (subtopology euclidean (c 0))
+                    (c 0 INTER k) /\
+                    closed_in (subtopology euclidean (c 0))
+                    (c 0 INTER l) /\
+                    DISJOINT (c 0 INTER k) (c 0 INTER l) [39]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_ASSOC]),12,15,22,27,26,25,38;
+                    !a b.
+                        closed_in (subtopology euclidean (c 0)) a /\
+                        open_in (subtopology euclidean (c 0)) a /\
+                        closed_in (subtopology euclidean (c 0)) b /\
+                        open_in (subtopology euclidean (c 0)) b /\
+                        c 0 INTER k SUBSET a /\
+                        c 0 INTER l SUBSET b /\
+                        DISJOINT a b /\
+                        a UNION b = c 0
+                        ==> (?p1 p2.
+                                 open_in (subtopology euclidean u) p1 /\
+                                 open_in (subtopology euclidean u) p2 /\
+                                 DISJOINT p1 p2 /\
+                                 DISJOINT
+                                 (subtopology euclidean u closure_of
+                                  p1)
+                                 (subtopology euclidean u closure_of
+                                  p2) /\
+                                 k SUBSET p1 /\
+                                 l SUBSET p2 /\
+                                 c 0 SUBSET p1 UNION p2) [40]
+                    proof
+                      let a b be real^N->bool;
+                      a UNION b = c 0
+                      ==> DISJOINT a b
+                      ==> c 0 INTER l SUBSET b
+                      ==> c 0 INTER k SUBSET a
+                      ==> open_in (subtopology euclidean (c 0)) b
+                      ==> closed_in (subtopology euclidean (c 0)) b
+                      ==> open_in (subtopology euclidean (c 0)) a
+                      ==> closed_in (subtopology euclidean (c 0)) a
+                      ==> (?p1 p2.
+                               open_in (subtopology euclidean u) p1 /\
+                               open_in (subtopology euclidean u) p2 /\
+                               DISJOINT p1 p2 /\
+                               DISJOINT
+                               (subtopology euclidean u closure_of p1)
+                               (subtopology euclidean u closure_of p2) /\
+                               k SUBSET p1 /\
+                               l SUBSET p2 /\
+                               c 0 SUBSET p1 UNION p2) [41]
+                      proof
+                        assume a UNION b = c 0 [42];
+                        assume DISJOINT a b [43];
+                        assume c 0 INTER l SUBSET b [44];
+                        assume c 0 INTER k SUBSET a [45];
+                        assume open_in (subtopology euclidean (c 0)) b [46];
+                        assume closed_in (subtopology euclidean (c 0))
+                               b [47];
+                        assume open_in (subtopology euclidean (c 0)) a [48];
+                        assume closed_in (subtopology euclidean (c 0))
+                               a [49];
+                        closed_in (subtopology euclidean (c 0)) a /\
+                        closed_in (subtopology euclidean u) (c 0) [50]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),12,15,22,27,26,25,49,48,47,46,45,44,43,42;
+                        ?t.
+                            closed_in (subtopology euclidean t) a /\
+                            closed_in (subtopology euclidean u) t [51]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "c 0:real^N->bool")),12,15,22,27,26,25,49,48,47,46,45,44,43,42,50;
+                        closed_in (subtopology euclidean u) a [52]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_TRANS),12,15,22,27,26,25,49,48,47,46,45,44,43,42,51;
+                        closed_in (subtopology euclidean u) k /\
+                        closed_in (subtopology euclidean u) a [53]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,15,22,27,26,25,49,48,47,46,45,44,43,42,52;
+                        closed_in (subtopology euclidean u) (k UNION a) [54]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_UNION),12,15,22,27,26,25,49,48,47,46,45,44,43,42,53;
+                        closed_in (subtopology euclidean (c 0)) b /\
+                        closed_in (subtopology euclidean u) (c 0) [55]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),12,15,22,27,26,25,49,48,47,46,45,44,43,42;
+                        ?t.
+                            closed_in (subtopology euclidean t) b /\
+                            closed_in (subtopology euclidean u) t [56]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "c 0:real^N->bool")),12,15,22,27,26,25,49,48,47,46,45,44,43,42,55;
+                        closed_in (subtopology euclidean u) b [57]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_TRANS),12,15,22,27,26,25,49,48,47,46,45,44,43,42,56;
+                        closed_in (subtopology euclidean u) l /\
+                        closed_in (subtopology euclidean u) b [58]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,15,22,27,26,25,49,48,47,46,45,44,43,42,57;
+                        closed_in (subtopology euclidean u) (l UNION b) [59]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_UNION),12,15,22,27,26,25,49,48,47,46,45,44,43,42,58;
+                        closed_in (subtopology euclidean u) (k UNION a) /\
+                        closed_in (subtopology euclidean u) (l UNION b) [60]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,49,48,47,46,45,44,43,42,54,59;
+                        DISJOINT (k UNION a) (l UNION b) [61]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,49,48,47,46,45,44,43,42;
+                        (closed_in (subtopology euclidean u)
+                         (k UNION a) /\
+                         closed_in (subtopology euclidean u)
+                         (l UNION b)) /\
+                        DISJOINT (k UNION a) (l UNION b) [62]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,49,48,47,46,45,44,43,42,60,61;
+                        closed_in (subtopology euclidean u) (k UNION a) /\
+                        closed_in (subtopology euclidean u) (l UNION b) /\
+                        DISJOINT (k UNION a) (l UNION b) [63]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_ASSOC]),12,15,22,27,26,25,49,48,47,46,45,44,43,42,62;
+                        !s' t'.
+                            open_in (subtopology euclidean u) s' /\
+                            open_in (subtopology euclidean u) t' /\
+                            k UNION a SUBSET s' /\
+                            l UNION b SUBSET t' /\
+                            DISJOINT s' t' /\
+                            DISJOINT
+                            (subtopology euclidean u closure_of s')
+                            (subtopology euclidean u closure_of t')
+                            ==> open_in (subtopology euclidean u) s' /\
+                                open_in (subtopology euclidean u) t' /\
+                                DISJOINT s' t' /\
+                                DISJOINT
+                                (subtopology euclidean u closure_of s')
+                                (subtopology euclidean u closure_of t') /\
+                                k SUBSET s' /\
+                                l SUBSET t' /\
+                                c 0 SUBSET s' UNION t' [64]
+                        proof
+                          let s' t' be real^N->bool;
+                        qed
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,49,48,47,46,45,44,43,42;
+                        (?s' t'.
+                             open_in (subtopology euclidean u) s' /\
+                             open_in (subtopology euclidean u) t' /\
+                             k UNION a SUBSET s' /\
+                             l UNION b SUBSET t' /\
+                             DISJOINT s' t' /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of s')
+                             (subtopology euclidean u closure_of t'))
+                        ==> (?p1 p2.
+                                 open_in (subtopology euclidean u) p1 /\
+                                 open_in (subtopology euclidean u) p2 /\
+                                 DISJOINT p1 p2 /\
+                                 DISJOINT
+                                 (subtopology euclidean u closure_of
+                                  p1)
+                                 (subtopology euclidean u closure_of
+                                  p2) /\
+                                 k SUBSET p1 /\
+                                 l SUBSET p2 /\
+                                 c 0 SUBSET p1 UNION p2) [65]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (then_ (MATCH_MP_TAC MONO_EXISTS) GEN_TAC)),12,15,22,27,26,25,49,48,47,46,45,44,43,42,64;
+                        (closed_in (subtopology euclidean u)
+                         (k UNION a) /\
+                         closed_in (subtopology euclidean u)
+                         (l UNION b) /\
+                         DISJOINT (k UNION a) (l UNION b)
+                         ==> (?s' t'.
+                                  open_in (subtopology euclidean u) s' /\
+                                  open_in (subtopology euclidean u) t' /\
+                                  k UNION a SUBSET s' /\
+                                  l UNION b SUBSET t' /\
+                                  DISJOINT s' t' /\
+                                  DISJOINT
+                                  (subtopology euclidean u closure_of
+                                   s')
+                                  (subtopology euclidean u closure_of
+                                   t')))
+                        ==> (?p1 p2.
+                                 open_in (subtopology euclidean u) p1 /\
+                                 open_in (subtopology euclidean u) p2 /\
+                                 DISJOINT p1 p2 /\
+                                 DISJOINT
+                                 (subtopology euclidean u closure_of
+                                  p1)
+                                 (subtopology euclidean u closure_of
+                                  p2) /\
+                                 k SUBSET p1 /\
+                                 l SUBSET p2 /\
+                                 c 0 SUBSET p1 UNION p2) [66]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),12,15,22,27,26,25,49,48,47,46,45,44,43,42,63,65;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "k UNION a:real^N->bool";
+     parse_term "l UNION b:real^N->bool";
+     parse_term "u:real^N->bool"] SEPARATION_NORMAL_LOCAL_CLOSURES)),12,15,22,27,26,25,49,48,47,46,45,44,43,42,66;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),12,15,22,27,26,25,41;
+                    !s' t'.
+                        closed_in (subtopology euclidean (c 0)) s' /\
+                        open_in (subtopology euclidean (c 0)) s' /\
+                        closed_in (subtopology euclidean (c 0)) t' /\
+                        open_in (subtopology euclidean (c 0)) t' /\
+                        c 0 INTER k SUBSET s' /\
+                        c 0 INTER l SUBSET t' /\
+                        DISJOINT s' t' /\
+                        s' UNION t' = c 0
+                        ==> (?p1 p2.
+                                 open_in (subtopology euclidean u) p1 /\
+                                 open_in (subtopology euclidean u) p2 /\
+                                 DISJOINT p1 p2 /\
+                                 DISJOINT
+                                 (subtopology euclidean u closure_of
+                                  p1)
+                                 (subtopology euclidean u closure_of
+                                  p2) /\
+                                 k SUBSET p1 /\
+                                 l SUBSET p2 /\
+                                 c 0 SUBSET p1 UNION p2) [67]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "a:real^N->bool"; parse_term "b:real^N->bool"]),12,15,22,27,26,25,40;
+                    (?s' t'.
+                         closed_in (subtopology euclidean (c 0)) s' /\
+                         open_in (subtopology euclidean (c 0)) s' /\
+                         closed_in (subtopology euclidean (c 0)) t' /\
+                         open_in (subtopology euclidean (c 0)) t' /\
+                         c 0 INTER k SUBSET s' /\
+                         c 0 INTER l SUBSET t' /\
+                         DISJOINT s' t' /\
+                         s' UNION t' = c 0)
+                    ==> (?p1 p2.
+                             open_in (subtopology euclidean u) p1 /\
+                             open_in (subtopology euclidean u) p2 /\
+                             DISJOINT p1 p2 /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of p1)
+                             (subtopology euclidean u closure_of p2) /\
+                             k SUBSET p1 /\
+                             l SUBSET p2 /\
+                             c 0 SUBSET p1 UNION p2) [68]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),12,15,22,27,26,25,67;
+                    (closed_in (subtopology euclidean (c 0))
+                     (c 0 INTER k) /\
+                     closed_in (subtopology euclidean (c 0))
+                     (c 0 INTER l) /\
+                     DISJOINT (c 0 INTER k) (c 0 INTER l)
+                     ==> (?s' t'.
+                              closed_in (subtopology euclidean (c 0))
+                              s' /\
+                              open_in (subtopology euclidean (c 0)) s' /\
+                              closed_in (subtopology euclidean (c 0))
+                              t' /\
+                              open_in (subtopology euclidean (c 0)) t' /\
+                              c 0 INTER k SUBSET s' /\
+                              c 0 INTER l SUBSET t' /\
+                              DISJOINT s' t' /\
+                              s' UNION t' = c 0))
+                    ==> (?p1 p2.
+                             open_in (subtopology euclidean u) p1 /\
+                             open_in (subtopology euclidean u) p2 /\
+                             DISJOINT p1 p2 /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of p1)
+                             (subtopology euclidean u closure_of p2) /\
+                             k SUBSET p1 /\
+                             l SUBSET p2 /\
+                             c 0 SUBSET p1 UNION p2) [69]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),12,15,22,27,26,25,39,68;
+                    (int_le (dimension (c 0)) (int_of_num 0) /\
+                     closed_in (subtopology euclidean (c 0))
+                     (c 0 INTER k) /\
+                     closed_in (subtopology euclidean (c 0))
+                     (c 0 INTER l) /\
+                     DISJOINT (c 0 INTER k) (c 0 INTER l)
+                     ==> (?s' t'.
+                              closed_in (subtopology euclidean (c 0))
+                              s' /\
+                              open_in (subtopology euclidean (c 0)) s' /\
+                              closed_in (subtopology euclidean (c 0))
+                              t' /\
+                              open_in (subtopology euclidean (c 0)) t' /\
+                              c 0 INTER k SUBSET s' /\
+                              c 0 INTER l SUBSET t' /\
+                              DISJOINT s' t' /\
+                              s' UNION t' = c 0))
+                    ==> (?p1 p2.
+                             open_in (subtopology euclidean u) p1 /\
+                             open_in (subtopology euclidean u) p2 /\
+                             DISJOINT p1 p2 /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of p1)
+                             (subtopology euclidean u closure_of p2) /\
+                             k SUBSET p1 /\
+                             l SUBSET p2 /\
+                             c 0 SUBSET p1 UNION p2) [70]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,15,22,27,26,25,69;
+                    ?p1 p2.
+                        open_in (subtopology euclidean u) p1 /\
+                        open_in (subtopology euclidean u) p2 /\
+                        DISJOINT p1 p2 /\
+                        DISJOINT
+                        (subtopology euclidean u closure_of p1)
+                        (subtopology euclidean u closure_of p2) /\
+                        k SUBSET p1 /\
+                        l SUBSET p2 /\
+                        c 0 SUBSET p1 UNION p2 [71]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "c 0:real^N->bool";
+     parse_term "c 0 INTER k:real^N->bool";
+     parse_term "c 0 INTER l:real^N->bool"] DIMENSION_ZERO_SEPARATION_THEOREM)),12,15,22,27,26,25,70;
+                    !n g h.
+                        open_in (subtopology euclidean u) g /\
+                        open_in (subtopology euclidean u) h /\
+                        DISJOINT g h /\
+                        DISJOINT (subtopology euclidean u closure_of g)
+                        (subtopology euclidean u closure_of h) /\
+                        k SUBSET g /\
+                        l SUBSET h /\
+                        c n SUBSET g UNION h
+                        ==> (?p1' p2'.
+                                 (open_in (subtopology euclidean u) p1' /\
+                                  open_in (subtopology euclidean u) p2' /\
+                                  DISJOINT p1' p2' /\
+                                  DISJOINT
+                                  (subtopology euclidean u closure_of
+                                   p1')
+                                  (subtopology euclidean u closure_of
+                                   p2') /\
+                                  k SUBSET p1' /\
+                                  l SUBSET p2' /\
+                                  c (SUC n) SUBSET p1' UNION p2') /\
+                                 subtopology euclidean u closure_of g SUBSET
+                                 p1' /\
+                                 subtopology euclidean u closure_of h SUBSET
+                                 p2') [72]
+                    proof
+                      let n be num;
+                      let g h be real^N->bool;
+                      c n SUBSET g UNION h
+                      ==> l SUBSET h
+                      ==> k SUBSET g
+                      ==> DISJOINT
+                          (subtopology euclidean u closure_of g)
+                          (subtopology euclidean u closure_of h)
+                      ==> DISJOINT g h
+                      ==> open_in (subtopology euclidean u) h
+                      ==> open_in (subtopology euclidean u) g
+                      ==> (?p1' p2'.
+                               (open_in (subtopology euclidean u) p1' /\
+                                open_in (subtopology euclidean u) p2' /\
+                                DISJOINT p1' p2' /\
+                                DISJOINT
+                                (subtopology euclidean u closure_of
+                                 p1')
+                                (subtopology euclidean u closure_of
+                                 p2') /\
+                                k SUBSET p1' /\
+                                l SUBSET p2' /\
+                                c (SUC n) SUBSET p1' UNION p2') /\
+                               subtopology euclidean u closure_of g SUBSET
+                               p1' /\
+                               subtopology euclidean u closure_of h SUBSET
+                               p2') [73]
+                      proof
+                        assume c n SUBSET g UNION h [74];
+                        assume l SUBSET h [75];
+                        assume k SUBSET g [76];
+                        assume DISJOINT
+                               (subtopology euclidean u closure_of g)
+                               (subtopology euclidean u closure_of h) [77];
+                        assume DISJOINT g h [78];
+                        assume open_in (subtopology euclidean u) h [79];
+                        assume open_in (subtopology euclidean u) g [80];
+                        c (SUC n) INTER
+                        subtopology euclidean u closure_of g SUBSET
+                        c (SUC n) /\
+                        c (SUC n) SUBSET u [81]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET; INTER_SUBSET]),12,15,22,27,26,25,80,79,78,77,76,75,74;
+                        closed_in (subtopology euclidean u)
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of g) /\
+                        c (SUC n) INTER
+                        subtopology euclidean u closure_of g SUBSET
+                        c (SUC n) /\
+                        c (SUC n) SUBSET u [82]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_IN_INTER; CLOSED_IN_CLOSURE_OF]),12,15,22,27,26,25,80,79,78,77,76,75,74,81;
+                        ?u'.
+                            closed_in (subtopology euclidean u')
+                            (c (SUC n) INTER
+                             subtopology euclidean u closure_of g) /\
+                            c (SUC n) INTER
+                            subtopology euclidean u closure_of g SUBSET
+                            c (SUC n) /\
+                            c (SUC n) SUBSET u' [83]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^N->bool")),12,15,22,27,26,25,80,79,78,77,76,75,74,82;
+                        closed_in (subtopology euclidean (c (SUC n)))
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of g) [84]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS),12,15,22,27,26,25,80,79,78,77,76,75,74,83;
+                        c (SUC n) INTER
+                        subtopology euclidean u closure_of h SUBSET
+                        c (SUC n) /\
+                        c (SUC n) SUBSET u [85]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET; INTER_SUBSET]),12,15,22,27,26,25,80,79,78,77,76,75,74;
+                        closed_in (subtopology euclidean u)
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of h) /\
+                        c (SUC n) INTER
+                        subtopology euclidean u closure_of h SUBSET
+                        c (SUC n) /\
+                        c (SUC n) SUBSET u [86]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_IN_INTER; CLOSED_IN_CLOSURE_OF]),12,15,22,27,26,25,80,79,78,77,76,75,74,85;
+                        ?u'.
+                            closed_in (subtopology euclidean u')
+                            (c (SUC n) INTER
+                             subtopology euclidean u closure_of h) /\
+                            c (SUC n) INTER
+                            subtopology euclidean u closure_of h SUBSET
+                            c (SUC n) /\
+                            c (SUC n) SUBSET u' [87]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^N->bool")),12,15,22,27,26,25,80,79,78,77,76,75,74,86;
+                        closed_in (subtopology euclidean (c (SUC n)))
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of h) [88]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS),12,15,22,27,26,25,80,79,78,77,76,75,74,87;
+                        closed_in (subtopology euclidean (c (SUC n)))
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of g) /\
+                        closed_in (subtopology euclidean (c (SUC n)))
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of h) [89]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,84,88;
+                        DISJOINT
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of g)
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of h) [90]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74;
+                        (closed_in (subtopology euclidean (c (SUC n)))
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of g) /\
+                         closed_in (subtopology euclidean (c (SUC n)))
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of h)) /\
+                        DISJOINT
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of g)
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of h) [91]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,89,90;
+                        closed_in (subtopology euclidean (c (SUC n)))
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of g) /\
+                        closed_in (subtopology euclidean (c (SUC n)))
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of h) /\
+                        DISJOINT
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of g)
+                        (c (SUC n) INTER
+                         subtopology euclidean u closure_of h) [92]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_ASSOC]),12,15,22,27,26,25,80,79,78,77,76,75,74,91;
+                        !a b.
+                            closed_in
+                            (subtopology euclidean (c (SUC n)))
+                            a /\
+                            open_in (subtopology euclidean (c (SUC n)))
+                            a /\
+                            closed_in
+                            (subtopology euclidean (c (SUC n)))
+                            b /\
+                            open_in (subtopology euclidean (c (SUC n)))
+                            b /\
+                            c (SUC n) INTER
+                            subtopology euclidean u closure_of g SUBSET
+                            a /\
+                            c (SUC n) INTER
+                            subtopology euclidean u closure_of h SUBSET
+                            b /\
+                            DISJOINT a b /\
+                            a UNION b = c (SUC n)
+                            ==> (?p1' p2'.
+                                     (open_in (subtopology euclidean u)
+                                      p1' /\
+                                      open_in (subtopology euclidean u)
+                                      p2' /\
+                                      DISJOINT p1' p2' /\
+                                      DISJOINT
+                                      (subtopology euclidean u closure_of
+                                       p1')
+                                      (subtopology euclidean u closure_of
+                                       p2') /\
+                                      k SUBSET p1' /\
+                                      l SUBSET p2' /\
+                                      c (SUC n) SUBSET p1' UNION p2') /\
+                                     subtopology euclidean u closure_of
+                                     g SUBSET
+                                     p1' /\
+                                     subtopology euclidean u closure_of
+                                     h SUBSET
+                                     p2') [93]
+                        proof
+                          let a b be real^N->bool;
+                          a UNION b = c (SUC n)
+                          ==> DISJOINT a b
+                          ==> c (SUC n) INTER
+                              subtopology euclidean u closure_of h SUBSET
+                              b
+                          ==> c (SUC n) INTER
+                              subtopology euclidean u closure_of g SUBSET
+                              a
+                          ==> open_in
+                              (subtopology euclidean (c (SUC n)))
+                              b
+                          ==> closed_in
+                              (subtopology euclidean (c (SUC n)))
+                              b
+                          ==> open_in
+                              (subtopology euclidean (c (SUC n)))
+                              a
+                          ==> closed_in
+                              (subtopology euclidean (c (SUC n)))
+                              a
+                          ==> (?p1' p2'.
+                                   (open_in (subtopology euclidean u)
+                                    p1' /\
+                                    open_in (subtopology euclidean u)
+                                    p2' /\
+                                    DISJOINT p1' p2' /\
+                                    DISJOINT
+                                    (subtopology euclidean u closure_of
+                                     p1')
+                                    (subtopology euclidean u closure_of
+                                     p2') /\
+                                    k SUBSET p1' /\
+                                    l SUBSET p2' /\
+                                    c (SUC n) SUBSET p1' UNION p2') /\
+                                   subtopology euclidean u closure_of g SUBSET
+                                   p1' /\
+                                   subtopology euclidean u closure_of h SUBSET
+                                   p2') [94]
+                          proof
+                            assume a UNION b = c (SUC n) [95];
+                            assume DISJOINT a b [96];
+                            assume c (SUC n) INTER
+                                   subtopology euclidean u closure_of h SUBSET
+                                   b [97];
+                            assume c (SUC n) INTER
+                                   subtopology euclidean u closure_of g SUBSET
+                                   a [98];
+                            assume open_in
+                                   (subtopology euclidean (c (SUC n)))
+                                   b [99];
+                            assume closed_in
+                                   (subtopology euclidean (c (SUC n)))
+                                   b [100];
+                            assume open_in
+                                   (subtopology euclidean (c (SUC n)))
+                                   a [101];
+                            assume closed_in
+                                   (subtopology euclidean (c (SUC n)))
+                                   a [102];
+                            closed_in
+                            (subtopology euclidean (c (SUC n)))
+                            a /\
+                            closed_in (subtopology euclidean u)
+                            (c (SUC n)) [103]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95;
+                            ?t.
+                                closed_in (subtopology euclidean t) a /\
+                                closed_in (subtopology euclidean u) t [104]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "c(SUC n):real^N->bool")),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,103;
+                            closed_in (subtopology euclidean u) a [105]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_TRANS),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,104;
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of g) /\
+                            closed_in (subtopology euclidean u) a [106]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSED_IN_CLOSURE_OF]),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,105;
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of g UNION
+                             a) [107]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_UNION),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,106;
+                            closed_in
+                            (subtopology euclidean (c (SUC n)))
+                            b /\
+                            closed_in (subtopology euclidean u)
+                            (c (SUC n)) [108]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95;
+                            ?t.
+                                closed_in (subtopology euclidean t) b /\
+                                closed_in (subtopology euclidean u) t [109]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "c(SUC n):real^N->bool")),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,108;
+                            closed_in (subtopology euclidean u) b [110]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_TRANS),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,109;
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of h) /\
+                            closed_in (subtopology euclidean u) b [111]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSED_IN_CLOSURE_OF]),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,110;
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of h UNION
+                             b) [112]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_UNION),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,111;
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of g UNION
+                             a) /\
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of h UNION
+                             b) [113]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,107,112;
+                            DISJOINT
+                            (subtopology euclidean u closure_of g UNION
+                             a)
+                            (subtopology euclidean u closure_of h UNION
+                             b) [114]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95;
+                            (closed_in (subtopology euclidean u)
+                             (subtopology euclidean u closure_of g UNION
+                              a) /\
+                             closed_in (subtopology euclidean u)
+                             (subtopology euclidean u closure_of h UNION
+                              b)) /\
+                            DISJOINT
+                            (subtopology euclidean u closure_of g UNION
+                             a)
+                            (subtopology euclidean u closure_of h UNION
+                             b) [115]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,113,114;
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of g UNION
+                             a) /\
+                            closed_in (subtopology euclidean u)
+                            (subtopology euclidean u closure_of h UNION
+                             b) /\
+                            DISJOINT
+                            (subtopology euclidean u closure_of g UNION
+                             a)
+                            (subtopology euclidean u closure_of h UNION
+                             b) [116]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_ASSOC]),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,115;
+                            !s' t'.
+                                open_in (subtopology euclidean u) s' /\
+                                open_in (subtopology euclidean u) t' /\
+                                subtopology euclidean u closure_of g UNION
+                                a SUBSET
+                                s' /\
+                                subtopology euclidean u closure_of h UNION
+                                b SUBSET
+                                t' /\
+                                DISJOINT s' t' /\
+                                DISJOINT
+                                (subtopology euclidean u closure_of s')
+                                (subtopology euclidean u closure_of t')
+                                ==> (open_in (subtopology euclidean u)
+                                     s' /\
+                                     open_in (subtopology euclidean u)
+                                     t' /\
+                                     DISJOINT s' t' /\
+                                     DISJOINT
+                                     (subtopology euclidean u closure_of
+                                      s')
+                                     (subtopology euclidean u closure_of
+                                      t') /\
+                                     k SUBSET s' /\
+                                     l SUBSET t' /\
+                                     c (SUC n) SUBSET s' UNION t') /\
+                                    subtopology euclidean u closure_of
+                                    g SUBSET
+                                    s' /\
+                                    subtopology euclidean u closure_of
+                                    h SUBSET
+                                    t' [117]
+                            proof
+                              let s' t' be real^N->bool;
+                              DISJOINT
+                              (subtopology euclidean u closure_of s')
+                              (subtopology euclidean u closure_of t')
+                              ==> DISJOINT s' t'
+                              ==> subtopology euclidean u closure_of h UNION
+                                  b SUBSET
+                                  t'
+                              ==> subtopology euclidean u closure_of g UNION
+                                  a SUBSET
+                                  s'
+                              ==> open_in (subtopology euclidean u) t'
+                              ==> open_in (subtopology euclidean u) s'
+                              ==> (open_in (subtopology euclidean u) s' /\
+                                   open_in (subtopology euclidean u) t' /\
+                                   DISJOINT s' t' /\
+                                   DISJOINT
+                                   (subtopology euclidean u closure_of
+                                    s')
+                                   (subtopology euclidean u closure_of
+                                    t') /\
+                                   k SUBSET s' /\
+                                   l SUBSET t' /\
+                                   c (SUC n) SUBSET s' UNION t') /\
+                                  subtopology euclidean u closure_of g SUBSET
+                                  s' /\
+                                  subtopology euclidean u closure_of h SUBSET
+                                  t' [118]
+                              proof
+                                assume DISJOINT
+                                       (subtopology euclidean u closure_of
+                                        s')
+                                       (subtopology euclidean u closure_of
+                                        t') [119];
+                                assume DISJOINT s' t' [120];
+                                assume subtopology euclidean u closure_of
+                                       h UNION
+                                       b SUBSET
+                                       t' [121];
+                                assume subtopology euclidean u closure_of
+                                       g UNION
+                                       a SUBSET
+                                       s' [122];
+                                assume open_in
+                                       (subtopology euclidean u)
+                                       t' [123];
+                                assume open_in
+                                       (subtopology euclidean u)
+                                       s' [124];
+                                g SUBSET
+                                topspace (subtopology euclidean u) [125]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [OPEN_IN_SUBSET]),12,15,22,27,26,25,80,79,78,77,75,74,102,101,100,99,98,97,96,95,124,123,121,120,119;
+                                g SUBSET
+                                subtopology euclidean u closure_of g [126]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSURE_OF_SUBSET),12,15,22,27,26,25,80,79,78,77,75,74,102,101,100,99,98,97,96,95,124,123,121,120,119,125;
+                                g SUBSET
+                                subtopology euclidean u closure_of g UNION
+                                a [127]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (SET_RULE (parse_term "s SUBSET t ==> s SUBSET t UNION u"))),12,15,22,27,26,25,80,79,78,77,75,74,102,101,100,99,98,97,96,95,124,123,121,120,119,126;
+                                g SUBSET s' [128]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS)))),12,15,22,27,26,25,80,79,78,77,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,127;
+                                k SUBSET s' [129]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS)))),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,128;
+                                h SUBSET
+                                topspace (subtopology euclidean u) [130]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [OPEN_IN_SUBSET]),12,15,22,27,26,25,80,79,78,77,76,74,102,101,100,99,98,97,96,95,124,123,122,120,119;
+                                h SUBSET
+                                subtopology euclidean u closure_of h [131]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSURE_OF_SUBSET),12,15,22,27,26,25,80,79,78,77,76,74,102,101,100,99,98,97,96,95,124,123,122,120,119,130;
+                                h SUBSET
+                                subtopology euclidean u closure_of h UNION
+                                b [132]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (SET_RULE (parse_term "s SUBSET t ==> s SUBSET t UNION u"))),12,15,22,27,26,25,80,79,78,77,76,74,102,101,100,99,98,97,96,95,124,123,122,120,119,131;
+                                h SUBSET t' [133]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS)))),12,15,22,27,26,25,80,79,78,77,76,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,132;
+                                l SUBSET t' [134]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS)))),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,133;
+                                k SUBSET s' /\ l SUBSET t' [135]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,129,134;
+                                c (SUC n) SUBSET s' UNION t' [136]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119;
+                                (k SUBSET s' /\ l SUBSET t') /\
+                                c (SUC n) SUBSET s' UNION t' [137]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,135,136;
+                                k SUBSET s' /\
+                                l SUBSET t' /\
+                                c (SUC n) SUBSET s' UNION t' [138]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_ASSOC]),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,137;
+                                subtopology euclidean u closure_of g SUBSET
+                                s' /\
+                                subtopology euclidean u closure_of h SUBSET
+                                t' [139]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119;
+                                (k SUBSET s' /\
+                                 l SUBSET t' /\
+                                 c (SUC n) SUBSET s' UNION t') /\
+                                subtopology euclidean u closure_of g SUBSET
+                                s' /\
+                                subtopology euclidean u closure_of h SUBSET
+                                t' [140]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,138,139;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,124,123,122,121,120,119,140;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,118;
+                            (?s' t'.
+                                 open_in (subtopology euclidean u) s' /\
+                                 open_in (subtopology euclidean u) t' /\
+                                 subtopology euclidean u closure_of g UNION
+                                 a SUBSET
+                                 s' /\
+                                 subtopology euclidean u closure_of h UNION
+                                 b SUBSET
+                                 t' /\
+                                 DISJOINT s' t' /\
+                                 DISJOINT
+                                 (subtopology euclidean u closure_of
+                                  s')
+                                 (subtopology euclidean u closure_of
+                                  t'))
+                            ==> (?p1' p2'.
+                                     (open_in (subtopology euclidean u)
+                                      p1' /\
+                                      open_in (subtopology euclidean u)
+                                      p2' /\
+                                      DISJOINT p1' p2' /\
+                                      DISJOINT
+                                      (subtopology euclidean u closure_of
+                                       p1')
+                                      (subtopology euclidean u closure_of
+                                       p2') /\
+                                      k SUBSET p1' /\
+                                      l SUBSET p2' /\
+                                      c (SUC n) SUBSET p1' UNION p2') /\
+                                     subtopology euclidean u closure_of
+                                     g SUBSET
+                                     p1' /\
+                                     subtopology euclidean u closure_of
+                                     h SUBSET
+                                     p2') [141]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (then_ (MATCH_MP_TAC MONO_EXISTS) GEN_TAC)),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,117;
+                            (closed_in (subtopology euclidean u)
+                             (subtopology euclidean u closure_of g UNION
+                              a) /\
+                             closed_in (subtopology euclidean u)
+                             (subtopology euclidean u closure_of h UNION
+                              b) /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of g UNION
+                              a)
+                             (subtopology euclidean u closure_of h UNION
+                              b)
+                             ==> (?s' t'.
+                                      open_in (subtopology euclidean u)
+                                      s' /\
+                                      open_in (subtopology euclidean u)
+                                      t' /\
+                                      subtopology euclidean u closure_of
+                                      g UNION
+                                      a SUBSET
+                                      s' /\
+                                      subtopology euclidean u closure_of
+                                      h UNION
+                                      b SUBSET
+                                      t' /\
+                                      DISJOINT s' t' /\
+                                      DISJOINT
+                                      (subtopology euclidean u closure_of
+                                       s')
+                                      (subtopology euclidean u closure_of
+                                       t')))
+                            ==> (?p1' p2'.
+                                     (open_in (subtopology euclidean u)
+                                      p1' /\
+                                      open_in (subtopology euclidean u)
+                                      p2' /\
+                                      DISJOINT p1' p2' /\
+                                      DISJOINT
+                                      (subtopology euclidean u closure_of
+                                       p1')
+                                      (subtopology euclidean u closure_of
+                                       p2') /\
+                                      k SUBSET p1' /\
+                                      l SUBSET p2' /\
+                                      c (SUC n) SUBSET p1' UNION p2') /\
+                                     subtopology euclidean u closure_of
+                                     g SUBSET
+                                     p1' /\
+                                     subtopology euclidean u closure_of
+                                     h SUBSET
+                                     p2') [142]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,116,141;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "(subtopology euclidean u closure_of g) UNION a:real^N->bool";
+     parse_term "(subtopology euclidean u closure_of h) UNION b:real^N->bool";
+     parse_term "u:real^N->bool"] SEPARATION_NORMAL_LOCAL_CLOSURES)),12,15,22,27,26,25,80,79,78,77,76,75,74,102,101,100,99,98,97,96,95,142;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,94;
+                        !s' t'.
+                            closed_in
+                            (subtopology euclidean (c (SUC n)))
+                            s' /\
+                            open_in (subtopology euclidean (c (SUC n)))
+                            s' /\
+                            closed_in
+                            (subtopology euclidean (c (SUC n)))
+                            t' /\
+                            open_in (subtopology euclidean (c (SUC n)))
+                            t' /\
+                            c (SUC n) INTER
+                            subtopology euclidean u closure_of g SUBSET
+                            s' /\
+                            c (SUC n) INTER
+                            subtopology euclidean u closure_of h SUBSET
+                            t' /\
+                            DISJOINT s' t' /\
+                            s' UNION t' = c (SUC n)
+                            ==> (?p1' p2'.
+                                     (open_in (subtopology euclidean u)
+                                      p1' /\
+                                      open_in (subtopology euclidean u)
+                                      p2' /\
+                                      DISJOINT p1' p2' /\
+                                      DISJOINT
+                                      (subtopology euclidean u closure_of
+                                       p1')
+                                      (subtopology euclidean u closure_of
+                                       p2') /\
+                                      k SUBSET p1' /\
+                                      l SUBSET p2' /\
+                                      c (SUC n) SUBSET p1' UNION p2') /\
+                                     subtopology euclidean u closure_of
+                                     g SUBSET
+                                     p1' /\
+                                     subtopology euclidean u closure_of
+                                     h SUBSET
+                                     p2') [143]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "a:real^N->bool"; parse_term "b:real^N->bool"]),12,15,22,27,26,25,80,79,78,77,76,75,74,93;
+                        (?s' t'.
+                             closed_in
+                             (subtopology euclidean (c (SUC n)))
+                             s' /\
+                             open_in
+                             (subtopology euclidean (c (SUC n)))
+                             s' /\
+                             closed_in
+                             (subtopology euclidean (c (SUC n)))
+                             t' /\
+                             open_in
+                             (subtopology euclidean (c (SUC n)))
+                             t' /\
+                             c (SUC n) INTER
+                             subtopology euclidean u closure_of g SUBSET
+                             s' /\
+                             c (SUC n) INTER
+                             subtopology euclidean u closure_of h SUBSET
+                             t' /\
+                             DISJOINT s' t' /\
+                             s' UNION t' = c (SUC n))
+                        ==> (?p1' p2'.
+                                 (open_in (subtopology euclidean u) p1' /\
+                                  open_in (subtopology euclidean u) p2' /\
+                                  DISJOINT p1' p2' /\
+                                  DISJOINT
+                                  (subtopology euclidean u closure_of
+                                   p1')
+                                  (subtopology euclidean u closure_of
+                                   p2') /\
+                                  k SUBSET p1' /\
+                                  l SUBSET p2' /\
+                                  c (SUC n) SUBSET p1' UNION p2') /\
+                                 subtopology euclidean u closure_of g SUBSET
+                                 p1' /\
+                                 subtopology euclidean u closure_of h SUBSET
+                                 p2') [144]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),12,15,22,27,26,25,80,79,78,77,76,75,74,143;
+                        (closed_in (subtopology euclidean (c (SUC n)))
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of g) /\
+                         closed_in (subtopology euclidean (c (SUC n)))
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of h) /\
+                         DISJOINT
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of g)
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of h)
+                         ==> (?s' t'.
+                                  closed_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  s' /\
+                                  open_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  s' /\
+                                  closed_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  t' /\
+                                  open_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  t' /\
+                                  c (SUC n) INTER
+                                  subtopology euclidean u closure_of g SUBSET
+                                  s' /\
+                                  c (SUC n) INTER
+                                  subtopology euclidean u closure_of h SUBSET
+                                  t' /\
+                                  DISJOINT s' t' /\
+                                  s' UNION t' = c (SUC n)))
+                        ==> (?p1' p2'.
+                                 (open_in (subtopology euclidean u) p1' /\
+                                  open_in (subtopology euclidean u) p2' /\
+                                  DISJOINT p1' p2' /\
+                                  DISJOINT
+                                  (subtopology euclidean u closure_of
+                                   p1')
+                                  (subtopology euclidean u closure_of
+                                   p2') /\
+                                  k SUBSET p1' /\
+                                  l SUBSET p2' /\
+                                  c (SUC n) SUBSET p1' UNION p2') /\
+                                 subtopology euclidean u closure_of g SUBSET
+                                 p1' /\
+                                 subtopology euclidean u closure_of h SUBSET
+                                 p2') [145]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),12,15,22,27,26,25,80,79,78,77,76,75,74,92,144;
+                        (int_le (dimension (c (SUC n))) (int_of_num 0) /\
+                         closed_in (subtopology euclidean (c (SUC n)))
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of g) /\
+                         closed_in (subtopology euclidean (c (SUC n)))
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of h) /\
+                         DISJOINT
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of g)
+                         (c (SUC n) INTER
+                          subtopology euclidean u closure_of h)
+                         ==> (?s' t'.
+                                  closed_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  s' /\
+                                  open_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  s' /\
+                                  closed_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  t' /\
+                                  open_in
+                                  (subtopology euclidean (c (SUC n)))
+                                  t' /\
+                                  c (SUC n) INTER
+                                  subtopology euclidean u closure_of g SUBSET
+                                  s' /\
+                                  c (SUC n) INTER
+                                  subtopology euclidean u closure_of h SUBSET
+                                  t' /\
+                                  DISJOINT s' t' /\
+                                  s' UNION t' = c (SUC n)))
+                        ==> (?p1' p2'.
+                                 (open_in (subtopology euclidean u) p1' /\
+                                  open_in (subtopology euclidean u) p2' /\
+                                  DISJOINT p1' p2' /\
+                                  DISJOINT
+                                  (subtopology euclidean u closure_of
+                                   p1')
+                                  (subtopology euclidean u closure_of
+                                   p2') /\
+                                  k SUBSET p1' /\
+                                  l SUBSET p2' /\
+                                  c (SUC n) SUBSET p1' UNION p2') /\
+                                 subtopology euclidean u closure_of g SUBSET
+                                 p1' /\
+                                 subtopology euclidean u closure_of h SUBSET
+                                 p2') [146]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,15,22,27,26,25,80,79,78,77,76,75,74,145;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "c (SUC n):real^N->bool";
+     parse_term
+       "c(SUC n) INTER (subtopology euclidean u closure_of g):real^N->bool";
+     parse_term
+       "c(SUC n) INTER (subtopology euclidean u closure_of h):real^N->bool"]
+     DIMENSION_ZERO_SEPARATION_THEOREM)),12,15,22,27,26,25,80,79,78,77,76,75,74,146;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),12,15,22,27,26,25,73;
+                    !n p1 p2.
+                        open_in (subtopology euclidean u) p1 /\
+                        open_in (subtopology euclidean u) p2 /\
+                        DISJOINT p1 p2 /\
+                        DISJOINT
+                        (subtopology euclidean u closure_of p1)
+                        (subtopology euclidean u closure_of p2) /\
+                        k SUBSET p1 /\
+                        l SUBSET p2 /\
+                        c n SUBSET p1 UNION p2
+                        ==> (?p1' p2'.
+                                 (open_in (subtopology euclidean u) p1' /\
+                                  open_in (subtopology euclidean u) p2' /\
+                                  DISJOINT p1' p2' /\
+                                  DISJOINT
+                                  (subtopology euclidean u closure_of
+                                   p1')
+                                  (subtopology euclidean u closure_of
+                                   p2') /\
+                                  k SUBSET p1' /\
+                                  l SUBSET p2' /\
+                                  c (SUC n) SUBSET p1' UNION p2') /\
+                                 subtopology euclidean u closure_of p1 SUBSET
+                                 p1' /\
+                                 subtopology euclidean u closure_of p2 SUBSET
+                                 p2') [147] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "n:num";
+  parse_term "g:real^N->bool";
+  parse_term "h:real^N->bool"]),12,15,22,27,26,25,72;
+                    (?p1 p2.
+                         open_in (subtopology euclidean u) p1 /\
+                         open_in (subtopology euclidean u) p2 /\
+                         DISJOINT p1 p2 /\
+                         DISJOINT
+                         (subtopology euclidean u closure_of p1)
+                         (subtopology euclidean u closure_of p2) /\
+                         k SUBSET p1 /\
+                         l SUBSET p2 /\
+                         c 0 SUBSET p1 UNION p2) /\
+                    (!n p1 p2.
+                         open_in (subtopology euclidean u) p1 /\
+                         open_in (subtopology euclidean u) p2 /\
+                         DISJOINT p1 p2 /\
+                         DISJOINT
+                         (subtopology euclidean u closure_of p1)
+                         (subtopology euclidean u closure_of p2) /\
+                         k SUBSET p1 /\
+                         l SUBSET p2 /\
+                         c n SUBSET p1 UNION p2
+                         ==> (?p1' p2'.
+                                  (open_in (subtopology euclidean u)
+                                   p1' /\
+                                   open_in (subtopology euclidean u)
+                                   p2' /\
+                                   DISJOINT p1' p2' /\
+                                   DISJOINT
+                                   (subtopology euclidean u closure_of
+                                    p1')
+                                   (subtopology euclidean u closure_of
+                                    p2') /\
+                                   k SUBSET p1' /\
+                                   l SUBSET p2' /\
+                                   c (SUC n) SUBSET p1' UNION p2') /\
+                                  subtopology euclidean u closure_of p1 SUBSET
+                                  p1' /\
+                                  subtopology euclidean u closure_of p2 SUBSET
+                                  p2')) [148]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,71,147;
+                    (?a.
+                         open_in (subtopology euclidean u) (FST a) /\
+                         open_in (subtopology euclidean u) (SND a) /\
+                         DISJOINT (FST a) (SND a) /\
+                         DISJOINT
+                         (subtopology euclidean u closure_of FST a)
+                         (subtopology euclidean u closure_of SND a) /\
+                         k SUBSET FST a /\
+                         l SUBSET SND a /\
+                         c 0 SUBSET FST a UNION SND a) /\
+                    (!n x.
+                         open_in (subtopology euclidean u) (FST x) /\
+                         open_in (subtopology euclidean u) (SND x) /\
+                         DISJOINT (FST x) (SND x) /\
+                         DISJOINT
+                         (subtopology euclidean u closure_of FST x)
+                         (subtopology euclidean u closure_of SND x) /\
+                         k SUBSET FST x /\
+                         l SUBSET SND x /\
+                         c n SUBSET FST x UNION SND x
+                         ==> (?y.
+                                  (open_in (subtopology euclidean u)
+                                   (FST y) /\
+                                   open_in (subtopology euclidean u)
+                                   (SND y) /\
+                                   DISJOINT (FST y) (SND y) /\
+                                   DISJOINT
+                                   (subtopology euclidean u closure_of
+                                    FST y)
+                                   (subtopology euclidean u closure_of
+                                    SND y) /\
+                                   k SUBSET FST y /\
+                                   l SUBSET SND y /\
+                                   c (SUC n) SUBSET FST y UNION SND y) /\
+                                  subtopology euclidean u closure_of
+                                  FST x SUBSET
+                                  FST y /\
+                                  subtopology euclidean u closure_of
+                                  SND x SUBSET
+                                  SND y)) [149]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_SUC; EXISTS_PAIR_THM; FORALL_PAIR_THM]),12,15,22,27,26,25,148;
+                    ?f.
+                        (!n.
+                             open_in (subtopology euclidean u)
+                             (FST (f n)) /\
+                             open_in (subtopology euclidean u)
+                             (SND (f n)) /\
+                             DISJOINT (FST (f n)) (SND (f n)) /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of
+                              FST (f n))
+                             (subtopology euclidean u closure_of
+                              SND (f n)) /\
+                             k SUBSET FST (f n) /\
+                             l SUBSET SND (f n) /\
+                             c n SUBSET FST (f n) UNION SND (f n)) /\
+                        (!n.
+                             subtopology euclidean u closure_of
+                             FST (f n) SUBSET
+                             FST (f (SUC n)) /\
+                             subtopology euclidean u closure_of
+                             SND (f n) SUBSET
+                             SND (f (SUC n))) [150]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DEPENDENT_CHOICE),12,15,22,27,26,25,149;
+                    ?f.
+                        (!n.
+                             open_in (subtopology euclidean u)
+                             ((FST o f) n) /\
+                             open_in (subtopology euclidean u)
+                             ((SND o f) n) /\
+                             DISJOINT ((FST o f) n) ((SND o f) n) /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of
+                              (FST o f) n)
+                             (subtopology euclidean u closure_of
+                              (SND o f) n) /\
+                             k SUBSET (FST o f) n /\
+                             l SUBSET (SND o f) n /\
+                             c n SUBSET (FST o f) n UNION (SND o f) n) /\
+                        (!n.
+                             subtopology euclidean u closure_of
+                             (FST o f) n SUBSET
+                             (FST o f) (SUC n) /\
+                             subtopology euclidean u closure_of
+                             (SND o f) n SUBSET
+                             (SND o f) (SUC n)) [151]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_THM]),12,15,22,27,26,25,150;
+                    ?g h.
+                        (!n.
+                             open_in (subtopology euclidean u) (g n) /\
+                             open_in (subtopology euclidean u) (h n) /\
+                             DISJOINT (g n) (h n) /\
+                             DISJOINT
+                             (subtopology euclidean u closure_of g n)
+                             (subtopology euclidean u closure_of h n) /\
+                             k SUBSET g n /\
+                             l SUBSET h n /\
+                             c n SUBSET g n UNION h n) /\
+                        (!n.
+                             subtopology euclidean u closure_of g n SUBSET
+                             g (SUC n) /\
+                             subtopology euclidean u closure_of h n SUBSET
+                             h (SUC n)) [152]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON [] (parse_term "(?f. R (FST o f) (SND o f)) ==> ?g h. R g h"))),12,15,22,27,26,25,151;
+                    !g h.
+                        (!n.
+                             subtopology euclidean u closure_of g n SUBSET
+                             g (SUC n) /\
+                             subtopology euclidean u closure_of h n SUBSET
+                             h (SUC n))
+                        ==> (!n.
+                                 open_in (subtopology euclidean u)
+                                 (g n) /\
+                                 open_in (subtopology euclidean u)
+                                 (h n) /\
+                                 DISJOINT (g n) (h n) /\
+                                 DISJOINT
+                                 (subtopology euclidean u closure_of
+                                  g n)
+                                 (subtopology euclidean u closure_of
+                                  h n) /\
+                                 k SUBSET g n /\
+                                 l SUBSET h n /\
+                                 c n SUBSET g n UNION h n)
+                        ==> (?u' v.
+                                 open_in (subtopology euclidean u) u' /\
+                                 open_in (subtopology euclidean u) v /\
+                                 DISJOINT u' v /\
+                                 u' UNION v = u /\
+                                 k SUBSET u' /\
+                                 l SUBSET v) [153]
+                    proof
+                      let g h be num->real^N->bool;
+                      assume !n.
+                                 subtopology euclidean u closure_of g n SUBSET
+                                 g (SUC n) /\
+                                 subtopology euclidean u closure_of h n SUBSET
+                                 h (SUC n) [154];
+                      assume !n.
+                                 open_in (subtopology euclidean u)
+                                 (g n) /\
+                                 open_in (subtopology euclidean u)
+                                 (h n) /\
+                                 DISJOINT (g n) (h n) /\
+                                 DISJOINT
+                                 (subtopology euclidean u closure_of
+                                  g n)
+                                 (subtopology euclidean u closure_of
+                                  h n) /\
+                                 k SUBSET g n /\
+                                 l SUBSET h n /\
+                                 c n SUBSET g n UNION h n [155];
+                      !i j. DISJOINT (g i) (h j) [156]
+                      proof
+                        let i j be num;
+                        i <= j ==> DISJOINT (g i) (h j) [157]
+                        proof
+                          assume i <= j [158];
+                          !j. g j SUBSET g (SUC j) [159]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSURE_OF_SUBSET; SUBSET_TRANS; OPEN_IN_SUBSET]),12,15,22,27,26,25,155,154;
+                          (!x. g x SUBSET g x) /\
+                          (!x y z.
+                               g x SUBSET g y /\ g y SUBSET g z
+                               ==> g x SUBSET g z) /\
+                          (!j. g j SUBSET g (SUC j)) [160]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_TRANS; SUBSET_REFL]),12,15,22,27,26,25,155,154,159;
+                          !i j. i <= j ==> g i SUBSET g j [161]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC TRANSITIVE_STEPWISE_LE),12,15,22,27,26,25,155,154,160;
+                          i <= j ==> g i SUBSET g j [162]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY (fun t -> SPEC_TAC (t, t)) [parse_term "j:num"; parse_term "i:num"]),12,15,22,27,26,25,155,154,161;
+                          g i SUBSET g j [163]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "i:num <= j")),12,15,22,27,26,25,155,154,158,162;
+                          DISJOINT (g j) (h j) /\ g i SUBSET g j [164]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,15,22,27,26,25,155,154,158,163;
+                          ?s'. DISJOINT s' (h j) /\ g i SUBSET s' [165]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(g:num->real^N->bool) j")),12,15,22,27,26,25,155,154,158,164;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term "!s'. DISJOINT s' t /\\ s SUBSET s' ==> DISJOINT s t"))),12,15,22,27,26,25,155,154,158,165;
+                        j <= i ==> DISJOINT (g i) (h j) [166]
+                        proof
+                          assume j <= i [167];
+                          !i. h i SUBSET h (SUC i) [168]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSURE_OF_SUBSET; SUBSET_TRANS; OPEN_IN_SUBSET]),12,15,22,27,26,25,155,154;
+                          (!x. h x SUBSET h x) /\
+                          (!x y z.
+                               h x SUBSET h y /\ h y SUBSET h z
+                               ==> h x SUBSET h z) /\
+                          (!i. h i SUBSET h (SUC i)) [169]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_TRANS; SUBSET_REFL]),12,15,22,27,26,25,155,154,168;
+                          !j i. j <= i ==> h j SUBSET h i [170]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC TRANSITIVE_STEPWISE_LE),12,15,22,27,26,25,155,154,169;
+                          j <= i ==> h j SUBSET h i [171]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY (fun t -> SPEC_TAC (t, t)) [parse_term "i:num"; parse_term "j:num"]),12,15,22,27,26,25,155,154,170;
+                          h j SUBSET h i [172]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "j:num <= i")),12,15,22,27,26,25,155,154,167,171;
+                          DISJOINT (g i) (h i) /\ h j SUBSET h i [173]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,15,22,27,26,25,155,154,167,172;
+                          ?t'. DISJOINT (g i) t' /\ h j SUBSET t' [174]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(h:num->real^N->bool) i")),12,15,22,27,26,25,155,154,167,173;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term "!t'. DISJOINT s t' /\\ t SUBSET t' ==> DISJOINT s t"))),12,15,22,27,26,25,155,154,167,174;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (DISJ_CASES_TAC (ARITH_RULE (parse_term "i:num <= j \\/ j <= i"))),12,15,22,27,26,25,155,154,157,166;
+                      !n n'. DISJOINT (g n) (h n') [175]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "i:num"; parse_term "j:num"]),12,15,22,27,26,25,155,154,156;
+                      !s.
+                          s IN {g n | n IN (:num)}
+                          ==> (!t.
+                                   t IN {h n | n IN (:num)}
+                                   ==> DISJOINT s t) [176]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC; IN_UNIV]),12,15,22,27,26,25,155,154,175;
+                      DISJOINT (UNIONS {g n | n IN (:num)})
+                      (UNIONS {h n | n IN (:num)}) [177]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term
+        "DISJOINT (UNIONS a) (UNIONS b) <=>\n          !s. s IN a ==> !t. t IN b ==> DISJOINT s t")]),12,15,22,27,26,25,155,154,176;
+                      (!n. g n SUBSET u) /\ (!n. h n SUBSET u) [178]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [OPEN_IN_IMP_SUBSET]),12,15,22,27,26,25,155,154;
+                      u SUBSET
+                      UNIONS {g n | n | T} UNION UNIONS {h n | n | T} [179]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,155,154;
+                      ((!n. g n SUBSET u) /\ (!n. h n SUBSET u)) /\
+                      u SUBSET
+                      UNIONS {g n | n | T} UNION UNIONS {h n | n | T} [180]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,155,154,178,179;
+                      ((!s. s IN {g n | n IN (:num)} ==> s SUBSET u) /\
+                       (!s. s IN {h n | n IN (:num)} ==> s SUBSET u)) /\
+                      u SUBSET
+                      UNIONS {g n | n IN (:num)} UNION
+                      UNIONS {h n | n IN (:num)} [181]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC; IN_UNIV]),12,15,22,27,26,25,155,154,180;
+                      UNIONS {g n | n IN (:num)} UNION
+                      UNIONS {h n | n IN (:num)} =
+                      u [182]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ; UNION_SUBSET; UNIONS_SUBSET]),12,15,22,27,26,25,155,154,181;
+                      DISJOINT (UNIONS {g n | n IN (:num)})
+                      (UNIONS {h n | n IN (:num)}) /\
+                      UNIONS {g n | n IN (:num)} UNION
+                      UNIONS {h n | n IN (:num)} =
+                      u [183]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,155,154,177,182;
+                      k SUBSET UNIONS {g n | n IN (:num)} /\
+                      l SUBSET UNIONS {h n | n IN (:num)} [184]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,15,22,27,26,25,155,154;
+                      (DISJOINT (UNIONS {g n | n IN (:num)})
+                       (UNIONS {h n | n IN (:num)}) /\
+                       UNIONS {g n | n IN (:num)} UNION
+                       UNIONS {h n | n IN (:num)} =
+                       u) /\
+                      k SUBSET UNIONS {g n | n IN (:num)} /\
+                      l SUBSET UNIONS {h n | n IN (:num)} [185]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,15,22,27,26,25,155,154,183,184;
+                      DISJOINT (UNIONS {g n | n IN (:num)})
+                      (UNIONS {h n | n IN (:num)}) /\
+                      UNIONS {g n | n IN (:num)} UNION
+                      UNIONS {h n | n IN (:num)} =
+                      u /\
+                      k SUBSET UNIONS {g n | n IN (:num)} /\
+                      l SUBSET UNIONS {h n | n IN (:num)} [186]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_ASSOC]),12,15,22,27,26,25,155,154,185;
+                      open_in (subtopology euclidean u)
+                      (UNIONS {g n | n IN (:num)}) /\
+                      open_in (subtopology euclidean u)
+                      (UNIONS {h n | n IN (:num)}) /\
+                      DISJOINT (UNIONS {g n | n IN (:num)})
+                      (UNIONS {h n | n IN (:num)}) /\
+                      UNIONS {g n | n IN (:num)} UNION
+                      UNIONS {h n | n IN (:num)} =
+                      u /\
+                      k SUBSET UNIONS {g n | n IN (:num)} /\
+                      l SUBSET UNIONS {h n | n IN (:num)} [187]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [OPEN_IN_UNIONS; FORALL_IN_GSPEC]),12,15,22,27,26,25,155,154,186;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "UNIONS {g n | n IN (:num)}:real^N->bool";
+  parse_term "UNIONS {h n | n IN (:num)}:real^N->bool"]),12,15,22,27,26,25,155,154,187;
+                    ?u' v.
+                        open_in (subtopology euclidean u) u' /\
+                        open_in (subtopology euclidean u) v /\
+                        DISJOINT u' v /\
+                        u' UNION v = u /\
+                        k SUBSET u' /\
+                        l SUBSET v [188] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?g h:num->real^N->bool.\n          (!n. open_in (subtopology euclidean u) (g n) /\\\n               open_in (subtopology euclidean u) (h n) /\\\n               DISJOINT (g n) (h n) /\\\n               DISJOINT ((subtopology euclidean u) closure_of g n)\n                        ((subtopology euclidean u) closure_of h n) /\\\n               k SUBSET g n /\\ l SUBSET h n /\\ c n SUBSET g n UNION h n) /\\\n          (!n. (subtopology euclidean u) closure_of (g n) SUBSET g(SUC n) /\\\n               (subtopology euclidean u) closure_of (h n) SUBSET h(SUC n))")
+  STRIP_ASSUME_TAC),12,15,22,27,26,25,152,153;
+                    ?b.
+                        b = {} /\
+                        closed_in (subtopology euclidean u) b /\
+                        (?u' v.
+                             open_in (subtopology euclidean u) u' /\
+                             open_in (subtopology euclidean u) v /\
+                             DISJOINT u' v /\
+                             u' UNION v = u DIFF b /\
+                             k SUBSET u' /\
+                             l SUBSET v) [189]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM2; CLOSED_IN_EMPTY; DIFF_EMPTY]),12,15,22,27,26,25,188;
+                    ?b.
+                        closed_in (subtopology euclidean u) b /\
+                        b = {} /\
+                        (?u' v.
+                             open_in (subtopology euclidean u) u' /\
+                             open_in (subtopology euclidean u) v /\
+                             DISJOINT u' v /\
+                             u' UNION v = u DIFF b /\
+                             k SUBSET u' /\
+                             l SUBSET v) [190]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p /\\ q /\\ r <=> q /\\ p /\\ r")]),12,15,22,27,26,25,189;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DIMENSION_LE_MINUS1]),12,15,22,27,26,25,190;
+                  !k.
+                      closed_in (subtopology euclidean u) k /\
+                      closed_in (subtopology euclidean u) l /\
+                      DISJOINT k l
+                      ==> (?b.
+                               closed_in (subtopology euclidean u) b /\
+                               int_le (dimension b)
+                               (int_neg (int_of_num 1)) /\
+                               (?u' v.
+                                    open_in (subtopology euclidean u)
+                                    u' /\
+                                    open_in (subtopology euclidean u) v /\
+                                    DISJOINT u' v /\
+                                    u' UNION v = u DIFF b /\
+                                    k SUBSET u' /\
+                                    l SUBSET v)) [191]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT STRIP_TAC),12,15,22,24;
+                  closed_in (subtopology euclidean u) {aa} /\
+                  closed_in (subtopology euclidean u) l /\
+                  DISJOINT {aa} l
+                  ==> (?b.
+                           closed_in (subtopology euclidean u) b /\
+                           int_le (dimension b)
+                           (int_neg (int_of_num 1)) /\
+                           (?u' v.
+                                open_in (subtopology euclidean u) u' /\
+                                open_in (subtopology euclidean u) v /\
+                                DISJOINT u' v /\
+                                u' UNION v = u DIFF b /\
+                                {aa} SUBSET u' /\
+                                l SUBSET v)) [192]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SPEC_TAC ((parse_term "{aa:real^N}"), (parse_term "k:real^N->bool"))),12,15,22,191;
+                  closed_in (subtopology euclidean u) {aa} /\
+                  closed_in (subtopology euclidean u) l /\
+                  DISJOINT {aa} l
+                  ==> (?b.
+                           closed_in (subtopology euclidean u) b /\
+                           int_le (dimension b)
+                           (int_neg (int_of_num 1)) /\
+                           (?u' v.
+                                open_in (subtopology euclidean u) u' /\
+                                open_in (subtopology euclidean u) v /\
+                                DISJOINT u' v /\
+                                u' UNION v = u DIFF b /\
+                                aa IN u' /\
+                                l SUBSET v)) [193]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM SING_SUBSET]),12,15,22,192;
+                  aa IN u /\
+                  closed_in (subtopology euclidean u) l /\
+                  DISJOINT {aa} l
+                  ==> (?b.
+                           closed_in (subtopology euclidean u) b /\
+                           int_le (dimension b)
+                           (int_neg (int_of_num 1)) /\
+                           (?u' v.
+                                open_in (subtopology euclidean u) u' /\
+                                open_in (subtopology euclidean u) v /\
+                                DISJOINT u' v /\
+                                u' UNION v = u DIFF b /\
+                                aa IN u' /\
+                                l SUBSET v)) [194]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [GSYM CLOSED_IN_SING]),12,15,22,193;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SET_RULE (parse_term "~(a IN l) <=> DISJOINT {a} l")]),12,15,22,194;
+                !c a.
+                    a IN u /\
+                    closed_in (subtopology euclidean u) c /\
+                    ~(a IN c)
+                    ==> (?b.
+                             closed_in (subtopology euclidean u) b /\
+                             int_le (dimension b)
+                             (int_neg (int_of_num 1)) /\
+                             (?u' v.
+                                  open_in (subtopology euclidean u) u' /\
+                                  open_in (subtopology euclidean u) v /\
+                                  DISJOINT u' v /\
+                                  u' UNION v = u DIFF b /\
+                                  a IN u' /\
+                                  c SUBSET v)) [195]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "l:real^N->bool"; parse_term "aa:real^N"]),12,15,22,23;
+                int_le (int_neg (int_of_num 1)) (int_of_num 0) /\
+                (!c a.
+                     a IN u /\
+                     closed_in (subtopology euclidean u) c /\
+                     ~(a IN c)
+                     ==> (?b.
+                              closed_in (subtopology euclidean u) b /\
+                              int_le (dimension b)
+                              (int_sub (int_of_num 0) (int_of_num 1)) /\
+                              (?u' v.
+                                   open_in (subtopology euclidean u) u' /\
+                                   open_in (subtopology euclidean u) v /\
+                                   DISJOINT u' v /\
+                                   u' UNION v = u DIFF b /\
+                                   a IN u' /\
+                                   c SUBSET v))) [196]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC INT_REDUCE_CONV),12,15,22,195;
+                int_le (dimension u) (int_of_num 0) [197]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC I [SMALL_INDUCTIVE_DIMENSION]),12,15,22,196;
+              qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_THEN
+  (parse_term
+     "!n. closed_in (subtopology euclidean uu) ((c:num->real^N->bool) n)")
+  (K ALL_TAC)),13,12,15,22,197;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!n. closed_in (subtopology euclidean u) ((c:num->real^N->bool) n)")
+  ASSUME_TAC),13,12,15,16,21;
+            int_le (dimension (UNIONS {c x | x IN (:num)}))
+            (int_of_num 0) [198]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ABBREV_TAC (parse_term "u:real^N->bool = UNIONS {c n | n IN (:num)}")),13,12,14;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM SIMPLE_IMAGE]),13,12,198;
+          (!x. closed_in (subtopology euclidean uu) (c x)) /\
+          (!x. int_le (dimension (c x)) (int_of_num 0))
+          ==> int_le (dimension (UNIONS (IMAGE c (:num))))
+              (int_of_num 0) [199]
+            by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),11;
+        qed
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_IN_IMAGE; IN_UNIV; FORALL_AND_THM]),199;
+        (?f. cc = IMAGE f (:num))
+        ==> (!s.
+                 s IN cc
+                 ==> closed_in (subtopology euclidean uu) s /\
+                     int_le (dimension s) (int_of_num 0))
+        ==> int_le (dimension (UNIONS cc)) (int_of_num 0) [200]
+          by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "c:num->real^N->bool") SUBST1_TAC)),10;
+        (COUNTABLE cc /\ ~(cc = {}) ==> (?f. cc = IMAGE f (:num)))
+        ==> (!s.
+                 s IN cc
+                 ==> closed_in (subtopology euclidean uu) s /\
+                     int_le (dimension s) (int_of_num 0))
+        ==> int_le (dimension (UNIONS cc)) (int_of_num 0) [201]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),7,9,200;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (ISPEC (parse_term "cc:(real^N->bool)->bool") COUNTABLE_AS_IMAGE)),7,9,201;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),7,8;
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "cc:(real^N->bool)->bool = {}")),3,6;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "uu:real^N->bool"; parse_term "cc:(real^N->bool)->bool"]),2;
+|miz})) in
+  let DIMENSION_LE_CLOSED_IN_UNIONS = Miz3_inline.prove
    (`!u:real^N->bool c n.
        -- &1 <= n /\ COUNTABLE c /\
        (!s. s IN c
             ==> closed_in (subtopology euclidean u) s /\ dimension s <= n)
        ==> dimension(UNIONS c) <= n`,
-    REPEAT GEN_TAC THEN ASM_CASES_TAC `n:int = -- &1` THENL
-     [ASM_REWRITE_TAC[DIMENSION_LE_MINUS1] THEN SET_TAC[]; ALL_TAC] THEN
-    ASM_CASES_TAC `&0:int <= n` THENL [ALL_TAC; ASM_INT_ARITH_TAC] THEN
-    DISCH_THEN(MP_TAC o CONJUNCT2) THEN MAP_EVERY (fun t -> SPEC_TAC(t,t))
-     [`c:(real^N->bool)->bool`; `u:real^N->bool`] THEN
-    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM INT_OF_NUM_EXISTS]) THEN
-    POP_ASSUM_LIST(K ALL_TAC) THEN
-    DISCH_THEN(X_CHOOSE_THEN `n:num` SUBST1_TAC) THEN
-    SPEC_TAC(`n:num`,`d:num`) THEN
-    INDUCT_TAC THEN REWRITE_TAC[case0] THEN
-    MAP_EVERY X_GEN_TAC [`s:real^N->bool`; `c:(real^N->bool)->bool`] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN
-     `!u. u IN c
-          ==> ?t r. DISJOINT t r /\ t UNION r = u /\
-                    dimension(t) <= &d /\
-                    dimension(r:real^N->bool) <= &0 /\
-                    (COUNTABLE UNION_OF closed_in (subtopology euclidean s)) t`
-    MP_TAC THENL
-     [X_GEN_TAC `u:real^N->bool` THEN DISCH_TAC THEN
-      MP_TAC(ISPECL [`u:real^N->bool`; `&(SUC d):int`] lemma) THEN
-      ASM_SIMP_TAC[INT_POS] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `t:real^N->bool` THEN
-      STRIP_TAC THEN EXISTS_TAC `u DIFF t:real^N->bool` THEN
-      ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [SET_TAC[]; ALL_TAC] THEN
-      ONCE_REWRITE_TAC[CONJ_ASSOC] THEN CONJ_TAC THENL
-       [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RATOR_CONV [UNION_OF]) THEN
-        REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-        X_GEN_TAC `b:(real^N->bool)->bool` THEN
-        REWRITE_TAC[GSYM INT_OF_NUM_SUC; INT_ARITH `(x + y) - y:int = x`] THEN
-        REPEAT STRIP_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
-        MATCH_MP_TAC(SET_RULE `t SUBSET u ==> t UNION (u DIFF t) = u`) THEN
-        EXPAND_TAC "t" THEN REWRITE_TAC[UNIONS_SUBSET] THEN
-        ASM_MESON_TAC[CLOSED_IN_IMP_SUBSET];
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          UNION_OF_MONO)) THEN
-        REWRITE_TAC[] THEN ASM_MESON_TAC[CLOSED_IN_TRANS]];
-      REWRITE_TAC[RIGHT_IMP_EXISTS_THM; SKOLEM_THM; LEFT_IMP_EXISTS_THM]] THEN
-    MAP_EVERY X_GEN_TAC
-     [`t:(real^N->bool)->(real^N->bool)`;
-      `r:(real^N->bool)->(real^N->bool)`] THEN
-    DISCH_TAC THEN
-    SUBGOAL_THEN
-     `UNIONS c = UNIONS (IMAGE (t:(real^N->bool)->(real^N->bool)) c) UNION
-                 (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c))`
-    SUBST1_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[GSYM INT_OF_NUM_SUC] THEN
-    W(MP_TAC o PART_MATCH lhand DIMENSION_UNION_LE_BASIC o lhand o snd) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] INT_LE_TRANS) THEN
-    MATCH_MP_TAC(INT_ARITH
-     `x:int <= d /\ y <= &0 ==> x + y + &1 <= d + &1`) THEN
-    CONJ_TAC THENL
-     [SUBGOAL_THEN
-       `(COUNTABLE UNION_OF
-          (\c. closed_in (subtopology euclidean s) c /\ dimension c <= &d))
-        (UNIONS (IMAGE (t:(real^N->bool)->(real^N->bool)) c))`
-      MP_TAC THENL
-       [MATCH_MP_TAC COUNTABLE_UNION_OF_UNIONS THEN
-        ASM_SIMP_TAC[COUNTABLE_IMAGE; FORALL_IN_IMAGE] THEN
-        X_GEN_TAC `d:real^N->bool` THEN DISCH_TAC THEN
-        REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `d:real^N->bool`)) THEN
-        ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-        FIRST_X_ASSUM(MP_TAC  o GEN_REWRITE_RULE RATOR_CONV [UNION_OF]) THEN
-        REWRITE_TAC[UNION_OF] THEN MATCH_MP_TAC MONO_EXISTS THEN
-        X_GEN_TAC `v:(real^N->bool)->bool` THEN
-        STRIP_TAC THEN ASM_SIMP_TAC[] THEN
-        X_GEN_TAC `b:real^N->bool` THEN DISCH_TAC THEN TRANS_TAC INT_LE_TRANS
-         `dimension((t:(real^N->bool)->(real^N->bool)) d)` THEN
-        ASM_SIMP_TAC[] THEN MATCH_MP_TAC DIMENSION_SUBSET THEN
-        ASM SET_TAC[];
-        REWRITE_TAC[UNION_OF] THEN
-        DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN ASM_REWRITE_TAC[] THEN
-        FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]];
-      REWRITE_TAC[UNIONS_DIFF] THEN
-      MATCH_MP_TAC case0 THEN
-      EXISTS_TAC `UNIONS (IMAGE (r:(real^N->bool)->(real^N->bool)) c) DIFF
-                  UNIONS (IMAGE t c)` THEN
-      ASM_SIMP_TAC[COUNTABLE_IMAGE; SIMPLE_IMAGE; FORALL_IN_IMAGE] THEN
-      X_GEN_TAC `d:real^N->bool` THEN DISCH_TAC THEN CONJ_TAC THENL
-       [SUBGOAL_THEN
-         `r d DIFF UNIONS (IMAGE (t:(real^N->bool)->(real^N->bool)) c) =
-          (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)) INTER d`
-        SUBST1_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-        MATCH_MP_TAC CLOSED_IN_SUBTOPOLOGY_INTER_SUBSET THEN
-        EXISTS_TAC `s:real^N->bool` THEN
-        ASM_SIMP_TAC[CLOSED_IN_INTER; CLOSED_IN_REFL] THEN
-        MATCH_MP_TAC(SET_RULE
-         `(!x. x IN c ==> x SUBSET s) ==> UNIONS c DIFF t SUBSET s`) THEN
-        REWRITE_TAC[FORALL_IN_IMAGE] THEN
-        X_GEN_TAC `b:real^N->bool` THEN STRIP_TAC THEN
-        TRANS_TAC SUBSET_TRANS `b:real^N->bool` THEN CONJ_TAC THENL
-         [ASM SET_TAC[]; ASM_MESON_TAC[CLOSED_IN_IMP_SUBSET]];
-        TRANS_TAC INT_LE_TRANS
-         `dimension((r:(real^N->bool)->(real^N->bool)) d)` THEN
-        ASM_SIMP_TAC[] THEN MATCH_MP_TAC DIMENSION_SUBSET THEN
-        SET_TAC[]]]) in
+    ("@binding:Multivariate/paths.ml:23114:38:__miz3_local_1144062:0", {miz|!u (c :(real^N->bool)->bool) n.
+    int_le (int_neg (int_of_num 1)) n /\
+    COUNTABLE (c :(real^N->bool)->bool) /\
+    (!s.
+         s IN (c :(real^N->bool)->bool)
+         ==> closed_in (subtopology euclidean u) s /\
+             int_le (dimension s) n)
+    ==> int_le (dimension (UNIONS (c :(real^N->bool)->bool))) n [1]
+proof
+  let u be real^N->bool;
+  let c be (real^N->bool)->bool;
+  let n be int;
+  n = int_neg (int_of_num 1)
+  ==> int_le (int_neg (int_of_num 1)) n /\
+      COUNTABLE c /\
+      (!s.
+           s IN c
+           ==> closed_in (subtopology euclidean u) s /\
+               int_le (dimension s) n)
+  ==> int_le (dimension (UNIONS c)) n [2]
+  proof
+    assume n = int_neg (int_of_num 1) [3];
+    int_le (int_neg (int_of_num 1)) (int_neg (int_of_num 1)) /\
+    COUNTABLE c /\
+    (!s. s IN c ==> closed_in (subtopology euclidean u) s /\ s = {})
+    ==> UNIONS c = {} [4] by MIZ3_HOL_CONTEXT [""] (SET_TAC []),3;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [DIMENSION_LE_MINUS1]),3,4;
+  ~(n = int_neg (int_of_num 1))
+  ==> int_le (int_neg (int_of_num 1)) n /\
+      COUNTABLE c /\
+      (!s.
+           s IN c
+           ==> closed_in (subtopology euclidean u) s /\
+               int_le (dimension s) n)
+  ==> int_le (dimension (UNIONS c)) n [5]
+  proof
+    assume ~(n = int_neg (int_of_num 1)) [6];
+    int_le (int_of_num 0) n
+    ==> int_le (int_neg (int_of_num 1)) n /\
+    COUNTABLE c /\
+    (!s.
+    s IN c
+    ==> closed_in (subtopology euclidean u) s /\ int_le (dimension s) n)
+    ==> int_le (dimension (UNIONS c)) n [7]
+    proof
+      assume int_le (int_of_num 0) n [8];
+      !n u (c :(real^N->bool)->bool).
+          COUNTABLE (c :(real^N->bool)->bool) /\
+          (!s.
+               s IN (c :(real^N->bool)->bool)
+               ==> closed_in (subtopology euclidean u) s /\
+                   int_le (dimension s) (int_of_num n))
+          ==> int_le (dimension (UNIONS (c :(real^N->bool)->bool)))
+              (int_of_num n) [9]
+      proof
+        let n be num;
+        !u (c :(real^N->bool)->bool).
+            COUNTABLE (c :(real^N->bool)->bool) /\
+            (!s.
+                 s IN (c :(real^N->bool)->bool)
+                 ==> closed_in (subtopology euclidean u) s /\
+                     int_le (dimension s) (int_of_num 0))
+            ==> int_le (dimension (UNIONS (c :(real^N->bool)->bool)))
+                (int_of_num 0) [10]
+          from exec_tactic "let case0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22976:14:__miz3_local_1136574:0\" in\nREWRITE_TAC [case0]";
+        !d.
+            (!u (c :(real^N->bool)->bool).
+                 COUNTABLE (c :(real^N->bool)->bool) /\
+                 (!s.
+                      s IN (c :(real^N->bool)->bool)
+                      ==> closed_in (subtopology euclidean u) s /\
+                          int_le (dimension s) (int_of_num d))
+                 ==> int_le
+                     (dimension (UNIONS (c :(real^N->bool)->bool)))
+                     (int_of_num d))
+            ==> (!u (c :(real^N->bool)->bool).
+                     COUNTABLE (c :(real^N->bool)->bool) /\
+                     (!s.
+                          s IN (c :(real^N->bool)->bool)
+                          ==> closed_in (subtopology euclidean u) s /\
+                              int_le (dimension s) (int_of_num (SUC d)))
+                     ==> int_le
+                         (dimension (UNIONS (c :(real^N->bool)->bool)))
+                         (int_of_num (SUC d))) [11]
+        proof
+          let d be num;
+          assume !u (c :(real^N->bool)->bool).
+                     COUNTABLE (c :(real^N->bool)->bool) /\
+                     (!s.
+                          s IN (c :(real^N->bool)->bool)
+                          ==> closed_in (subtopology euclidean u) s /\
+                              int_le (dimension s) (int_of_num d))
+                     ==> int_le
+                         (dimension (UNIONS (c :(real^N->bool)->bool)))
+                         (int_of_num d) [12];
+          !s (c :(real^N->bool)->bool).
+              COUNTABLE (c :(real^N->bool)->bool) /\
+              (!s'.
+                   s' IN (c :(real^N->bool)->bool)
+                   ==> closed_in (subtopology euclidean s) s' /\
+                       int_le (dimension s') (int_of_num (SUC d)))
+              ==> int_le (dimension (UNIONS (c :(real^N->bool)->bool)))
+                  (int_of_num (SUC d)) [13]
+          proof
+            let s be real^N->bool;
+            let c be (real^N->bool)->bool;
+            (!s'.
+                 s' IN c
+                 ==> closed_in (subtopology euclidean s) s' /\
+                     int_le (dimension s') (int_of_num (SUC d)))
+            ==> COUNTABLE c
+            ==> int_le (dimension (UNIONS c)) (int_of_num (SUC d)) [14]
+            proof
+              assume !s'.
+                         s' IN c
+                         ==> closed_in (subtopology euclidean s) s' /\
+                             int_le (dimension s') (int_of_num (SUC d)) [15];
+              assume COUNTABLE c [16];
+              !u.
+                  u IN c
+                  ==> (?t r.
+                           DISJOINT t r /\
+                           t UNION r = u /\
+                           int_le (dimension t) (int_of_num d) /\
+                           int_le (dimension r) (int_of_num 0) /\
+                           (COUNTABLE UNION_OF
+                            closed_in (subtopology euclidean s))
+                           t) [17]
+              proof
+                let u be real^N->bool;
+                u IN c
+                ==> (?t r.
+                         DISJOINT t r /\
+                         t UNION r = u /\
+                         int_le (dimension t) (int_of_num d) /\
+                         int_le (dimension r) (int_of_num 0) /\
+                         (COUNTABLE UNION_OF
+                          closed_in (subtopology euclidean s))
+                         t) [18]
+                proof
+                  assume u IN c [19];
+                  !t.
+                      (COUNTABLE UNION_OF
+                       (\c.
+                            closed_in (subtopology euclidean u) c /\
+                            int_le (dimension c)
+                            (int_sub (int_of_num (SUC d))
+                            (int_of_num 1))))
+                      t /\
+                      int_le (dimension (u DIFF t)) (int_of_num 0)
+                      ==> (?r.
+                               DISJOINT t r /\
+                               t UNION r = u /\
+                               int_le (dimension t) (int_of_num d) /\
+                               int_le (dimension r) (int_of_num 0) /\
+                               (COUNTABLE UNION_OF
+                                closed_in (subtopology euclidean s))
+                               t) [20]
+                  proof
+                    let t be real^N->bool;
+                    int_le (dimension (u DIFF t)) (int_of_num 0)
+                    ==> (COUNTABLE UNION_OF
+                         (\c.
+                              closed_in (subtopology euclidean u) c /\
+                              int_le (dimension c)
+                              (int_sub (int_of_num (SUC d))
+                              (int_of_num 1))))
+                        t
+                    ==> (?r.
+                             DISJOINT t r /\
+                             t UNION r = u /\
+                             int_le (dimension t) (int_of_num d) /\
+                             int_le (dimension r) (int_of_num 0) /\
+                             (COUNTABLE UNION_OF
+                              closed_in (subtopology euclidean s))
+                             t) [21]
+                    proof
+                      assume int_le (dimension (u DIFF t))
+                             (int_of_num 0) [22];
+                      assume (COUNTABLE UNION_OF
+                              (\c.
+                                   closed_in (subtopology euclidean u)
+                                   c /\
+                                   int_le (dimension c)
+                                   (int_sub (int_of_num (SUC d))
+                                   (int_of_num 1))))
+                             t [23];
+                      DISJOINT t (u DIFF t) [24]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (SET_TAC []),12,16,15,19,23,22;
+                      !b.
+                          COUNTABLE b /\
+                          (!c.
+                               c IN b
+                               ==> closed_in (subtopology euclidean u)
+                                   c /\
+                                   int_le (dimension c)
+                                   (int_sub (int_of_num (SUC d))
+                                   (int_of_num 1))) /\
+                          UNIONS b = t
+                          ==> t UNION u DIFF t = u /\
+                              int_le (dimension t) (int_of_num d) [25]
+                      proof
+                        let b be (real^N->bool)->bool;
+                        UNIONS b = t
+                        ==> (!c.
+                                 c IN b
+                                 ==> closed_in
+                                     (subtopology euclidean u)
+                                     c /\
+                                     int_le (dimension c)
+                                     (int_of_num d))
+                        ==> COUNTABLE b
+                        ==> t UNION u DIFF t = u [26]
+                        proof
+                          assume UNIONS b = t [27];
+                          assume !c.
+                                     c IN b
+                                     ==> closed_in
+                                         (subtopology euclidean u)
+                                         c /\
+                                         int_le (dimension c)
+                                         (int_of_num d) [28];
+                          assume COUNTABLE b [29];
+                          !s. s IN b ==> s SUBSET u [30]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET]),12,16,15,19,22,29,28,27;
+                          UNIONS b SUBSET u [31]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_SUBSET]),12,16,15,19,22,29,28,27,30;
+                          t SUBSET u [32]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),12,16,15,19,22,29,28,27,31;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (SET_RULE (parse_term "t SUBSET u ==> t UNION (u DIFF t) = u"))),12,16,15,19,22,29,28,27,32;
+                        UNIONS b = t
+                        ==> (!c.
+                                 c IN b
+                                 ==> closed_in
+                                     (subtopology euclidean u)
+                                     c /\
+                                     int_le (dimension c)
+                                     (int_of_num d))
+                        ==> COUNTABLE b
+                        ==> int_le (dimension t) (int_of_num d) [33]
+                        proof
+                          assume UNIONS b = t [34];
+                          assume !c.
+                                     c IN b
+                                     ==> closed_in
+                                         (subtopology euclidean u)
+                                         c /\
+                                         int_le (dimension c)
+                                         (int_of_num d) [35];
+                          assume COUNTABLE b [36];
+                        qed
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),12,16,15,19,22,36,35,34;
+                        COUNTABLE b /\
+                        (!c.
+                             c IN b
+                             ==> closed_in (subtopology euclidean u) c /\
+                                 int_le (dimension c) (int_of_num d)) /\
+                        UNIONS b = t
+                        ==> t UNION u DIFF t = u /\
+                            int_le (dimension t) (int_of_num d) [37]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (REPEAT STRIP_TAC),12,16,15,19,22,26,33;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [GSYM INT_OF_NUM_SUC; INT_ARITH (parse_term "(x + y) - y:int = x")]),12,16,15,19,22,37;
+                      !u'.
+                          COUNTABLE u' /\
+                          (!c.
+                               c IN u'
+                               ==> closed_in (subtopology euclidean u)
+                                   c /\
+                                   int_le (dimension c)
+                                   (int_sub (int_of_num (SUC d))
+                                   (int_of_num 1))) /\
+                          UNIONS u' = t
+                          ==> t UNION u DIFF t = u /\
+                              int_le (dimension t) (int_of_num d) [38]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "b:(real^N->bool)->bool")),12,16,15,19,22,25;
+                      (\s.
+                           ?u'.
+                               COUNTABLE u' /\
+                               (!c.
+                                    c IN u'
+                                    ==> (\c.
+                                             closed_in
+                                             (subtopology euclidean u)
+                                             c /\
+                                             int_le (dimension c)
+                                             (int_sub
+                                              (int_of_num (SUC d))
+                                             (int_of_num 1)))
+                                        c) /\
+                               UNIONS u' = s)
+                      t
+                      ==> t UNION u DIFF t = u /\
+                          int_le (dimension t) (int_of_num d) [39]
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM])),12,16,15,19,22,38;
+                      t UNION u DIFF t = u /\
+                      int_le (dimension t) (int_of_num d) [40]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RATOR_CONV [UNION_OF]))),12,16,15,19,23,22,39;
+                      !x.
+                          closed_in (subtopology euclidean u) x /\
+                          int_le (dimension x)
+                          (int_sub (int_of_num (SUC d)) (int_of_num 1))
+                          ==> closed_in (subtopology euclidean s) x [41]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_TRANS]),12,16,15,19,22;
+                      !x.
+                          (\c.
+                               closed_in (subtopology euclidean u) c /\
+                               int_le (dimension c)
+                               (int_sub (int_of_num (SUC d))
+                               (int_of_num 1)))
+                          x
+                          ==> closed_in (subtopology euclidean s) x [42]
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),12,16,15,19,22,41;
+                      (COUNTABLE UNION_OF
+                       closed_in (subtopology euclidean s))
+                      t [43]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] UNION_OF_MONO)))),12,16,15,19,23,22,42;
+                      (t UNION u DIFF t = u /\
+                       int_le (dimension t) (int_of_num d)) /\
+                      (COUNTABLE UNION_OF
+                       closed_in (subtopology euclidean s))
+                      t [44]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,16,15,19,23,22,40,43;
+                      t UNION u DIFF t = u /\
+                      int_le (dimension t) (int_of_num d) /\
+                      (COUNTABLE UNION_OF
+                       closed_in (subtopology euclidean s))
+                      t [45]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CONJ_ASSOC]),12,16,15,19,23,22,44;
+                      DISJOINT t (u DIFF t) /\
+                      t UNION u DIFF t = u /\
+                      int_le (dimension t) (int_of_num d) /\
+                      (COUNTABLE UNION_OF
+                       closed_in (subtopology euclidean s))
+                      t [46]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,16,15,19,23,22,24,45;
+                      DISJOINT t (u DIFF t) /\
+                      t UNION u DIFF t = u /\
+                      int_le (dimension t) (int_of_num d) /\
+                      int_le (dimension (u DIFF t)) (int_of_num 0) /\
+                      (COUNTABLE UNION_OF
+                       closed_in (subtopology euclidean s))
+                      t [47]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,16,15,19,23,22,46;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u DIFF t:real^N->bool")),12,16,15,19,23,22,47;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),12,16,15,19,21;
+                  (?t.
+                       (COUNTABLE UNION_OF
+                        (\c.
+                             closed_in (subtopology euclidean u) c /\
+                             int_le (dimension c)
+                             (int_sub (int_of_num (SUC d))
+                             (int_of_num 1))))
+                       t /\
+                       int_le (dimension (u DIFF t)) (int_of_num 0))
+                  ==> (?t r.
+                           DISJOINT t r /\
+                           t UNION r = u /\
+                           int_le (dimension t) (int_of_num d) /\
+                           int_le (dimension r) (int_of_num 0) /\
+                           (COUNTABLE UNION_OF
+                            closed_in (subtopology euclidean s))
+                           t) [48]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),12,16,15,19,20;
+                  (int_le (dimension u) (int_of_num (SUC d)) /\
+                   int_le (int_of_num 0) (int_of_num (SUC d))
+                   ==> (?t.
+                            (COUNTABLE UNION_OF
+                             (\c.
+                                  closed_in (subtopology euclidean u) c /\
+                                  int_le (dimension c)
+                                  (int_sub (int_of_num (SUC d))
+                                  (int_of_num 1))))
+                            t /\
+                            int_le (dimension (u DIFF t))
+                            (int_of_num 0)))
+                  ==> (?t r.
+                           DISJOINT t r /\
+                           t UNION r = u /\
+                           int_le (dimension t) (int_of_num d) /\
+                           int_le (dimension r) (int_of_num 0) /\
+                           (COUNTABLE UNION_OF
+                            closed_in (subtopology euclidean s))
+                           t) [49]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [INT_POS]),12,16,15,19,48;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22910:14:__miz3_local_1133027:0\" in\nMP_TAC\n  (ISPECL [parse_term \"u:real^N->bool\"; parse_term \"&(SUC d):int\"] lemma)"),12,16,15,19,49;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),12,16,15,18;
+              !r t.
+                  (!u.
+                       u IN c
+                       ==> DISJOINT (t u) (r u) /\
+                           t u UNION r u = u /\
+                           int_le (dimension (t u)) (int_of_num d) /\
+                           int_le (dimension (r u)) (int_of_num 0) /\
+                           (COUNTABLE UNION_OF
+                            closed_in (subtopology euclidean s))
+                           (t u))
+                  ==> int_le (dimension (UNIONS c))
+                      (int_of_num (SUC d)) [50]
+              proof
+                let r t be (real^N->bool)->real^N->bool;
+                (!u.
+                     u IN c
+                     ==> DISJOINT (t u) (r u) /\
+                         t u UNION r u = u /\
+                         int_le (dimension (t u)) (int_of_num d) /\
+                         int_le (dimension (r u)) (int_of_num 0) /\
+                         (COUNTABLE UNION_OF
+                          closed_in (subtopology euclidean s))
+                         (t u))
+                ==> int_le (dimension (UNIONS c)) (int_of_num (SUC d)) [51]
+                proof
+                  assume !u.
+                             u IN c
+                             ==> DISJOINT (t u) (r u) /\
+                                 t u UNION r u = u /\
+                                 int_le (dimension (t u))
+                                 (int_of_num d) /\
+                                 int_le (dimension (r u))
+                                 (int_of_num 0) /\
+                                 (COUNTABLE UNION_OF
+                                  closed_in (subtopology euclidean s))
+                                 (t u) [52];
+                  UNIONS c =
+                  UNIONS (IMAGE t c) UNION
+                  UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c) [53]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM SET_TAC []),12,16,15,52;
+                  !d'.
+                      d' IN c
+                      ==> (COUNTABLE UNION_OF
+                           (\c.
+                                closed_in (subtopology euclidean s) c /\
+                                int_le (dimension c) (int_of_num d)))
+                          (t d') [54]
+                  proof
+                    let d be real^N->bool;
+                    (d :real^N->bool) IN c
+                    ==> (COUNTABLE UNION_OF
+                         (\c.
+                              closed_in (subtopology euclidean s) c /\
+                              int_le (dimension c)
+                              (int_of_num (d :num))))
+                        (t (d :real^N->bool)) [55]
+                    proof
+                      assume (d :real^N->bool) IN c [56];
+                      (COUNTABLE UNION_OF
+                       closed_in (subtopology euclidean s))
+                      (t (d :real^N->bool))
+                      ==> int_le (dimension (r (d :real^N->bool)))
+                          (int_of_num 0)
+                      ==> int_le (dimension (t (d :real^N->bool)))
+                          (int_of_num (d :num))
+                      ==> t (d :real^N->bool) UNION r (d :real^N->bool) =
+                          (d :real^N->bool)
+                      ==> DISJOINT (t (d :real^N->bool))
+                          (r (d :real^N->bool))
+                      ==> int_le (dimension (d :real^N->bool))
+                          (int_of_num (SUC (d :num)))
+                      ==> closed_in (subtopology euclidean s)
+                          (d :real^N->bool)
+                      ==> (!c.
+                               COUNTABLE c /\
+                               (!s.
+                                    s IN c
+                                    ==> closed_in
+                                        (subtopology euclidean
+                                        (d :real^N->bool))
+                                        s /\
+                                        int_le (dimension s)
+                                        (int_of_num (d :num)))
+                               ==> int_le (dimension (UNIONS c))
+                                   (int_of_num (d :num)))
+                      ==> (COUNTABLE UNION_OF
+                           (\c.
+                                closed_in (subtopology euclidean s) c /\
+                                int_le (dimension c)
+                                (int_of_num (d :num))))
+                          (t (d :real^N->bool)) [57]
+                      proof
+                        assume (COUNTABLE UNION_OF
+                                closed_in (subtopology euclidean s))
+                               (t (d :real^N->bool)) [58];
+                        assume int_le (dimension (r (d :real^N->bool)))
+                               (int_of_num 0) [59];
+                        assume int_le (dimension (t (d :real^N->bool)))
+                               (int_of_num (d :num)) [60];
+                        assume t (d :real^N->bool) UNION
+                               r (d :real^N->bool) =
+                               (d :real^N->bool) [61];
+                        assume DISJOINT (t (d :real^N->bool))
+                               (r (d :real^N->bool)) [62];
+                        assume int_le (dimension (d :real^N->bool))
+                               (int_of_num (SUC (d :num))) [63];
+                        assume closed_in (subtopology euclidean s)
+                               (d :real^N->bool) [64];
+                        assume !c.
+                                   COUNTABLE c /\
+                                   (!s.
+                                        s IN c
+                                        ==> closed_in
+                                            (subtopology euclidean
+                                            (d :real^N->bool))
+                                            s /\
+                                            int_le (dimension s)
+                                            (int_of_num (d :num)))
+                                   ==> int_le (dimension (UNIONS c))
+                                       (int_of_num (d :num)) [65];
+                        !v.
+                            COUNTABLE v /\
+                            (!c.
+                                 c IN v
+                                 ==> closed_in
+                                     (subtopology euclidean s)
+                                     c) /\
+                            UNIONS v = t (d :real^N->bool)
+                            ==> COUNTABLE v /\
+                                (!c.
+                                     c IN v
+                                     ==> closed_in
+                                         (subtopology euclidean s)
+                                         c /\
+                                         int_le (dimension c)
+                                         (int_of_num (d :num))) /\
+                                UNIONS v = t (d :real^N->bool) [66]
+                        proof
+                          let v be (real^N->bool)->bool;
+                          UNIONS v = t (d :real^N->bool)
+                          ==> (!c.
+                                   c IN v
+                                   ==> closed_in
+                                       (subtopology euclidean s)
+                                       c)
+                          ==> COUNTABLE v
+                          ==> COUNTABLE v /\
+                              (!c.
+                                   c IN v
+                                   ==> closed_in
+                                       (subtopology euclidean s)
+                                       c /\
+                                       int_le (dimension c)
+                                       (int_of_num (d :num))) /\
+                              UNIONS v = t (d :real^N->bool) [67]
+                          proof
+                            assume UNIONS v = t (d :real^N->bool) [68];
+                            assume !c.
+                                       c IN v
+                                       ==> closed_in
+                                           (subtopology euclidean s)
+                                           c [69];
+                            assume COUNTABLE v [70];
+                            !b.
+                                b IN v
+                                ==> int_le (dimension b)
+                                    (int_of_num (d :num)) [71]
+                            proof
+                              let b be real^N->bool;
+                              b IN v
+                              ==> int_le (dimension b)
+                                  (int_of_num (d :num)) [72]
+                              proof
+                                assume b IN v [73];
+                                b SUBSET t (d :real^N->bool) [74]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),16,56,65,64,63,62,61,60,59,70,69,68,73;
+                                int_le (dimension b)
+                                (dimension (t (d :real^N->bool))) [75]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DIMENSION_SUBSET),16,56,65,64,63,62,61,60,59,70,69,68,73,74;
+                                int_le (dimension b)
+                                (dimension (t (d :real^N->bool))) /\
+                                int_le
+                                (dimension (t (d :real^N->bool)))
+                                (int_of_num (d :num)) [76]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),16,56,65,64,63,62,61,60,59,70,69,68,73,75;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC INT_LE_TRANS
+  (parse_term "dimension((t:(real^N->bool)->(real^N->bool)) d)")),16,56,65,64,63,62,61,60,59,70,69,68,73,76;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),16,56,65,64,63,62,61,60,59,70,69,68,72;
+                            !c.
+                                c IN v
+                                ==> int_le (dimension c)
+                                    (int_of_num (d :num)) [77]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "b:real^N->bool")),16,56,65,64,63,62,61,60,59,70,69,68,71;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),16,56,65,64,63,62,61,60,59,70,69,68,77;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),16,56,65,64,63,62,61,60,59,67;
+                        !u.
+                            COUNTABLE u /\
+                            (!c.
+                                 c IN u
+                                 ==> closed_in
+                                     (subtopology euclidean s)
+                                     c) /\
+                            UNIONS u = t (d :real^N->bool)
+                            ==> COUNTABLE u /\
+                                (!c.
+                                     c IN u
+                                     ==> closed_in
+                                         (subtopology euclidean s)
+                                         c /\
+                                         int_le (dimension c)
+                                         (int_of_num (d :num))) /\
+                                UNIONS u = t (d :real^N->bool) [78]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "v:(real^N->bool)->bool")),16,56,65,64,63,62,61,60,59,66;
+                        (?u.
+                             COUNTABLE u /\
+                             (!c.
+                                  c IN u
+                                  ==> closed_in
+                                      (subtopology euclidean s)
+                                      c) /\
+                             UNIONS u = t (d :real^N->bool))
+                        ==> (?u.
+                                 COUNTABLE u /\
+                                 (!c.
+                                      c IN u
+                                      ==> closed_in
+                                          (subtopology euclidean s)
+                                          c /\
+                                          int_le (dimension c)
+                                          (int_of_num (d :num))) /\
+                                 UNIONS u = t (d :real^N->bool)) [79]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),16,56,65,64,63,62,61,60,59,78;
+                        (\s'.
+                             ?u.
+                                 COUNTABLE u /\
+                                 (!c.
+                                      c IN u
+                                      ==> closed_in
+                                          (subtopology euclidean s)
+                                          c) /\
+                                 UNIONS u = s')
+                        (t (d :real^N->bool))
+                        ==> (COUNTABLE UNION_OF
+                             (\c.
+                                  closed_in (subtopology euclidean s) c /\
+                                  int_le (dimension c)
+                                  (int_of_num (d :num))))
+                            (t (d :real^N->bool)) [80]
+                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNION_OF])),16,56,65,64,63,62,61,60,59,79;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RATOR_CONV [UNION_OF]))),16,56,65,64,63,62,61,60,59,58,80;
+                      (!c.
+                           COUNTABLE c /\
+                           (!s.
+                                s IN c
+                                ==> closed_in
+                                    (subtopology euclidean
+                                    (d :real^N->bool))
+                                    s /\
+                                    int_le (dimension s)
+                                    (int_of_num (d :num)))
+                           ==> int_le (dimension (UNIONS c))
+                               (int_of_num (d :num)))
+                      ==> closed_in (subtopology euclidean s)
+                          (d :real^N->bool) /\
+                          int_le (dimension (d :real^N->bool))
+                          (int_of_num (SUC (d :num)))
+                      ==> DISJOINT (t (d :real^N->bool))
+                          (r (d :real^N->bool)) /\
+                          t (d :real^N->bool) UNION r (d :real^N->bool) =
+                          (d :real^N->bool) /\
+                          int_le (dimension (t (d :real^N->bool)))
+                          (int_of_num (d :num)) /\
+                          int_le (dimension (r (d :real^N->bool)))
+                          (int_of_num 0) /\
+                          (COUNTABLE UNION_OF
+                           closed_in (subtopology euclidean s))
+                          (t (d :real^N->bool))
+                      ==> (COUNTABLE UNION_OF
+                           (\c.
+                                closed_in (subtopology euclidean s) c /\
+                                int_le (dimension c)
+                                (int_of_num (d :num))))
+                          (t (d :real^N->bool)) [81]
+                        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC),16,56,57;
+                      (!c.
+                           COUNTABLE c /\
+                           (!s.
+                                s IN c
+                                ==> closed_in
+                                    (subtopology euclidean
+                                    (d :real^N->bool))
+                                    s /\
+                                    int_le (dimension s)
+                                    (int_of_num (d :num)))
+                           ==> int_le (dimension (UNIONS c))
+                               (int_of_num (d :num)))
+                      ==> ((d :real^N->bool) IN c
+                           ==> closed_in (subtopology euclidean s)
+                               (d :real^N->bool) /\
+                               int_le (dimension (d :real^N->bool))
+                               (int_of_num (SUC (d :num))))
+                      ==> ((d :real^N->bool) IN c
+                           ==> DISJOINT (t (d :real^N->bool))
+                               (r (d :real^N->bool)) /\
+                               t (d :real^N->bool) UNION
+                               r (d :real^N->bool) =
+                               (d :real^N->bool) /\
+                               int_le (dimension (t (d :real^N->bool)))
+                               (int_of_num (d :num)) /\
+                               int_le (dimension (r (d :real^N->bool)))
+                               (int_of_num 0) /\
+                               (COUNTABLE UNION_OF
+                                closed_in (subtopology euclidean s))
+                               (t (d :real^N->bool)))
+                      ==> (COUNTABLE UNION_OF
+                           (\c.
+                                closed_in (subtopology euclidean s) c /\
+                                int_le (dimension c)
+                                (int_of_num (d :num))))
+                          (t (d :real^N->bool)) [82]
+                        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),16,56,81;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "d:real^N->bool"))))),12,16,15,52,56,82;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_TAC),12,16,15,52,55;
+                  !x.
+                      x IN c
+                      ==> (COUNTABLE UNION_OF
+                           (\c.
+                                closed_in (subtopology euclidean s) c /\
+                                int_le (dimension c) (int_of_num d)))
+                          (t x) [83]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "d:real^N->bool")),12,16,15,52,54;
+                  COUNTABLE (IMAGE t c) /\
+                  (!s'.
+                       s' IN IMAGE t c
+                       ==> (COUNTABLE UNION_OF
+                            (\c.
+                                 closed_in (subtopology euclidean s) c /\
+                                 int_le (dimension c) (int_of_num d)))
+                           s') [84]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [COUNTABLE_IMAGE; FORALL_IN_IMAGE]),12,16,15,52,83;
+                  (COUNTABLE UNION_OF
+                   (\c.
+                        closed_in (subtopology euclidean s) c /\
+                        int_le (dimension c) (int_of_num d)))
+                  (UNIONS (IMAGE t c)) [85]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC COUNTABLE_UNION_OF_UNIONS),12,16,15,52,84;
+                  !u.
+                      UNIONS (IMAGE t c) = UNIONS u
+                      ==> (!c.
+                               c IN u
+                               ==> closed_in (subtopology euclidean s)
+                                   c /\
+                                   int_le (dimension c) (int_of_num d))
+                      ==> COUNTABLE u
+                      ==> int_le (dimension (UNIONS (IMAGE t c)))
+                          (int_of_num d) [86]
+                  proof
+                    let u be (real^N->bool)->bool;
+                    assume UNIONS (IMAGE t c) =
+                           UNIONS (u :(real^N->bool)->bool) [87];
+                    assume !c.
+                               c IN (u :(real^N->bool)->bool)
+                               ==> closed_in (subtopology euclidean s)
+                                   c /\
+                                   int_le (dimension c) (int_of_num d) [88];
+                    assume COUNTABLE (u :(real^N->bool)->bool) [89];
+                    ?u'.
+                        COUNTABLE (u :(real^N->bool)->bool) /\
+                        (!s.
+                             s IN (u :(real^N->bool)->bool)
+                             ==> closed_in (subtopology euclidean u') s /\
+                                 int_le (dimension s) (int_of_num d)) [90]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),16,15,52,89,88,87;
+                    int_le
+                    (dimension (UNIONS (u :(real^N->bool)->bool)))
+                    (int_of_num d) [91]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),12,16,15,52,89,88,87,90;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,16,15,52,89,88,87,91;
+                  (?u.
+                       COUNTABLE u /\
+                       (!c.
+                            c IN u
+                            ==> closed_in (subtopology euclidean s) c /\
+                                int_le (dimension c) (int_of_num d)) /\
+                       UNIONS u = UNIONS (IMAGE t c))
+                  ==> int_le (dimension (UNIONS (IMAGE t c)))
+                      (int_of_num d) [92]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) STRIP_ASSUME_TAC GSYM)),12,16,15,52,86;
+                  (COUNTABLE UNION_OF
+                   (\c.
+                        closed_in (subtopology euclidean s) c /\
+                        int_le (dimension c) (int_of_num d)))
+                  (UNIONS (IMAGE t c))
+                  ==> int_le (dimension (UNIONS (IMAGE t c)))
+                      (int_of_num d) [93]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNION_OF]),12,16,15,52,92;
+                  int_le (dimension (UNIONS (IMAGE t c)))
+                  (int_of_num d) [94] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(COUNTABLE UNION_OF\n          (\\c. closed_in (subtopology euclidean s) c /\\ dimension c <= &d))\n        (UNIONS (IMAGE (t:(real^N->bool)->(real^N->bool)) c))")
+  MP_TAC),12,16,15,52,85,93;
+                  !d.
+                      d IN c
+                      ==> closed_in
+                          (subtopology euclidean
+                          (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                          (r d DIFF UNIONS (IMAGE t c)) /\
+                          int_le
+                          (dimension (r d DIFF UNIONS (IMAGE t c)))
+                          (int_of_num 0) [95]
+                  proof
+                    let d be real^N->bool;
+                    (d :real^N->bool) IN c
+                    ==> closed_in
+                        (subtopology euclidean
+                        (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                        (r (d :real^N->bool) DIFF UNIONS (IMAGE t c)) /\
+                        int_le
+                        (dimension
+                        (r (d :real^N->bool) DIFF UNIONS (IMAGE t c)))
+                        (int_of_num 0) [96]
+                    proof
+                      assume (d :real^N->bool) IN c [97];
+                      r (d :real^N->bool) DIFF UNIONS (IMAGE t c) =
+                      (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)) INTER
+                      (d :real^N->bool) [98]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),12,16,15,52,97;
+                      !b. b IN c ==> r b SUBSET s [99]
+                      proof
+                        let b be real^N->bool;
+                        b IN c ==> r b SUBSET s [100]
+                        proof
+                          assume b IN c [101];
+                          r b SUBSET b [102]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM SET_TAC []),12,16,15,52,97,101;
+                          b SUBSET s [103]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CLOSED_IN_IMP_SUBSET]),12,16,15,52,97,101;
+                          r b SUBSET b /\ b SUBSET s [104]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,16,15,52,97,101,102,103;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS (parse_term "b:real^N->bool")),12,16,15,52,97,101,104;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),12,16,15,52,97,100;
+                      !x. x IN c ==> r x SUBSET s [105]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "b:real^N->bool")),12,16,15,52,97,99;
+                      !x. x IN IMAGE r c ==> x SUBSET s [106]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_IMAGE]),12,16,15,52,97,105;
+                      UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c) SUBSET
+                      s [107]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term "(!x. x IN c ==> x SUBSET s) ==> UNIONS c DIFF t SUBSET s"))),12,16,15,52,97,106;
+                      closed_in (subtopology euclidean s)
+                      (s INTER (d :real^N->bool)) /\
+                      UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c) SUBSET
+                      s [108]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_IN_INTER; CLOSED_IN_REFL]),12,16,15,52,97,107;
+                      ?u.
+                          closed_in (subtopology euclidean u)
+                          (u INTER (d :real^N->bool)) /\
+                          UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c) SUBSET
+                          u [109]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "s:real^N->bool")),12,16,15,52,97,108;
+                      closed_in
+                      (subtopology euclidean
+                      (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                      ((UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)) INTER
+                       (d :real^N->bool)) [110]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_SUBTOPOLOGY_INTER_SUBSET),12,16,15,52,97,109;
+                      closed_in
+                      (subtopology euclidean
+                      (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                      (r (d :real^N->bool) DIFF UNIONS (IMAGE t c)) [111] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "r d DIFF UNIONS (IMAGE (t:(real^N->bool)->(real^N->bool)) c) =\n          (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)) INTER d")
+  SUBST1_TAC),12,16,15,52,97,98,110;
+                      r (d :real^N->bool) DIFF UNIONS (IMAGE t c) SUBSET
+                      r (d :real^N->bool) [112]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SET_TAC []),12,16,15,52,97;
+                      int_le
+                      (dimension
+                      (r (d :real^N->bool) DIFF UNIONS (IMAGE t c)))
+                      (dimension (r (d :real^N->bool))) [113]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DIMENSION_SUBSET),12,16,15,52,97,112;
+                      int_le
+                      (dimension
+                      (r (d :real^N->bool) DIFF UNIONS (IMAGE t c)))
+                      (dimension (r (d :real^N->bool))) /\
+                      int_le (dimension (r (d :real^N->bool)))
+                      (int_of_num 0) [114]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),12,16,15,52,97,113;
+                      int_le
+                      (dimension
+                      (r (d :real^N->bool) DIFF UNIONS (IMAGE t c)))
+                      (int_of_num 0) [115]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (TRANS_TAC INT_LE_TRANS
+  (parse_term "dimension((r:(real^N->bool)->(real^N->bool)) d)")),12,16,15,52,97,114;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),12,16,15,52,97,111,115;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_TAC),12,16,15,52,96;
+                  !x.
+                      x IN c
+                      ==> closed_in
+                          (subtopology euclidean
+                          (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                          (r x DIFF UNIONS (IMAGE t c)) /\
+                          int_le
+                          (dimension (r x DIFF UNIONS (IMAGE t c)))
+                          (int_of_num 0) [116]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "d:real^N->bool")),12,16,15,52,95;
+                  COUNTABLE
+                  {x DIFF UNIONS (IMAGE t c) | x | x IN IMAGE r c} /\
+                  (!s.
+                       s IN
+                       {x DIFF UNIONS (IMAGE t c) | x | x IN IMAGE r c}
+                       ==> closed_in
+                           (subtopology euclidean
+                           (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                           s /\
+                           int_le (dimension s) (int_of_num 0)) [117]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [COUNTABLE_IMAGE; SIMPLE_IMAGE; FORALL_IN_IMAGE]),12,16,15,52,116;
+                  ?u.
+                      COUNTABLE
+                      {x DIFF UNIONS (IMAGE t c) | x | x IN IMAGE r c} /\
+                      (!s.
+                           s IN
+                           {x DIFF UNIONS (IMAGE t c) | x | x IN
+                                                            IMAGE r c}
+                           ==> closed_in (subtopology euclidean u) s /\
+                               int_le (dimension s) (int_of_num 0)) [118]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "UNIONS (IMAGE (r:(real^N->bool)->(real^N->bool)) c) DIFF\n                  UNIONS (IMAGE t c)")),12,16,15,52,117;
+                  int_le
+                  (dimension
+                  (UNIONS
+                  {x DIFF UNIONS (IMAGE t c) | x | x IN IMAGE r c}))
+                  (int_of_num 0) [119]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let case0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/paths.ml:22976:14:__miz3_local_1136574:0\" in\nMATCH_MP_TAC case0"),12,16,15,52,118;
+                  int_le
+                  (dimension
+                  (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                  (int_of_num 0) [120]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_DIFF]),12,16,15,52,119;
+                  int_le (dimension (UNIONS (IMAGE t c)))
+                  (int_of_num d) /\
+                  int_le
+                  (dimension
+                  (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                  (int_of_num 0) [121]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),12,16,15,52,94,120;
+                  int_le
+                  (int_add (dimension (UNIONS (IMAGE t c)))
+                  (int_add
+                   (dimension
+                   (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                  (int_of_num 1)))
+                  (int_add (int_of_num d) (int_of_num 1)) [122]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (INT_ARITH (parse_term "x:int <= d /\\ y <= &0 ==> x + y + &1 <= d + &1"))),12,16,15,52,121;
+                  int_le
+                  (dimension
+                  (UNIONS (IMAGE t c) UNION
+                   UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                  (int_add (dimension (UNIONS (IMAGE t c)))
+                  (int_add
+                   (dimension
+                   (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                  (int_of_num 1)))
+                  ==> int_le
+                      (dimension
+                      (UNIONS (IMAGE t c) UNION
+                       UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                      (int_add (int_of_num d) (int_of_num 1)) [123]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] INT_LE_TRANS)),12,16,15,52,122;
+                  int_le
+                  (dimension
+                  (UNIONS (IMAGE t c) UNION
+                   UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                  (int_add (int_of_num d) (int_of_num 1)) [124] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (W
+  ((o) ((o) ((o) MP_TAC (PART_MATCH lhand DIMENSION_UNION_LE_BASIC)) lhand)
+     snd)),12,16,15,52,123;
+                  int_le
+                  (dimension
+                  (UNIONS (IMAGE t c) UNION
+                   UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c)))
+                  (int_of_num (SUC d)) [125]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM INT_OF_NUM_SUC]),12,16,15,52,124;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "UNIONS c = UNIONS (IMAGE (t:(real^N->bool)->(real^N->bool)) c) UNION\n                 (UNIONS (IMAGE r c) DIFF UNIONS (IMAGE t c))")
+  SUBST1_TAC),12,16,15,52,53,125;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),12,16,15,51;
+              !t r.
+                  (!u.
+                       u IN c
+                       ==> DISJOINT (t u) (r u) /\
+                           t u UNION r u = u /\
+                           int_le (dimension (t u)) (int_of_num d) /\
+                           int_le (dimension (r u)) (int_of_num 0) /\
+                           (COUNTABLE UNION_OF
+                            closed_in (subtopology euclidean s))
+                           (t u))
+                  ==> int_le (dimension (UNIONS c))
+                      (int_of_num (SUC d)) [126] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "t:(real^N->bool)->(real^N->bool)";
+  parse_term "r:(real^N->bool)->(real^N->bool)"]),12,16,15,50;
+              (!u.
+                   u IN c
+                   ==> (?t r.
+                            DISJOINT t r /\
+                            t UNION r = u /\
+                            int_le (dimension t) (int_of_num d) /\
+                            int_le (dimension r) (int_of_num 0) /\
+                            (COUNTABLE UNION_OF
+                             closed_in (subtopology euclidean s))
+                            t))
+              ==> int_le (dimension (UNIONS c)) (int_of_num (SUC d)) [127]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [RIGHT_IMP_EXISTS_THM; SKOLEM_THM; LEFT_IMP_EXISTS_THM]),12,16,15,126;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!u. u IN c\n          ==> ?t r. DISJOINT t r /\\ t UNION r = u /\\\n                    dimension(t) <= &d /\\\n                    dimension(r:real^N->bool) <= &0 /\\\n                    (COUNTABLE UNION_OF closed_in (subtopology euclidean s)) t")
+  MP_TAC),12,16,15,17,127;
+          qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),12,14;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "s:real^N->bool"; parse_term "c:(real^N->bool)->bool"]),12,13;
+        !d u (c :(real^N->bool)->bool).
+            COUNTABLE (c :(real^N->bool)->bool) /\
+            (!s.
+                 s IN (c :(real^N->bool)->bool)
+                 ==> closed_in (subtopology euclidean u) s /\
+                     int_le (dimension s) (int_of_num d))
+            ==> int_le (dimension (UNIONS (c :(real^N->bool)->bool)))
+                (int_of_num d) [128]
+          by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),10,11;
+      qed
+        by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "n:num"), (parse_term "d:num"))),128;
+      (?n'. n = (int_of_num n'))
+      ==> (!u (c :(real^N->bool)->bool).
+               COUNTABLE (c :(real^N->bool)->bool) /\
+               (!s.
+                    s IN (c :(real^N->bool)->bool)
+                    ==> closed_in (subtopology euclidean u) s /\
+                        int_le (dimension s) n)
+               ==> int_le
+                   (dimension (UNIONS (c :(real^N->bool)->bool)))
+                   n) [129]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "n:num") SUBST1_TAC)),9;
+      !u (c :(real^N->bool)->bool).
+          COUNTABLE (c :(real^N->bool)->bool) /\
+          (!s.
+               s IN (c :(real^N->bool)->bool)
+               ==> closed_in (subtopology euclidean u) s /\
+                   int_le (dimension s) n)
+          ==> int_le (dimension (UNIONS (c :(real^N->bool)->bool))) n [130]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM INT_OF_NUM_EXISTS]))),6,8,129;
+      COUNTABLE c /\
+      (!s.
+           s IN c
+           ==> closed_in (subtopology euclidean u) s /\
+               int_le (dimension s) n)
+      ==> int_le (dimension (UNIONS c)) n [131]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY (fun t -> SPEC_TAC (t, t))
+  [parse_term "c:(real^N->bool)->bool"; parse_term "u:real^N->bool"]),6,8,130;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT2)),6,8,131;
+    ~int_le (int_of_num 0) n
+    ==> int_le (int_neg (int_of_num 1)) n /\
+    COUNTABLE c /\
+    (!s.
+    s IN c
+    ==> closed_in (subtopology euclidean u) s /\ int_le (dimension s) n)
+    ==> int_le (dimension (UNIONS c)) n [132]
+    proof
+      assume ~int_le (int_of_num 0) n [133];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_INT_ARITH_TAC),6,133;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "&0:int <= n")),6,7,132;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = -- &1")),2,5;
+|miz})) in
   let DIMENSION_DECOMPOSITION = Miz3_inline.prove
    (`!s:real^N->bool n.
           &0 <= n

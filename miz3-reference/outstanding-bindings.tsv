@@ -108,8 +108,8 @@ selector	producer	independent_checker	run	detail
 @binding:EC/edwards25519.ml:59:4:PRIME_N25519:0	checked	errors=1,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
 @binding:EC/edwards25519.ml:81:4:EDWARDS_NONSINGULAR_25519:0	checked	errors=2,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	
 @binding:EC/edwards25519.ml:92:4:EDWARDS25519_GROUP:0	checked	errors=2,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
-@binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	candidate	inference time-out	runs/edwards448-group-order-reader-timeout/edwards448-order-witness-timeout/	Miz3 timed out in the ECGROUP_POW_CONV order-witness step with a 900-second inference limit
+@binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/edwards448.ml:153:4:GROUP_ELEMENT_ORDER_EDWARDS448_F448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/edwards448.ml:166:4:GROUP_ELEMENT_ORDER_EDWARDS448_H448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	timeout		runs/ec-structural-driver-prefix/3418b702d3329fbfa483/	240s
@@ -1271,6 +1271,7 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0	timeout		runs/paths-progressive/5d7b811b52f5c1c41a0c/	180s
 @binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
 @binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	timeout		runs/paths-progressive/5d7b811b52f5c1c41a0c/	180s
+@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	timeout		runs/multivariate-paths-original-prerequisites-fixed-local-proofs-after-timeout-retry/ba5bf07ff3d3b60c7868/	420s
 @binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0")
 @binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0")
 @binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0	check_failed		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	header=true errors=0,1,0
