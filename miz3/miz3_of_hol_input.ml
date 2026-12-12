@@ -731,7 +731,25 @@ module Miz3_hol_input = struct
            fails, run the source tactic before constructing the fallback. *)
         let candidate=Prooftree(([],tm),(label,apply),[]) in
         tactic_sketch ~replay:(fun () -> tree tm steps) candidate
-    | _ -> tactic_sketch (tree tm steps)
+    | _ ->
+        let ordinary=tactic_sketch (tree tm steps) in
+        match ordinary with
+        | Sketch(_,step) ->
+            let size=String.length(string_of_miz3_theorem step) in
+            if size < 131_072 then ordinary else
+            (* A short source tactic can produce many large intermediate
+               goals. Keep their verified proof as a single justification
+               when both readers accept it and it saves substantial space. *)
+            (try
+              let code=protected_tactic (quoted_tactic (text (printed tactic))) in
+              if String.length code > 4096 then ordinary else
+              let compact=Prooftree(([],tm),(code,exec_tactic code),[]) in
+              match Miz3_readable.checked !check_reader Miz3_readable.generate compact with
+              | Ok step when String.length(string_of_miz3_theorem step) <= size/2 ->
+                  Sketch("readable-direct",step)
+              | _ -> ordinary
+            with Failure _ | Noparse | Timeout -> ordinary)
+        | _ -> ordinary
 
   let shared = Hashtbl.create 16
 
