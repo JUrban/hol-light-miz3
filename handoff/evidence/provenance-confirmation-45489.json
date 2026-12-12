@@ -25,7 +25,8 @@
       "run": "runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85",
       "proof_count": 7,
       "checkpoint_archive": "cauchy-descendants-original-context/archives/435ff0e5d1ef6c048a85.zip",
-      "checkpoint_archive_sha256": "011b49a37971f5fb49af07ec17d28c07a389bbaa2e5a256d891f38eb4c480128"
+      "checkpoint_archive_sha256": "011b49a37971f5fb49af07ec17d28c07a389bbaa2e5a256d891f38eb4c480128",
+      "checkpoint_part": "native-118.zip"
     },
     {
       "run": "runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad",
@@ -52,7 +53,8 @@
       "run": "runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b",
       "proof_count": 71,
       "checkpoint_archive": "cauchy-descendants-original-context/archives/f198d505ae1ee9998a3b.zip",
-      "checkpoint_archive_sha256": "f59c18534b53c0c3d572c37dc3b977d936c5983940644256a8843356d33d14e9"
+      "checkpoint_archive_sha256": "f59c18534b53c0c3d572c37dc3b977d936c5983940644256a8843356d33d14e9",
+      "checkpoint_part": "native-118.zip"
     },
     {
       "run": "runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707",
@@ -135,7 +137,8 @@
       "run": "runs/elliptic-curve-driver/031e4564f7ab73086eb0",
       "proof_count": 199,
       "checkpoint_archive": "elliptic-curve-driver/archives/031e4564f7ab73086eb0.zip",
-      "checkpoint_archive_sha256": "a11ef191e5475c22187247fc2754f198500a51011d4f7af37b2a05742f0882cc"
+      "checkpoint_archive_sha256": "a11ef191e5475c22187247fc2754f198500a51011d4f7af37b2a05742f0882cc",
+      "checkpoint_part": "native-118.zip"
     },
     {
       "run": "runs/formal-arctangent-retry/24405e8174fca1fc57a3",
@@ -183,7 +186,8 @@
       "run": "runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71",
       "proof_count": 324,
       "checkpoint_archive": "functionspaces-resumed-edition-inputs/archives/4621c9b553b9f1481d71.zip",
-      "checkpoint_archive_sha256": "cb73d305a7c46c581a7cd29fa250b4bcf32336c1d136db4b63cf180ce499013b"
+      "checkpoint_archive_sha256": "cb73d305a7c46c581a7cd29fa250b4bcf32336c1d136db4b63cf180ce499013b",
+      "checkpoint_part": "native-118.zip"
     },
     {
       "run": "runs/geometric-algebra-rule-compositions/c2f2a4af4ec575987912",
@@ -350,7 +354,8 @@
       "run": "runs/polyhedral-original-context/1e528da3a05c039ba9cb",
       "proof_count": 279,
       "checkpoint_archive": "polyhedral-original-context/archives/1e528da3a05c039ba9cb.zip",
-      "checkpoint_archive_sha256": "1a71ea392dfce487b40545d62abb4de735c816716647410d9a3d7507defd4cea"
+      "checkpoint_archive_sha256": "1a71ea392dfce487b40545d62abb4de735c816716647410d9a3d7507defd4cea",
+      "checkpoint_part": "native-118.zip"
     },
     {
       "run": "runs/polyhedral-original-context/c1e24ee8d6aa7ce097db",
@@ -363,7 +368,8 @@
       "run": "runs/polyhedral-original-context/e7bcc933454599032d48",
       "proof_count": 56,
       "checkpoint_archive": "polyhedral-original-context/archives/e7bcc933454599032d48.zip",
-      "checkpoint_archive_sha256": "af5e5d2787e41768531a57748fdafa5fe4124d9d6560cae1a4a49ce513b337f4"
+      "checkpoint_archive_sha256": "af5e5d2787e41768531a57748fdafa5fe4124d9d6560cae1a4a49ce513b337f4",
+      "checkpoint_part": "native-118.zip"
     },
     {
       "run": "runs/quaternions/1281530de4b439e6b1bf",
