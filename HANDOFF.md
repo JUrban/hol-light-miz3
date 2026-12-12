@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+[Checkpoint part `native-120.zip`](handoff/checkpoint/native-120.zip) preserves the 32 automatically generated Buffon proofs and their independently matched HOL sequents. The 45,555-proof edition contains the complete rewritten-file recheck under the original Probability driver.
+
 Checkpoint part `native-119.zip` preserves the independent check of `WEIERSTRASS_ADD_ASSOC` and four original runtime theorem-generator records. The [Weierstrass replay receipt](handoff/evidence/weierstrass-add-assoc-replay.json) links the type-count comparison and complete source recheck.
 
 Checkpoint part `native-118.zip` preserves six earlier producer archives used to recover automation evidence for 936 published proofs. The [archive comparison](handoff/evidence/provenance-confirmation-45489.json) records the exact proof and sequent matches.
