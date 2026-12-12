@@ -1,0 +1,26 @@
+{
+  "archive": "work/repair-wave-193-mizarlight-original-source-inventory/archives/4b1c52408ea731853684.zip",
+  "archive_sha256": "9862525921549551bded66dac24e12c0b7ddc29b30811b24678211ead241f118",
+  "corpus_transcript": "runs/repair-wave-193-mizarlight-original-source-inventory/4b1c52408ea731853684/original.log",
+  "enclosing_binding": "stp",
+  "file": "Mizarlight/miz2a.ml",
+  "literal_call": "(prove(eq,REWRITE_TAC[th]))",
+  "ordinary_signature": "val set' : (goal -> term) -> step = <fun>",
+  "original_range": [
+    6813,
+    6840
+  ],
+  "original_sha256": "9dfb845f19efdfb38aea975960d32be2b7b193e830ed1fcdff919285b0842ffd",
+  "reason": "The step builds the equation from its current tactic goal and proves it using the freshly chosen witness.",
+  "reproduction_phrases": [
+    "needs \"Mizarlight/make.ml\";;",
+    "set';;"
+  ],
+  "reproduction_setup": [
+    "make -C Mizarlight"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 1714,
+  "transcript_member": "original.log",
+  "transcript_sha256": "980bdac02affe73a4984f5a65e0b82cbfa71e963c8b2b167ed11ed19bad10a84"
+}

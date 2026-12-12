@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1235,
-  "member_count": 12081,
+  "raw_archives": 1250,
+  "member_count": 12106,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -556,6 +556,11 @@
       "file": "native-103.zip",
       "bytes": 571883,
       "sha256": "8f7fec1d1fff13063dddd994678b5361fa6771cc9e87223905a8ea53be1f2d7c"
+    },
+    {
+      "file": "native-104.zip",
+      "bytes": 991043,
+      "sha256": "50b3e91502f8adbe6516b4809e0b72c748100275c0a9759e64e3f221473bf739"
     }
   ],
   "migration_checkpoint": {
@@ -2202,6 +2207,39 @@
           "independently_checked_positions": 1
         },
         "Library/matroids": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        }
+      }
+    },
+    {
+      "part": "native-104.zip",
+      "native_runs": {
+        "source/Multivariate/transcendentals.ml": {
+          "archives": 8,
+          "independently_checked_positions": 346
+        },
+        "Probability/make": {
+          "archives": 1,
+          "independently_checked_positions": 74
+        },
+        "source/WZ/wz.ml": {
+          "archives": 2,
+          "independently_checked_positions": 68
+        },
+        "100/independence": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Library/pratt.ml": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "Complex/make": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "Rqe/make": {
           "archives": 1,
           "independently_checked_positions": 1
         }

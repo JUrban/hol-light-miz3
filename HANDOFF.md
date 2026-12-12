@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-104.zip` preserves 493 independently checked results from Transcendentals, Probability, Wilf–Zeilberger, `100/independence.ml`, Pratt, and the Complex and Rqe quantifier-elimination developments. It also includes the original runtime signatures and exact source ranges for both theorem-generating calls in `Mizarlight/miz2a.ml`.
+
 Checkpoint part `native-103.zip` preserves 375 independently checked proofs. The new batches include Transcendentals, Fifteen Theorem, and three local proofs exported automatically from Bernoulli, Pocklington, and Matroids. The three local proofs carry exact producer receipts for the proof provenance reports.
 
 Checkpoint part `native-102.zip` preserves 625 independently checked proofs. It includes the Derivatives and Canal batches, the named-premise repairs in `realarith.ml`, and the last eager pi-series lemma. It also retains eight verified runtime proof-generator records and the repeat failure for `COLLINEAR_KLEINIFY_MOEBIUS`.
