@@ -80,20 +80,20 @@ module Miz3_source_expression = struct
       base.pat self p in
     let iter={base with pat} in iter.pat iter pattern; !names,!local_module
 
-  type local_dependency = Proof of Location.t | Quotation of expression
+  type local_dependency = Proof of Location.t | Closed_expression of expression
   type local_value = Dependency of local_dependency | Prover of expression * expression * expression
 
   let rec record_quotations scope pattern value =
     match pattern.ppat_desc,value.pexp_desc with
     | Ppat_var name,_ when quotation value ->
-        Names.add name.Location.txt (Some(Dependency(Quotation value))) scope
+        Names.add name.Location.txt (Some(Dependency(Closed_expression value))) scope
     | Ppat_tuple patterns,Pexp_tuple values when List.length patterns=List.length values ->
         List.fold_left2 record_quotations scope patterns values
     | _ -> scope
 
   (* Walk eager let initializers only. A local name used by a proof must
-     resolve to another observed proof or a literal HOL quotation. A plain
-     value, tactic or argument must never be picked up from the toplevel. *)
+     resolve to an earlier observed proof or a closed initializer we can
+     reconstruct. Do not resolve an unsupported local against the toplevel. *)
   let local_dependencies scope rhs =
     if Names.is_empty scope then Some [] else
     let used=ref Names.empty and supported=ref true in
@@ -109,6 +109,18 @@ module Miz3_source_expression = struct
       if !supported then base.expr self e in
     let iter={base with expr} in iter.expr iter rhs;
     if !supported then Some(Names.bindings !used) else None
+
+  let rec tactic_annotation typ = match typ.ptyp_desc with
+    | Ptyp_poly([],inner) -> tactic_annotation inner
+    | Ptyp_constr({txt=Longident.Lident "tactic";_},[]) -> true
+    | _ -> false
+
+  let record_closed_tactic scope after pattern value =
+    match pattern.ppat_desc,value.pexp_desc with
+    | Ppat_constraint({ppat_desc=Ppat_var name;_},typ),(Pexp_fun _ | Pexp_function _)
+        when tactic_annotation typ && local_dependencies scope value=Some [] ->
+        Names.add name.Location.txt (Some(Dependency(Closed_expression value))) after
+    | _ -> after
 
   (* Some local functions close over a fixed tactic and are invoked eagerly
      on HOL quotations. Reconstruct the tactic with the quoted statement for
@@ -223,6 +235,7 @@ module Miz3_source_expression = struct
                 {b with pvb_expr=transform (local_name loc) loc deps proof}
             | _ ->
                 after:=record_quotations !after b.pvb_pat rhs;
+                after:=record_closed_tactic scope !after b.pvb_pat rhs;
                 (match b.pvb_pat.ppat_desc,record_prover scope rhs with
                  | Ppat_var n,Some rule -> after:=Names.add n.Location.txt (Some rule) !after
                  | _ -> ());

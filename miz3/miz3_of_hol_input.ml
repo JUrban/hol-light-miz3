@@ -39,7 +39,7 @@ module Miz3_hol_input = struct
   type binding = {rhs:expression; pattern:pattern; index:int; names:string list; layout:layout;
                   transcript:(expression * expression list) option;
                   local_deps:(string * Location.t) list;
-                  local_quotations:(string * expression) list; opens:Longident.t list}
+                  local_initializers:(string * expression) list; opens:Longident.t list}
   type imported = Sketch of string * step | Native of string | Declaration of string * string
   let files = Hashtbl.create 32
 
@@ -62,11 +62,11 @@ module Miz3_hol_input = struct
     let local scope opened name loc dependencies rhs =
       let pos=loc.Location.loc_start in
       let pattern=Pat.var ~loc (Location.mkloc name loc) in
-      let local_deps,local_quotations=List.partition_map (function
+      let local_deps,local_initializers=List.partition_map (function
         | n,Miz3_source_expression.Proof l -> Either.Left(n,l)
-        | n,Miz3_source_expression.Quotation e -> Either.Right(n,e)) dependencies in
+        | n,Miz3_source_expression.Closed_expression e -> Either.Right(n,e)) dependencies in
       Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,String.concat "." (scope @ [name]))
-        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None;local_deps;local_quotations;opens=opened};
+        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None;local_deps;local_initializers;opens=opened};
       rhs in
     let unit_arg = function
       | {pexp_desc=Pexp_construct({Location.txt=Longident.Lident "()";_},None);_} -> true
@@ -105,7 +105,7 @@ module Miz3_hol_input = struct
             let name = String.concat "." (scope @ [v.Location.txt]) in
             let pos = v.Location.loc.Location.loc_start in
             Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
-              {rhs=b.pvb_expr;pattern=b.pvb_pat;index;names;layout;transcript;local_deps=[];local_quotations=[];opens= !opened}) vs) bindings
+              {rhs=b.pvb_expr;pattern=b.pvb_pat;index;names;layout;transcript;local_deps=[];local_initializers=[];opens= !opened}) vs) bindings
       | Pstr_module b -> (match b.pmb_name.Location.txt with
           | Some name -> scan_module (scope @ [name]) !opened b.pmb_expr | None -> ())
       | _ -> ()) items
@@ -1574,8 +1574,8 @@ module Miz3_hol_input = struct
     match Hashtbl.find_opt (bindings file) (line,column,name) with
     | Some b -> b | None -> failwith "unrecognized HOL binding pattern"
 
-  let bind_local_quotations b rhs =
-    match b.local_quotations with
+  let bind_local_initializers b rhs =
+    match b.local_initializers with
     | [] -> rhs
     | values ->
         let binding (name,expr) = Vb.mk (Pat.var (Location.mknoloc name)) expr in
@@ -1583,7 +1583,7 @@ module Miz3_hol_input = struct
 
   let import ~file ~line ~column ~name ~occurrence ~stock =
     let b = binding file line column name in
-    let rhs = bind_local_quotations b (input_expression b) in
+    let rhs = bind_local_initializers b (input_expression b) in
     import_rhs ~file ~occurrence ~stock b (qualify_rhs ~source_opens:b.opens name rhs)
 end;;
 

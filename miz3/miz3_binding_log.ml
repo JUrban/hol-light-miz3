@@ -382,7 +382,7 @@ module Miz3_binding_log = struct
                           let pos=offset loc in
                           Hashtbl.add earlier pos (List.filter_map (function
                             | _,Miz3_source_expression.Proof loc -> Some(offset loc)
-                            | _,Miz3_source_expression.Quotation _ -> None) deps);
+                            | _,Miz3_source_expression.Closed_expression _ -> None) deps);
                           if List.mem (file,pos) !local_sites then require pos;
                           rhs))
                     | _ -> ())

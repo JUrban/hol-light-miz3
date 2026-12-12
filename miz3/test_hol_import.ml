@@ -576,7 +576,7 @@ let test_miz3_hol_import () =
   (match initializer_dependencies
      "let test = let witness,other = `0:num`,`1:num` in let fact = prove (`?n. n = 0`, EXISTS_TAC witness THEN REFL_TAC) in fun _ -> fact;;"
    with
-   | [["witness",Miz3_source_expression.Quotation _]] -> ()
+   | [["witness",Miz3_source_expression.Closed_expression _]] -> ()
    | _ -> failwith "missing quoted local witness in an eager proof");
   if initializer_dependencies
      "let test = let witness = `0:num` in let witness = unavailable in let fact = prove (`?n. n = 0`, EXISTS_TAC witness THEN REFL_TAC) in fun _ -> fact;;" <> []
@@ -593,6 +593,14 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let left,right = (CONJ_PAIR o prove) (`T /\\ T`, let fact = prove (`T`, REWRITE_TAC[]) in CONJ_TAC THEN ACCEPT_TAC fact);;" <> [[]]
   then failwith "missing an eager tactic initializer under a composed proof";
+  (match initializer_dependencies
+     "let test = let solve : tactic = fun g -> REWRITE_TAC[] g in new_specification [\"review_witness\"] (prove (`T`,solve));;"
+   with
+   | [["solve",Miz3_source_expression.Closed_expression _]] -> ()
+   | _ -> failwith "missing closed tactic in existence witness");
+  if initializer_dependencies
+     "let test = let local = unavailable in let solve : tactic = fun g -> local g in new_specification [\"review_witness\"] (prove (`T`,solve));;" <> []
+  then failwith "captured a tactic with an unsupported lexical dependency";
   let local_prover_calls source_form source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     ignore(Miz3_source_expression.initial_expression_proofs ~source_form
