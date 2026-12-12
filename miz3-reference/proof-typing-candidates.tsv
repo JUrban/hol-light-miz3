@@ -1289,6 +1289,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:6471:4:INTEGRAB
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1620:4:LEADSTO_cor2:0	13	103	1
 100/transcendence.ml	@binding:100/transcendence.ml:12567:4:binom_coeff:0	13	92	158
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3321:4:LEADSTO_thm35_lemma01_10:0	13	80	5
+100/dirichlet.ml	@binding:100/dirichlet.ml:1020:4:BOUNDED_LFUNCTION_DIRICHLET_MANGOLDT:0	13	79	16
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3408:4:MATRIX_VECTOR_MUL_LINEAR:0	13	65	64
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1243:4:LEADSTO_thm26:0	13	61	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:1880:4:CFOURIER_PARTIAL_REINDEX:0	13	57	26
@@ -1317,6 +1318,7 @@ Multivariate/msum.ml	@binding:Multivariate/msum.ml:172:4:MSUM_UNIV:0	13	21	10
 Logic/unif.ml	@binding:Logic/unif.ml:103:4:MULTISET_FILTEREQ:0	13	20	136
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3971:4:VSUM_NONZERO_IMAGE_LEMMA:0	13	15	22
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:7496:4:MEASURABLE_ON_MIN:0	12	177	1
+100/dirichlet.ml	@binding:100/dirichlet.ml:884:4:LFUNCTION_PARTIAL_SUM:0	12	110	57
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:620:4:UNLESS_cor6:0	12	95	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:641:4:UNLESS_cor7:0	12	95	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14056:4:IMAGE_TWIZZLE_INTERVAL:0	12	83	1
@@ -1478,6 +1480,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1342:4:LEADSTO_thm29_lemma05_3:
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:7428:4:WALLACE_THEOREM_PROD_TOPOLOGY:0	10	11	141
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:883:4:UNLESS_cor15_lem2:0	10	10	1
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:209:4:DOWKER_BACKWARD:0	10	9	163
+100/dirichlet.ml	@binding:100/dirichlet.ml:870:4:LFUNCTION_CNJ:0	9	93	17
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:648:4:ENSURES_cor4:0	9	85	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:603:4:UNLESS_cor5:0	9	62	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2589:4:NEGLIGIBLE_AFFINE_HULL:0	9	53	62
@@ -1666,6 +1669,7 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:219:4:ATOM_LT_F
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:243:4:ATOM_LT_TRUE:0	6	38	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5064:4:NONEMPTY_AFFINE_EXISTS:0	6	34	16
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2891:4:FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT:0	6	30	205
+100/dirichlet.ml	@binding:100/dirichlet.ml:851:4:LFUNCTION:0	6	28	1
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:1491:4:STRIP_INTEGRAND_MEASURABLE:0	6	28	62
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23005:4:SUMMABLE_BILINEAR_PARTIAL_PRE:0	6	28	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15115:4:SUMMABLE_BILINEAR_PARTIAL_PRE:0	6	28	1
@@ -1838,6 +1842,7 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:19:4:axiom_distribimp:0	4	8
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:27:4:axiom_allimp:0	4	8	1
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:224:4:HOLDS_QDIAG:0	4	8	1
 Library/rstc.ml	@binding:Library/rstc.ml:168:4:RC_TC:0	4	8	3
+100/dirichlet.ml	@binding:100/dirichlet.ml:1006:4:SUMMABLE_CHARACTER_LOG_OVER_N:0	4	7	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:127:4:imp_unduplicate:0	4	7	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:144:4:imp_trans_th:0	4	7	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:156:4:imp_swap_th:0	4	7	1
