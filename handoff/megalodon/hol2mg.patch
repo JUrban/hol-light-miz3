@@ -56,6 +56,11 @@ diff --git a/lib/elab.ml b/lib/elab.ml
 +      with_arguments ds (fun xs -> Mg.If (membership xs, Mg.Num 1, Mg.Num 0))
 +  | VMetaFun (ds, _) -> with_arguments ds (apply t)
 +  | VMetaPred ds -> with_arguments ds membership
+@@ -571,2 +577,2 @@
+-  | "NUMERAL", [ _ ] when dest_numeral t <> None ->
+-      (Mg.Num (Option.get (dest_numeral t)), VSet (Mg.Cst "omega"))
++  | "NUMERAL", [ _ ] when Option.is_some (numeral_bits t) ->
++      (Mg.natural_bits (Option.get (numeral_bits t)), VSet (Mg.Cst "omega"))
 @@ -666 +672 @@
 -    let meta_view k =
 +    let meta_view predicate k =
@@ -83,6 +88,48 @@ diff --git a/lib/elab.ml b/lib/elab.ml
 +  let all = seq.concl :: seq.hyps in
 +  let ctx = sequent_context reg seq in
 +  let tv_names = ctx.tyvar_names in
+diff --git a/lib/hol.ml b/lib/hol.ml
+--- a/lib/hol.ml
++++ b/lib/hol.ml
+@@ -198,6 +198,7 @@
+-let rec dest_bits tm =
+-  match tm with
+-  | Const ("_0", _) -> Some 0
+-  | App (Const ("BIT0", _), t) -> (match dest_bits t with Some n -> Some (2 * n) | None -> None)
+-  | App (Const ("BIT1", _), t) -> (match dest_bits t with Some n -> Some (2 * n + 1) | None -> None)
+-  | _ -> None
++let numeral_bits tm =
++  let rec collect bits = function
++    | Const ("_0", _) -> Some bits
++    | App (Const ("BIT0", _), t) -> collect (0 :: bits) t
++    | App (Const ("BIT1", _), t) -> collect (1 :: bits) t
++    | _ -> None in
++  match tm with App (Const ("NUMERAL", _), t) -> collect [] t | _ -> None
+@@ -206,3 +207,5 @@
+-  match tm with
+-  | App (Const ("NUMERAL", _), t) -> dest_bits t
+-  | _ -> None
++  let rec checked n = function
++    | [] -> Some n
++    | bit :: bits when n <= (max_int - bit) / 2 -> checked (2 * n + bit) bits
++    | _ -> None in
++  Option.bind (numeral_bits tm) (checked 0)
+diff --git a/lib/mg.ml b/lib/mg.ml
+--- a/lib/mg.ml
++++ b/lib/mg.ml
+@@ -31,0 +32,12 @@
++(* The checker expands decimal numerals to unary successor terms. Keep long
++   HOL literals in binary arithmetic using the native natural operations. *)
++let numeral_limit = 1024
++let natural_bits bits =
++  let append term bit =
++    match term with
++    | Num n when n <= (numeral_limit - bit) / 2 -> Num (2 * n + bit)
++    | _ ->
++        let twice = App (App (Cst "mul_SNo", term), Num 2) in
++        if bit = 0 then twice else App (App (Cst "add_SNo", twice), Num 1) in
++  List.fold_left append (Num 0) bits
++
 diff --git a/lib/rewrite.ml b/lib/rewrite.ml
 --- a/lib/rewrite.ml
 +++ b/lib/rewrite.ml
@@ -94,8 +141,10 @@ diff --git a/lib/rewrite.ml b/lib/rewrite.ml
 @@ -76,0 +75,2 @@
 +let rec arity_of_mty = function Arr (_, b) -> 1 + arity_of_mty b | _ -> 0
 +
-@@ -79 +79,10 @@
+@@ -79 +79,12 @@
 -let rec builtin t =
++let bounded n = 0 <= n && n <= numeral_limit
++
 +let meta_app_ok scope f =
 +  let head, args = strip_app f [] in
 +  let needed = List.length args + 1 in
@@ -106,10 +155,18 @@ diff --git a/lib/rewrite.ml b/lib/rewrite.ml
 +  | _ -> false
 +
 +let builtin scope t =
-@@ -87 +96 @@
+@@ -84,4 +95,6 @@
+-  | App (App (Cst "add_SNo", Num a), Num b) -> note "arith"; Num (a + b)
+-  | App (App (Cst "mul_SNo", Num a), Num b) -> note "arith"; Num (a * b)
+-  | App (Cst "ordsucc", Num a) -> note "arith"; Num (a + 1)
 -  | Lam (x, _, App (f, Var y)) when x = y && not (List.mem x (free_vars f)) && meta_app_ok f -> note "eta"; f
++  | App (App (Cst "add_SNo", Num a), Num b) when bounded a && bounded b && a + b <= numeral_limit ->
++      note "arith"; Num (a + b)
++  | App (App (Cst "mul_SNo", Num a), Num b) when bounded a && bounded b && a * b <= numeral_limit ->
++      note "arith"; Num (a * b)
++  | App (Cst "ordsucc", Num a) when bounded a && a < numeral_limit -> note "arith"; Num (a + 1)
 +  | Lam (x, _, App (f, Var y)) when x = y && not (List.mem x (free_vars f)) && meta_app_ok scope f -> note "eta"; f
-@@ -97,13 +106,3 @@
+@@ -97,13 +110,3 @@
 -(* f applied to one more argument is still a meta-level application *)
 -and meta_app_ok f =
 -  let h, args = strip_app f [] in
@@ -126,16 +183,16 @@ diff --git a/lib/rewrite.ml b/lib/rewrite.ml
 +let rec normalize scope t =
 +  let t = map_children scope t in
 +  let t = builtin scope t in
-@@ -111 +110 @@
+@@ -111 +114 @@
 -  | Some t' -> normalize t'
 +  | Some t' -> normalize scope t'
-@@ -114 +113,4 @@
+@@ -114 +117,4 @@
 -and map_children f t =
 +and map_children scope t =
 +  let f = normalize scope in
 +  let under x ty = normalize ((x, arity_of_mty ty) :: scope) in
 +  let bounded x = under x Set in
-@@ -119,14 +121,14 @@
+@@ -119,14 +125,14 @@
 -  | Lam (x, ty, b) -> Lam (x, ty, f b)
 -  | All (x, ty, b) -> All (x, ty, f b)
 -  | Ex (x, ty, b) -> Ex (x, ty, f b)
@@ -164,7 +221,7 @@ diff --git a/lib/rewrite.ml b/lib/rewrite.ml
 +  | SigmaIn (x, a, b) -> SigmaIn (x, f a, bounded x b)
 +  | PiIn (x, a, b) -> PiIn (x, f a, bounded x b)
 +  | FamUnion (x, a, b) -> FamUnion (x, f a, bounded x b)
-@@ -137,21 +139 @@
+@@ -137,21 +143 @@
 -(* collect meta-typed bound/free variable names of a statement *)
 -let rec arity_of_mty = function Arr (_, b) -> 1 + arity_of_mty b | _ -> 0
 -
@@ -187,7 +244,7 @@ diff --git a/lib/rewrite.ml b/lib/rewrite.ml
 -
 -let run (t : tm) : tm * string list =
 +let run ?(scope=[]) (t : tm) : tm * string list =
-@@ -159,2 +141 @@
+@@ -159,2 +145 @@
 -  meta_vars := collect_meta t;
 -  let t' = normalize t in
 +  let t' = normalize scope t in
