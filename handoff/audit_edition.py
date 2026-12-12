@@ -49,6 +49,23 @@ def audit(stock, source, corpus):
     mappings = by_key(rows, 'selector')
     proofs = by_key(table(corpus, 'source-proofs.tsv'), 'selector')
     require(mappings.keys() == proofs.keys(), 'Missing or extra position in the paired proof index')
+    prerequisites = REFERENCE + 'prerequisites/'
+    binding_member = prerequisites + 'by-binding.tsv'
+    if binding_member in source.NameToInfo:
+        order = set(source.read(prerequisites + 'order.txt').decode().splitlines())
+        owners = set()
+        for line in source.read(binding_member).decode().splitlines():
+            if not line:
+                continue
+            selector, *dependencies = line.split('\t')
+            require(selector in mappings and selector not in owners and dependencies
+                    and all(dependencies) and set(dependencies) <= order,
+                    f'Invalid prerequisite binding {selector}')
+            owners.add(selector)
+            for dependency in dependencies:
+                stem = prerequisites + md5(dependency.encode()).hexdigest()
+                require(stem + '.miz' in source.NameToInfo and stem + '.sequent' in source.NameToInfo,
+                        f'Missing prerequisite proof {dependency}')
     files = by_key(table(source, REFERENCE + 'sources.tsv'), 'file')
     coverage = by_key(table(source, REFERENCE + 'original-file-coverage.csv', ','), 'original_file')
     require(files.keys() == coverage.keys(), 'File ledgers do not cover the same original sources')
