@@ -9,12 +9,21 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 from zipfile import ZipFile
 
 from index_outstanding import cases, table
 
 
 REFERENCE = 'hol-light/miz3-reference/'
+BOOTSTRAP_ROLES = {
+    'bignum_num.ml': ('Num implementation of bignum support', (b'include Num;;', b'num_of_big_int')),
+    'bignum_zarith.ml': ('Zarith implementation of bignum support', (b'module Num = struct', b'type num = Q.t')),
+    'hol.ml': ('HOL Light toplevel bootstrap', (b'include Hol_loader;;', b'else loads "hol_lib.ml";;')),
+    'hol_loader.ml': ('HOL Light source loader', (b'let loads s = load_on_path', b'let needs s =')),
+    'inline_load.ml': ('HOL Light OCaml build utility', (b'inline_load.ml <input.ml> <output.ml>',
+                                                        b'let fout = open_out (Sys.argv.(2));;')),
+}
 
 
 def selector_file(selector):
@@ -82,15 +91,36 @@ def parser_source_role(source, file, scan):
         markers = (b'ocaml\n', b'Theorem/Proof templates:\n', b'let  = theorem `;')
     else:
         return None
+    return source_role(source, file, scan['original_sha256'], role, markers)
+
+
+def source_role(source, file, digest, role, markers):
     member = 'hol-light/' + file
     contents = source.read(member)
-    if sha256(contents).hexdigest() != scan['original_sha256']:
+    if sha256(contents).hexdigest() != digest:
         raise ValueError(f'Source role evidence must use the original bytes in {file}')
     witnesses = []
     for marker in markers:
         start = contents.index(marker)
         witnesses.append(dict(original_range=[start, start + len(marker)], text=marker.decode()))
     return dict(role=role, source_member=member, witnesses=witnesses)
+
+
+def bootstrap_references(source, coverage):
+    references = defaultdict(list)
+    directive = re.compile(rb'(?m)^[ \t]*(?:(?:then|else)[ \t]+)?(loads "([^"\n]+)")')
+    for driver in ('hol.ml', 'hol_lib.ml'):
+        member = 'hol-light/' + driver
+        data = source.read(member)
+        digest = sha256(data).hexdigest()
+        if digest != coverage[driver]['original_sha256']:
+            raise ValueError(f'Bootstrap loader evidence must use the original bytes in {driver}')
+        for match in directive.finditer(data):
+            file = match[2].decode()
+            if file in coverage:
+                references[file].append(dict(loader=driver, source_member=member, loader_sha256=digest,
+                                             original_loader_range=list(match.span(1)), directive=match[1].decode()))
+    return references
 
 
 def archived_generator(source, corpus, member, pin, coverage, retained_calls, state):
@@ -138,6 +168,7 @@ def evidence_rows(source, corpus, state=None, spans=None):
     released = {row['file']: row for row in table(source, REFERENCE + 'sources.tsv')}
     if coverage.keys() != native.keys() or coverage.keys() != released.keys():
         raise ValueError('Source ledgers enumerate different original files')
+    bootstrap_loads = bootstrap_references(source, coverage)
 
     failures = group(cases(corpus, state), lambda row: selector_file(row['selector']))
     gaps = group(table(corpus, 'outstanding-profile-sequents.tsv'), lambda row: selector_file(row['selector']))
@@ -257,6 +288,9 @@ def evidence_rows(source, corpus, state=None, spans=None):
                    proof_provenance=provenance.get(file),
                    proof_typing_candidates=typing_candidates[file],
                    parser_source_role=parser_source_role(source, file, scan),
+                   bootstrap_source_role=(source_role(source, file, counts['original_sha256'], *BOOTSTRAP_ROLES[file])
+                                          if file in BOOTSTRAP_ROLES else None),
+                   bootstrap_loader_references=bootstrap_loads[file],
                    complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],
                    source_window_receipts=window_receipts[file],
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
