@@ -1,0 +1,61 @@
+{
+  "archives": [
+    "apery-original-suffix-native-after-boundary-certificate-strict-types/archives/selected-original-suffix.zip",
+    "edwards448-group-order-reader-timeout/archives/edwards448-order-witness-timeout.zip"
+  ],
+  "checkpoint": "native-134.zip",
+  "matched_suffix_sequents": 19,
+  "new_automatic_proofs": 18,
+  "receipt": {
+    "boundary_certificate": {
+      "exact_independent_original_sequent": true,
+      "manually_written": true,
+      "selector": "@binding:Examples/apery.ml:2117:4:BDRY_TARGET_ZERO:0"
+    },
+    "checker_sha256": "504cc898b7f33f228165299aa9e694918f3276bf6d1ed74e1dc6c625091d630e",
+    "files": {
+      "Examples/apery.ml": "b127a1a31b932909f948ee5354531949c1400eff5912d4e4227462a73148681f"
+    },
+    "loads": [
+      "Examples/apery.ml"
+    ],
+    "original_prefix_sha256": "e8a7f0f94f91b0443b37f5c425af2185d46bcba276aab0b2bfc5c6df70d21481",
+    "original_source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+    "shared_needs_in_order": [
+      "100/pnt.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "source_window": {
+      "file": "Examples/apery.ml",
+      "original_range": [
+        230086,
+        251764
+      ],
+      "original_window_sha256": "2ab5bd88ed7a411bb31002d22ac38f3faa0b332c107fd66d9e2e5baa1a38c129",
+      "rewritten_window_sha256": "b127a1a31b932909f948ee5354531949c1400eff5912d4e4227462a73148681f"
+    }
+  },
+  "selected_original_proof_positions": [
+    "@binding:Examples/apery.ml:2125:4:BSUM_EXPAND:0",
+    "@binding:Examples/apery.ml:2163:4:BDRY_DCOM_NZ:0",
+    "@binding:Examples/apery.ml:2171:4:BDRY_BIGD_NZ:0",
+    "@binding:Examples/apery.ml:2199:4:PFLAT_WW_GE3:0",
+    "@binding:Examples/apery.ml:2244:4:PFLAT_BB:0",
+    "@binding:Examples/apery.ml:2252:4:BB_RECURRENCE:0",
+    "@binding:Examples/apery.ml:2268:4:DD_RECURRENCE:0",
+    "@binding:Examples/apery.ml:2275:4:DD_EXPLICIT:0",
+    "@binding:Examples/apery.ml:2292:4:AA_INCREASING:0",
+    "@binding:Examples/apery.ml:2306:4:AA_MONOTONIC:0",
+    "@binding:Examples/apery.ml:2315:4:AA_RECURRENCE_SCALED:0",
+    "@binding:Examples/apery.ml:2322:4:APERY_RATIO_COEFF_LIM:0",
+    "@binding:Examples/apery.ml:2331:4:APERY_MAIN_COEFF_LIM:0",
+    "@binding:Examples/apery.ml:2354:4:AA_LOWERBOUND:0",
+    "@binding:Examples/apery.ml:2392:4:APPROXIMATION_BOUND:0",
+    "@binding:Examples/apery.ml:2450:4:BB_OVER_AA_INCREASES:0",
+    "@binding:Examples/apery.ml:2461:4:BB_OVER_AA_LT_ZETA3:0",
+    "@binding:Examples/apery.ml:2480:4:IRRATIONAL_ZETA3:0"
+  ],
+  "source": "Examples/apery.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47383"
+}

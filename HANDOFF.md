@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-134.zip` preserves 18 automatic Apéry suffix exports and their exact ordinary sequents along with the Edwards448 reader timeout. The [Apéry source replay](handoff/evidence/apery-automatic-suffix-replay.json) checks every selected suffix position at its original boundary.
+
 Checkpoint part `native-133.zip` preserves the independently checked Miz3 boundary certificate for Apéry. The [replay record](handoff/evidence/apery-boundary-certificate.json) identifies the original HOL sequent and the completed rewritten suffix through the final irrationality theorem.
 
 Checkpoint part `native-132.zip` preserves 21 Cubedissection proofs, eight Gamma proofs inside composition arguments, and four Machin conversion initializers. The [replay records](handoff/evidence/cubedissection-gamma-and-machin-replays.json) identify the original order and full-file checks.
