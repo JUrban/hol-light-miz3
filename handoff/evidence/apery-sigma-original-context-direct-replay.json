@@ -35,5 +35,13 @@
     ],
     "original_window_sha256": "4a9aca8b2627274f7aafa70d03d00826cf6dc9a970a99cfd60e5d3aee1ef165d",
     "rewritten_window_sha256": "8689176196e7eb020cee418db6240828a24fba9e44d62a0307b2bfdbd09815a7"
+  },
+  "successful_prefix_replay": {
+    "edition": "miz3-migration-47146",
+    "original_through_binding": "@binding:Examples/apery.ml:1082:4:SIGMA_DEF:0",
+    "reader_commit": "e88d32eefa50b4d9124ef43c9cedf1998c3551ff",
+    "reader_exit_sha256": "d692d57ade6421060b31734403796a297f17ab6ccf944113e4c6753eeae82414",
+    "receipt_sha256": "638dc32946442522529f1d71dfe4c7e804020c22cc99b878dd8eb296b47102e3",
+    "sequents_matched": 47
   }
 }

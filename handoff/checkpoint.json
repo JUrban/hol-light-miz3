@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1317,
-  "member_count": 12222,
+  "raw_archives": 1322,
+  "member_count": 12227,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -646,6 +646,11 @@
       "file": "native-121.zip",
       "bytes": 2782282,
       "sha256": "a1d860ae7c5751898f79bf2fa194cbcce5454be19fb16a64646eb39a1e849398"
+    },
+    {
+      "file": "native-122.zip",
+      "bytes": 509323,
+      "sha256": "3e063761ab29d74bced867f6acdbec25f9c46f91e2385408be079ddf26349e87"
     }
   ],
   "migration_checkpoint": {
@@ -2596,6 +2601,31 @@
         "Autoformalization/three_squares": {
           "archives": 2,
           "independently_checked_positions": 88
+        }
+      }
+    },
+    {
+      "part": "native-122.zip",
+      "native_runs": {
+        "source/Multivariate/gamma.ml": {
+          "archives": 1,
+          "independently_checked_positions": 4
+        },
+        "source/100/pnt.ml": {
+          "archives": 1,
+          "independently_checked_positions": 3
+        },
+        "source/Quaternions/qcalc.hl": {
+          "archives": 1,
+          "independently_checked_positions": 8
+        },
+        "Formal_ineqs/make-ineqs": {
+          "archives": 1,
+          "independently_checked_positions": 23
+        },
+        "source/100/cubedissection.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
         }
       }
     }
