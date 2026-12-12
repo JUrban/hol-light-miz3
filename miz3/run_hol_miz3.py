@@ -266,7 +266,8 @@ def main():
         init = 'use_file_raise_failure := true;;\nlet miz3_ready = ref false;;\n'
         required = ''.join('needs ' + ml_string(f) + ';\n' for f in args.load)
         check_sites = 'Miz3_binding_log.require_local_sites ();\n' if local_sites else ''
-        commands = ('#load "unix.cma";;\n'+init+'let () = '+required+check_sites+
+        commands = ('#load "unix.cma";;\n'+init+'Miz3_binding_log.auto_local_proofs := true;;\n'
+                    'let () = '+required+check_sites+
                     'loadt "miz3/miz3_hol_driver.ml"; miz3_ready := true;;\n')
         commands += (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
                      f'run_miz3_development ~ids:{selectors} {ml_string(str(proofs))} {files} {args.jobs} {args.seconds}.;;')

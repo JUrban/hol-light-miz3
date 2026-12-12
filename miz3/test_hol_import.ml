@@ -1,6 +1,7 @@
 let miz3_test_source_env = !Toploop.toplevel_env;;
 needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
+needs "miz3/miz3_binding_log.ml";;
 
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
 let miz3_specialized_subset = ISPEC `(:num)` SUBSET_REFL;;
@@ -527,6 +528,24 @@ let test_miz3_hol_import () =
           demonstration "time REAL_QELIM_CONV `T`;;") ||
      demonstration "time print_endline \"finished\";;" then
     failwith "incorrect anonymous theorem-call classification";
+  let inspect_initializer source classify =
+    match !Toploop.parse_use_file (Lexing.from_string source) with
+    | [Parsetree.Ptop_def ([{pstr_desc=Parsetree.Pstr_value(_,[value]);_}] as phrase)] ->
+        classify phrase value.Parsetree.pvb_expr
+    | _ -> failwith "expected a single test initializer" in
+  let returns_functions source = inspect_initializer source (fun phrase expression ->
+    Hashtbl.mem (Miz3_binding_log.function_results phrase) expression.Parsetree.pexp_loc) in
+  if not (returns_functions "let test = FIRST_CONV [REWR_CONV TRUTH];;" &&
+          returns_functions "let test = (REWR_CONV TRUTH, REWRITE_RULE []);;") ||
+     returns_functions "let test = (REWR_CONV TRUTH, TRUTH);;" ||
+     returns_functions "let test = REFL `T`;;" ||
+     not (inspect_initializer
+       "let test = let premise = TRUTH in REWR_CONV premise THENC (unavailable_conversion []);;"
+       (fun _ -> Miz3_binding_log.returns_composed_conversion)) ||
+     not (inspect_initializer
+       "let test = let witness = prove (`?x:bool. x`, MESON_TAC[]) in new_type_definition \"review_type\" (\"review_make\",\"review_dest\") witness;;"
+       (fun _ -> Miz3_binding_log.returns_type_definition)) then
+    failwith "incorrect eager local proof initializer classification";
   let initial = Miz3_parse_scope.snapshot () in
   install_parser ("miz3_scope_regression",(fun _ -> raise Noparse));
   let extended = Miz3_parse_scope.snapshot () in

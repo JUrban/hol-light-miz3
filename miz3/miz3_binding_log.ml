@@ -256,6 +256,47 @@ module Miz3_binding_log = struct
       | _ -> m in
     structure [] items
 
+  (* An eager lemma may initialize a conversion assembled by combinators, or
+     a tuple of functions. Type the original phrase only when the syntactic
+     test cannot classify an initializer. Leave the toplevel typing state
+     available for the ordinary execution of that same phrase. *)
+  let function_results items =
+    let env = !Toploop.toplevel_env in
+    let results = Hashtbl.create 8 in
+    let snapshot = Btype.snapshot () in
+    Fun.protect ~finally:(fun () -> Btype.backtrack snapshot) (fun () ->
+      try
+        let structure,_,_,_,_ = Warnings.without_warnings (fun () -> Typemod.type_structure env items) in
+        let rec functions env ty = match Types.get_desc (Ctype.expand_head env ty) with
+          | Types.Tarrow _ -> true
+          | Types.Ttuple types -> List.for_all (functions env) types
+          | _ -> false in
+        let base = Tast_iterator.default_iterator in
+        let value_binding self binding =
+          let expr = binding.Typedtree.vb_expr in
+          if functions expr.Typedtree.exp_env expr.Typedtree.exp_type then
+            Hashtbl.replace results expr.Typedtree.exp_loc ();
+          base.value_binding self binding in
+        let iterator = {base with value_binding} in
+        iterator.structure iterator structure
+      with Env.Error _ | Typemod.Error _ | Typecore.Error _ | Ctype.Unify _ -> Hashtbl.clear results);
+    results
+
+  let rec initializer_result expr = match expr.pexp_desc with
+    | Pexp_let(_,_,body) | Pexp_constraint(body,_) -> initializer_result body
+    | _ -> expr
+
+  let returns_type_definition expr =
+    match Miz3_source_expression.call (initializer_result expr) [] with
+    | ("new_type_definition" | "new_basic_type_definition"),[_;_;_] -> true
+    | _ -> false
+
+  let returns_composed_conversion expr =
+    (* HOL's Camlp5 grammar expands THENC and ORELSEC to these identifiers. *)
+    match Miz3_source_expression.call (initializer_result expr) [] with
+    | ("thenc_" | "orelsec_"),[_;_] -> true
+    | _ -> false
+
   let install root =
     if !installed then invalid_arg "HOL binding observer is already installed";
     if Filename.is_relative root then invalid_arg "HOL binding observer requires an absolute source directory";
@@ -278,17 +319,22 @@ module Miz3_binding_log = struct
             let items=Miz3_source_expression.rewrite
               ~in_source:(fun loc -> Option.is_some(entry_of ("",loc))) original_items in
             let items=if !local_sites=[] && not !auto_local_proofs then items else
+              let inferred_functions = lazy (function_results items) in
               let map_locals visit =
                 let rec structure scope items =
                   let at automatic name = visit automatic (String.concat "." (scope @ [name])) in
-                  let terminal=if !local_sites=[] then None else Some(at false) in
+                  let terminal=if !local_sites=[] then None else Some(at (fun () -> false)) in
                   List.map (fun item -> match item.pstr_desc with
                     | Pstr_eval(e,attrs) when scope=[] ->
-                        {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs ?terminal (at true) e,attrs)}
+                        {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs ?terminal (at (fun () -> true)) e,attrs)}
                     | Pstr_value(recursion,bs) ->
-                        let value b=Miz3_source_expression.initial_local_proofs ?terminal
-                          (at (Miz3_source_expression.returns_function b.pvb_expr ||
-                               Option.is_some(Miz3_source_expression.type_witness b.pvb_expr))) b in
+                        let value b =
+                          let expr = b.pvb_expr in
+                          let automatic () = Miz3_source_expression.returns_function expr ||
+                            returns_type_definition expr ||
+                            returns_composed_conversion expr ||
+                            Hashtbl.mem (Lazy.force inferred_functions) expr.pexp_loc in
+                          Miz3_source_expression.initial_local_proofs ?terminal (at automatic) b in
                         {item with pstr_desc=Pstr_value(recursion,List.map value bs)}
                     | Pstr_module m ->
                         (match m.pmb_name.txt with None -> item | Some name ->
@@ -319,7 +365,7 @@ module Miz3_binding_log = struct
                     | _ -> ())
                | _ -> ());
               let wrap automatic name loc _ rhs = match entry_of(name,loc) with
-                | Some key when automatic && !auto_local_proofs || Hashtbl.mem wanted (offset loc) ->
+                | Some key when Hashtbl.mem wanted (offset loc) || !auto_local_proofs && automatic () ->
                     let fn=Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "Miz3_binding_log","local_value"))) in
                     Exp.apply ~loc fn [Asttypes.Nolabel,entry_expression key;Asttypes.Nolabel,rhs]
                 | _ -> rhs in
