@@ -961,10 +961,11 @@ let PAD2D3D_QUANTIFY_CONV =
 let PAD2D3D_TAC =
   let pad2d3d_tm = `pad2d3d`
   and pths = [LINEAR_PAD2D3D; INJECTIVE_PAD2D3D; NORM_PAD2D3D]
-  and cth = prove
+  and cth = Miz3_inline.prove
    (`{} = IMAGE pad2d3d {} /\
      vec 0 = pad2d3d(vec 0)`,
-    REWRITE_TAC[IMAGE_CLAUSES] THEN MESON_TAC[LINEAR_PAD2D3D; LINEAR_0]) in
+    ("@binding:Multivariate/flyspeck.ml:291:12:__miz3_local_13684:0", {miz|{} = IMAGE pad2d3d {} /\ vec 0 = pad2d3d (vec 0) by (REWRITE_TAC [IMAGE_CLAUSES] THEN MESON_TAC [LINEAR_PAD2D3D; LINEAR_0]);
+|miz})) in
   let lasttac =
     GEN_REWRITE_TAC REDEPTH_CONV [LINEAR_INVARIANTS pad2d3d_tm pths] in
   fun gl -> (GEN_REWRITE_TAC ONCE_DEPTH_CONV [cth] THEN
@@ -1992,7 +1993,7 @@ qed by REWRITE_TAC [COLLINEAR_AFF_DIM; INT_NOT_LE], sufficient;
 let GEOM_HORIZONTAL_PLANE_RULE =
   let ifn = MATCH_MP
    (TAUT `(p ==> (x <=> x')) /\ (~p ==> (x <=> T)) ==> (x' ==> x)`)
-  and pth = prove
+  and pth = Miz3_inline.prove
    (`!a f. orthogonal_transformation (f:real^N->real^N)
            ==> ((!P. (!x. P x) <=> (!x. P (a + f x))) /\
                 (!P. (?x. P x) <=> (?x. P (a + f x))) /\
@@ -2000,16 +2001,78 @@ let GEOM_HORIZONTAL_PLANE_RULE =
                 (!Q. (?s. Q s) <=> (?s. Q (IMAGE (\x. a + x) (IMAGE f s))))) /\
                (!P. {x | P x} =
                     IMAGE (\x. a + x) (IMAGE f {x | P(a + f x)}))`,
-    REPEAT GEN_TAC THEN DISCH_TAC THEN
-    MP_TAC(ISPEC `(\x. a + x) o (f:real^N->real^N)`
-      QUANTIFY_SURJECTION_THM) THEN REWRITE_TAC[o_THM; IMAGE_o] THEN
-    DISCH_THEN MATCH_MP_TAC THEN
-    ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION_SURJECTIVE;
-                  VECTOR_ARITH `a + (x - a:real^N) = x`])
-  and cth = prove
+    ("@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0", {miz|!(a:real^N) f. (orthogonal_transformation f
+==> ((forall P. (forall x. P x) <=> (forall x. P (a + f x))) /\
+     (forall P. (exists x. P x) <=> (exists x. P (a + f x))) /\
+     (forall Q.
+          (forall s. Q s) <=>
+          (forall s. Q (IMAGE (\x. a + x) (IMAGE f s)))) /\
+     (forall Q.
+          (exists s. Q s) <=>
+          (exists s. Q (IMAGE (\x. a + x) (IMAGE f s))))) /\
+    (forall P.
+         {x | P x} = IMAGE (\x. a + x) (IMAGE f {x | P (a + f x)})))
+proof
+  let a be real^N;
+  let f be real^N->real^N;
+  assume orthogonal_transformation f [hyp];
+  forall y. exists x. a + f x = y [sufficient3] by ASM_MESON_TAC
+    [ORTHOGONAL_TRANSFORMATION_SURJECTIVE;
+    VECTOR_ARITH `a + (x - a:real^N) = x`], hyp;
+  ((forall y. exists x. a + f x = y)
+   ==> ((forall P. (forall x. P x) <=> (forall x. P (a + f x))) /\
+        (forall P. (exists x. P x) <=> (exists x. P (a + f x))) /\
+        (forall Q.
+             (forall s. Q s) <=>
+             (forall s. Q (IMAGE (\x. a + x) (IMAGE f s)))) /\
+        (forall Q.
+             (exists s. Q s) <=>
+             (exists s. Q (IMAGE (\x. a + x) (IMAGE f s))))) /\
+       (forall P.
+            {x | P x} = IMAGE (\x. a + x) (IMAGE f {x | P (a + f x)})))
+  ==> ((forall P. (forall x. P x) <=> (forall x. P (a + f x))) /\
+       (forall P. (exists x. P x) <=> (exists x. P (a + f x))) /\
+       (forall Q.
+            (forall s. Q s) <=>
+            (forall s. Q (IMAGE (\x. a + x) (IMAGE f s)))) /\
+       (forall Q.
+            (exists s. Q s) <=>
+            (exists s. Q (IMAGE (\x. a + x) (IMAGE f s))))) /\
+      (forall P.
+           {x | P x} = IMAGE (\x. a + x) (IMAGE f {x | P (a + f x)})) [sufficient2] by DISCH_THEN MATCH_MP_TAC, hyp, sufficient3;
+  ((forall y. exists x. ((\x. a + x) o f) x = y)
+   ==> ((forall P.
+             (forall x. P x) <=> (forall x. P (((\x. a + x) o f) x))) /\
+        (forall P.
+             (exists x. P x) <=> (exists x. P (((\x. a + x) o f) x))) /\
+        (forall Q.
+             (forall s. Q s) <=>
+             (forall s. Q (IMAGE ((\x. a + x) o f) s))) /\
+        (forall Q.
+             (exists s. Q s) <=>
+             (exists s. Q (IMAGE ((\x. a + x) o f) s)))) /\
+       (forall P.
+            {x | P x} =
+            IMAGE ((\x. a + x) o f) {x | P (((\x. a + x) o f) x)}))
+  ==> ((forall P. (forall x. P x) <=> (forall x. P (a + f x))) /\
+       (forall P. (exists x. P x) <=> (exists x. P (a + f x))) /\
+       (forall Q.
+            (forall s. Q s) <=>
+            (forall s. Q (IMAGE (\x. a + x) (IMAGE f s)))) /\
+       (forall Q.
+            (exists s. Q s) <=>
+            (exists s. Q (IMAGE (\x. a + x) (IMAGE f s))))) /\
+      (forall P.
+           {x | P x} = IMAGE (\x. a + x) (IMAGE f {x | P (a + f x)})) [sufficient] by REWRITE_TAC [o_THM; IMAGE_o], sufficient2;
+qed by MP_TAC
+  (ISPEC `(\x. a + x) o (f:real^N->real^N)`
+     QUANTIFY_SURJECTION_THM), hyp, sufficient;
+|miz}))
+  and cth = Miz3_inline.prove
    (`!a f. {} = IMAGE (\x:real^3. a + x) (IMAGE f {})`,
-    REWRITE_TAC[IMAGE_CLAUSES])
-  and oth = prove
+    ("@binding:Multivariate/flyspeck.ml:626:12:__miz3_local_29940:0", {miz|!a (f:?1842753->real^3). ({} = IMAGE (\x. a + x) (IMAGE f {})) by REWRITE_TAC [IMAGE_CLAUSES];
+|miz}))
+  and oth = Miz3_inline.prove
    (`!f:real^3->real^3.
         orthogonal_transformation f /\ det(matrix f) = &1
         ==> linear f /\
@@ -2017,11 +2080,25 @@ let GEOM_HORIZONTAL_PLANE_RULE =
             (!y. ?x. f x = y) /\
             (!x. norm(f x) = norm x) /\
             (2 <= dimindex(:3) ==> det(matrix f) = &1)`,
-    GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [ASM_SIMP_TAC[ORTHOGONAL_TRANSFORMATION_LINEAR];
-      ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION_INJECTIVE];
-      ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION_SURJECTIVE];
-      ASM_MESON_TAC[ORTHOGONAL_TRANSFORMATION]])
+    ("@binding:Multivariate/flyspeck.ml:629:12:__miz3_local_30046:0", {miz|!(f:real^3->real^3). (orthogonal_transformation f /\ det (matrix f) = &1
+==> linear f /\
+    (forall x y. f x = f y ==> x = y) /\
+    (forall y. exists x. f x = y) /\
+    (forall x. norm (f x) = norm x) /\
+    (2 <= dimindex (:3) ==> det (matrix f) = &1))
+proof
+  let f be real^3->real^3;
+  assume orthogonal_transformation f /\ det (matrix f) = &1 [hyp];
+  linear f [branch] by ASM_SIMP_TAC [ORTHOGONAL_TRANSFORMATION_LINEAR], hyp;
+  forall x y. f x = f y ==> x = y [branch2] by ASM_MESON_TAC [ORTHOGONAL_TRANSFORMATION_INJECTIVE], hyp;
+  forall y. exists x. f x = y [branch3] by ASM_MESON_TAC [ORTHOGONAL_TRANSFORMATION_SURJECTIVE], hyp;
+  forall x. norm (f x) = norm x [branch4] by ASM_MESON_TAC [ORTHOGONAL_TRANSFORMATION], hyp;
+  linear f /\
+  (forall x y. f x = f y ==> x = y) /\
+  (forall y. exists x. f x = y) /\
+  (forall x. norm (f x) = norm x) [sufficient] by REPEAT CONJ_TAC, hyp, branch, branch2, branch3, branch4;
+qed by ASM_REWRITE_TAC [], hyp, sufficient;
+|miz}))
   and fth = MESON[]
    `(!a f. q a f ==> (p <=> p' a f))
     ==> ((?a f. q a f) ==> (p <=> !a f. q a f ==> p' a f))` in

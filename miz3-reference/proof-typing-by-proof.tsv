@@ -20009,6 +20009,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2166:4:azim:0	2	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4406:4:VOLUME_OF_CLOSED_TETRAHEDRON:0	2	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4820:4:MEASURABLE_ELLIPSOID:0	2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5247:4:MEASURABLE_CLOSED_SECTOR_LE:0	2	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0	2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:735:4:AFFSIGN_INJECTIVE_LINEAR_IMAGE:0	2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:943:4:AFF_GE_1_1:0	2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:975:4:AFF_GT_1_1:0	2	2
@@ -26598,6 +26599,8 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5637:4:MEASURABLE_BAL
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5833:4:MEASURE_LUNE_DECOMPOSITION:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:584:4:PLANE_AFFINE_HULL_3:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5975:4:MEASURABLE_BOUNDED_INTER_OPEN:0	1	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:626:12:__miz3_local_29940:0	1	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:629:12:__miz3_local_30046:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6485:4:VOLUME_CONIC_CAP_WEDGE_MEDIUM:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6511:4:VOLUME_CONIC_CAP_WEDGE:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:66:4:NOT_COPLANAR_NOT_COLLINEAR:0	1	1
@@ -40705,6 +40708,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:266:4:NORM_PAD2D3D:0	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2763:4:AZIM_EQ_PI_ALT:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2854:4:AZIM_SAME_WITHIN_AFF_GE_ALT:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2890:4:AZIM_EQ_IMP:0	0	0
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:291:12:__miz3_local_13684:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2928:4:AZIM_EQ_0_GE_IMP:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2935:4:REAL_SGN_SIN_AZIM:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2978:4:AZIM_IN_UPPER_HALFSPACE:0	0	0

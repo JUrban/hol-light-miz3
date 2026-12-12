@@ -1,6 +1,5 @@
 {
   "files": {
-    "Jordan/float.ml": "2097791696d6291c149686344883eedd78b52c8cbced992b1011bd71f78c6b0b",
     "Jordan/num_ext_nabs.ml": "a6fea6c7909e2e2f68ca5af88bd18b73b8250e8457cbc421adbc97b84dca6074",
     "Jordan/real_ext.ml": "08e332a5f34f0e02ee706d77d5f9f67bd69d1143569901bdf576c412d282f8a4",
     "Jordan/real_ext_geom_series.ml": "dbfaa4d31c4ecf21751ba50298031be7e485c048da9eecfa80506b3c2145af38"

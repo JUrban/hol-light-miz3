@@ -110062,6 +110062,8 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	w2	13
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	dropout	12
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	y	12
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0	a	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0	f	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	x	37
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	vector_norm	31
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	vector	20
@@ -110072,6 +110074,8 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_C
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	z	3
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	dropout	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	bounded	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:626:12:__miz3_local_29940:0	f	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:629:12:__miz3_local_30046:0	f	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6371:4:VOLUME_CONIC_CAP_COMPL:0	x	196
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6371:4:VOLUME_CONIC_CAP_COMPL:0	norm	18
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6371:4:VOLUME_CONIC_CAP_COMPL:0	v	18

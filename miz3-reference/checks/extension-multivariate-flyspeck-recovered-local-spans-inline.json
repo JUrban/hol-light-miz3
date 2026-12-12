@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Multivariate/flyspeck.ml": "07b4c2710d97d800cf7a856b03b738e88d7ee3afa4d54bd249fcdbdf38aba835"
+  },
+  "loads": [
+    "Multivariate/flyspeck.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555",
+  "shared_needs_in_order": [
+    "Multivariate/polytope.ml"
+  ]
+}

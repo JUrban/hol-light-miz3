@@ -184,7 +184,7 @@ Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
 Examples/padics.ml	61	2609	32
-Multivariate/flyspeck.ml	279	2591	64
+Multivariate/flyspeck.ml	283	2595	64
 calc_rat.ml	30	2535	31
 Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61

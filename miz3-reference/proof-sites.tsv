@@ -22275,7 +22275,7 @@ Multivariate/flyspeck.ml	11786	12032	QUANTIFY_PAD2D3D_THM	checked call	@binding:
 Multivariate/flyspeck.ml	12057	12377	LINEAR_PAD2D3D	checked call	@binding:Multivariate/flyspeck.ml:251:4:LINEAR_PAD2D3D:0	c3a537bf98d43a8ad2ab06ec0bed8c8e151c6c1faed4286ed26032a1a8cd78bc
 Multivariate/flyspeck.ml	12405	12619	INJECTIVE_PAD2D3D	checked call	@binding:Multivariate/flyspeck.ml:260:4:INJECTIVE_PAD2D3D:0	e0d53e3a4ff23cb02aaf8acd2ff283a31d6323c3a5a0be08419051ee2a88bf88
 Multivariate/flyspeck.ml	12642	12802	NORM_PAD2D3D	checked call	@binding:Multivariate/flyspeck.ml:266:4:NORM_PAD2D3D:0	e79e6dfc39e7d3c6e536d2230ef088b4a97fa058d6ed65b2527b263f110f551f
-Multivariate/flyspeck.ml	13684	13822	PAD2D3D_TAC/cth	original call retained		51855ea333c1c569f9a6932feaeac2805dc4650d93b8d388fc702f0641d728b9
+Multivariate/flyspeck.ml	13684	13822	PAD2D3D_TAC/cth	checked call	@binding:Multivariate/flyspeck.ml:291:12:__miz3_local_13684:0	51855ea333c1c569f9a6932feaeac2805dc4650d93b8d388fc702f0641d728b9
 Multivariate/flyspeck.ml	14429	14539	PLANE_TRANSLATION_EQ	checked call	@binding:Multivariate/flyspeck.ml:308:4:PLANE_TRANSLATION_EQ:0	64264aa489d564f452490e221ced95c8558b4a94b6d9d706a4c085c056e9f69a
 Multivariate/flyspeck.ml	14567	14666	PLANE_TRANSLATION	checked call	@binding:Multivariate/flyspeck.ml:312:4:PLANE_TRANSLATION:0	94ac4adca7e9a0ce26f3ef2b2944a5a07cb742e55266ba7228560c99059a8623
 Multivariate/flyspeck.ml	14751	15752	PLANE_LINEAR_IMAGE_EQ	checked call	@binding:Multivariate/flyspeck.ml:318:4:PLANE_LINEAR_IMAGE_EQ:0	c85e8779d536a75da3ce01f65554e4c32487ec5d23e51de39303786a56936275
@@ -22289,9 +22289,9 @@ Multivariate/flyspeck.ml	24355	27581	COPLANAR_DET_EQ_0	checked call	@binding:Mul
 Multivariate/flyspeck.ml	27610	27788	COPLANAR_CROSS_DOT	checked call	@binding:Multivariate/flyspeck.ml:579:4:COPLANAR_CROSS_DOT:0	743194b45e1309eebba5e1cbe50291f86f453acea383d7168fe43a9767806b3d
 Multivariate/flyspeck.ml	27818	27962	PLANE_AFFINE_HULL_3	checked call	@binding:Multivariate/flyspeck.ml:584:4:PLANE_AFFINE_HULL_3:0	68c9d2960147dce916b58eeb1cd4b617487dd8bc5874ec6f220ff8e70078cfc3
 Multivariate/flyspeck.ml	27996	28807	AFFINE_HULL_3_GENERATED	checked call	@binding:Multivariate/flyspeck.ml:588:4:AFFINE_HULL_3_GENERATED:0	61e87048c5ad24a2f733f208ab3450eae0b31dff275dc2b03031b11ac1b9d49a
-Multivariate/flyspeck.ml	29186	29927	GEOM_HORIZONTAL_PLANE_RULE/pth	original call retained		181ab47f89b321221828bedbfb46e9bae7351deef349141ad3a7a8fda7c4a8e7
-Multivariate/flyspeck.ml	29940	30033	GEOM_HORIZONTAL_PLANE_RULE/cth	original call retained		f32fa7aec16e1dab4f6ef4286842d021d96a1e6816fd9e15f93aff629921e6a6
-Multivariate/flyspeck.ml	30046	30627	GEOM_HORIZONTAL_PLANE_RULE/oth	original call retained		c945af05639211002c359e1d1e787348a5bb80f305ee3443e0e86e7c4b212dbd
+Multivariate/flyspeck.ml	29186	29927	GEOM_HORIZONTAL_PLANE_RULE/pth	checked call	@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0	181ab47f89b321221828bedbfb46e9bae7351deef349141ad3a7a8fda7c4a8e7
+Multivariate/flyspeck.ml	29940	30033	GEOM_HORIZONTAL_PLANE_RULE/cth	checked call	@binding:Multivariate/flyspeck.ml:626:12:__miz3_local_29940:0	f32fa7aec16e1dab4f6ef4286842d021d96a1e6816fd9e15f93aff629921e6a6
+Multivariate/flyspeck.ml	30046	30627	GEOM_HORIZONTAL_PLANE_RULE/oth	checked call	@binding:Multivariate/flyspeck.ml:629:12:__miz3_local_30046:0	c945af05639211002c359e1d1e787348a5bb80f305ee3443e0e86e7c4b212dbd
 Multivariate/flyspeck.ml	33408	33659	AFFSIGN	checked call	@binding:Multivariate/flyspeck.ml:703:4:AFFSIGN:0	01030f43597a0cf1db1c122f496a585e0203f2977d7bfc52d67c45f342a21bc0
 Multivariate/flyspeck.ml	33681	34051	AFFSIGN_ALT	checked call	@binding:Multivariate/flyspeck.ml:711:4:AFFSIGN_ALT:0	eeaad3fd6e68d66cace4b4f3c4befe74ffed3794951f4ca5cf8d936bff467c0c
 Multivariate/flyspeck.ml	34072	34286	IN_AFFSIGN	checked call	@binding:Multivariate/flyspeck.ml:720:4:IN_AFFSIGN:0	996d94220d36cae4704d261a1bd49445648b06b02506c707f51b60a505eec3cb

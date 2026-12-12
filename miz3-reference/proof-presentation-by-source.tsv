@@ -296,7 +296,7 @@ Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/degree.ml	375	27	27	3144	920	1116901
 Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	319	22	21	612	601	181106
-Multivariate/flyspeck.ml	279	26	25	1288	909	336039
+Multivariate/flyspeck.ml	283	26	25	1288	909	336039
 Multivariate/gamma.ml	74	3	3	171	249	34140
 Multivariate/geom.ml	97	6	6	117	432	24404
 Multivariate/homology.ml	322	22	22	3464	1625	1188665
