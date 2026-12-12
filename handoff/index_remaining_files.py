@@ -77,6 +77,8 @@ def archived_profile_attempt(archive, prefix):
         result['original_source_windows'] = windows
     if context := profile.get('source_window_context'):
         result['original_source_window_context'] = context
+    if unobserved := profile.get('unobserved_selected_positions'):
+        result['unobserved_selected_positions'] = unobserved
     return result
 
 

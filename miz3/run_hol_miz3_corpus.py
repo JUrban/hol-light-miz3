@@ -625,7 +625,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         private=getattr(args,'private_module_proofs',False) and not name.startswith('core/')
         if private:cache_name+='\0typed-private-module-proofs'
         if private_sources:cache_name+='\0private-module-sources\0'+json.dumps(private_sources)
-        if selected:cache_name+='\0selected-bindings\0'+json.dumps(selected)
+        if selected:cache_name+='\0selected-bindings-with-observation-coverage\0'+json.dumps(selected)
         if entry_only:cache_name+='\0entry-bindings-only'
         if directories:cache_name+='\0binding-directories\0'+json.dumps(directories)
         # These entries bind names used to compile the core checker (for example
@@ -811,7 +811,9 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
             inventory_arg='miz3_original_inventory'
             if selected:
-                source+='let miz3_selected_inventory=Miz3_source_inventory.collect ~selected:'+ml_list(selected)+' miz3_original_bindings '+proof_files+';;\n'
+                targets=ml_list(selected)
+                source+=(f'let miz3_selected_inventory = Stdlib.List.filter '
+                         f'(fun (id, _) -> Stdlib.List.mem id {targets}) miz3_original_inventory;;\n')
                 inventory_arg='miz3_selected_inventory'
             source+=f'miz3_profile ~captured:miz3_original_bindings ~inventory:{inventory_arg} ~priority_files:{ml_list(roots)} {ml_string(directory)} {proof_files} {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
             if native_file or roots==NATIVE_SUITE:
@@ -870,6 +872,14 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                     witnessed={r.split('\t',1)[0] for r in disk if r.endswith('\tchecked')}
                     if interrupted or len(disk)!=len(expected) or witnessed!=expected or any(r.split('\t')[1] not in ('declaration','checked') for r in produced):
                         status='partial'
+            inventory_path=directory/'inventory.tsv'
+            if selected and loaded.is_file() and inventory_path.is_file():
+                observed={line.split('\t',1)[0] for line in inventory_path.read_text().splitlines()}
+                missing=sorted(set(selected)-observed)
+                if missing:
+                    meta['unobserved_selected_positions']=missing
+                    if status=='checked':status='partial'
+                    (directory/'profile.json').write_text(json.dumps(meta))
             (directory/'status.txt').write_text(status+'\n')
         if 'complete_source_inventories' in meta and (directory/'inventory.tsv').is_file() and (directory/'loaded.tsv').is_file():
             observed=(directory/'loaded.tsv').read_text().splitlines()

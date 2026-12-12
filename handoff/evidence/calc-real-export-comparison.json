@@ -73,6 +73,81 @@
     "whole_rewritten_file_checks": 0
   },
   {
+    "archive_sha256": "11d564ed0c6202b73c6709ea4462bb18b43ff34087376f4f8d8af664a2859fb6",
+    "attempted": 5,
+    "independent_checks": 3,
+    "label": "bbe8cee-with-partial-batches",
+    "load_trace": [
+      "Library/calc_real.ml\t8f6aa8d7829409d4479112cf55e266f1"
+    ],
+    "observed": 3,
+    "proof_origins": {
+      "automatic": 3
+    },
+    "proofs": [
+      {
+        "explicit_types_by_symbol": {},
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "64f899250c3ed0a1a4c61ee9eae76a7e",
+        "selector": "@binding:Library/calc_real.ml:1851:14:__miz3_local_87409:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Library/calc_real.ml:1866:24:__miz3_local_87990:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": {},
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "2fbcfca7a5248a9889b27d28dc40677d",
+        "selector": "@binding:Library/calc_real.ml:1938:14:__miz3_local_91032:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Library/calc_real.ml:1958:24:__miz3_local_91879:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": {},
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "b17de4ac5db1ee32d206aced1712182a",
+        "selector": "@binding:Library/calc_real.ml:2027:16:__miz3_local_94942:0",
+        "whole_rewritten_file_checked": true
+      }
+    ],
+    "repaired_source_context": false,
+    "roots": [
+      "Library/calc_real.ml"
+    ],
+    "shared_needs": [
+      "Library/transc.ml"
+    ],
+    "source_prefixes": {},
+    "status": "partial",
+    "whole_rewritten_file_checks": 3
+  },
+  {
     "archive_sha256": "19bfb0eeadea99d1c22cea4bcbed372e285b15c012b5a513fa183be048a650f6",
     "attempted": 5,
     "independent_checks": 5,

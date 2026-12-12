@@ -6,6 +6,8 @@ See the [migration report](handoff/REPORT.md) for audited coverage, proof automa
 
 ## Migration checkpoint
 
+Checkpoint part `native-112.zip` preserves the partial-batch reproduction for `Library/calc_real.ml`. The earlier observer found three of five selected positions. All three passed independent checking. The two missing selectors are recorded in the run profile. The part also records the original HOL signature and source range for the runtime square-root proof that remains in the file.
+
 Checkpoint part `native-111.zip` preserves the independently checked proof in Cooper’s rewrite rule list and five more native proofs in `Library/calc_real.ml`. It includes the earlier attempt on the same five real-calculation targets and the Cubedissection run that returned from the original source before the importer exited. `handoff/score_export_runs.py` compares the raw profile archives by selected original proof position, including missing targets. The [real-calculation comparison](handoff/evidence/calc-real-export-comparison.json) includes the complete rewritten-file checks for the five successful exports.
 
 Checkpoint part `native-110.zip` preserves six independently checked Dirichlet proofs from two exact original prefixes. It records three Morley exporter attempts from separate restorations of the original dependencies, including the attempts where the ordinary source returned before exporter startup failed.
