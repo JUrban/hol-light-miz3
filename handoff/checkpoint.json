@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1444,
-  "member_count": 12458,
+  "raw_archives": 1447,
+  "member_count": 12461,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -821,6 +821,11 @@
       "file": "native-156.zip",
       "bytes": 36023,
       "sha256": "3fd09ddbc932016cf6a7e594d2374992f0dc5433f9538c5a315f9aae26ac00fe"
+    },
+    {
+      "file": "native-157.zip",
+      "bytes": 538587,
+      "sha256": "f8fb8fa4b7170b8609bb8f9c434cc2c79af3a665c03b5142bc7dd97162df9572"
     }
   ],
   "migration_checkpoint": {
@@ -3414,6 +3419,23 @@
         "source/EC/edwards.ml": {
           "archives": 1,
           "independently_checked_positions": 1
+        }
+      }
+    },
+    {
+      "part": "native-157.zip",
+      "native_runs": {
+        "source/GL/k4lr.ml": {
+          "archives": 1,
+          "independently_checked_positions": 130
+        },
+        "source/Formal_ineqs/lib/ssrbool.hl": {
+          "archives": 1,
+          "independently_checked_positions": 113
+        },
+        "source/Multivariate/measure.ml": {
+          "archives": 1,
+          "independently_checked_positions": 4
         }
       }
     }
