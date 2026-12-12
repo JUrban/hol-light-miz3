@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-curve proofs from the structural `EC/make.ml` prefix. Twelve complete source files account for 163 of those proofs. The original structural driver reached the other two in the prefix of `EC/computegroup.ml`.
+
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
 The latest source edition embeds 37,889 independently checked proofs across 389 original files and has 347 complete-file receipts. It adds 143 proofs. Original fresh HOL sessions returned the rewritten ranges with 143 sequents matched in `Tutorial/all.ml`. [Download the 37,889-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37889).
