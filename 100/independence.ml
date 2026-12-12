@@ -2623,9 +2623,13 @@ qed by SIMP_TAC [hyperbolic_isometry], hyp, sufficient;
 (* ------------------------------------------------------------------------- *)
 
 let plane_tybij =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?x:real^2. norm x < &1`,
-    EXISTS_TAC `vec 0:real^2` THEN NORM_ARITH_TAC) in
+    ("@binding:100/independence.ml:500:11:__miz3_local_26900:0", {miz|exists x. (norm :real^2->real) x < &1
+proof
+  take (vec :num->real^2) 0;
+qed by NORM_ARITH_TAC;
+|miz})) in
   new_type_definition "plane" ("mk_plane","dest_plane") th;;
 
 let pbetween = new_definition

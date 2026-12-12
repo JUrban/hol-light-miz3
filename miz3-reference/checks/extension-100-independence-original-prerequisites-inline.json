@@ -1,0 +1,14 @@
+{
+  "files": {
+    "100/independence.ml": "c8f0b60ee928c5b73a3e70961bf882cc3d4efc4efd5096c2a7998a338d2155c1"
+  },
+  "loads": [
+    "100/independence.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "Multivariate/tarski.ml"
+  ],
+  "original_source_sha256": "83ce6195031b469bea18714841659b67a43a87942d8c7aec1997b58369bb3dc0"
+}

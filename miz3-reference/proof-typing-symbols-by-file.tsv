@@ -1180,14 +1180,14 @@ file	symbol	count
 100/inclusion_exclusion.ml	DIFF	2
 100/inclusion_exclusion.ml	*	1
 100/inclusion_exclusion.ml	F	1
-100/independence.ml	norm	117
+100/independence.ml	norm	118
 100/independence.ml	vector_norm	114
 100/independence.ml	x	45
 100/independence.ml	a	22
 100/independence.ml	f	11
 100/independence.ml	g	11
 100/independence.ml	between	9
-100/independence.ml	vec	5
+100/independence.ml	vec	6
 100/independence.ml	ddist	4
 100/independence.ml	collinear	3
 100/independence.ml	distance	2

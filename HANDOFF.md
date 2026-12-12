@@ -48,7 +48,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 43,127 independently checked proofs across 430 original files and has 412 complete-file receipts. It adds 4 proofs. The original loading contexts returned the rewritten files after checking 68 embedded sequents in `WZ/wz.ml`. [Download the 43,127-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43127).
+The latest source edition embeds 43,128 independently checked proofs across 430 original files and has 412 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 40 embedded sequents in `100/independence.ml`. [Download the 43,128-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43128).
+
+The prior source edition embeds 43,127 independently checked proofs across 430 original files and has 412 complete-file receipts. It adds 4 proofs. The original loading contexts returned the rewritten files after checking 68 embedded sequents in `WZ/wz.ml`. [Download the 43,127-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43127).
 
 The prior source edition embeds 43,123 independently checked proofs across 430 original files and has 412 complete-file receipts. It adds 4 proofs. The original loading contexts returned the rewritten files after checking 43 embedded sequents in `Library/pratt.ml`, 31 embedded sequents in `Complex/quelim.ml`, 3 embedded sequents in `Rqe/lift_qelim.ml`. [Download the 43,123-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43123).
 
@@ -607,6 +609,8 @@ Use `--format proofs` or `--format files` for total occurrences and distinct sym
 Each source edition includes `miz3-reference/proof-typing-history.tsv` with per-file totals for successive proof snapshots. The snapshot digest covers the sorted source paths, original selectors, and proof digests. Source extensions carry the history forward. Pass `--typing-baseline OLD.zip` to `handoff/extend_edition.py` to add an earlier edition. Compare proof changes on the shared set of original selectors when the number of embedded proofs has grown.
 
 Track how often published proofs require human corrections with `miz3-reference/proof-provenance-by-proof.tsv`, `proof-provenance-by-file.tsv`, and `proof-provenance-history.tsv`. The reports retain direct exporter receipts, earlier automated batch evidence, explicit hand edits, changed output, upstream Miz3, and unknown origins. The evidence ledger includes the per-file counts. When fixing a source proof, try the automated exporter in its original context first. Compare the number of automatically generated and hand-edited proofs over the same source selectors, together with the annotation count and whole-file check results.
+
+When both editions include a provenance report, add `--with-provenance` to the baseline comparison. It prints each shared selector's recorded origin beside the before and after type counts. The comparison verifies the proof digests against the corresponding source bodies.
 
 ```bash
 python3 handoff/index_proof_typing.py --source "$CURRENT" \

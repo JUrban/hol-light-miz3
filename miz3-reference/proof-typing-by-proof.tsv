@@ -17766,6 +17766,7 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/green.ml	@binding:100/green.ml:4606:4:COMPLEX_GREEN_CNJ:0	2	1
 100/independence.ml	@binding:100/independence.ml:167:4:DDIST_EQ_ORIGIN:0	2	2
 100/independence.ml	@binding:100/independence.ml:178:4:DDIST_CONGRUENT_TRIPLES_0:0	2	2
+100/independence.ml	@binding:100/independence.ml:500:11:__miz3_local_26900:0	2	2
 100/isoperimetric.ml	@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0	2	2
 100/isosceles.ml	@binding:100/isosceles.ml:190:4:ISOSCELES_TRIANGLE_6:0	2	1
 100/pick.ml	@binding:100/pick.ml:126:4:INTEGRAL_VECTOR_STDBASIS:0	2	2

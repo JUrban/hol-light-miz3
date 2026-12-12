@@ -884,7 +884,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/independence.ml	20998	24598	COLLINEAR_KLEINIFY_MOEBIUS	original call retained		9e593041c34cb0595b4f8fddd00161c860511572aef05bf14d2f90be10afa829
 100/independence.ml	24633	25144	BETWEEN_KLEINIFY_MOEBIUS	checked call	@binding:100/independence.ml:458:4:BETWEEN_KLEINIFY_MOEBIUS:0	3bf9b2883dc6609b2d433f22c6b2a4350fddd123137b6ea14014920567f28a40
 100/independence.ml	25504	26626	HYPERBOLIC_TRANSLATION	checked call	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	7561d476175b7a872f188beb005325dc0dd9f0ab32e3003bb1321d968f01c468
-100/independence.ml	26900	26986	plane_tybij/th	original call retained		bec0c0e52918279e658a4932db8bb339e302a0e9c2154bc9229ef60a062933df
+100/independence.ml	26900	26986	plane_tybij/th	checked call	@binding:100/independence.ml:500:11:__miz3_local_26900:0	bec0c0e52918279e658a4932db8bb339e302a0e9c2154bc9229ef60a062933df
 100/independence.ml	27264	27328	DEST_PLANE_NORM_LT	checked call	@binding:100/independence.ml:511:4:DEST_PLANE_NORM_LT:0	64792b4b330489dee59645846b80a5b8ec5524b75b9043aea550d2b6d15c418b
 100/independence.ml	27352	27432	DEST_PLANE_EQ	checked call	@binding:100/independence.ml:515:4:DEST_PLANE_EQ:0	fc18217f21f18d542c4336a242cd828d37929cc2846ccbe15a1a1f447a0cfd1f
 100/independence.ml	27460	27552	FORALL_DEST_PLANE	checked call	@binding:100/independence.ml:519:4:FORALL_DEST_PLANE:0	e6f44dc69edd47696905bcebfa6a06b267b61a4557ecb067ec26388c89d04574

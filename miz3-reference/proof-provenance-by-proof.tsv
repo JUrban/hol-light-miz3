@@ -898,6 +898,7 @@ file	selector	proof_sha256	origin	repaired_source_context	evidence
 100/independence.ml	@binding:100/independence.ml:40:4:DDIST_INCREASES_ONLINE:0	28ceeb80e8d5b87285f89538058d005eb5c8d0523458a7f7e076981d6dacd9eb	unknown	0	
 100/independence.ml	@binding:100/independence.ml:458:4:BETWEEN_KLEINIFY_MOEBIUS:0	6f14bcb5d310dec4007dd7d8324893afc8a9642391b811e84258984637fdae2d	unknown	0	
 100/independence.ml	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	0f91f438d3bb82bc9b2530ef8f5fd8e7ee9a44af6d8324bc8f8749119dd7158c	unknown	0	
+100/independence.ml	@binding:100/independence.ml:500:11:__miz3_local_26900:0	e5282b235b7cf02ee6cb42b26809fc65b2cc3274755fc0a8ba3bd79944163448	exporter_recorded	0	runs/100-independence-original-prerequisites/6828bc977d434f5e77d5/proofs/4e7c5fb4e8ad70774928013c118d8488.exported.tsv
 100/independence.ml	@binding:100/independence.ml:511:4:DEST_PLANE_NORM_LT:0	df25e46eac6a2e6efdab5f6e5e3c8447c9ceed838a7e2dc9b8fc51f93802c95d	unknown	0	
 100/independence.ml	@binding:100/independence.ml:515:4:DEST_PLANE_EQ:0	d3cae96a19b119c847ffd1d668c3dd84caaefdd1153b3badbf7b5113e69c2e51	unknown	0	
 100/independence.ml	@binding:100/independence.ml:519:4:FORALL_DEST_PLANE:0	f680275ae0a3a5e162968582ea31b2d6a8b7d9c4ad400b9de65a20e66fdec6f5	unknown	0	

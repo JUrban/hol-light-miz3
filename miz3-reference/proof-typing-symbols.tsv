@@ -34,7 +34,7 @@ real_add	37901
 l	37039
 h	34268
 IMAGE	33045
-vec	29421
+vec	29422
 SUC	27861
 drop	27073
 _0	25852
@@ -739,10 +739,10 @@ new	404
 DIV	401
 aprimedivisor	401
 poly_vars	400
+norm	399
 ring_localequiv	399
 fns	398
 gg	398
-norm	398
 fmt'	395
 between	393
 gi	393

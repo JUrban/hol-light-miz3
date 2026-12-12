@@ -3888,6 +3888,8 @@ file	selector	symbol	count
 100/independence.ml	@binding:100/independence.ml:40:4:DDIST_INCREASES_ONLINE:0	a	5
 100/independence.ml	@binding:100/independence.ml:40:4:DDIST_INCREASES_ONLINE:0	x	5
 100/independence.ml	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	norm	16
+100/independence.ml	@binding:100/independence.ml:500:11:__miz3_local_26900:0	norm	1
+100/independence.ml	@binding:100/independence.ml:500:11:__miz3_local_26900:0	vec	1
 100/independence.ml	@binding:100/independence.ml:557:4:TARSKI_AXIOM_4_NONEUCLIDEAN:0	vector_norm	114
 100/independence.ml	@binding:100/independence.ml:557:4:TARSKI_AXIOM_4_NONEUCLIDEAN:0	vec	5
 100/independence.ml	@binding:100/independence.ml:557:4:TARSKI_AXIOM_4_NONEUCLIDEAN:0	ddist	4
