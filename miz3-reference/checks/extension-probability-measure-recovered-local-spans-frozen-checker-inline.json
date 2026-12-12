@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Probability/measure.ml": "1082bdf924e7164ea42594f4841ee7cf591119e5fb466c640d839f9ed270ef70"
+  },
+  "loads": [
+    "Probability/measure.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "c9db46c04ab877b34aa8a667f9bb38496fa627283ce68d9ed9007c303b06ff2e",
+  "shared_needs_in_order": [
+    "100/inclusion_exclusion.ml",
+    "Library/card.ml",
+    "Multivariate/realanalysis.ml"
+  ]
+}

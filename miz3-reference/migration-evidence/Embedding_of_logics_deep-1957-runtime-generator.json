@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-157-remaining-tutorial/archives/b8e5db96bca2eefe8661.zip",
+  "archive_sha256": "55460c651e7bebf25a86ebfee31ffd7ca30783b16e94b18dae583016d7be62e2",
+  "corpus_transcript": "runs/repair-wave-157-remaining-tutorial/b8e5db96bca2eefe8661/original.log",
+  "enclosing_binding": "MODAL_RULE",
+  "file": "Tutorial/Embedding_of_logics_deep.ml",
+  "literal_call": "prove(tm,MODAL_TAC)",
+  "ordinary_signature": "val MODAL_RULE : term -> thm = <fun>",
+  "original_range": [
+    1957,
+    1976
+  ],
+  "original_sha256": "9550e7b259641a78a9ba34ec094c1781692815ca207fb705ab0050d29b5a6ab5",
+  "reason": "The theorem statement is the function argument tm. Each invocation supplies its own HOL term.",
+  "reproduction_phrases": [
+    "needs \"Tutorial/Embedding_of_logics_deep.ml\";;",
+    "MODAL_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 419,
+  "transcript_member": "original.log",
+  "transcript_sha256": "84e5fa2cb42afcaa51f03744fcd08f8536b53808b24d69fe8fde844f2206d6cd"
+}

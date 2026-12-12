@@ -2325,6 +2325,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:2794:4:ITERATED_SINGU
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26216:4:COMPLETE_HAUSDIST_UNIV:0	0	41	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2750:4:UNION_FRONTIER:0	0	41	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30998:4:BOREL_IN_EUCLIDEAN:0	0	41	
+Probability/measure.ml	@binding:Probability/measure.ml:183:12:__miz3_local_7731:0	0	41	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:862:4:LIMPT_SEQUENTIAL_INJ:0	0	41	
 100/pick.ml	@binding:100/pick.ml:1240:4:PROPERTIES_POLYGONAL_PATH_SNOC:0	0	40	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:59137:4:JORDAN_CURVE_DEFS:0	0	40	

@@ -154,6 +154,7 @@ GL/k4lr.ml	130	4033	17
 Complex/grobner_examples.ml	29	3981	76
 Multivariate/degree.ml	375	3967	71
 100/quartic.ml	13	3948	19
+Probability/measure.ml	79	3940	67
 Jordan/float.ml	97	3923	45
 Quaternions/qisom.hl	37	3823	51
 Examples/gcdrecurrence.ml	15	3776	31
@@ -167,7 +168,6 @@ Library/isum.ml	96	3579	72
 Multivariate/complexes.ml	307	3529	64
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	3519	66
 100/two_squares.ml	20	3443	54
-Probability/measure.ml	78	3415	61
 Examples/machin.ml	32	3365	30
 Rqe/main_thms.ml	23	3356	20
 Formal_ineqs/verifier/m_verifier.hl	21	3316	35

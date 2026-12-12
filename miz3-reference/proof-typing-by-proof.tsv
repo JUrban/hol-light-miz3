@@ -2315,6 +2315,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:6102:4:HAS_INTE
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:20834:4:CONTRACTIBLE_PCROSS_EQ:0	526	26
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:436:4:IN_SPAN_IMAGE_MVBASIS:0	525	30
 Library/words.ml	@binding:Library/words.ml:4320:4:WORD_SUBWORDS_EQ:0	525	27
+Probability/measure.ml	@binding:Probability/measure.ml:183:12:__miz3_local_7731:0	525	20
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9027:4:MATRIX_INV_UNIQUE_STRONG:0	524	7
 Logic/canon.ml	@binding:Logic/canon.ml:472:4:LOWMOD_TERMVAL:0	523	32
 Logic/fole.ml	@binding:Logic/fole.ml:1036:4:COMPACT_LS_NORM_LEMMA1:0	523	22

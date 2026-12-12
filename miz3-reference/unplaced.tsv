@@ -512,7 +512,6 @@
 @binding:100/platonic.ml:121:12:__miz3_local_4535:0	shared or unsupported source pattern
 @binding:100/platonic.ml:69:12:__miz3_local_2869:0	shared or unsupported source pattern
 @binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
-@binding:Probability/measure.ml:183:12:__miz3_local_7731:0	independently checked proof outside this source update
 @binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0	independently checked proof outside this source update
 @binding:EC/edwards448.ml:101:4:EDWARDS_NONSINGULAR_448:0	independently checked proof outside this source update
 @binding:EC/edwards448.ml:112:4:EDWARDS448_GROUP:0	independently checked proof outside this source update

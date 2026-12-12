@@ -451,7 +451,7 @@ Probability/independence.ml	38	38	0	0	0	0	0	0
 Probability/make.ml	0	0	0	0	0	0	0	0
 Probability/martingale_convergence.ml	339	339	0	0	0	0	0	0
 Probability/martingales.ml	82	82	0	0	0	0	0	0
-Probability/measure.ml	78	0	78	0	0	0	0	0
+Probability/measure.ml	79	1	78	0	0	0	0	0
 Probability/random_variables.ml	35	35	0	0	0	0	0	0
 ProofTrace/proofs.ml	0	0	0	0	0	0	0	0
 Proofrecording/diffs/basics.ml	0	0	0	0	0	0	0	0

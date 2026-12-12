@@ -331,7 +331,7 @@ qed by REWRITE_TAC [sigma_algebra; IN_ELIM_THM], sufficient;
 (* ------------------------------------------------------------------------- *)
 
 let prob_space_tybij =
-  let eth = prove
+  let eth = Miz3_inline.prove
    (`?ev:((A->bool)->bool) p:((A->bool)->real).
           sigma_algebra ev /\
           (!a. a IN ev ==> &0 <= p a) /\
@@ -342,98 +342,558 @@ let prob_space_tybij =
              (!i j. ~(i = j) ==> DISJOINT (A i) (A j))
              ==> ((\n. p(A n)) real_sums
                   p(UNIONS {A n | n IN (:num)})) (from 0))`,
-    MAP_EVERY EXISTS_TAC
-     [`{({ARB:A}):A->bool, ({}:A->bool)}`;
-      `(\a:A->bool. if a = {ARB:A} then &1 else &0)`] THEN
-    BETA_TAC THEN REWRITE_TAC[sigma_algebra; UNIONS_2; UNION_EMPTY] THEN
-    REPEAT CONJ_TAC THENL
-    [(* {ARB} IN {{ARB}, {}} *)
-     REWRITE_TAC[IN_INSERT];
-     (* complement closure *)
-     REWRITE_TAC[FORALL_IN_INSERT; NOT_IN_EMPTY] THEN
-     CONJ_TAC THENL
-     [SUBGOAL_THEN `{ARB:A} DIFF {ARB:A} = {}` (fun th -> REWRITE_TAC[th]) THENL
-      [SET_TAC[]; REWRITE_TAC[IN_INSERT]];
-      REWRITE_TAC[DIFF_EMPTY; IN_INSERT]];
-     (* countable union closure *)
-     REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `(UNIONS s:A->bool) SUBSET {ARB:A}` ASSUME_TAC THENL
-     [MATCH_MP_TAC SUBSET_TRANS THEN
-      EXISTS_TAC `UNIONS {({ARB:A}):A->bool, ({}:A->bool)}` THEN
-      CONJ_TAC THENL
-      [MATCH_MP_TAC SUBSET_UNIONS THEN ASM_REWRITE_TAC[];
-       REWRITE_TAC[UNIONS_2; UNION_EMPTY; SUBSET_REFL]];
-      ALL_TAC] THEN
-     SUBGOAL_THEN `(UNIONS s:A->bool) = {} \/ UNIONS s = {ARB:A}`
-       STRIP_ASSUME_TAC THENL
-     [ASM SET_TAC[];
-      ASM_REWRITE_TAC[IN_INSERT]; ASM_REWRITE_TAC[IN_INSERT]];
-     (* positivity *)
-     REWRITE_TAC[FORALL_IN_INSERT; NOT_IN_EMPTY] THEN REAL_ARITH_TAC;
-     (* p(UNIONS ev) = 1 was simplified away by REWRITE_TAC above *)
-     (* p {} = 0 *)
-     SUBGOAL_THEN `~({}:A->bool = {ARB:A})` (fun th -> REWRITE_TAC[th]) THEN
-     ONCE_REWRITE_TAC[EQ_SYM_EQ] THEN REWRITE_TAC[NOT_INSERT_EMPTY];
-     (* countable additivity *)
-     REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `!n:num. (A:num->A->bool) n = {} \/ A n = {ARB:A}`
-       ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_INSERT; NOT_IN_EMPTY]; ALL_TAC] THEN
-     REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `!n:num. (A:num->A->bool) n = {} \/ A n = {ARB:A}`
-       ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_INSERT; NOT_IN_EMPTY]; ALL_TAC] THEN
-     ASM_CASES_TAC `?k:num. (A:num->A->bool) k = {ARB:A}` THENL
-     [(* Case: some A k = {ARB} *)
-      FIRST_X_ASSUM(X_CHOOSE_TAC `k:num`) THEN
-      SUBGOAL_THEN `!n:num. ~(n = k) ==> (A:num->A->bool) n = {}`
-        ASSUME_TAC THENL
-      [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-       FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
-       STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-       FIRST_X_ASSUM(MP_TAC o SPECL [`n:num`; `k:num`]) THEN
-       ASM_REWRITE_TAC[DISJOINT] THEN SET_TAC[];
-       ALL_TAC] THEN
-      SUBGOAL_THEN
-        `UNIONS {(A:num->A->bool) n | n IN (:num)} = {ARB:A}`
-        SUBST1_TAC THENL
-      [REWRITE_TAC[UNIONS_GSPEC; IN_UNIV; EXTENSION; IN_ELIM_THM;
-                   IN_SING] THEN
-       GEN_TAC THEN EQ_TAC THENL
-       [DISCH_THEN(X_CHOOSE_THEN `n:num` MP_TAC) THEN
-        ASM_CASES_TAC `n:num = k` THENL
-        [ASM_REWRITE_TAC[IN_SING];
-         FIRST_X_ASSUM(fun th ->
-           MP_TAC(MATCH_MP th (ASSUME `~(n:num = k)`))) THEN
-         DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[NOT_IN_EMPTY]];
-        DISCH_TAC THEN EXISTS_TAC `k:num` THEN
-        ASM_REWRITE_TAC[IN_SING]];
-       ALL_TAC] THEN
-      REWRITE_TAC[] THEN
-      MATCH_MP_TAC REAL_SERIES_SUM THEN
-      EXISTS_TAC `{k:num}` THEN REPEAT CONJ_TAC THENL
-      [REWRITE_TAC[FINITE_SING];
-       REWRITE_TAC[FROM_0; SUBSET_UNIV];
-       X_GEN_TAC `x:num` THEN REWRITE_TAC[IN_SING] THEN DISCH_TAC THEN
-       FIRST_X_ASSUM(MP_TAC o SPEC `x:num`) THEN ASM_REWRITE_TAC[] THEN
-       DISCH_THEN SUBST1_TAC THEN
-       SUBGOAL_THEN `~({}:A->bool = {ARB:A})` (fun th -> REWRITE_TAC[th]) THEN
-       ONCE_REWRITE_TAC[EQ_SYM_EQ] THEN REWRITE_TAC[NOT_INSERT_EMPTY];
-       REWRITE_TAC[SUM_SING] THEN ASM_REWRITE_TAC[]];
-      (* Case: all A n = {} *)
-      SUBGOAL_THEN `!n:num. (A:num->A->bool) n = {}` ASSUME_TAC THENL
-      [ASM_MESON_TAC[]; ALL_TAC] THEN
-      SUBGOAL_THEN `UNIONS {(A:num->A->bool) n | n IN (:num)} = {}`
-        SUBST1_TAC THENL
-      [REWRITE_TAC[EXTENSION; UNIONS_GSPEC; IN_UNIV; IN_ELIM_THM;
-                   NOT_IN_EMPTY] THEN
-       ASM_REWRITE_TAC[NOT_IN_EMPTY];
-       ALL_TAC] THEN
-      SUBGOAL_THEN `~({}:A->bool = {ARB:A})` ASSUME_TAC THENL
-      [ONCE_REWRITE_TAC[EQ_SYM_EQ] THEN REWRITE_TAC[NOT_INSERT_EMPTY];
-       ALL_TAC] THEN
-      ASM_REWRITE_TAC[] THEN
-      MESON_TAC[REAL_SERIES_0]]]) in
+    ("@binding:Probability/measure.ml:183:12:__miz3_local_7731:0", {miz|?(ev:(A->bool)->bool) (p:(A->bool)->real).
+    (sigma_algebra:((A->bool)->bool)->bool) (ev:(A->bool)->bool) /\
+    (!(a:A->bool).
+         (a:A->bool) IN (ev:(A->bool)->bool)
+         ==> (real_le:real->real->bool) ((real_of_num:num->real) 0)
+             ((p:(A->bool)->real) (a:A->bool))) /\
+    (p:(A->bool)->real)
+    ((UNIONS:((A->bool)->bool)->A->bool) (ev:(A->bool)->bool)) =
+    ((real_of_num:num->real) 1) /\
+    (p:(A->bool)->real) {} = ((real_of_num:num->real) 0) /\
+    (!(A:num->A->bool).
+         (!(n:num). (A:num->A->bool) (n:num) IN (ev:(A->bool)->bool)) /\
+         (!(i:num) (j:num).
+              ~((i:num) = (j:num))
+              ==> (DISJOINT:(A->bool)->(A->bool)->bool)
+                  ((A:num->A->bool) (i:num))
+                  ((A:num->A->bool) (j:num)))
+         ==> ((\(n:num).
+                   (p:(A->bool)->real) ((A:num->A->bool) (n:num))) real_sums
+              (p:(A->bool)->real)
+              ((UNIONS:((A->bool)->bool)->A->bool)
+              {(A:num->A->bool) (n:num) | (n:num) IN (:num)}))
+             ((from:num->num->bool) 0)) [1]
+proof
+  {(ARB :A)} IN {{(ARB :A)}, {}} [2] by REWRITE_TAC [IN_INSERT];
+  {(ARB :A)} DIFF {(ARB :A)} = {} [3] from SET_TAC [];
+  {} IN {{(ARB :A)}, {}} [4] from REWRITE_TAC [IN_INSERT];
+  {(ARB :A)} DIFF {(ARB :A)} IN {{(ARB :A)}, {}} [5] by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "{ARB:A} DIFF {ARB:A} = {}")
+  (fun th -> REWRITE_TAC [th])),3,4;
+  {(ARB :A)} DIFF {} IN {{(ARB :A)}, {}} [6]
+    from REWRITE_TAC [DIFF_EMPTY; IN_INSERT];
+  {(ARB :A)} DIFF {(ARB :A)} IN {{(ARB :A)}, {}} /\
+  {(ARB :A)} DIFF {} IN {{(ARB :A)}, {}} [7]
+    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),5,6;
+  !(a :A->bool).
+      (a :A->bool) IN {{ARB}, {}}
+      ==> {ARB} DIFF (a :A->bool) IN {{ARB}, {}} [8]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_IN_INSERT; NOT_IN_EMPTY]),7;
+  !(s :(A->bool)->bool).
+      COUNTABLE (s :(A->bool)->bool)
+      ==> (s :(A->bool)->bool) SUBSET {{ARB}, {}}
+      ==> UNIONS (s :(A->bool)->bool) IN {{ARB}, {}} [9]
+  proof
+    let s be (A->bool)->bool;
+    assume COUNTABLE s [10];
+    assume s SUBSET {{ARB}, {}} [11];
+    UNIONS s SUBSET UNIONS {{ARB}, {}} [12]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUBSET_UNIONS),11,10,11;
+    UNIONS {{(ARB :A)}, {}} SUBSET {(ARB :A)} [13]
+      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [UNIONS_2; UNION_EMPTY; SUBSET_REFL]),11,10;
+    UNIONS s SUBSET UNIONS {{(ARB :A)}, {}} /\
+    UNIONS {{(ARB :A)}, {}} SUBSET {(ARB :A)} [14]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),11,10,12,13;
+    ?t. UNIONS s SUBSET t /\ t SUBSET {ARB} [15]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "UNIONS {({ARB:A}):A->bool, ({}:A->bool)}")),11,10,14;
+    UNIONS s SUBSET {ARB} [16]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUBSET_TRANS),11,10,15;
+    UNIONS s SUBSET {ARB} ==> UNIONS s IN {{ARB}, {}} [17]
+    proof
+      assume UNIONS s SUBSET {ARB} [18];
+      UNIONS s = {} \/ UNIONS s = {ARB} [19]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),11,10,18;
+      UNIONS s = {} ==> UNIONS s IN {{ARB}, {}} [20]
+      proof
+        assume UNIONS s = {} [21];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [IN_INSERT]),11,10,18,21;
+      UNIONS s = {ARB} ==> UNIONS s IN {{ARB}, {}} [22]
+      proof
+        assume UNIONS s = {ARB} [23];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [IN_INSERT]),11,10,18,23;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 3 (SUBGOAL_THEN (parse_term "(UNIONS s:A->bool) = {} \\/ UNIONS s = {ARB:A}")
+  STRIP_ASSUME_TAC),11,10,18,19,20,22;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "(UNIONS s:A->bool) SUBSET {ARB:A}") ASSUME_TAC),11,10,16,17;
+  !(s :(A->bool)->bool).
+      (s :(A->bool)->bool) SUBSET {{ARB}, {}} /\
+      COUNTABLE (s :(A->bool)->bool)
+      ==> UNIONS (s :(A->bool)->bool) IN {{ARB}, {}} [24]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),9;
+  real_le (real_of_num 0) (real_of_num 1) /\
+  real_le (real_of_num 0)
+  (if {} = {(ARB :A)} then (real_of_num 1) else (real_of_num 0)) [25]
+    from REAL_ARITH_TAC;
+  !(a :A->bool).
+      (a :A->bool) IN {{ARB}, {}}
+      ==> real_le (real_of_num 0)
+          (if (a :A->bool) = {ARB}
+           then (real_of_num 1)
+           else (real_of_num 0)) [26]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_IN_INSERT; NOT_IN_EMPTY]),25;
+  ~({(ARB :A)} = {}) [27] from REWRITE_TAC [NOT_INSERT_EMPTY];
+  ~({} = {(ARB :A)}) [28]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [EQ_SYM_EQ]),27;
+  (if {} = {(ARB :A)} then (real_of_num 1) else (real_of_num 0)) =
+  (real_of_num 0) [29] by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "~({}:A->bool = {ARB:A})")
+  (fun th -> REWRITE_TAC [th])),28;
+  !(A:num->A->bool).
+      (!(i:num) (j:num).
+           ~((i:num) = (j:num))
+           ==> (DISJOINT:(A->bool)->(A->bool)->bool)
+               ((A:num->A->bool) (i:num))
+               ((A:num->A->bool) (j:num)))
+      ==> (!(n:num). (A:num->A->bool) (n:num) IN {{(ARB:A)}, {}})
+      ==> ((\(n:num).
+                if (A:num->A->bool) (n:num) = {(ARB:A)}
+                then ((real_of_num:num->real) 1)
+                else ((real_of_num:num->real) 0)) real_sums
+           (if (UNIONS:((A->bool)->bool)->A->bool)
+               {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+               {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0)))
+          ((from:num->num->bool) 0) [30]
+  proof
+    let A be num->A->bool;
+    assume !i j. ~(i = j) ==> DISJOINT (A i) (A j) [31];
+    assume !n. A n IN {{ARB}, {}} [32];
+    !n. A n = {} \/ A n = {ARB} [33]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [IN_INSERT; NOT_IN_EMPTY]),32,31;
+    (!(n:num).
+    (A:num->A->bool) (n:num) = {} \/ (A:num->A->bool) (n:num) = {(ARB:A)})
+    ==> ((\(n:num).
+    if (A:num->A->bool) (n:num) = {(ARB:A)}
+     then ((real_of_num:num->real) 1)
+     else ((real_of_num:num->real) 0)) real_sums
+    (if (UNIONS:((A->bool)->bool)->A->bool)
+    {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+    {(ARB:A)}
+     then ((real_of_num:num->real) 1)
+     else ((real_of_num:num->real) 0)))
+    ((from:num->num->bool) 0) [34]
+    proof
+      assume !n. A n = {} \/ A n = {ARB} [35];
+      (?(k:num). (A:num->A->bool) (k:num) = {(ARB:A)})
+      ==> ((\(n:num).
+                if (A:num->A->bool) (n:num) = {(ARB:A)}
+                then ((real_of_num:num->real) 1)
+                else ((real_of_num:num->real) 0)) real_sums
+           (if (UNIONS:((A->bool)->bool)->A->bool)
+               {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+               {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0)))
+          ((from:num->num->bool) 0) [36]
+      proof
+        assume ?k. A k = {ARB} [37];
+        !(k:num).
+            (A:num->A->bool) (k:num) = {(ARB:A)}
+            ==> ((\(n:num).
+                      if (A:num->A->bool) (n:num) = {(ARB:A)}
+                      then ((real_of_num:num->real) 1)
+                      else ((real_of_num:num->real) 0)) real_sums
+                 (if (UNIONS:((A->bool)->bool)->A->bool)
+                     {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+                     {(ARB:A)}
+                  then ((real_of_num:num->real) 1)
+                  else ((real_of_num:num->real) 0)))
+                ((from:num->num->bool) 0) [38]
+        proof
+          let k be num;
+          assume A k = {ARB} [39];
+          !n. ~(n = k) ==> A n = {} [40]
+          proof
+            let n be num;
+            ~(n = k) ==> A n = {} [41]
+            proof
+              assume ~(n = k) [42];
+              A n = {ARB} ==> A n = {} [43]
+              proof
+                assume A n = {ARB} [44];
+                {(ARB :A)} INTER {(ARB :A)} = {} ==> {(ARB :A)} = {} [45]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SET_TAC []),32,35,39,42,44;
+                (~(n = k) ==> DISJOINT (A n) (A k)) ==> {(ARB :A)} = {} [46]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [DISJOINT]),32,35,39,42,44,45;
+                {(ARB :A)} = {} [47]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "n:num"; parse_term "k:num"]))),32,31,35,39,42,44,46;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),32,31,35,39,42,44,47;
+              A n = {} \/ A n = {ARB} ==> A n = {} [48]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),32,31,35,39,42,43;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n:num")))),32,31,35,35,39,42,48;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),32,31,35,35,39,41;
+          (!(n:num).
+               ~((n:num) = (k:num)) ==> (A:num->A->bool) (n:num) = {})
+          ==> ((\(n:num).
+                    if (A:num->A->bool) (n:num) = {(ARB:A)}
+                    then ((real_of_num:num->real) 1)
+                    else ((real_of_num:num->real) 0)) real_sums
+               (if (UNIONS:((A->bool)->bool)->A->bool)
+                   {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+                   {(ARB:A)}
+                then ((real_of_num:num->real) 1)
+                else ((real_of_num:num->real) 0)))
+              ((from:num->num->bool) 0) [49]
+          proof
+            assume !n. ~(n = k) ==> A n = {} [50];
+            !x. (?n. x IN A n) = x = ARB [51]
+            proof
+              let x be A;
+              !n. x IN A n ==> x = ARB [52]
+              proof
+                let n be num;
+                n = k ==> x IN A n ==> x = ARB [53]
+                proof
+                  assume n = k [54];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [IN_SING]),32,31,35,35,39,50,54;
+                ~(n = k) ==> x IN A n ==> x = ARB [55]
+                proof
+                  assume ~(n = k) [56];
+                  x IN {} ==> x = ARB [57]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REWRITE_TAC [NOT_IN_EMPTY]),32,31,35,35,39,56;
+                  A n = {} ==> x IN A n ==> x = ARB [58]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),32,31,35,35,39,56,57;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  (fun th -> MP_TAC (MATCH_MP th (ASSUME (parse_term "~(n:num = k)"))))),32,31,35,35,39,50,56,58;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "n:num = k")),32,31,35,35,39,50,53,55;
+              (?n. x IN A n) ==> x = ARB [59]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "n:num") MP_TAC)),32,31,35,35,39,50,52;
+              x = ARB ==> (?n. x IN A n) [60]
+              proof
+                assume x = ARB [61];
+                x IN A k [62]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [IN_SING]),32,31,35,35,39,50,61;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "k:num")),32,31,35,35,39,50,61,62;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (EQ_TAC),32,31,35,35,39,50,59,60;
+            UNIONS {A n | n IN (:num)} = {ARB} [63]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC; IN_UNIV; EXTENSION; IN_ELIM_THM; IN_SING]),32,31,35,35,39,50,51;
+            FINITE {k} [64]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REWRITE_TAC [FINITE_SING]),32,31,35,35,39,50;
+            {(k:num)} SUBSET (from:num->num->bool) 0 [65]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REWRITE_TAC [FROM_0; SUBSET_UNIV]),32,31,35,35,39,50;
+            !x.
+                ~(x IN {k})
+                ==> (\n.
+                         if A n = {ARB}
+                         then (real_of_num 1)
+                         else (real_of_num 0))
+                    x =
+                    (real_of_num 0) [66]
+            proof
+              let x be num;
+              ~(x = k)
+              ==> (if A x = {ARB}
+                   then (real_of_num 1)
+                   else (real_of_num 0)) =
+                  (real_of_num 0) [67]
+              proof
+                assume ~(x = k) [68];
+                A x = {}
+                ==> (if A x = {ARB}
+                     then (real_of_num 1)
+                     else (real_of_num 0)) =
+                    (real_of_num 0) [69]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),32,31,35,35,39,68,29;
+                (~(x = k) ==> A x = {})
+                ==> (if A x = {ARB}
+                     then (real_of_num 1)
+                     else (real_of_num 0)) =
+                    (real_of_num 0) [70]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),32,31,35,35,39,68,69;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:num")))),32,31,35,35,39,50,68,70;
+            qed
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_SING])),32,31,35,35,39,50,67;
+            (if A k = {ARB} then (real_of_num 1) else (real_of_num 0)) =
+            (real_of_num 1) [71]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),32,31,35,35,39,50;
+            sum {k}
+            (\n.
+                 if A n = {ARB}
+                 then (real_of_num 1)
+                 else (real_of_num 0)) =
+            (real_of_num 1) [72]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUM_SING]),32,31,35,35,39,50,71;
+            (FINITE:(num->bool)->bool) {(k:num)} /\
+            {(k:num)} SUBSET (from:num->num->bool) 0 /\
+            (!(x:num).
+                 ~((x:num) IN {(k:num)})
+                 ==> (\(n:num).
+                          if (A:num->A->bool) (n:num) = {(ARB:A)}
+                          then ((real_of_num:num->real) 1)
+                          else ((real_of_num:num->real) 0))
+                     (x:num) =
+                     ((real_of_num:num->real) 0)) /\
+            (sum:(num->bool)->(num->real)->real) {(k:num)}
+            (\(n:num).
+                 if (A:num->A->bool) (n:num) = {(ARB:A)}
+                 then ((real_of_num:num->real) 1)
+                 else ((real_of_num:num->real) 0)) =
+            ((real_of_num:num->real) 1) [73]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC)),32,31,35,35,39,50,64,65,66,72;
+            ?(s:num->bool).
+                (FINITE:(num->bool)->bool) (s:num->bool) /\
+                (s:num->bool) SUBSET (from:num->num->bool) 0 /\
+                (!(x:num).
+                     ~((x:num) IN (s:num->bool))
+                     ==> (\(n:num).
+                              if (A:num->A->bool) (n:num) = {(ARB:A)}
+                              then ((real_of_num:num->real) 1)
+                              else ((real_of_num:num->real) 0))
+                         (x:num) =
+                         ((real_of_num:num->real) 0)) /\
+                (sum:(num->bool)->(num->real)->real) (s:num->bool)
+                (\(n:num).
+                     if (A:num->A->bool) (n:num) = {(ARB:A)}
+                     then ((real_of_num:num->real) 1)
+                     else ((real_of_num:num->real) 0)) =
+                ((real_of_num:num->real) 1) [74]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{k:num}"))),32,31,35,35,39,50,73;
+            ((\(n:num).
+                  if (A:num->A->bool) (n:num) = {(ARB:A)}
+                  then ((real_of_num:num->real) 1)
+                  else ((real_of_num:num->real) 0)) real_sums
+             ((real_of_num:num->real) 1))
+            ((from:num->num->bool) 0) [75]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_SERIES_SUM),32,31,35,35,39,50,74;
+            ((\(n:num).
+                  if (A:num->A->bool) (n:num) = {(ARB:A)}
+                  then ((real_of_num:num->real) 1)
+                  else ((real_of_num:num->real) 0)) real_sums
+             (if {(ARB:A)} = {(ARB:A)}
+              then ((real_of_num:num->real) 1)
+              else ((real_of_num:num->real) 0)))
+            ((from:num->num->bool) 0) [76]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),32,31,35,35,39,50,75;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "UNIONS {(A:num->A->bool) n | n IN (:num)} = {ARB:A}")
+  SUBST1_TAC),32,31,35,35,39,50,63,76;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num. ~(n = k) ==> (A:num->A->bool) n = {}")
+  ASSUME_TAC),32,31,35,35,39,40,49;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (X_CHOOSE_TAC (parse_term "k:num"))),32,31,35,35,37,38;
+      ~(?(k:num). (A:num->A->bool) (k:num) = {(ARB:A)})
+      ==> ((\(n:num).
+                if (A:num->A->bool) (n:num) = {(ARB:A)}
+                then ((real_of_num:num->real) 1)
+                else ((real_of_num:num->real) 0)) real_sums
+           (if (UNIONS:((A->bool)->bool)->A->bool)
+               {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+               {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0)))
+          ((from:num->num->bool) 0) [77]
+      proof
+        assume ~(?k. A k = {ARB}) [78];
+        !n. A n = {} [79]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC []),32,31,35,35,78;
+        (!(n:num). (A:num->A->bool) (n:num) = {})
+        ==> ((\(n:num).
+                  if (A:num->A->bool) (n:num) = {(ARB:A)}
+                  then ((real_of_num:num->real) 1)
+                  else ((real_of_num:num->real) 0)) real_sums
+             (if (UNIONS:((A->bool)->bool)->A->bool)
+                 {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+                 {(ARB:A)}
+              then ((real_of_num:num->real) 1)
+              else ((real_of_num:num->real) 0)))
+            ((from:num->num->bool) 0) [80]
+        proof
+          assume !n. A n = {} [81];
+          !x. ~(?n. x IN A n) [82]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [NOT_IN_EMPTY]),32,31,35,35,78,81;
+          UNIONS {A n | n IN (:num)} = {} [83]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; UNIONS_GSPEC; IN_UNIV; IN_ELIM_THM; NOT_IN_EMPTY]),32,31,35,35,78,81,82;
+          ~({} = {(ARB:A)})
+          ==> ((\(n:num).
+                    if (A:num->A->bool) (n:num) = {(ARB:A)}
+                    then ((real_of_num:num->real) 1)
+                    else ((real_of_num:num->real) 0)) real_sums
+               (if {} = {(ARB:A)}
+                then ((real_of_num:num->real) 1)
+                else ((real_of_num:num->real) 0)))
+              ((from:num->num->bool) 0) [84]
+          proof
+            assume ~({} = {(ARB :A)}) [85];
+            ((\(n:num). ((real_of_num:num->real) 0)) real_sums
+             ((real_of_num:num->real) 0))
+            ((from:num->num->bool) 0) [86]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (MESON_TAC [REAL_SERIES_0]),32,31,35,35,78,81,85;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),32,31,35,35,78,81,85,86;
+          ((\(n:num).
+                if (A:num->A->bool) (n:num) = {(ARB:A)}
+                then ((real_of_num:num->real) 1)
+                else ((real_of_num:num->real) 0)) real_sums
+           (if {} = {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0)))
+          ((from:num->num->bool) 0) [87]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~({}:A->bool = {ARB:A})") ASSUME_TAC),32,31,35,35,78,81,28,84;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "UNIONS {(A:num->A->bool) n | n IN (:num)} = {}")
+  SUBST1_TAC),32,31,35,35,78,81,83,87;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num. (A:num->A->bool) n = {}") ASSUME_TAC),32,31,35,35,78,79,80;
+      ((\(n:num).
+            if (A:num->A->bool) (n:num) = {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0)) real_sums
+       (if (UNIONS:((A->bool)->bool)->A->bool)
+           {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+           {(ARB:A)}
+        then ((real_of_num:num->real) 1)
+        else ((real_of_num:num->real) 0)))
+      ((from:num->num->bool) 0) [88]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "?k:num. (A:num->A->bool) k = {ARB:A}")),32,31,35,35,36,77;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num. (A:num->A->bool) n = {} \\/ A n = {ARB:A}")
+  ASSUME_TAC),32,31,35,35,88;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num. (A:num->A->bool) n = {} \\/ A n = {ARB:A}")
+  ASSUME_TAC),32,31,33,34;
+  !(A:num->A->bool).
+      (!(n:num). (A:num->A->bool) (n:num) IN {{(ARB:A)}, {}}) /\
+      (!(i:num) (j:num).
+           ~((i:num) = (j:num))
+           ==> (DISJOINT:(A->bool)->(A->bool)->bool)
+               ((A:num->A->bool) (i:num))
+               ((A:num->A->bool) (j:num)))
+      ==> ((\(n:num).
+                if (A:num->A->bool) (n:num) = {(ARB:A)}
+                then ((real_of_num:num->real) 1)
+                else ((real_of_num:num->real) 0)) real_sums
+           (if (UNIONS:((A->bool)->bool)->A->bool)
+               {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+               {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0)))
+          ((from:num->num->bool) 0) [89]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),30;
+  ({(ARB:A)} IN {{(ARB:A)}, {}} /\
+   (!(a:A->bool).
+        (a:A->bool) IN {{(ARB:A)}, {}}
+        ==> {(ARB:A)} DIFF (a:A->bool) IN {{(ARB:A)}, {}}) /\
+   (!(s:(A->bool)->bool).
+        (s:(A->bool)->bool) SUBSET {{(ARB:A)}, {}} /\
+        (COUNTABLE:((A->bool)->bool)->bool) (s:(A->bool)->bool)
+        ==> (UNIONS:((A->bool)->bool)->A->bool) (s:(A->bool)->bool) IN
+            {{(ARB:A)}, {}})) /\
+  (!(a:A->bool).
+       (a:A->bool) IN {{(ARB:A)}, {}}
+       ==> (real_le:real->real->bool) ((real_of_num:num->real) 0)
+           (if (a:A->bool) = {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0))) /\
+  (if {} = {(ARB:A)}
+   then ((real_of_num:num->real) 1)
+   else ((real_of_num:num->real) 0)) =
+  ((real_of_num:num->real) 0) /\
+  (!(A:num->A->bool).
+       (!(n:num). (A:num->A->bool) (n:num) IN {{(ARB:A)}, {}}) /\
+       (!(i:num) (j:num).
+            ~((i:num) = (j:num))
+            ==> (DISJOINT:(A->bool)->(A->bool)->bool)
+                ((A:num->A->bool) (i:num))
+                ((A:num->A->bool) (j:num)))
+       ==> ((\(n:num).
+                 if (A:num->A->bool) (n:num) = {(ARB:A)}
+                 then ((real_of_num:num->real) 1)
+                 else ((real_of_num:num->real) 0)) real_sums
+            (if (UNIONS:((A->bool)->bool)->A->bool)
+                {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+                {(ARB:A)}
+             then ((real_of_num:num->real) 1)
+             else ((real_of_num:num->real) 0)))
+           ((from:num->num->bool) 0)) [90]
+    by MIZ3_HOL_BRANCHES [] 6 (REPEAT CONJ_TAC),2,8,24,26,29,89;
+  (sigma_algebra:((A->bool)->bool)->bool) {{(ARB:A)}, {}} /\
+  (!(a:A->bool).
+       (a:A->bool) IN {{(ARB:A)}, {}}
+       ==> (real_le:real->real->bool) ((real_of_num:num->real) 0)
+           (if (a:A->bool) = {(ARB:A)}
+            then ((real_of_num:num->real) 1)
+            else ((real_of_num:num->real) 0))) /\
+  (if (UNIONS:((A->bool)->bool)->A->bool) {{(ARB:A)}, {}} = {(ARB:A)}
+   then ((real_of_num:num->real) 1)
+   else ((real_of_num:num->real) 0)) =
+  ((real_of_num:num->real) 1) /\
+  (if {} = {(ARB:A)}
+   then ((real_of_num:num->real) 1)
+   else ((real_of_num:num->real) 0)) =
+  ((real_of_num:num->real) 0) /\
+  (!(A:num->A->bool).
+       (!(n:num). (A:num->A->bool) (n:num) IN {{(ARB:A)}, {}}) /\
+       (!(i:num) (j:num).
+            ~((i:num) = (j:num))
+            ==> (DISJOINT:(A->bool)->(A->bool)->bool)
+                ((A:num->A->bool) (i:num))
+                ((A:num->A->bool) (j:num)))
+       ==> ((\(n:num).
+                 if (A:num->A->bool) (n:num) = {(ARB:A)}
+                 then ((real_of_num:num->real) 1)
+                 else ((real_of_num:num->real) 0)) real_sums
+            (if (UNIONS:((A->bool)->bool)->A->bool)
+                {(A:num->A->bool) (n:num) | (n:num) IN (:num)} =
+                {(ARB:A)}
+             then ((real_of_num:num->real) 1)
+             else ((real_of_num:num->real) 0)))
+           ((from:num->num->bool) 0)) [91]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sigma_algebra; UNIONS_2; UNION_EMPTY]),90;
+  (sigma_algebra:((A->bool)->bool)->bool) {{(ARB:A)}, {}} /\
+  (!(a:A->bool).
+       (a:A->bool) IN {{(ARB:A)}, {}}
+       ==> (real_le:real->real->bool) ((real_of_num:num->real) 0)
+           ((\(a:A->bool).
+                 if (a:A->bool) = {(ARB:A)}
+                 then ((real_of_num:num->real) 1)
+                 else ((real_of_num:num->real) 0))
+           (a:A->bool))) /\
+  (\(a:A->bool).
+       if (a:A->bool) = {(ARB:A)}
+       then ((real_of_num:num->real) 1)
+       else ((real_of_num:num->real) 0))
+  ((UNIONS:((A->bool)->bool)->A->bool) {{(ARB:A)}, {}}) =
+  ((real_of_num:num->real) 1) /\
+  (\(a:A->bool).
+       if (a:A->bool) = {(ARB:A)}
+       then ((real_of_num:num->real) 1)
+       else ((real_of_num:num->real) 0))
+  {} =
+  ((real_of_num:num->real) 0) /\
+  (!(A:num->A->bool).
+       (!(n:num). (A:num->A->bool) (n:num) IN {{(ARB:A)}, {}}) /\
+       (!(i:num) (j:num).
+            ~((i:num) = (j:num))
+            ==> (DISJOINT:(A->bool)->(A->bool)->bool)
+                ((A:num->A->bool) (i:num))
+                ((A:num->A->bool) (j:num)))
+       ==> ((\(n:num).
+                 (\(a:A->bool).
+                      if (a:A->bool) = {(ARB:A)}
+                      then ((real_of_num:num->real) 1)
+                      else ((real_of_num:num->real) 0))
+                 ((A:num->A->bool) (n:num))) real_sums
+            (\(a:A->bool).
+                 if (a:A->bool) = {(ARB:A)}
+                 then ((real_of_num:num->real) 1)
+                 else ((real_of_num:num->real) 0))
+            ((UNIONS:((A->bool)->bool)->A->bool)
+            {(A:num->A->bool) (n:num) | (n:num) IN (:num)}))
+           ((from:num->num->bool) 0)) [92]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (BETA_TAC)),91;
+qed by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "{({ARB:A}):A->bool, ({}:A->bool)}";
+  parse_term "(\\a:A->bool. if a = {ARB:A} then &1 else &0)"]),92;
+|miz})) in
   new_type_definition "prob_space" ("prob_space","prob_space_operations")
    (GEN_REWRITE_RULE DEPTH_CONV [EXISTS_UNPAIR_THM] eth);;
 

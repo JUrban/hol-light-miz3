@@ -329,7 +329,7 @@ Probability/expectation.ml	479	105	105	7011	3344	890116
 Probability/independence.ml	38	3	3	152	1617	77817
 Probability/martingale_convergence.ml	339	128	128	7052	4577	883225
 Probability/martingales.ml	82	30	30	884	2634	72892
-Probability/measure.ml	78	9	9	377	1575	385788
+Probability/measure.ml	79	10	10	428	1869	385788
 Probability/random_variables.ml	35	11	11	163	2334	59490
 QBF/qbf.ml	8	7	0	7	706	823
 Quaternions/misc.hl	7	0	0	0	111	1947
