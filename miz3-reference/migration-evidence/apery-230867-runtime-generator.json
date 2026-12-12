@@ -1,0 +1,30 @@
+{
+  "archive": "apery-original-suffix-native-after-boundary-certificate-strict-types/archives/selected-original-suffix.zip",
+  "archive_sha256": "e5a7380508c8ffcdbb3f9c83cec44beb77d6027ddd36b660dbd03ea22679c814",
+  "corpus_transcript": "runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/original.log",
+  "enclosing_binding": "prove_pnz",
+  "file": "Examples/apery.ml",
+  "literal_call": "(prove(mk_imp(`1 <= p`, mk_neg(mk_eq(f,`&0`))),\n       REWRITE_TAC[GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_LE] THEN DISCH_TAC THEN\n       CONV_TAC(RAND_CONV(LAND_CONV REAL_POLY_CONV)) THEN ASM_REAL_ARITH_TAC))",
+  "native_replay": "runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/native-reader.ml",
+  "ordinary_signature": "val prove_pnz : term -> thm = <fun>",
+  "original_range": [
+    230867,
+    231075
+  ],
+  "original_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "reason": "The caller supplies the denominator whose nonvanishing is proved. The transcript uses the checked earlier boundary replacement and preserves this generator byte for byte.",
+  "repaired_original_source": "runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/source-compatibility.json",
+  "reproduction_argv": [
+    "python3",
+    "handoff/replay_apery_boundary.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--suffix"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 2149,
+  "transcript_member": "original.log",
+  "transcript_sha256": "7611240a995044446024ff1f479905ef1e4c0be48de5b9334ece91e219fd5745"
+}

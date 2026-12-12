@@ -52,11 +52,9 @@ qed by REWRITE_TAC [is_int; REAL_OF_NUM_EQ; EXISTS_OR_THM; GSYM EXISTS_REFL];
 
 let int_abstr,int_rep =
   ((Miz3_inline.theorem "@binding:int.ml:36:4:int_abstr:0" {miz|parameter a be int;
-(int_of_real:real->int) ((real_of_int:int->real) (a:int)) = (a:int) [1] by exec_tactic "ACCEPT_TAC (SPEC_ALL (CONJUNCT1 int_tybij))";
+int_of_real (real_of_int a) = a by SPEC_ALL (CONJUNCT1 int_tybij);
 |miz}),(Miz3_inline.theorem "@binding:int.ml:36:14:int_rep:0" {miz|parameter r be real;
-(integer:real->bool) (r:real) =
-(real_of_int:int->real) ((int_of_real:real->int) (r:real)) =
-(r:real) [1] by exec_tactic "ACCEPT_TAC (SPEC_ALL (CONJUNCT2 int_tybij))";
+integer r <=> real_of_int (int_of_real r) = r by SPEC_ALL (CONJUNCT2 int_tybij);
 |miz}));;
 
 let dest_int_rep = Miz3_inline.prove
@@ -967,72 +965,39 @@ let int_pow = new_definition
 
 let int_pow_th = Miz3_inline.prove
  (`!x n. real_of_int(x pow n) = (real_of_int x) pow n`,
-  ("@binding:int.ml:179:4:int_pow_th:0", {miz|!(x:int) (n:num).
-    (real_of_int:int->real) ((int_pow:int->num->int) (x:int) (n:num)) =
-    (real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-    (n:num) [1]
+  ("@binding:int.ml:179:4:int_pow_th:0", {miz|!x n. real_of_int (int_pow x n) = real_pow (real_of_int x) n [1]
 proof
   let x be int;
-  (real_of_int:int->real)
-  ((int_of_real:real->int) ((real_of_num:num->real)1)) =
-  (real_of_num:num->real)1 [2]
+  real_of_int (int_of_real (real_of_num 1)) = (real_of_num 1) [2]
     by REWRITE_TAC [GSYM int_of_num; int_of_num_th];
-  (real_of_int:int->real)
-  ((int_of_real:real->int)
-  ((real_pow:real->num->real) ((real_of_int:int->real) (x:int)) 0)) =
-  (real_pow:real->num->real) ((real_of_int:int->real) (x:int)) 0 [3]
+  real_of_int (int_of_real (real_pow (real_of_int x) 0)) =
+  real_pow (real_of_int x) 0 [3]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_pow]),2;
-  !(n:num).
-      (real_of_int:int->real)
-      ((int_of_real:real->int)
-      ((real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-      (n:num))) =
-      (real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-      (n:num)
-      ==> (real_of_int:int->real)
-          ((int_of_real:real->int)
-          ((real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-          ((SUC:num->num) (n:num)))) =
-          (real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-          ((SUC:num->num) (n:num)) [4]
+  !n.
+      real_of_int (int_of_real (real_pow (real_of_int x) n)) =
+      real_pow (real_of_int x) n
+      ==> real_of_int (int_of_real (real_pow (real_of_int x) (SUC n))) =
+          real_pow (real_of_int x) (SUC n) [4]
   proof
     let n be num;
-    assume (real_of_int:int->real)
-           ((int_of_real:real->int)
-           ((real_pow:real->num->real)
-            ((real_of_int:int->real) (x:int))
-           (n:num))) =
-           (real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-           (n:num) [5];
-    (real_of_int:int->real)
-    ((int_of_real:real->int)
-    ((real_mul:real->real->real) ((real_of_int:int->real) (x:int))
-    ((real_of_int:int->real)
-    ((int_of_real:real->int)
-    ((real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-    (n:num)))))) =
-    (real_mul:real->real->real) ((real_of_int:int->real) (x:int))
-    ((real_of_int:int->real)
-    ((int_of_real:real->int)
-    ((real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-    (n:num)))) [6] from ASM_REWRITE_TAC [GSYM int_mul; int_mul_th];
-    (real_of_int:int->real)
-    ((int_of_real:real->int)
-    ((real_mul:real->real->real) ((real_of_int:int->real) (x:int))
-    ((real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-    (n:num)))) =
-    (real_mul:real->real->real) ((real_of_int:int->real) (x:int))
-    ((real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-    (n:num)) [7]
+    assume real_of_int (int_of_real (real_pow (real_of_int x) n)) =
+           real_pow (real_of_int x) n [5];
+    real_of_int
+    (int_of_real
+    (real_mul (real_of_int x)
+    (real_of_int (int_of_real (real_pow (real_of_int x) n))))) =
+    real_mul (real_of_int x)
+    (real_of_int (int_of_real (real_pow (real_of_int x) n))) [6]
+      from ASM_REWRITE_TAC [GSYM int_mul; int_mul_th];
+    real_of_int
+    (int_of_real (real_mul (real_of_int x) (real_pow (real_of_int x) n))) =
+    real_mul (real_of_int x) (real_pow (real_of_int x) n) [7]
       by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) SUBST1_TAC SYM)),5,6;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [real_pow]),5,7;
-  !(n:num).
-      (real_of_int:int->real)
-      ((int_of_real:real->int)
-      ((real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-      (n:num))) =
-      (real_pow:real->num->real) ((real_of_int:int->real) (x:int))
-      (n:num) [8] by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
+  !n.
+      real_of_int (int_of_real (real_pow (real_of_int x) n)) =
+      real_pow (real_of_int x) n [8]
+    by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [int_pow]),8;
 |miz}));;
 
@@ -1431,1594 +1396,740 @@ end;
 (* Collect together all the theorems derived automatically.                  *)
 (* ------------------------------------------------------------------------- *)
 
-let INT_ABS_0 = (Miz3_inline.theorem "@binding:int.ml:326:4:INT_ABS_0:0" {miz|(int_abs:int->int) ((int_of_num:num->int)0) = (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_0);
+let INT_ABS_0 = (Miz3_inline.theorem "@binding:int.ml:326:4:INT_ABS_0:0" {miz|int_abs (int_of_num 0) = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_0);
 |miz});;
-let INT_ABS_1 = (Miz3_inline.theorem "@binding:int.ml:327:4:INT_ABS_1:0" {miz|(int_abs:int->int) ((int_of_num:num->int)1) = (int_of_num:num->int)1 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_1);
+let INT_ABS_1 = (Miz3_inline.theorem "@binding:int.ml:327:4:INT_ABS_1:0" {miz|int_abs (int_of_num 1) = (int_of_num 1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_1);
 |miz});;
-let INT_ABS_ABS = (Miz3_inline.theorem "@binding:int.ml:328:4:INT_ABS_ABS:0" {miz|!(x:int).
-    (int_abs:int->int) ((int_abs:int->int) (x:int)) =
-    (int_abs:int->int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_ABS);
+let INT_ABS_ABS = (Miz3_inline.theorem "@binding:int.ml:328:4:INT_ABS_ABS:0" {miz|!x. int_abs (int_abs x) = int_abs x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_ABS);
 |miz});;
-let INT_ABS_BETWEEN = (Miz3_inline.theorem "@binding:int.ml:329:4:INT_ABS_BETWEEN:0" {miz|!(x:int) (y:int) (d:int).
-    ((int_lt:int->int->bool) ((int_of_num:num->int)0) (d:int) /\
-     (int_lt:int->int->bool) ((int_sub:int->int->int) (x:int) (d:int))
-     (y:int) /\
-     (int_lt:int->int->bool) (y:int)
-     ((int_add:int->int->int) (x:int) (d:int))) =
-    (int_lt:int->int->bool)
-    ((int_abs:int->int) ((int_sub:int->int->int) (y:int) (x:int)))
-    (d:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BETWEEN);
+let INT_ABS_BETWEEN = (Miz3_inline.theorem "@binding:int.ml:329:4:INT_ABS_BETWEEN:0" {miz|!x y d.
+    (int_lt (int_of_num 0) d /\
+     int_lt (int_sub x d) y /\
+     int_lt y (int_add x d)) =
+    int_lt (int_abs (int_sub y x)) d [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BETWEEN);
 |miz});;
-let INT_ABS_BETWEEN1 = (Miz3_inline.theorem "@binding:int.ml:330:4:INT_ABS_BETWEEN1:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (x:int) (z:int) /\
-    (int_lt:int->int->bool)
-    ((int_abs:int->int) ((int_sub:int->int->int) (y:int) (x:int)))
-    ((int_sub:int->int->int) (z:int) (x:int))
-    ==> (int_lt:int->int->bool) (y:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BETWEEN1);
+let INT_ABS_BETWEEN1 = (Miz3_inline.theorem "@binding:int.ml:330:4:INT_ABS_BETWEEN1:0" {miz|!x y z.
+    int_lt x z /\ int_lt (int_abs (int_sub y x)) (int_sub z x)
+    ==> int_lt y z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BETWEEN1);
 |miz});;
-let INT_ABS_BETWEEN2 = (Miz3_inline.theorem "@binding:int.ml:331:4:INT_ABS_BETWEEN2:0" {miz|!(x0:int) (x:int) (y0:int) (y:int).
-    (int_lt:int->int->bool) (x0:int) (y0:int) /\
-    (int_lt:int->int->bool)
-    ((int_mul:int->int->int) ((int_of_num:num->int)2)
-    ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (x0:int))))
-    ((int_sub:int->int->int) (y0:int) (x0:int)) /\
-    (int_lt:int->int->bool)
-    ((int_mul:int->int->int) ((int_of_num:num->int)2)
-    ((int_abs:int->int) ((int_sub:int->int->int) (y:int) (y0:int))))
-    ((int_sub:int->int->int) (y0:int) (x0:int))
-    ==> (int_lt:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BETWEEN2);
+let INT_ABS_BETWEEN2 = (Miz3_inline.theorem "@binding:int.ml:331:4:INT_ABS_BETWEEN2:0" {miz|!x0 x y0 y.
+    int_lt x0 y0 /\
+    int_lt (int_mul (int_of_num 2) (int_abs (int_sub x x0)))
+    (int_sub y0 x0) /\
+    int_lt (int_mul (int_of_num 2) (int_abs (int_sub y y0)))
+    (int_sub y0 x0)
+    ==> int_lt x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BETWEEN2);
 |miz});;
-let INT_ABS_BOUND = (Miz3_inline.theorem "@binding:int.ml:332:4:INT_ABS_BOUND:0" {miz|!(x:int) (y:int) (d:int).
-    (int_lt:int->int->bool)
-    ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int)))
-    (d:int)
-    ==> (int_lt:int->int->bool) (y:int)
-        ((int_add:int->int->int) (x:int) (d:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BOUND);
+let INT_ABS_BOUND = (Miz3_inline.theorem "@binding:int.ml:332:4:INT_ABS_BOUND:0" {miz|!x y d. int_lt (int_abs (int_sub x y)) d ==> int_lt y (int_add x d) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BOUND);
 |miz});;
-let INT_ABS_BOUNDS = (Miz3_inline.theorem "@binding:int.ml:333:4:INT_ABS_BOUNDS:0" {miz|!(x:int) (k:int).
-    (int_le:int->int->bool) ((int_abs:int->int) (x:int)) (k:int) =
-    ((int_le:int->int->bool) ((int_neg:int->int) (k:int)) (x:int) /\
-     (int_le:int->int->bool) (x:int) (k:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BOUNDS);
+let INT_ABS_BOUNDS = (Miz3_inline.theorem "@binding:int.ml:333:4:INT_ABS_BOUNDS:0" {miz|!x k. int_le (int_abs x) k = (int_le (int_neg k) x /\ int_le x k) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_BOUNDS);
 |miz});;
-let INT_ABS_CASES = (Miz3_inline.theorem "@binding:int.ml:334:4:INT_ABS_CASES:0" {miz|!(x:int).
-    (x:int) = (int_of_num:num->int)0 \/
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_abs:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_CASES);
+let INT_ABS_CASES = (Miz3_inline.theorem "@binding:int.ml:334:4:INT_ABS_CASES:0" {miz|!x. x = (int_of_num 0) \/ int_lt (int_of_num 0) (int_abs x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_CASES);
 |miz});;
-let INT_ABS_CIRCLE = (Miz3_inline.theorem "@binding:int.ml:335:4:INT_ABS_CIRCLE:0" {miz|!(x:int) (y:int) (h:int).
-    (int_lt:int->int->bool) ((int_abs:int->int) (h:int))
-    ((int_sub:int->int->int) ((int_abs:int->int) (y:int))
-    ((int_abs:int->int) (x:int)))
-    ==> (int_lt:int->int->bool)
-        ((int_abs:int->int) ((int_add:int->int->int) (x:int) (h:int)))
-        ((int_abs:int->int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_CIRCLE);
+let INT_ABS_CIRCLE = (Miz3_inline.theorem "@binding:int.ml:335:4:INT_ABS_CIRCLE:0" {miz|!x y h.
+    int_lt (int_abs h) (int_sub (int_abs y) (int_abs x))
+    ==> int_lt (int_abs (int_add x h)) (int_abs y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_CIRCLE);
 |miz});;
-let INT_ABS_LE = (Miz3_inline.theorem "@binding:int.ml:336:4:INT_ABS_LE:0" {miz|!(x:int). (int_le:int->int->bool) (x:int) ((int_abs:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_LE);
+let INT_ABS_LE = (Miz3_inline.theorem "@binding:int.ml:336:4:INT_ABS_LE:0" {miz|!x. int_le x (int_abs x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_LE);
 |miz});;
-let INT_ABS_MUL = (Miz3_inline.theorem "@binding:int.ml:337:4:INT_ABS_MUL:0" {miz|!(x:int) (y:int).
-    (int_abs:int->int) ((int_mul:int->int->int) (x:int) (y:int)) =
-    (int_mul:int->int->int) ((int_abs:int->int) (x:int))
-    ((int_abs:int->int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_MUL);
+let INT_ABS_MUL = (Miz3_inline.theorem "@binding:int.ml:337:4:INT_ABS_MUL:0" {miz|!x y. int_abs (int_mul x y) = int_mul (int_abs x) (int_abs y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_MUL);
 |miz});;
-let INT_ABS_NEG = (Miz3_inline.theorem "@binding:int.ml:338:4:INT_ABS_NEG:0" {miz|!(x:int).
-    (int_abs:int->int) ((int_neg:int->int) (x:int)) =
-    (int_abs:int->int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_NEG);
+let INT_ABS_NEG = (Miz3_inline.theorem "@binding:int.ml:338:4:INT_ABS_NEG:0" {miz|!x. int_abs (int_neg x) = int_abs x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_NEG);
 |miz});;
-let INT_ABS_NUM = (Miz3_inline.theorem "@binding:int.ml:339:4:INT_ABS_NUM:0" {miz|!(n:num).
-    (int_abs:int->int) ((int_of_num:num->int)(n:num)) =
-    (int_of_num:num->int)(n:num) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_NUM);
+let INT_ABS_NUM = (Miz3_inline.theorem "@binding:int.ml:339:4:INT_ABS_NUM:0" {miz|!n. int_abs (int_of_num n) = (int_of_num n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_NUM);
 |miz});;
-let INT_ABS_NZ = (Miz3_inline.theorem "@binding:int.ml:340:4:INT_ABS_NZ:0" {miz|!(x:int).
-    ~((x:int) = (int_of_num:num->int)0) =
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_abs:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_NZ);
+let INT_ABS_NZ = (Miz3_inline.theorem "@binding:int.ml:340:4:INT_ABS_NZ:0" {miz|!x. ~(x = (int_of_num 0)) = int_lt (int_of_num 0) (int_abs x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_NZ);
 |miz});;
-let INT_ABS_POS = (Miz3_inline.theorem "@binding:int.ml:341:4:INT_ABS_POS:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_abs:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_POS);
+let INT_ABS_POS = (Miz3_inline.theorem "@binding:int.ml:341:4:INT_ABS_POS:0" {miz|!x. int_le (int_of_num 0) (int_abs x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_POS);
 |miz});;
-let INT_ABS_POW = (Miz3_inline.theorem "@binding:int.ml:342:4:INT_ABS_POW:0" {miz|!(x:int) (n:num).
-    (int_abs:int->int) ((int_pow:int->num->int) (x:int) (n:num)) =
-    (int_pow:int->num->int) ((int_abs:int->int) (x:int)) (n:num) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_POW);
+let INT_ABS_POW = (Miz3_inline.theorem "@binding:int.ml:342:4:INT_ABS_POW:0" {miz|!x n. int_abs (int_pow x n) = int_pow (int_abs x) n [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_POW);
 |miz});;
-let INT_ABS_REFL = (Miz3_inline.theorem "@binding:int.ml:343:4:INT_ABS_REFL:0" {miz|!(x:int).
-    ((int_abs:int->int) (x:int) = (x:int)) =
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_REFL);
+let INT_ABS_REFL = (Miz3_inline.theorem "@binding:int.ml:343:4:INT_ABS_REFL:0" {miz|!x. (int_abs x = x) = int_le (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_REFL);
 |miz});;
-let INT_ABS_SGN = (Miz3_inline.theorem "@binding:int.ml:344:4:INT_ABS_SGN:0" {miz|!(x:int).
-    (int_abs:int->int) ((int_sgn:int->int) (x:int)) =
-    (int_sgn:int->int) ((int_abs:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SGN);
+let INT_ABS_SGN = (Miz3_inline.theorem "@binding:int.ml:344:4:INT_ABS_SGN:0" {miz|forall x. abs (int_sgn x) = int_sgn (abs x) by INT_OF_REAL_THM REAL_ABS_SGN;
 |miz});;
-let INT_ABS_SIGN = (Miz3_inline.theorem "@binding:int.ml:345:4:INT_ABS_SIGN:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool)
-    ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int)))
-    (y:int)
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SIGN);
+let INT_ABS_SIGN = (Miz3_inline.theorem "@binding:int.ml:345:4:INT_ABS_SIGN:0" {miz|!x y. int_lt (int_abs (int_sub x y)) y ==> int_lt (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SIGN);
 |miz});;
-let INT_ABS_SIGN2 = (Miz3_inline.theorem "@binding:int.ml:346:4:INT_ABS_SIGN2:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool)
-    ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int)))
-    ((int_neg:int->int) (y:int))
-    ==> (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SIGN2);
+let INT_ABS_SIGN2 = (Miz3_inline.theorem "@binding:int.ml:346:4:INT_ABS_SIGN2:0" {miz|!x y.
+    int_lt (int_abs (int_sub x y)) (int_neg y)
+    ==> int_lt x (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SIGN2);
 |miz});;
-let INT_ABS_STILLNZ = (Miz3_inline.theorem "@binding:int.ml:347:4:INT_ABS_STILLNZ:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool)
-    ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int)))
-    ((int_abs:int->int) (y:int))
-    ==> ~((x:int) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_STILLNZ);
+let INT_ABS_STILLNZ = (Miz3_inline.theorem "@binding:int.ml:347:4:INT_ABS_STILLNZ:0" {miz|!x y.
+    int_lt (int_abs (int_sub x y)) (int_abs y)
+    ==> ~(x = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_STILLNZ);
 |miz});;
-let INT_ABS_SUB = (Miz3_inline.theorem "@binding:int.ml:348:4:INT_ABS_SUB:0" {miz|!(x:int) (y:int).
-    (int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int)) =
-    (int_abs:int->int) ((int_sub:int->int->int) (y:int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SUB);
+let INT_ABS_SUB = (Miz3_inline.theorem "@binding:int.ml:348:4:INT_ABS_SUB:0" {miz|!x y. int_abs (int_sub x y) = int_abs (int_sub y x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SUB);
 |miz});;
-let INT_ABS_SUB_ABS = (Miz3_inline.theorem "@binding:int.ml:349:4:INT_ABS_SUB_ABS:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool)
-    ((int_abs:int->int)
-    ((int_sub:int->int->int) ((int_abs:int->int) (x:int))
-    ((int_abs:int->int) (y:int))))
-    ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SUB_ABS);
+let INT_ABS_SUB_ABS = (Miz3_inline.theorem "@binding:int.ml:349:4:INT_ABS_SUB_ABS:0" {miz|!x y.
+    int_le (int_abs (int_sub (int_abs x) (int_abs y)))
+    (int_abs (int_sub x y)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_SUB_ABS);
 |miz});;
-let INT_ABS_TRIANGLE = (Miz3_inline.theorem "@binding:int.ml:350:4:INT_ABS_TRIANGLE:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool)
-    ((int_abs:int->int) ((int_add:int->int->int) (x:int) (y:int)))
-    ((int_add:int->int->int) ((int_abs:int->int) (x:int))
-    ((int_abs:int->int) (y:int))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_TRIANGLE);
+let INT_ABS_TRIANGLE = (Miz3_inline.theorem "@binding:int.ml:350:4:INT_ABS_TRIANGLE:0" {miz|!x y. int_le (int_abs (int_add x y)) (int_add (int_abs x) (int_abs y)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_TRIANGLE);
 |miz});;
-let INT_ABS_ZERO = (Miz3_inline.theorem "@binding:int.ml:351:4:INT_ABS_ZERO:0" {miz|!(x:int).
-    ((int_abs:int->int) (x:int) = (int_of_num:num->int)0) =
-    (x:int) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_ZERO);
+let INT_ABS_ZERO = (Miz3_inline.theorem "@binding:int.ml:351:4:INT_ABS_ZERO:0" {miz|!x. (int_abs x = (int_of_num 0)) = x = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ABS_ZERO);
 |miz});;
-let INT_ADD2_SUB2 = (Miz3_inline.theorem "@binding:int.ml:352:4:INT_ADD2_SUB2:0" {miz|!(a:int) (b:int) (c:int) (d:int).
-    (int_sub:int->int->int) ((int_add:int->int->int) (a:int) (b:int))
-    ((int_add:int->int->int) (c:int) (d:int)) =
-    (int_add:int->int->int) ((int_sub:int->int->int) (a:int) (c:int))
-    ((int_sub:int->int->int) (b:int) (d:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD2_SUB2);
+let INT_ADD2_SUB2 = (Miz3_inline.theorem "@binding:int.ml:352:4:INT_ADD2_SUB2:0" {miz|!a b c d.
+    int_sub (int_add a b) (int_add c d) =
+    int_add (int_sub a c) (int_sub b d) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD2_SUB2);
 |miz});;
 let INT_ADD_AC = (Miz3_inline.theorem "@binding:int.ml:353:4:INT_ADD_AC:0" {miz|parameter n m p be int;
-(int_add:int->int->int) (m:int) (n:int) =
-(int_add:int->int->int) (n:int) (m:int) /\
-(int_add:int->int->int) ((int_add:int->int->int) (m:int) (n:int))
-(p:int) =
-(int_add:int->int->int) (m:int)
-((int_add:int->int->int) (n:int) (p:int)) /\
-(int_add:int->int->int) (m:int)
-((int_add:int->int->int) (n:int) (p:int)) =
-(int_add:int->int->int) (n:int)
-((int_add:int->int->int) (m:int) (p:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_AC);
-|miz});;
-let INT_ADD_ASSOC = (Miz3_inline.theorem "@binding:int.ml:354:4:INT_ADD_ASSOC:0" {miz|!(x:int) (y:int) (z:int).
-    (int_add:int->int->int) (x:int)
-    ((int_add:int->int->int) (y:int) (z:int)) =
-    (int_add:int->int->int) ((int_add:int->int->int) (x:int) (y:int))
-    (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_ASSOC);
-|miz});;
-let INT_ADD_LDISTRIB = (Miz3_inline.theorem "@binding:int.ml:355:4:INT_ADD_LDISTRIB:0" {miz|!(x:int) (y:int) (z:int).
-    (int_mul:int->int->int) (x:int)
-    ((int_add:int->int->int) (y:int) (z:int)) =
-    (int_add:int->int->int) ((int_mul:int->int->int) (x:int) (y:int))
-    ((int_mul:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_LDISTRIB);
-|miz});;
-let INT_ADD_LID = (Miz3_inline.theorem "@binding:int.ml:356:4:INT_ADD_LID:0" {miz|!(x:int).
-    (int_add:int->int->int) ((int_of_num:num->int)0) (x:int) = (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_LID);
-|miz});;
-let INT_ADD_LINV = (Miz3_inline.theorem "@binding:int.ml:357:4:INT_ADD_LINV:0" {miz|!(x:int).
-    (int_add:int->int->int) ((int_neg:int->int) (x:int)) (x:int) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_LINV);
-|miz});;
-let INT_ADD_RDISTRIB = (Miz3_inline.theorem "@binding:int.ml:358:4:INT_ADD_RDISTRIB:0" {miz|!(x:int) (y:int) (z:int).
-    (int_mul:int->int->int) ((int_add:int->int->int) (x:int) (y:int))
-    (z:int) =
-    (int_add:int->int->int) ((int_mul:int->int->int) (x:int) (z:int))
-    ((int_mul:int->int->int) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_RDISTRIB);
-|miz});;
-let INT_ADD_RID = (Miz3_inline.theorem "@binding:int.ml:359:4:INT_ADD_RID:0" {miz|!(x:int).
-    (int_add:int->int->int) (x:int) ((int_of_num:num->int)0) = (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_RID);
-|miz});;
-let INT_ADD_RINV = (Miz3_inline.theorem "@binding:int.ml:360:4:INT_ADD_RINV:0" {miz|!(x:int).
-    (int_add:int->int->int) (x:int) ((int_neg:int->int) (x:int)) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_RINV);
-|miz});;
-let INT_ADD_SUB = (Miz3_inline.theorem "@binding:int.ml:361:4:INT_ADD_SUB:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) ((int_add:int->int->int) (x:int) (y:int))
-    (x:int) =
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_SUB);
-|miz});;
-let INT_ADD_SUB2 = (Miz3_inline.theorem "@binding:int.ml:362:4:INT_ADD_SUB2:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) (x:int)
-    ((int_add:int->int->int) (x:int) (y:int)) =
-    (int_neg:int->int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_SUB2);
-|miz});;
-let INT_ADD_SYM = (Miz3_inline.theorem "@binding:int.ml:363:4:INT_ADD_SYM:0" {miz|!(x:int) (y:int).
-    (int_add:int->int->int) (x:int) (y:int) =
-    (int_add:int->int->int) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_SYM);
-|miz});;
-let INT_BOUNDS_LE = (Miz3_inline.theorem "@binding:int.ml:364:4:INT_BOUNDS_LE:0" {miz|!(x:int) (k:int).
-    ((int_le:int->int->bool) ((int_neg:int->int) (k:int)) (x:int) /\
-     (int_le:int->int->bool) (x:int) (k:int)) =
-    (int_le:int->int->bool) ((int_abs:int->int) (x:int)) (k:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_BOUNDS_LE);
-|miz});;
-let INT_BOUNDS_LT = (Miz3_inline.theorem "@binding:int.ml:365:4:INT_BOUNDS_LT:0" {miz|!(x:int) (k:int).
-    ((int_lt:int->int->bool) ((int_neg:int->int) (k:int)) (x:int) /\
-     (int_lt:int->int->bool) (x:int) (k:int)) =
-    (int_lt:int->int->bool) ((int_abs:int->int) (x:int)) (k:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_BOUNDS_LT);
-|miz});;
-let INT_DIFFSQ = (Miz3_inline.theorem "@binding:int.ml:366:4:INT_DIFFSQ:0" {miz|!(x:int) (y:int).
-    (int_mul:int->int->int) ((int_add:int->int->int) (x:int) (y:int))
-    ((int_sub:int->int->int) (x:int) (y:int)) =
-    (int_sub:int->int->int) ((int_mul:int->int->int) (x:int) (x:int))
-    ((int_mul:int->int->int) (y:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_DIFFSQ);
-|miz});;
-let INT_ENTIRE = (Miz3_inline.theorem "@binding:int.ml:367:4:INT_ENTIRE:0" {miz|!(x:int) (y:int).
-    ((int_mul:int->int->int) (x:int) (y:int) = (int_of_num:num->int)0) =
-    ((x:int) = (int_of_num:num->int)0 \/
-     (y:int) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ENTIRE);
-|miz});;
-let INT_EQ_ADD_LCANCEL = (Miz3_inline.theorem "@binding:int.ml:368:4:INT_EQ_ADD_LCANCEL:0" {miz|!(x:int) (y:int) (z:int).
-    ((int_add:int->int->int) (x:int) (y:int) =
-     (int_add:int->int->int) (x:int) (z:int)) =
-    (y:int) =
-    (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_LCANCEL);
-|miz});;
-let INT_EQ_ADD_LCANCEL_0 = (Miz3_inline.theorem "@binding:int.ml:369:4:INT_EQ_ADD_LCANCEL_0:0" {miz|!(x:int) (y:int).
-    ((int_add:int->int->int) (x:int) (y:int) = (x:int)) =
-    (y:int) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_LCANCEL_0);
-|miz});;
-let INT_EQ_ADD_RCANCEL = (Miz3_inline.theorem "@binding:int.ml:370:4:INT_EQ_ADD_RCANCEL:0" {miz|!(x:int) (y:int) (z:int).
-    ((int_add:int->int->int) (x:int) (z:int) =
-     (int_add:int->int->int) (y:int) (z:int)) =
-    (x:int) =
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_RCANCEL);
-|miz});;
-let INT_EQ_ADD_RCANCEL_0 = (Miz3_inline.theorem "@binding:int.ml:371:4:INT_EQ_ADD_RCANCEL_0:0" {miz|!(x:int) (y:int).
-    ((int_add:int->int->int) (x:int) (y:int) = (y:int)) =
-    (x:int) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_RCANCEL_0);
-|miz});;
-let INT_EQ_IMP_LE = (Miz3_inline.theorem "@binding:int.ml:372:4:INT_EQ_IMP_LE:0" {miz|!(x:int) (y:int).
-    (x:int) = (y:int) ==> (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_IMP_LE);
-|miz});;
-let INT_EQ_LCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:373:4:INT_EQ_LCANCEL_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    ~((z:int) = (int_of_num:num->int)0) /\
-    (int_mul:int->int->int) (z:int) (x:int) =
-    (int_mul:int->int->int) (z:int) (y:int)
-    ==> (x:int) = (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_LCANCEL_IMP);
-|miz});;
-let INT_EQ_MUL_LCANCEL = (Miz3_inline.theorem "@binding:int.ml:374:4:INT_EQ_MUL_LCANCEL:0" {miz|!(x:int) (y:int) (z:int).
-    ((int_mul:int->int->int) (x:int) (y:int) =
-     (int_mul:int->int->int) (x:int) (z:int)) =
-    ((x:int) = (int_of_num:num->int)0 \/ (y:int) = (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_MUL_LCANCEL);
-|miz});;
-let INT_EQ_MUL_RCANCEL = (Miz3_inline.theorem "@binding:int.ml:375:4:INT_EQ_MUL_RCANCEL:0" {miz|!(x:int) (y:int) (z:int).
-    ((int_mul:int->int->int) (x:int) (z:int) =
-     (int_mul:int->int->int) (y:int) (z:int)) =
-    ((x:int) = (y:int) \/ (z:int) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_MUL_RCANCEL);
-|miz});;
-let INT_EQ_NEG2 = (Miz3_inline.theorem "@binding:int.ml:376:4:INT_EQ_NEG2:0" {miz|!(x:int) (y:int).
-    ((int_neg:int->int) (x:int) = (int_neg:int->int) (y:int)) =
-    (x:int) =
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_NEG2);
-|miz});;
-let INT_EQ_RCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:377:4:INT_EQ_RCANCEL_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    ~((z:int) = (int_of_num:num->int)0) /\
-    (int_mul:int->int->int) (x:int) (z:int) =
-    (int_mul:int->int->int) (y:int) (z:int)
-    ==> (x:int) = (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_RCANCEL_IMP);
-|miz});;
-let INT_EQ_SGN_ABS = (Miz3_inline.theorem "@binding:int.ml:378:4:INT_EQ_SGN_ABS:0" {miz|!(x:int) (y:int).
-    ((x:int) = (y:int)) =
-    ((int_sgn:int->int) (x:int) = (int_sgn:int->int) (y:int) /\
-     (int_abs:int->int) (x:int) = (int_abs:int->int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_SGN_ABS);
-|miz});;
-let INT_EQ_SQUARE_ABS = (Miz3_inline.theorem "@binding:int.ml:379:4:INT_EQ_SQUARE_ABS:0" {miz|!(x:int) (y:int).
-    ((int_abs:int->int) (x:int) = (int_abs:int->int) (y:int)) =
-    (int_pow:int->num->int) (x:int) 2 =
-    (int_pow:int->num->int) (y:int) 2 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_SQUARE_ABS);
-|miz});;
-let INT_EQ_SUB_LADD = (Miz3_inline.theorem "@binding:int.ml:380:4:INT_EQ_SUB_LADD:0" {miz|!(x:int) (y:int) (z:int).
-    ((x:int) = (int_sub:int->int->int) (y:int) (z:int)) =
-    (int_add:int->int->int) (x:int) (z:int) =
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_SUB_LADD);
-|miz});;
-let INT_EQ_SUB_RADD = (Miz3_inline.theorem "@binding:int.ml:381:4:INT_EQ_SUB_RADD:0" {miz|!(x:int) (y:int) (z:int).
-    ((int_sub:int->int->int) (x:int) (y:int) = (z:int)) =
-    (x:int) =
-    (int_add:int->int->int) (z:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_SUB_RADD);
-|miz});;
-let INT_EVENPOW_ABS = (Miz3_inline.theorem "@binding:int.ml:382:4:INT_EVENPOW_ABS:0" {miz|!(x:int) (n:num).
-    (EVEN:num->bool) (n:num)
-    ==> (int_pow:int->num->int) ((int_abs:int->int) (x:int)) (n:num) =
-        (int_pow:int->num->int) (x:int) (n:num) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EVENPOW_ABS);
-|miz});;
-let INT_LET_ADD = (Miz3_inline.theorem "@binding:int.ml:383:4:INT_LET_ADD:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int)
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((int_add:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_ADD);
-|miz});;
-let INT_LET_ADD2 = (Miz3_inline.theorem "@binding:int.ml:384:4:INT_LET_ADD2:0" {miz|!(w:int) (x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (w:int) (x:int) /\
-    (int_lt:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_add:int->int->int) (w:int) (y:int))
-        ((int_add:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_ADD2);
-|miz});;
-let INT_LET_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:385:4:INT_LET_ANTISYM:0" {miz|!(x:int) (y:int).
-    ~((int_le:int->int->bool) (x:int) (y:int) /\
-      (int_lt:int->int->bool) (y:int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_ANTISYM);
-|miz});;
-let INT_LET_TOTAL = (Miz3_inline.theorem "@binding:int.ml:386:4:INT_LET_TOTAL:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int) (y:int) \/
-    (int_lt:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_TOTAL);
-|miz});;
-let INT_LET_TRANS = (Miz3_inline.theorem "@binding:int.ml:387:4:INT_LET_TRANS:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (x:int) (y:int) /\
-    (int_lt:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool) (x:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_TRANS);
-|miz});;
-let INT_LE_01 = (Miz3_inline.theorem "@binding:int.ml:388:4:INT_LE_01:0" {miz|(int_le:int->int->bool) ((int_of_num:num->int)0)
-((int_of_num:num->int)1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_01);
-|miz});;
-let INT_LE_ADD = (Miz3_inline.theorem "@binding:int.ml:389:4:INT_LE_ADD:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int)
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((int_add:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADD);
-|miz});;
-let INT_LE_ADD2 = (Miz3_inline.theorem "@binding:int.ml:390:4:INT_LE_ADD2:0" {miz|!(w:int) (x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (w:int) (x:int) /\
-    (int_le:int->int->bool) (y:int) (z:int)
-    ==> (int_le:int->int->bool)
-        ((int_add:int->int->int) (w:int) (y:int))
-        ((int_add:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADD2);
-|miz});;
-let INT_LE_ADDL = (Miz3_inline.theorem "@binding:int.ml:391:4:INT_LE_ADDL:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (y:int)
-    ((int_add:int->int->int) (x:int) (y:int)) =
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADDL);
-|miz});;
-let INT_LE_ADDR = (Miz3_inline.theorem "@binding:int.ml:392:4:INT_LE_ADDR:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int)
-    ((int_add:int->int->int) (x:int) (y:int)) =
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADDR);
-|miz});;
-let INT_LE_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:393:4:INT_LE_ANTISYM:0" {miz|!(x:int) (y:int).
-    ((int_le:int->int->bool) (x:int) (y:int) /\
-     (int_le:int->int->bool) (y:int) (x:int)) =
-    (x:int) =
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ANTISYM);
-|miz});;
-let INT_LE_DOUBLE = (Miz3_inline.theorem "@binding:int.ml:394:4:INT_LE_DOUBLE:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_add:int->int->int) (x:int) (x:int)) =
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_DOUBLE);
-|miz});;
-let INT_LE_LADD = (Miz3_inline.theorem "@binding:int.ml:395:4:INT_LE_LADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_add:int->int->int) (x:int) (y:int))
-    ((int_add:int->int->int) (x:int) (z:int)) =
-    (int_le:int->int->bool) (y:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LADD);
-|miz});;
-let INT_LE_LADD_IMP = (Miz3_inline.theorem "@binding:int.ml:396:4:INT_LE_LADD_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (y:int) (z:int)
-    ==> (int_le:int->int->bool)
-        ((int_add:int->int->int) (x:int) (y:int))
-        ((int_add:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LADD_IMP);
-|miz});;
-let INT_LE_LCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:397:4:INT_LE_LCANCEL_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) ((int_mul:int->int->int) (x:int) (y:int))
-    ((int_mul:int->int->int) (x:int) (z:int))
-    ==> (int_le:int->int->bool) (y:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LCANCEL_IMP);
-|miz});;
-let INT_LE_LMUL = (Miz3_inline.theorem "@binding:int.ml:398:4:INT_LE_LMUL:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) (y:int) (z:int)
-    ==> (int_le:int->int->bool)
-        ((int_mul:int->int->int) (x:int) (y:int))
-        ((int_mul:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LMUL);
-|miz});;
-let INT_LE_LMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:399:4:INT_LE_LMUL_EQ:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (z:int)
-    ==> (int_le:int->int->bool)
-        ((int_mul:int->int->int) (z:int) (x:int))
-        ((int_mul:int->int->int) (z:int) (y:int)) =
-        (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LMUL_EQ);
-|miz});;
-let INT_LE_LNEG = (Miz3_inline.theorem "@binding:int.ml:400:4:INT_LE_LNEG:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_neg:int->int) (x:int)) (y:int) =
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_add:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LNEG);
-|miz});;
-let INT_LE_LT = (Miz3_inline.theorem "@binding:int.ml:401:4:INT_LE_LT:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int) (y:int) =
-    ((int_lt:int->int->bool) (x:int) (y:int) \/ (x:int) = (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LT);
-|miz});;
-let INT_LE_MAX = (Miz3_inline.theorem "@binding:int.ml:402:4:INT_LE_MAX:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (z:int)
-    ((int_max:int->int->int) (x:int) (y:int)) =
-    ((int_le:int->int->bool) (z:int) (x:int) \/
-     (int_le:int->int->bool) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MAX);
-|miz});;
-let INT_LE_MIN = (Miz3_inline.theorem "@binding:int.ml:403:4:INT_LE_MIN:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (z:int)
-    ((int_min:int->int->int) (x:int) (y:int)) =
-    ((int_le:int->int->bool) (z:int) (x:int) /\
-     (int_le:int->int->bool) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MIN);
-|miz});;
-let INT_LE_MUL = (Miz3_inline.theorem "@binding:int.ml:404:4:INT_LE_MUL:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int)
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((int_mul:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MUL);
-|miz});;
-let INT_LE_MUL2 = (Miz3_inline.theorem "@binding:int.ml:405:4:INT_LE_MUL2:0" {miz|!(w:int) (x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (w:int) /\
-    (int_le:int->int->bool) (w:int) (x:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int) /\
-    (int_le:int->int->bool) (y:int) (z:int)
-    ==> (int_le:int->int->bool)
-        ((int_mul:int->int->int) (w:int) (y:int))
-        ((int_mul:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MUL2);
-|miz});;
-let INT_LE_MUL_EQ = (Miz3_inline.theorem "@binding:int.ml:406:4:INT_LE_MUL_EQ:0" {miz|(!(x:int) (y:int).
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int)
-     ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-         ((int_mul:int->int->int) (x:int) (y:int)) =
-         (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int)) /\
-(!(x:int) (y:int).
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int)
-     ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-         ((int_mul:int->int->int) (x:int) (y:int)) =
-         (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MUL_EQ);
-|miz});;
-let INT_LE_NEG2 = (Miz3_inline.theorem "@binding:int.ml:407:4:INT_LE_NEG2:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_neg:int->int) (x:int))
-    ((int_neg:int->int) (y:int)) =
-    (int_le:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEG2);
-|miz});;
-let INT_LE_NEGL = (Miz3_inline.theorem "@binding:int.ml:408:4:INT_LE_NEGL:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_neg:int->int) (x:int)) (x:int) =
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEGL);
-|miz});;
-let INT_LE_NEGR = (Miz3_inline.theorem "@binding:int.ml:409:4:INT_LE_NEGR:0" {miz|!(x:int).
-    (int_le:int->int->bool) (x:int) ((int_neg:int->int) (x:int)) =
-    (int_le:int->int->bool) (x:int) ((int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEGR);
-|miz});;
-let INT_LE_NEGTOTAL = (Miz3_inline.theorem "@binding:int.ml:410:4:INT_LE_NEGTOTAL:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) \/
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_neg:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEGTOTAL);
-|miz});;
-let INT_LE_POW2 = (Miz3_inline.theorem "@binding:int.ml:411:4:INT_LE_POW2:0" {miz|!(n:num).
-    (int_le:int->int->bool) ((int_of_num:num->int)1)
-    ((int_pow:int->num->int) ((int_of_num:num->int)2) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_POW2);
-|miz});;
-let INT_LE_POW_2 = (Miz3_inline.theorem "@binding:int.ml:412:4:INT_LE_POW_2:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_pow:int->num->int) (x:int) 2) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_POW_2);
-|miz});;
-let INT_LE_RADD = (Miz3_inline.theorem "@binding:int.ml:413:4:INT_LE_RADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_add:int->int->int) (x:int) (z:int))
-    ((int_add:int->int->int) (y:int) (z:int)) =
-    (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RADD);
-|miz});;
-let INT_LE_RCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:414:4:INT_LE_RCANCEL_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (z:int) /\
-    (int_le:int->int->bool) ((int_mul:int->int->int) (x:int) (z:int))
-    ((int_mul:int->int->int) (y:int) (z:int))
-    ==> (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RCANCEL_IMP);
-|miz});;
-let INT_LE_REFL = (Miz3_inline.theorem "@binding:int.ml:415:4:INT_LE_REFL:0" {miz|!(x:int). (int_le:int->int->bool) (x:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_REFL);
-|miz});;
-let INT_LE_RMUL = (Miz3_inline.theorem "@binding:int.ml:416:4:INT_LE_RMUL:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (x:int) (y:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (z:int)
-    ==> (int_le:int->int->bool)
-        ((int_mul:int->int->int) (x:int) (z:int))
-        ((int_mul:int->int->int) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RMUL);
-|miz});;
-let INT_LE_RMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:417:4:INT_LE_RMUL_EQ:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (z:int)
-    ==> (int_le:int->int->bool)
-        ((int_mul:int->int->int) (x:int) (z:int))
-        ((int_mul:int->int->int) (y:int) (z:int)) =
-        (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RMUL_EQ);
-|miz});;
-let INT_LE_RNEG = (Miz3_inline.theorem "@binding:int.ml:418:4:INT_LE_RNEG:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int) ((int_neg:int->int) (y:int)) =
-    (int_le:int->int->bool) ((int_add:int->int->int) (x:int) (y:int))
-    ((int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RNEG);
-|miz});;
-let INT_LE_SQUARE = (Miz3_inline.theorem "@binding:int.ml:419:4:INT_LE_SQUARE:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_mul:int->int->int) (x:int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SQUARE);
-|miz});;
-let INT_LE_SQUARE_ABS = (Miz3_inline.theorem "@binding:int.ml:420:4:INT_LE_SQUARE_ABS:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_abs:int->int) (x:int))
-    ((int_abs:int->int) (y:int)) =
-    (int_le:int->int->bool) ((int_pow:int->num->int) (x:int) 2)
-    ((int_pow:int->num->int) (y:int) 2) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SQUARE_ABS);
-|miz});;
-let INT_LE_SUB_LADD = (Miz3_inline.theorem "@binding:int.ml:421:4:INT_LE_SUB_LADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (x:int)
-    ((int_sub:int->int->int) (y:int) (z:int)) =
-    (int_le:int->int->bool) ((int_add:int->int->int) (x:int) (z:int))
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SUB_LADD);
-|miz});;
-let INT_LE_SUB_RADD = (Miz3_inline.theorem "@binding:int.ml:422:4:INT_LE_SUB_RADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_sub:int->int->int) (x:int) (y:int))
-    (z:int) =
-    (int_le:int->int->bool) (x:int)
-    ((int_add:int->int->int) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SUB_RADD);
-|miz});;
-let INT_LE_TOTAL = (Miz3_inline.theorem "@binding:int.ml:423:4:INT_LE_TOTAL:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int) (y:int) \/
-    (int_le:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_TOTAL);
-|miz});;
-let INT_LE_TRANS = (Miz3_inline.theorem "@binding:int.ml:424:4:INT_LE_TRANS:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) (x:int) (y:int) /\
-    (int_le:int->int->bool) (y:int) (z:int)
-    ==> (int_le:int->int->bool) (x:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_TRANS);
-|miz});;
-let INT_LNEG_UNIQ = (Miz3_inline.theorem "@binding:int.ml:425:4:INT_LNEG_UNIQ:0" {miz|!(x:int) (y:int).
-    ((int_add:int->int->int) (x:int) (y:int) = (int_of_num:num->int)0) =
-    (x:int) =
-    (int_neg:int->int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LNEG_UNIQ);
-|miz});;
-let INT_LTE_ADD = (Miz3_inline.theorem "@binding:int.ml:426:4:INT_LTE_ADD:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int)
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((int_add:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_ADD);
-|miz});;
-let INT_LTE_ADD2 = (Miz3_inline.theorem "@binding:int.ml:427:4:INT_LTE_ADD2:0" {miz|!(w:int) (x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (w:int) (x:int) /\
-    (int_le:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_add:int->int->int) (w:int) (y:int))
-        ((int_add:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_ADD2);
-|miz});;
-let INT_LTE_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:428:4:INT_LTE_ANTISYM:0" {miz|!(x:int) (y:int).
-    ~((int_lt:int->int->bool) (x:int) (y:int) /\
-      (int_le:int->int->bool) (y:int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_ANTISYM);
-|miz});;
-let INT_LTE_TOTAL = (Miz3_inline.theorem "@binding:int.ml:429:4:INT_LTE_TOTAL:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (x:int) (y:int) \/
-    (int_le:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_TOTAL);
-|miz});;
-let INT_LTE_TRANS = (Miz3_inline.theorem "@binding:int.ml:430:4:INT_LTE_TRANS:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (x:int) (y:int) /\
-    (int_le:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool) (x:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_TRANS);
-|miz});;
-let INT_LT_01 = (Miz3_inline.theorem "@binding:int.ml:431:4:INT_LT_01:0" {miz|(int_lt:int->int->bool) ((int_of_num:num->int)0)
-((int_of_num:num->int)1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_01);
-|miz});;
-let INT_LT_ADD = (Miz3_inline.theorem "@binding:int.ml:432:4:INT_LT_ADD:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int)
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((int_add:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD);
-|miz});;
-let INT_LT_ADD1 = (Miz3_inline.theorem "@binding:int.ml:433:4:INT_LT_ADD1:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int) (y:int)
-    ==> (int_lt:int->int->bool) (x:int)
-        ((int_add:int->int->int) (y:int) ((int_of_num:num->int)1)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD1);
-|miz});;
-let INT_LT_ADD2 = (Miz3_inline.theorem "@binding:int.ml:434:4:INT_LT_ADD2:0" {miz|!(w:int) (x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (w:int) (x:int) /\
-    (int_lt:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_add:int->int->int) (w:int) (y:int))
-        ((int_add:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD2);
-|miz});;
-let INT_LT_ADDL = (Miz3_inline.theorem "@binding:int.ml:435:4:INT_LT_ADDL:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (y:int)
-    ((int_add:int->int->int) (x:int) (y:int)) =
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDL);
-|miz});;
-let INT_LT_ADDNEG = (Miz3_inline.theorem "@binding:int.ml:436:4:INT_LT_ADDNEG:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (y:int)
-    ((int_add:int->int->int) (x:int) ((int_neg:int->int) (z:int))) =
-    (int_lt:int->int->bool) ((int_add:int->int->int) (y:int) (z:int))
-    (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDNEG);
-|miz});;
-let INT_LT_ADDNEG2 = (Miz3_inline.theorem "@binding:int.ml:437:4:INT_LT_ADDNEG2:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool)
-    ((int_add:int->int->int) (x:int) ((int_neg:int->int) (y:int)))
-    (z:int) =
-    (int_lt:int->int->bool) (x:int)
-    ((int_add:int->int->int) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDNEG2);
-|miz});;
-let INT_LT_ADDR = (Miz3_inline.theorem "@binding:int.ml:438:4:INT_LT_ADDR:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (x:int)
-    ((int_add:int->int->int) (x:int) (y:int)) =
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDR);
-|miz});;
-let INT_LT_ADD_SUB = (Miz3_inline.theorem "@binding:int.ml:439:4:INT_LT_ADD_SUB:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_add:int->int->int) (x:int) (y:int))
-    (z:int) =
-    (int_lt:int->int->bool) (x:int)
-    ((int_sub:int->int->int) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD_SUB);
-|miz});;
-let INT_LT_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:440:4:INT_LT_ANTISYM:0" {miz|!(x:int) (y:int).
-    ~((int_lt:int->int->bool) (x:int) (y:int) /\
-      (int_lt:int->int->bool) (y:int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ANTISYM);
-|miz});;
-let INT_LT_GT = (Miz3_inline.theorem "@binding:int.ml:441:4:INT_LT_GT:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (x:int) (y:int)
-    ==> ~(int_lt:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_GT);
-|miz});;
-let INT_LT_IMP_LE = (Miz3_inline.theorem "@binding:int.ml:442:4:INT_LT_IMP_LE:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (x:int) (y:int)
-    ==> (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_IMP_LE);
-|miz});;
-let INT_LT_IMP_NE = (Miz3_inline.theorem "@binding:int.ml:443:4:INT_LT_IMP_NE:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (x:int) (y:int) ==> ~((x:int) = (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_IMP_NE);
-|miz});;
-let INT_LT_LADD = (Miz3_inline.theorem "@binding:int.ml:444:4:INT_LT_LADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_add:int->int->int) (x:int) (y:int))
-    ((int_add:int->int->int) (x:int) (z:int)) =
-    (int_lt:int->int->bool) (y:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LADD);
-|miz});;
-let INT_LT_LADD_IMP = (Miz3_inline.theorem "@binding:int.ml:445:4:INT_LT_LADD_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_add:int->int->int) (x:int) (y:int))
-        ((int_add:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LADD_IMP);
-|miz});;
-let INT_LT_LCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:446:4:INT_LT_LCANCEL_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_lt:int->int->bool) ((int_mul:int->int->int) (x:int) (y:int))
-    ((int_mul:int->int->int) (x:int) (z:int))
-    ==> (int_lt:int->int->bool) (y:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LCANCEL_IMP);
-|miz});;
-let INT_LT_LE = (Miz3_inline.theorem "@binding:int.ml:447:4:INT_LT_LE:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (x:int) (y:int) =
-    ((int_le:int->int->bool) (x:int) (y:int) /\ ~((x:int) = (y:int))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LE);
-|miz});;
-let INT_LT_LMUL = (Miz3_inline.theorem "@binding:int.ml:448:4:INT_LT_LMUL:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_lt:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_mul:int->int->int) (x:int) (y:int))
-        ((int_mul:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LMUL);
-|miz});;
-let INT_LT_LMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:449:4:INT_LT_LMUL_EQ:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_mul:int->int->int) (z:int) (x:int))
-        ((int_mul:int->int->int) (z:int) (y:int)) =
-        (int_lt:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LMUL_EQ);
-|miz});;
-let INT_LT_LNEG = (Miz3_inline.theorem "@binding:int.ml:450:4:INT_LT_LNEG:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_neg:int->int) (x:int)) (y:int) =
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_add:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LNEG);
-|miz});;
-let INT_LT_MAX = (Miz3_inline.theorem "@binding:int.ml:451:4:INT_LT_MAX:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (z:int)
-    ((int_max:int->int->int) (x:int) (y:int)) =
-    ((int_lt:int->int->bool) (z:int) (x:int) \/
-     (int_lt:int->int->bool) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MAX);
-|miz});;
-let INT_LT_MIN = (Miz3_inline.theorem "@binding:int.ml:452:4:INT_LT_MIN:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (z:int)
-    ((int_min:int->int->int) (x:int) (y:int)) =
-    ((int_lt:int->int->bool) (z:int) (x:int) /\
-     (int_lt:int->int->bool) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MIN);
-|miz});;
-let INT_LT_MUL = (Miz3_inline.theorem "@binding:int.ml:453:4:INT_LT_MUL:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int)
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((int_mul:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MUL);
-|miz});;
-let INT_LT_MUL2 = (Miz3_inline.theorem "@binding:int.ml:454:4:INT_LT_MUL2:0" {miz|!(w:int) (x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (w:int) /\
-    (int_lt:int->int->bool) (w:int) (x:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int) /\
-    (int_lt:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_mul:int->int->int) (w:int) (y:int))
-        ((int_mul:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MUL2);
-|miz});;
-let INT_LT_MUL_EQ = (Miz3_inline.theorem "@binding:int.ml:455:4:INT_LT_MUL_EQ:0" {miz|(!(x:int) (y:int).
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int)
-     ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-         ((int_mul:int->int->int) (x:int) (y:int)) =
-         (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int)) /\
-(!(x:int) (y:int).
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int)
-     ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-         ((int_mul:int->int->int) (x:int) (y:int)) =
-         (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MUL_EQ);
-|miz});;
-let INT_LT_NEG2 = (Miz3_inline.theorem "@binding:int.ml:456:4:INT_LT_NEG2:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_neg:int->int) (x:int))
-    ((int_neg:int->int) (y:int)) =
-    (int_lt:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_NEG2);
-|miz});;
-let INT_LT_NEGTOTAL = (Miz3_inline.theorem "@binding:int.ml:457:4:INT_LT_NEGTOTAL:0" {miz|!(x:int).
-    (x:int) = (int_of_num:num->int)0 \/
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) \/
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_neg:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_NEGTOTAL);
-|miz});;
-let INT_LT_POW2 = (Miz3_inline.theorem "@binding:int.ml:458:4:INT_LT_POW2:0" {miz|!(n:num).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_pow:int->num->int) ((int_of_num:num->int)2) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_POW2);
-|miz});;
-let INT_LT_POW_2 = (Miz3_inline.theorem "@binding:int.ml:459:4:INT_LT_POW_2:0" {miz|!(x:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_pow:int->num->int) (x:int) 2) =
-    ~((x:int) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_POW_2);
-|miz});;
-let INT_LT_RADD = (Miz3_inline.theorem "@binding:int.ml:460:4:INT_LT_RADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_add:int->int->int) (x:int) (z:int))
-    ((int_add:int->int->int) (y:int) (z:int)) =
-    (int_lt:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RADD);
-|miz});;
-let INT_LT_RCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:461:4:INT_LT_RCANCEL_IMP:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (z:int) /\
-    (int_lt:int->int->bool) ((int_mul:int->int->int) (x:int) (z:int))
-    ((int_mul:int->int->int) (y:int) (z:int))
-    ==> (int_lt:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RCANCEL_IMP);
-|miz});;
-let INT_LT_REFL = (Miz3_inline.theorem "@binding:int.ml:462:4:INT_LT_REFL:0" {miz|!(x:int). ~(int_lt:int->int->bool) (x:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_REFL);
-|miz});;
-let INT_LT_RMUL = (Miz3_inline.theorem "@binding:int.ml:463:4:INT_LT_RMUL:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (x:int) (y:int) /\
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_mul:int->int->int) (x:int) (z:int))
-        ((int_mul:int->int->int) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RMUL);
-|miz});;
-let INT_LT_RMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:464:4:INT_LT_RMUL_EQ:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (z:int)
-    ==> (int_lt:int->int->bool)
-        ((int_mul:int->int->int) (x:int) (z:int))
-        ((int_mul:int->int->int) (y:int) (z:int)) =
-        (int_lt:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RMUL_EQ);
-|miz});;
-let INT_LT_RNEG = (Miz3_inline.theorem "@binding:int.ml:465:4:INT_LT_RNEG:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) (x:int) ((int_neg:int->int) (y:int)) =
-    (int_lt:int->int->bool) ((int_add:int->int->int) (x:int) (y:int))
-    ((int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RNEG);
-|miz});;
-let INT_LT_SQUARE = (Miz3_inline.theorem "@binding:int.ml:466:4:INT_LT_SQUARE:0" {miz|!(x:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_mul:int->int->int) (x:int) (x:int)) =
-    ~((x:int) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SQUARE);
-|miz});;
-let INT_LT_SQUARE_ABS = (Miz3_inline.theorem "@binding:int.ml:467:4:INT_LT_SQUARE_ABS:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_abs:int->int) (x:int))
-    ((int_abs:int->int) (y:int)) =
-    (int_lt:int->int->bool) ((int_pow:int->num->int) (x:int) 2)
-    ((int_pow:int->num->int) (y:int) 2) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SQUARE_ABS);
-|miz});;
-let INT_LT_SUB_LADD = (Miz3_inline.theorem "@binding:int.ml:468:4:INT_LT_SUB_LADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (x:int)
-    ((int_sub:int->int->int) (y:int) (z:int)) =
-    (int_lt:int->int->bool) ((int_add:int->int->int) (x:int) (z:int))
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SUB_LADD);
-|miz});;
-let INT_LT_SUB_RADD = (Miz3_inline.theorem "@binding:int.ml:469:4:INT_LT_SUB_RADD:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_sub:int->int->int) (x:int) (y:int))
-    (z:int) =
-    (int_lt:int->int->bool) (x:int)
-    ((int_add:int->int->int) (z:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SUB_RADD);
-|miz});;
-let INT_LT_TOTAL = (Miz3_inline.theorem "@binding:int.ml:470:4:INT_LT_TOTAL:0" {miz|!(x:int) (y:int).
-    (x:int) = (y:int) \/
-    (int_lt:int->int->bool) (x:int) (y:int) \/
-    (int_lt:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_TOTAL);
-|miz});;
-let INT_LT_TRANS = (Miz3_inline.theorem "@binding:int.ml:471:4:INT_LT_TRANS:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) (x:int) (y:int) /\
-    (int_lt:int->int->bool) (y:int) (z:int)
-    ==> (int_lt:int->int->bool) (x:int) (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_TRANS);
+m + n = n + m /\ (m + n) + p = m + n + p /\ m + n + p = n + m + p by INT_OF_REAL_THM REAL_ADD_AC;
+|miz});;
+let INT_ADD_ASSOC = (Miz3_inline.theorem "@binding:int.ml:354:4:INT_ADD_ASSOC:0" {miz|!x y z. int_add x (int_add y z) = int_add (int_add x y) z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_ASSOC);
+|miz});;
+let INT_ADD_LDISTRIB = (Miz3_inline.theorem "@binding:int.ml:355:4:INT_ADD_LDISTRIB:0" {miz|!x y z. int_mul x (int_add y z) = int_add (int_mul x y) (int_mul x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_LDISTRIB);
+|miz});;
+let INT_ADD_LID = (Miz3_inline.theorem "@binding:int.ml:356:4:INT_ADD_LID:0" {miz|!x. int_add (int_of_num 0) x = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_LID);
+|miz});;
+let INT_ADD_LINV = (Miz3_inline.theorem "@binding:int.ml:357:4:INT_ADD_LINV:0" {miz|!x. int_add (int_neg x) x = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_LINV);
+|miz});;
+let INT_ADD_RDISTRIB = (Miz3_inline.theorem "@binding:int.ml:358:4:INT_ADD_RDISTRIB:0" {miz|!x y z. int_mul (int_add x y) z = int_add (int_mul x z) (int_mul y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_RDISTRIB);
+|miz});;
+let INT_ADD_RID = (Miz3_inline.theorem "@binding:int.ml:359:4:INT_ADD_RID:0" {miz|!x. int_add x (int_of_num 0) = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_RID);
+|miz});;
+let INT_ADD_RINV = (Miz3_inline.theorem "@binding:int.ml:360:4:INT_ADD_RINV:0" {miz|!x. int_add x (int_neg x) = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_RINV);
+|miz});;
+let INT_ADD_SUB = (Miz3_inline.theorem "@binding:int.ml:361:4:INT_ADD_SUB:0" {miz|!x y. int_sub (int_add x y) x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_SUB);
+|miz});;
+let INT_ADD_SUB2 = (Miz3_inline.theorem "@binding:int.ml:362:4:INT_ADD_SUB2:0" {miz|!x y. int_sub x (int_add x y) = int_neg y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_SUB2);
+|miz});;
+let INT_ADD_SYM = (Miz3_inline.theorem "@binding:int.ml:363:4:INT_ADD_SYM:0" {miz|!x y. int_add x y = int_add y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ADD_SYM);
+|miz});;
+let INT_BOUNDS_LE = (Miz3_inline.theorem "@binding:int.ml:364:4:INT_BOUNDS_LE:0" {miz|!x k. (int_le (int_neg k) x /\ int_le x k) = int_le (int_abs x) k [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_BOUNDS_LE);
+|miz});;
+let INT_BOUNDS_LT = (Miz3_inline.theorem "@binding:int.ml:365:4:INT_BOUNDS_LT:0" {miz|!x k. (int_lt (int_neg k) x /\ int_lt x k) = int_lt (int_abs x) k [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_BOUNDS_LT);
+|miz});;
+let INT_DIFFSQ = (Miz3_inline.theorem "@binding:int.ml:366:4:INT_DIFFSQ:0" {miz|!x y.
+    int_mul (int_add x y) (int_sub x y) =
+    int_sub (int_mul x x) (int_mul y y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_DIFFSQ);
+|miz});;
+let INT_ENTIRE = (Miz3_inline.theorem "@binding:int.ml:367:4:INT_ENTIRE:0" {miz|!x y.
+    (int_mul x y = (int_of_num 0)) =
+    (x = (int_of_num 0) \/ y = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_ENTIRE);
+|miz});;
+let INT_EQ_ADD_LCANCEL = (Miz3_inline.theorem "@binding:int.ml:368:4:INT_EQ_ADD_LCANCEL:0" {miz|!x y z. (int_add x y = int_add x z) = y = z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_LCANCEL);
+|miz});;
+let INT_EQ_ADD_LCANCEL_0 = (Miz3_inline.theorem "@binding:int.ml:369:4:INT_EQ_ADD_LCANCEL_0:0" {miz|!x y. (int_add x y = x) = y = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_LCANCEL_0);
+|miz});;
+let INT_EQ_ADD_RCANCEL = (Miz3_inline.theorem "@binding:int.ml:370:4:INT_EQ_ADD_RCANCEL:0" {miz|!x y z. (int_add x z = int_add y z) = x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_RCANCEL);
+|miz});;
+let INT_EQ_ADD_RCANCEL_0 = (Miz3_inline.theorem "@binding:int.ml:371:4:INT_EQ_ADD_RCANCEL_0:0" {miz|!x y. (int_add x y = y) = x = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_ADD_RCANCEL_0);
+|miz});;
+let INT_EQ_IMP_LE = (Miz3_inline.theorem "@binding:int.ml:372:4:INT_EQ_IMP_LE:0" {miz|!x y. x = y ==> int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_IMP_LE);
+|miz});;
+let INT_EQ_LCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:373:4:INT_EQ_LCANCEL_IMP:0" {miz|!x y z. ~(z = (int_of_num 0)) /\ int_mul z x = int_mul z y ==> x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_LCANCEL_IMP);
+|miz});;
+let INT_EQ_MUL_LCANCEL = (Miz3_inline.theorem "@binding:int.ml:374:4:INT_EQ_MUL_LCANCEL:0" {miz|!x y z. (int_mul x y = int_mul x z) = (x = (int_of_num 0) \/ y = z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_MUL_LCANCEL);
+|miz});;
+let INT_EQ_MUL_RCANCEL = (Miz3_inline.theorem "@binding:int.ml:375:4:INT_EQ_MUL_RCANCEL:0" {miz|!x y z. (int_mul x z = int_mul y z) = (x = y \/ z = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_MUL_RCANCEL);
+|miz});;
+let INT_EQ_NEG2 = (Miz3_inline.theorem "@binding:int.ml:376:4:INT_EQ_NEG2:0" {miz|!x y. (int_neg x = int_neg y) = x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_NEG2);
+|miz});;
+let INT_EQ_RCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:377:4:INT_EQ_RCANCEL_IMP:0" {miz|!x y z. ~(z = (int_of_num 0)) /\ int_mul x z = int_mul y z ==> x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_RCANCEL_IMP);
+|miz});;
+let INT_EQ_SGN_ABS = (Miz3_inline.theorem "@binding:int.ml:378:4:INT_EQ_SGN_ABS:0" {miz|forall x y. x = y <=> int_sgn x = int_sgn y /\ abs x = abs y by INT_OF_REAL_THM REAL_EQ_SGN_ABS;
+|miz});;
+let INT_EQ_SQUARE_ABS = (Miz3_inline.theorem "@binding:int.ml:379:4:INT_EQ_SQUARE_ABS:0" {miz|!x y. (int_abs x = int_abs y) = int_pow x 2 = int_pow y 2 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_SQUARE_ABS);
+|miz});;
+let INT_EQ_SUB_LADD = (Miz3_inline.theorem "@binding:int.ml:380:4:INT_EQ_SUB_LADD:0" {miz|!x y z. (x = int_sub y z) = int_add x z = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_SUB_LADD);
+|miz});;
+let INT_EQ_SUB_RADD = (Miz3_inline.theorem "@binding:int.ml:381:4:INT_EQ_SUB_RADD:0" {miz|!x y z. (int_sub x y = z) = x = int_add z y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EQ_SUB_RADD);
+|miz});;
+let INT_EVENPOW_ABS = (Miz3_inline.theorem "@binding:int.ml:382:4:INT_EVENPOW_ABS:0" {miz|!x n. EVEN n ==> int_pow (int_abs x) n = int_pow x n [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_EVENPOW_ABS);
+|miz});;
+let INT_LET_ADD = (Miz3_inline.theorem "@binding:int.ml:383:4:INT_LET_ADD:0" {miz|!x y.
+    int_le (int_of_num 0) x /\ int_lt (int_of_num 0) y
+    ==> int_lt (int_of_num 0) (int_add x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_ADD);
+|miz});;
+let INT_LET_ADD2 = (Miz3_inline.theorem "@binding:int.ml:384:4:INT_LET_ADD2:0" {miz|!w x y z.
+    int_le w x /\ int_lt y z ==> int_lt (int_add w y) (int_add x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_ADD2);
+|miz});;
+let INT_LET_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:385:4:INT_LET_ANTISYM:0" {miz|!x y. ~(int_le x y /\ int_lt y x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_ANTISYM);
+|miz});;
+let INT_LET_TOTAL = (Miz3_inline.theorem "@binding:int.ml:386:4:INT_LET_TOTAL:0" {miz|!x y. int_le x y \/ int_lt y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_TOTAL);
+|miz});;
+let INT_LET_TRANS = (Miz3_inline.theorem "@binding:int.ml:387:4:INT_LET_TRANS:0" {miz|!x y z. int_le x y /\ int_lt y z ==> int_lt x z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LET_TRANS);
+|miz});;
+let INT_LE_01 = (Miz3_inline.theorem "@binding:int.ml:388:4:INT_LE_01:0" {miz|int_le (int_of_num 0) (int_of_num 1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_01);
+|miz});;
+let INT_LE_ADD = (Miz3_inline.theorem "@binding:int.ml:389:4:INT_LE_ADD:0" {miz|!x y.
+    int_le (int_of_num 0) x /\ int_le (int_of_num 0) y
+    ==> int_le (int_of_num 0) (int_add x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADD);
+|miz});;
+let INT_LE_ADD2 = (Miz3_inline.theorem "@binding:int.ml:390:4:INT_LE_ADD2:0" {miz|!w x y z.
+    int_le w x /\ int_le y z ==> int_le (int_add w y) (int_add x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADD2);
+|miz});;
+let INT_LE_ADDL = (Miz3_inline.theorem "@binding:int.ml:391:4:INT_LE_ADDL:0" {miz|!x y. int_le y (int_add x y) = int_le (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADDL);
+|miz});;
+let INT_LE_ADDR = (Miz3_inline.theorem "@binding:int.ml:392:4:INT_LE_ADDR:0" {miz|!x y. int_le x (int_add x y) = int_le (int_of_num 0) y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ADDR);
+|miz});;
+let INT_LE_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:393:4:INT_LE_ANTISYM:0" {miz|!x y. (int_le x y /\ int_le y x) = x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_ANTISYM);
+|miz});;
+let INT_LE_DOUBLE = (Miz3_inline.theorem "@binding:int.ml:394:4:INT_LE_DOUBLE:0" {miz|!x. int_le (int_of_num 0) (int_add x x) = int_le (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_DOUBLE);
+|miz});;
+let INT_LE_LADD = (Miz3_inline.theorem "@binding:int.ml:395:4:INT_LE_LADD:0" {miz|!x y z. int_le (int_add x y) (int_add x z) = int_le y z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LADD);
+|miz});;
+let INT_LE_LADD_IMP = (Miz3_inline.theorem "@binding:int.ml:396:4:INT_LE_LADD_IMP:0" {miz|!x y z. int_le y z ==> int_le (int_add x y) (int_add x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LADD_IMP);
+|miz});;
+let INT_LE_LCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:397:4:INT_LE_LCANCEL_IMP:0" {miz|!x y z.
+    int_lt (int_of_num 0) x /\ int_le (int_mul x y) (int_mul x z)
+    ==> int_le y z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LCANCEL_IMP);
+|miz});;
+let INT_LE_LMUL = (Miz3_inline.theorem "@binding:int.ml:398:4:INT_LE_LMUL:0" {miz|!x y z.
+    int_le (int_of_num 0) x /\ int_le y z
+    ==> int_le (int_mul x y) (int_mul x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LMUL);
+|miz});;
+let INT_LE_LMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:399:4:INT_LE_LMUL_EQ:0" {miz|!x y z.
+    int_lt (int_of_num 0) z
+    ==> int_le (int_mul z x) (int_mul z y) = int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LMUL_EQ);
+|miz});;
+let INT_LE_LNEG = (Miz3_inline.theorem "@binding:int.ml:400:4:INT_LE_LNEG:0" {miz|!x y. int_le (int_neg x) y = int_le (int_of_num 0) (int_add x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LNEG);
+|miz});;
+let INT_LE_LT = (Miz3_inline.theorem "@binding:int.ml:401:4:INT_LE_LT:0" {miz|!x y. int_le x y = (int_lt x y \/ x = y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_LT);
+|miz});;
+let INT_LE_MAX = (Miz3_inline.theorem "@binding:int.ml:402:4:INT_LE_MAX:0" {miz|!x y z. int_le z (int_max x y) = (int_le z x \/ int_le z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MAX);
+|miz});;
+let INT_LE_MIN = (Miz3_inline.theorem "@binding:int.ml:403:4:INT_LE_MIN:0" {miz|!x y z. int_le z (int_min x y) = (int_le z x /\ int_le z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MIN);
+|miz});;
+let INT_LE_MUL = (Miz3_inline.theorem "@binding:int.ml:404:4:INT_LE_MUL:0" {miz|!x y.
+    int_le (int_of_num 0) x /\ int_le (int_of_num 0) y
+    ==> int_le (int_of_num 0) (int_mul x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MUL);
+|miz});;
+let INT_LE_MUL2 = (Miz3_inline.theorem "@binding:int.ml:405:4:INT_LE_MUL2:0" {miz|!w x y z.
+    int_le (int_of_num 0) w /\
+    int_le w x /\
+    int_le (int_of_num 0) y /\
+    int_le y z
+    ==> int_le (int_mul w y) (int_mul x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MUL2);
+|miz});;
+let INT_LE_MUL_EQ = (Miz3_inline.theorem "@binding:int.ml:406:4:INT_LE_MUL_EQ:0" {miz|(!x y.
+     int_lt (int_of_num 0) x
+     ==> int_le (int_of_num 0) (int_mul x y) = int_le (int_of_num 0) y) /\
+(!x y.
+     int_lt (int_of_num 0) y
+     ==> int_le (int_of_num 0) (int_mul x y) = int_le (int_of_num 0) x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_MUL_EQ);
+|miz});;
+let INT_LE_NEG2 = (Miz3_inline.theorem "@binding:int.ml:407:4:INT_LE_NEG2:0" {miz|!x y. int_le (int_neg x) (int_neg y) = int_le y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEG2);
+|miz});;
+let INT_LE_NEGL = (Miz3_inline.theorem "@binding:int.ml:408:4:INT_LE_NEGL:0" {miz|!x. int_le (int_neg x) x = int_le (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEGL);
+|miz});;
+let INT_LE_NEGR = (Miz3_inline.theorem "@binding:int.ml:409:4:INT_LE_NEGR:0" {miz|!x. int_le x (int_neg x) = int_le x (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEGR);
+|miz});;
+let INT_LE_NEGTOTAL = (Miz3_inline.theorem "@binding:int.ml:410:4:INT_LE_NEGTOTAL:0" {miz|!x. int_le (int_of_num 0) x \/ int_le (int_of_num 0) (int_neg x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_NEGTOTAL);
+|miz});;
+let INT_LE_POW2 = (Miz3_inline.theorem "@binding:int.ml:411:4:INT_LE_POW2:0" {miz|!n. int_le (int_of_num 1) (int_pow (int_of_num 2) n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_POW2);
+|miz});;
+let INT_LE_POW_2 = (Miz3_inline.theorem "@binding:int.ml:412:4:INT_LE_POW_2:0" {miz|!x. int_le (int_of_num 0) (int_pow x 2) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_POW_2);
+|miz});;
+let INT_LE_RADD = (Miz3_inline.theorem "@binding:int.ml:413:4:INT_LE_RADD:0" {miz|!x y z. int_le (int_add x z) (int_add y z) = int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RADD);
+|miz});;
+let INT_LE_RCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:414:4:INT_LE_RCANCEL_IMP:0" {miz|!x y z.
+    int_lt (int_of_num 0) z /\ int_le (int_mul x z) (int_mul y z)
+    ==> int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RCANCEL_IMP);
+|miz});;
+let INT_LE_REFL = (Miz3_inline.theorem "@binding:int.ml:415:4:INT_LE_REFL:0" {miz|!x. int_le x x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_REFL);
+|miz});;
+let INT_LE_RMUL = (Miz3_inline.theorem "@binding:int.ml:416:4:INT_LE_RMUL:0" {miz|!x y z.
+    int_le x y /\ int_le (int_of_num 0) z
+    ==> int_le (int_mul x z) (int_mul y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RMUL);
+|miz});;
+let INT_LE_RMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:417:4:INT_LE_RMUL_EQ:0" {miz|!x y z.
+    int_lt (int_of_num 0) z
+    ==> int_le (int_mul x z) (int_mul y z) = int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RMUL_EQ);
+|miz});;
+let INT_LE_RNEG = (Miz3_inline.theorem "@binding:int.ml:418:4:INT_LE_RNEG:0" {miz|!x y. int_le x (int_neg y) = int_le (int_add x y) (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_RNEG);
+|miz});;
+let INT_LE_SQUARE = (Miz3_inline.theorem "@binding:int.ml:419:4:INT_LE_SQUARE:0" {miz|!x. int_le (int_of_num 0) (int_mul x x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SQUARE);
+|miz});;
+let INT_LE_SQUARE_ABS = (Miz3_inline.theorem "@binding:int.ml:420:4:INT_LE_SQUARE_ABS:0" {miz|!x y.
+    int_le (int_abs x) (int_abs y) = int_le (int_pow x 2) (int_pow y 2) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SQUARE_ABS);
+|miz});;
+let INT_LE_SUB_LADD = (Miz3_inline.theorem "@binding:int.ml:421:4:INT_LE_SUB_LADD:0" {miz|!x y z. int_le x (int_sub y z) = int_le (int_add x z) y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SUB_LADD);
+|miz});;
+let INT_LE_SUB_RADD = (Miz3_inline.theorem "@binding:int.ml:422:4:INT_LE_SUB_RADD:0" {miz|!x y z. int_le (int_sub x y) z = int_le x (int_add z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_SUB_RADD);
+|miz});;
+let INT_LE_TOTAL = (Miz3_inline.theorem "@binding:int.ml:423:4:INT_LE_TOTAL:0" {miz|!x y. int_le x y \/ int_le y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_TOTAL);
+|miz});;
+let INT_LE_TRANS = (Miz3_inline.theorem "@binding:int.ml:424:4:INT_LE_TRANS:0" {miz|!x y z. int_le x y /\ int_le y z ==> int_le x z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LE_TRANS);
+|miz});;
+let INT_LNEG_UNIQ = (Miz3_inline.theorem "@binding:int.ml:425:4:INT_LNEG_UNIQ:0" {miz|!x y. (int_add x y = (int_of_num 0)) = x = int_neg y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LNEG_UNIQ);
+|miz});;
+let INT_LTE_ADD = (Miz3_inline.theorem "@binding:int.ml:426:4:INT_LTE_ADD:0" {miz|!x y.
+    int_lt (int_of_num 0) x /\ int_le (int_of_num 0) y
+    ==> int_lt (int_of_num 0) (int_add x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_ADD);
+|miz});;
+let INT_LTE_ADD2 = (Miz3_inline.theorem "@binding:int.ml:427:4:INT_LTE_ADD2:0" {miz|!w x y z.
+    int_lt w x /\ int_le y z ==> int_lt (int_add w y) (int_add x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_ADD2);
+|miz});;
+let INT_LTE_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:428:4:INT_LTE_ANTISYM:0" {miz|!x y. ~(int_lt x y /\ int_le y x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_ANTISYM);
+|miz});;
+let INT_LTE_TOTAL = (Miz3_inline.theorem "@binding:int.ml:429:4:INT_LTE_TOTAL:0" {miz|!x y. int_lt x y \/ int_le y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_TOTAL);
+|miz});;
+let INT_LTE_TRANS = (Miz3_inline.theorem "@binding:int.ml:430:4:INT_LTE_TRANS:0" {miz|!x y z. int_lt x y /\ int_le y z ==> int_lt x z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LTE_TRANS);
+|miz});;
+let INT_LT_01 = (Miz3_inline.theorem "@binding:int.ml:431:4:INT_LT_01:0" {miz|int_lt (int_of_num 0) (int_of_num 1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_01);
+|miz});;
+let INT_LT_ADD = (Miz3_inline.theorem "@binding:int.ml:432:4:INT_LT_ADD:0" {miz|!x y.
+    int_lt (int_of_num 0) x /\ int_lt (int_of_num 0) y
+    ==> int_lt (int_of_num 0) (int_add x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD);
+|miz});;
+let INT_LT_ADD1 = (Miz3_inline.theorem "@binding:int.ml:433:4:INT_LT_ADD1:0" {miz|!x y. int_le x y ==> int_lt x (int_add y (int_of_num 1)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD1);
+|miz});;
+let INT_LT_ADD2 = (Miz3_inline.theorem "@binding:int.ml:434:4:INT_LT_ADD2:0" {miz|!w x y z.
+    int_lt w x /\ int_lt y z ==> int_lt (int_add w y) (int_add x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD2);
+|miz});;
+let INT_LT_ADDL = (Miz3_inline.theorem "@binding:int.ml:435:4:INT_LT_ADDL:0" {miz|!x y. int_lt y (int_add x y) = int_lt (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDL);
+|miz});;
+let INT_LT_ADDNEG = (Miz3_inline.theorem "@binding:int.ml:436:4:INT_LT_ADDNEG:0" {miz|!x y z. int_lt y (int_add x (int_neg z)) = int_lt (int_add y z) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDNEG);
+|miz});;
+let INT_LT_ADDNEG2 = (Miz3_inline.theorem "@binding:int.ml:437:4:INT_LT_ADDNEG2:0" {miz|!x y z. int_lt (int_add x (int_neg y)) z = int_lt x (int_add z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDNEG2);
+|miz});;
+let INT_LT_ADDR = (Miz3_inline.theorem "@binding:int.ml:438:4:INT_LT_ADDR:0" {miz|!x y. int_lt x (int_add x y) = int_lt (int_of_num 0) y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADDR);
+|miz});;
+let INT_LT_ADD_SUB = (Miz3_inline.theorem "@binding:int.ml:439:4:INT_LT_ADD_SUB:0" {miz|!x y z. int_lt (int_add x y) z = int_lt x (int_sub z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ADD_SUB);
+|miz});;
+let INT_LT_ANTISYM = (Miz3_inline.theorem "@binding:int.ml:440:4:INT_LT_ANTISYM:0" {miz|!x y. ~(int_lt x y /\ int_lt y x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_ANTISYM);
+|miz});;
+let INT_LT_GT = (Miz3_inline.theorem "@binding:int.ml:441:4:INT_LT_GT:0" {miz|!x y. int_lt x y ==> ~int_lt y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_GT);
+|miz});;
+let INT_LT_IMP_LE = (Miz3_inline.theorem "@binding:int.ml:442:4:INT_LT_IMP_LE:0" {miz|!x y. int_lt x y ==> int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_IMP_LE);
+|miz});;
+let INT_LT_IMP_NE = (Miz3_inline.theorem "@binding:int.ml:443:4:INT_LT_IMP_NE:0" {miz|!x y. int_lt x y ==> ~(x = y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_IMP_NE);
+|miz});;
+let INT_LT_LADD = (Miz3_inline.theorem "@binding:int.ml:444:4:INT_LT_LADD:0" {miz|!x y z. int_lt (int_add x y) (int_add x z) = int_lt y z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LADD);
+|miz});;
+let INT_LT_LADD_IMP = (Miz3_inline.theorem "@binding:int.ml:445:4:INT_LT_LADD_IMP:0" {miz|!x y z. int_lt y z ==> int_lt (int_add x y) (int_add x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LADD_IMP);
+|miz});;
+let INT_LT_LCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:446:4:INT_LT_LCANCEL_IMP:0" {miz|!x y z.
+    int_lt (int_of_num 0) x /\ int_lt (int_mul x y) (int_mul x z)
+    ==> int_lt y z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LCANCEL_IMP);
+|miz});;
+let INT_LT_LE = (Miz3_inline.theorem "@binding:int.ml:447:4:INT_LT_LE:0" {miz|!x y. int_lt x y = (int_le x y /\ ~(x = y)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LE);
+|miz});;
+let INT_LT_LMUL = (Miz3_inline.theorem "@binding:int.ml:448:4:INT_LT_LMUL:0" {miz|!x y z.
+    int_lt (int_of_num 0) x /\ int_lt y z
+    ==> int_lt (int_mul x y) (int_mul x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LMUL);
+|miz});;
+let INT_LT_LMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:449:4:INT_LT_LMUL_EQ:0" {miz|!x y z.
+    int_lt (int_of_num 0) z
+    ==> int_lt (int_mul z x) (int_mul z y) = int_lt x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LMUL_EQ);
+|miz});;
+let INT_LT_LNEG = (Miz3_inline.theorem "@binding:int.ml:450:4:INT_LT_LNEG:0" {miz|!x y. int_lt (int_neg x) y = int_lt (int_of_num 0) (int_add x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_LNEG);
+|miz});;
+let INT_LT_MAX = (Miz3_inline.theorem "@binding:int.ml:451:4:INT_LT_MAX:0" {miz|!x y z. int_lt z (int_max x y) = (int_lt z x \/ int_lt z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MAX);
+|miz});;
+let INT_LT_MIN = (Miz3_inline.theorem "@binding:int.ml:452:4:INT_LT_MIN:0" {miz|!x y z. int_lt z (int_min x y) = (int_lt z x /\ int_lt z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MIN);
+|miz});;
+let INT_LT_MUL = (Miz3_inline.theorem "@binding:int.ml:453:4:INT_LT_MUL:0" {miz|!x y.
+    int_lt (int_of_num 0) x /\ int_lt (int_of_num 0) y
+    ==> int_lt (int_of_num 0) (int_mul x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MUL);
+|miz});;
+let INT_LT_MUL2 = (Miz3_inline.theorem "@binding:int.ml:454:4:INT_LT_MUL2:0" {miz|!w x y z.
+    int_le (int_of_num 0) w /\
+    int_lt w x /\
+    int_le (int_of_num 0) y /\
+    int_lt y z
+    ==> int_lt (int_mul w y) (int_mul x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MUL2);
+|miz});;
+let INT_LT_MUL_EQ = (Miz3_inline.theorem "@binding:int.ml:455:4:INT_LT_MUL_EQ:0" {miz|(!x y.
+     int_lt (int_of_num 0) x
+     ==> int_lt (int_of_num 0) (int_mul x y) = int_lt (int_of_num 0) y) /\
+(!x y.
+     int_lt (int_of_num 0) y
+     ==> int_lt (int_of_num 0) (int_mul x y) = int_lt (int_of_num 0) x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_MUL_EQ);
+|miz});;
+let INT_LT_NEG2 = (Miz3_inline.theorem "@binding:int.ml:456:4:INT_LT_NEG2:0" {miz|!x y. int_lt (int_neg x) (int_neg y) = int_lt y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_NEG2);
+|miz});;
+let INT_LT_NEGTOTAL = (Miz3_inline.theorem "@binding:int.ml:457:4:INT_LT_NEGTOTAL:0" {miz|!x.
+    x = (int_of_num 0) \/
+    int_lt (int_of_num 0) x \/
+    int_lt (int_of_num 0) (int_neg x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_NEGTOTAL);
+|miz});;
+let INT_LT_POW2 = (Miz3_inline.theorem "@binding:int.ml:458:4:INT_LT_POW2:0" {miz|!n. int_lt (int_of_num 0) (int_pow (int_of_num 2) n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_POW2);
+|miz});;
+let INT_LT_POW_2 = (Miz3_inline.theorem "@binding:int.ml:459:4:INT_LT_POW_2:0" {miz|!x. int_lt (int_of_num 0) (int_pow x 2) = ~(x = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_POW_2);
+|miz});;
+let INT_LT_RADD = (Miz3_inline.theorem "@binding:int.ml:460:4:INT_LT_RADD:0" {miz|!x y z. int_lt (int_add x z) (int_add y z) = int_lt x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RADD);
+|miz});;
+let INT_LT_RCANCEL_IMP = (Miz3_inline.theorem "@binding:int.ml:461:4:INT_LT_RCANCEL_IMP:0" {miz|!x y z.
+    int_lt (int_of_num 0) z /\ int_lt (int_mul x z) (int_mul y z)
+    ==> int_lt x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RCANCEL_IMP);
+|miz});;
+let INT_LT_REFL = (Miz3_inline.theorem "@binding:int.ml:462:4:INT_LT_REFL:0" {miz|!x. ~int_lt x x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_REFL);
+|miz});;
+let INT_LT_RMUL = (Miz3_inline.theorem "@binding:int.ml:463:4:INT_LT_RMUL:0" {miz|!x y z.
+    int_lt x y /\ int_lt (int_of_num 0) z
+    ==> int_lt (int_mul x z) (int_mul y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RMUL);
+|miz});;
+let INT_LT_RMUL_EQ = (Miz3_inline.theorem "@binding:int.ml:464:4:INT_LT_RMUL_EQ:0" {miz|!x y z.
+    int_lt (int_of_num 0) z
+    ==> int_lt (int_mul x z) (int_mul y z) = int_lt x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RMUL_EQ);
+|miz});;
+let INT_LT_RNEG = (Miz3_inline.theorem "@binding:int.ml:465:4:INT_LT_RNEG:0" {miz|!x y. int_lt x (int_neg y) = int_lt (int_add x y) (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_RNEG);
+|miz});;
+let INT_LT_SQUARE = (Miz3_inline.theorem "@binding:int.ml:466:4:INT_LT_SQUARE:0" {miz|!x. int_lt (int_of_num 0) (int_mul x x) = ~(x = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SQUARE);
+|miz});;
+let INT_LT_SQUARE_ABS = (Miz3_inline.theorem "@binding:int.ml:467:4:INT_LT_SQUARE_ABS:0" {miz|!x y.
+    int_lt (int_abs x) (int_abs y) = int_lt (int_pow x 2) (int_pow y 2) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SQUARE_ABS);
+|miz});;
+let INT_LT_SUB_LADD = (Miz3_inline.theorem "@binding:int.ml:468:4:INT_LT_SUB_LADD:0" {miz|!x y z. int_lt x (int_sub y z) = int_lt (int_add x z) y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SUB_LADD);
+|miz});;
+let INT_LT_SUB_RADD = (Miz3_inline.theorem "@binding:int.ml:469:4:INT_LT_SUB_RADD:0" {miz|!x y z. int_lt (int_sub x y) z = int_lt x (int_add z y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_SUB_RADD);
+|miz});;
+let INT_LT_TOTAL = (Miz3_inline.theorem "@binding:int.ml:470:4:INT_LT_TOTAL:0" {miz|!x y. x = y \/ int_lt x y \/ int_lt y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_TOTAL);
+|miz});;
+let INT_LT_TRANS = (Miz3_inline.theorem "@binding:int.ml:471:4:INT_LT_TRANS:0" {miz|!x y z. int_lt x y /\ int_lt y z ==> int_lt x z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_TRANS);
 |miz});;
 let INT_MAX_ACI = (Miz3_inline.theorem "@binding:int.ml:472:4:INT_MAX_ACI:0" {miz|parameter z x y be int;
-(int_max:int->int->int) (x:int) (y:int) =
-(int_max:int->int->int) (y:int) (x:int) /\
-(int_max:int->int->int) ((int_max:int->int->int) (x:int) (y:int))
-(z:int) =
-(int_max:int->int->int) (x:int)
-((int_max:int->int->int) (y:int) (z:int)) /\
-(int_max:int->int->int) (x:int)
-((int_max:int->int->int) (y:int) (z:int)) =
-(int_max:int->int->int) (y:int)
-((int_max:int->int->int) (x:int) (z:int)) /\
-(int_max:int->int->int) (x:int) (x:int) = (x:int) /\
-(int_max:int->int->int) (x:int)
-((int_max:int->int->int) (x:int) (y:int)) =
-(int_max:int->int->int) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_ACI);
+max x y = max y x /\
+max (max x y) z = max x (max y z) /\
+max x (max y z) = max y (max x z) /\
+max x x = x /\
+max x (max x y) = max x y by INT_OF_REAL_THM REAL_MAX_ACI;
 |miz});;
-let INT_MAX_ASSOC = (Miz3_inline.theorem "@binding:int.ml:473:4:INT_MAX_ASSOC:0" {miz|!(x:int) (y:int) (z:int).
-    (int_max:int->int->int) (x:int)
-    ((int_max:int->int->int) (y:int) (z:int)) =
-    (int_max:int->int->int) ((int_max:int->int->int) (x:int) (y:int))
-    (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_ASSOC);
+let INT_MAX_ASSOC = (Miz3_inline.theorem "@binding:int.ml:473:4:INT_MAX_ASSOC:0" {miz|!x y z. int_max x (int_max y z) = int_max (int_max x y) z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_ASSOC);
 |miz});;
-let INT_MAX_LE = (Miz3_inline.theorem "@binding:int.ml:474:4:INT_MAX_LE:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_max:int->int->int) (x:int) (y:int))
-    (z:int) =
-    ((int_le:int->int->bool) (x:int) (z:int) /\
-     (int_le:int->int->bool) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_LE);
+let INT_MAX_LE = (Miz3_inline.theorem "@binding:int.ml:474:4:INT_MAX_LE:0" {miz|!x y z. int_le (int_max x y) z = (int_le x z /\ int_le y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_LE);
 |miz});;
-let INT_MAX_LT = (Miz3_inline.theorem "@binding:int.ml:475:4:INT_MAX_LT:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_max:int->int->int) (x:int) (y:int))
-    (z:int) =
-    ((int_lt:int->int->bool) (x:int) (z:int) /\
-     (int_lt:int->int->bool) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_LT);
+let INT_MAX_LT = (Miz3_inline.theorem "@binding:int.ml:475:4:INT_MAX_LT:0" {miz|!x y z. int_lt (int_max x y) z = (int_lt x z /\ int_lt y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_LT);
 |miz});;
-let INT_MAX_MAX = (Miz3_inline.theorem "@binding:int.ml:476:4:INT_MAX_MAX:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int)
-    ((int_max:int->int->int) (x:int) (y:int)) /\
-    (int_le:int->int->bool) (y:int)
-    ((int_max:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_MAX);
+let INT_MAX_MAX = (Miz3_inline.theorem "@binding:int.ml:476:4:INT_MAX_MAX:0" {miz|!x y. int_le x (int_max x y) /\ int_le y (int_max x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_MAX);
 |miz});;
-let INT_MAX_MIN = (Miz3_inline.theorem "@binding:int.ml:477:4:INT_MAX_MIN:0" {miz|!(x:int) (y:int).
-    (int_max:int->int->int) (x:int) (y:int) =
-    (int_neg:int->int)
-    ((int_min:int->int->int) ((int_neg:int->int) (x:int))
-    ((int_neg:int->int) (y:int))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_MIN);
+let INT_MAX_MIN = (Miz3_inline.theorem "@binding:int.ml:477:4:INT_MAX_MIN:0" {miz|!x y. int_max x y = int_neg (int_min (int_neg x) (int_neg y)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_MIN);
 |miz});;
-let INT_MAX_SYM = (Miz3_inline.theorem "@binding:int.ml:478:4:INT_MAX_SYM:0" {miz|!(x:int) (y:int).
-    (int_max:int->int->int) (x:int) (y:int) =
-    (int_max:int->int->int) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_SYM);
+let INT_MAX_SYM = (Miz3_inline.theorem "@binding:int.ml:478:4:INT_MAX_SYM:0" {miz|!x y. int_max x y = int_max y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MAX_SYM);
 |miz});;
 let INT_MIN_ACI = (Miz3_inline.theorem "@binding:int.ml:479:4:INT_MIN_ACI:0" {miz|parameter z x y be int;
-(int_min:int->int->int) (x:int) (y:int) =
-(int_min:int->int->int) (y:int) (x:int) /\
-(int_min:int->int->int) ((int_min:int->int->int) (x:int) (y:int))
-(z:int) =
-(int_min:int->int->int) (x:int)
-((int_min:int->int->int) (y:int) (z:int)) /\
-(int_min:int->int->int) (x:int)
-((int_min:int->int->int) (y:int) (z:int)) =
-(int_min:int->int->int) (y:int)
-((int_min:int->int->int) (x:int) (z:int)) /\
-(int_min:int->int->int) (x:int) (x:int) = (x:int) /\
-(int_min:int->int->int) (x:int)
-((int_min:int->int->int) (x:int) (y:int)) =
-(int_min:int->int->int) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_ACI);
+min x y = min y x /\
+min (min x y) z = min x (min y z) /\
+min x (min y z) = min y (min x z) /\
+min x x = x /\
+min x (min x y) = min x y by INT_OF_REAL_THM REAL_MIN_ACI;
 |miz});;
-let INT_MIN_ASSOC = (Miz3_inline.theorem "@binding:int.ml:480:4:INT_MIN_ASSOC:0" {miz|!(x:int) (y:int) (z:int).
-    (int_min:int->int->int) (x:int)
-    ((int_min:int->int->int) (y:int) (z:int)) =
-    (int_min:int->int->int) ((int_min:int->int->int) (x:int) (y:int))
-    (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_ASSOC);
+let INT_MIN_ASSOC = (Miz3_inline.theorem "@binding:int.ml:480:4:INT_MIN_ASSOC:0" {miz|!x y z. int_min x (int_min y z) = int_min (int_min x y) z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_ASSOC);
 |miz});;
-let INT_MIN_LE = (Miz3_inline.theorem "@binding:int.ml:481:4:INT_MIN_LE:0" {miz|!(x:int) (y:int) (z:int).
-    (int_le:int->int->bool) ((int_min:int->int->int) (x:int) (y:int))
-    (z:int) =
-    ((int_le:int->int->bool) (x:int) (z:int) \/
-     (int_le:int->int->bool) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_LE);
+let INT_MIN_LE = (Miz3_inline.theorem "@binding:int.ml:481:4:INT_MIN_LE:0" {miz|!x y z. int_le (int_min x y) z = (int_le x z \/ int_le y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_LE);
 |miz});;
-let INT_MIN_LT = (Miz3_inline.theorem "@binding:int.ml:482:4:INT_MIN_LT:0" {miz|!(x:int) (y:int) (z:int).
-    (int_lt:int->int->bool) ((int_min:int->int->int) (x:int) (y:int))
-    (z:int) =
-    ((int_lt:int->int->bool) (x:int) (z:int) \/
-     (int_lt:int->int->bool) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_LT);
+let INT_MIN_LT = (Miz3_inline.theorem "@binding:int.ml:482:4:INT_MIN_LT:0" {miz|!x y z. int_lt (int_min x y) z = (int_lt x z \/ int_lt y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_LT);
 |miz});;
-let INT_MIN_MAX = (Miz3_inline.theorem "@binding:int.ml:483:4:INT_MIN_MAX:0" {miz|!(x:int) (y:int).
-    (int_min:int->int->int) (x:int) (y:int) =
-    (int_neg:int->int)
-    ((int_max:int->int->int) ((int_neg:int->int) (x:int))
-    ((int_neg:int->int) (y:int))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_MAX);
+let INT_MIN_MAX = (Miz3_inline.theorem "@binding:int.ml:483:4:INT_MIN_MAX:0" {miz|!x y. int_min x y = int_neg (int_max (int_neg x) (int_neg y)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_MAX);
 |miz});;
-let INT_MIN_MIN = (Miz3_inline.theorem "@binding:int.ml:484:4:INT_MIN_MIN:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_min:int->int->int) (x:int) (y:int))
-    (x:int) /\
-    (int_le:int->int->bool) ((int_min:int->int->int) (x:int) (y:int))
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_MIN);
+let INT_MIN_MIN = (Miz3_inline.theorem "@binding:int.ml:484:4:INT_MIN_MIN:0" {miz|!x y. int_le (int_min x y) x /\ int_le (int_min x y) y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_MIN);
 |miz});;
-let INT_MIN_SYM = (Miz3_inline.theorem "@binding:int.ml:485:4:INT_MIN_SYM:0" {miz|!(x:int) (y:int).
-    (int_min:int->int->int) (x:int) (y:int) =
-    (int_min:int->int->int) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_SYM);
+let INT_MIN_SYM = (Miz3_inline.theorem "@binding:int.ml:485:4:INT_MIN_SYM:0" {miz|!x y. int_min x y = int_min y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MIN_SYM);
 |miz});;
-let INT_MUL_2 = (Miz3_inline.theorem "@binding:int.ml:486:4:INT_MUL_2:0" {miz|!(x:int).
-    (int_mul:int->int->int) ((int_of_num:num->int)2) (x:int) =
-    (int_add:int->int->int) (x:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_2);
+let INT_MUL_2 = (Miz3_inline.theorem "@binding:int.ml:486:4:INT_MUL_2:0" {miz|!x. int_mul (int_of_num 2) x = int_add x x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_2);
 |miz});;
 let INT_MUL_AC = (Miz3_inline.theorem "@binding:int.ml:487:4:INT_MUL_AC:0" {miz|parameter n m p be int;
-(int_mul:int->int->int) (m:int) (n:int) =
-(int_mul:int->int->int) (n:int) (m:int) /\
-(int_mul:int->int->int) ((int_mul:int->int->int) (m:int) (n:int))
-(p:int) =
-(int_mul:int->int->int) (m:int)
-((int_mul:int->int->int) (n:int) (p:int)) /\
-(int_mul:int->int->int) (m:int)
-((int_mul:int->int->int) (n:int) (p:int)) =
-(int_mul:int->int->int) (n:int)
-((int_mul:int->int->int) (m:int) (p:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_AC);
-|miz});;
-let INT_MUL_ASSOC = (Miz3_inline.theorem "@binding:int.ml:488:4:INT_MUL_ASSOC:0" {miz|!(x:int) (y:int) (z:int).
-    (int_mul:int->int->int) (x:int)
-    ((int_mul:int->int->int) (y:int) (z:int)) =
-    (int_mul:int->int->int) ((int_mul:int->int->int) (x:int) (y:int))
-    (z:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_ASSOC);
-|miz});;
-let INT_MUL_LID = (Miz3_inline.theorem "@binding:int.ml:489:4:INT_MUL_LID:0" {miz|!(x:int).
-    (int_mul:int->int->int) ((int_of_num:num->int)1) (x:int) = (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_LID);
-|miz});;
-let INT_MUL_LNEG = (Miz3_inline.theorem "@binding:int.ml:490:4:INT_MUL_LNEG:0" {miz|!(x:int) (y:int).
-    (int_mul:int->int->int) ((int_neg:int->int) (x:int)) (y:int) =
-    (int_neg:int->int) ((int_mul:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_LNEG);
-|miz});;
-let INT_MUL_LZERO = (Miz3_inline.theorem "@binding:int.ml:491:4:INT_MUL_LZERO:0" {miz|!(x:int).
-    (int_mul:int->int->int) ((int_of_num:num->int)0) (x:int) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_LZERO);
-|miz});;
-let INT_MUL_POS_LE = (Miz3_inline.theorem "@binding:int.ml:492:4:INT_MUL_POS_LE:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_mul:int->int->int) (x:int) (y:int)) =
-    ((x:int) = (int_of_num:num->int)0 \/
-     (y:int) = (int_of_num:num->int)0 \/
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int) \/
-     (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
-     (int_lt:int->int->bool) (y:int) ((int_of_num:num->int)0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_POS_LE);
-|miz});;
-let INT_MUL_POS_LT = (Miz3_inline.theorem "@binding:int.ml:493:4:INT_MUL_POS_LT:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_mul:int->int->int) (x:int) (y:int)) =
-    ((int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (y:int) \/
-     (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
-     (int_lt:int->int->bool) (y:int) ((int_of_num:num->int)0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_POS_LT);
-|miz});;
-let INT_MUL_RID = (Miz3_inline.theorem "@binding:int.ml:494:4:INT_MUL_RID:0" {miz|!(x:int).
-    (int_mul:int->int->int) (x:int) ((int_of_num:num->int)1) = (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_RID);
-|miz});;
-let INT_MUL_RNEG = (Miz3_inline.theorem "@binding:int.ml:495:4:INT_MUL_RNEG:0" {miz|!(x:int) (y:int).
-    (int_mul:int->int->int) (x:int) ((int_neg:int->int) (y:int)) =
-    (int_neg:int->int) ((int_mul:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_RNEG);
-|miz});;
-let INT_MUL_RZERO = (Miz3_inline.theorem "@binding:int.ml:496:4:INT_MUL_RZERO:0" {miz|!(x:int).
-    (int_mul:int->int->int) (x:int) ((int_of_num:num->int)0) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_RZERO);
-|miz});;
-let INT_MUL_SYM = (Miz3_inline.theorem "@binding:int.ml:497:4:INT_MUL_SYM:0" {miz|!(x:int) (y:int).
-    (int_mul:int->int->int) (x:int) (y:int) =
-    (int_mul:int->int->int) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_SYM);
-|miz});;
-let INT_NEG_0 = (Miz3_inline.theorem "@binding:int.ml:498:4:INT_NEG_0:0" {miz|(int_neg:int->int) ((int_of_num:num->int)0) = (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_0);
-|miz});;
-let INT_NEG_ADD = (Miz3_inline.theorem "@binding:int.ml:499:4:INT_NEG_ADD:0" {miz|!(x:int) (y:int).
-    (int_neg:int->int) ((int_add:int->int->int) (x:int) (y:int)) =
-    (int_add:int->int->int) ((int_neg:int->int) (x:int))
-    ((int_neg:int->int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_ADD);
-|miz});;
-let INT_NEG_EQ = (Miz3_inline.theorem "@binding:int.ml:500:4:INT_NEG_EQ:0" {miz|!(x:int) (y:int).
-    ((int_neg:int->int) (x:int) = (y:int)) =
-    (x:int) =
-    (int_neg:int->int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_EQ);
-|miz});;
-let INT_NEG_EQ_0 = (Miz3_inline.theorem "@binding:int.ml:501:4:INT_NEG_EQ_0:0" {miz|!(x:int).
-    ((int_neg:int->int) (x:int) = (int_of_num:num->int)0) =
-    (x:int) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_EQ_0);
-|miz});;
-let INT_NEG_GE0 = (Miz3_inline.theorem "@binding:int.ml:502:4:INT_NEG_GE0:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_neg:int->int) (x:int)) =
-    (int_le:int->int->bool) (x:int) ((int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_GE0);
-|miz});;
-let INT_NEG_GT0 = (Miz3_inline.theorem "@binding:int.ml:503:4:INT_NEG_GT0:0" {miz|!(x:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_neg:int->int) (x:int)) =
-    (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_GT0);
-|miz});;
-let INT_NEG_LE0 = (Miz3_inline.theorem "@binding:int.ml:504:4:INT_NEG_LE0:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_neg:int->int) (x:int))
-    ((int_of_num:num->int)0) =
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_LE0);
-|miz});;
-let INT_NEG_LMUL = (Miz3_inline.theorem "@binding:int.ml:505:4:INT_NEG_LMUL:0" {miz|!(x:int) (y:int).
-    (int_neg:int->int) ((int_mul:int->int->int) (x:int) (y:int)) =
-    (int_mul:int->int->int) ((int_neg:int->int) (x:int)) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_LMUL);
-|miz});;
-let INT_NEG_LT0 = (Miz3_inline.theorem "@binding:int.ml:506:4:INT_NEG_LT0:0" {miz|!(x:int).
-    (int_lt:int->int->bool) ((int_neg:int->int) (x:int))
-    ((int_of_num:num->int)0) =
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_LT0);
-|miz});;
-let INT_NEG_MINUS1 = (Miz3_inline.theorem "@binding:int.ml:507:4:INT_NEG_MINUS1:0" {miz|!(x:int).
-    (int_neg:int->int) (x:int) =
-    (int_mul:int->int->int)
-    ((int_neg:int->int) ((int_of_num:num->int)1))
-    (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_MINUS1);
-|miz});;
-let INT_NEG_MUL2 = (Miz3_inline.theorem "@binding:int.ml:508:4:INT_NEG_MUL2:0" {miz|!(x:int) (y:int).
-    (int_mul:int->int->int) ((int_neg:int->int) (x:int))
-    ((int_neg:int->int) (y:int)) =
-    (int_mul:int->int->int) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_MUL2);
-|miz});;
-let INT_NEG_NEG = (Miz3_inline.theorem "@binding:int.ml:509:4:INT_NEG_NEG:0" {miz|!(x:int). (int_neg:int->int) ((int_neg:int->int) (x:int)) = (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_NEG);
-|miz});;
-let INT_NEG_RMUL = (Miz3_inline.theorem "@binding:int.ml:510:4:INT_NEG_RMUL:0" {miz|!(x:int) (y:int).
-    (int_neg:int->int) ((int_mul:int->int->int) (x:int) (y:int)) =
-    (int_mul:int->int->int) (x:int) ((int_neg:int->int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_RMUL);
-|miz});;
-let INT_NEG_SUB = (Miz3_inline.theorem "@binding:int.ml:511:4:INT_NEG_SUB:0" {miz|!(x:int) (y:int).
-    (int_neg:int->int) ((int_sub:int->int->int) (x:int) (y:int)) =
-    (int_sub:int->int->int) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_SUB);
-|miz});;
-let INT_NOT_EQ = (Miz3_inline.theorem "@binding:int.ml:512:4:INT_NOT_EQ:0" {miz|!(x:int) (y:int).
-    ~((x:int) = (y:int)) =
-    ((int_lt:int->int->bool) (x:int) (y:int) \/
-     (int_lt:int->int->bool) (y:int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NOT_EQ);
-|miz});;
-let INT_NOT_LE = (Miz3_inline.theorem "@binding:int.ml:513:4:INT_NOT_LE:0" {miz|!(x:int) (y:int).
-    ~(int_le:int->int->bool) (x:int) (y:int) =
-    (int_lt:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NOT_LE);
-|miz});;
-let INT_NOT_LT = (Miz3_inline.theorem "@binding:int.ml:514:4:INT_NOT_LT:0" {miz|!(x:int) (y:int).
-    ~(int_lt:int->int->bool) (x:int) (y:int) =
-    (int_le:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NOT_LT);
-|miz});;
-let INT_OF_NUM_ADD = (Miz3_inline.theorem "@binding:int.ml:515:4:INT_OF_NUM_ADD:0" {miz|!(m:num) (n:num).
-    (int_add:int->int->int) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    (int_of_num:num->int)((m:num) + (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_ADD);
-|miz});;
-let INT_OF_NUM_CLAUSES = (Miz3_inline.theorem "@binding:int.ml:516:4:INT_OF_NUM_CLAUSES:0" {miz|(!(m:num) (n:num).
-     ((int_of_num:num->int)(m:num) = (int_of_num:num->int)(n:num)) =
-     (m:num) =
-     (n:num)) /\
-(!(m:num) (n:num).
-     (int_ge:int->int->bool) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     ((m:num) >= (n:num))) /\
-(!(m:num) (n:num).
-     (int_gt:int->int->bool) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     ((m:num) > (n:num))) /\
-(!(m:num) (n:num).
-     (int_le:int->int->bool) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     ((m:num) <= (n:num))) /\
-(!(m:num) (n:num).
-     (int_lt:int->int->bool) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     ((m:num) < (n:num))) /\
-(!(m:num) (n:num).
-     (int_max:int->int->int) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     (int_of_num:num->int)((MAX:num->num->num) (m:num) (n:num))) /\
-(!(m:num) (n:num).
-     (int_min:int->int->int) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     (int_of_num:num->int)((MIN:num->num->num) (m:num) (n:num))) /\
-(!(m:num) (n:num).
-     (int_add:int->int->int) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     (int_of_num:num->int)((m:num) + (n:num))) /\
-(!(m:num) (n:num).
-     (int_mul:int->int->int) ((int_of_num:num->int)(m:num))
-     ((int_of_num:num->int)(n:num)) =
-     (int_of_num:num->int)((m:num) * (n:num))) /\
-(!(x:num) (n:num).
-     (int_pow:int->num->int) ((int_of_num:num->int)(x:num)) (n:num) =
-     (int_of_num:num->int)((x:num) EXP (n:num))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_CLAUSES);
-|miz});;
-let INT_OF_NUM_EQ = (Miz3_inline.theorem "@binding:int.ml:517:4:INT_OF_NUM_EQ:0" {miz|!(m:num) (n:num).
-    ((int_of_num:num->int)(m:num) = (int_of_num:num->int)(n:num)) =
-    (m:num) =
-    (n:num) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_EQ);
-|miz});;
-let INT_OF_NUM_GE = (Miz3_inline.theorem "@binding:int.ml:518:4:INT_OF_NUM_GE:0" {miz|!(m:num) (n:num).
-    (int_ge:int->int->bool) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    ((m:num) >= (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_GE);
-|miz});;
-let INT_OF_NUM_GT = (Miz3_inline.theorem "@binding:int.ml:519:4:INT_OF_NUM_GT:0" {miz|!(m:num) (n:num).
-    (int_gt:int->int->bool) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    ((m:num) > (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_GT);
-|miz});;
-let INT_OF_NUM_LE = (Miz3_inline.theorem "@binding:int.ml:520:4:INT_OF_NUM_LE:0" {miz|!(m:num) (n:num).
-    (int_le:int->int->bool) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    ((m:num) <= (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_LE);
-|miz});;
-let INT_OF_NUM_LT = (Miz3_inline.theorem "@binding:int.ml:521:4:INT_OF_NUM_LT:0" {miz|!(m:num) (n:num).
-    (int_lt:int->int->bool) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    ((m:num) < (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_LT);
-|miz});;
-let INT_OF_NUM_MAX = (Miz3_inline.theorem "@binding:int.ml:522:4:INT_OF_NUM_MAX:0" {miz|!(m:num) (n:num).
-    (int_max:int->int->int) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    (int_of_num:num->int)((MAX:num->num->num) (m:num) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MAX);
-|miz});;
-let INT_OF_NUM_MIN = (Miz3_inline.theorem "@binding:int.ml:523:4:INT_OF_NUM_MIN:0" {miz|!(m:num) (n:num).
-    (int_min:int->int->int) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    (int_of_num:num->int)((MIN:num->num->num) (m:num) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MIN);
-|miz});;
-let INT_OF_NUM_MOD = (Miz3_inline.theorem "@binding:int.ml:524:4:INT_OF_NUM_MOD:0" {miz|!(m:num) (n:num).
-    (int_of_num:num->int)((m:num) MOD (n:num)) =
-    (int_sub:int->int->int) ((int_of_num:num->int)(m:num))
-    ((int_mul:int->int->int)
-     ((int_of_num:num->int)((m:num) DIV (n:num)))
-    ((int_of_num:num->int)(n:num))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MOD);
-|miz});;
-let INT_OF_NUM_MUL = (Miz3_inline.theorem "@binding:int.ml:525:4:INT_OF_NUM_MUL:0" {miz|!(m:num) (n:num).
-    (int_mul:int->int->int) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    (int_of_num:num->int)((m:num) * (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MUL);
-|miz});;
-let INT_OF_NUM_POW = (Miz3_inline.theorem "@binding:int.ml:526:4:INT_OF_NUM_POW:0" {miz|!(x:num) (n:num).
-    (int_pow:int->num->int) ((int_of_num:num->int)(x:num)) (n:num) =
-    (int_of_num:num->int)((x:num) EXP (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_POW);
-|miz});;
-let INT_OF_NUM_SUB = (Miz3_inline.theorem "@binding:int.ml:527:4:INT_OF_NUM_SUB:0" {miz|!(m:num) (n:num).
-    (m:num) <= (n:num)
-    ==> (int_sub:int->int->int) ((int_of_num:num->int)(n:num))
-        ((int_of_num:num->int)(m:num)) =
-        (int_of_num:num->int)((n:num) - (m:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUB);
-|miz});;
-let INT_OF_NUM_SUB_CASES = (Miz3_inline.theorem "@binding:int.ml:528:4:INT_OF_NUM_SUB_CASES:0" {miz|!(m:num) (n:num).
-    (int_sub:int->int->int) ((int_of_num:num->int)(m:num))
-    ((int_of_num:num->int)(n:num)) =
-    (if (n:num) <= (m:num)
-     then (int_of_num:num->int)((m:num) - (n:num))
-     else (int_neg:int->int) ((int_of_num:num->int)((n:num) - (m:num)))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUB_CASES);
-|miz});;
-let INT_OF_NUM_SUC = (Miz3_inline.theorem "@binding:int.ml:529:4:INT_OF_NUM_SUC:0" {miz|!(n:num).
-    (int_add:int->int->int) ((int_of_num:num->int)(n:num))
-    ((int_of_num:num->int)1) =
-    (int_of_num:num->int)((SUC:num->num) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUC);
-|miz});;
-let INT_POS = (Miz3_inline.theorem "@binding:int.ml:530:4:INT_POS:0" {miz|!(n:num).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_of_num:num->int)(n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POS);
-|miz});;
-let INT_POS_EQ_SQUARE = (Miz3_inline.theorem "@binding:int.ml:531:4:INT_POS_EQ_SQUARE:0" {miz|!(x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) =
-    (?(y:real).
-         (real_pow:real->num->real) (y:real) 2 =
-         (real_of_int:int->real) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POS_EQ_SQUARE);
-|miz});;
-let INT_POS_NZ = (Miz3_inline.theorem "@binding:int.ml:532:4:INT_POS_NZ:0" {miz|!(x:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int)
-    ==> ~((x:int) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_IMP_NZ);
-|miz});;
-let INT_POW2_ABS = (Miz3_inline.theorem "@binding:int.ml:533:4:INT_POW2_ABS:0" {miz|!(x:int).
-    (int_pow:int->num->int) ((int_abs:int->int) (x:int)) 2 =
-    (int_pow:int->num->int) (x:int) 2 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW2_ABS);
-|miz});;
-let INT_POW_1 = (Miz3_inline.theorem "@binding:int.ml:534:4:INT_POW_1:0" {miz|!(x:int). (int_pow:int->num->int) (x:int) 1 = (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_1);
-|miz});;
-let INT_POW_1_LE = (Miz3_inline.theorem "@binding:int.ml:535:4:INT_POW_1_LE:0" {miz|!(n:num) (x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) (x:int) ((int_of_num:num->int)1)
-    ==> (int_le:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_of_num:num->int)1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_1_LE);
-|miz});;
-let INT_POW_1_LT = (Miz3_inline.theorem "@binding:int.ml:536:4:INT_POW_1_LT:0" {miz|!(n:num) (x:int).
-    ~((n:num) = 0) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)1)
-    ==> (int_lt:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_of_num:num->int)1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_1_LT);
-|miz});;
-let INT_POW_2 = (Miz3_inline.theorem "@binding:int.ml:537:4:INT_POW_2:0" {miz|!(x:int).
-    (int_pow:int->num->int) (x:int) 2 =
-    (int_mul:int->int->int) (x:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_2);
-|miz});;
-let INT_POW_ADD = (Miz3_inline.theorem "@binding:int.ml:538:4:INT_POW_ADD:0" {miz|!(x:int) (m:num) (n:num).
-    (int_pow:int->num->int) (x:int) ((m:num) + (n:num)) =
-    (int_mul:int->int->int) ((int_pow:int->num->int) (x:int) (m:num))
-    ((int_pow:int->num->int) (x:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_ADD);
-|miz});;
-let INT_POW_EQ = (Miz3_inline.theorem "@binding:int.ml:539:4:INT_POW_EQ:0" {miz|!(n:num) (x:int) (y:int).
-    ~((n:num) = 0) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int) /\
-    (int_pow:int->num->int) (x:int) (n:num) =
-    (int_pow:int->num->int) (y:int) (n:num)
-    ==> (x:int) = (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ);
-|miz});;
-let INT_POW_EQ_0 = (Miz3_inline.theorem "@binding:int.ml:540:4:INT_POW_EQ_0:0" {miz|!(x:int) (n:num).
-    ((int_pow:int->num->int) (x:int) (n:num) = (int_of_num:num->int)0) =
-    ((x:int) = (int_of_num:num->int)0 /\ ~((n:num) = 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_0);
-|miz});;
-let INT_POW_EQ_1 = (Miz3_inline.theorem "@binding:int.ml:541:4:INT_POW_EQ_1:0" {miz|!(x:int) (n:num).
-    ((int_pow:int->num->int) (x:int) (n:num) = (int_of_num:num->int)1) =
-    ((int_abs:int->int) (x:int) = (int_of_num:num->int)1 /\
-     ((int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0)
-      ==> (EVEN:num->bool) (n:num)) \/
-     (n:num) = 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_1);
-|miz});;
-let INT_POW_EQ_1_IMP = (Miz3_inline.theorem "@binding:int.ml:542:4:INT_POW_EQ_1_IMP:0" {miz|!(x:int) (n:num).
-    ~((n:num) = 0) /\
-    (int_pow:int->num->int) (x:int) (n:num) = (int_of_num:num->int)1
-    ==> (int_abs:int->int) (x:int) = (int_of_num:num->int)1 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_1_IMP);
-|miz});;
-let INT_POW_EQ_ABS = (Miz3_inline.theorem "@binding:int.ml:543:4:INT_POW_EQ_ABS:0" {miz|!(n:num) (x:int) (y:int).
-    ~((n:num) = 0) /\
-    (int_pow:int->num->int) (x:int) (n:num) =
-    (int_pow:int->num->int) (y:int) (n:num)
-    ==> (int_abs:int->int) (x:int) = (int_abs:int->int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_ABS);
-|miz});;
-let INT_POW_EQ_EQ = (Miz3_inline.theorem "@binding:int.ml:544:4:INT_POW_EQ_EQ:0" {miz|!(n:num) (x:int) (y:int).
-    ((int_pow:int->num->int) (x:int) (n:num) =
-     (int_pow:int->num->int) (y:int) (n:num)) =
-    (if (EVEN:num->bool) (n:num)
-     then (n:num) = 0 \/
-          (int_abs:int->int) (x:int) = (int_abs:int->int) (y:int)
-     else (x:int) = (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_EQ);
-|miz});;
-let INT_POW_EQ_ODD = (Miz3_inline.theorem "@binding:int.ml:545:4:INT_POW_EQ_ODD:0" {miz|!(n:num) (x:int) (y:int).
-    (ODD:num->bool) (n:num) /\
-    (int_pow:int->num->int) (x:int) (n:num) =
-    (int_pow:int->num->int) (y:int) (n:num)
-    ==> (x:int) = (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_ODD);
-|miz});;
-let INT_POW_EQ_ODD_EQ = (Miz3_inline.theorem "@binding:int.ml:546:4:INT_POW_EQ_ODD_EQ:0" {miz|!(n:num) (x:int) (y:int).
-    (ODD:num->bool) (n:num)
-    ==> ((int_pow:int->num->int) (x:int) (n:num) =
-         (int_pow:int->num->int) (y:int) (n:num)) =
-        (x:int) =
-        (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_ODD_EQ);
-|miz});;
-let INT_POW_LBOUND = (Miz3_inline.theorem "@binding:int.ml:547:4:INT_POW_LBOUND:0" {miz|!(x:int) (n:num).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int)
-    ==> (int_le:int->int->bool)
-        ((int_add:int->int->int) ((int_of_num:num->int)1)
-        ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-        (x:int)))
-        ((int_pow:int->num->int)
-         ((int_add:int->int->int) ((int_of_num:num->int)1) (x:int))
-        (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LBOUND);
-|miz});;
-let INT_POW_LE = (Miz3_inline.theorem "@binding:int.ml:548:4:INT_POW_LE:0" {miz|!(x:int) (n:num).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int)
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((int_pow:int->num->int) (x:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE);
-|miz});;
-let INT_POW_LE2 = (Miz3_inline.theorem "@binding:int.ml:549:4:INT_POW_LE2:0" {miz|!(n:num) (x:int) (y:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_le:int->int->bool) (x:int) (y:int)
-    ==> (int_le:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_pow:int->num->int) (y:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2);
-|miz});;
-let INT_POW_LE2_ODD = (Miz3_inline.theorem "@binding:int.ml:550:4:INT_POW_LE2_ODD:0" {miz|!(n:num) (x:int) (y:int).
-    (int_le:int->int->bool) (x:int) (y:int) /\ (ODD:num->bool) (n:num)
-    ==> (int_le:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_pow:int->num->int) (y:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2_ODD);
-|miz});;
-let INT_POW_LE2_ODD_EQ = (Miz3_inline.theorem "@binding:int.ml:551:4:INT_POW_LE2_ODD_EQ:0" {miz|!(n:num) (x:int) (y:int).
-    (ODD:num->bool) (n:num)
-    ==> (int_le:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_pow:int->num->int) (y:int) (n:num)) =
-        (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2_ODD_EQ);
-|miz});;
-let INT_POW_LE2_REV = (Miz3_inline.theorem "@binding:int.ml:552:4:INT_POW_LE2_REV:0" {miz|!(n:num) (x:int) (y:int).
-    ~((n:num) = 0) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int) /\
-    (int_le:int->int->bool) ((int_pow:int->num->int) (x:int) (n:num))
-    ((int_pow:int->num->int) (y:int) (n:num))
-    ==> (int_le:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2_REV);
-|miz});;
-let INT_POW_LE_1 = (Miz3_inline.theorem "@binding:int.ml:553:4:INT_POW_LE_1:0" {miz|!(n:num) (x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)1) (x:int)
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)1)
-        ((int_pow:int->num->int) (x:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE_1);
-|miz});;
-let INT_POW_LT = (Miz3_inline.theorem "@binding:int.ml:554:4:INT_POW_LT:0" {miz|!(x:int) (n:num).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int)
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((int_pow:int->num->int) (x:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT);
-|miz});;
-let INT_POW_LT2 = (Miz3_inline.theorem "@binding:int.ml:555:4:INT_POW_LT2:0" {miz|!(n:num) (x:int) (y:int).
-    ~((n:num) = 0) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) /\
-    (int_lt:int->int->bool) (x:int) (y:int)
-    ==> (int_lt:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_pow:int->num->int) (y:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2);
-|miz});;
-let INT_POW_LT2_ODD = (Miz3_inline.theorem "@binding:int.ml:556:4:INT_POW_LT2_ODD:0" {miz|!(n:num) (x:int) (y:int).
-    (int_lt:int->int->bool) (x:int) (y:int) /\ (ODD:num->bool) (n:num)
-    ==> (int_lt:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_pow:int->num->int) (y:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2_ODD);
-|miz});;
-let INT_POW_LT2_ODD_EQ = (Miz3_inline.theorem "@binding:int.ml:557:4:INT_POW_LT2_ODD_EQ:0" {miz|!(n:num) (x:int) (y:int).
-    (ODD:num->bool) (n:num)
-    ==> (int_lt:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_pow:int->num->int) (y:int) (n:num)) =
-        (int_lt:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2_ODD_EQ);
-|miz});;
-let INT_POW_LT2_REV = (Miz3_inline.theorem "@binding:int.ml:558:4:INT_POW_LT2_REV:0" {miz|!(n:num) (x:int) (y:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (y:int) /\
-    (int_lt:int->int->bool) ((int_pow:int->num->int) (x:int) (n:num))
-    ((int_pow:int->num->int) (y:int) (n:num))
-    ==> (int_lt:int->int->bool) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2_REV);
-|miz});;
-let INT_POW_LT_1 = (Miz3_inline.theorem "@binding:int.ml:559:4:INT_POW_LT_1:0" {miz|!(n:num) (x:int).
-    ~((n:num) = 0) /\
-    (int_lt:int->int->bool) ((int_of_num:num->int)1) (x:int)
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)1)
-        ((int_pow:int->num->int) (x:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT_1);
-|miz});;
-let INT_POW_MONO = (Miz3_inline.theorem "@binding:int.ml:560:4:INT_POW_MONO:0" {miz|!(m:num) (n:num) (x:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)1) (x:int) /\
-    (m:num) <= (n:num)
-    ==> (int_le:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (m:num))
-        ((int_pow:int->num->int) (x:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_MONO);
-|miz});;
-let INT_POW_MONO_LT = (Miz3_inline.theorem "@binding:int.ml:561:4:INT_POW_MONO_LT:0" {miz|!(m:num) (n:num) (x:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)1) (x:int) /\
-    (m:num) < (n:num)
-    ==> (int_lt:int->int->bool)
-        ((int_pow:int->num->int) (x:int) (m:num))
-        ((int_pow:int->num->int) (x:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_MONO_LT);
-|miz});;
-let INT_POW_MUL = (Miz3_inline.theorem "@binding:int.ml:562:4:INT_POW_MUL:0" {miz|!(x:int) (y:int) (n:num).
-    (int_pow:int->num->int) ((int_mul:int->int->int) (x:int) (y:int))
-    (n:num) =
-    (int_mul:int->int->int) ((int_pow:int->num->int) (x:int) (n:num))
-    ((int_pow:int->num->int) (y:int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_MUL);
-|miz});;
-let INT_POW_NEG = (Miz3_inline.theorem "@binding:int.ml:563:4:INT_POW_NEG:0" {miz|!(x:int) (n:num).
-    (int_pow:int->num->int) ((int_neg:int->int) (x:int)) (n:num) =
-    (if (EVEN:num->bool) (n:num)
-     then (int_pow:int->num->int) (x:int) (n:num)
-     else (int_neg:int->int) ((int_pow:int->num->int) (x:int) (n:num))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_NEG);
-|miz});;
-let INT_POW_NZ = (Miz3_inline.theorem "@binding:int.ml:564:4:INT_POW_NZ:0" {miz|!(x:int) (n:num).
-    ~((x:int) = (int_of_num:num->int)0)
-    ==> ~((int_pow:int->num->int) (x:int) (n:num) =
-          (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_NZ);
-|miz});;
-let INT_POW_ONE = (Miz3_inline.theorem "@binding:int.ml:565:4:INT_POW_ONE:0" {miz|!(n:num).
-    (int_pow:int->num->int) ((int_of_num:num->int)1) (n:num) =
-    (int_of_num:num->int)1 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_ONE);
-|miz});;
-let INT_POW_POW = (Miz3_inline.theorem "@binding:int.ml:566:4:INT_POW_POW:0" {miz|!(x:int) (m:num) (n:num).
-    (int_pow:int->num->int) ((int_pow:int->num->int) (x:int) (m:num))
-    (n:num) =
-    (int_pow:int->num->int) (x:int) ((m:num) * (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_POW);
-|miz});;
-let INT_POW_ZERO = (Miz3_inline.theorem "@binding:int.ml:567:4:INT_POW_ZERO:0" {miz|!(n:num).
-    (int_pow:int->num->int) ((int_of_num:num->int)0) (n:num) =
-    (if (n:num) = 0
-     then (int_of_num:num->int)1
-     else (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_ZERO);
-|miz});;
-let INT_RNEG_UNIQ = (Miz3_inline.theorem "@binding:int.ml:568:4:INT_RNEG_UNIQ:0" {miz|!(x:int) (y:int).
-    ((int_add:int->int->int) (x:int) (y:int) = (int_of_num:num->int)0) =
-    (y:int) =
-    (int_neg:int->int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_RNEG_UNIQ);
-|miz});;
-let INT_SGN = (Miz3_inline.theorem "@binding:int.ml:569:4:INT_SGN:0" {miz|!(x:int).
-    (int_sgn:int->int) (x:int) =
-    (if (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int)
-     then (int_of_num:num->int)1
-     else if (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0)
-          then (int_neg:int->int) ((int_of_num:num->int)1)
-          else (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM real_sgn);
-|miz});;
-let INT_SGNS_EQ = (Miz3_inline.theorem "@binding:int.ml:570:4:INT_SGNS_EQ:0" {miz|!(x:int) (y:int).
-    ((int_sgn:int->int) (x:int) = (int_sgn:int->int) (y:int)) =
-    (((x:int) = (int_of_num:num->int)0) =
-     (y:int) =
-     (int_of_num:num->int)0 /\
-     (int_gt:int->int->bool) (x:int) ((int_of_num:num->int)0) =
-     (int_gt:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
-     (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0) =
-     (int_lt:int->int->bool) (y:int) ((int_of_num:num->int)0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGNS_EQ);
-|miz});;
-let INT_SGNS_EQ_ALT = (Miz3_inline.theorem "@binding:int.ml:571:4:INT_SGNS_EQ_ALT:0" {miz|!(x:int) (y:int).
-    ((int_sgn:int->int) (x:int) = (int_sgn:int->int) (y:int)) =
-    (((x:int) = (int_of_num:num->int)0
-      ==> (y:int) = (int_of_num:num->int)0) /\
-     ((int_gt:int->int->bool) (x:int) ((int_of_num:num->int)0)
-      ==> (int_gt:int->int->bool) (y:int) ((int_of_num:num->int)0)) /\
-     ((int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0)
-      ==> (int_lt:int->int->bool) (y:int) ((int_of_num:num->int)0))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGNS_EQ_ALT);
-|miz});;
-let INT_SGN_0 = (Miz3_inline.theorem "@binding:int.ml:572:4:INT_SGN_0:0" {miz|(int_sgn:int->int) ((int_of_num:num->int)0) = (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_0);
-|miz});;
-let INT_SGN_ABS = (Miz3_inline.theorem "@binding:int.ml:573:4:INT_SGN_ABS:0" {miz|!(x:int).
-    (int_mul:int->int->int) ((int_sgn:int->int) (x:int))
-    ((int_abs:int->int) (x:int)) =
-    (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_ABS);
-|miz});;
-let INT_SGN_ABS_ALT = (Miz3_inline.theorem "@binding:int.ml:574:4:INT_SGN_ABS_ALT:0" {miz|!(x:int).
-    (int_mul:int->int->int) ((int_sgn:int->int) (x:int)) (x:int) =
-    (int_abs:int->int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_ABS_ALT);
-|miz});;
-let INT_SGN_CASES = (Miz3_inline.theorem "@binding:int.ml:575:4:INT_SGN_CASES:0" {miz|!(x:int).
-    (int_sgn:int->int) (x:int) = (int_of_num:num->int)0 \/
-    (int_sgn:int->int) (x:int) = (int_of_num:num->int)1 \/
-    (int_sgn:int->int) (x:int) =
-    (int_neg:int->int) ((int_of_num:num->int)1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_CASES);
-|miz});;
-let INT_SGN_EQ = (Miz3_inline.theorem "@binding:int.ml:576:4:INT_SGN_EQ:0" {miz|(!(x:int).
-     ((int_sgn:int->int) (x:int) = (int_of_num:num->int)0) =
-     (x:int) =
-     (int_of_num:num->int)0) /\
-(!(x:int).
-     ((int_sgn:int->int) (x:int) = (int_of_num:num->int)1) =
-     (int_gt:int->int->bool) (x:int) ((int_of_num:num->int)0)) /\
-(!(x:int).
-     ((int_sgn:int->int) (x:int) =
-      (int_neg:int->int) ((int_of_num:num->int)1)) =
-     (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_EQ);
-|miz});;
-let INT_SGN_EQ_INEQ = (Miz3_inline.theorem "@binding:int.ml:577:4:INT_SGN_EQ_INEQ:0" {miz|!(x:int) (y:int).
-    ((int_sgn:int->int) (x:int) = (int_sgn:int->int) (y:int)) =
-    ((x:int) = (y:int) \/
-     (int_lt:int->int->bool)
-     ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int)))
-     ((int_max:int->int->int) ((int_abs:int->int) (x:int))
-     ((int_abs:int->int) (y:int)))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_EQ_INEQ);
-|miz});;
-let INT_SGN_INEQS = (Miz3_inline.theorem "@binding:int.ml:578:4:INT_SGN_INEQS:0" {miz|(!(x:int).
-     (int_le:int->int->bool) ((int_of_num:num->int)0)
-     ((int_sgn:int->int) (x:int)) =
-     (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int)) /\
-(!(x:int).
-     (int_lt:int->int->bool) ((int_of_num:num->int)0)
-     ((int_sgn:int->int) (x:int)) =
-     (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int)) /\
-(!(x:int).
-     (int_ge:int->int->bool) ((int_of_num:num->int)0)
-     ((int_sgn:int->int) (x:int)) =
-     (int_ge:int->int->bool) ((int_of_num:num->int)0) (x:int)) /\
-(!(x:int).
-     (int_gt:int->int->bool) ((int_of_num:num->int)0)
-     ((int_sgn:int->int) (x:int)) =
-     (int_gt:int->int->bool) ((int_of_num:num->int)0) (x:int)) /\
-(!(x:int).
-     ((int_of_num:num->int)0 = (int_sgn:int->int) (x:int)) =
-     (int_of_num:num->int)0 =
-     (x:int)) /\
-(!(x:int).
-     (int_le:int->int->bool) ((int_sgn:int->int) (x:int))
-     ((int_of_num:num->int)0) =
-     (int_le:int->int->bool) (x:int) ((int_of_num:num->int)0)) /\
-(!(x:int).
-     (int_lt:int->int->bool) ((int_sgn:int->int) (x:int))
-     ((int_of_num:num->int)0) =
-     (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0)) /\
-(!(x:int).
-     (int_ge:int->int->bool) ((int_sgn:int->int) (x:int))
-     ((int_of_num:num->int)0) =
-     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0)) /\
-(!(x:int).
-     (int_gt:int->int->bool) ((int_sgn:int->int) (x:int))
-     ((int_of_num:num->int)0) =
-     (int_gt:int->int->bool) (x:int) ((int_of_num:num->int)0)) /\
-(!(x:int).
-     ((int_sgn:int->int) (x:int) = (int_of_num:num->int)0) =
-     (x:int) =
-     (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_INEQS);
-|miz});;
-let INT_SGN_INT_SGN = (Miz3_inline.theorem "@binding:int.ml:579:4:INT_SGN_INT_SGN:0" {miz|!(x:int).
-    (int_sgn:int->int) ((int_sgn:int->int) (x:int)) =
-    (int_sgn:int->int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_REAL_SGN);
-|miz});;
-let INT_SGN_MUL = (Miz3_inline.theorem "@binding:int.ml:580:4:INT_SGN_MUL:0" {miz|!(x:int) (y:int).
-    (int_sgn:int->int) ((int_mul:int->int->int) (x:int) (y:int)) =
-    (int_mul:int->int->int) ((int_sgn:int->int) (x:int))
-    ((int_sgn:int->int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_MUL);
-|miz});;
-let INT_SGN_NEG = (Miz3_inline.theorem "@binding:int.ml:581:4:INT_SGN_NEG:0" {miz|!(x:int).
-    (int_sgn:int->int) ((int_neg:int->int) (x:int)) =
-    (int_neg:int->int) ((int_sgn:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_NEG);
-|miz});;
-let INT_SGN_POW = (Miz3_inline.theorem "@binding:int.ml:582:4:INT_SGN_POW:0" {miz|!(x:int) (n:num).
-    (int_sgn:int->int) ((int_pow:int->num->int) (x:int) (n:num)) =
-    (int_pow:int->num->int) ((int_sgn:int->int) (x:int)) (n:num) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_POW);
-|miz});;
-let INT_SGN_POW_2 = (Miz3_inline.theorem "@binding:int.ml:583:4:INT_SGN_POW_2:0" {miz|!(x:int).
-    (int_sgn:int->int) ((int_pow:int->num->int) (x:int) 2) =
-    (int_sgn:int->int) ((int_abs:int->int) (x:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SGN_POW_2);
-|miz});;
-let INT_SOS_EQ_0 = (Miz3_inline.theorem "@binding:int.ml:584:4:INT_SOS_EQ_0:0" {miz|!(x:int) (y:int).
-    ((int_add:int->int->int) ((int_pow:int->num->int) (x:int) 2)
-     ((int_pow:int->num->int) (y:int) 2) =
-     (int_of_num:num->int)0) =
-    ((x:int) = (int_of_num:num->int)0 /\
-     (y:int) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SOS_EQ_0);
-|miz});;
-let INT_SUB_0 = (Miz3_inline.theorem "@binding:int.ml:585:4:INT_SUB_0:0" {miz|!(x:int) (y:int).
-    ((int_sub:int->int->int) (x:int) (y:int) = (int_of_num:num->int)0) =
-    (x:int) =
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_0);
-|miz});;
-let INT_SUB_ABS = (Miz3_inline.theorem "@binding:int.ml:586:4:INT_SUB_ABS:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool)
-    ((int_sub:int->int->int) ((int_abs:int->int) (x:int))
-    ((int_abs:int->int) (y:int)))
-    ((int_abs:int->int) ((int_sub:int->int->int) (x:int) (y:int))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_ABS);
-|miz});;
-let INT_SUB_ADD = (Miz3_inline.theorem "@binding:int.ml:587:4:INT_SUB_ADD:0" {miz|!(x:int) (y:int).
-    (int_add:int->int->int) ((int_sub:int->int->int) (x:int) (y:int))
-    (y:int) =
-    (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_ADD);
-|miz});;
-let INT_SUB_ADD2 = (Miz3_inline.theorem "@binding:int.ml:588:4:INT_SUB_ADD2:0" {miz|!(x:int) (y:int).
-    (int_add:int->int->int) (y:int)
-    ((int_sub:int->int->int) (x:int) (y:int)) =
-    (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_ADD2);
-|miz});;
-let INT_SUB_LDISTRIB = (Miz3_inline.theorem "@binding:int.ml:589:4:INT_SUB_LDISTRIB:0" {miz|!(x:int) (y:int) (z:int).
-    (int_mul:int->int->int) (x:int)
-    ((int_sub:int->int->int) (y:int) (z:int)) =
-    (int_sub:int->int->int) ((int_mul:int->int->int) (x:int) (y:int))
-    ((int_mul:int->int->int) (x:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LDISTRIB);
-|miz});;
-let INT_SUB_LE = (Miz3_inline.theorem "@binding:int.ml:590:4:INT_SUB_LE:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_sub:int->int->int) (x:int) (y:int)) =
-    (int_le:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LE);
-|miz});;
-let INT_SUB_LNEG = (Miz3_inline.theorem "@binding:int.ml:591:4:INT_SUB_LNEG:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) ((int_neg:int->int) (x:int)) (y:int) =
-    (int_neg:int->int) ((int_add:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LNEG);
-|miz});;
-let INT_SUB_LT = (Miz3_inline.theorem "@binding:int.ml:592:4:INT_SUB_LT:0" {miz|!(x:int) (y:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_sub:int->int->int) (x:int) (y:int)) =
-    (int_lt:int->int->bool) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LT);
-|miz});;
-let INT_SUB_LZERO = (Miz3_inline.theorem "@binding:int.ml:593:4:INT_SUB_LZERO:0" {miz|!(x:int).
-    (int_sub:int->int->int) ((int_of_num:num->int)0) (x:int) =
-    (int_neg:int->int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LZERO);
-|miz});;
-let INT_SUB_NEG2 = (Miz3_inline.theorem "@binding:int.ml:594:4:INT_SUB_NEG2:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) ((int_neg:int->int) (x:int))
-    ((int_neg:int->int) (y:int)) =
-    (int_sub:int->int->int) (y:int) (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_NEG2);
-|miz});;
-let INT_SUB_RDISTRIB = (Miz3_inline.theorem "@binding:int.ml:595:4:INT_SUB_RDISTRIB:0" {miz|!(x:int) (y:int) (z:int).
-    (int_mul:int->int->int) ((int_sub:int->int->int) (x:int) (y:int))
-    (z:int) =
-    (int_sub:int->int->int) ((int_mul:int->int->int) (x:int) (z:int))
-    ((int_mul:int->int->int) (y:int) (z:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_RDISTRIB);
-|miz});;
-let INT_SUB_REFL = (Miz3_inline.theorem "@binding:int.ml:596:4:INT_SUB_REFL:0" {miz|!(x:int).
-    (int_sub:int->int->int) (x:int) (x:int) = (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_REFL);
-|miz});;
-let INT_SUB_RNEG = (Miz3_inline.theorem "@binding:int.ml:597:4:INT_SUB_RNEG:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) (x:int) ((int_neg:int->int) (y:int)) =
-    (int_add:int->int->int) (x:int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_RNEG);
-|miz});;
-let INT_SUB_RZERO = (Miz3_inline.theorem "@binding:int.ml:598:4:INT_SUB_RZERO:0" {miz|!(x:int).
-    (int_sub:int->int->int) (x:int) ((int_of_num:num->int)0) = (x:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_RZERO);
-|miz});;
-let INT_SUB_SUB = (Miz3_inline.theorem "@binding:int.ml:599:4:INT_SUB_SUB:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) ((int_sub:int->int->int) (x:int) (y:int))
-    (x:int) =
-    (int_neg:int->int) (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_SUB);
-|miz});;
-let INT_SUB_SUB2 = (Miz3_inline.theorem "@binding:int.ml:600:4:INT_SUB_SUB2:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) (x:int)
-    ((int_sub:int->int->int) (x:int) (y:int)) =
-    (y:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_SUB2);
-|miz});;
-let INT_SUB_TRIANGLE = (Miz3_inline.theorem "@binding:int.ml:601:4:INT_SUB_TRIANGLE:0" {miz|!(a:int) (b:int) (c:int).
-    (int_add:int->int->int) ((int_sub:int->int->int) (a:int) (b:int))
-    ((int_sub:int->int->int) (b:int) (c:int)) =
-    (int_sub:int->int->int) (a:int) (c:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_TRIANGLE);
+m * n = n * m /\ (m * n) * p = m * n * p /\ m * n * p = n * m * p by INT_OF_REAL_THM REAL_MUL_AC;
+|miz});;
+let INT_MUL_ASSOC = (Miz3_inline.theorem "@binding:int.ml:488:4:INT_MUL_ASSOC:0" {miz|!x y z. int_mul x (int_mul y z) = int_mul (int_mul x y) z [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_ASSOC);
+|miz});;
+let INT_MUL_LID = (Miz3_inline.theorem "@binding:int.ml:489:4:INT_MUL_LID:0" {miz|!x. int_mul (int_of_num 1) x = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_LID);
+|miz});;
+let INT_MUL_LNEG = (Miz3_inline.theorem "@binding:int.ml:490:4:INT_MUL_LNEG:0" {miz|!x y. int_mul (int_neg x) y = int_neg (int_mul x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_LNEG);
+|miz});;
+let INT_MUL_LZERO = (Miz3_inline.theorem "@binding:int.ml:491:4:INT_MUL_LZERO:0" {miz|!x. int_mul (int_of_num 0) x = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_LZERO);
+|miz});;
+let INT_MUL_POS_LE = (Miz3_inline.theorem "@binding:int.ml:492:4:INT_MUL_POS_LE:0" {miz|!x y.
+    int_le (int_of_num 0) (int_mul x y) =
+    (x = (int_of_num 0) \/
+     y = (int_of_num 0) \/
+     int_lt (int_of_num 0) x /\ int_lt (int_of_num 0) y \/
+     int_lt x (int_of_num 0) /\ int_lt y (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_POS_LE);
+|miz});;
+let INT_MUL_POS_LT = (Miz3_inline.theorem "@binding:int.ml:493:4:INT_MUL_POS_LT:0" {miz|!x y.
+    int_lt (int_of_num 0) (int_mul x y) =
+    (int_lt (int_of_num 0) x /\ int_lt (int_of_num 0) y \/
+     int_lt x (int_of_num 0) /\ int_lt y (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_POS_LT);
+|miz});;
+let INT_MUL_RID = (Miz3_inline.theorem "@binding:int.ml:494:4:INT_MUL_RID:0" {miz|!x. int_mul x (int_of_num 1) = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_RID);
+|miz});;
+let INT_MUL_RNEG = (Miz3_inline.theorem "@binding:int.ml:495:4:INT_MUL_RNEG:0" {miz|!x y. int_mul x (int_neg y) = int_neg (int_mul x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_RNEG);
+|miz});;
+let INT_MUL_RZERO = (Miz3_inline.theorem "@binding:int.ml:496:4:INT_MUL_RZERO:0" {miz|!x. int_mul x (int_of_num 0) = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_RZERO);
+|miz});;
+let INT_MUL_SYM = (Miz3_inline.theorem "@binding:int.ml:497:4:INT_MUL_SYM:0" {miz|!x y. int_mul x y = int_mul y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_MUL_SYM);
+|miz});;
+let INT_NEG_0 = (Miz3_inline.theorem "@binding:int.ml:498:4:INT_NEG_0:0" {miz|int_neg (int_of_num 0) = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_0);
+|miz});;
+let INT_NEG_ADD = (Miz3_inline.theorem "@binding:int.ml:499:4:INT_NEG_ADD:0" {miz|!x y. int_neg (int_add x y) = int_add (int_neg x) (int_neg y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_ADD);
+|miz});;
+let INT_NEG_EQ = (Miz3_inline.theorem "@binding:int.ml:500:4:INT_NEG_EQ:0" {miz|!x y. (int_neg x = y) = x = int_neg y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_EQ);
+|miz});;
+let INT_NEG_EQ_0 = (Miz3_inline.theorem "@binding:int.ml:501:4:INT_NEG_EQ_0:0" {miz|!x. (int_neg x = (int_of_num 0)) = x = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_EQ_0);
+|miz});;
+let INT_NEG_GE0 = (Miz3_inline.theorem "@binding:int.ml:502:4:INT_NEG_GE0:0" {miz|!x. int_le (int_of_num 0) (int_neg x) = int_le x (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_GE0);
+|miz});;
+let INT_NEG_GT0 = (Miz3_inline.theorem "@binding:int.ml:503:4:INT_NEG_GT0:0" {miz|!x. int_lt (int_of_num 0) (int_neg x) = int_lt x (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_GT0);
+|miz});;
+let INT_NEG_LE0 = (Miz3_inline.theorem "@binding:int.ml:504:4:INT_NEG_LE0:0" {miz|!x. int_le (int_neg x) (int_of_num 0) = int_le (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_LE0);
+|miz});;
+let INT_NEG_LMUL = (Miz3_inline.theorem "@binding:int.ml:505:4:INT_NEG_LMUL:0" {miz|!x y. int_neg (int_mul x y) = int_mul (int_neg x) y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_LMUL);
+|miz});;
+let INT_NEG_LT0 = (Miz3_inline.theorem "@binding:int.ml:506:4:INT_NEG_LT0:0" {miz|!x. int_lt (int_neg x) (int_of_num 0) = int_lt (int_of_num 0) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_LT0);
+|miz});;
+let INT_NEG_MINUS1 = (Miz3_inline.theorem "@binding:int.ml:507:4:INT_NEG_MINUS1:0" {miz|!x. int_neg x = int_mul (int_neg (int_of_num 1)) x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_MINUS1);
+|miz});;
+let INT_NEG_MUL2 = (Miz3_inline.theorem "@binding:int.ml:508:4:INT_NEG_MUL2:0" {miz|!x y. int_mul (int_neg x) (int_neg y) = int_mul x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_MUL2);
+|miz});;
+let INT_NEG_NEG = (Miz3_inline.theorem "@binding:int.ml:509:4:INT_NEG_NEG:0" {miz|!x. int_neg (int_neg x) = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_NEG);
+|miz});;
+let INT_NEG_RMUL = (Miz3_inline.theorem "@binding:int.ml:510:4:INT_NEG_RMUL:0" {miz|!x y. int_neg (int_mul x y) = int_mul x (int_neg y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_RMUL);
+|miz});;
+let INT_NEG_SUB = (Miz3_inline.theorem "@binding:int.ml:511:4:INT_NEG_SUB:0" {miz|!x y. int_neg (int_sub x y) = int_sub y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NEG_SUB);
+|miz});;
+let INT_NOT_EQ = (Miz3_inline.theorem "@binding:int.ml:512:4:INT_NOT_EQ:0" {miz|!x y. ~(x = y) = (int_lt x y \/ int_lt y x) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NOT_EQ);
+|miz});;
+let INT_NOT_LE = (Miz3_inline.theorem "@binding:int.ml:513:4:INT_NOT_LE:0" {miz|!x y. ~int_le x y = int_lt y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NOT_LE);
+|miz});;
+let INT_NOT_LT = (Miz3_inline.theorem "@binding:int.ml:514:4:INT_NOT_LT:0" {miz|!x y. ~int_lt x y = int_le y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_NOT_LT);
+|miz});;
+let INT_OF_NUM_ADD = (Miz3_inline.theorem "@binding:int.ml:515:4:INT_OF_NUM_ADD:0" {miz|!m n. int_add (int_of_num m) (int_of_num n) = (int_of_num (m + n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_ADD);
+|miz});;
+let INT_OF_NUM_CLAUSES = (Miz3_inline.theorem "@binding:int.ml:516:4:INT_OF_NUM_CLAUSES:0" {miz|(!m n. ((int_of_num m) = (int_of_num n)) = m = n) /\
+(!m n. int_ge (int_of_num m) (int_of_num n) = (m >= n)) /\
+(!m n. int_gt (int_of_num m) (int_of_num n) = (m > n)) /\
+(!m n. int_le (int_of_num m) (int_of_num n) = (m <= n)) /\
+(!m n. int_lt (int_of_num m) (int_of_num n) = (m < n)) /\
+(!m n. int_max (int_of_num m) (int_of_num n) = (int_of_num (MAX m n))) /\
+(!m n. int_min (int_of_num m) (int_of_num n) = (int_of_num (MIN m n))) /\
+(!m n. int_add (int_of_num m) (int_of_num n) = (int_of_num (m + n))) /\
+(!m n. int_mul (int_of_num m) (int_of_num n) = (int_of_num (m * n))) /\
+(!x n. int_pow (int_of_num x) n = (int_of_num (x EXP n))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_CLAUSES);
+|miz});;
+let INT_OF_NUM_EQ = (Miz3_inline.theorem "@binding:int.ml:517:4:INT_OF_NUM_EQ:0" {miz|!m n. ((int_of_num m) = (int_of_num n)) = m = n [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_EQ);
+|miz});;
+let INT_OF_NUM_GE = (Miz3_inline.theorem "@binding:int.ml:518:4:INT_OF_NUM_GE:0" {miz|!m n. int_ge (int_of_num m) (int_of_num n) = (m >= n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_GE);
+|miz});;
+let INT_OF_NUM_GT = (Miz3_inline.theorem "@binding:int.ml:519:4:INT_OF_NUM_GT:0" {miz|!m n. int_gt (int_of_num m) (int_of_num n) = (m > n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_GT);
+|miz});;
+let INT_OF_NUM_LE = (Miz3_inline.theorem "@binding:int.ml:520:4:INT_OF_NUM_LE:0" {miz|!m n. int_le (int_of_num m) (int_of_num n) = (m <= n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_LE);
+|miz});;
+let INT_OF_NUM_LT = (Miz3_inline.theorem "@binding:int.ml:521:4:INT_OF_NUM_LT:0" {miz|!m n. int_lt (int_of_num m) (int_of_num n) = (m < n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_LT);
+|miz});;
+let INT_OF_NUM_MAX = (Miz3_inline.theorem "@binding:int.ml:522:4:INT_OF_NUM_MAX:0" {miz|!m n. int_max (int_of_num m) (int_of_num n) = (int_of_num (MAX m n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MAX);
+|miz});;
+let INT_OF_NUM_MIN = (Miz3_inline.theorem "@binding:int.ml:523:4:INT_OF_NUM_MIN:0" {miz|!m n. int_min (int_of_num m) (int_of_num n) = (int_of_num (MIN m n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MIN);
+|miz});;
+let INT_OF_NUM_MOD = (Miz3_inline.theorem "@binding:int.ml:524:4:INT_OF_NUM_MOD:0" {miz|!m n.
+    (int_of_num (m MOD n)) =
+    int_sub (int_of_num m)
+    (int_mul (int_of_num (m DIV n)) (int_of_num n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MOD);
+|miz});;
+let INT_OF_NUM_MUL = (Miz3_inline.theorem "@binding:int.ml:525:4:INT_OF_NUM_MUL:0" {miz|!m n. int_mul (int_of_num m) (int_of_num n) = (int_of_num (m * n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_MUL);
+|miz});;
+let INT_OF_NUM_POW = (Miz3_inline.theorem "@binding:int.ml:526:4:INT_OF_NUM_POW:0" {miz|!x n. int_pow (int_of_num x) n = (int_of_num (x EXP n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_POW);
+|miz});;
+let INT_OF_NUM_SUB = (Miz3_inline.theorem "@binding:int.ml:527:4:INT_OF_NUM_SUB:0" {miz|!m n.
+    m <= n
+    ==> int_sub (int_of_num n) (int_of_num m) = (int_of_num (n - m)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUB);
+|miz});;
+let INT_OF_NUM_SUB_CASES = (Miz3_inline.theorem "@binding:int.ml:528:4:INT_OF_NUM_SUB_CASES:0" {miz|!m n.
+    int_sub (int_of_num m) (int_of_num n) =
+    (if n <= m
+     then (int_of_num (m - n))
+     else int_neg (int_of_num (n - m))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUB_CASES);
+|miz});;
+let INT_OF_NUM_SUC = (Miz3_inline.theorem "@binding:int.ml:529:4:INT_OF_NUM_SUC:0" {miz|!n. int_add (int_of_num n) (int_of_num 1) = (int_of_num (SUC n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUC);
+|miz});;
+let INT_POS = (Miz3_inline.theorem "@binding:int.ml:530:4:INT_POS:0" {miz|!n. int_le (int_of_num 0) (int_of_num n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POS);
+|miz});;
+let INT_POS_EQ_SQUARE = (Miz3_inline.theorem "@binding:int.ml:531:4:INT_POS_EQ_SQUARE:0" {miz|forall x. &0 <= x <=> (exists y. y pow 2 = real_of_int x) by INT_OF_REAL_THM REAL_POS_EQ_SQUARE;
+|miz});;
+let INT_POS_NZ = (Miz3_inline.theorem "@binding:int.ml:532:4:INT_POS_NZ:0" {miz|!x. int_lt (int_of_num 0) x ==> ~(x = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_LT_IMP_NZ);
+|miz});;
+let INT_POW2_ABS = (Miz3_inline.theorem "@binding:int.ml:533:4:INT_POW2_ABS:0" {miz|!x. int_pow (int_abs x) 2 = int_pow x 2 [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW2_ABS);
+|miz});;
+let INT_POW_1 = (Miz3_inline.theorem "@binding:int.ml:534:4:INT_POW_1:0" {miz|!x. int_pow x 1 = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_1);
+|miz});;
+let INT_POW_1_LE = (Miz3_inline.theorem "@binding:int.ml:535:4:INT_POW_1_LE:0" {miz|!n x.
+    int_le (int_of_num 0) x /\ int_le x (int_of_num 1)
+    ==> int_le (int_pow x n) (int_of_num 1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_1_LE);
+|miz});;
+let INT_POW_1_LT = (Miz3_inline.theorem "@binding:int.ml:536:4:INT_POW_1_LT:0" {miz|!n x.
+    ~(n = 0) /\ int_le (int_of_num 0) x /\ int_lt x (int_of_num 1)
+    ==> int_lt (int_pow x n) (int_of_num 1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_1_LT);
+|miz});;
+let INT_POW_2 = (Miz3_inline.theorem "@binding:int.ml:537:4:INT_POW_2:0" {miz|!x. int_pow x 2 = int_mul x x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_2);
+|miz});;
+let INT_POW_ADD = (Miz3_inline.theorem "@binding:int.ml:538:4:INT_POW_ADD:0" {miz|!x m n. int_pow x (m + n) = int_mul (int_pow x m) (int_pow x n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_ADD);
+|miz});;
+let INT_POW_EQ = (Miz3_inline.theorem "@binding:int.ml:539:4:INT_POW_EQ:0" {miz|!n x y.
+    ~(n = 0) /\
+    int_le (int_of_num 0) x /\
+    int_le (int_of_num 0) y /\
+    int_pow x n = int_pow y n
+    ==> x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ);
+|miz});;
+let INT_POW_EQ_0 = (Miz3_inline.theorem "@binding:int.ml:540:4:INT_POW_EQ_0:0" {miz|!x n. (int_pow x n = (int_of_num 0)) = (x = (int_of_num 0) /\ ~(n = 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_0);
+|miz});;
+let INT_POW_EQ_1 = (Miz3_inline.theorem "@binding:int.ml:541:4:INT_POW_EQ_1:0" {miz|!x n.
+    (int_pow x n = (int_of_num 1)) =
+    (int_abs x = (int_of_num 1) /\ (int_lt x (int_of_num 0) ==> EVEN n) \/
+     n = 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_1);
+|miz});;
+let INT_POW_EQ_1_IMP = (Miz3_inline.theorem "@binding:int.ml:542:4:INT_POW_EQ_1_IMP:0" {miz|!x n.
+    ~(n = 0) /\ int_pow x n = (int_of_num 1)
+    ==> int_abs x = (int_of_num 1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_1_IMP);
+|miz});;
+let INT_POW_EQ_ABS = (Miz3_inline.theorem "@binding:int.ml:543:4:INT_POW_EQ_ABS:0" {miz|!n x y. ~(n = 0) /\ int_pow x n = int_pow y n ==> int_abs x = int_abs y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_ABS);
+|miz});;
+let INT_POW_EQ_EQ = (Miz3_inline.theorem "@binding:int.ml:544:4:INT_POW_EQ_EQ:0" {miz|!n x y.
+    (int_pow x n = int_pow y n) =
+    (if EVEN n then n = 0 \/ int_abs x = int_abs y else x = y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_EQ);
+|miz});;
+let INT_POW_EQ_ODD = (Miz3_inline.theorem "@binding:int.ml:545:4:INT_POW_EQ_ODD:0" {miz|!n x y. ODD n /\ int_pow x n = int_pow y n ==> x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_ODD);
+|miz});;
+let INT_POW_EQ_ODD_EQ = (Miz3_inline.theorem "@binding:int.ml:546:4:INT_POW_EQ_ODD_EQ:0" {miz|!n x y. ODD n ==> (int_pow x n = int_pow y n) = x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_EQ_ODD_EQ);
+|miz});;
+let INT_POW_LBOUND = (Miz3_inline.theorem "@binding:int.ml:547:4:INT_POW_LBOUND:0" {miz|!x n.
+    int_le (int_of_num 0) x
+    ==> int_le (int_add (int_of_num 1) (int_mul (int_of_num n) x))
+        (int_pow (int_add (int_of_num 1) x) n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LBOUND);
+|miz});;
+let INT_POW_LE = (Miz3_inline.theorem "@binding:int.ml:548:4:INT_POW_LE:0" {miz|!x n. int_le (int_of_num 0) x ==> int_le (int_of_num 0) (int_pow x n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE);
+|miz});;
+let INT_POW_LE2 = (Miz3_inline.theorem "@binding:int.ml:549:4:INT_POW_LE2:0" {miz|!n x y.
+    int_le (int_of_num 0) x /\ int_le x y
+    ==> int_le (int_pow x n) (int_pow y n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2);
+|miz});;
+let INT_POW_LE2_ODD = (Miz3_inline.theorem "@binding:int.ml:550:4:INT_POW_LE2_ODD:0" {miz|!n x y. int_le x y /\ ODD n ==> int_le (int_pow x n) (int_pow y n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2_ODD);
+|miz});;
+let INT_POW_LE2_ODD_EQ = (Miz3_inline.theorem "@binding:int.ml:551:4:INT_POW_LE2_ODD_EQ:0" {miz|!n x y. ODD n ==> int_le (int_pow x n) (int_pow y n) = int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2_ODD_EQ);
+|miz});;
+let INT_POW_LE2_REV = (Miz3_inline.theorem "@binding:int.ml:552:4:INT_POW_LE2_REV:0" {miz|!n x y.
+    ~(n = 0) /\
+    int_le (int_of_num 0) y /\
+    int_le (int_pow x n) (int_pow y n)
+    ==> int_le x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE2_REV);
+|miz});;
+let INT_POW_LE_1 = (Miz3_inline.theorem "@binding:int.ml:553:4:INT_POW_LE_1:0" {miz|!n x. int_le (int_of_num 1) x ==> int_le (int_of_num 1) (int_pow x n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LE_1);
+|miz});;
+let INT_POW_LT = (Miz3_inline.theorem "@binding:int.ml:554:4:INT_POW_LT:0" {miz|!x n. int_lt (int_of_num 0) x ==> int_lt (int_of_num 0) (int_pow x n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT);
+|miz});;
+let INT_POW_LT2 = (Miz3_inline.theorem "@binding:int.ml:555:4:INT_POW_LT2:0" {miz|!n x y.
+    ~(n = 0) /\ int_le (int_of_num 0) x /\ int_lt x y
+    ==> int_lt (int_pow x n) (int_pow y n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2);
+|miz});;
+let INT_POW_LT2_ODD = (Miz3_inline.theorem "@binding:int.ml:556:4:INT_POW_LT2_ODD:0" {miz|!n x y. int_lt x y /\ ODD n ==> int_lt (int_pow x n) (int_pow y n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2_ODD);
+|miz});;
+let INT_POW_LT2_ODD_EQ = (Miz3_inline.theorem "@binding:int.ml:557:4:INT_POW_LT2_ODD_EQ:0" {miz|!n x y. ODD n ==> int_lt (int_pow x n) (int_pow y n) = int_lt x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2_ODD_EQ);
+|miz});;
+let INT_POW_LT2_REV = (Miz3_inline.theorem "@binding:int.ml:558:4:INT_POW_LT2_REV:0" {miz|!n x y.
+    int_le (int_of_num 0) y /\ int_lt (int_pow x n) (int_pow y n)
+    ==> int_lt x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT2_REV);
+|miz});;
+let INT_POW_LT_1 = (Miz3_inline.theorem "@binding:int.ml:559:4:INT_POW_LT_1:0" {miz|!n x.
+    ~(n = 0) /\ int_lt (int_of_num 1) x
+    ==> int_lt (int_of_num 1) (int_pow x n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_LT_1);
+|miz});;
+let INT_POW_MONO = (Miz3_inline.theorem "@binding:int.ml:560:4:INT_POW_MONO:0" {miz|!m n x.
+    int_le (int_of_num 1) x /\ m <= n
+    ==> int_le (int_pow x m) (int_pow x n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_MONO);
+|miz});;
+let INT_POW_MONO_LT = (Miz3_inline.theorem "@binding:int.ml:561:4:INT_POW_MONO_LT:0" {miz|!m n x.
+    int_lt (int_of_num 1) x /\ m < n
+    ==> int_lt (int_pow x m) (int_pow x n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_MONO_LT);
+|miz});;
+let INT_POW_MUL = (Miz3_inline.theorem "@binding:int.ml:562:4:INT_POW_MUL:0" {miz|!x y n. int_pow (int_mul x y) n = int_mul (int_pow x n) (int_pow y n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_MUL);
+|miz});;
+let INT_POW_NEG = (Miz3_inline.theorem "@binding:int.ml:563:4:INT_POW_NEG:0" {miz|!x n.
+    int_pow (int_neg x) n =
+    (if EVEN n then int_pow x n else int_neg (int_pow x n)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_NEG);
+|miz});;
+let INT_POW_NZ = (Miz3_inline.theorem "@binding:int.ml:564:4:INT_POW_NZ:0" {miz|!x n. ~(x = (int_of_num 0)) ==> ~(int_pow x n = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_NZ);
+|miz});;
+let INT_POW_ONE = (Miz3_inline.theorem "@binding:int.ml:565:4:INT_POW_ONE:0" {miz|!n. int_pow (int_of_num 1) n = (int_of_num 1) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_ONE);
+|miz});;
+let INT_POW_POW = (Miz3_inline.theorem "@binding:int.ml:566:4:INT_POW_POW:0" {miz|!x m n. int_pow (int_pow x m) n = int_pow x (m * n) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_POW);
+|miz});;
+let INT_POW_ZERO = (Miz3_inline.theorem "@binding:int.ml:567:4:INT_POW_ZERO:0" {miz|!n.
+    int_pow (int_of_num 0) n =
+    (if n = 0 then (int_of_num 1) else (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_POW_ZERO);
+|miz});;
+let INT_RNEG_UNIQ = (Miz3_inline.theorem "@binding:int.ml:568:4:INT_RNEG_UNIQ:0" {miz|!x y. (int_add x y = (int_of_num 0)) = y = int_neg x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_RNEG_UNIQ);
+|miz});;
+let INT_SGN = (Miz3_inline.theorem "@binding:int.ml:569:4:INT_SGN:0" {miz|!x. (int_sgn x = (if &0 < x then &1 else if x < &0 then -- &1 else &0)) by INT_OF_REAL_THM real_sgn;
+|miz});;
+let INT_SGNS_EQ = (Miz3_inline.theorem "@binding:int.ml:570:4:INT_SGNS_EQ:0" {miz|!x y. (int_sgn x = int_sgn y <=>
+(x = &0 <=> y = &0) /\ (x > &0 <=> y > &0) /\ (x < &0 <=> y < &0)) by INT_OF_REAL_THM REAL_SGNS_EQ;
+|miz});;
+let INT_SGNS_EQ_ALT = (Miz3_inline.theorem "@binding:int.ml:571:4:INT_SGNS_EQ_ALT:0" {miz|!x y. (int_sgn x = int_sgn y <=>
+(x = &0 ==> y = &0) /\ (x > &0 ==> y > &0) /\ (x < &0 ==> y < &0)) by INT_OF_REAL_THM REAL_SGNS_EQ_ALT;
+|miz});;
+let INT_SGN_0 = (Miz3_inline.theorem "@binding:int.ml:572:4:INT_SGN_0:0" {miz|int_sgn (&0) = &0 by INT_OF_REAL_THM REAL_SGN_0;
+|miz});;
+let INT_SGN_ABS = (Miz3_inline.theorem "@binding:int.ml:573:4:INT_SGN_ABS:0" {miz|forall x. int_sgn x * abs x = x by INT_OF_REAL_THM REAL_SGN_ABS;
+|miz});;
+let INT_SGN_ABS_ALT = (Miz3_inline.theorem "@binding:int.ml:574:4:INT_SGN_ABS_ALT:0" {miz|forall x. int_sgn x * x = abs x by INT_OF_REAL_THM REAL_SGN_ABS_ALT;
+|miz});;
+let INT_SGN_CASES = (Miz3_inline.theorem "@binding:int.ml:575:4:INT_SGN_CASES:0" {miz|forall x. int_sgn x = &0 \/ int_sgn x = &1 \/ int_sgn x = -- &1 by INT_OF_REAL_THM REAL_SGN_CASES;
+|miz});;
+let INT_SGN_EQ = (Miz3_inline.theorem "@binding:int.ml:576:4:INT_SGN_EQ:0" {miz|(forall x. int_sgn x = &0 <=> x = &0) /\
+(forall x. int_sgn x = &1 <=> x > &0) /\
+(forall x. int_sgn x = -- &1 <=> x < &0) by INT_OF_REAL_THM REAL_SGN_EQ;
+|miz});;
+let INT_SGN_EQ_INEQ = (Miz3_inline.theorem "@binding:int.ml:577:4:INT_SGN_EQ_INEQ:0" {miz|!x y. (int_sgn x = int_sgn y <=> x = y \/ abs (x - y) < max (abs x) (abs y)) by INT_OF_REAL_THM REAL_SGN_EQ_INEQ;
+|miz});;
+let INT_SGN_INEQS = (Miz3_inline.theorem "@binding:int.ml:578:4:INT_SGN_INEQS:0" {miz|(forall x. &0 <= int_sgn x <=> &0 <= x) /\
+(forall x. &0 < int_sgn x <=> &0 < x) /\
+(forall x. &0 >= int_sgn x <=> &0 >= x) /\
+(forall x. &0 > int_sgn x <=> &0 > x) /\
+(forall x. &0 = int_sgn x <=> &0 = x) /\
+(forall x. int_sgn x <= &0 <=> x <= &0) /\
+(forall x. int_sgn x < &0 <=> x < &0) /\
+(forall x. int_sgn x >= &0 <=> x >= &0) /\
+(forall x. int_sgn x > &0 <=> x > &0) /\
+(forall x. int_sgn x = &0 <=> x = &0) by INT_OF_REAL_THM REAL_SGN_INEQS;
+|miz});;
+let INT_SGN_INT_SGN = (Miz3_inline.theorem "@binding:int.ml:579:4:INT_SGN_INT_SGN:0" {miz|forall x. int_sgn (int_sgn x) = int_sgn x by INT_OF_REAL_THM REAL_SGN_REAL_SGN;
+|miz});;
+let INT_SGN_MUL = (Miz3_inline.theorem "@binding:int.ml:580:4:INT_SGN_MUL:0" {miz|forall x y. int_sgn (x * y) = int_sgn x * int_sgn y by INT_OF_REAL_THM REAL_SGN_MUL;
+|miz});;
+let INT_SGN_NEG = (Miz3_inline.theorem "@binding:int.ml:581:4:INT_SGN_NEG:0" {miz|forall x. int_sgn (--x) = --int_sgn x by INT_OF_REAL_THM REAL_SGN_NEG;
+|miz});;
+let INT_SGN_POW = (Miz3_inline.theorem "@binding:int.ml:582:4:INT_SGN_POW:0" {miz|forall x n. int_sgn (x pow n) = int_sgn x pow n by INT_OF_REAL_THM REAL_SGN_POW;
+|miz});;
+let INT_SGN_POW_2 = (Miz3_inline.theorem "@binding:int.ml:583:4:INT_SGN_POW_2:0" {miz|forall x. int_sgn (x pow 2) = int_sgn (abs x) by INT_OF_REAL_THM REAL_SGN_POW_2;
+|miz});;
+let INT_SOS_EQ_0 = (Miz3_inline.theorem "@binding:int.ml:584:4:INT_SOS_EQ_0:0" {miz|!x y.
+    (int_add (int_pow x 2) (int_pow y 2) = (int_of_num 0)) =
+    (x = (int_of_num 0) /\ y = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SOS_EQ_0);
+|miz});;
+let INT_SUB_0 = (Miz3_inline.theorem "@binding:int.ml:585:4:INT_SUB_0:0" {miz|!x y. (int_sub x y = (int_of_num 0)) = x = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_0);
+|miz});;
+let INT_SUB_ABS = (Miz3_inline.theorem "@binding:int.ml:586:4:INT_SUB_ABS:0" {miz|!x y. int_le (int_sub (int_abs x) (int_abs y)) (int_abs (int_sub x y)) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_ABS);
+|miz});;
+let INT_SUB_ADD = (Miz3_inline.theorem "@binding:int.ml:587:4:INT_SUB_ADD:0" {miz|!x y. int_add (int_sub x y) y = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_ADD);
+|miz});;
+let INT_SUB_ADD2 = (Miz3_inline.theorem "@binding:int.ml:588:4:INT_SUB_ADD2:0" {miz|!x y. int_add y (int_sub x y) = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_ADD2);
+|miz});;
+let INT_SUB_LDISTRIB = (Miz3_inline.theorem "@binding:int.ml:589:4:INT_SUB_LDISTRIB:0" {miz|!x y z. int_mul x (int_sub y z) = int_sub (int_mul x y) (int_mul x z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LDISTRIB);
+|miz});;
+let INT_SUB_LE = (Miz3_inline.theorem "@binding:int.ml:590:4:INT_SUB_LE:0" {miz|!x y. int_le (int_of_num 0) (int_sub x y) = int_le y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LE);
+|miz});;
+let INT_SUB_LNEG = (Miz3_inline.theorem "@binding:int.ml:591:4:INT_SUB_LNEG:0" {miz|!x y. int_sub (int_neg x) y = int_neg (int_add x y) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LNEG);
+|miz});;
+let INT_SUB_LT = (Miz3_inline.theorem "@binding:int.ml:592:4:INT_SUB_LT:0" {miz|!x y. int_lt (int_of_num 0) (int_sub x y) = int_lt y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LT);
+|miz});;
+let INT_SUB_LZERO = (Miz3_inline.theorem "@binding:int.ml:593:4:INT_SUB_LZERO:0" {miz|!x. int_sub (int_of_num 0) x = int_neg x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_LZERO);
+|miz});;
+let INT_SUB_NEG2 = (Miz3_inline.theorem "@binding:int.ml:594:4:INT_SUB_NEG2:0" {miz|!x y. int_sub (int_neg x) (int_neg y) = int_sub y x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_NEG2);
+|miz});;
+let INT_SUB_RDISTRIB = (Miz3_inline.theorem "@binding:int.ml:595:4:INT_SUB_RDISTRIB:0" {miz|!x y z. int_mul (int_sub x y) z = int_sub (int_mul x z) (int_mul y z) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_RDISTRIB);
+|miz});;
+let INT_SUB_REFL = (Miz3_inline.theorem "@binding:int.ml:596:4:INT_SUB_REFL:0" {miz|!x. int_sub x x = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_REFL);
+|miz});;
+let INT_SUB_RNEG = (Miz3_inline.theorem "@binding:int.ml:597:4:INT_SUB_RNEG:0" {miz|!x y. int_sub x (int_neg y) = int_add x y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_RNEG);
+|miz});;
+let INT_SUB_RZERO = (Miz3_inline.theorem "@binding:int.ml:598:4:INT_SUB_RZERO:0" {miz|!x. int_sub x (int_of_num 0) = x [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_RZERO);
+|miz});;
+let INT_SUB_SUB = (Miz3_inline.theorem "@binding:int.ml:599:4:INT_SUB_SUB:0" {miz|!x y. int_sub (int_sub x y) x = int_neg y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_SUB);
+|miz});;
+let INT_SUB_SUB2 = (Miz3_inline.theorem "@binding:int.ml:600:4:INT_SUB_SUB2:0" {miz|!x y. int_sub x (int_sub x y) = y [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_SUB2);
+|miz});;
+let INT_SUB_TRIANGLE = (Miz3_inline.theorem "@binding:int.ml:601:4:INT_SUB_TRIANGLE:0" {miz|!a b c. int_add (int_sub a b) (int_sub b c) = int_sub a c [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_TRIANGLE);
 |miz});;
 
 let INT_WLOG_LE = Miz3_inline.prove
@@ -3201,27 +2312,17 @@ let ASM_INT_ARITH_TAC =
 (* Some pseudo-definitions.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let INT_SUB = (Miz3_inline.theorem "@binding:int.ml:715:4:INT_SUB:0" {miz|!(x:int) (y:int).
-    (int_sub:int->int->int) (x:int) (y:int) =
-    (int_add:int->int->int) (x:int) ((int_neg:int->int) (y:int)) [1] by ACCEPT_TAC (INT_ARITH
+let INT_SUB = (Miz3_inline.theorem "@binding:int.ml:715:4:INT_SUB:0" {miz|!x y. int_sub x y = int_add x (int_neg y) [1] by ACCEPT_TAC (INT_ARITH
   (parse_term
      "!(x:int) (y:int).\n    (int_sub:int->int->int) (x:int) (y:int) =\n    (int_add:int->int->int) (x:int) ((int_neg:int->int) (y:int))"));
 |miz});;
 
-let INT_MAX = (Miz3_inline.theorem "@binding:int.ml:717:4:INT_MAX:0" {miz|!(x:int) (y:int).
-    (int_max:int->int->int) (x:int) (y:int) =
-    (if (int_le:int->int->bool) (x:int) (y:int)
-     then (y:int)
-     else (x:int)) [1] by ACCEPT_TAC (INT_ARITH
+let INT_MAX = (Miz3_inline.theorem "@binding:int.ml:717:4:INT_MAX:0" {miz|!x y. int_max x y = (if int_le x y then y else x) [1] by ACCEPT_TAC (INT_ARITH
   (parse_term
      "!(x:int) (y:int).\n    (int_max:int->int->int) (x:int) (y:int) =\n    (if (int_le:int->int->bool) (x:int) (y:int) then (y:int) else (x:int))"));
 |miz});;
 
-let INT_MIN = (Miz3_inline.theorem "@binding:int.ml:719:4:INT_MIN:0" {miz|!(x:int) (y:int).
-    (int_min:int->int->int) (x:int) (y:int) =
-    (if (int_le:int->int->bool) (x:int) (y:int)
-     then (x:int)
-     else (y:int)) [1] by ACCEPT_TAC (INT_ARITH
+let INT_MIN = (Miz3_inline.theorem "@binding:int.ml:719:4:INT_MIN:0" {miz|!x y. int_min x y = (if int_le x y then x else y) [1] by ACCEPT_TAC (INT_ARITH
   (parse_term
      "!(x:int) (y:int).\n    (int_min:int->int->int) (x:int) (y:int) =\n    (if (int_le:int->int->bool) (x:int) (y:int) then (x:int) else (y:int))"));
 |miz});;
@@ -3252,10 +2353,7 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let INT_LE_DISCRETE = (Miz3_inline.theorem "@binding:int.ml:732:4:INT_LE_DISCRETE:0" {miz|!(x:int) (y:int).
-    (int_le:int->int->bool) (x:int) (y:int) =
-    (int_lt:int->int->bool) (x:int)
-    ((int_add:int->int->int) (y:int) ((int_of_num:num->int)1)) [1] by ACCEPT_TAC (INT_ARITH (parse_term "!x y:int. x <= y <=> x < y + &1"));
+let INT_LE_DISCRETE = (Miz3_inline.theorem "@binding:int.ml:732:4:INT_LE_DISCRETE:0" {miz|!x y. int_le x y = int_lt x (int_add y (int_of_num 1)) [1] by ACCEPT_TAC (INT_ARITH (parse_term "!x y:int. x <= y <=> x < y + &1"));
 |miz});;
 
 let INT_LE_TRANS_LE = Miz3_inline.prove
@@ -3555,95 +2653,44 @@ let INT_DIVISION = Miz3_inline.prove
 
 let INT_DIVISION_SIMP = Miz3_inline.prove
  (`!m n. m div n * n + m rem n = m`,
-  ("@binding:int.ml:827:4:INT_DIVISION_SIMP:0", {miz|!(m:int) (n:int).
-    (int_add:int->int->int)
-    ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-    ((m:int) rem (n:int)) =
-    (m:int) [1]
+  ("@binding:int.ml:827:4:INT_DIVISION_SIMP:0", {miz|!m n. int_add (int_mul (m div n) n) (m rem n) = m [1]
 proof
-  !(n:int) (m:int).
-      (if (n:int) = (int_of_num:num->int)0
-       then (m:int) div (n:int) = (int_of_num:num->int)0 /\
-            (m:int) rem (n:int) = (m:int)
-       else (int_le:int->int->bool) ((int_of_num:num->int)0)
-            ((m:int) rem (n:int)) /\
-            (int_lt:int->int->bool) ((m:int) rem (n:int))
-            ((int_abs:int->int) (n:int)) /\
-            (m:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-            ((m:int) rem (n:int)))
-      ==> (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-          ((m:int) rem (n:int)) =
-          (m:int) [2]
+  !n m.
+      (if n = (int_of_num 0)
+       then m div n = (int_of_num 0) /\ m rem n = m
+       else int_le (int_of_num 0) (m rem n) /\
+            int_lt (m rem n) (int_abs n) /\
+            m = int_add (int_mul (m div n) n) (m rem n))
+      ==> int_add (int_mul (m div n) n) (m rem n) = m [2]
   proof
     let n m be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (m:int) div (n:int) = (int_of_num:num->int)0 /\
-        (m:int) rem (n:int) = (m:int)
-    ==> (int_add:int->int->int)
-        ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-        ((m:int) rem (n:int)) =
-        (m:int) [3]
+    n = (int_of_num 0)
+    ==> m div n = (int_of_num 0) /\ m rem n = m
+    ==> int_add (int_mul (m div n) n) (m rem n) = m [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
-      (m:int) div (int_of_num:num->int)0 = (int_of_num:num->int)0 /\
-      (m:int) rem (int_of_num:num->int)0 = (m:int)
-      ==> (int_add:int->int->int)
-          ((int_mul:int->int->int) ((int_of_num:num->int)0)
-          ((int_of_num:num->int)0))
-          (m:int) =
-          (m:int) [5] by MIZ3_HOL_CONTEXT [""] (CONV_TAC INT_ARITH),4;
+      assume n = (int_of_num 0) [4];
+      m div (int_of_num 0) = (int_of_num 0) /\ m rem (int_of_num 0) = m
+      ==> int_add (int_mul (int_of_num 0) (int_of_num 0)) m = m [5]
+        by MIZ3_HOL_CONTEXT [""] (CONV_TAC INT_ARITH),4;
     qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC []),4,5;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((m:int) rem (n:int)) /\
-        (int_lt:int->int->bool) ((m:int) rem (n:int))
-        ((int_abs:int->int) (n:int)) /\
-        (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-        ((m:int) rem (n:int))
-    ==> (int_add:int->int->int)
-        ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-        ((m:int) rem (n:int)) =
-        (m:int) [6]
+    ~(n = (int_of_num 0))
+    ==> int_le (int_of_num 0) (m rem n) /\
+    int_lt (m rem n) (int_abs n) /\
+    m = int_add (int_mul (m div n) n) (m rem n)
+    ==> int_add (int_mul (m div n) n) (m rem n) = m [6]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [7];
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((m:int) rem (n:int)) /\
-      (int_lt:int->int->bool) ((m:int) rem (n:int))
-      ((int_abs:int->int) (n:int)) /\
-      (m:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-      ((m:int) rem (n:int))
-      ==> (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-          ((m:int) rem (n:int)) =
-          (m:int) [8] by MIZ3_HOL_CONTEXT [""] (CONV_TAC INT_ARITH),7;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC []),7,8;
+      assume ~(n = (int_of_num 0)) [7];
+    qed by MIZ3_HOL_CONTEXT [""] (CONV_TAC INT_ARITH),7;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,6;
-  (!(m:int) (n:int).
-       if (n:int) = (int_of_num:num->int)0
-       then (m:int) div (n:int) = (int_of_num:num->int)0 /\
-            (m:int) rem (n:int) = (m:int)
-       else (int_le:int->int->bool) ((int_of_num:num->int)0)
-            ((m:int) rem (n:int)) /\
-            (int_lt:int->int->bool) ((m:int) rem (n:int))
-            ((int_abs:int->int) (n:int)) /\
-            (m:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-            ((m:int) rem (n:int)))
-  ==> (!(m:int) (n:int).
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-           ((m:int) rem (n:int)) =
-           (m:int)) [9]
+  (!m n.
+       if n = (int_of_num 0)
+       then m div n = (int_of_num 0) /\ m rem n = m
+       else int_le (int_of_num 0) (m rem n) /\
+            int_lt (m rem n) (int_abs n) /\
+            m = int_add (int_mul (m div n) n) (m rem n))
+  ==> (!m n. int_add (int_mul (m div n) n) (m rem n) = m) [8]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC)),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC INT_DIVISION_0),9;
+qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC INT_DIVISION_0),8;
 |miz}));;
 
 let INT_REM_POS = Miz3_inline.prove
@@ -3837,13 +2884,7 @@ let INT_ADD_CONV =
    (`(--(&m) + &m = &0) /\
      (&m + --(&m) = &0)`,
     ("@binding:int.ml:973:13:__miz3_local_43554:0", {miz|parameter m be num;
-(int_add:int->int->int)
-((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-((int_of_num:num->int)(m:num)) =
-(int_of_num:num->int)0 /\
-(int_add:int->int->int) ((int_of_num:num->int)(m:num))
-((int_neg:int->int) ((int_of_num:num->int)(m:num))) =
-(int_of_num:num->int)0 [1] by REWRITE_TAC [INT_ADD_LINV; INT_ADD_RINV];
+-- &m + &m = (&0 :int) /\ &m + -- &m = (&0 :int) by REWRITE_TAC [INT_ADD_LINV; INT_ADD_RINV];
 |miz})) in
   let [pth1; pth2; pth3; pth4; pth5; pth6] = (CONJUNCTS o prove)
    (`(--(&m) + --(&n) = --(&(m + n))) /\
@@ -3922,8 +2963,7 @@ let INT_POW_CONV =
   let tth = Miz3_inline.prove
    (`((if T then x:int else y) = x) /\ ((if F then x:int else y) = y)`,
     ("@binding:int.ml:1051:12:__miz3_local_46931:0", {miz|parameter x y be int;
-(if (T:bool) then (x:int) else (y:int)) = (x:int) /\
-(if (F:bool) then (x:int) else (y:int)) = (y:int) [1] by REWRITE_TAC [];
+(if true then x else y) = x /\ (if false then x else y) = y by REWRITE_TAC [];
 |miz})) in
   let neg_tm = `(--)` in
   (GEN_REWRITE_CONV I [pth1] THENC RAND_CONV NUM_EXP_CONV) ORELSEC
@@ -4329,184 +3369,97 @@ let INTEGER_RULE tm = prove(tm,INTEGER_TAC);;
 let INT_DIVMOD_UNIQ = Miz3_inline.prove
  (`!m n q r. m = q * n + r /\ &0 <= r /\ r < abs n
              ==> m div n = q /\ m rem n = r`,
-  ("@binding:int.ml:1331:4:INT_DIVMOD_UNIQ:0", {miz|!(m:int) (n:int) (q:int) (r:int).
-    (m:int) =
-    (int_add:int->int->int) ((int_mul:int->int->int) (q:int) (n:int))
-    (r:int) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (r:int) /\
-    (int_lt:int->int->bool) (r:int) ((int_abs:int->int) (n:int))
-    ==> (m:int) div (n:int) = (q:int) /\ (m:int) rem (n:int) = (r:int) [1]
+  ("@binding:int.ml:1331:4:INT_DIVMOD_UNIQ:0", {miz|!m n q r.
+    m = int_add (int_mul q n) r /\
+    int_le (int_of_num 0) r /\
+    int_lt r (int_abs n)
+    ==> m div n = q /\ m rem n = r [1]
 proof
-  !(q:int) (m:int) (n:int) (r:int).
-      (m:int) =
-      (int_add:int->int->int) ((int_mul:int->int->int) (q:int) (n:int))
-      (r:int) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0) (r:int) /\
-      (int_lt:int->int->bool) (r:int) ((int_abs:int->int) (n:int))
-      ==> (m:int) div (n:int) = (q:int) /\
-          (m:int) rem (n:int) = (r:int) [2]
+  !q m n r.
+      m = int_add (int_mul q n) r /\
+      int_le (int_of_num 0) r /\
+      int_lt r (int_abs n)
+      ==> m div n = q /\ m rem n = r [2]
   proof
     let q m n r be int;
-    (int_lt:int->int->bool) (r:int) ((int_abs:int->int) (n:int))
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (r:int)
-    ==> (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) (q:int) (n:int))
-        (r:int)
-    ==> (m:int) div (n:int) = (q:int) /\ (m:int) rem (n:int) = (r:int) [3]
+    int_lt r (int_abs n)
+    ==> int_le (int_of_num 0) r
+    ==> m = int_add (int_mul q n) r
+    ==> m div n = q /\ m rem n = r [3]
     proof
-      assume (int_lt:int->int->bool) (r:int)
-             ((int_abs:int->int) (n:int)) [4];
-      assume (int_le:int->int->bool) ((int_of_num:num->int)0) (r:int) [5];
-      assume (m:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (q:int) (n:int))
-             (r:int) [6];
-      ~((n:int) = (int_of_num:num->int)0) [7]
+      assume int_lt r (int_abs n) [4];
+      assume int_le (int_of_num 0) r [5];
+      assume m = int_add (int_mul q n) r [6];
+      ~(n = (int_of_num 0)) [7]
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_INT_ARITH_TAC),6,5,4;
-      (int_lt:int->int->bool) ((m:int) rem (n:int))
-      ((int_abs:int->int) (n:int))
-      ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((m:int) rem (n:int))
-      ==> (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-          ((m:int) rem (n:int))
-      ==> (m:int) div (n:int) = (q:int) /\
-          (m:int) rem (n:int) = (r:int) [8]
+      int_lt (m rem n) (int_abs n)
+      ==> int_le (int_of_num 0) (m rem n)
+      ==> m = int_add (int_mul (m div n) n) (m rem n)
+      ==> m div n = q /\ m rem n = r [8]
       proof
-        assume (int_lt:int->int->bool) ((m:int) rem (n:int))
-               ((int_abs:int->int) (n:int)) [9];
-        assume (int_le:int->int->bool) ((int_of_num:num->int)0)
-               ((m:int) rem (n:int)) [10];
-        assume (m:int) =
-               (int_add:int->int->int)
-               ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-               ((m:int) rem (n:int)) [11];
-        (m:int) div (n:int) = (q:int)
-        ==> (m:int) div (n:int) = (q:int) /\
-            (m:int) rem (n:int) = (r:int) [12]
+        assume int_lt (m rem n) (int_abs n) [9];
+        assume int_le (int_of_num 0) (m rem n) [10];
+        assume m = int_add (int_mul (m div n) n) (m rem n) [11];
+        m div n = q ==> m div n = q /\ m rem n = r [12]
         proof
-          assume (m:int) div (n:int) = (q:int) [13];
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (q:int) (n:int))
-          (r:int)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (r:int)
-          ==> (int_lt:int->int->bool) (r:int)
-              ((int_abs:int->int) (n:int))
-          ==> (m:int) =
-              (int_add:int->int->int)
-              ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-              ((m:int) rem (n:int))
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-              ((m:int) rem (n:int))
-          ==> (int_lt:int->int->bool) ((m:int) rem (n:int))
-              ((int_abs:int->int) (n:int))
-          ==> (m:int) div (n:int) = (q:int)
-          ==> (m:int) div (n:int) = (q:int) /\
-              (m:int) rem (n:int) = (r:int) [14] from CONV_TAC INT_RING;
+          assume m div n = q [13];
+          m = int_add (int_mul q n) r
+          ==> int_le (int_of_num 0) r
+          ==> int_lt r (int_abs n)
+          ==> m = int_add (int_mul (m div n) n) (m rem n)
+          ==> int_le (int_of_num 0) (m rem n)
+          ==> int_lt (m rem n) (int_abs n)
+          ==> m div n = q
+          ==> m div n = q /\ m rem n = r [14] from CONV_TAC INT_RING;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),6,5,4,11,10,9,13,14;
-        ~((m:int) div (n:int) = (q:int))
-        ==> (m:int) div (n:int) = (q:int) /\
-            (m:int) rem (n:int) = (r:int) [15]
+        ~(m div n = q) ==> m div n = q /\ m rem n = r [15]
         proof
-          assume ~((m:int) div (n:int) = (q:int)) [16];
-          (int_lt:int->int->bool)
-          ((int_abs:int->int)
-          ((int_sub:int->int->int) ((m:int) rem (n:int)) (r:int)))
-          ((int_abs:int->int) (n:int)) [17]
+          assume ~(m div n = q) [16];
+          int_lt (int_abs (int_sub (m rem n) r)) (int_abs n) [17]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_INT_ARITH_TAC),6,5,4,11,10,9,16;
-          (int_le:int->int->bool) ((int_of_num:num->int)1)
-          ((int_abs:int->int)
-          ((int_sub:int->int->int) (q:int) ((m:int) div (n:int)))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((int_abs:int->int) (n:int)) [18]
+          int_le (int_of_num 1) (int_abs (int_sub q (m div n))) /\
+          int_le (int_of_num 0) (int_abs n) [18]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_INT_ARITH_TAC),6,5,4,11,10,9,16;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) ((int_of_num:num->int)1)
-          ((int_abs:int->int) (n:int)))
-          ((int_mul:int->int->int)
-           ((int_abs:int->int)
-           ((int_sub:int->int->int) (q:int) ((m:int) div (n:int))))
-          ((int_abs:int->int) (n:int))) [19]
+          int_le (int_mul (int_of_num 1) (int_abs n))
+          (int_mul (int_abs (int_sub q (m div n))) (int_abs n)) [19]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INT_LE_RMUL),6,5,4,11,10,9,16,18;
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (q:int) (n:int))
-          (r:int)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (r:int)
-          ==> (int_lt:int->int->bool) (r:int)
-              ((int_abs:int->int) (n:int))
-          ==> (m:int) =
-              (int_add:int->int->int)
-              ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-              ((m:int) rem (n:int))
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-              ((m:int) rem (n:int))
-          ==> (int_lt:int->int->bool) ((m:int) rem (n:int))
-              ((int_abs:int->int) (n:int))
-          ==> ~((m:int) div (n:int) = (q:int))
-          ==> (int_sub:int->int->int) ((m:int) rem (n:int)) (r:int) =
-              (int_mul:int->int->int)
-              ((int_sub:int->int->int) (q:int) ((m:int) div (n:int)))
-              (n:int) [20] from CONV_TAC INT_RING;
-          (int_sub:int->int->int) ((m:int) rem (n:int)) (r:int) =
-          (int_mul:int->int->int)
-          ((int_sub:int->int->int) (q:int) ((m:int) div (n:int)))
-          (n:int) [21]
+          m = int_add (int_mul q n) r
+          ==> int_le (int_of_num 0) r
+          ==> int_lt r (int_abs n)
+          ==> m = int_add (int_mul (m div n) n) (m rem n)
+          ==> int_le (int_of_num 0) (m rem n)
+          ==> int_lt (m rem n) (int_abs n)
+          ==> ~(m div n = q)
+          ==> int_sub (m rem n) r = int_mul (int_sub q (m div n)) n [20]
+            from CONV_TAC INT_RING;
+          int_sub (m rem n) r = int_mul (int_sub q (m div n)) n [21]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),6,5,4,11,10,9,16,20;
-          (int_abs:int->int)
-          ((int_sub:int->int->int) ((m:int) rem (n:int)) (r:int)) =
-          (int_abs:int->int)
-          ((int_mul:int->int->int)
-           ((int_sub:int->int->int) (q:int) ((m:int) div (n:int)))
-          (n:int)) [22]
+          int_abs (int_sub (m rem n) r) =
+          int_abs (int_mul (int_sub q (m div n)) n) [22]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),6,5,4,11,10,9,16,21;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) ((int_of_num:num->int)1)
-          ((int_abs:int->int) (n:int)))
-          ((int_mul:int->int->int)
-           ((int_abs:int->int)
-           ((int_sub:int->int->int) (q:int) ((m:int) div (n:int))))
-          ((int_abs:int->int) (n:int))) /\
-          (int_abs:int->int)
-          ((int_sub:int->int->int) ((m:int) rem (n:int)) (r:int)) =
-          (int_abs:int->int)
-          ((int_mul:int->int->int)
-           ((int_sub:int->int->int) (q:int) ((m:int) div (n:int)))
-          (n:int)) [23]
+          int_le (int_mul (int_of_num 1) (int_abs n))
+          (int_mul (int_abs (int_sub q (m div n))) (int_abs n)) /\
+          int_abs (int_sub (m rem n) r) =
+          int_abs (int_mul (int_sub q (m div n)) n) [23]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,11,10,9,16,19,22;
-          ~(int_lt:int->int->bool)
-           ((int_abs:int->int)
-           ((int_sub:int->int->int) ((m:int) rem (n:int)) (r:int)))
-           ((int_abs:int->int) (n:int)) [24]
+          ~int_lt (int_abs (int_sub (m rem n) r)) (int_abs n) [24]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (INT_ARITH
      (parse_term
         "&1 * abs n <= abs(q - m div n) * abs n /\\\n    abs(m rem n - r) = abs((q - m div n) * n)\n    ==> ~(abs(m rem n - r) < abs n)"))),6,5,4,11,10,9,16,23;
-          (int_lt:int->int->bool)
-          ((int_abs:int->int)
-          ((int_sub:int->int->int) ((m:int) rem (n:int)) (r:int)))
-          ((int_abs:int->int) (n:int))
-          ==> (m:int) div (n:int) = (q:int) /\
-              (m:int) rem (n:int) = (r:int) [25]
+          int_lt (int_abs (int_sub (m rem n) r)) (int_abs n)
+          ==> m div n = q /\ m rem n = r [25]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "~p ==> p ==> q"))),6,5,4,11,10,9,16,24;
-          (m:int) div (n:int) = (q:int) /\
-          (m:int) rem (n:int) = (r:int) [26]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(m rem n - r) < abs n") MP_TAC),6,5,4,11,10,9,16,17,25;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,11,10,9,16,26;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(m rem n - r) < abs n") MP_TAC),6,5,4,11,10,9,16,17,25;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "m div n = q")),6,5,4,11,10,9,12,15;
-      ~((n:int) = (int_of_num:num->int)0)
-      ==> (m:int) div (n:int) = (q:int) /\
-          (m:int) rem (n:int) = (r:int) [27] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN
+      ~(n = (int_of_num 0)) ==> m div n = q /\ m rem n = r [26] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN
   ((o) ((o) STRIP_ASSUME_TAC (SPEC (parse_term "m:int")))
      (MATCH_MP INT_DIVISION))),6,5,4,8;
     qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~((n:int) = (int_of_num:num->int)0)") MP_TAC),6,5,4,7,27;
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~((n:int) = (int_of_num:num->int)0)") MP_TAC),6,5,4,7,26;
   qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
@@ -4523,345 +3476,228 @@ let INT_REM_UNIQ = Miz3_inline.prove
     ("@binding:int.ml:1354:4:INT_REM_UNIQ:0", {miz|forall m n q r. m = q * n + r /\ &0 <= r /\ r < abs n ==> m rem n = r by MESON_TAC [INT_DIVMOD_UNIQ];
 |miz}));;
 
-let INT_DIV_LT,INT_REM_LT = ((Miz3_inline.theorem "@binding:int.ml:1359:4:INT_DIV_LT:0" {miz|!(m:int) (n:int).
-    (~((n:int) = (int_of_num:num->int)0)
-     ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-    (int_lt:int->int->bool) (m:int) (n:int)
-    ==> (m:int) div (n:int) = (int_of_num:num->int)0 [1]
+let INT_DIV_LT,INT_REM_LT = ((Miz3_inline.theorem "@binding:int.ml:1359:4:INT_DIV_LT:0" {miz|!m n.
+    (~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m div n = (int_of_num 0) [1]
 proof
-  !(n:int) (m:int).
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [2]
+  !n m.
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m rem n = m) [2]
   proof
     let n m be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-        ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) rem (n:int) = (m:int)) [3]
+    n = (int_of_num 0)
+    ==> ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m div n = (int_of_num 0)) /\
+    ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m rem n = m) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-        ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) rem (n:int) = (m:int)) [5]
+    ~(n = (int_of_num 0))
+    ==> ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m div n = (int_of_num 0)) /\
+    ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m rem n = m) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (int_lt:int->int->bool) (m:int) (n:int)
-      ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)
-      ==> (m:int) div (n:int) = (int_of_num:num->int)0 /\
-          (m:int) rem (n:int) = (m:int) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      int_lt m n
+      ==> int_le (int_of_num 0) m
+      ==> m div n = (int_of_num 0) /\ m rem n = m [7]
       proof
-        assume (int_lt:int->int->bool) (m:int) (n:int) [8];
-        assume (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) [9];
-        (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((int_of_num:num->int)0) (n:int))
-        (m:int) /\
-        (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-        (int_lt:int->int->bool) (m:int) ((int_abs:int->int) (n:int)) [10]
+        assume int_lt m n [8];
+        assume int_le (int_of_num 0) m [9];
+        m = int_add (int_mul (int_of_num 0) n) m /\
+        int_le (int_of_num 0) m /\
+        int_lt m (int_abs n) [10]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_INT_ARITH_TAC),6,9,8;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,9,8,10;
-      (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-      (int_lt:int->int->bool) (m:int) (n:int)
-      ==> (m:int) div (n:int) = (int_of_num:num->int)0 /\
-          (m:int) rem (n:int) = (m:int) [11]
+      int_le (int_of_num 0) m /\ int_lt m n
+      ==> m div n = (int_of_num 0) /\ m rem n = m [11]
         by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),6,7;
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [12]
+      (int_le (int_of_num 0) m /\ int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+      (int_le (int_of_num 0) m /\ int_lt m n ==> m rem n = m) [12]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [TAUT (parse_term "(p ==> q) /\\ (p ==> r) <=> p ==> q /\\ r")]),6,11;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),6,12;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  !(m:int) (n:int).
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [13]
+  !m n.
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m rem n = m) [13]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (!(m:int) (n:int).
-       (~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-  (!(m:int) (n:int).
-       (~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [14]
+  (!m n.
+       (~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+  (!m n.
+       (~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m rem n = m) [14]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),13;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!m n. (~(n = &0) ==> &0 <= m) /\\ m < n ==> m div n = &0) /\\\n   (!m n. (~(n = &0) ==> &0 <= m) /\\ m < n ==> m rem n = m)") (ACCEPT_TAC o CONJUNCT1)),14;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1359:15:INT_REM_LT:0" {miz|!(m:int) (n:int).
-    (~((n:int) = (int_of_num:num->int)0)
-     ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-    (int_lt:int->int->bool) (m:int) (n:int)
-    ==> (m:int) rem (n:int) = (m:int) [1]
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1359:15:INT_REM_LT:0" {miz|!m n.
+    (~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m rem n = m [1]
 proof
-  !(n:int) (m:int).
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [2]
+  !n m.
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m rem n = m) [2]
   proof
     let n m be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-        ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) rem (n:int) = (m:int)) [3]
+    n = (int_of_num 0)
+    ==> ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m div n = (int_of_num 0)) /\
+    ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m rem n = m) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-        ((~((n:int) = (int_of_num:num->int)0)
-          ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-         (int_lt:int->int->bool) (m:int) (n:int)
-         ==> (m:int) rem (n:int) = (m:int)) [5]
+    ~(n = (int_of_num 0))
+    ==> ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m div n = (int_of_num 0)) /\
+    ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\ int_lt m n
+    ==> m rem n = m) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (int_lt:int->int->bool) (m:int) (n:int)
-      ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)
-      ==> (m:int) div (n:int) = (int_of_num:num->int)0 /\
-          (m:int) rem (n:int) = (m:int) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      int_lt m n
+      ==> int_le (int_of_num 0) m
+      ==> m div n = (int_of_num 0) /\ m rem n = m [7]
       proof
-        assume (int_lt:int->int->bool) (m:int) (n:int) [8];
-        assume (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) [9];
-        (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((int_of_num:num->int)0) (n:int))
-        (m:int) /\
-        (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-        (int_lt:int->int->bool) (m:int) ((int_abs:int->int) (n:int)) [10]
+        assume int_lt m n [8];
+        assume int_le (int_of_num 0) m [9];
+        m = int_add (int_mul (int_of_num 0) n) m /\
+        int_le (int_of_num 0) m /\
+        int_lt m (int_abs n) [10]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_INT_ARITH_TAC),6,9,8;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,9,8,10;
-      (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-      (int_lt:int->int->bool) (m:int) (n:int)
-      ==> (m:int) div (n:int) = (int_of_num:num->int)0 /\
-          (m:int) rem (n:int) = (m:int) [11]
+      int_le (int_of_num 0) m /\ int_lt m n
+      ==> m div n = (int_of_num 0) /\ m rem n = m [11]
         by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),6,7;
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (m:int) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [12]
+      (int_le (int_of_num 0) m /\ int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+      (int_le (int_of_num 0) m /\ int_lt m n ==> m rem n = m) [12]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [TAUT (parse_term "(p ==> q) /\\ (p ==> r) <=> p ==> q /\\ r")]),6,11;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),6,12;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  !(m:int) (n:int).
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-      ((~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [13]
+  !m n.
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+      ((~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m rem n = m) [13]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (!(m:int) (n:int).
-       (~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) div (n:int) = (int_of_num:num->int)0) /\
-  (!(m:int) (n:int).
-       (~((n:int) = (int_of_num:num->int)0)
-        ==> (int_le:int->int->bool) ((int_of_num:num->int)0) (m:int)) /\
-       (int_lt:int->int->bool) (m:int) (n:int)
-       ==> (m:int) rem (n:int) = (m:int)) [14]
+  (!m n.
+       (~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m div n = (int_of_num 0)) /\
+  (!m n.
+       (~(n = (int_of_num 0)) ==> int_le (int_of_num 0) m) /\
+       int_lt m n
+       ==> m rem n = m) [14]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),13;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "(!m n. (~(n = &0) ==> &0 <= m) /\\ m < n ==> m div n = &0) /\\\n   (!m n. (~(n = &0) ==> &0 <= m) /\\ m < n ==> m rem n = m)") (ACCEPT_TAC o CONJUNCT2)),14;
 |miz}));;
 
-let INT_DIV_RNEG,INT_REM_RNEG = ((Miz3_inline.theorem "@binding:int.ml:1367:4:INT_DIV_RNEG:0" {miz|!(m:int) (n:int).
-    (m:int) div (int_neg:int->int) (n:int) =
-    (int_neg:int->int) ((m:int) div (n:int)) [1]
+let INT_DIV_RNEG,INT_REM_RNEG = ((Miz3_inline.theorem "@binding:int.ml:1367:4:INT_DIV_RNEG:0" {miz|!m n. m div int_neg n = int_neg (m div n) [1]
 proof
-  !(m:int) (n:int).
-      (m:int) div (int_neg:int->int) (n:int) =
-      (int_neg:int->int) ((m:int) div (n:int)) /\
-      (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [2]
+  !m n.
+      m div int_neg n = int_neg (m div n) /\ m rem int_neg n = m rem n [2]
   proof
     let m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (m:int) div (int_neg:int->int) (n:int) =
-        (int_neg:int->int) ((m:int) div (n:int)) /\
-        (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [3]
+    n = (int_of_num 0)
+    ==> m div int_neg n = int_neg (m div n) /\ m rem int_neg n = m rem n [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; INT_NEG_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (m:int) div (int_neg:int->int) (n:int) =
-        (int_neg:int->int) ((m:int) div (n:int)) /\
-        (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [5]
+    ~(n = (int_of_num 0))
+    ==> m div int_neg n = int_neg (m div n) /\ m rem int_neg n = m rem n [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (~((n:int) = (int_of_num:num->int)0)
-       ==> (m:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-           ((m:int) rem (n:int)) /\
-           (int_le:int->int->bool) ((int_of_num:num->int)0)
-           ((m:int) rem (n:int)) /\
-           (int_lt:int->int->bool) ((m:int) rem (n:int))
-           ((int_abs:int->int) (n:int)))
-      ==> (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_neg:int->int) ((m:int) div (n:int)))
-          ((int_neg:int->int) (n:int)))
-          ((m:int) rem (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((m:int) rem (n:int)) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int))
-          ((int_abs:int->int) ((int_neg:int->int) (n:int))) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      (~(n = (int_of_num 0))
+       ==> m = int_add (int_mul (m div n) n) (m rem n) /\
+           int_le (int_of_num 0) (m rem n) /\
+           int_lt (m rem n) (int_abs n))
+      ==> m =
+          int_add (int_mul (int_neg (m div n)) (int_neg n)) (m rem n) /\
+          int_le (int_of_num 0) (m rem n) /\
+          int_lt (m rem n) (int_abs (int_neg n)) [7]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),6;
-      (m:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int)
-       ((int_neg:int->int) ((m:int) div (n:int)))
-      ((int_neg:int->int) (n:int)))
-      ((m:int) rem (n:int)) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((m:int) rem (n:int)) /\
-      (int_lt:int->int->bool) ((m:int) rem (n:int))
-      ((int_abs:int->int) ((int_neg:int->int) (n:int))) [8]
+      m = int_add (int_mul (int_neg (m div n)) (int_neg n)) (m rem n) /\
+      int_le (int_of_num 0) (m rem n) /\
+      int_lt (m rem n) (int_abs (int_neg n)) [8]
         by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPECL [parse_term "m:int"; parse_term "n:int"] INT_DIVISION)),6,7;
-      (m:int) div (int_neg:int->int) (n:int) =
-      (int_neg:int->int) ((m:int) div (n:int)) /\
-      (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [9]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,8;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; INT_NEG_0]),6,9;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,8;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  (!(m:int) (n:int).
-       (m:int) div (int_neg:int->int) (n:int) =
-       (int_neg:int->int) ((m:int) div (n:int))) /\
-  (!(m:int) (n:int).
-       (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int)) [10]
+  (!m n. m div int_neg n = int_neg (m div n)) /\
+  (!m n. m rem int_neg n = m rem n) [9]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n. m div (--n) = --(m div n)) /\\\n   (!m n. m rem (--n) = m rem n)") (ACCEPT_TAC o CONJUNCT1)),10;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1367:17:INT_REM_RNEG:0" {miz|!(m:int) (n:int).
-    (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [1]
+  "(!m n. m div (--n) = --(m div n)) /\\\n   (!m n. m rem (--n) = m rem n)") (ACCEPT_TAC o CONJUNCT1)),9;
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1367:17:INT_REM_RNEG:0" {miz|!m n. m rem int_neg n = m rem n [1]
 proof
-  !(m:int) (n:int).
-      (m:int) div (int_neg:int->int) (n:int) =
-      (int_neg:int->int) ((m:int) div (n:int)) /\
-      (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [2]
+  !m n.
+      m div int_neg n = int_neg (m div n) /\ m rem int_neg n = m rem n [2]
   proof
     let m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (m:int) div (int_neg:int->int) (n:int) =
-        (int_neg:int->int) ((m:int) div (n:int)) /\
-        (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [3]
+    n = (int_of_num 0)
+    ==> m div int_neg n = int_neg (m div n) /\ m rem int_neg n = m rem n [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; INT_NEG_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (m:int) div (int_neg:int->int) (n:int) =
-        (int_neg:int->int) ((m:int) div (n:int)) /\
-        (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [5]
+    ~(n = (int_of_num 0))
+    ==> m div int_neg n = int_neg (m div n) /\ m rem int_neg n = m rem n [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (~((n:int) = (int_of_num:num->int)0)
-       ==> (m:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-           ((m:int) rem (n:int)) /\
-           (int_le:int->int->bool) ((int_of_num:num->int)0)
-           ((m:int) rem (n:int)) /\
-           (int_lt:int->int->bool) ((m:int) rem (n:int))
-           ((int_abs:int->int) (n:int)))
-      ==> (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_neg:int->int) ((m:int) div (n:int)))
-          ((int_neg:int->int) (n:int)))
-          ((m:int) rem (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((m:int) rem (n:int)) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int))
-          ((int_abs:int->int) ((int_neg:int->int) (n:int))) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      (~(n = (int_of_num 0))
+       ==> m = int_add (int_mul (m div n) n) (m rem n) /\
+           int_le (int_of_num 0) (m rem n) /\
+           int_lt (m rem n) (int_abs n))
+      ==> m =
+          int_add (int_mul (int_neg (m div n)) (int_neg n)) (m rem n) /\
+          int_le (int_of_num 0) (m rem n) /\
+          int_lt (m rem n) (int_abs (int_neg n)) [7]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),6;
-      (m:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int)
-       ((int_neg:int->int) ((m:int) div (n:int)))
-      ((int_neg:int->int) (n:int)))
-      ((m:int) rem (n:int)) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((m:int) rem (n:int)) /\
-      (int_lt:int->int->bool) ((m:int) rem (n:int))
-      ((int_abs:int->int) ((int_neg:int->int) (n:int))) [8]
+      m = int_add (int_mul (int_neg (m div n)) (int_neg n)) (m rem n) /\
+      int_le (int_of_num 0) (m rem n) /\
+      int_lt (m rem n) (int_abs (int_neg n)) [8]
         by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPECL [parse_term "m:int"; parse_term "n:int"] INT_DIVISION)),6,7;
-      (m:int) div (int_neg:int->int) (n:int) =
-      (int_neg:int->int) ((m:int) div (n:int)) /\
-      (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int) [9]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,8;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; INT_NEG_0]),6,9;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,8;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  (!(m:int) (n:int).
-       (m:int) div (int_neg:int->int) (n:int) =
-       (int_neg:int->int) ((m:int) div (n:int))) /\
-  (!(m:int) (n:int).
-       (m:int) rem (int_neg:int->int) (n:int) = (m:int) rem (n:int)) [10]
+  (!m n. m div int_neg n = int_neg (m div n)) /\
+  (!m n. m rem int_neg n = m rem n) [9]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n. m div (--n) = --(m div n)) /\\\n   (!m n. m rem (--n) = m rem n)") (ACCEPT_TAC o CONJUNCT2)),10;
+  "(!m n. m div (--n) = --(m div n)) /\\\n   (!m n. m rem (--n) = m rem n)") (ACCEPT_TAC o CONJUNCT2)),9;
 |miz}));;
 
 let INT_REM_RABS = Miz3_inline.prove
@@ -4933,90 +3769,70 @@ proof
 qed by REWRITE_TAC [int_congruent], sufficient;
 |miz}));;
 
-let INT_DIV_ZERO,INT_REM_ZERO = ((Miz3_inline.theorem "@binding:int.ml:1405:4:INT_DIV_ZERO:0" {miz|!(n:int). (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 [1]
+let INT_DIV_ZERO,INT_REM_ZERO = ((Miz3_inline.theorem "@binding:int.ml:1405:4:INT_DIV_ZERO:0" {miz|!n. (int_of_num 0) div n = (int_of_num 0) [1]
 proof
-  !(n:int).
-      (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-      (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [2]
+  !n.
+      (int_of_num 0) div n = (int_of_num 0) /\
+      (int_of_num 0) rem n = (int_of_num 0) [2]
   proof
     let n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-        (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [3]
+    n = (int_of_num 0)
+    ==> (int_of_num 0) div n = (int_of_num 0) /\
+    (int_of_num 0) rem n = (int_of_num 0) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-        (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [5]
+    ~(n = (int_of_num 0))
+    ==> (int_of_num 0) div n = (int_of_num 0) /\
+    (int_of_num 0) rem n = (int_of_num 0) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (int_of_num:num->int)0 =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int) ((int_of_num:num->int)0) (n:int))
-      ((int_of_num:num->int)0) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)0) /\
-      (int_lt:int->int->bool) ((int_of_num:num->int)0)
-      ((int_abs:int->int) (n:int)) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      (int_of_num 0) =
+      int_add (int_mul (int_of_num 0) n) (int_of_num 0) /\
+      int_le (int_of_num 0) (int_of_num 0) /\
+      int_lt (int_of_num 0) (int_abs n) [7]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),6;
-      (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-      (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [8]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),6,8;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  (!(n:int).
-       (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0) /\
-  (!(n:int).
-       (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0) [9]
+  (!n. (int_of_num 0) div n = (int_of_num 0)) /\
+  (!n. (int_of_num 0) rem n = (int_of_num 0)) [8]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
-  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "(!n. &0 div n = &0) /\\ (!n. &0 rem n = &0)") (ACCEPT_TAC o CONJUNCT1)),9;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1405:17:INT_REM_ZERO:0" {miz|!(n:int). (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [1]
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "(!n. &0 div n = &0) /\\ (!n. &0 rem n = &0)") (ACCEPT_TAC o CONJUNCT1)),8;
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1405:17:INT_REM_ZERO:0" {miz|!n. (int_of_num 0) rem n = (int_of_num 0) [1]
 proof
-  !(n:int).
-      (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-      (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [2]
+  !n.
+      (int_of_num 0) div n = (int_of_num 0) /\
+      (int_of_num 0) rem n = (int_of_num 0) [2]
   proof
     let n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-        (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [3]
+    n = (int_of_num 0)
+    ==> (int_of_num 0) div n = (int_of_num 0) /\
+    (int_of_num 0) rem n = (int_of_num 0) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-        (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [5]
+    ~(n = (int_of_num 0))
+    ==> (int_of_num 0) div n = (int_of_num 0) /\
+    (int_of_num 0) rem n = (int_of_num 0) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (int_of_num:num->int)0 =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int) ((int_of_num:num->int)0) (n:int))
-      ((int_of_num:num->int)0) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)0) /\
-      (int_lt:int->int->bool) ((int_of_num:num->int)0)
-      ((int_abs:int->int) (n:int)) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      (int_of_num 0) =
+      int_add (int_mul (int_of_num 0) n) (int_of_num 0) /\
+      int_le (int_of_num 0) (int_of_num 0) /\
+      int_lt (int_of_num 0) (int_abs n) [7]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),6;
-      (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0 /\
-      (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0 [8]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0]),6,8;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  (!(n:int).
-       (int_of_num:num->int)0 div (n:int) = (int_of_num:num->int)0) /\
-  (!(n:int).
-       (int_of_num:num->int)0 rem (n:int) = (int_of_num:num->int)0) [9]
+  (!n. (int_of_num 0) div n = (int_of_num 0)) /\
+  (!n. (int_of_num 0) rem n = (int_of_num 0)) [8]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
-  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "(!n. &0 div n = &0) /\\ (!n. &0 rem n = &0)") (ACCEPT_TAC o CONJUNCT2)),9;
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "(!n. &0 div n = &0) /\\ (!n. &0 rem n = &0)") (ACCEPT_TAC o CONJUNCT2)),8;
 |miz}));;
 
 let INT_REM_EQ_0 = Miz3_inline.prove
@@ -5161,783 +3977,484 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let INT_OF_NUM_DIV,INT_OF_NUM_REM = ((Miz3_inline.theorem "@binding:int.ml:1484:4:INT_OF_NUM_DIV:0" {miz|!(m:num) (n:num).
-    (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-    (int_of_num:num->int)((m:num) DIV (n:num)) [1]
+let INT_OF_NUM_DIV,INT_OF_NUM_REM = ((Miz3_inline.theorem "@binding:int.ml:1484:4:INT_OF_NUM_DIV:0" {miz|!m n. (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n)) [1]
 proof
-  !(m:num) (n:num).
-      (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) DIV (n:num)) /\
-      (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) MOD (n:num)) [2]
+  !m n.
+      (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n)) /\
+      (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n)) [2]
   proof
     let m n be num;
-    (n:num) = 0
-    ==> (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) DIV (n:num)) /\
-        (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) MOD (n:num)) [3]
+    n = 0
+    ==> (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n)) /\
+    (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n)) [3]
     proof
-      assume (n:num) = 0 [4];
+      assume n = 0 [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; DIV_ZERO; MOD_ZERO]),4;
-    ~((n:num) = 0)
-    ==> (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) DIV (n:num)) /\
-        (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) MOD (n:num)) [5]
+    ~(n = 0)
+    ==> (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n)) /\
+    (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n)) [5]
     proof
-      assume ~((n:num) = 0) [6];
-      (m:num) = (m:num) DIV (n:num) * (n:num) + (m:num) MOD (n:num) /\
-      (m:num) MOD (n:num) < (n:num) [7]
+      assume ~(n = 0) [6];
+      m = m DIV n * n + m MOD n /\ m MOD n < n [7]
         by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC DIVISION),6,6;
-      (int_of_num:num->int)(m:num) =
-      (int_of_num:num->int)((m:num) DIV (n:num) * (n:num) +
-                            (m:num) MOD (n:num)) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)((m:num) MOD (n:num))) /\
-      (int_lt:int->int->bool)
-      ((int_of_num:num->int)((m:num) MOD (n:num)))
-      ((int_of_num:num->int)(n:num)) [8]
+      (int_of_num m) = (int_of_num (m DIV n * n + m MOD n)) /\
+      int_le (int_of_num 0) (int_of_num (m MOD n)) /\
+      int_lt (int_of_num (m MOD n)) (int_of_num n) [8]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_POS; INT_OF_NUM_EQ; INT_OF_NUM_LT]),6,7;
-      (int_of_num:num->int)(m:num) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int)
-       ((int_of_num:num->int)((m:num) DIV (n:num)))
-      ((int_of_num:num->int)(n:num)))
-      ((int_of_num:num->int)((m:num) MOD (n:num))) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)((m:num) MOD (n:num))) /\
-      (int_lt:int->int->bool)
-      ((int_of_num:num->int)((m:num) MOD (n:num)))
-      ((int_abs:int->int) ((int_of_num:num->int)(n:num))) [9]
+      (int_of_num m) =
+      int_add (int_mul (int_of_num (m DIV n)) (int_of_num n))
+      (int_of_num (m MOD n)) /\
+      int_le (int_of_num 0) (int_of_num (m MOD n)) /\
+      int_lt (int_of_num (m MOD n)) (int_abs (int_of_num n)) [9]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_OF_NUM_MUL; INT_OF_NUM_ADD; INT_ABS_NUM]),6,8;
-      (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) DIV (n:num)) /\
-      (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) MOD (n:num)) [10]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,9;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; DIV_ZERO; MOD_ZERO]),6,10;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,9;
   qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),3,5;
-  (!(m:num) (n:num).
-       (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-       (int_of_num:num->int)((m:num) DIV (n:num))) /\
-  (!(m:num) (n:num).
-       (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-       (int_of_num:num->int)((m:num) MOD (n:num))) [11]
+  (!m n. (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n))) /\
+  (!m n. (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n))) [10]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n. &m div &n = &(m DIV n)) /\\\n   (!m n. &m rem &n = &(m MOD n))") (ACCEPT_TAC o CONJUNCT1)),11;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1484:19:INT_OF_NUM_REM:0" {miz|!(m:num) (n:num).
-    (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-    (int_of_num:num->int)((m:num) MOD (n:num)) [1]
+  "(!m n. &m div &n = &(m DIV n)) /\\\n   (!m n. &m rem &n = &(m MOD n))") (ACCEPT_TAC o CONJUNCT1)),10;
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1484:19:INT_OF_NUM_REM:0" {miz|!m n. (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n)) [1]
 proof
-  !(m:num) (n:num).
-      (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) DIV (n:num)) /\
-      (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) MOD (n:num)) [2]
+  !m n.
+      (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n)) /\
+      (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n)) [2]
   proof
     let m n be num;
-    (n:num) = 0
-    ==> (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) DIV (n:num)) /\
-        (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) MOD (n:num)) [3]
+    n = 0
+    ==> (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n)) /\
+    (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n)) [3]
     proof
-      assume (n:num) = 0 [4];
+      assume n = 0 [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; DIV_ZERO; MOD_ZERO]),4;
-    ~((n:num) = 0)
-    ==> (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) DIV (n:num)) /\
-        (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-        (int_of_num:num->int)((m:num) MOD (n:num)) [5]
+    ~(n = 0)
+    ==> (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n)) /\
+    (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n)) [5]
     proof
-      assume ~((n:num) = 0) [6];
-      (m:num) = (m:num) DIV (n:num) * (n:num) + (m:num) MOD (n:num) /\
-      (m:num) MOD (n:num) < (n:num) [7]
+      assume ~(n = 0) [6];
+      m = m DIV n * n + m MOD n /\ m MOD n < n [7]
         by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC DIVISION),6,6;
-      (int_of_num:num->int)(m:num) =
-      (int_of_num:num->int)((m:num) DIV (n:num) * (n:num) +
-                            (m:num) MOD (n:num)) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)((m:num) MOD (n:num))) /\
-      (int_lt:int->int->bool)
-      ((int_of_num:num->int)((m:num) MOD (n:num)))
-      ((int_of_num:num->int)(n:num)) [8]
+      (int_of_num m) = (int_of_num (m DIV n * n + m MOD n)) /\
+      int_le (int_of_num 0) (int_of_num (m MOD n)) /\
+      int_lt (int_of_num (m MOD n)) (int_of_num n) [8]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_POS; INT_OF_NUM_EQ; INT_OF_NUM_LT]),6,7;
-      (int_of_num:num->int)(m:num) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int)
-       ((int_of_num:num->int)((m:num) DIV (n:num)))
-      ((int_of_num:num->int)(n:num)))
-      ((int_of_num:num->int)((m:num) MOD (n:num))) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)((m:num) MOD (n:num))) /\
-      (int_lt:int->int->bool)
-      ((int_of_num:num->int)((m:num) MOD (n:num)))
-      ((int_abs:int->int) ((int_of_num:num->int)(n:num))) [9]
+      (int_of_num m) =
+      int_add (int_mul (int_of_num (m DIV n)) (int_of_num n))
+      (int_of_num (m MOD n)) /\
+      int_le (int_of_num 0) (int_of_num (m MOD n)) /\
+      int_lt (int_of_num (m MOD n)) (int_abs (int_of_num n)) [9]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_OF_NUM_MUL; INT_OF_NUM_ADD; INT_ABS_NUM]),6,8;
-      (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) DIV (n:num)) /\
-      (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-      (int_of_num:num->int)((m:num) MOD (n:num)) [10]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,9;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; DIV_ZERO; MOD_ZERO]),6,10;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,9;
   qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),3,5;
-  (!(m:num) (n:num).
-       (int_of_num:num->int)(m:num) div (int_of_num:num->int)(n:num) =
-       (int_of_num:num->int)((m:num) DIV (n:num))) /\
-  (!(m:num) (n:num).
-       (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-       (int_of_num:num->int)((m:num) MOD (n:num))) [11]
+  (!m n. (int_of_num m) div (int_of_num n) = (int_of_num (m DIV n))) /\
+  (!m n. (int_of_num m) rem (int_of_num n) = (int_of_num (m MOD n))) [10]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n. &m div &n = &(m DIV n)) /\\\n   (!m n. &m rem &n = &(m MOD n))") (ACCEPT_TAC o CONJUNCT2)),11;
+  "(!m n. &m div &n = &(m DIV n)) /\\\n   (!m n. &m rem &n = &(m MOD n))") (ACCEPT_TAC o CONJUNCT2)),10;
 |miz}));;
 
-let INT_DIV_REFL,INT_REM_REFL = ((Miz3_inline.theorem "@binding:int.ml:1495:4:INT_DIV_REFL:0" {miz|!(n:int).
-    (n:int) div (n:int) =
-    (if (n:int) = (int_of_num:num->int)0
-     then (int_of_num:num->int)0
-     else (int_of_num:num->int)1) [1]
+let INT_DIV_REFL,INT_REM_REFL = ((Miz3_inline.theorem "@binding:int.ml:1495:4:INT_DIV_REFL:0" {miz|!n.
+    n div n =
+    (if n = (int_of_num 0) then (int_of_num 0) else (int_of_num 1)) [1]
 proof
-  !(n:int).
-      (n:int) div (n:int) =
-      (if (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_of_num:num->int)1) /\
-      (n:int) rem (n:int) = (int_of_num:num->int)0 [2]
+  !n.
+      n div n =
+      (if n = (int_of_num 0) then (int_of_num 0) else (int_of_num 1)) /\
+      n rem n = (int_of_num 0) [2]
   proof
     let n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (n:int) div (n:int) = (int_of_num:num->int)0 /\
-        (n:int) rem (n:int) = (int_of_num:num->int)0 [3]
+    n = (int_of_num 0) ==> n div n = (int_of_num 0) /\ n rem n = (int_of_num 0) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [INT_DIV_0; INT_REM_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (n:int) div (n:int) = (int_of_num:num->int)1 /\
-        (n:int) rem (n:int) = (int_of_num:num->int)0 [5]
+    ~(n = (int_of_num 0))
+    ==> n div n = (int_of_num 1) /\ n rem n = (int_of_num 0) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (n:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int) ((int_of_num:num->int)1) (n:int))
-      ((int_of_num:num->int)0) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)0) /\
-      (int_lt:int->int->bool) ((int_of_num:num->int)0)
-      ((int_abs:int->int) (n:int)) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      n = int_add (int_mul (int_of_num 1) n) (int_of_num 0) /\
+      int_le (int_of_num 0) (int_of_num 0) /\
+      int_lt (int_of_num 0) (int_abs n) [7]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),6;
-      (n:int) div (n:int) = (int_of_num:num->int)1 /\
-      (n:int) rem (n:int) = (int_of_num:num->int)0 [8]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),6,8;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-  (!(n:int).
-       (n:int) div (n:int) =
-       (if (n:int) = (int_of_num:num->int)0
-        then (int_of_num:num->int)0
-        else (int_of_num:num->int)1)) /\
-  (!(n:int). (n:int) rem (n:int) = (int_of_num:num->int)0) [9]
+  (!n.
+       n div n =
+       (if n = (int_of_num 0) then (int_of_num 0) else (int_of_num 1))) /\
+  (!n. n rem n = (int_of_num 0)) [8]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!n. n div n = if n = &0 then &0 else &1) /\\\n   (!n. n rem n = &0)") (ACCEPT_TAC o CONJUNCT1)),9;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1495:17:INT_REM_REFL:0" {miz|!(n:int). (n:int) rem (n:int) = (int_of_num:num->int)0 [1]
+  "(!n. n div n = if n = &0 then &0 else &1) /\\\n   (!n. n rem n = &0)") (ACCEPT_TAC o CONJUNCT1)),8;
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1495:17:INT_REM_REFL:0" {miz|!n. n rem n = (int_of_num 0) [1]
 proof
-  !(n:int).
-      (n:int) div (n:int) =
-      (if (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_of_num:num->int)1) /\
-      (n:int) rem (n:int) = (int_of_num:num->int)0 [2]
+  !n.
+      n div n =
+      (if n = (int_of_num 0) then (int_of_num 0) else (int_of_num 1)) /\
+      n rem n = (int_of_num 0) [2]
   proof
     let n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (n:int) div (n:int) = (int_of_num:num->int)0 /\
-        (n:int) rem (n:int) = (int_of_num:num->int)0 [3]
+    n = (int_of_num 0) ==> n div n = (int_of_num 0) /\ n rem n = (int_of_num 0) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [INT_DIV_0; INT_REM_0]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (n:int) div (n:int) = (int_of_num:num->int)1 /\
-        (n:int) rem (n:int) = (int_of_num:num->int)0 [5]
+    ~(n = (int_of_num 0))
+    ==> n div n = (int_of_num 1) /\ n rem n = (int_of_num 0) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (n:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int) ((int_of_num:num->int)1) (n:int))
-      ((int_of_num:num->int)0) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)0) /\
-      (int_lt:int->int->bool) ((int_of_num:num->int)0)
-      ((int_abs:int->int) (n:int)) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      n = int_add (int_mul (int_of_num 1) n) (int_of_num 0) /\
+      int_le (int_of_num 0) (int_of_num 0) /\
+      int_lt (int_of_num 0) (int_abs n) [7]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),6;
-      (n:int) div (n:int) = (int_of_num:num->int)1 /\
-      (n:int) rem (n:int) = (int_of_num:num->int)0 [8]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),6,8;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,7;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-  (!(n:int).
-       (n:int) div (n:int) =
-       (if (n:int) = (int_of_num:num->int)0
-        then (int_of_num:num->int)0
-        else (int_of_num:num->int)1)) /\
-  (!(n:int). (n:int) rem (n:int) = (int_of_num:num->int)0) [9]
+  (!n.
+       n div n =
+       (if n = (int_of_num 0) then (int_of_num 0) else (int_of_num 1))) /\
+  (!n. n rem n = (int_of_num 0)) [8]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!n. n div n = if n = &0 then &0 else &1) /\\\n   (!n. n rem n = &0)") (ACCEPT_TAC o CONJUNCT2)),9;
+  "(!n. n div n = if n = &0 then &0 else &1) /\\\n   (!n. n rem n = &0)") (ACCEPT_TAC o CONJUNCT2)),8;
 |miz}));;
 
-let INT_DIV_LNEG,INT_REM_LNEG = ((Miz3_inline.theorem "@binding:int.ml:1502:4:INT_DIV_LNEG:0" {miz|!(m:int) (n:int).
-    (int_neg:int->int) (m:int) div (n:int) =
-    (if (m:int) rem (n:int) = (int_of_num:num->int)0
-     then (int_neg:int->int) ((m:int) div (n:int))
-     else (int_sub:int->int->int)
-          ((int_neg:int->int) ((m:int) div (n:int)))
-          ((int_sgn:int->int) (n:int))) [1]
+let INT_DIV_LNEG,INT_REM_LNEG = ((Miz3_inline.theorem "@binding:int.ml:1502:4:INT_DIV_LNEG:0" {miz|!m n.
+    int_neg m div n =
+    (if m rem n = (int_of_num 0)
+     then int_neg (m div n)
+     else int_sub (int_neg (m div n)) (int_sgn n)) [1]
 proof
-  !(m:int) (n:int).
-      (int_neg:int->int) (m:int) div (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_neg:int->int) ((m:int) div (n:int))
-       else (int_sub:int->int->int)
-            ((int_neg:int->int) ((m:int) div (n:int)))
-            ((int_sgn:int->int) (n:int))) /\
-      (int_neg:int->int) (m:int) rem (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) [2]
+  !m n.
+      int_neg m div n =
+      (if m rem n = (int_of_num 0)
+       then int_neg (m div n)
+       else int_sub (int_neg (m div n)) (int_sgn n)) /\
+      int_neg m rem n =
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n)) [2]
   proof
     let m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (int_neg:int->int) (m:int) div (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_neg:int->int) ((m:int) div (n:int))
-         else (int_sub:int->int->int)
-              ((int_neg:int->int) ((m:int) div (n:int)))
-              ((int_sgn:int->int) (n:int))) /\
-        (int_neg:int->int) (m:int) rem (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_of_num:num->int)0
-         else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-              ((m:int) rem (n:int))) [3]
+    n = (int_of_num 0)
+    ==> int_neg m div n =
+    (if m rem n = (int_of_num 0)
+     then int_neg (m div n)
+     else int_sub (int_neg (m div n)) (int_sgn n)) /\
+    int_neg m rem n =
+    (if m rem n = (int_of_num 0)
+     then (int_of_num 0)
+     else int_sub (int_abs n) (m rem n)) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
-      (int_of_num:num->int)0 =
-      (if (m:int) = (int_of_num:num->int)0
-       then (int_neg:int->int) ((int_of_num:num->int)0)
-       else (int_sub:int->int->int)
-            ((int_neg:int->int) ((int_of_num:num->int)0))
-            ((int_of_num:num->int)0)) /\
-      (int_neg:int->int) (m:int) =
-      (if (m:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int)
-            ((int_abs:int->int) ((int_of_num:num->int)0))
-            (m:int)) [5] by MIZ3_HOL_CONTEXT [""] (INT_ARITH_TAC),4;
+      assume n = (int_of_num 0) [4];
+      (int_of_num 0) =
+      (if m = (int_of_num 0)
+       then int_neg (int_of_num 0)
+       else int_sub (int_neg (int_of_num 0)) (int_of_num 0)) /\
+      int_neg m =
+      (if m = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs (int_of_num 0)) m) [5]
+        by MIZ3_HOL_CONTEXT [""] (INT_ARITH_TAC),4;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; INT_SGN_0]),4,5;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (int_neg:int->int) (m:int) div (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_neg:int->int) ((m:int) div (n:int))
-         else (int_sub:int->int->int)
-              ((int_neg:int->int) ((m:int) div (n:int)))
-              ((int_sgn:int->int) (n:int))) /\
-        (int_neg:int->int) (m:int) rem (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_of_num:num->int)0
-         else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-              ((m:int) rem (n:int))) [6]
+    ~(n = (int_of_num 0))
+    ==> int_neg m div n =
+    (if m rem n = (int_of_num 0)
+     then int_neg (m div n)
+     else int_sub (int_neg (m div n)) (int_sgn n)) /\
+    int_neg m rem n =
+    (if m rem n = (int_of_num 0)
+     then (int_of_num 0)
+     else int_sub (int_abs n) (m rem n)) [6]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [7];
-      (m:int) rem (n:int) = (int_of_num:num->int)0
-      ==> (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-          ((m:int) rem (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((m:int) rem (n:int)) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int))
-          ((int_abs:int->int) (n:int))
-      ==> (int_neg:int->int) (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_neg:int->int) ((m:int) div (n:int)))
-          (n:int))
-          (if (T:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          (if (T:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          (if (T:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int)))
-          ((int_abs:int->int) (n:int)) [8]
+      assume ~(n = (int_of_num 0)) [7];
+      m rem n = (int_of_num 0)
+      ==> m = int_add (int_mul (m div n) n) (m rem n) /\
+          int_le (int_of_num 0) (m rem n) /\
+          int_lt (m rem n) (int_abs n)
+      ==> int_neg m =
+          int_add (int_mul (int_neg (m div n)) n)
+          (if T then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_le (int_of_num 0)
+          (if T then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_lt
+          (if T then (int_of_num 0) else int_sub (int_abs n) (m rem n))
+          (int_abs n) [8]
       proof
-        assume (m:int) rem (n:int) = (int_of_num:num->int)0 [9];
-        (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-        ((int_of_num:num->int)0) /\
-        (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((int_of_num:num->int)0) /\
-        (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((int_abs:int->int) (n:int))
-        ==> (int_neg:int->int) (m:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int)
-             ((int_neg:int->int) ((m:int) div (n:int)))
-            (n:int))
-            ((int_of_num:num->int)0) /\
-            (int_le:int->int->bool) ((int_of_num:num->int)0)
-            ((int_of_num:num->int)0) /\
-            (int_lt:int->int->bool) ((int_of_num:num->int)0)
-            ((int_abs:int->int) (n:int)) [10]
+        assume m rem n = (int_of_num 0) [9];
+        m = int_add (int_mul (m div n) n) (int_of_num 0) /\
+        int_le (int_of_num 0) (int_of_num 0) /\
+        int_lt (int_of_num 0) (int_abs n)
+        ==> int_neg m =
+            int_add (int_mul (int_neg (m div n)) n) (int_of_num 0) /\
+            int_le (int_of_num 0) (int_of_num 0) /\
+            int_lt (int_of_num 0) (int_abs n) [10]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM_INT_ARITH_TAC),7,9;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC
   [INT_SGN_ABS_ALT;
   INT_ARITH
     (parse_term "--m:int = (--x - y) * z + w <=> m = x * z + y * z - w")]),7,9,10;
-      ~((m:int) rem (n:int) = (int_of_num:num->int)0)
-      ==> (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-          ((m:int) rem (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((m:int) rem (n:int)) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int))
-          ((int_abs:int->int) (n:int))
-      ==> (int_neg:int->int) (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_sub:int->int->int)
-            ((int_neg:int->int) ((m:int) div (n:int)))
-           ((int_sgn:int->int) (n:int)))
-          (n:int))
-          (if (F:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          (if (F:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          (if (F:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int)))
-          ((int_abs:int->int) (n:int)) [11]
+      ~(m rem n = (int_of_num 0))
+      ==> m = int_add (int_mul (m div n) n) (m rem n) /\
+          int_le (int_of_num 0) (m rem n) /\
+          int_lt (m rem n) (int_abs n)
+      ==> int_neg m =
+          int_add (int_mul (int_sub (int_neg (m div n)) (int_sgn n)) n)
+          (if F then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_le (int_of_num 0)
+          (if F then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_lt
+          (if F then (int_of_num 0) else int_sub (int_abs n) (m rem n))
+          (int_abs n) [11]
       proof
-        assume ~((m:int) rem (n:int) = (int_of_num:num->int)0) [12];
-        (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-        ((m:int) rem (n:int)) /\
-        (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((m:int) rem (n:int)) /\
-        (int_lt:int->int->bool) ((m:int) rem (n:int))
-        ((int_abs:int->int) (n:int))
-        ==> (m:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int)))) /\
-            (int_le:int->int->bool) ((int_of_num:num->int)0)
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) /\
-            (int_lt:int->int->bool)
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int)))
-            ((int_abs:int->int) (n:int)) [13]
+        assume ~(m rem n = (int_of_num 0)) [12];
+        m = int_add (int_mul (m div n) n) (m rem n) /\
+        int_le (int_of_num 0) (m rem n) /\
+        int_lt (m rem n) (int_abs n)
+        ==> m =
+            int_add (int_mul (m div n) n)
+            (int_sub (int_abs n) (int_sub (int_abs n) (m rem n))) /\
+            int_le (int_of_num 0) (int_sub (int_abs n) (m rem n)) /\
+            int_lt (int_sub (int_abs n) (m rem n)) (int_abs n) [13]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM_INT_ARITH_TAC),7,12;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC
   [INT_SGN_ABS_ALT;
   INT_ARITH
     (parse_term "--m:int = (--x - y) * z + w <=> m = x * z + y * z - w")]),7,12,13;
-      (m:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-      ((m:int) rem (n:int)) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((m:int) rem (n:int)) /\
-      (int_lt:int->int->bool) ((m:int) rem (n:int))
-      ((int_abs:int->int) (n:int))
-      ==> (int_neg:int->int) (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           (if (m:int) rem (n:int) = (int_of_num:num->int)0
-            then (int_neg:int->int) ((m:int) div (n:int))
-            else (int_sub:int->int->int)
-                 ((int_neg:int->int) ((m:int) div (n:int)))
-                 ((int_sgn:int->int) (n:int)))
-          (n:int))
-          (if (m:int) rem (n:int) = (int_of_num:num->int)0
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          (if (m:int) rem (n:int) = (int_of_num:num->int)0
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          (if (m:int) rem (n:int) = (int_of_num:num->int)0
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int)))
-          ((int_abs:int->int) (n:int)) [14]
+      m = int_add (int_mul (m div n) n) (m rem n) /\
+      int_le (int_of_num 0) (m rem n) /\
+      int_lt (m rem n) (int_abs n)
+      ==> int_neg m =
+          int_add
+          (int_mul
+           (if m rem n = (int_of_num 0)
+            then int_neg (m div n)
+            else int_sub (int_neg (m div n)) (int_sgn n))
+          n)
+          (if m rem n = (int_of_num 0)
+           then (int_of_num 0)
+           else int_sub (int_abs n) (m rem n)) /\
+          int_le (int_of_num 0)
+          (if m rem n = (int_of_num 0)
+           then (int_of_num 0)
+           else int_sub (int_abs n) (m rem n)) /\
+          int_lt
+          (if m rem n = (int_of_num 0)
+           then (int_of_num 0)
+           else int_sub (int_abs n) (m rem n))
+          (int_abs n) [14]
         by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),7,8,11;
-      (int_neg:int->int) (m:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int)
-       (if (m:int) rem (n:int) = (int_of_num:num->int)0
-        then (int_neg:int->int) ((m:int) div (n:int))
-        else (int_sub:int->int->int)
-             ((int_neg:int->int) ((m:int) div (n:int)))
-             ((int_sgn:int->int) (n:int)))
-      (n:int))
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) /\
-      (int_lt:int->int->bool)
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int)))
-      ((int_abs:int->int) (n:int)) [15]
+      int_neg m =
+      int_add
+      (int_mul
+       (if m rem n = (int_of_num 0)
+        then int_neg (m div n)
+        else int_sub (int_neg (m div n)) (int_sgn n))
+      n)
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n)) /\
+      int_le (int_of_num 0)
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n)) /\
+      int_lt
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n))
+      (int_abs n) [15]
         by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM
   ((o) ((o) MP_TAC (SPEC (parse_term "m:int"))) (MATCH_MP INT_DIVISION))),7,14;
-      (int_neg:int->int) (m:int) div (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_neg:int->int) ((m:int) div (n:int))
-       else (int_sub:int->int->int)
-            ((int_neg:int->int) ((m:int) div (n:int)))
-            ((int_sgn:int->int) (n:int))) /\
-      (int_neg:int->int) (m:int) rem (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) [16]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),7,15;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),7,16;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),7,15;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,6;
-  (!(m:int) (n:int).
-       (int_neg:int->int) (m:int) div (n:int) =
-       (if (m:int) rem (n:int) = (int_of_num:num->int)0
-        then (int_neg:int->int) ((m:int) div (n:int))
-        else (int_sub:int->int->int)
-             ((int_neg:int->int) ((m:int) div (n:int)))
-             ((int_sgn:int->int) (n:int)))) /\
-  (!(m:int) (n:int).
-       (int_neg:int->int) (m:int) rem (n:int) =
-       (if (m:int) rem (n:int) = (int_of_num:num->int)0
-        then (int_of_num:num->int)0
-        else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-             ((m:int) rem (n:int)))) [17]
+  (!m n.
+       int_neg m div n =
+       (if m rem n = (int_of_num 0)
+        then int_neg (m div n)
+        else int_sub (int_neg (m div n)) (int_sgn n))) /\
+  (!m n.
+       int_neg m rem n =
+       (if m rem n = (int_of_num 0)
+        then (int_of_num 0)
+        else int_sub (int_abs n) (m rem n))) [16]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n. --m div n =\n          if m rem n = &0 then --(m div n) else --(m div n) - int_sgn n) /\\\n   (!m n. --m rem n =\n          if m rem n = &0 then &0 else abs n - m rem n)") (ACCEPT_TAC o CONJUNCT1)),17;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1502:17:INT_REM_LNEG:0" {miz|!(m:int) (n:int).
-    (int_neg:int->int) (m:int) rem (n:int) =
-    (if (m:int) rem (n:int) = (int_of_num:num->int)0
-     then (int_of_num:num->int)0
-     else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-          ((m:int) rem (n:int))) [1]
+  "(!m n. --m div n =\n          if m rem n = &0 then --(m div n) else --(m div n) - int_sgn n) /\\\n   (!m n. --m rem n =\n          if m rem n = &0 then &0 else abs n - m rem n)") (ACCEPT_TAC o CONJUNCT1)),16;
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1502:17:INT_REM_LNEG:0" {miz|!m n.
+    int_neg m rem n =
+    (if m rem n = (int_of_num 0)
+     then (int_of_num 0)
+     else int_sub (int_abs n) (m rem n)) [1]
 proof
-  !(m:int) (n:int).
-      (int_neg:int->int) (m:int) div (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_neg:int->int) ((m:int) div (n:int))
-       else (int_sub:int->int->int)
-            ((int_neg:int->int) ((m:int) div (n:int)))
-            ((int_sgn:int->int) (n:int))) /\
-      (int_neg:int->int) (m:int) rem (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) [2]
+  !m n.
+      int_neg m div n =
+      (if m rem n = (int_of_num 0)
+       then int_neg (m div n)
+       else int_sub (int_neg (m div n)) (int_sgn n)) /\
+      int_neg m rem n =
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n)) [2]
   proof
     let m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (int_neg:int->int) (m:int) div (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_neg:int->int) ((m:int) div (n:int))
-         else (int_sub:int->int->int)
-              ((int_neg:int->int) ((m:int) div (n:int)))
-              ((int_sgn:int->int) (n:int))) /\
-        (int_neg:int->int) (m:int) rem (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_of_num:num->int)0
-         else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-              ((m:int) rem (n:int))) [3]
+    n = (int_of_num 0)
+    ==> int_neg m div n =
+    (if m rem n = (int_of_num 0)
+     then int_neg (m div n)
+     else int_sub (int_neg (m div n)) (int_sgn n)) /\
+    int_neg m rem n =
+    (if m rem n = (int_of_num 0)
+     then (int_of_num 0)
+     else int_sub (int_abs n) (m rem n)) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
-      (int_of_num:num->int)0 =
-      (if (m:int) = (int_of_num:num->int)0
-       then (int_neg:int->int) ((int_of_num:num->int)0)
-       else (int_sub:int->int->int)
-            ((int_neg:int->int) ((int_of_num:num->int)0))
-            ((int_of_num:num->int)0)) /\
-      (int_neg:int->int) (m:int) =
-      (if (m:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int)
-            ((int_abs:int->int) ((int_of_num:num->int)0))
-            (m:int)) [5] by MIZ3_HOL_CONTEXT [""] (INT_ARITH_TAC),4;
+      assume n = (int_of_num 0) [4];
+      (int_of_num 0) =
+      (if m = (int_of_num 0)
+       then int_neg (int_of_num 0)
+       else int_sub (int_neg (int_of_num 0)) (int_of_num 0)) /\
+      int_neg m =
+      (if m = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs (int_of_num 0)) m) [5]
+        by MIZ3_HOL_CONTEXT [""] (INT_ARITH_TAC),4;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_DIV_0; INT_REM_0; INT_SGN_0]),4,5;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (int_neg:int->int) (m:int) div (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_neg:int->int) ((m:int) div (n:int))
-         else (int_sub:int->int->int)
-              ((int_neg:int->int) ((m:int) div (n:int)))
-              ((int_sgn:int->int) (n:int))) /\
-        (int_neg:int->int) (m:int) rem (n:int) =
-        (if (m:int) rem (n:int) = (int_of_num:num->int)0
-         then (int_of_num:num->int)0
-         else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-              ((m:int) rem (n:int))) [6]
+    ~(n = (int_of_num 0))
+    ==> int_neg m div n =
+    (if m rem n = (int_of_num 0)
+     then int_neg (m div n)
+     else int_sub (int_neg (m div n)) (int_sgn n)) /\
+    int_neg m rem n =
+    (if m rem n = (int_of_num 0)
+     then (int_of_num 0)
+     else int_sub (int_abs n) (m rem n)) [6]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [7];
-      (m:int) rem (n:int) = (int_of_num:num->int)0
-      ==> (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-          ((m:int) rem (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((m:int) rem (n:int)) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int))
-          ((int_abs:int->int) (n:int))
-      ==> (int_neg:int->int) (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_neg:int->int) ((m:int) div (n:int)))
-          (n:int))
-          (if (T:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          (if (T:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          (if (T:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int)))
-          ((int_abs:int->int) (n:int)) [8]
+      assume ~(n = (int_of_num 0)) [7];
+      m rem n = (int_of_num 0)
+      ==> m = int_add (int_mul (m div n) n) (m rem n) /\
+          int_le (int_of_num 0) (m rem n) /\
+          int_lt (m rem n) (int_abs n)
+      ==> int_neg m =
+          int_add (int_mul (int_neg (m div n)) n)
+          (if T then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_le (int_of_num 0)
+          (if T then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_lt
+          (if T then (int_of_num 0) else int_sub (int_abs n) (m rem n))
+          (int_abs n) [8]
       proof
-        assume (m:int) rem (n:int) = (int_of_num:num->int)0 [9];
-        (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-        ((int_of_num:num->int)0) /\
-        (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((int_of_num:num->int)0) /\
-        (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((int_abs:int->int) (n:int))
-        ==> (int_neg:int->int) (m:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int)
-             ((int_neg:int->int) ((m:int) div (n:int)))
-            (n:int))
-            ((int_of_num:num->int)0) /\
-            (int_le:int->int->bool) ((int_of_num:num->int)0)
-            ((int_of_num:num->int)0) /\
-            (int_lt:int->int->bool) ((int_of_num:num->int)0)
-            ((int_abs:int->int) (n:int)) [10]
+        assume m rem n = (int_of_num 0) [9];
+        m = int_add (int_mul (m div n) n) (int_of_num 0) /\
+        int_le (int_of_num 0) (int_of_num 0) /\
+        int_lt (int_of_num 0) (int_abs n)
+        ==> int_neg m =
+            int_add (int_mul (int_neg (m div n)) n) (int_of_num 0) /\
+            int_le (int_of_num 0) (int_of_num 0) /\
+            int_lt (int_of_num 0) (int_abs n) [10]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM_INT_ARITH_TAC),7,9;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC
   [INT_SGN_ABS_ALT;
   INT_ARITH
     (parse_term "--m:int = (--x - y) * z + w <=> m = x * z + y * z - w")]),7,9,10;
-      ~((m:int) rem (n:int) = (int_of_num:num->int)0)
-      ==> (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-          ((m:int) rem (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((m:int) rem (n:int)) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int))
-          ((int_abs:int->int) (n:int))
-      ==> (int_neg:int->int) (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_sub:int->int->int)
-            ((int_neg:int->int) ((m:int) div (n:int)))
-           ((int_sgn:int->int) (n:int)))
-          (n:int))
-          (if (F:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          (if (F:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          (if (F:bool)
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int)))
-          ((int_abs:int->int) (n:int)) [11]
+      ~(m rem n = (int_of_num 0))
+      ==> m = int_add (int_mul (m div n) n) (m rem n) /\
+          int_le (int_of_num 0) (m rem n) /\
+          int_lt (m rem n) (int_abs n)
+      ==> int_neg m =
+          int_add (int_mul (int_sub (int_neg (m div n)) (int_sgn n)) n)
+          (if F then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_le (int_of_num 0)
+          (if F then (int_of_num 0) else int_sub (int_abs n) (m rem n)) /\
+          int_lt
+          (if F then (int_of_num 0) else int_sub (int_abs n) (m rem n))
+          (int_abs n) [11]
       proof
-        assume ~((m:int) rem (n:int) = (int_of_num:num->int)0) [12];
-        (m:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-        ((m:int) rem (n:int)) /\
-        (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((m:int) rem (n:int)) /\
-        (int_lt:int->int->bool) ((m:int) rem (n:int))
-        ((int_abs:int->int) (n:int))
-        ==> (m:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int)))) /\
-            (int_le:int->int->bool) ((int_of_num:num->int)0)
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) /\
-            (int_lt:int->int->bool)
-            ((int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int)))
-            ((int_abs:int->int) (n:int)) [13]
+        assume ~(m rem n = (int_of_num 0)) [12];
+        m = int_add (int_mul (m div n) n) (m rem n) /\
+        int_le (int_of_num 0) (m rem n) /\
+        int_lt (m rem n) (int_abs n)
+        ==> m =
+            int_add (int_mul (m div n) n)
+            (int_sub (int_abs n) (int_sub (int_abs n) (m rem n))) /\
+            int_le (int_of_num 0) (int_sub (int_abs n) (m rem n)) /\
+            int_lt (int_sub (int_abs n) (m rem n)) (int_abs n) [13]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM_INT_ARITH_TAC),7,12;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC
   [INT_SGN_ABS_ALT;
   INT_ARITH
     (parse_term "--m:int = (--x - y) * z + w <=> m = x * z + y * z - w")]),7,12,13;
-      (m:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))
-      ((m:int) rem (n:int)) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((m:int) rem (n:int)) /\
-      (int_lt:int->int->bool) ((m:int) rem (n:int))
-      ((int_abs:int->int) (n:int))
-      ==> (int_neg:int->int) (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           (if (m:int) rem (n:int) = (int_of_num:num->int)0
-            then (int_neg:int->int) ((m:int) div (n:int))
-            else (int_sub:int->int->int)
-                 ((int_neg:int->int) ((m:int) div (n:int)))
-                 ((int_sgn:int->int) (n:int)))
-          (n:int))
-          (if (m:int) rem (n:int) = (int_of_num:num->int)0
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          (if (m:int) rem (n:int) = (int_of_num:num->int)0
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          (if (m:int) rem (n:int) = (int_of_num:num->int)0
-           then (int_of_num:num->int)0
-           else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-                ((m:int) rem (n:int)))
-          ((int_abs:int->int) (n:int)) [14]
+      m = int_add (int_mul (m div n) n) (m rem n) /\
+      int_le (int_of_num 0) (m rem n) /\
+      int_lt (m rem n) (int_abs n)
+      ==> int_neg m =
+          int_add
+          (int_mul
+           (if m rem n = (int_of_num 0)
+            then int_neg (m div n)
+            else int_sub (int_neg (m div n)) (int_sgn n))
+          n)
+          (if m rem n = (int_of_num 0)
+           then (int_of_num 0)
+           else int_sub (int_abs n) (m rem n)) /\
+          int_le (int_of_num 0)
+          (if m rem n = (int_of_num 0)
+           then (int_of_num 0)
+           else int_sub (int_abs n) (m rem n)) /\
+          int_lt
+          (if m rem n = (int_of_num 0)
+           then (int_of_num 0)
+           else int_sub (int_abs n) (m rem n))
+          (int_abs n) [14]
         by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),7,8,11;
-      (int_neg:int->int) (m:int) =
-      (int_add:int->int->int)
-      ((int_mul:int->int->int)
-       (if (m:int) rem (n:int) = (int_of_num:num->int)0
-        then (int_neg:int->int) ((m:int) div (n:int))
-        else (int_sub:int->int->int)
-             ((int_neg:int->int) ((m:int) div (n:int)))
-             ((int_sgn:int->int) (n:int)))
-      (n:int))
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) /\
-      (int_lt:int->int->bool)
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int)))
-      ((int_abs:int->int) (n:int)) [15]
+      int_neg m =
+      int_add
+      (int_mul
+       (if m rem n = (int_of_num 0)
+        then int_neg (m div n)
+        else int_sub (int_neg (m div n)) (int_sgn n))
+      n)
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n)) /\
+      int_le (int_of_num 0)
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n)) /\
+      int_lt
+      (if m rem n = (int_of_num 0)
+       then (int_of_num 0)
+       else int_sub (int_abs n) (m rem n))
+      (int_abs n) [15]
         by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM
   ((o) ((o) MP_TAC (SPEC (parse_term "m:int"))) (MATCH_MP INT_DIVISION))),7,14;
-      (int_neg:int->int) (m:int) div (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_neg:int->int) ((m:int) div (n:int))
-       else (int_sub:int->int->int)
-            ((int_neg:int->int) ((m:int) div (n:int)))
-            ((int_sgn:int->int) (n:int))) /\
-      (int_neg:int->int) (m:int) rem (n:int) =
-      (if (m:int) rem (n:int) = (int_of_num:num->int)0
-       then (int_of_num:num->int)0
-       else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-            ((m:int) rem (n:int))) [16]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),7,15;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),7,16;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),7,15;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,6;
-  (!(m:int) (n:int).
-       (int_neg:int->int) (m:int) div (n:int) =
-       (if (m:int) rem (n:int) = (int_of_num:num->int)0
-        then (int_neg:int->int) ((m:int) div (n:int))
-        else (int_sub:int->int->int)
-             ((int_neg:int->int) ((m:int) div (n:int)))
-             ((int_sgn:int->int) (n:int)))) /\
-  (!(m:int) (n:int).
-       (int_neg:int->int) (m:int) rem (n:int) =
-       (if (m:int) rem (n:int) = (int_of_num:num->int)0
-        then (int_of_num:num->int)0
-        else (int_sub:int->int->int) ((int_abs:int->int) (n:int))
-             ((m:int) rem (n:int)))) [17]
+  (!m n.
+       int_neg m div n =
+       (if m rem n = (int_of_num 0)
+        then int_neg (m div n)
+        else int_sub (int_neg (m div n)) (int_sgn n))) /\
+  (!m n.
+       int_neg m rem n =
+       (if m rem n = (int_of_num 0)
+        then (int_of_num 0)
+        else int_sub (int_abs n) (m rem n))) [16]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n. --m div n =\n          if m rem n = &0 then --(m div n) else --(m div n) - int_sgn n) /\\\n   (!m n. --m rem n =\n          if m rem n = &0 then &0 else abs n - m rem n)") (ACCEPT_TAC o CONJUNCT2)),17;
+  "(!m n. --m div n =\n          if m rem n = &0 then --(m div n) else --(m div n) - int_sgn n) /\\\n   (!m n. --m rem n =\n          if m rem n = &0 then &0 else abs n - m rem n)") (ACCEPT_TAC o CONJUNCT2)),16;
 |miz}));;
 
 let INT_DIV_NEG2 = Miz3_inline.prove
@@ -5951,159 +4468,85 @@ let INT_REM_NEG2 = Miz3_inline.prove
     --m rem --n = (if m rem n = &0 then &0 else abs n - m rem n) by (REWRITE_TAC [INT_REM_LNEG; INT_REM_RNEG] THEN INT_ARITH_TAC);
 |miz}));;
 
-let INT_DIV_1,INT_REM_1 = ((Miz3_inline.theorem "@binding:int.ml:1526:4:INT_DIV_1:0" {miz|!(n:int). (n:int) div (int_of_num:num->int)1 = (n:int) [1]
+let INT_DIV_1,INT_REM_1 = ((Miz3_inline.theorem "@binding:int.ml:1526:4:INT_DIV_1:0" {miz|!n. n div (int_of_num 1) = n [1]
 proof
-  !(n:int).
-      (n:int) div (int_of_num:num->int)1 = (n:int) /\
-      (n:int) rem (int_of_num:num->int)1 = (int_of_num:num->int)0 [2]
+  !n. n div (int_of_num 1) = n /\ n rem (int_of_num 1) = (int_of_num 0) [2]
   proof
     let n be int;
-    (n:int) =
-    (int_add:int->int->int)
-    ((int_mul:int->int->int) (n:int) ((int_of_num:num->int)1))
-    ((int_of_num:num->int)0) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_of_num:num->int)0) /\
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_abs:int->int) ((int_of_num:num->int)1)) [3] by INT_ARITH_TAC;
+    n = int_add (int_mul n (int_of_num 1)) (int_of_num 0) /\
+    int_le (int_of_num 0) (int_of_num 0) /\
+    int_lt (int_of_num 0) (int_abs (int_of_num 1)) [3] by INT_ARITH_TAC;
   qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),3;
-  (!(n:int). (n:int) div (int_of_num:num->int)1 = (n:int)) /\
-  (!(n:int).
-       (n:int) rem (int_of_num:num->int)1 = (int_of_num:num->int)0) [4]
+  (!n. n div (int_of_num 1) = n) /\
+  (!n. n rem (int_of_num 1) = (int_of_num 0)) [4]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "(!n. n div &1 = n) /\\\n   (!n. n rem &1 = &0)") (ACCEPT_TAC o CONJUNCT1)),4;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1526:14:INT_REM_1:0" {miz|!(n:int). (n:int) rem (int_of_num:num->int)1 = (int_of_num:num->int)0 [1]
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1526:14:INT_REM_1:0" {miz|!n. n rem (int_of_num 1) = (int_of_num 0) [1]
 proof
-  !(n:int).
-      (n:int) div (int_of_num:num->int)1 = (n:int) /\
-      (n:int) rem (int_of_num:num->int)1 = (int_of_num:num->int)0 [2]
+  !n. n div (int_of_num 1) = n /\ n rem (int_of_num 1) = (int_of_num 0) [2]
   proof
     let n be int;
-    (n:int) =
-    (int_add:int->int->int)
-    ((int_mul:int->int->int) (n:int) ((int_of_num:num->int)1))
-    ((int_of_num:num->int)0) /\
-    (int_le:int->int->bool) ((int_of_num:num->int)0)
-    ((int_of_num:num->int)0) /\
-    (int_lt:int->int->bool) ((int_of_num:num->int)0)
-    ((int_abs:int->int) ((int_of_num:num->int)1)) [3] by INT_ARITH_TAC;
+    n = int_add (int_mul n (int_of_num 1)) (int_of_num 0) /\
+    int_le (int_of_num 0) (int_of_num 0) /\
+    int_lt (int_of_num 0) (int_abs (int_of_num 1)) [3] by INT_ARITH_TAC;
   qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),3;
-  (!(n:int). (n:int) div (int_of_num:num->int)1 = (n:int)) /\
-  (!(n:int).
-       (n:int) rem (int_of_num:num->int)1 = (int_of_num:num->int)0) [4]
+  (!n. n div (int_of_num 1) = n) /\
+  (!n. n rem (int_of_num 1) = (int_of_num 0)) [4]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "(!n. n div &1 = n) /\\\n   (!n. n rem &1 = &0)") (ACCEPT_TAC o CONJUNCT2)),4;
 |miz}));;
 
-let INT_DIV_MUL,INT_REM_MUL = ((Miz3_inline.theorem "@binding:int.ml:1532:4:INT_DIV_MUL:0" {miz|(!(m:int) (n:int).
-     ~((n:int) = (int_of_num:num->int)0)
-     ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) = (m:int)) /\
-(!(m:int) (n:int).
-     ~((m:int) = (int_of_num:num->int)0)
-     ==> (int_mul:int->int->int) (m:int) (n:int) div (m:int) = (n:int)) [1]
+let INT_DIV_MUL,INT_REM_MUL = ((Miz3_inline.theorem "@binding:int.ml:1532:4:INT_DIV_MUL:0" {miz|(!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+(!m n. ~(m = (int_of_num 0)) ==> int_mul m n div m = n) [1]
 proof
-  ((!(m:int) (n:int).
-        ~((n:int) = (int_of_num:num->int)0)
-        ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-            (m:int))
-   ==> (!(m:int) (n:int).
-            ~((m:int) = (int_of_num:num->int)0)
-            ==> (int_mul:int->int->int) (m:int) (n:int) div (m:int) =
-                (n:int))) /\
-  ((!(m:int) (n:int).
-        (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-        (int_of_num:num->int)0)
-   ==> (!(m:int) (n:int).
-            (int_mul:int->int->int) (m:int) (n:int) rem (m:int) =
-            (int_of_num:num->int)0)) [2] by MESON_TAC [INT_MUL_SYM];
-  !(m:int) (n:int).
-      (~((n:int) = (int_of_num:num->int)0)
-       ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-           (m:int)) /\
-      (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-      (int_of_num:num->int)0 [3]
+  ((!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m)
+   ==> (!m n. ~(m = (int_of_num 0)) ==> int_mul m n div m = n)) /\
+  ((!m n. int_mul m n rem n = (int_of_num 0))
+   ==> (!m n. int_mul m n rem m = (int_of_num 0))) [2]
+    by MESON_TAC [INT_MUL_SYM];
+  !m n.
+      (~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+      int_mul m n rem n = (int_of_num 0) [3]
   proof
     let m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (~((n:int) = (int_of_num:num->int)0)
-         ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-             (m:int)) /\
-        (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-        (int_of_num:num->int)0 [4]
+    n = (int_of_num 0)
+    ==> (~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+    int_mul m n rem n = (int_of_num 0) [4]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [5];
+      assume n = (int_of_num 0) [5];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_REM_0; INT_MUL_RZERO]),5;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (~((n:int) = (int_of_num:num->int)0)
-         ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-             (m:int)) /\
-        (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-        (int_of_num:num->int)0 [6]
+    ~(n = (int_of_num 0))
+    ==> (~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+    int_mul m n rem n = (int_of_num 0) [6]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [7];
-      (int_mul:int->int->int) (m:int) (n:int) =
-      (int_add:int->int->int) ((int_mul:int->int->int) (m:int) (n:int))
-      ((int_of_num:num->int)0) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)0) /\
-      (int_lt:int->int->bool) ((int_of_num:num->int)0)
-      ((int_abs:int->int) (n:int)) [8]
+      assume ~(n = (int_of_num 0)) [7];
+      int_mul m n = int_add (int_mul m n) (int_of_num 0) /\
+      int_le (int_of_num 0) (int_of_num 0) /\
+      int_lt (int_of_num 0) (int_abs n) [8]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),7;
-      (int_mul:int->int->int) (m:int) (n:int) div (n:int) = (m:int) /\
-      (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-      (int_of_num:num->int)0 [9]
+      int_mul m n div n = m /\ int_mul m n rem n = (int_of_num 0) [9]
         by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),7,8;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_REM_0; INT_MUL_RZERO]),7,9;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),4,6;
-  (!(m:int) (n:int).
-       ~((n:int) = (int_of_num:num->int)0)
-       ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-           (m:int)) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-       (int_of_num:num->int)0) [10]
+  (!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+  (!m n. int_mul m n rem n = (int_of_num 0)) [10]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),3;
-  (((!(m:int) (n:int).
-         ~((n:int) = (int_of_num:num->int)0)
-         ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-             (m:int))
-    ==> (!(m:int) (n:int).
-             ~((m:int) = (int_of_num:num->int)0)
-             ==> (int_mul:int->int->int) (m:int) (n:int) div (m:int) =
-                 (n:int))) /\
-   ((!(m:int) (n:int).
-         (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-         (int_of_num:num->int)0)
-    ==> (!(m:int) (n:int).
-             (int_mul:int->int->int) (m:int) (n:int) rem (m:int) =
-             (int_of_num:num->int)0))) /\
-  (!(m:int) (n:int).
-       ~((n:int) = (int_of_num:num->int)0)
-       ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-           (m:int)) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-       (int_of_num:num->int)0) [11]
+  (((!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m)
+    ==> (!m n. ~(m = (int_of_num 0)) ==> int_mul m n div m = n)) /\
+   ((!m n. int_mul m n rem n = (int_of_num 0))
+    ==> (!m n. int_mul m n rem m = (int_of_num 0)))) /\
+  (!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+  (!m n. int_mul m n rem n = (int_of_num 0)) [11]
     by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),2,10;
-  ((!(m:int) (n:int).
-        ~((n:int) = (int_of_num:num->int)0)
-        ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-            (m:int)) /\
-   (!(m:int) (n:int).
-        ~((m:int) = (int_of_num:num->int)0)
-        ==> (int_mul:int->int->int) (m:int) (n:int) div (m:int) =
-            (n:int))) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-       (int_of_num:num->int)0) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (m:int) =
-       (int_of_num:num->int)0) [12]
+  ((!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+   (!m n. ~(m = (int_of_num 0)) ==> int_mul m n div m = n)) /\
+  (!m n. int_mul m n rem n = (int_of_num 0)) /\
+  (!m n. int_mul m n rem m = (int_of_num 0)) [12]
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (TAUT
      (parse_term
@@ -6111,113 +4554,55 @@ proof
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
   "((!m n. ~(n = &0) ==> (m * n) div n = m) /\\\n    (!m n. ~(m = &0) ==> (m * n) div m = n)) /\\\n   ((!m n. (m * n) rem n = &0) /\\\n    (!m n. (m * n) rem m = &0))") (ACCEPT_TAC o CONJUNCT1)),12;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1532:16:INT_REM_MUL:0" {miz|(!(m:int) (n:int).
-     (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-     (int_of_num:num->int)0) /\
-(!(m:int) (n:int).
-     (int_mul:int->int->int) (m:int) (n:int) rem (m:int) =
-     (int_of_num:num->int)0) [1]
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1532:16:INT_REM_MUL:0" {miz|(!m n. int_mul m n rem n = (int_of_num 0)) /\
+(!m n. int_mul m n rem m = (int_of_num 0)) [1]
 proof
-  ((!(m:int) (n:int).
-        ~((n:int) = (int_of_num:num->int)0)
-        ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-            (m:int))
-   ==> (!(m:int) (n:int).
-            ~((m:int) = (int_of_num:num->int)0)
-            ==> (int_mul:int->int->int) (m:int) (n:int) div (m:int) =
-                (n:int))) /\
-  ((!(m:int) (n:int).
-        (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-        (int_of_num:num->int)0)
-   ==> (!(m:int) (n:int).
-            (int_mul:int->int->int) (m:int) (n:int) rem (m:int) =
-            (int_of_num:num->int)0)) [2] by MESON_TAC [INT_MUL_SYM];
-  !(m:int) (n:int).
-      (~((n:int) = (int_of_num:num->int)0)
-       ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-           (m:int)) /\
-      (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-      (int_of_num:num->int)0 [3]
+  ((!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m)
+   ==> (!m n. ~(m = (int_of_num 0)) ==> int_mul m n div m = n)) /\
+  ((!m n. int_mul m n rem n = (int_of_num 0))
+   ==> (!m n. int_mul m n rem m = (int_of_num 0))) [2]
+    by MESON_TAC [INT_MUL_SYM];
+  !m n.
+      (~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+      int_mul m n rem n = (int_of_num 0) [3]
   proof
     let m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> (~((n:int) = (int_of_num:num->int)0)
-         ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-             (m:int)) /\
-        (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-        (int_of_num:num->int)0 [4]
+    n = (int_of_num 0)
+    ==> (~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+    int_mul m n rem n = (int_of_num 0) [4]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [5];
+      assume n = (int_of_num 0) [5];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_REM_0; INT_MUL_RZERO]),5;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> (~((n:int) = (int_of_num:num->int)0)
-         ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-             (m:int)) /\
-        (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-        (int_of_num:num->int)0 [6]
+    ~(n = (int_of_num 0))
+    ==> (~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+    int_mul m n rem n = (int_of_num 0) [6]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [7];
-      (int_mul:int->int->int) (m:int) (n:int) =
-      (int_add:int->int->int) ((int_mul:int->int->int) (m:int) (n:int))
-      ((int_of_num:num->int)0) /\
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)0) /\
-      (int_lt:int->int->bool) ((int_of_num:num->int)0)
-      ((int_abs:int->int) (n:int)) [8]
+      assume ~(n = (int_of_num 0)) [7];
+      int_mul m n = int_add (int_mul m n) (int_of_num 0) /\
+      int_le (int_of_num 0) (int_of_num 0) /\
+      int_lt (int_of_num 0) (int_abs n) [8]
         by MIZ3_HOL_CONTEXT [""] (ASM_INT_ARITH_TAC),7;
-      (int_mul:int->int->int) (m:int) (n:int) div (n:int) = (m:int) /\
-      (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-      (int_of_num:num->int)0 [9]
+      int_mul m n div n = m /\ int_mul m n rem n = (int_of_num 0) [9]
         by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),7,8;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_REM_0; INT_MUL_RZERO]),7,9;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),4,6;
-  (!(m:int) (n:int).
-       ~((n:int) = (int_of_num:num->int)0)
-       ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-           (m:int)) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-       (int_of_num:num->int)0) [10]
+  (!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+  (!m n. int_mul m n rem n = (int_of_num 0)) [10]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),3;
-  (((!(m:int) (n:int).
-         ~((n:int) = (int_of_num:num->int)0)
-         ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-             (m:int))
-    ==> (!(m:int) (n:int).
-             ~((m:int) = (int_of_num:num->int)0)
-             ==> (int_mul:int->int->int) (m:int) (n:int) div (m:int) =
-                 (n:int))) /\
-   ((!(m:int) (n:int).
-         (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-         (int_of_num:num->int)0)
-    ==> (!(m:int) (n:int).
-             (int_mul:int->int->int) (m:int) (n:int) rem (m:int) =
-             (int_of_num:num->int)0))) /\
-  (!(m:int) (n:int).
-       ~((n:int) = (int_of_num:num->int)0)
-       ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-           (m:int)) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-       (int_of_num:num->int)0) [11]
+  (((!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m)
+    ==> (!m n. ~(m = (int_of_num 0)) ==> int_mul m n div m = n)) /\
+   ((!m n. int_mul m n rem n = (int_of_num 0))
+    ==> (!m n. int_mul m n rem m = (int_of_num 0)))) /\
+  (!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+  (!m n. int_mul m n rem n = (int_of_num 0)) [11]
     by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),2,10;
-  ((!(m:int) (n:int).
-        ~((n:int) = (int_of_num:num->int)0)
-        ==> (int_mul:int->int->int) (m:int) (n:int) div (n:int) =
-            (m:int)) /\
-   (!(m:int) (n:int).
-        ~((m:int) = (int_of_num:num->int)0)
-        ==> (int_mul:int->int->int) (m:int) (n:int) div (m:int) =
-            (n:int))) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (n:int) =
-       (int_of_num:num->int)0) /\
-  (!(m:int) (n:int).
-       (int_mul:int->int->int) (m:int) (n:int) rem (m:int) =
-       (int_of_num:num->int)0) [12]
+  ((!m n. ~(n = (int_of_num 0)) ==> int_mul m n div n = m) /\
+   (!m n. ~(m = (int_of_num 0)) ==> int_mul m n div m = n)) /\
+  (!m n. int_mul m n rem n = (int_of_num 0)) /\
+  (!m n. int_mul m n rem m = (int_of_num 0)) [12]
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (TAUT
      (parse_term
@@ -6229,422 +4614,219 @@ qed
 
 let INT_DIV_LT_EQ = Miz3_inline.prove
  (`!a b c. &0 < a ==> (b div a < c <=> b < a * c)`,
-  ("@binding:int.ml:1544:4:INT_DIV_LT_EQ:0", {miz|!(a:int) (b:int) (c:int).
-    (int_lt:int->int->bool) ((int_of_num:num->int)0) (a:int)
-    ==> (int_lt:int->int->bool) ((b:int) div (a:int)) (c:int) =
-        (int_lt:int->int->bool) (b:int)
-        ((int_mul:int->int->int) (a:int) (c:int)) [1]
+  ("@binding:int.ml:1544:4:INT_DIV_LT_EQ:0", {miz|!a b c.
+    int_lt (int_of_num 0) a
+    ==> int_lt (b div a) c = int_lt b (int_mul a c) [1]
 proof
-  !(n:num) (b:int) (c:int).
-      (int_lt:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)(n:num))
-      ==> (int_lt:int->int->bool)
-          ((b:int) div (int_of_num:num->int)(n:num))
-          (c:int) =
-          (int_lt:int->int->bool) (b:int)
-          ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-          (c:int)) [2]
+  !n b c.
+      int_lt (int_of_num 0) (int_of_num n)
+      ==> int_lt (b div (int_of_num n)) c =
+          int_lt b (int_mul (int_of_num n) c) [2]
   proof
     let n be num;
-    0 < (n:num)
-    ==> (!(b:int) (c:int).
-             (int_lt:int->int->bool)
-             ((b:int) div (int_of_num:num->int)(n:num))
-             (c:int) =
-             (int_lt:int->int->bool) (b:int)
-             ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-             (c:int))) [3]
+    0 < n
+    ==> (!b c.
+    int_lt (b div (int_of_num n)) c =
+    int_lt b (int_mul (int_of_num n) c)) [3]
     proof
-      assume 0 < (n:num) [4];
-      !(n':num) (n'':num).
-          ((n':num) DIV (n:num) < (n'':num)) =
-          ((n':num) < (n:num) * (n'':num)) [5]
+      assume 0 < n [4];
+      !n' n''. (n' DIV n < n'') = (n' < n * n'') [5]
         by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [RDIV_LT_EQ; LE_1]),4;
-      !(n':num).
-          (!(n'':num).
-               (int_lt:int->int->bool)
-               ((int_of_num:num->int)((n':num) DIV (n:num)))
-               ((int_of_num:num->int)(n'':num)) =
-               (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-               ((int_of_num:num->int)((n:num) * (n'':num)))) /\
-          (!(n'':num).
-               (int_lt:int->int->bool)
-               ((int_of_num:num->int)((n':num) DIV (n:num)))
-               ((int_neg:int->int) ((int_of_num:num->int)(n'':num))) =
-               (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-               ((int_neg:int->int)
-               ((int_of_num:num->int)((n:num) * (n'':num))))) [6]
+      !n'.
+          (!n''.
+               int_lt (int_of_num (n' DIV n)) (int_of_num n'') =
+               int_lt (int_of_num n') (int_of_num (n * n''))) /\
+          (!n''.
+               int_lt (int_of_num (n' DIV n))
+               (int_neg (int_of_num n'')) =
+               int_lt (int_of_num n') (int_neg (int_of_num (n * n'')))) [6]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_OF_NUM_LT; INT_ARITH (parse_term "~(&m:int < -- &n)")]),4,5;
-      !(n':num).
-          (!(n'':num).
-               (int_lt:int->int->bool)
-               ((int_of_num:num->int)((n':num) DIV (n:num)))
-               ((int_of_num:num->int)(n'':num)) =
-               (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-               ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-               ((int_of_num:num->int)(n'':num)))) /\
-          (!(n'':num).
-               (int_lt:int->int->bool)
-               ((int_of_num:num->int)((n':num) DIV (n:num)))
-               ((int_neg:int->int) ((int_of_num:num->int)(n'':num))) =
-               (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-               ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-               ((int_neg:int->int) ((int_of_num:num->int)(n'':num))))) [7]
+      !n'.
+          (!n''.
+               int_lt (int_of_num (n' DIV n)) (int_of_num n'') =
+               int_lt (int_of_num n')
+               (int_mul (int_of_num n) (int_of_num n''))) /\
+          (!n''.
+               int_lt (int_of_num (n' DIV n))
+               (int_neg (int_of_num n'')) =
+               int_lt (int_of_num n')
+               (int_mul (int_of_num n) (int_neg (int_of_num n'')))) [7]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_MUL_RNEG; INT_OF_NUM_MUL]),4,6;
-      !(n':num) (c:int).
-          (int_lt:int->int->bool)
-          ((int_of_num:num->int)(n':num) div
-           (int_of_num:num->int)(n:num))
-          (c:int) =
-          (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-          ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-          (c:int)) [8]
+      !n' c.
+          int_lt ((int_of_num n') div (int_of_num n)) c =
+          int_lt (int_of_num n') (int_mul (int_of_num n) c) [8]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_OF_NUM_DIV; FORALL_INT_CASES]),4,7;
-      (!(n':num) (c:int).
-           (int_lt:int->int->bool)
-           ((int_of_num:num->int)(n':num) div
-            (int_of_num:num->int)(n:num))
-           (c:int) =
-           (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-           ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-           (c:int)))
-      ==> (!(n':num) (c:int).
-               (int_lt:int->int->bool)
-               ((int_neg:int->int) ((int_of_num:num->int)(n':num)) div
-                (int_of_num:num->int)(n:num))
-               (c:int) =
-               (int_lt:int->int->bool)
-               ((int_neg:int->int) ((int_of_num:num->int)(n':num)))
-               ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-               (c:int))) [9]
+      (!n' c.
+           int_lt ((int_of_num n') div (int_of_num n)) c =
+           int_lt (int_of_num n') (int_mul (int_of_num n) c))
+      ==> (!n' c.
+               int_lt (int_neg (int_of_num n') div (int_of_num n)) c =
+               int_lt (int_neg (int_of_num n'))
+               (int_mul (int_of_num n) c)) [9]
       proof
-        assume !(n':num) (c:int).
-                   (int_lt:int->int->bool)
-                   ((int_of_num:num->int)(n':num) div
-                    (int_of_num:num->int)(n:num))
-                   (c:int) =
-                   (int_lt:int->int->bool)
-                   ((int_of_num:num->int)(n':num))
-                   ((int_mul:int->int->int)
-                    ((int_of_num:num->int)(n:num))
-                   (c:int)) [10];
-        !(m:num) (c:int).
-            (int_lt:int->int->bool)
-            ((int_neg:int->int) ((int_of_num:num->int)(m:num)) div
-             (int_of_num:num->int)(n:num))
-            (c:int) =
-            (int_lt:int->int->bool)
-            ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-            ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-            (c:int)) [11]
+        assume !n' c.
+                   int_lt ((int_of_num n') div (int_of_num n)) c =
+                   int_lt (int_of_num n') (int_mul (int_of_num n) c) [10];
+        !m c.
+            int_lt (int_neg (int_of_num m) div (int_of_num n)) c =
+            int_lt (int_neg (int_of_num m)) (int_mul (int_of_num n) c) [11]
         proof
           let m be num;
-          (int_of_num:num->int)(m:num) rem (int_of_num:num->int)(n:num) =
-          (int_of_num:num->int)0
-          ==> (!(c:int).
-                   (int_lt:int->int->bool)
-                   ((int_neg:int->int)
-                   ((int_of_num:num->int)(m:num) div
-                    (int_of_num:num->int)(n:num)))
-                   (c:int) =
-                   (int_lt:int->int->bool)
-                   ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-                   ((int_mul:int->int->int)
-                    ((int_of_num:num->int)(n:num))
-                   (c:int))) [12]
+          (int_of_num m) rem (int_of_num n) = (int_of_num 0)
+          ==> (!c.
+                   int_lt (int_neg ((int_of_num m) div (int_of_num n)))
+                   c =
+                   int_lt (int_neg (int_of_num m))
+                   (int_mul (int_of_num n) c)) [12]
           proof
-            assume (int_of_num:num->int)(m:num) rem
-                   (int_of_num:num->int)(n:num) =
-                   (int_of_num:num->int)0 [13];
-            !(r:int) (q:int).
-                (int_of_num:num->int)(m:num) rem
-                (int_of_num:num->int)(n:num) =
-                (r:int)
-                ==> (int_of_num:num->int)(m:num) div
-                    (int_of_num:num->int)(n:num) =
-                    (q:int)
-                ==> (r:int) = (int_of_num:num->int)0
-                ==> (~((int_of_num:num->int)(n:num) =
-                       (int_of_num:num->int)0)
-                     ==> (int_of_num:num->int)(m:num) =
-                         (int_add:int->int->int)
-                         ((int_mul:int->int->int) (q:int)
-                         ((int_of_num:num->int)(n:num)))
-                         (r:int) /\
-                         (int_le:int->int->bool)
-                         ((int_of_num:num->int)0)
-                         (r:int) /\
-                         (int_lt:int->int->bool) (r:int)
-                         ((int_abs:int->int)
-                         ((int_of_num:num->int)(n:num))))
-                ==> (!(c:int).
-                         (int_lt:int->int->bool)
-                         ((int_neg:int->int) (q:int))
-                         (c:int) =
-                         (int_lt:int->int->bool)
-                         ((int_neg:int->int)
-                         ((int_of_num:num->int)(m:num)))
-                         ((int_mul:int->int->int)
-                          ((int_of_num:num->int)(n:num))
-                         (c:int))) [14]
+            assume (int_of_num m) rem (int_of_num n) = (int_of_num 0) [13];
+            !r q.
+                (int_of_num m) rem (int_of_num n) = r
+                ==> (int_of_num m) div (int_of_num n) = q
+                ==> r = (int_of_num 0)
+                ==> (~((int_of_num n) = (int_of_num 0))
+                     ==> (int_of_num m) =
+                         int_add (int_mul q (int_of_num n)) r /\
+                         int_le (int_of_num 0) r /\
+                         int_lt r (int_abs (int_of_num n)))
+                ==> (!c.
+                         int_lt (int_neg q) c =
+                         int_lt (int_neg (int_of_num m))
+                         (int_mul (int_of_num n) c)) [14]
             proof
               let r q be int;
-              assume (int_of_num:num->int)(m:num) rem
-                     (int_of_num:num->int)(n:num) =
-                     (r:int) [15];
-              assume (int_of_num:num->int)(m:num) div
-                     (int_of_num:num->int)(n:num) =
-                     (q:int) [16];
-              assume (r:int) = (int_of_num:num->int)0 [17];
-              (int_of_num:num->int)(m:num) =
-              (int_add:int->int->int)
-              ((int_mul:int->int->int) (q:int)
-              ((int_of_num:num->int)(n:num)))
-              ((int_of_num:num->int)0) /\
-              (int_le:int->int->bool) ((int_of_num:num->int)0)
-              ((int_of_num:num->int)0) /\
-              (int_lt:int->int->bool) ((int_of_num:num->int)0)
-              ((int_abs:int->int) ((int_of_num:num->int)(n:num)))
-              ==> (!(c:int).
-                       (int_lt:int->int->bool)
-                       ((int_neg:int->int) (q:int))
-                       (c:int) =
-                       (int_lt:int->int->bool)
-                       ((int_neg:int->int)
-                       ((int_add:int->int->int)
-                        ((int_mul:int->int->int) (q:int)
-                        ((int_of_num:num->int)(n:num)))
-                       ((int_of_num:num->int)0)))
-                       ((int_mul:int->int->int)
-                        ((int_of_num:num->int)(n:num))
-                       (c:int))) [18]
+              assume (int_of_num m) rem (int_of_num n) = r [15];
+              assume (int_of_num m) div (int_of_num n) = q [16];
+              assume r = (int_of_num 0) [17];
+              (int_of_num m) =
+              int_add (int_mul q (int_of_num n)) (int_of_num 0) /\
+              int_le (int_of_num 0) (int_of_num 0) /\
+              int_lt (int_of_num 0) (int_abs (int_of_num n))
+              ==> (!c.
+                       int_lt (int_neg q) c =
+                       int_lt
+                       (int_neg
+                       (int_add (int_mul q (int_of_num n))
+                       (int_of_num 0)))
+                       (int_mul (int_of_num n) c)) [18]
               proof
-                assume (int_of_num:num->int)(m:num) =
-                       (int_add:int->int->int)
-                       ((int_mul:int->int->int) (q:int)
-                       ((int_of_num:num->int)(n:num)))
-                       ((int_of_num:num->int)0) /\
-                       (int_le:int->int->bool) ((int_of_num:num->int)0)
-                       ((int_of_num:num->int)0) /\
-                       (int_lt:int->int->bool) ((int_of_num:num->int)0)
-                       ((int_abs:int->int)
-                       ((int_of_num:num->int)(n:num))) [19];
-                !(c:int).
-                    (int_lt:int->int->bool)
-                    ((int_neg:int->int) (q:int))
-                    (c:int) =
-                    (int_lt:int->int->bool)
-                    ((int_mul:int->int->int)
-                     ((int_of_num:num->int)(n:num))
-                    ((int_neg:int->int) (q:int)))
-                    ((int_mul:int->int->int)
-                     ((int_of_num:num->int)(n:num))
-                    (c:int)) [20]
+                assume (int_of_num m) =
+                       int_add (int_mul q (int_of_num n))
+                       (int_of_num 0) /\
+                       int_le (int_of_num 0) (int_of_num 0) /\
+                       int_lt (int_of_num 0) (int_abs (int_of_num n)) [19];
+                !c.
+                    int_lt (int_neg q) c =
+                    int_lt (int_mul (int_of_num n) (int_neg q))
+                    (int_mul (int_of_num n) c) [20]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INT_LT_LMUL_EQ; INT_OF_NUM_LT]),4,10,17,16,15,19;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INT_ARITH (parse_term "--(q * &n + &0:int) = &n * --q")]),4,10,17,16,15,19,20;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [INT_OF_NUM_EQ; LE_1]),4,10,17,16,15,18;
-            (~((int_of_num:num->int)(n:num) = (int_of_num:num->int)0)
-             ==> (int_of_num:num->int)(m:num) =
-                 (int_add:int->int->int)
-                 ((int_mul:int->int->int)
-                  ((int_of_num:num->int)(m:num) div
-                   (int_of_num:num->int)(n:num))
-                 ((int_of_num:num->int)(n:num)))
-                 ((int_of_num:num->int)(m:num) rem
-                  (int_of_num:num->int)(n:num)) /\
-                 (int_le:int->int->bool) ((int_of_num:num->int)0)
-                 ((int_of_num:num->int)(m:num) rem
-                  (int_of_num:num->int)(n:num)) /\
-                 (int_lt:int->int->bool)
-                 ((int_of_num:num->int)(m:num) rem
-                  (int_of_num:num->int)(n:num))
-                 ((int_abs:int->int) ((int_of_num:num->int)(n:num))))
-            ==> (!(c:int).
-                     (int_lt:int->int->bool)
-                     ((int_neg:int->int)
-                     ((int_of_num:num->int)(m:num) div
-                      (int_of_num:num->int)(n:num)))
-                     (c:int) =
-                     (int_lt:int->int->bool)
-                     ((int_neg:int->int)
-                     ((int_of_num:num->int)(m:num)))
-                     ((int_mul:int->int->int)
-                      ((int_of_num:num->int)(n:num))
-                     (c:int))) [21]
+            (~((int_of_num n) = (int_of_num 0))
+             ==> (int_of_num m) =
+                 int_add
+                 (int_mul ((int_of_num m) div (int_of_num n))
+                 (int_of_num n))
+                 ((int_of_num m) rem (int_of_num n)) /\
+                 int_le (int_of_num 0)
+                 ((int_of_num m) rem (int_of_num n)) /\
+                 int_lt ((int_of_num m) rem (int_of_num n))
+                 (int_abs (int_of_num n)))
+            ==> (!c.
+                     int_lt
+                     (int_neg ((int_of_num m) div (int_of_num n)))
+                     c =
+                     int_lt (int_neg (int_of_num m))
+                     (int_mul (int_of_num n) c)) [21]
               by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY ABBREV_TAC [parse_term "q = &m div &n"; parse_term "r = &m rem &n"]),4,10,13,14;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPECL [parse_term "&m:int"; parse_term "&n:int"] INT_DIVISION)),4,10,13,21;
-          ~((int_of_num:num->int)(m:num) rem
-            (int_of_num:num->int)(n:num) =
-            (int_of_num:num->int)0)
-          ==> (!(c:int).
-                   (int_lt:int->int->bool)
-                   ((int_sub:int->int->int)
-                    ((int_neg:int->int)
-                    ((int_of_num:num->int)(m:num) div
-                     (int_of_num:num->int)(n:num)))
-                   ((int_sgn:int->int) ((int_of_num:num->int)(n:num))))
-                   (c:int) =
-                   (int_lt:int->int->bool)
-                   ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-                   ((int_mul:int->int->int)
-                    ((int_of_num:num->int)(n:num))
-                   (c:int))) [22]
+          ~((int_of_num m) rem (int_of_num n) = (int_of_num 0))
+          ==> (!c.
+                   int_lt
+                   (int_sub
+                    (int_neg ((int_of_num m) div (int_of_num n)))
+                   (int_sgn (int_of_num n)))
+                   c =
+                   int_lt (int_neg (int_of_num m))
+                   (int_mul (int_of_num n) c)) [22]
           proof
-            assume ~((int_of_num:num->int)(m:num) rem
-                     (int_of_num:num->int)(n:num) =
-                     (int_of_num:num->int)0) [23];
-            !(c:int).
-                ~((int_of_num:num->int)(m:num) =
-                  (int_mul:int->int->int)
-                  ((int_of_num:num->int)(n:num))
-                  ((int_neg:int->int) (c:int))) [24]
+            assume ~((int_of_num m) rem (int_of_num n) =
+                     (int_of_num 0)) [23];
+            !c. ~((int_of_num m) = int_mul (int_of_num n) (int_neg c)) [24]
               by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [INT_REM_MUL]),4,10,23;
-            !(c:int).
-                ~(int_lt:int->int->bool) ((int_of_num:num->int)(m:num))
-                 ((int_mul:int->int->int)
-                  ((int_of_num:num->int)(n:num))
-                 ((int_neg:int->int) (c:int))) =
-                (int_lt:int->int->bool)
-                ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-                ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-                (c:int)) [25]
+            !c.
+                ~int_lt (int_of_num m)
+                 (int_mul (int_of_num n) (int_neg c)) =
+                int_lt (int_neg (int_of_num m))
+                (int_mul (int_of_num n) c) [25]
               by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
   [INT_ARITH
      (parse_term "(~(m:int < n * --c) <=> --m < n * c) <=> ~(m = n * --c)")]),4,10,23,24;
-            !(c:int).
-                (int_le:int->int->bool)
-                ((int_neg:int->int)
-                ((int_of_num:num->int)(m:num) div
-                 (int_of_num:num->int)(n:num)))
-                (c:int) =
-                (int_lt:int->int->bool)
-                ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-                ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-                (c:int)) [26]
+            !c.
+                int_le (int_neg ((int_of_num m) div (int_of_num n))) c =
+                int_lt (int_neg (int_of_num m))
+                (int_mul (int_of_num n) c) [26]
               by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [INT_ARITH (parse_term "--a:int <= b <=> ~(a < --b)")]),4,10,23,25;
-            !(c:int).
-                (int_lt:int->int->bool)
-                ((int_sub:int->int->int)
-                 ((int_neg:int->int)
-                 ((int_of_num:num->int)(m:num) div
-                  (int_of_num:num->int)(n:num)))
-                ((int_of_num:num->int)1))
-                (c:int) =
-                (int_lt:int->int->bool)
-                ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-                ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-                (c:int)) [27]
+            !c.
+                int_lt
+                (int_sub (int_neg ((int_of_num m) div (int_of_num n)))
+                (int_of_num 1))
+                c =
+                int_lt (int_neg (int_of_num m))
+                (int_mul (int_of_num n) c) [27]
               by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [INT_LT_SUB_RADD; GSYM INT_LE_DISCRETE]),4,10,23,26;
-            !(c:int).
-                (int_lt:int->int->bool)
-                ((int_sub:int->int->int)
-                 ((int_neg:int->int)
-                 ((int_of_num:num->int)(m:num) div
-                  (int_of_num:num->int)(n:num)))
-                ((int_sgn:int->int) ((int_of_num:num->int)(n:num))))
-                (c:int) =
-                (int_lt:int->int->bool)
-                ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-                ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-                (c:int)) [28]
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [INT_SGN; INT_OF_NUM_LT; LE_1]),4,10,23,27;
-          qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),4,10,23,28;
-          !(c:int).
-              (int_lt:int->int->bool)
-              (if (int_of_num:num->int)(m:num) rem
-                  (int_of_num:num->int)(n:num) =
-                  (int_of_num:num->int)0
-               then (int_neg:int->int)
-                    ((int_of_num:num->int)(m:num) div
-                     (int_of_num:num->int)(n:num))
-               else (int_sub:int->int->int)
-                    ((int_neg:int->int)
-                    ((int_of_num:num->int)(m:num) div
-                     (int_of_num:num->int)(n:num)))
-                    ((int_sgn:int->int) ((int_of_num:num->int)(n:num))))
-              (c:int) =
-              (int_lt:int->int->bool)
-              ((int_neg:int->int) ((int_of_num:num->int)(m:num)))
-              ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-              (c:int)) [29]
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [INT_SGN; INT_OF_NUM_LT; LE_1]),4,10,23,27;
+          !c.
+              int_lt
+              (if (int_of_num m) rem (int_of_num n) = (int_of_num 0)
+               then int_neg ((int_of_num m) div (int_of_num n))
+               else int_sub
+                    (int_neg ((int_of_num m) div (int_of_num n)))
+                    (int_sgn (int_of_num n)))
+              c =
+              int_lt (int_neg (int_of_num m))
+              (int_mul (int_of_num n) c) [28]
             by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),4,10,12,22;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [INT_DIV_LNEG]),4,10,29;
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [INT_DIV_LNEG]),4,10,28;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "m:num")),4,10,11;
-      (!(n':num) (c:int).
-           (int_lt:int->int->bool)
-           ((int_of_num:num->int)(n':num) div
-            (int_of_num:num->int)(n:num))
-           (c:int) =
-           (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-           ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-           (c:int))) /\
-      ((!(n':num) (c:int).
-            (int_lt:int->int->bool)
-            ((int_of_num:num->int)(n':num) div
-             (int_of_num:num->int)(n:num))
-            (c:int) =
-            (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-            ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-            (c:int)))
-       ==> (!(n':num) (c:int).
-                (int_lt:int->int->bool)
-                ((int_neg:int->int) ((int_of_num:num->int)(n':num)) div
-                 (int_of_num:num->int)(n:num))
-                (c:int) =
-                (int_lt:int->int->bool)
-                ((int_neg:int->int) ((int_of_num:num->int)(n':num)))
-                ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-                (c:int)))) [30]
+      (!n' c.
+           int_lt ((int_of_num n') div (int_of_num n)) c =
+           int_lt (int_of_num n') (int_mul (int_of_num n) c)) /\
+      ((!n' c.
+            int_lt ((int_of_num n') div (int_of_num n)) c =
+            int_lt (int_of_num n') (int_mul (int_of_num n) c))
+       ==> (!n' c.
+                int_lt (int_neg (int_of_num n') div (int_of_num n)) c =
+                int_lt (int_neg (int_of_num n'))
+                (int_mul (int_of_num n) c))) [29]
         by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,8,9;
-      (!(n':num) (c:int).
-           (int_lt:int->int->bool)
-           ((int_of_num:num->int)(n':num) div
-            (int_of_num:num->int)(n:num))
-           (c:int) =
-           (int_lt:int->int->bool) ((int_of_num:num->int)(n':num))
-           ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-           (c:int))) /\
-      (!(n':num) (c:int).
-           (int_lt:int->int->bool)
-           ((int_neg:int->int) ((int_of_num:num->int)(n':num)) div
-            (int_of_num:num->int)(n:num))
-           (c:int) =
-           (int_lt:int->int->bool)
-           ((int_neg:int->int) ((int_of_num:num->int)(n':num)))
-           ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-           (c:int))) [31]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (TAUT (parse_term "p /\\ (p ==> q) ==> p /\\ q"))),4,30;
+      (!n' c.
+           int_lt ((int_of_num n') div (int_of_num n)) c =
+           int_lt (int_of_num n') (int_mul (int_of_num n) c)) /\
+      (!n' c.
+           int_lt (int_neg (int_of_num n') div (int_of_num n)) c =
+           int_lt (int_neg (int_of_num n')) (int_mul (int_of_num n) c)) [30]
+        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (TAUT (parse_term "p /\\ (p ==> q) ==> p /\\ q"))),4,29;
     qed
-      by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [FORALL_INT_CASES]),4,31;
+      by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [FORALL_INT_CASES]),4,30;
   qed
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RIGHT_FORALL_IMP_THM; INT_OF_NUM_LT]),3;
-  (!(n:num) (b:int) (c:int).
-       (int_lt:int->int->bool) ((int_of_num:num->int)0)
-       ((int_of_num:num->int)(n:num))
-       ==> (int_lt:int->int->bool)
-           ((b:int) div (int_of_num:num->int)(n:num))
-           (c:int) =
-           (int_lt:int->int->bool) (b:int)
-           ((int_mul:int->int->int) ((int_of_num:num->int)(n:num))
-           (c:int))) /\
-  (!(n:num) (b:int) (c:int).
-       (int_lt:int->int->bool) ((int_of_num:num->int)0)
-       ((int_neg:int->int) ((int_of_num:num->int)(n:num)))
-       ==> (int_lt:int->int->bool)
-           ((b:int) div
-            (int_neg:int->int) ((int_of_num:num->int)(n:num)))
-           (c:int) =
-           (int_lt:int->int->bool) (b:int)
-           ((int_mul:int->int->int)
-            ((int_neg:int->int) ((int_of_num:num->int)(n:num)))
-           (c:int))) [32]
+  (!n b c.
+       int_lt (int_of_num 0) (int_of_num n)
+       ==> int_lt (b div (int_of_num n)) c =
+           int_lt b (int_mul (int_of_num n) c)) /\
+  (!n b c.
+       int_lt (int_of_num 0) (int_neg (int_of_num n))
+       ==> int_lt (b div int_neg (int_of_num n)) c =
+           int_lt b (int_mul (int_neg (int_of_num n)) c)) [31]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_ARITH (parse_term "~(&0:int < -- &n)")]),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [FORALL_INT_CASES]),32;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [FORALL_INT_CASES]),31;
 |miz}));;
 
 let INT_LE_DIV_EQ = Miz3_inline.prove
@@ -6701,599 +4883,309 @@ proof
 qed by GEN_REWRITE_TAC BINDER_CONV [FORALL_INT_CASES], sufficient;
 |miz}));;
 
-let INT_DIV_DIV,INT_REM_MUL_REM = ((Miz3_inline.theorem "@binding:int.ml:1599:4:INT_DIV_DIV:0" {miz|!(m:int) (n:int) (p:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-    ==> (m:int) div (n:int) div (p:int) =
-        (m:int) div (int_mul:int->int->int) (n:int) (p:int) [1]
+let INT_DIV_DIV,INT_REM_MUL_REM = ((Miz3_inline.theorem "@binding:int.ml:1599:4:INT_DIV_DIV:0" {miz|!m n p. int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p [1]
 proof
-  !(p:int) (m:int) (n:int).
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [2]
+  !p m n.
+      (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+      (int_le (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [2]
   proof
     let p m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) div (n:int) div (p:int) =
-             (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-        ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (n:int)
-             (((m:int) div (n:int)) rem (p:int)))
-             ((m:int) rem (n:int))) [3]
+    n = (int_of_num 0)
+    ==> (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+    (int_le (int_of_num 0) n
+    ==> m rem int_mul n p = int_add (int_mul n ((m div n) rem p)) (m rem n)) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC
   [INT_MUL_LZERO; INT_DIV_0; INT_REM_0; INT_DIV_ZERO; INT_ADD_LID; INT_LE_LT]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) div (n:int) div (p:int) =
-             (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-        ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (n:int)
-             (((m:int) div (n:int)) rem (p:int)))
-             ((m:int) rem (n:int))) [5]
+    ~(n = (int_of_num 0))
+    ==> (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+    (int_le (int_of_num 0) n
+    ==> m rem int_mul n p = int_add (int_mul n ((m div n) rem p)) (m rem n)) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-      ==> ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) div (n:int) div (p:int) =
-               (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-          ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-               (int_add:int->int->int)
-               ((int_mul:int->int->int) (n:int)
-               (((m:int) div (n:int)) rem (p:int)))
-               ((m:int) rem (n:int))) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      int_lt (int_of_num 0) n
+      ==> (int_lt (int_of_num 0) n
+           ==> m div n div p = m div int_mul n p) /\
+          (int_lt (int_of_num 0) n
+           ==> m rem int_mul n p =
+               int_add (int_mul n ((m div n) rem p)) (m rem n)) [7]
       proof
-        assume (int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int) [8];
-        (p:int) = (int_of_num:num->int)0
-        ==> (m:int) div (n:int) div (p:int) =
-            (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-            (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) (n:int)
-            (((m:int) div (n:int)) rem (p:int)))
-            ((m:int) rem (n:int)) [9]
+        assume int_lt (int_of_num 0) n [8];
+        p = (int_of_num 0)
+        ==> m div n div p = m div int_mul n p /\
+            m rem int_mul n p =
+            int_add (int_mul n ((m div n) rem p)) (m rem n) [9]
         proof
-          assume (p:int) = (int_of_num:num->int)0 [10];
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int) ((m:int) div (n:int)))
-          ((int_sub:int->int->int) (m:int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))) [11]
+          assume p = (int_of_num 0) [10];
+          m =
+          int_add (int_mul n (m div n))
+          (int_sub m (int_mul (m div n) n)) [11]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),6,8,10;
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int) ((m:int) div (n:int)))
-          ((m:int) rem (n:int)) [12]
+          m = int_add (int_mul n (m div n)) (m rem n) [12]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [INT_REM_DIV]),6,8,10,11;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [INT_MUL_RZERO; INT_DIV_0; INT_REM_0]),6,8,10,12;
-        ~((p:int) = (int_of_num:num->int)0)
-        ==> (m:int) div (n:int) div (p:int) =
-            (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-            (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) (n:int)
-            (((m:int) div (n:int)) rem (p:int)))
-            ((m:int) rem (n:int)) [13]
+        ~(p = (int_of_num 0))
+        ==> m div n div p = m div int_mul n p /\
+            m rem int_mul n p =
+            int_add (int_mul n ((m div n) rem p)) (m rem n) [13]
         proof
-          assume ~((p:int) = (int_of_num:num->int)0) [14];
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-          ((int_mul:int->int->int) (n:int) (p:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((m:int) div (n:int))
-           ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-           (p:int))))
-          ((int_sub:int->int->int) (m:int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int)))) [15]
+          assume ~(p = (int_of_num 0)) [14];
+          m =
+          int_add (int_mul (m div n div p) (int_mul n p))
+          (int_add
+           (int_mul n (int_sub (m div n) (int_mul (m div n div p) p)))
+          (int_sub m (int_mul (m div n) n))) [15]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),6,8,14;
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-          ((int_mul:int->int->int) (n:int) (p:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) [16]
+          m =
+          int_add (int_mul (m div n div p) (int_mul n p))
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) [16]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [INT_REM_DIV]),6,8,14,15;
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) [17]
+          int_le (int_of_num 0)
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) [17]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [INT_LE_ADD; INT_LE_MUL; INT_LT_IMP_LE; INT_DIVISION]),6,8,14;
-          (int_lt:int->int->bool) (((m:int) div (n:int)) rem (p:int))
-          ((int_abs:int->int) (p:int)) [18]
+          int_lt ((m div n) rem p) (int_abs p) [18]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [INT_DIVISION]),6,8,14;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((int_mul:int->int->int) (n:int)
-          ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-          ((int_of_num:num->int)1))) [19]
+          int_le (int_mul n ((m div n) rem p))
+          (int_mul n (int_sub (int_abs p) (int_of_num 1))) [19]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [INT_LE_LMUL_EQ; INT_LE_SUB_LADD; GSYM INT_LT_DISCRETE]),6,8,14,18;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((int_mul:int->int->int) (n:int)
-          ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-          ((int_of_num:num->int)1))) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int)) (n:int) [20]
+          int_le (int_mul n ((m div n) rem p))
+          (int_mul n (int_sub (int_abs p) (int_of_num 1))) /\
+          int_lt (m rem n) n [20]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [INT_LT_REM]),6,8,14,19;
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int)) [21]
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n) [21]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_LET_ADD2),6,8,14,20;
-          (int_le:int->int->bool) (n:int) ((int_abs:int->int) (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((int_abs:int->int) (p:int)) [22]
+          int_le n (int_abs n) /\ int_le (int_of_num 0) (int_abs p) [22]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),6,8,14;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) (n:int)
-          ((int_abs:int->int) (p:int)))
-          ((int_mul:int->int->int) ((int_abs:int->int) (n:int))
-          ((int_abs:int->int) (p:int))) [23]
+          int_le (int_mul n (int_abs p))
+          (int_mul (int_abs n) (int_abs p)) [23]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_LE_RMUL),6,8,14,22;
-          (int_le:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [24]
+          int_le
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n)
+          (int_abs (int_mul n p)) [24]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
   [INT_ARITH (parse_term "n * (p - &1) + n:int = n * p"); INT_ABS_MUL]),6,8,14,23;
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int)) /\
-          (int_le:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [25]
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n) /\
+          int_le
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n)
+          (int_abs (int_mul n p)) [25]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),6,8,14,21,24;
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [26]
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_abs (int_mul n p)) [26]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRANS_TAC INT_LTE_TRANS (parse_term "n * (abs p - &1) + n:int")),6,8,14,25;
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-          ((int_mul:int->int->int) (n:int) (p:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [27]
+          m =
+          int_add (int_mul (m div n div p) (int_mul n p))
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) /\
+          int_le (int_of_num 0)
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) /\
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_abs (int_mul n p)) [27]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 3 (REPEAT CONJ_TAC),6,8,14,16,17,26;
-          (m:int) div (int_mul:int->int->int) (n:int) (p:int) =
-          (m:int) div (n:int) div (p:int) /\
-          (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)) [28]
+          m div int_mul n p = m div n div p /\
+          m rem int_mul n p =
+          int_add (int_mul n ((m div n) rem p)) (m rem n) [28]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,8,14,27;
-          (m:int) div (n:int) div (p:int) =
-          (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-          (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)) [29]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [EQ_SYM_EQ]),6,8,14,28;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [INT_MUL_RZERO; INT_DIV_0; INT_REM_0]),6,8,14,29;
-        (m:int) div (n:int) div (p:int) =
-        (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-        (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) (n:int)
-        (((m:int) div (n:int)) rem (p:int)))
-        ((m:int) rem (n:int)) [30]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [EQ_SYM_EQ]),6,8,14,28;
+        m div n div p = m div int_mul n p /\
+        m rem int_mul n p =
+        int_add (int_mul n ((m div n) rem p)) (m rem n) [29]
           by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "p:int = &0")),6,8,9,13;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,30;
-      ~(int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-      ==> ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) div (n:int) div (p:int) =
-               (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-          ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-               (int_add:int->int->int)
-               ((int_mul:int->int->int) (n:int)
-               (((m:int) div (n:int)) rem (p:int)))
-               ((m:int) rem (n:int))) [31]
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,29;
+      ~int_lt (int_of_num 0) n
+      ==> (int_lt (int_of_num 0) n
+           ==> m div n div p = m div int_mul n p) /\
+          (int_lt (int_of_num 0) n
+           ==> m rem int_mul n p =
+               int_add (int_mul n ((m div n) rem p)) (m rem n)) [30]
       proof
-        assume ~(int_lt:int->int->bool) ((int_of_num:num->int)0)
-                (n:int) [32];
-      qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),6,32;
-      ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-      ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [33]
-        by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "&0:int < n")),6,7,31;
+        assume ~int_lt (int_of_num 0) n [31];
+      qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),6,31;
+      (int_lt (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+      (int_lt (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [32]
+        by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "&0:int < n")),6,7,30;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC
-  [INT_MUL_LZERO; INT_DIV_0; INT_REM_0; INT_DIV_ZERO; INT_ADD_LID; INT_LE_LT]),6,33;
+  [INT_MUL_LZERO; INT_DIV_0; INT_REM_0; INT_DIV_ZERO; INT_ADD_LID; INT_LE_LT]),6,32;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  !(m:int) (n:int) (p:int).
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [34]
+  !m n p.
+      (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+      (int_le (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [33]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (!(m:int) (n:int) (p:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-  (!(m:int) (n:int) (p:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [35]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),34;
+  (!m n p.
+       int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+  (!m n p.
+       int_le (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [34]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),33;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n p. &0 <= n ==> (m div n) div p = m div (n * p)) /\\\n   (!m n p. &0 <= n ==> m rem (n * p) = n * (m div n) rem p + m rem n)") (ACCEPT_TAC o CONJUNCT1)),35;
-|miz}),(Miz3_inline.theorem "@binding:int.ml:1599:16:INT_REM_MUL_REM:0" {miz|!(m:int) (n:int) (p:int).
-    (int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-    ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) (n:int)
-        (((m:int) div (n:int)) rem (p:int)))
-        ((m:int) rem (n:int)) [1]
+  "(!m n p. &0 <= n ==> (m div n) div p = m div (n * p)) /\\\n   (!m n p. &0 <= n ==> m rem (n * p) = n * (m div n) rem p + m rem n)") (ACCEPT_TAC o CONJUNCT1)),34;
+|miz}),(Miz3_inline.theorem "@binding:int.ml:1599:16:INT_REM_MUL_REM:0" {miz|!m n p.
+    int_le (int_of_num 0) n
+    ==> m rem int_mul n p =
+        int_add (int_mul n ((m div n) rem p)) (m rem n) [1]
 proof
-  !(p:int) (m:int) (n:int).
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [2]
+  !p m n.
+      (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+      (int_le (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [2]
   proof
     let p m n be int;
-    (n:int) = (int_of_num:num->int)0
-    ==> ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) div (n:int) div (p:int) =
-             (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-        ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (n:int)
-             (((m:int) div (n:int)) rem (p:int)))
-             ((m:int) rem (n:int))) [3]
+    n = (int_of_num 0)
+    ==> (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+    (int_le (int_of_num 0) n
+    ==> m rem int_mul n p = int_add (int_mul n ((m div n) rem p)) (m rem n)) [3]
     proof
-      assume (n:int) = (int_of_num:num->int)0 [4];
+      assume n = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC
   [INT_MUL_LZERO; INT_DIV_0; INT_REM_0; INT_DIV_ZERO; INT_ADD_LID; INT_LE_LT]),4;
-    ~((n:int) = (int_of_num:num->int)0)
-    ==> ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) div (n:int) div (p:int) =
-             (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-        ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-         ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (n:int)
-             (((m:int) div (n:int)) rem (p:int)))
-             ((m:int) rem (n:int))) [5]
+    ~(n = (int_of_num 0))
+    ==> (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+    (int_le (int_of_num 0) n
+    ==> m rem int_mul n p = int_add (int_mul n ((m div n) rem p)) (m rem n)) [5]
     proof
-      assume ~((n:int) = (int_of_num:num->int)0) [6];
-      (int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-      ==> ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) div (n:int) div (p:int) =
-               (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-          ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-               (int_add:int->int->int)
-               ((int_mul:int->int->int) (n:int)
-               (((m:int) div (n:int)) rem (p:int)))
-               ((m:int) rem (n:int))) [7]
+      assume ~(n = (int_of_num 0)) [6];
+      int_lt (int_of_num 0) n
+      ==> (int_lt (int_of_num 0) n
+           ==> m div n div p = m div int_mul n p) /\
+          (int_lt (int_of_num 0) n
+           ==> m rem int_mul n p =
+               int_add (int_mul n ((m div n) rem p)) (m rem n)) [7]
       proof
-        assume (int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int) [8];
-        (p:int) = (int_of_num:num->int)0
-        ==> (m:int) div (n:int) div (p:int) =
-            (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-            (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) (n:int)
-            (((m:int) div (n:int)) rem (p:int)))
-            ((m:int) rem (n:int)) [9]
+        assume int_lt (int_of_num 0) n [8];
+        p = (int_of_num 0)
+        ==> m div n div p = m div int_mul n p /\
+            m rem int_mul n p =
+            int_add (int_mul n ((m div n) rem p)) (m rem n) [9]
         proof
-          assume (p:int) = (int_of_num:num->int)0 [10];
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int) ((m:int) div (n:int)))
-          ((int_sub:int->int->int) (m:int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int))) [11]
+          assume p = (int_of_num 0) [10];
+          m =
+          int_add (int_mul n (m div n))
+          (int_sub m (int_mul (m div n) n)) [11]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),6,8,10;
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int) ((m:int) div (n:int)))
-          ((m:int) rem (n:int)) [12]
+          m = int_add (int_mul n (m div n)) (m rem n) [12]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [INT_REM_DIV]),6,8,10,11;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [INT_MUL_RZERO; INT_DIV_0; INT_REM_0]),6,8,10,12;
-        ~((p:int) = (int_of_num:num->int)0)
-        ==> (m:int) div (n:int) div (p:int) =
-            (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-            (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-            (int_add:int->int->int)
-            ((int_mul:int->int->int) (n:int)
-            (((m:int) div (n:int)) rem (p:int)))
-            ((m:int) rem (n:int)) [13]
+        ~(p = (int_of_num 0))
+        ==> m div n div p = m div int_mul n p /\
+            m rem int_mul n p =
+            int_add (int_mul n ((m div n) rem p)) (m rem n) [13]
         proof
-          assume ~((p:int) = (int_of_num:num->int)0) [14];
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-          ((int_mul:int->int->int) (n:int) (p:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((m:int) div (n:int))
-           ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-           (p:int))))
-          ((int_sub:int->int->int) (m:int)
-          ((int_mul:int->int->int) ((m:int) div (n:int)) (n:int)))) [15]
+          assume ~(p = (int_of_num 0)) [14];
+          m =
+          int_add (int_mul (m div n div p) (int_mul n p))
+          (int_add
+           (int_mul n (int_sub (m div n) (int_mul (m div n div p) p)))
+          (int_sub m (int_mul (m div n) n))) [15]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),6,8,14;
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-          ((int_mul:int->int->int) (n:int) (p:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) [16]
+          m =
+          int_add (int_mul (m div n div p) (int_mul n p))
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) [16]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [INT_REM_DIV]),6,8,14,15;
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) [17]
+          int_le (int_of_num 0)
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) [17]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [INT_LE_ADD; INT_LE_MUL; INT_LT_IMP_LE; INT_DIVISION]),6,8,14;
-          (int_lt:int->int->bool) (((m:int) div (n:int)) rem (p:int))
-          ((int_abs:int->int) (p:int)) [18]
+          int_lt ((m div n) rem p) (int_abs p) [18]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [INT_DIVISION]),6,8,14;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((int_mul:int->int->int) (n:int)
-          ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-          ((int_of_num:num->int)1))) [19]
+          int_le (int_mul n ((m div n) rem p))
+          (int_mul n (int_sub (int_abs p) (int_of_num 1))) [19]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [INT_LE_LMUL_EQ; INT_LE_SUB_LADD; GSYM INT_LT_DISCRETE]),6,8,14,18;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((int_mul:int->int->int) (n:int)
-          ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-          ((int_of_num:num->int)1))) /\
-          (int_lt:int->int->bool) ((m:int) rem (n:int)) (n:int) [20]
+          int_le (int_mul n ((m div n) rem p))
+          (int_mul n (int_sub (int_abs p) (int_of_num 1))) /\
+          int_lt (m rem n) n [20]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [INT_LT_REM]),6,8,14,19;
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int)) [21]
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n) [21]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_LET_ADD2),6,8,14,20;
-          (int_le:int->int->bool) (n:int) ((int_abs:int->int) (n:int)) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((int_abs:int->int) (p:int)) [22]
+          int_le n (int_abs n) /\ int_le (int_of_num 0) (int_abs p) [22]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),6,8,14;
-          (int_le:int->int->bool)
-          ((int_mul:int->int->int) (n:int)
-          ((int_abs:int->int) (p:int)))
-          ((int_mul:int->int->int) ((int_abs:int->int) (n:int))
-          ((int_abs:int->int) (p:int))) [23]
+          int_le (int_mul n (int_abs p))
+          (int_mul (int_abs n) (int_abs p)) [23]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_LE_RMUL),6,8,14,22;
-          (int_le:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [24]
+          int_le
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n)
+          (int_abs (int_mul n p)) [24]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
   [INT_ARITH (parse_term "n * (p - &1) + n:int = n * p"); INT_ABS_MUL]),6,8,14,23;
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int)) /\
-          (int_le:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           ((int_sub:int->int->int) ((int_abs:int->int) (p:int))
-           ((int_of_num:num->int)1)))
-          (n:int))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [25]
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n) /\
+          int_le
+          (int_add (int_mul n (int_sub (int_abs p) (int_of_num 1))) n)
+          (int_abs (int_mul n p)) [25]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),6,8,14,21,24;
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [26]
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_abs (int_mul n p)) [26]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRANS_TAC INT_LTE_TRANS (parse_term "n * (abs p - &1) + n:int")),6,8,14,25;
-          (m:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((m:int) div (n:int) div (p:int))
-          ((int_mul:int->int->int) (n:int) (p:int)))
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) /\
-          (int_le:int->int->bool) ((int_of_num:num->int)0)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int))) /\
-          (int_lt:int->int->bool)
-          ((int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)))
-          ((int_abs:int->int)
-          ((int_mul:int->int->int) (n:int) (p:int))) [27]
+          m =
+          int_add (int_mul (m div n div p) (int_mul n p))
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) /\
+          int_le (int_of_num 0)
+          (int_add (int_mul n ((m div n) rem p)) (m rem n)) /\
+          int_lt (int_add (int_mul n ((m div n) rem p)) (m rem n))
+          (int_abs (int_mul n p)) [27]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 3 (REPEAT CONJ_TAC),6,8,14,16,17,26;
-          (m:int) div (int_mul:int->int->int) (n:int) (p:int) =
-          (m:int) div (n:int) div (p:int) /\
-          (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)) [28]
+          m div int_mul n p = m div n div p /\
+          m rem int_mul n p =
+          int_add (int_mul n ((m div n) rem p)) (m rem n) [28]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_DIVMOD_UNIQ),6,8,14,27;
-          (m:int) div (n:int) div (p:int) =
-          (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-          (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) (n:int)
-          (((m:int) div (n:int)) rem (p:int)))
-          ((m:int) rem (n:int)) [29]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [EQ_SYM_EQ]),6,8,14,28;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [INT_MUL_RZERO; INT_DIV_0; INT_REM_0]),6,8,14,29;
-        (m:int) div (n:int) div (p:int) =
-        (m:int) div (int_mul:int->int->int) (n:int) (p:int) /\
-        (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) (n:int)
-        (((m:int) div (n:int)) rem (p:int)))
-        ((m:int) rem (n:int)) [30]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [EQ_SYM_EQ]),6,8,14,28;
+        m div n div p = m div int_mul n p /\
+        m rem int_mul n p =
+        int_add (int_mul n ((m div n) rem p)) (m rem n) [29]
           by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "p:int = &0")),6,8,9,13;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,30;
-      ~(int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-      ==> ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) div (n:int) div (p:int) =
-               (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-          ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-           ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-               (int_add:int->int->int)
-               ((int_mul:int->int->int) (n:int)
-               (((m:int) div (n:int)) rem (p:int)))
-               ((m:int) rem (n:int))) [31]
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,29;
+      ~int_lt (int_of_num 0) n
+      ==> (int_lt (int_of_num 0) n
+           ==> m div n div p = m div int_mul n p) /\
+          (int_lt (int_of_num 0) n
+           ==> m rem int_mul n p =
+               int_add (int_mul n ((m div n) rem p)) (m rem n)) [30]
       proof
-        assume ~(int_lt:int->int->bool) ((int_of_num:num->int)0)
-                (n:int) [32];
-      qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),6,32;
-      ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-      ((int_lt:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [33]
-        by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "&0:int < n")),6,7,31;
+        assume ~int_lt (int_of_num 0) n [31];
+      qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),6,31;
+      (int_lt (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+      (int_lt (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [32]
+        by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "&0:int < n")),6,7,30;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC
-  [INT_MUL_LZERO; INT_DIV_0; INT_REM_0; INT_DIV_ZERO; INT_ADD_LID; INT_LE_LT]),6,33;
+  [INT_MUL_LZERO; INT_DIV_0; INT_REM_0; INT_DIV_ZERO; INT_ADD_LID; INT_LE_LT]),6,32;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n:int = &0")),3,5;
-  !(m:int) (n:int) (p:int).
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-      ((int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [34]
+  !m n p.
+      (int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+      (int_le (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [33]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (!(m:int) (n:int) (p:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) div (n:int) div (p:int) =
-           (m:int) div (int_mul:int->int->int) (n:int) (p:int)) /\
-  (!(m:int) (n:int) (p:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0) (n:int)
-       ==> (m:int) rem (int_mul:int->int->int) (n:int) (p:int) =
-           (int_add:int->int->int)
-           ((int_mul:int->int->int) (n:int)
-           (((m:int) div (n:int)) rem (p:int)))
-           ((m:int) rem (n:int))) [35]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),34;
+  (!m n p.
+       int_le (int_of_num 0) n ==> m div n div p = m div int_mul n p) /\
+  (!m n p.
+       int_le (int_of_num 0) n
+       ==> m rem int_mul n p =
+           int_add (int_mul n ((m div n) rem p)) (m rem n)) [34]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),33;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
-  "(!m n p. &0 <= n ==> (m div n) div p = m div (n * p)) /\\\n   (!m n p. &0 <= n ==> m rem (n * p) = n * (m div n) rem p + m rem n)") (ACCEPT_TAC o CONJUNCT2)),35;
+  "(!m n p. &0 <= n ==> (m div n) div p = m div (n * p)) /\\\n   (!m n p. &0 <= n ==> m rem (n * p) = n * (m div n) rem p + m rem n)") (ACCEPT_TAC o CONJUNCT2)),34;
 |miz}));;
 
 let INT_DIV_EQ_0 = Miz3_inline.prove
@@ -7993,420 +5885,139 @@ let WF_INT_MEASURE_2 = Miz3_inline.prove
 
 let INT_GCD_EXISTS = Miz3_inline.prove
  (`!a b. ?d. d divides a /\ d divides b /\ ?x y. d = a * x + b * y`,
-  ("@binding:int.ml:1945:4:INT_GCD_EXISTS:0", {miz|!(a:int) (b:int).
-    ?(d:int).
-        (int_divides:int->int->bool) (d:int) (a:int) /\
-        (int_divides:int->int->bool) (d:int) (b:int) /\
-        (?(x:int) (y:int).
-             (d:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (a:int) (x:int))
-             ((int_mul:int->int->int) (b:int) (y:int))) [1]
+  ("@binding:int.ml:1945:4:INT_GCD_EXISTS:0", {miz|!(a:int) b. (exists d. d divides a /\ d divides b /\ (exists x y. d = a * x + b * y))
 proof
-  !(a:int) (b:int).
-      (int_le:int->int->bool) ((int_of_num:num->int)0)
-      ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-      ((int_abs:int->int) (b:int))) [2]
+  exists m.
+      (!(a :int). forall b. (&0 :int) <= m a b) /\
+      (!(a :int).
+       forall b.
+           (forall x' y'.
+                m x' y' < m a b
+                ==> (exists d.
+                         d divides x' /\
+                         d divides y' /\
+                         (exists x y. d = x' * x + y' * y)))
+           ==> (exists d.
+                    d divides a /\
+                    d divides b /\
+                    (exists x y. d = a * x + b * y))) [sufficient]
   proof
-    let a b be int;
-  qed by INT_ARITH_TAC;
-  !(a:int) (b:int).
-      (!(x':int) (y':int).
-           (int_lt:int->int->bool)
-           ((int_add:int->int->int) ((int_abs:int->int) (x':int))
-           ((int_abs:int->int) (y':int)))
-           ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-           ((int_abs:int->int) (b:int)))
-           ==> (?(d:int).
-                    (int_divides:int->int->bool) (d:int) (x':int) /\
-                    (int_divides:int->int->bool) (d:int) (y':int) /\
-                    (?(x:int) (y:int).
-                         (d:int) =
-                         (int_add:int->int->int)
-                         ((int_mul:int->int->int) (x':int) (x:int))
-                         ((int_mul:int->int->int) (y':int) (y:int)))))
-      ==> (?(d:int).
-               (int_divides:int->int->bool) (d:int) (a:int) /\
-               (int_divides:int->int->bool) (d:int) (b:int) /\
-               (?(x:int) (y:int).
-                    (d:int) =
-                    (int_add:int->int->int)
-                    ((int_mul:int->int->int) (a:int) (x:int))
-                    ((int_mul:int->int->int) (b:int) (y:int)))) [3]
-  proof
-    let a b be int;
-    assume !(x':int) (y':int).
-               (int_lt:int->int->bool)
-               ((int_add:int->int->int) ((int_abs:int->int) (x':int))
-               ((int_abs:int->int) (y':int)))
-               ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-               ((int_abs:int->int) (b:int)))
-               ==> (?(d:int).
-                        (int_divides:int->int->bool) (d:int) (x':int) /\
-                        (int_divides:int->int->bool) (d:int) (y':int) /\
-                        (?(x:int) (y:int).
-                             (d:int) =
-                             (int_add:int->int->int)
-                             ((int_mul:int->int->int) (x':int) (x:int))
-                             ((int_mul:int->int->int) (y':int) (y:int)))) [4];
-    (a:int) = (int_of_num:num->int)0
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [5]
-    proof
-      assume (a:int) = (int_of_num:num->int)0 [6];
-      ?(d:int).
-          (int_divides:int->int->bool) (d:int) (b:int) /\
-          (?(y:int). (d:int) = (int_mul:int->int->int) (b:int) (y:int)) [7] by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC
-  [INTEGER_RULE (parse_term "(int_divides:int->int->bool) (d:int) (d:int)");
-  INT_MUL_RID]),4,6;
-      ?(d:int).
-          (int_divides:int->int->bool) (d:int) (b:int) /\
-          (?(x:int) (y:int).
-               (d:int) =
-               (int_add:int->int->int)
-               ((int_mul:int->int->int) ((int_of_num:num->int)0)
-               (x:int))
-               ((int_mul:int->int->int) (b:int) (y:int))) [8]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [INT_MUL_LZERO; INT_ADD_LID; INT_ADD_RID]),4,6,7;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [INTEGER_RULE (parse_term "d divides &0")]),4,6,8;
-    (b:int) = (int_of_num:num->int)0
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [9]
-    proof
-      assume (b:int) = (int_of_num:num->int)0 [10];
-      ?(d:int).
-          (int_divides:int->int->bool) (d:int) (a:int) /\
-          (?(x:int). (d:int) = (int_mul:int->int->int) (a:int) (x:int)) [11] by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC
-  [INTEGER_RULE (parse_term "(int_divides:int->int->bool) (d:int) (d:int)");
-  INT_MUL_RID]),4,10;
-      ?(d:int).
-          (int_divides:int->int->bool) (d:int) (a:int) /\
-          (?(x:int) (y:int).
-               (d:int) =
-               (int_add:int->int->int)
-               ((int_mul:int->int->int) (a:int) (x:int))
-               ((int_mul:int->int->int) ((int_of_num:num->int)0)
-               (y:int))) [12]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [INT_MUL_LZERO; INT_ADD_LID; INT_ADD_RID]),4,10,11;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [INTEGER_RULE (parse_term "d divides &0")]),4,10,12;
-    (a:int) = (int_of_num:num->int)0 \/
-    (b:int) = (int_of_num:num->int)0
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [13]
-      by MIZ3_HOL_BRANCHES [""] 2 (STRIP_TAC),4,5,9;
-    !(d:int).
-        (int_divides:int->int->bool) (d:int)
-        ((int_sub:int->int->int) (a:int) (b:int)) /\
-        (int_divides:int->int->bool) (d:int) (b:int) /\
-        (?(x:int) (y:int).
-             (d:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int)
-              ((int_sub:int->int->int) (a:int) (b:int))
-             (x:int))
-             ((int_mul:int->int->int) (b:int) (y:int)))
-        ==> (int_divides:int->int->bool) (d:int) (a:int) /\
-            (int_divides:int->int->bool) (d:int) (b:int) /\
-            (?(x:int) (y:int).
-                 (d:int) =
-                 (int_add:int->int->int)
-                 ((int_mul:int->int->int) (a:int) (x:int))
-                 ((int_mul:int->int->int) (b:int) (y:int))) [14]
-      by MIZ3_HOL_CONTEXT [""] (INTEGER_TAC),4;
-    (?(d:int).
-         (int_divides:int->int->bool) (d:int)
-         ((int_sub:int->int->int) (a:int) (b:int)) /\
-         (int_divides:int->int->bool) (d:int) (b:int) /\
-         (?(x:int) (y:int).
-              (d:int) =
-              (int_add:int->int->int)
-              ((int_mul:int->int->int)
-               ((int_sub:int->int->int) (a:int) (b:int))
-              (x:int))
-              ((int_mul:int->int->int) (b:int) (y:int))))
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [15]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),4,14;
-    !(d:int).
-        (int_divides:int->int->bool) (d:int)
-        ((int_add:int->int->int) (a:int) (b:int)) /\
-        (int_divides:int->int->bool) (d:int) (b:int) /\
-        (?(x:int) (y:int).
-             (d:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int)
-              ((int_add:int->int->int) (a:int) (b:int))
-             (x:int))
-             ((int_mul:int->int->int) (b:int) (y:int)))
-        ==> (int_divides:int->int->bool) (d:int) (a:int) /\
-            (int_divides:int->int->bool) (d:int) (b:int) /\
-            (?(x:int) (y:int).
-                 (d:int) =
-                 (int_add:int->int->int)
-                 ((int_mul:int->int->int) (a:int) (x:int))
-                 ((int_mul:int->int->int) (b:int) (y:int))) [16]
-      by MIZ3_HOL_CONTEXT [""] (INTEGER_TAC),4;
-    (?(d:int).
-         (int_divides:int->int->bool) (d:int)
-         ((int_add:int->int->int) (a:int) (b:int)) /\
-         (int_divides:int->int->bool) (d:int) (b:int) /\
-         (?(x:int) (y:int).
-              (d:int) =
-              (int_add:int->int->int)
-              ((int_mul:int->int->int)
-               ((int_add:int->int->int) (a:int) (b:int))
-              (x:int))
-              ((int_mul:int->int->int) (b:int) (y:int))))
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [17]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),4,16;
-    !(d:int).
-        (int_divides:int->int->bool) (d:int) (a:int) /\
-        (int_divides:int->int->bool) (d:int)
-        ((int_sub:int->int->int) (b:int) (a:int)) /\
-        (?(x:int) (y:int).
-             (d:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (a:int) (x:int))
-             ((int_mul:int->int->int)
-              ((int_sub:int->int->int) (b:int) (a:int))
-             (y:int)))
-        ==> (int_divides:int->int->bool) (d:int) (a:int) /\
-            (int_divides:int->int->bool) (d:int) (b:int) /\
-            (?(x:int) (y:int).
-                 (d:int) =
-                 (int_add:int->int->int)
-                 ((int_mul:int->int->int) (a:int) (x:int))
-                 ((int_mul:int->int->int) (b:int) (y:int))) [18]
-      by MIZ3_HOL_CONTEXT [""] (INTEGER_TAC),4;
-    (?(d:int).
-         (int_divides:int->int->bool) (d:int) (a:int) /\
-         (int_divides:int->int->bool) (d:int)
-         ((int_sub:int->int->int) (b:int) (a:int)) /\
-         (?(x:int) (y:int).
-              (d:int) =
-              (int_add:int->int->int)
-              ((int_mul:int->int->int) (a:int) (x:int))
-              ((int_mul:int->int->int)
-               ((int_sub:int->int->int) (b:int) (a:int))
-              (y:int))))
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [19]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),4,18;
-    !(d:int).
-        (int_divides:int->int->bool) (d:int) (a:int) /\
-        (int_divides:int->int->bool) (d:int)
-        ((int_add:int->int->int) (b:int) (a:int)) /\
-        (?(x:int) (y:int).
-             (d:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (a:int) (x:int))
-             ((int_mul:int->int->int)
-              ((int_add:int->int->int) (b:int) (a:int))
-             (y:int)))
-        ==> (int_divides:int->int->bool) (d:int) (a:int) /\
-            (int_divides:int->int->bool) (d:int) (b:int) /\
-            (?(x:int) (y:int).
-                 (d:int) =
-                 (int_add:int->int->int)
-                 ((int_mul:int->int->int) (a:int) (x:int))
-                 ((int_mul:int->int->int) (b:int) (y:int))) [20]
-      by MIZ3_HOL_CONTEXT [""] (INTEGER_TAC),4;
-    (?(d:int).
-         (int_divides:int->int->bool) (d:int) (a:int) /\
-         (int_divides:int->int->bool) (d:int)
-         ((int_add:int->int->int) (b:int) (a:int)) /\
-         (?(x:int) (y:int).
-              (d:int) =
-              (int_add:int->int->int)
-              ((int_mul:int->int->int) (a:int) (x:int))
-              ((int_mul:int->int->int)
-               ((int_add:int->int->int) (b:int) (a:int))
-              (y:int))))
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [21]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),4,20;
-    (int_lt:int->int->bool)
-    ((int_add:int->int->int)
-     ((int_abs:int->int) ((int_sub:int->int->int) (a:int) (b:int)))
-    ((int_abs:int->int) (b:int)))
-    ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-    ((int_abs:int->int) (b:int))) \/
-    (int_lt:int->int->bool)
-    ((int_add:int->int->int)
-     ((int_abs:int->int) ((int_add:int->int->int) (a:int) (b:int)))
-    ((int_abs:int->int) (b:int)))
-    ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-    ((int_abs:int->int) (b:int))) \/
-    (int_lt:int->int->bool)
-    ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-    ((int_abs:int->int) ((int_sub:int->int->int) (b:int) (a:int))))
-    ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-    ((int_abs:int->int) (b:int))) \/
-    (int_lt:int->int->bool)
-    ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-    ((int_abs:int->int) ((int_add:int->int->int) (b:int) (a:int))))
-    ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-    ((int_abs:int->int) (b:int)))
-    ==> (?(d:int).
-             (int_divides:int->int->bool) (d:int) (a:int) /\
-             (int_divides:int->int->bool) (d:int) (b:int) /\
-             (?(x:int) (y:int).
-                  (d:int) =
-                  (int_add:int->int->int)
-                  ((int_mul:int->int->int) (a:int) (x:int))
-                  ((int_mul:int->int->int) (b:int) (y:int)))) [22]
-      by MIZ3_HOL_BRANCHES [""] 4 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN (ANTE_RES_THEN MP_TAC))),4,15,17,19,21;
-    ?(d:int).
-        (int_divides:int->int->bool) (d:int) (a:int) /\
-        (int_divides:int->int->bool) (d:int) (b:int) /\
-        (?(x:int) (y:int).
-             (d:int) =
-             (int_add:int->int->int)
-             ((int_mul:int->int->int) (a:int) (x:int))
-             ((int_mul:int->int->int) (b:int) (y:int))) [23]
-      by MIZ3_HOL_BRANCHES [""] 2 (exec_tactic "let INT_GCD_EXISTS_CASES =\n  INT_ARITH\n    (parse_term\n       \"((a:int) = (int_of_num:num->int)0 \\\\/ (b:int) = (int_of_num:num->int)0) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int)\\n ((int_abs:int->int) ((int_sub:int->int->int) (a:int) (b:int)))\\n((int_abs:int->int) (b:int)))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int))) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int)\\n ((int_abs:int->int) ((int_add:int->int->int) (a:int) (b:int)))\\n((int_abs:int->int) (b:int)))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int))) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) ((int_sub:int->int->int) (b:int) (a:int))))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int))) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) ((int_add:int->int->int) (b:int) (a:int))))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int)))\") in\nDISJ_CASES_THEN MP_TAC INT_GCD_EXISTS_CASES"),4,13,22;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),4,23;
-  (!(a:int) (b:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0)
-       ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-       ((int_abs:int->int) (b:int)))) /\
-  (!(a:int) (b:int).
-       (!(x':int) (y':int).
-            (int_lt:int->int->bool)
-            ((int_add:int->int->int) ((int_abs:int->int) (x':int))
-            ((int_abs:int->int) (y':int)))
-            ((int_add:int->int->int) ((int_abs:int->int) (a:int))
-            ((int_abs:int->int) (b:int)))
-            ==> (?(d:int).
-                     (int_divides:int->int->bool) (d:int) (x':int) /\
-                     (int_divides:int->int->bool) (d:int) (y':int) /\
-                     (?(x:int) (y:int).
-                          (d:int) =
-                          (int_add:int->int->int)
-                          ((int_mul:int->int->int) (x':int) (x:int))
-                          ((int_mul:int->int->int) (y':int) (y:int)))))
-       ==> (?(d:int).
-                (int_divides:int->int->bool) (d:int) (a:int) /\
-                (int_divides:int->int->bool) (d:int) (b:int) /\
-                (?(x:int) (y:int).
-                     (d:int) =
-                     (int_add:int->int->int)
-                     ((int_mul:int->int->int) (a:int) (x:int))
-                     ((int_mul:int->int->int) (b:int) (y:int))))) [24]
-    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,3;
-  (!(a:int) (b:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0)
-       ((\(x:int) (y:int).
-             (int_add:int->int->int) ((int_abs:int->int) (x:int))
-             ((int_abs:int->int) (y:int)))
-        (a:int)
-       (b:int))) /\
-  (!(a:int) (b:int).
-       (!(x':int) (y':int).
-            (int_lt:int->int->bool)
-            ((\(x:int) (y:int).
-                  (int_add:int->int->int) ((int_abs:int->int) (x:int))
-                  ((int_abs:int->int) (y:int)))
-             (x':int)
-            (y':int))
-            ((\(x:int) (y:int).
-                  (int_add:int->int->int) ((int_abs:int->int) (x:int))
-                  ((int_abs:int->int) (y:int)))
-             (a:int)
-            (b:int))
-            ==> (?(d:int).
-                     (int_divides:int->int->bool) (d:int) (x':int) /\
-                     (int_divides:int->int->bool) (d:int) (y':int) /\
-                     (?(x:int) (y:int).
-                          (d:int) =
-                          (int_add:int->int->int)
-                          ((int_mul:int->int->int) (x':int) (x:int))
-                          ((int_mul:int->int->int) (y':int) (y:int)))))
-       ==> (?(d:int).
-                (int_divides:int->int->bool) (d:int) (a:int) /\
-                (int_divides:int->int->bool) (d:int) (b:int) /\
-                (?(x:int) (y:int).
-                     (d:int) =
-                     (int_add:int->int->int)
-                     ((int_mul:int->int->int) (a:int) (x:int))
-                     ((int_mul:int->int->int) (b:int) (y:int))))) [25]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [])),24;
-  ?(m:int->int->int).
-      (!(a:int) (b:int).
-           (int_le:int->int->bool) ((int_of_num:num->int)0)
-           ((m:int->int->int) (a:int) (b:int))) /\
-      (!(a:int) (b:int).
-           (!(x':int) (y':int).
-                (int_lt:int->int->bool)
-                ((m:int->int->int) (x':int) (y':int))
-                ((m:int->int->int) (a:int) (b:int))
-                ==> (?(d:int).
-                         (int_divides:int->int->bool) (d:int) (x':int) /\
-                         (int_divides:int->int->bool) (d:int) (y':int) /\
-                         (?(x:int) (y:int).
-                              (d:int) =
-                              (int_add:int->int->int)
-                              ((int_mul:int->int->int) (x':int)
-                              (x:int))
-                              ((int_mul:int->int->int) (y':int)
-                              (y:int)))))
-           ==> (?(d:int).
-                    (int_divides:int->int->bool) (d:int) (a:int) /\
-                    (int_divides:int->int->bool) (d:int) (b:int) /\
-                    (?(x:int) (y:int).
-                         (d:int) =
-                         (int_add:int->int->int)
-                         ((int_mul:int->int->int) (a:int) (x:int))
-                         ((int_mul:int->int->int) (b:int) (y:int))))) [26]
-    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
-  (parse_term
-     "\\(x:int) (y:int).\n    (int_add:int->int->int) ((int_abs:int->int) (x:int))\n    ((int_abs:int->int) (y:int))")),25;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC WF_INT_MEASURE_2),26;
+    take \(x :int) y. abs (x :int) + abs y;
+    now [first]
+      let a b be int;
+      thus &0 <= abs a + abs b by INT_ARITH_TAC;
+    end;
+    now [second]
+      let a b be int;
+      assume forall x' y'.
+          abs x' + abs y' < abs a + abs b
+          ==> (exists d.
+                   d divides x' /\
+                   d divides y' /\
+                   (exists x y. d = x' * x + y' * y)) [hyp];
+      thus exists d. d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)
+      proof
+        a = &0 \/ b = &0
+        ==> (exists d.
+                 d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)) [first2]
+        proof
+          now [first3]
+            assume a = &0 [hyp2];
+            thus exists d. d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)
+            proof
+              exists d. d divides b /\ (exists y. d = b * y) [sufficient4] by MESON_TAC
+                [INTEGER_RULE `(int_divides:int->int->bool) (d:int) (d:int)`;
+                INT_MUL_RID], hyp, hyp2;
+              exists d. d divides b /\ (exists x y. d = &0 * x + b * y) [sufficient3] by REWRITE_TAC [INT_MUL_LZERO; INT_ADD_LID; INT_ADD_RID], sufficient4;
+            qed by ASM_REWRITE_TAC [INTEGER_RULE `d divides &0`], hyp, hyp2, sufficient3;
+          end;
+          now [second2]
+            assume b = &0 [hyp3];
+            thus exists d. d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)
+            proof
+              exists d. d divides a /\ (exists x. d = a * x) [sufficient6] by MESON_TAC
+                [INTEGER_RULE `(int_divides:int->int->bool) (d:int) (d:int)`;
+                INT_MUL_RID], hyp, hyp3;
+              exists d. d divides a /\ (exists x y. d = a * x + &0 * y) [sufficient5] by REWRITE_TAC [INT_MUL_LZERO; INT_ADD_LID; INT_ADD_RID], sufficient6;
+            qed by ASM_REWRITE_TAC [INTEGER_RULE `d divides &0`], hyp, hyp3, sufficient5;
+          end;
+        qed by STRIP_TAC, hyp, first3, second2;
+        abs (a - b) + abs b < abs a + abs b \/
+        abs (a + b) + abs b < abs a + abs b \/
+        abs a + abs (b - a) < abs a + abs b \/
+        abs a + abs (b + a) < abs a + abs b
+        ==> (exists d.
+                 d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)) [second3]
+        proof
+          (exists d.
+               d divides a - b /\
+               d divides b /\
+               (exists x y. d = (a - b) * x + b * y))
+          ==> (exists d.
+                   d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)) [branch]
+          proof
+            forall d.
+                d divides a - b /\
+                d divides b /\
+                (exists x y. d = (a - b) * x + b * y)
+                ==> d divides a /\ d divides b /\ (exists x y. d = a * x + b * y) [sufficient7] by INTEGER_TAC, hyp;
+          qed by MATCH_MP_TAC MONO_EXISTS, sufficient7;
+          (exists d.
+               d divides a + b /\
+               d divides b /\
+               (exists x y. d = (a + b) * x + b * y))
+          ==> (exists d.
+                   d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)) [branch2]
+          proof
+            forall d.
+                d divides a + b /\
+                d divides b /\
+                (exists x y. d = (a + b) * x + b * y)
+                ==> d divides a /\ d divides b /\ (exists x y. d = a * x + b * y) [sufficient8] by INTEGER_TAC, hyp;
+          qed by MATCH_MP_TAC MONO_EXISTS, sufficient8;
+          (exists d.
+               d divides a /\
+               d divides b - a /\
+               (exists x y. d = a * x + (b - a) * y))
+          ==> (exists d.
+                   d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)) [branch3]
+          proof
+            forall d.
+                d divides a /\
+                d divides b - a /\
+                (exists x y. d = a * x + (b - a) * y)
+                ==> d divides a /\ d divides b /\ (exists x y. d = a * x + b * y) [sufficient9] by INTEGER_TAC, hyp;
+          qed by MATCH_MP_TAC MONO_EXISTS, sufficient9;
+          (exists d.
+               d divides a /\
+               d divides b + a /\
+               (exists x y. d = a * x + (b + a) * y))
+          ==> (exists d.
+                   d divides a /\ d divides b /\ (exists x y. d = a * x + b * y)) [branch4]
+          proof
+            forall d.
+                d divides a /\
+                d divides b + a /\
+                (exists x y. d = a * x + (b + a) * y)
+                ==> d divides a /\ d divides b /\ (exists x y. d = a * x + b * y) [sufficient10] by INTEGER_TAC, hyp;
+          qed by MATCH_MP_TAC MONO_EXISTS, sufficient10;
+        qed by DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN (ANTE_RES_THEN MP_TAC)), hyp, branch, branch2, branch3, branch4;
+      qed by exec_tactic "let INT_GCD_EXISTS_CASES =\n  INT_ARITH\n    (parse_term\n       \"((a:int) = (int_of_num:num->int)0 \\\\/ (b:int) = (int_of_num:num->int)0) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int)\\n ((int_abs:int->int) ((int_sub:int->int->int) (a:int) (b:int)))\\n((int_abs:int->int) (b:int)))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int))) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int)\\n ((int_abs:int->int) ((int_add:int->int->int) (a:int) (b:int)))\\n((int_abs:int->int) (b:int)))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int))) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) ((int_sub:int->int->int) (b:int) (a:int))))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int))) \\\\/\\n(int_lt:int->int->bool)\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) ((int_add:int->int->int) (b:int) (a:int))))\\n((int_add:int->int->int) ((int_abs:int->int) (a:int))\\n((int_abs:int->int) (b:int)))\") in\nDISJ_CASES_THEN MP_TAC INT_GCD_EXISTS_CASES", hyp, first2, second3;
+    end;
+    (forall a b. (&0 :int) <= abs a + abs b) /\
+    (forall a b.
+         (forall x' y'.
+              abs x' + abs y' < abs a + abs b
+              ==> (exists d.
+                       d divides x' /\
+                       d divides y' /\
+                       (exists x y. d = x' * x + y' * y)))
+         ==> (exists d.
+                  d divides a /\
+                  d divides b /\
+                  (exists x y. d = a * x + b * y))) [sufficient2] by REPEAT STRIP_TAC, first, second;
+  qed by REWRITE_TAC [], sufficient2;
+qed by MATCH_MP_TAC WF_INT_MEASURE_2, sufficient;
 |miz}));;
 
 let INT_GCD_EXISTS_POS = Miz3_inline.prove
@@ -8566,145 +6177,64 @@ let INT_MUL_LCM_GCD = Miz3_inline.prove
 
 let INT_DIVIDES_LCM_GCD = Miz3_inline.prove
  (`!m n d:int. d divides lcm(m,n) <=> d * gcd(m,n) divides m * n`,
-  ("@binding:int.ml:2012:4:INT_DIVIDES_LCM_GCD:0", {miz|!(m:int) (n:int) (d:int).
-    (int_divides:int->int->bool) (d:int)
-    ((int_lcm:int#int->int) ((m:int),(n:int))) =
-    (int_divides:int->int->bool)
-    ((int_mul:int->int->int) (d:int)
-    ((int_gcd:int#int->int) ((m:int),(n:int))))
-    ((int_mul:int->int->int) (m:int) (n:int)) [1]
+  ("@binding:int.ml:2012:4:INT_DIVIDES_LCM_GCD:0", {miz|!m n d.
+    int_divides d (int_lcm (m,n)) =
+    int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [1]
 proof
-  !(d:int) (m:int) (n:int).
-      (int_divides:int->int->bool) (d:int)
-      ((int_lcm:int#int->int) ((m:int),(n:int))) =
-      (int_divides:int->int->bool)
-      ((int_mul:int->int->int) (d:int)
-      ((int_gcd:int#int->int) ((m:int),(n:int))))
-      ((int_mul:int->int->int) (m:int) (n:int)) [2]
+  !d m n.
+      int_divides d (int_lcm (m,n)) =
+      int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [2]
   proof
     let d m n be int;
-    (int_mul:int->int->int) (m:int) (n:int) = (int_of_num:num->int)0
-    ==> (int_divides:int->int->bool) (d:int) ((int_of_num:num->int)0) =
-        (int_divides:int->int->bool)
-        ((int_mul:int->int->int) (d:int)
-        ((int_gcd:int#int->int) ((m:int),(n:int))))
-        ((int_mul:int->int->int) (m:int) (n:int)) [3]
+    int_mul m n = (int_of_num 0)
+    ==> int_divides d (int_of_num 0) =
+    int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [3]
     proof
-      assume (int_mul:int->int->int) (m:int) (n:int) =
-             (int_of_num:num->int)0 [4];
-      (int_divides:int->int->bool) (d:int) ((int_of_num:num->int)0) =
-      (int_divides:int->int->bool)
-      ((int_mul:int->int->int) (d:int)
-      ((int_gcd:int#int->int) ((m:int),(n:int))))
-      ((int_of_num:num->int)0) [5]
+      assume int_mul m n = (int_of_num 0) [4];
+      int_divides d (int_of_num 0) =
+      int_divides (int_mul d (int_gcd (m,n))) (int_of_num 0) [5]
         by MIZ3_HOL_CONTEXT [""] (INTEGER_TAC),4;
     qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,5;
-    ~((int_mul:int->int->int) (m:int) (n:int) = (int_of_num:num->int)0)
-    ==> (int_divides:int->int->bool) (d:int)
-        ((int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)) div
-         (int_gcd:int#int->int) ((m:int),(n:int))) =
-        (int_divides:int->int->bool)
-        ((int_mul:int->int->int) (d:int)
-        ((int_gcd:int#int->int) ((m:int),(n:int))))
-        ((int_mul:int->int->int) (m:int) (n:int)) [6]
+    ~(int_mul m n = (int_of_num 0))
+    ==> int_divides d (int_abs (int_mul m n) div int_gcd (m,n)) =
+    int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [6]
     proof
-      assume ~((int_mul:int->int->int) (m:int) (n:int) =
-               (int_of_num:num->int)0) [7];
-      (int_divides:int->int->bool)
-      ((int_gcd:int#int->int) ((m:int),(n:int)))
-      ((int_mul:int->int->int) (m:int) (n:int)) [8] by MIZ3_HOL_CONTEXT [""] (MESON_TAC
+      assume ~(int_mul m n = (int_of_num 0)) [7];
+      int_divides (int_gcd (m,n)) (int_mul m n) [8] by MIZ3_HOL_CONTEXT [""] (MESON_TAC
   [int_gcd;
   INTEGER_RULE (parse_term "d divides m ==> d divides (m * n:int)")]),7;
-      (int_divides:int->int->bool)
-      ((int_mul:int->int->int)
-       ((int_gcd:int#int->int) ((m:int),(n:int)))
-      (d:int))
-      ((int_mul:int->int->int) (m:int) (n:int)) =
-      (int_divides:int->int->bool)
-      ((int_mul:int->int->int) (d:int)
-      ((int_gcd:int#int->int) ((m:int),(n:int))))
-      ((int_mul:int->int->int) (m:int) (n:int)) [9]
+      int_divides (int_mul (int_gcd (m,n)) d) (int_mul m n) =
+      int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [9]
         by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [INT_MUL_SYM]),7;
-      (int_divides:int->int->bool) (d:int)
-      ((int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)) div
-       (int_gcd:int#int->int) ((m:int),(n:int))) =
-      (int_divides:int->int->bool)
-      ((int_mul:int->int->int)
-       ((int_gcd:int#int->int) ((m:int),(n:int)))
-      (d:int))
-      ((int_mul:int->int->int) (m:int) (n:int))
-      ==> (int_divides:int->int->bool) (d:int)
-          ((int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)) div
-           (int_gcd:int#int->int) ((m:int),(n:int))) =
-          (int_divides:int->int->bool)
-          ((int_mul:int->int->int) (d:int)
-          ((int_gcd:int#int->int) ((m:int),(n:int))))
-          ((int_mul:int->int->int) (m:int) (n:int)) [10]
+      int_divides d (int_abs (int_mul m n) div int_gcd (m,n)) =
+      int_divides (int_mul (int_gcd (m,n)) d) (int_mul m n)
+      ==> int_divides d (int_abs (int_mul m n) div int_gcd (m,n)) =
+          int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [10]
         by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),7,9;
-      ((int_divides:int->int->bool)
-       ((int_gcd:int#int->int) ((m:int),(n:int)))
-       ((int_mul:int->int->int) (m:int) (n:int))
-       ==> (int_divides:int->int->bool) (d:int)
-           ((int_abs:int->int)
-            ((int_mul:int->int->int) (m:int) (n:int)) div
-            (int_gcd:int#int->int) ((m:int),(n:int))) =
-           (int_divides:int->int->bool)
-           ((int_mul:int->int->int)
-            ((int_gcd:int#int->int) ((m:int),(n:int)))
-           (d:int))
-           ((int_mul:int->int->int) (m:int) (n:int)))
-      ==> (int_divides:int->int->bool) (d:int)
-          ((int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)) div
-           (int_gcd:int#int->int) ((m:int),(n:int))) =
-          (int_divides:int->int->bool)
-          ((int_mul:int->int->int) (d:int)
-          ((int_gcd:int#int->int) ((m:int),(n:int))))
-          ((int_mul:int->int->int) (m:int) (n:int)) [11]
+      (int_divides (int_gcd (m,n)) (int_mul m n)
+       ==> int_divides d (int_abs (int_mul m n) div int_gcd (m,n)) =
+           int_divides (int_mul (int_gcd (m,n)) d) (int_mul m n))
+      ==> int_divides d (int_abs (int_mul m n) div int_gcd (m,n)) =
+          int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [11]
         by MIZ3_HOL_BRANCHES [""] 2 (ANTS_TAC),7,8,10;
-      ((int_divides:int->int->bool)
-       ((int_gcd:int#int->int) ((m:int),(n:int)))
-       ((int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)))
-       ==> (int_divides:int->int->bool) (d:int)
-           ((int_abs:int->int)
-            ((int_mul:int->int->int) (m:int) (n:int)) div
-            (int_gcd:int#int->int) ((m:int),(n:int))) =
-           (int_divides:int->int->bool)
-           ((int_mul:int->int->int)
-            ((int_gcd:int#int->int) ((m:int),(n:int)))
-           (d:int))
-           ((int_abs:int->int)
-           ((int_mul:int->int->int) (m:int) (n:int))))
-      ==> (int_divides:int->int->bool) (d:int)
-          ((int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)) div
-           (int_gcd:int#int->int) ((m:int),(n:int))) =
-          (int_divides:int->int->bool)
-          ((int_mul:int->int->int) (d:int)
-          ((int_gcd:int#int->int) ((m:int),(n:int))))
-          ((int_mul:int->int->int) (m:int) (n:int)) [12]
+      (int_divides (int_gcd (m,n)) (int_abs (int_mul m n))
+       ==> int_divides d (int_abs (int_mul m n) div int_gcd (m,n)) =
+           int_divides (int_mul (int_gcd (m,n)) d)
+           (int_abs (int_mul m n)))
+      ==> int_divides d (int_abs (int_mul m n) div int_gcd (m,n)) =
+          int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [12]
         by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_ABS_ZERO; INT_DIVIDES_ABS]),7,11;
-      (int_divides:int->int->bool) (d:int)
-      ((int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)) div
-       (int_gcd:int#int->int) ((m:int),(n:int))) =
-      (int_divides:int->int->bool)
-      ((int_mul:int->int->int) (d:int)
-      ((int_gcd:int#int->int) ((m:int),(n:int))))
-      ((int_mul:int->int->int) (m:int) (n:int)) [13] by MIZ3_HOL_BRANCHES [""] 1 (W
+    qed by MIZ3_HOL_BRANCHES [""] 1 (W
   ((o)
      ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) INT_DIVIDES_DIVIDES_DIV))
         lhand) snd)),7,12;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,13;
-    (int_divides:int->int->bool) (d:int)
-    (if (int_mul:int->int->int) (m:int) (n:int) =
-        (int_of_num:num->int)0
-     then (int_of_num:num->int)0
-     else (int_abs:int->int) ((int_mul:int->int->int) (m:int) (n:int)) div
-          (int_gcd:int#int->int) ((m:int),(n:int))) =
-    (int_divides:int->int->bool)
-    ((int_mul:int->int->int) (d:int)
-    ((int_gcd:int#int->int) ((m:int),(n:int))))
-    ((int_mul:int->int->int) (m:int) (n:int)) [14]
+    int_divides d
+    (if int_mul m n = (int_of_num 0)
+     then (int_of_num 0)
+     else int_abs (int_mul m n) div int_gcd (m,n)) =
+    int_divides (int_mul d (int_gcd (m,n))) (int_mul m n) [13]
       by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [int_lcm]),14;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [int_lcm]),13;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
@@ -8909,23 +6439,8 @@ let NUM_TO_INT_CONV =
    (`((!n. P(&n)) <=> (!i. ~(&0 <= i) \/ P i)) /\
      ((?n. P(&n)) <=> (?i. &0 <= i /\ P i))`,
     ("@binding:int.ml:2139:23:__miz3_local_92863:0", {miz|parameter P be int->bool;
-(!(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
-(!(i:int).
-     ~(int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) \/
-     (P:int->bool) (i:int)) /\
-(?(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
-(?(i:int).
-     (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
-     (P:int->bool) (i:int)) [1]
-proof
-  (!(i:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
-       ==> (P:int->bool) (i:int)) =
-  (!(i:int).
-       ~(int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) \/
-       (P:int->bool) (i:int)) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_EXISTS_POS; INT_FORALL_POS]),2;
+((forall n. P (&n)) <=> (forall i. ~(&0 <= i) \/ P i)) /\
+((exists n. P (&n)) <=> (exists i. &0 <= i /\ P i)) by (REWRITE_TAC [INT_EXISTS_POS; INT_FORALL_POS] THEN MESON_TAC []);
 |miz})) in
   let relation_conv = (GEN_REWRITE_CONV TOP_SWEEP_CONV o map GSYM)
    [INT_OF_NUM_EQ; INT_OF_NUM_LE; INT_OF_NUM_LT; INT_OF_NUM_GE; INT_OF_NUM_GT;
@@ -9156,116 +6671,78 @@ let num_WF_DOWN = Miz3_inline.prove
         (!n. m <= n ==> P n) /\
         (!n. n < m /\ (!p. n < p ==> P p) ==> P n)
         ==> (!n. P n)`,
-  ("@binding:int.ml:2338:4:num_WF_DOWN:0", {miz|!(P:num->bool) (m:num).
-    (!(n:num). (m:num) <= (n:num) ==> (P:num->bool) (n:num)) /\
-    (!(n:num).
-         (n:num) < (m:num) /\
-         (!(p:num). (n:num) < (p:num) ==> (P:num->bool) (p:num))
-         ==> (P:num->bool) (n:num))
-    ==> (!(n:num). (P:num->bool) (n:num)) [1]
+  ("@binding:int.ml:2338:4:num_WF_DOWN:0", {miz|!P (m :num).
+    (!n. (m :num) <= n ==> P n) /\
+    (!n. n < (m :num) /\ (!p. n < p ==> P p) ==> P n)
+    ==> (!n. P n) [1]
 proof
-  !(m:num) (P:num->bool).
-      (!(n:num). (m:num) <= (n:num) ==> (P:num->bool) (n:num)) /\
-      (!(n:num).
-           (n:num) < (m:num) /\
-           (!(p:num). (n:num) < (p:num) ==> (P:num->bool) (p:num))
-           ==> (P:num->bool) (n:num))
-      ==> (!(n:num). (P:num->bool) (n:num)) [2]
+  !(m :num) P.
+      (!n. (m :num) <= n ==> P n) /\
+      (!n. n < (m :num) /\ (!p. n < p ==> P p) ==> P n)
+      ==> (!n. P n) [2]
   proof
     let m be num;
     let P be num->bool;
-    (!(n:num).
-         (n:num) < (m:num) /\
-         (!(p:num). (n:num) < (p:num) ==> (P:num->bool) (p:num))
-         ==> (P:num->bool) (n:num))
-    ==> (!(n:num). (m:num) <= (n:num) ==> (P:num->bool) (n:num))
-    ==> (!(n:num). (P:num->bool) (n:num)) [3]
+    (!n. n < m /\ (!p. n < p ==> P p) ==> P n)
+    ==> (!n. m <= n ==> P n)
+    ==> (!n. P n) [3]
     proof
-      assume !(n:num).
-                 (n:num) < (m:num) /\
-                 (!(p:num).
-                      (n:num) < (p:num) ==> (P:num->bool) (p:num))
-                 ==> (P:num->bool) (n:num) [4];
-      assume !(n:num). (m:num) <= (n:num) ==> (P:num->bool) (n:num) [5];
-      (m:num) = 0 ==> (!(n:num). (P:num->bool) (n:num)) [6]
+      assume !n. n < m /\ (!p. n < p ==> P p) ==> P n [4];
+      assume !n. m <= n ==> P n [5];
+      m = 0 ==> (!n. P n) [6]
       proof
-        assume (m:num) = 0 [7];
+        assume m = 0 [7];
       qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [LE_0]),5,4,7;
-      ~((m:num) = 0) ==> (!(n:num). (P:num->bool) (n:num)) [8]
+      ~(m = 0) ==> (!n. P n) [8]
       proof
-        assume ~((m:num) = 0) [9];
-        !(i:num).
-            (!(m':num).
-                 (m':num) < (i:num)
-                 ==> (P:num->bool) ((m:num) - 1 - (m':num)))
-            ==> (P:num->bool) ((m:num) - 1 - (i:num)) [10]
+        assume ~(m = 0) [9];
+        !i. (!m'. m' < i ==> P (m - 1 - m')) ==> P (m - 1 - i) [10]
         proof
           let i be num;
-          (!(m':num).
-               (m':num) < (i:num)
-               ==> (P:num->bool) ((m:num) - 1 - (m':num)))
-          ==> (m:num) - 1 - (i:num) < (m:num) /\
-              (!(p:num).
-                   (m:num) - 1 - (i:num) < (p:num)
-                   ==> (P:num->bool) (p:num)) [11]
+          (!m'. m' < i ==> P (m - 1 - m'))
+          ==> m - 1 - i < m /\ (!p. m - 1 - i < p ==> P p) [11]
           proof
-            assume !(m':num).
-                       (m':num) < (i:num)
-                       ==> (P:num->bool) ((m:num) - 1 - (m':num)) [12];
-            (m:num) - 1 - (i:num) < (m:num) [13]
+            assume !m'. m' < i ==> P (m - 1 - m') [12];
+            m - 1 - i < m [13]
               by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),5,9,12;
-            !(p:num).
-                (m:num) - 1 - (i:num) < (p:num)
-                ==> (P:num->bool) (p:num) [14]
+            !p. m - 1 - i < p ==> P p [14]
             proof
               let p be num;
-              (m:num) <= (p:num)
-              ==> (m:num) - 1 - (i:num) < (p:num)
-              ==> (P:num->bool) (p:num) [15]
+              m <= p ==> m - 1 - i < p ==> P p [15]
               proof
-                assume (m:num) <= (p:num) [16];
+                assume m <= p [16];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC []),5,9,12,16;
-              ~((m:num) <= (p:num))
-              ==> (m:num) - 1 - (i:num) < (p:num)
-              ==> (P:num->bool) (p:num) [17]
+              ~(m <= p) ==> m - 1 - i < p ==> P p [17]
               proof
-                assume ~((m:num) <= (p:num)) [18];
-                (m:num) - 1 - (i:num) < (p:num)
-                ==> (P:num->bool) (p:num) [19]
+                assume ~(m <= p) [18];
+                m - 1 - i < p ==> P p [19]
                 proof
-                  assume (m:num) - 1 - (i:num) < (p:num) [20];
-                  (m:num) - 1 - (p:num) < (i:num) [21]
+                  assume m - 1 - i < p [20];
+                  m - 1 - p < i [21]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_ARITH_TAC),5,9,18,20;
-                  ((m:num) - 1 - (p:num) < (i:num)
-                   ==> (P:num->bool) (p:num))
-                  ==> (P:num->bool) (p:num) [22]
+                  (m - 1 - p < i ==> P p) ==> P p [22]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),5,9,18,20,21;
-                  ((m:num) - 1 - (p:num) < (i:num)
-                   ==> (P:num->bool)
-                       ((m:num) - 1 - ((m:num) - 1 - (p:num))))
-                  ==> (P:num->bool) (p:num) [23]
+                  (m - 1 - p < i ==> P (m - 1 - (m - 1 - p))) ==> P p [23]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC
   [ARITH_RULE (parse_term "~(m <= p) ==> m - 1 - (m - 1 - p) = p")]),5,9,18,20,22;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "m - 1 - p")))),5,9,12,18,20,23;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC []),5,9,12,18,19;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),5,9,12,18,19;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "m:num <= p")),5,9,12,15,17;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),5,9,12,13,14;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (fun th -> then_ (FIRST_X_ASSUM MATCH_MP_TAC) (ASSUME_TAC th))),5,4,9,11;
-        !(i:num). (P:num->bool) ((m:num) - 1 - (i:num)) [24]
+        !i. P (m - 1 - i) [24]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC num_WF),5,4,9,10;
-        (!(i:num). (P:num->bool) ((m:num) - 1 - (i:num)))
-        ==> (!(n:num). (P:num->bool) (n:num)) [25]
+        (!i. P (m - 1 - i)) ==> (!n. P n) [25]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC
   [ARITH_RULE (parse_term "~(m <= n) ==> n = m - 1 - (m - 1 - n)")]),5,4,9;
-        !(n:num). (P:num->bool) (n:num) [26]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!i. P(m - 1 - i)") MP_TAC),5,4,9,24,25;
-      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),5,4,9,26;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!i. P(m - 1 - i)") MP_TAC),5,4,9,24,25;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "m = 0")),5,4,6,8;
   qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
@@ -9370,53 +6847,28 @@ let CONG_DIV2 = Miz3_inline.prove
 let divides = Miz3_inline.prove
  (`a divides b <=> ?x:num. b = a * x`,
   ("@binding:int.ml:2403:4:divides:0", {miz|parameter b a be num;
-(num_divides:num->num->bool) (a:num) (b:num) =
-(?(x:num). (b:num) = (a:num) * (x:num)) [1]
+num_divides a b = (?x. b = a * x) [1]
 proof
-  !(x:int).
-      (int_of_num:num->int)(b:num) =
-      (int_mul:int->int->int) ((int_of_num:num->int)(a:num)) (x:int)
-      ==> (?(x:num). (b:num) = (a:num) * (x:num)) [2]
+  !x. (int_of_num b) = int_mul (int_of_num a) x ==> (?x. b = a * x) [2]
   proof
     let x be int;
-    assume (int_of_num:num->int)(b:num) =
-           (int_mul:int->int->int) ((int_of_num:num->int)(a:num))
-           (x:int) [3];
-    (int_mul:int->int->int)
-    ((int_abs:int->int) ((int_of_num:num->int)(a:num)))
-    ((int_abs:int->int) (x:int)) =
-    (int_mul:int->int->int)
-    ((int_abs:int->int) ((int_of_num:num->int)(a:num)))
-    ((int_abs:int->int)
-    ((int_of_num:num->int)((num_of_int:int->num)
-                          ((int_abs:int->int) (x:int))))) [4]
+    assume (int_of_num b) = int_mul (int_of_num a) x [3];
+    int_mul (int_abs (int_of_num a)) (int_abs x) =
+    int_mul (int_abs (int_of_num a))
+    (int_abs (int_of_num (num_of_int (int_abs x)))) [4]
       by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [INT_OF_NUM_OF_INT; INT_ABS_POS; INT_ABS_ABS]),3;
-    (int_abs:int->int) ((int_of_num:num->int)(b:num)) =
-    (int_abs:int->int)
-    ((int_of_num:num->int)((a:num) *
-                           (num_of_int:int->num)
-                           ((int_abs:int->int) (x:int)))) [5]
+    int_abs (int_of_num b) = int_abs (int_of_num (a * num_of_int (int_abs x))) [5]
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM INT_OF_NUM_MUL; INT_ABS_MUL]),3,4;
-    (b:num) =
-    (a:num) * (num_of_int:int->num) ((int_abs:int->int) (x:int)) [6] by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC
+    b = a * num_of_int (int_abs x) [6] by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC
   [GSYM INT_OF_NUM_EQ;
   INT_ARITH (parse_term "&m:int = &n <=> abs(&m :int) = abs(&n)")]),3,5;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "num_of_int(abs x)")),3,6;
-  (?(x:int).
-       (int_of_num:num->int)(b:num) =
-       (int_mul:int->int->int) ((int_of_num:num->int)(a:num)) (x:int))
-  ==> (?(x:num). (b:num) = (a:num) * (x:num)) [7]
+  (?x. (int_of_num b) = int_mul (int_of_num a) x) ==> (?x. b = a * x) [7]
     by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "x:int"))),2;
-  (?(x:num). (b:num) = (a:num) * (x:num))
-  ==> (?(x:int).
-           (int_of_num:num->int)(b:num) =
-           (int_mul:int->int->int) ((int_of_num:num->int)(a:num))
-           (x:int)) [8] from MESON_TAC [INT_OF_NUM_MUL; INT_OF_NUM_EQ];
-  (?(x:int).
-       (int_of_num:num->int)(b:num) =
-       (int_mul:int->int->int) ((int_of_num:num->int)(a:num)) (x:int)) =
-  (?(x:num). (b:num) = (a:num) * (x:num)) [9]
+  (?x. b = a * x) ==> (?x. (int_of_num b) = int_mul (int_of_num a) x) [8]
+    from MESON_TAC [INT_OF_NUM_MUL; INT_OF_NUM_EQ];
+  (?x. (int_of_num b) = int_mul (int_of_num a) x) = (?x. b = a * x) [9]
     by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),7,8;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [num_divides; int_divides]),9;
 |miz}));;
@@ -9610,32 +7062,12 @@ let NUMBER_TAC =
    (`((!n. P(&n)) <=> (!i:int. &0 <= i ==> P i)) /\
      ((?n. P(&n)) <=> (?i:int. &0 <= i /\ P i))`,
     ("@binding:int.ml:2510:23:__miz3_local_108214:0", {miz|parameter P be int->bool;
-(!(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
-(!(i:int).
-     (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
-     ==> (P:int->bool) (i:int)) /\
-(?(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
-(?(i:int).
-     (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
-     (P:int->bool) (i:int)) [1]
+((forall n. P (&n)) <=> (forall i. &0 <= i ==> P i)) /\
+((exists n. P (&n)) <=> (exists i. &0 <= i /\ P i))
 proof
-  (!(i:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
-       ==> ~(P:int->bool) (i:int)) =
-  (!(i:int).
-       ~((int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
-         (P:int->bool) (i:int))) [2] by MESON_TAC [];
-  (!(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
-  (!(i:int).
-       (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
-       ==> (P:int->bool) (i:int)) /\
-  ~(?(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
-  ~(?(i:int).
-        (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
-        (P:int->bool) (i:int)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_EXISTS_THM; INT_FORALL_POS]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC RAND_CONV [TAUT (parse_term "(a <=> b) <=> (~a <=> ~b)")]),3;
+  ((forall n. P (&n)) <=> (forall i. &0 <= i ==> P i)) /\
+  (~(exists n. P (&n)) <=> ~(exists i. &0 <= i /\ P i)) [sufficient] by (REWRITE_TAC [NOT_EXISTS_THM; INT_FORALL_POS] THEN MESON_TAC []);
+qed by GEN_REWRITE_TAC RAND_CONV [TAUT `(a <=> b) <=> (~a <=> ~b)`], sufficient;
 |miz})) in
   let relation_conv =
    GEN_REWRITE_CONV TOP_SWEEP_CONV
@@ -9905,135 +7337,100 @@ qed by REPEAT STRIP_TAC, branch, branch2, branch3;
 let ZERO_ONE_OR_PRIME = Miz3_inline.prove
  (`!p. p = 0 \/ p = 1 \/ prime p <=>
        !a b. p divides (a * b) ==> p divides a \/ p divides b`,
-  ("@binding:int.ml:2612:4:ZERO_ONE_OR_PRIME:0", {miz|!(p:num).
-    ((p:num) = 0 \/ (p:num) = 1 \/ (prime:num->bool) (p:num)) =
-    (!(a:num) (b:num).
-         (num_divides:num->num->bool) (p:num) ((a:num) * (b:num))
-         ==> (num_divides:num->num->bool) (p:num) (a:num) \/
-             (num_divides:num->num->bool) (p:num) (b:num)) [1]
+  ("@binding:int.ml:2612:4:ZERO_ONE_OR_PRIME:0", {miz|!p.
+    (p = 0 \/ p = 1 \/ prime p) =
+    (!a b.
+         num_divides p (a * b) ==> num_divides p a \/ num_divides p b) [1]
 proof
   let p be num;
-  (p:num) = 0 \/ (p:num) = 1 \/ (prime:num->bool) (p:num)
-  ==> (!(a:num) (b:num).
-           (num_divides:num->num->bool) (p:num) ((a:num) * (b:num))
-           ==> (num_divides:num->num->bool) (p:num) (a:num) \/
-               (num_divides:num->num->bool) (p:num) (b:num)) [2]
+  p = 0 \/ p = 1 \/ prime p
+  ==> (!a b.
+           num_divides p (a * b) ==> num_divides p a \/ num_divides p b) [2]
     by SIMP_TAC [ZERO_ONE_OR_PRIME_DIVPROD];
-  (!(a:num) (b:num).
-       (num_divides:num->num->bool) (p:num) ((a:num) * (b:num))
-       ==> (num_divides:num->num->bool) (p:num) (a:num) \/
-           (num_divides:num->num->bool) (p:num) (b:num))
-  ==> (p:num) = 0 \/ (p:num) = 1 \/ (prime:num->bool) (p:num) [3]
+  (!a b. num_divides p (a * b) ==> num_divides p a \/ num_divides p b)
+  ==> p = 0 \/ p = 1 \/ prime p [3]
   proof
-    assume !(a:num) (b:num).
-               (num_divides:num->num->bool) (p:num) ((a:num) * (b:num))
-               ==> (num_divides:num->num->bool) (p:num) (a:num) \/
-                   (num_divides:num->num->bool) (p:num) (b:num) [4];
-    ~((p:num) = 1) ==> ~((p:num) = 0) ==> (prime:num->bool) (p:num) [5]
+    assume !a b.
+               num_divides p (a * b)
+               ==> num_divides p a \/ num_divides p b [4];
+    ~(p = 1) ==> ~(p = 0) ==> prime p [5]
     proof
-      assume ~((p:num) = 1) [6];
-      assume ~((p:num) = 0) [7];
-      !(b:num) (a:num).
-          (p:num) = (a:num) * (b:num)
-          ==> (a:num) = 1 \/ (a:num) = (p:num) [8]
+      assume ~(p = 1) [6];
+      assume ~(p = 0) [7];
+      !b a. p = a * b ==> a = 1 \/ a = p [8]
       proof
         let b a be num;
-        (a:num) * (b:num) = (p:num)
-        ==> (a:num) = 1 \/ (a:num) = (p:num) [9]
+        a * b = p ==> a = 1 \/ a = p [9]
         proof
-          assume (a:num) * (b:num) = (p:num) [10];
-          ~((a:num) * (b:num) = 1)
-          ==> ~((a:num) * (b:num) = 0)
-          ==> ((num_divides:num->num->bool) ((a:num) * (b:num))
-               ((a:num) * (b:num))
-               ==> (num_divides:num->num->bool) ((a:num) * (b:num))
-                   (a:num) \/
-                   (num_divides:num->num->bool) ((a:num) * (b:num))
-                   (b:num))
-          ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [11]
+          assume a * b = p [10];
+          ~(a * b = 1)
+          ==> ~(a * b = 0)
+          ==> (num_divides (a * b) (a * b)
+               ==> num_divides (a * b) a \/ num_divides (a * b) b)
+          ==> a = 1 \/ a = a * b [11]
           proof
-            assume ~((a:num) * (b:num) = 1) [12];
-            assume ~((a:num) * (b:num) = 0) [13];
-            ~((a:num) = 1) \/ ~((b:num) = 1)
-            ==> ~((a:num) = 0) /\ ~((b:num) = 0)
-            ==> ((num_divides:num->num->bool) ((a:num) * (b:num))
-                 ((a:num) * (b:num))
-                 ==> (num_divides:num->num->bool) ((a:num) * (b:num))
-                     (a:num) \/
-                     (num_divides:num->num->bool) ((a:num) * (b:num))
-                     (b:num))
-            ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [14]
+            assume ~(a * b = 1) [12];
+            assume ~(a * b = 0) [13];
+            ~(a = 1) \/ ~(b = 1)
+            ==> ~(a = 0) /\ ~(b = 0)
+            ==> (num_divides (a * b) (a * b)
+                 ==> num_divides (a * b) a \/ num_divides (a * b) b)
+            ==> a = 1 \/ a = a * b [14]
             proof
-              assume ~((a:num) = 1) \/ ~((b:num) = 1) [15];
-              assume ~((a:num) = 0) /\ ~((b:num) = 0) [16];
-              (num_divides:num->num->bool) ((a:num) * (b:num)) (a:num)
-              ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [17]
+              assume ~(a = 1) \/ ~(b = 1) [15];
+              assume ~(a = 0) /\ ~(b = 0) [16];
+              num_divides (a * b) a ==> a = 1 \/ a = a * b [17]
               proof
-                assume (num_divides:num->num->bool) ((a:num) * (b:num))
-                       (a:num) [18];
-                1 <= (a:num) * (b:num) /\ ((a:num) = 0 \/ (b:num) <= 1) \/
-                (a:num) = 0
-                ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [19]
+                assume num_divides (a * b) a [18];
+                1 <= a * b /\ (a = 0 \/ b <= 1) \/ a = 0
+                ==> a = 1 \/ a = a * b [19]
                   by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC
   [MULT_CLAUSES; ARITH_RULE (parse_term "n <= 1 <=> n = 0 \\/ n = 1")]),16,15;
-                1 <= (a:num) * (b:num) /\
-                (a:num) * (b:num) <= (a:num) * 1 \/
-                (a:num) = 0
-                ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [20]
+                1 <= a * b /\ a * b <= a * 1 \/ a = 0
+                ==> a = 1 \/ a = a * b [20]
                   by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LE_MULT_LCANCEL; LE_MULT_RCANCEL]),16,15,19;
-                1 <= (a:num) * (b:num) /\ (a:num) * (b:num) <= (a:num) \/
-                (a:num) = 0
-                ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [21] by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
+                1 <= a * b /\ a * b <= a \/ a = 0
+                ==> a = 1 \/ a = a * b [21] by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
   [ARITH_RULE (parse_term "a * b <= a <=> a * b <= a * 1");
   ARITH_RULE (parse_term "a * b <= b <=> a * b <= 1 * b")]),16,15,20;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP DIVIDES_LE_STRONG))),16,15,18,21;
-              (num_divides:num->num->bool) ((a:num) * (b:num)) (b:num)
-              ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [22]
+              num_divides (a * b) b ==> a = 1 \/ a = a * b [22]
               proof
-                assume (num_divides:num->num->bool) ((a:num) * (b:num))
-                       (b:num) [23];
-                1 <= (a:num) * (b:num) /\ ((a:num) <= 1 \/ (b:num) = 0) \/
-                (b:num) = 0
-                ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [24]
+                assume num_divides (a * b) b [23];
+                1 <= a * b /\ (a <= 1 \/ b = 0) \/ b = 0
+                ==> a = 1 \/ a = a * b [24]
                   by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC
   [MULT_CLAUSES; ARITH_RULE (parse_term "n <= 1 <=> n = 0 \\/ n = 1")]),16,15;
-                1 <= (a:num) * (b:num) /\
-                (a:num) * (b:num) <= 1 * (b:num) \/
-                (b:num) = 0
-                ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [25]
+                1 <= a * b /\ a * b <= 1 * b \/ b = 0
+                ==> a = 1 \/ a = a * b [25]
                   by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LE_MULT_LCANCEL; LE_MULT_RCANCEL]),16,15,24;
-                1 <= (a:num) * (b:num) /\ (a:num) * (b:num) <= (b:num) \/
-                (b:num) = 0
-                ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [26] by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
+                1 <= a * b /\ a * b <= b \/ b = 0
+                ==> a = 1 \/ a = a * b [26] by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
   [ARITH_RULE (parse_term "a * b <= a <=> a * b <= a * 1");
   ARITH_RULE (parse_term "a * b <= b <=> a * b <= 1 * b")]),16,15,25;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP DIVIDES_LE_STRONG))),16,15,23,26;
-              (num_divides:num->num->bool) ((a:num) * (b:num)) (a:num) \/
-              (num_divides:num->num->bool) ((a:num) * (b:num)) (b:num)
-              ==> (a:num) = 1 \/ (a:num) = (a:num) * (b:num) [27]
+              num_divides (a * b) a \/ num_divides (a * b) b
+              ==> a = 1 \/ a = a * b [27]
                 by MIZ3_HOL_BRANCHES [""; ""] 2 (STRIP_TAC),16,15,17,22;
             qed
               by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NUMBER_RULE (parse_term "(n:num) divides n")]),16,15,27;
           qed
             by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [MULT_EQ_0; MULT_EQ_1; DE_MORGAN_THM])),13,12,14;
-          ((num_divides:num->num->bool) (p:num) ((a:num) * (b:num))
-           ==> (num_divides:num->num->bool) (p:num) (a:num) \/
-               (num_divides:num->num->bool) (p:num) (b:num))
-          ==> (a:num) = 1 \/ (a:num) = (p:num) [28]
+          (num_divides p (a * b)
+           ==> num_divides p a \/ num_divides p b)
+          ==> a = 1 \/ a = p [28]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) SUBST_ALL_TAC SYM)),7,6,10,11;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "a:num"; parse_term "b:num"]))),4,7,6,10,28;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC SYM)),4,7,6,9;
-      !(x:num) (x':num).
-          (p:num) = (x:num) * (x':num)
-          ==> (x:num) = 1 \/ (x:num) = (p:num) [29]
+      !x x'. p = x * x' ==> x = 1 \/ x = p [29]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "a:num"; parse_term "b:num"]),4,7,6,8;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [prime; divides; LEFT_IMP_EXISTS_THM]),4,7,6,29;
-    ~((p:num) = 0) ==> ~((p:num) = 1) ==> (prime:num->bool) (p:num) [30]
+    ~(p = 0) ==> ~(p = 1) ==> prime p [30]
       by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),4,5;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [TAUT (parse_term "p \\/ q <=> ~p ==> q")]),4,30;

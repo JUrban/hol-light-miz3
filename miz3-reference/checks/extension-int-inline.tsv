@@ -339,6 +339,7 @@
 @binding:int.ml:1063:12:__miz3_local_47408:0	checked
 @binding:int.ml:1092:12:__miz3_local_48402:0	checked
 @binding:int.ml:1104:12:__miz3_local_48805:0	checked
+@binding:int.ml:1124:21:__miz3_local_49547:0	checked
 @binding:int.ml:1185:4:INT_DIVIDES_LE:0	checked
 @binding:int.ml:1202:4:int_congruent:0	checked
 @binding:int.ml:1206:4:INT_CONG_IMP_EQ:0	checked
@@ -407,6 +408,7 @@
 @binding:int.ml:1750:4:INT_DIVIDES_DIV_DIVIDES:0	checked
 @binding:int.ml:1757:4:INT_DIVIDES_DIVIDES_DIV:0	checked
 @binding:int.ml:1764:4:INT_DIVIDES_DIVIDES_DIV_EQ:0	checked
+@binding:int.ml:1775:12:__miz3_local_77676:0	checked
 @binding:int.ml:1845:4:INT_2_DIVIDES_ADD:0	checked
 @binding:int.ml:1853:4:INT_2_DIVIDES_SUB:0	checked
 @binding:int.ml:1861:4:INT_2_DIVIDES_MUL:0	checked

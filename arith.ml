@@ -6415,15 +6415,28 @@ let DEPENDENT_CHOICE = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let BITS_ELIM_CONV : conv =
-  let NUMERAL_pth = prove(`m = n <=> NUMERAL m = n`,REWRITE_TAC[NUMERAL])
+  let NUMERAL_pth = Miz3_inline.prove(`m = n <=> NUMERAL m = n`,("@binding:arith.ml:1878:20:__miz3_local_74329:0", {miz|parameter m n be num;
+m = n <=> NUMERAL m = n by REWRITE_TAC [NUMERAL];
+|miz}))
   and ZERO_pth = GSYM (REWRITE_CONV[NUMERAL] `0`)
   and BIT0_pth,BIT1_pth = CONJ_PAIR
-   (prove(`(m = n <=> BIT0 m = 2 * n) /\
+   (Miz3_inline.prove(`(m = n <=> BIT0 m = 2 * n) /\
            (m = n <=> BIT1 m = 2 * n + 1)`,
-    CONJ_TAC THEN GEN_REWRITE_TAC (RAND_CONV o LAND_CONV) [BIT0; BIT1] THEN
-    REWRITE_TAC[ADD1; EQ_ADD_RCANCEL; GSYM MULT_2] THEN
-    REWRITE_TAC[EQ_MULT_LCANCEL] THEN
-    REWRITE_TAC[TWO; NOT_SUC]))
+    ("@binding:arith.ml:1881:3:__miz3_local_74472:0", {miz|parameter m n be num;
+(m = n <=> BIT0 m = 2 * n) /\ (m = n <=> BIT1 m = 2 * n + 1)
+proof
+  thus m = n <=> BIT0 m = 2 * n
+  proof
+    m = n <=> 2 * m = 2 * n [sufficient4] by REWRITE_TAC [EQ_MULT_LCANCEL; TWO; NOT_SUC];
+    m = n <=> m + m = 2 * n [sufficient3] by REWRITE_TAC [ADD1; EQ_ADD_RCANCEL; GSYM MULT_2], sufficient4;
+  qed by GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [BIT0; BIT1], sufficient3;
+  thus m = n <=> BIT1 m = 2 * n + 1
+  proof
+    m = n <=> 2 * m = 2 * n [sufficient2] by REWRITE_TAC [EQ_MULT_LCANCEL; TWO; NOT_SUC];
+    m = n <=> SUC (m + m) = 2 * n + 1 [sufficient] by REWRITE_TAC [ADD1; EQ_ADD_RCANCEL; GSYM MULT_2], sufficient2;
+  qed by GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [BIT0; BIT1], sufficient;
+end;
+|miz})))
   and mvar,nvar = `m:num`,`n:num` in
   let rec BITS_ELIM_CONV : conv =
     fun tm -> match tm with

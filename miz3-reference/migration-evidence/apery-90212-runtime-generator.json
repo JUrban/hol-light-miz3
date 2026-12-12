@@ -1,0 +1,44 @@
+{
+  "archive": "apery-original-boundary-prefix-refreshed-observer/archives/623871201fc3b594e250.zip",
+  "archive_sha256": "bf302a8f57f53d062ba07e36c3227f88ca5bcac113e9194a26b736422f60e971",
+  "corpus_transcript": "runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/original.log",
+  "enclosing_binding": "prove_factor_nz_imp",
+  "file": "Examples/apery.ml",
+  "literal_call": "prove(mk_imp(`1 <= k /\\ k + 1 < n`, mk_neg(mk_eq(f, `&0`))),\n    REWRITE_TAC[GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_LT; GSYM REAL_OF_NUM_LE] THEN\n    STRIP_TAC THEN REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN ASM_REAL_ARITH_TAC)",
+  "ordinary_signature": "val prove_factor_nz_imp : term -> thm = <fun>",
+  "original_range": [
+    90212,
+    90435
+  ],
+  "original_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "original_source_slice": {
+    "original_range": [
+      0,
+      230086
+    ],
+    "original_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+    "profile_member": "runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/profile.json",
+    "sha256": "a1b6f219f276d7fe1acca7d1c46ad124a313b4c830fa37f55aaed7e7a0aa5f30"
+  },
+  "reason": "The caller supplies the factor whose nonvanishing is proved.",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--profile",
+    "Library/apery",
+    "--entry-bindings-only",
+    "--ordinary-shared-parent",
+    "--checker-before-source",
+    "--source-window",
+    "0",
+    "230086"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 8027,
+  "transcript_member": "original.log",
+  "transcript_sha256": "6c1f01285b6d722596a8b24daa04253d82b9bd91c131ede1faf4fa3b71db62c0"
+}

@@ -26,9 +26,17 @@ let complex_measurable = new_definition
    (\x. Im (f x)) real_measurable_on s`;;
 
 let sq_integrable = new_specification ["sq_integrable"]
-  (prove(`?s. !f. f IN s <=> f complex_measurable_on (:real) /\ (\x. norm (f x) pow 2)
-  real_integrable_on (:real)`, EXISTS_TAC `{f| f complex_measurable_on (:real) /\
-  (\x. norm (f x) pow 2) real_integrable_on (:real)}` THEN SIMP_TAC[IN_ELIM_THM]));;
+  (Miz3_inline.prove(`?s. !f. f IN s <=> f complex_measurable_on (:real) /\ (\x. norm (f x) pow 2)
+  real_integrable_on (:real)`, ("@binding:Functionspaces/L2.ml:29:2:__miz3_local_1591:0", {miz|exists s.
+    forall f.
+        f IN s <=>
+        f complex_measurable_on (:real) /\
+        (\x. norm (f x) pow 2) real_integrable_on (:real)
+proof
+  take {f | f complex_measurable_on (:real) /\
+       (\x. norm (f x) pow 2) real_integrable_on (:real)};
+qed by SIMP_TAC [IN_ELIM_THM];
+|miz})));;
 
 let r_inprod = new_definition
  `r_inprod f g = complex(real_integral (:real) (\x:real. Re (cnj (f x) * (g x))),
@@ -58,9 +66,17 @@ let FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL = prove
   THEN   REWRITE_TAC[]);;
 
 let  cfun_almost_zero = new_specification ["cfun_almost_zero"]
-(prove(`?f.(?k. real_negligible k /\ !x. ~(x IN k) ==> f x = Cx(&0))`,
-  Pa.EXISTS_TAC `cfun_zero:` THEN REWRITE_TAC[cfun_zero;K_THM]THEN Pa.EXISTS_TAC `{}:`
-THEN REWRITE_TAC[REAL_NEGLIGIBLE_EMPTY]));;
+(Miz3_inline.prove(`?f.(?k. real_negligible k /\ !x. ~(x IN k) ==> f x = Cx(&0))`,
+  ("@binding:Functionspaces/L2.ml:61:0:__miz3_local_3352:0", {miz|exists f k.
+    real_negligible k /\ (forall x. ~(x IN k) ==> f x = Cx (&0))
+proof
+  take (cfun_zero :real->real^2);
+  exists k. real_negligible k [sufficient]
+  proof
+    take ({} :real->bool);
+  qed by REWRITE_TAC [REAL_NEGLIGIBLE_EMPTY];
+qed by REWRITE_TAC [cfun_zero; K_THM], sufficient;
+|miz})));;
 let is_almost_zero = new_definition
  `is_almost_zero1 f = !a b. (?k. real_negligible k /\ !x. x IN real_interval[a,b]
   DIFF k ==> f x = Cx(&0))`;;

@@ -1,0 +1,30 @@
+{
+  "archive": "work/repair-wave-157-remaining-tutorial/archives/0fee539ca652021988d7.zip",
+  "archive_sha256": "5d41c5955c9012ec95dfe76f87ab75b52017af6205ea0d3c4258aeb83df87155",
+  "corpus_transcript": "runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/original.log",
+  "enclosing_binding": "PROVE_NONTRIVIAL",
+  "file": "Tutorial/Custom_tactics.ml",
+  "literal_call": "prove(vsubst [hol_of_point x,xtm] ptm,\n                 GEN_REWRITE_TAC RAND_CONV [VECTOR_ZERO] THEN\n                 MP_TAC SQRT_2_POW THEN CONV_TAC REAL_RING)",
+  "ordinary_signature": "val PROVE_NONTRIVIAL : (int * int) * (int * int) * (int * int) -> thm = <fun>",
+  "original_range": [
+    1915,
+    2075
+  ],
+  "original_sha256": "4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408",
+  "reason": "The input coordinates determine the vector in the nontriviality theorem.",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--profile",
+    "source/Tutorial/Custom_tactics.ml",
+    "--entry-bindings-only"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 29830,
+  "transcript_member": "original.log",
+  "transcript_sha256": "4669b5b647703dd8571938c65b2d8f6593e414a86ec27902d71b69d3b0c4988a"
+}

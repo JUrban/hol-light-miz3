@@ -1,0 +1,18 @@
+{
+  "files": {
+    "Functionspaces/L2.ml": "12a65c2a5de1ef81755e99fb9e53186ac2b8d8502f8f377261878568d7d5ff0d"
+  },
+  "loads": [
+    "Functionspaces/L2.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/realanalysis.ml",
+    "Library/q.ml",
+    "Functionspaces/utils.ml",
+    "Functionspaces/cfunspace.ml"
+  ],
+  "original_loading_driver": "Functionspaces/make.ml",
+  "original_driver_prefix_sha256": "95cbbdae24bb2b03f03fe01dc9cb22aecd0e29a19c1d2174337250f7ae778331",
+  "original_source_sha256": "ee17d4db9c0451e2df3f11d5d583bd627b775760c7a0aba3caf3746d294e8b20"
+}

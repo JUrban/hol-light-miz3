@@ -204,7 +204,7 @@ Formal_ineqs/trig/series.hl	62	11	11	445	2734	97972
 Formal_ineqs/trig/sin_cos.hl	15	0	0	0	3148	7156
 Formal_ineqs/trig/sin_eval.hl	3	0	0	0	233	467
 Formal_ineqs/verifier/m_verifier.hl	21	2	2	126	340	61952
-Functionspaces/L2.ml	13	4	4	49	8105	40107
+Functionspaces/L2.ml	15	4	4	49	852	40107
 Functionspaces/cfunspace.ml	310	9	6	82	151	84676
 Functionspaces/utils.ml	3	0	0	0	58	125
 GL/completeness.ml	48	40	30	595	2986	229303
@@ -380,7 +380,7 @@ Rqe/rqe_tactics_ext.ml	1	0	0	0	177	177
 Rqe/signs.ml	1	0	0	0	334	334
 Rqe/signs_thms.ml	22	8	1	67	191	8578
 Rqe/testform_thms.ml	32	0	0	0	147	168
-Rqe/work_thms.ml	145	88	88	4652	13650	1093224
+Rqe/work_thms.ml	145	88	88	4610	13650	948952
 TacticTrace/examples/conv.ml	3	0	0	0	62	82
 TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250
@@ -414,11 +414,11 @@ Unity/mk_leadsto.ml	183	152	145	669	8166	341773
 Unity/mk_state_logic.ml	114	84	47	164	901	9195
 Unity/mk_unless.ml	54	51	39	280	4140	38767
 WZ/wz.ml	71	18	17	472	921	158148
-arith.ml	249	36	33	248	340	9050
+arith.ml	251	36	33	248	340	9050
 bool.ml	1	0	0	0	82	82
 calc_int.ml	24	1	0	7	155	2187
-calc_num.ml	26	2	1	11	207	10321
-calc_rat.ml	30	16	6	93	1022	10145
+calc_num.ml	28	2	1	11	203	10321
+calc_rat.ml	32	16	6	93	981	10145
 canon.ml	7	0	0	0	290	481
 cart.ml	92	10	2	49	175	18192
 class.ml	44	1	1	21	235	9308
@@ -427,7 +427,7 @@ grobner.ml	4	4	1	20	1346	6488
 impconv.ml	21	0	0	0	83	115
 ind_defs.ml	1	1	1	5	1089	1089
 ind_types.ml	30	5	5	34	375	16783
-int.ml	497	30	24	258	235	29571
+int.ml	497	27	23	222	121	29571
 iterate.ml	319	19	19	232	467	85300
 lists.ml	112	6	6	19	423	5425
 miz3/Samples/bug2.ml	1	0	0	0	83	83

@@ -2077,12 +2077,15 @@ qed by DISCH_THEN ((o) SUBST1_TAC SYM), sufficient;
             with Failure _ -> failwith "NUM_SUB_CONV";;
 
 let NUM_DIV_CONV,NUM_MOD_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`q * n + r = m ==> r < n ==> m DIV n = q /\ m MOD n = r`,
-    MESON_TAC[DIVMOD_UNIQ])
-  and pth0 = prove
+    ("@binding:calc_num.ml:1371:12:__miz3_local_63022:0", {miz|parameter q m n r be num;
+q * n + r = m ==> r < n ==> m DIV n = q /\ m MOD n = r by MESON_TAC [DIVMOD_UNIQ];
+|miz}))
+  and pth0 = Miz3_inline.prove
    (`!m. m DIV 0 = 0 /\ m MOD 0 = m`,
-    REWRITE_TAC[DIV_ZERO; MOD_ZERO])
+    ("@binding:calc_num.ml:1374:13:__miz3_local_63131:0", {miz|forall m. m DIV 0 = 0 /\ m MOD 0 = m by REWRITE_TAC [DIV_ZERO; MOD_ZERO];
+|miz}))
   and m = `m:num` and n = `n:num` and q = `q:num` and r = `r:num`
   and dtm = `(DIV)` and mtm = `(MOD)` in
   let NUM_DIVMOD_CONV x y =

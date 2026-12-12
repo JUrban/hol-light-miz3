@@ -275,7 +275,7 @@ Formal_ineqs/verifier/m_verifier.hl	21	0	0	0	0	0	21	0
 Formal_ineqs/verifier/m_verifier_build.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/verifier/m_verifier_main.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/verifier_options.hl	0	0	0	0	0	0	0	0
-Functionspaces/L2.ml	13	0	13	0	0	0	0	0
+Functionspaces/L2.ml	15	2	13	0	0	0	0	0
 Functionspaces/cfunspace.ml	310	1	308	0	0	0	1	0
 Functionspaces/make.ml	0	0	0	0	0	0	0	0
 Functionspaces/utils.ml	3	0	3	0	0	0	0	0
@@ -528,7 +528,7 @@ Rqe/testform.ml	0	0	0	0	0	0	0	0
 Rqe/testform_thms.ml	32	0	0	0	0	0	32	0
 Rqe/timers.ml	0	0	0	0	0	0	0	0
 Rqe/util.ml	0	0	0	0	0	0	0	0
-Rqe/work_thms.ml	145	0	4	0	0	0	141	0
+Rqe/work_thms.ml	145	0	10	0	0	0	135	0
 TacticTrace/examples/conv.ml	3	0	0	0	0	0	3	0
 TacticTrace/examples/tactic.ml	1	0	0	0	0	0	1	0
 TacticTrace/exportTrace.ml	0	0	0	0	0	0	0	0
@@ -575,14 +575,14 @@ WZ/make.ml	0	0	0	0	0	0	0	0
 WZ/maxima.ml	0	0	0	0	0	0	0	0
 WZ/nonexamples.ml	0	0	0	0	0	0	0	0
 WZ/wz.ml	71	71	0	0	0	0	0	0
-arith.ml	249	0	210	0	0	0	39	0
+arith.ml	251	2	210	0	0	0	39	0
 basics.ml	0	0	0	0	0	0	0	0
 bignum_num.ml	0	0	0	0	0	0	0	0
 bignum_zarith.ml	0	0	0	0	0	0	0	0
 bool.ml	1	0	0	0	0	0	1	0
 calc_int.ml	24	0	18	0	0	0	6	0
-calc_num.ml	26	0	20	0	0	0	6	0
-calc_rat.ml	30	0	0	0	0	0	30	0
+calc_num.ml	28	2	20	0	0	0	6	0
+calc_rat.ml	32	2	0	0	0	0	30	0
 canon.ml	7	3	0	0	0	0	4	0
 cart.ml	92	0	74	0	0	0	18	0
 class.ml	44	0	39	0	0	0	5	0
@@ -603,7 +603,7 @@ impconv.ml	21	0	0	0	0	0	21	0
 ind_defs.ml	1	0	0	0	0	0	1	0
 ind_types.ml	30	6	19	0	0	0	5	0
 inline_load.ml	0	0	0	0	0	0	0	0
-int.ml	497	2	176	0	0	0	319	0
+int.ml	497	316	176	0	0	0	5	0
 itab.ml	0	0	0	0	0	0	0	0
 iterate.ml	319	0	299	0	0	0	20	0
 lib.ml	0	0	0	0	0	0	0	0

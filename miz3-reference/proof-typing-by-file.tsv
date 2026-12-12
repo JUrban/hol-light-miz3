@@ -1,7 +1,7 @@
 file	proofs	typed_symbols	distinct_symbols
 Multivariate/measure.ml	756	506834	327
-Rqe/work_thms.ml	145	406707	119
 Multivariate/metric.ml	2462	346430	407
+Rqe/work_thms.ml	145	296212	119
 Multivariate/paths.ml	1058	251072	275
 Library/ringtheory.ml	2062	237278	323
 Multivariate/integration.ml	863	224039	271
@@ -84,7 +84,6 @@ Examples/pseudoprime.ml	42	13099	78
 iterate.ml	319	12998	77
 EC/x25519.ml	27	12535	93
 Library/pratt.ml	43	12138	75
-int.ml	497	11553	76
 Examples/division_algebras.ml	6	11342	72
 Probability/distributions.ml	193	11304	80
 Library/multiplicative.ml	33	11232	89
@@ -138,7 +137,7 @@ Library/floor.ml	100	4630	62
 GL/modal.ml	20	4616	84
 Examples/reduct.ml	32	4606	64
 Examples/inverse_bug_puzzle_tac.ml	28	4593	57
-arith.ml	249	4457	27
+arith.ml	251	4457	27
 Examples/prog.ml	53	4416	61
 Complex/complexnumbers.ml	127	4392	43
 Multivariate/homology.ml	329	4299	96
@@ -180,7 +179,7 @@ Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
 Multivariate/flyspeck.ml	283	2595	64
-calc_rat.ml	30	2535	31
+calc_rat.ml	32	2544	31
 Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61
 Probability/independence.ml	38	2457	59
@@ -194,7 +193,7 @@ Library/binary.ml	18	2307	48
 Formal_ineqs/lib/ssrbool.hl	113	2278	19
 Probability/random_variables.ml	35	2272	61
 Examples/digit_serial_methods.ml	22	2267	40
-Functionspaces/L2.ml	13	2250	42
+Functionspaces/L2.ml	15	2251	43
 100/dirichlet.ml	67	2167	75
 Examples/harmonicsum.ml	2	2138	30
 cart.ml	92	2120	57
@@ -213,10 +212,11 @@ Ntrie/ntrie.ml	13	1548	24
 GL/decid.ml	9	1513	20
 Examples/cong.ml	20	1470	24
 Multivariate/gamma.ml	92	1429	91
+int.ml	497	1420	45
 Examples/vitali.ml	1	1404	36
 Multivariate/polytope.ml	352	1384	43
 Library/rstc.ml	119	1344	28
-calc_num.ml	26	1297	20
+calc_num.ml	28	1297	20
 Multivariate/specialtopologies.ml	45	1289	29
 100/desargues.ml	39	1264	26
 Examples/dickson.ml	1	1239	17

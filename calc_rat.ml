@@ -1326,20 +1326,32 @@ let REAL_POLY_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let REAL_RING,real_ideal_cofactors =
-  let REAL_INTEGRAL = prove
+  let REAL_INTEGRAL = Miz3_inline.prove
    (`(!x. &0 * x = &0) /\
      (!x y z. (x + y = x + z) <=> (y = z)) /\
      (!w x y z. (w * y + x * z = w * z + x * y) <=> (w = x) \/ (y = z))`,
-    REWRITE_TAC[MULT_CLAUSES; EQ_ADD_LCANCEL] THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_EQ;
-                GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_MUL] THEN
-    ONCE_REWRITE_TAC[GSYM REAL_SUB_0] THEN
-    REWRITE_TAC[GSYM REAL_ENTIRE] THEN REAL_ARITH_TAC)
-  and REAL_RABINOWITSCH = prove
+    ("@binding:calc_rat.ml:491:22:__miz3_local_20573:0", {miz|(forall (x :real). &0 * (x :real) = &0) /\
+(forall (x :real) y z. (x :real) + y = (x :real) + z <=> y = z) /\
+(forall w (x :real) y z.
+     w * y + (x :real) * z = w * z + (x :real) * y <=>
+     w = (x :real) \/ y = z)
+proof
+  (forall x. &0 * x - &0 = &0) /\
+  (forall x y z. (x + y) - (x + z) = &0 <=> y - z = &0) /\
+  (forall w x y z.
+       (w * y + x * z) - (w * z + x * y) = &0 <=>
+       w - x = &0 \/ y - z = &0) [sufficient] by (REWRITE_TAC [GSYM REAL_ENTIRE] THEN REAL_ARITH_TAC);
+qed by ONCE_REWRITE_TAC [GSYM REAL_SUB_0], sufficient;
+|miz}))
+  and REAL_RABINOWITSCH = Miz3_inline.prove
    (`!x y:real. ~(x = y) <=> ?z. (x - y) * z = &1`,
-    REPEAT GEN_TAC THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM REAL_SUB_0] THEN
-    MESON_TAC[REAL_MUL_RINV; REAL_MUL_LZERO; REAL_ARITH `~(&1 = &0)`])
+    ("@binding:calc_rat.ml:500:26:__miz3_local_21002:0", {miz|forall x y. ~(x = y) <=> (exists z. (x - y) * z = &1)
+proof
+  let x y be real;
+  ~(x - y = &0) <=> (exists z. (x - y) * z = &1) [sufficient] by MESON_TAC
+    [REAL_MUL_RINV; REAL_MUL_LZERO; REAL_ARITH `~(&1 = &0)`];
+qed by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM REAL_SUB_0], sufficient;
+|miz}))
   and init = GEN_REWRITE_CONV ONCE_DEPTH_CONV [DECIMAL]
   and real_ty = `:real` in
   let pure,ideal =

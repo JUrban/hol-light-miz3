@@ -1,0 +1,30 @@
+{
+  "archive": "work/repair-wave-157-remaining-tutorial/archives/0fee539ca652021988d7.zip",
+  "archive_sha256": "5d41c5955c9012ec95dfe76f87ab75b52017af6205ea0d3c4258aeb83df87155",
+  "corpus_transcript": "runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/original.log",
+  "enclosing_binding": "PROVE_ORTHOGONAL",
+  "file": "Tutorial/Custom_tactics.ml",
+  "literal_call": "prove(list_mk_comb(ptm,[hol_of_point x;hol_of_point y]),\n         ONCE_REWRITE_TAC[ORTHOGONAL_VECTOR] THEN\n         MP_TAC SQRT_2_POW THEN CONV_TAC REAL_RING)",
+  "ordinary_signature": "val PROVE_ORTHOGONAL :\n  ((int * int) * (int * int) * (int * int)) *\n  ((int * int) * (int * int) * (int * int)) -> thm = <fun>",
+  "original_range": [
+    2169,
+    2327
+  ],
+  "original_sha256": "4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408",
+  "reason": "The two input vectors determine the orthogonality theorem that is proved.",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--profile",
+    "source/Tutorial/Custom_tactics.ml",
+    "--entry-bindings-only"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 29832,
+  "transcript_member": "original.log",
+  "transcript_sha256": "4669b5b647703dd8571938c65b2d8f6593e414a86ec27902d71b69d3b0c4988a"
+}

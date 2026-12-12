@@ -167,7 +167,7 @@ Multivariate/geom	selected bindings checked	Multivariate/geom.ml	runs/geom-origi
 Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
 100/morley	selected bindings checked	100/morley.ml	runs/morley-checker-first-original-context/selected-original-proofs/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first-typed-values/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml/original-direct-restores/
 Multivariate/lpspaces	selected bindings checked	Multivariate/lpspaces.ml	runs/lpspaces-dominated-convergence-repair/lspace-dominated-convergence/|runs/lpspaces-original-retry/a830ea5f5be121f6b703/|runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/
-Functionspaces/make	selected bindings partial	Functionspaces/make.ml	runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/|runs/functionspaces-resumed-edition-inputs/source-position/|runs/functionspaces-finite-difference-original-driver/a4c3a84c74f3a3b2db21/|runs/functionspaces-finite-difference-original-tactic-fallback/a4c3a84c74f3a3b2db21/
+Functionspaces/make	selected bindings partial	Functionspaces/make.ml	runs/functionspaces-finite-difference-original-driver/a4c3a84c74f3a3b2db21/|runs/functionspaces-finite-difference-original-tactic-fallback/a4c3a84c74f3a3b2db21/|runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/|runs/functionspaces-resumed-edition-inputs/source-position/|runs/functionspaces-l2-original-specification-witnesses/0e38be37a561ac362a72/
 Autoformalization/sarkovskii	selected bindings checked	Autoformalization/sarkovskii.ml	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/|runs/sarkovskii-original-context/cbb9cda859fd68010eba/
 100/fourier	selected bindings partial	100/fourier.ml	runs/fourier-series-original-context/b924ba577112a5ef0a46/
 Multivariate/flyspeck	selected bindings partial	Multivariate/flyspeck.ml	runs/polyhedral-original-context/1e528da3a05c039ba9cb/
@@ -308,7 +308,7 @@ source/Rqe/testform.ml	loaded as dependency	Rqe/testform.ml
 source/Rqe/defs.ml	loaded as dependency	Rqe/defs.ml	
 source/Boyer_Moore/support.ml	loaded as dependency	Boyer_Moore/support.ml	
 source/Mizarlight/duality.ml	checked	Mizarlight/duality.ml	runs/repair-wave-19-mizarlight-prefix/d21b0380177b3660465f/
-source/Formal_ineqs/trig/unused.hl	source load or importer failed	Formal_ineqs/trig/unused.hl	runs/formal-trig-unused-reproduced/1bfb5286f3ecafbd46ce/
+source/Formal_ineqs/trig/unused.hl	source load or importer failed	Formal_ineqs/trig/unused.hl	runs/formal-trig-unused-reproduced/1bfb5286f3ecafbd46ce/|runs/formal-trig-unused-original-load-diagnostic/1bfb5286f3ecafbd46ce/
 source/Jordan/real_ext.ml	loaded as dependency	Jordan/real_ext.ml	
 source/Formal_ineqs/lib/ssreflect/sections.hl	loaded as dependency	Formal_ineqs/lib/ssreflect/sections.hl	
 source/Boyer_Moore/counterexample.ml	loaded as dependency	Boyer_Moore/counterexample.ml	
@@ -472,7 +472,7 @@ source/Formal_ineqs/lib/ssrnat.hl	selected bindings checked	Formal_ineqs/lib/ssr
 source/Jordan/metric_spaces.ml	selected bindings partial	Jordan/metric_spaces.ml	runs/jordan-original-metric-spaces-retained-selectors/f22cd4c2db8d8602cf4e/
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
-source/Rqe/work_thms.ml	loaded as dependency	Rqe/work_thms.ml	
+source/Rqe/work_thms.ml	selected bindings checked	Rqe/work_thms.ml	runs/rqe-work-thms-original-driver-ranked-parity-typing/dda6aa06c8801233ff4f/
 source/Formal_ineqs/arith/arith_float.hl	selected bindings checked	Formal_ineqs/arith/arith_float.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/03c363b438ddedb6287f/|runs/repair-wave-257-private-floating-arithmetic/ae3c85fc430fcf895a0a/|runs/repair-wave-262-private-compiler-paths/ae3c85fc430fcf895a0a/|runs/repair-wave-265-composed-source-rules/9d15c5d3b3d8ae61756a/|runs/repair-wave-269-private-theorem-citations/9d15c5d3b3d8ae61756a/|runs/repair-wave-274-lexical-tactic-functions/9d15c5d3b3d8ae61756a/|runs/repair-wave-279-private-tuple-bindings/9d15c5d3b3d8ae61756a/|runs/repair-wave-281-private-local-lets/9d15c5d3b3d8ae61756a/|runs/repair-wave-285-local-tactic-presentations/9d15c5d3b3d8ae61756a/|runs/repair-wave-292-private-hol-terms/9d15c5d3b3d8ae61756a/|runs/repair-wave-295-targeted-division-proofs/7e6066f93cf9cd928907/|runs/repair-wave-301-remaining-float-proofs/c4ce7fc11e21631f9284/|runs/repair-wave-305-explicit-rule-premise/9b3f88c5c45a0ac37c2d/|runs/repair-wave-309-remaining-theorem-transformations/5ae5b0804ae79c2855f3/|runs/repair-wave-310-historical-rule-reader/93dc75e846e7960d8841/
 source/Formal_ineqs/tests/test_utils.hl	upstream source error reproduced	Formal_ineqs/tests/test_utils.hl	runs/repair-wave-242-missing-arithmetic-test-dependency/2afc390e2e123d8ea6fc/
 source/Formal_ineqs/tests/results.hl	upstream source error reproduced	Formal_ineqs/tests/results.hl	runs/repair-wave-308-arithmetic-test-driver/a90c2d7cf2fa3acc084e/
@@ -608,15 +608,15 @@ source/Probability/ergodic.ml	loaded as dependency	Probability/ergodic.ml
 core/canon.ml	partial	canon.ml	runs/canon-original-bootstrap-retained-local-proofs-coherent-runtime/d440e4d330719dd873dd/|runs/repair-wave-164-core-original-inventory/a8d0afa33a5abe9f850d/
 core/theorems.ml	selected bindings checked	theorems.ml	runs/core-rule/3165a44a66735ee226c4/
 core/ind_types.ml	checked	ind_types.ml	runs/original-core-fixed-local-proof-retry/0f363a47d657941a7fe0/|runs/repair-wave-124-historical-quoted-bootstrap/3ff2f0cff5deed56ee6d/
-core/int.ml	checked	int.ml	runs/original-core-fixed-local-proof-retry/e2d65d0be3d41119b688/|runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/
+core/int.ml	checked	int.ml	runs/original-core-fixed-local-proof-retry/e2d65d0be3d41119b688/|runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/|runs/int-original-bootstrap-unclassified-automation/30b16fa8af614ba4e88b/
 core/define.ml	partial	define.ml	runs/original-core-fixed-local-proof-retry/ed0ae476c5fb8b1c583e/|runs/repair-wave-164-core-original-inventory/82e3584fe3bc1ff95282/
 core/lists.ml	partial	lists.ml	runs/original-lists-fixed-local-proof-retry/d8da03d3db185d43f631/|runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/
-core/arith.ml	checked	arith.ml	runs/repair-wave-110-bootstrap-presentations/1e21308615a85a0e2728/
+core/arith.ml	checked	arith.ml	runs/repair-wave-110-bootstrap-presentations/1e21308615a85a0e2728/|runs/arith-core-original-conjunct-initializer/6b6f8a323ac66f213328/|runs/arithmetic-core-original-fixed-initializers/e9136474c04320f7f7d2/
 core/wf.ml	checked	wf.ml	runs/repair-wave-110-bootstrap-presentations/286395f6d4a1570e6632/|runs/repair-wave-120-quoted-bootstrap/9f18b263ca987ad06dca/
 core/cart.ml	checked	cart.ml	runs/repair-wave-110-bootstrap-presentations/53d2429864752a9416a3/|runs/repair-wave-358-selected-core-sites/dbeabf041178476ebed2/
 core/pair.ml	checked	pair.ml	runs/repair-wave-110-bootstrap-presentations/6b2e3305c28f26826509/
 core/nums.ml	checked	nums.ml	runs/repair-wave-110-bootstrap-presentations/cc67101d47c9fee82f6b/
-core/calc_num.ml	checked	calc_num.ml	runs/repair-wave-124-historical-quoted-bootstrap/0e07da8947ff87fd0b32/
+core/calc_num.ml	checked	calc_num.ml	runs/repair-wave-124-historical-quoted-bootstrap/0e07da8947ff87fd0b32/|runs/arithmetic-core-original-fixed-initializers/a0f48ce45b33cb28b1c6/
 core/real.ml	checked	real.ml	runs/repair-wave-124-historical-quoted-bootstrap/29ee1ffb7ae1ff614050/
 core/iterate.ml	checked	iterate.ml	runs/repair-wave-124-historical-quoted-bootstrap/3eeacbdaee3cbb2fe466/
 core/trivia.ml	checked	trivia.ml	runs/repair-wave-124-historical-quoted-bootstrap/5031d92fa9011a7f31f7/
@@ -630,5 +630,5 @@ core/grobner.ml	checked	grobner.ml	runs/repair-wave-164-core-original-inventory/
 core/recursion.ml	checked	recursion.ml	runs/repair-wave-164-core-original-inventory/672f3a9a378e32c4cb9d/|runs/repair-wave-167-core-bootstrap-loads/672f3a9a378e32c4cb9d/
 core/normalizer.ml	checked	normalizer.ml	runs/repair-wave-164-core-original-inventory/9dcd18fd21f3f0241802/
 core/quot.ml	checked	quot.ml	runs/repair-wave-164-core-original-inventory/bd0e2a9135855ba6a13b/
-core/calc_rat.ml	checked	calc_rat.ml	runs/repair-wave-164-core-original-inventory/c9987220cebdbbcf474f/
+core/calc_rat.ml	checked	calc_rat.ml	runs/repair-wave-164-core-original-inventory/c9987220cebdbbcf474f/|runs/arithmetic-core-original-fixed-initializers/390e334c4a68e7fa20ff/
 core/impconv.ml	checked	impconv.ml	runs/repair-wave-164-core-original-inventory/e72287b7a31eb0bb14e2/|runs/repair-wave-167-core-bootstrap-loads/706d738aac83bf852946/
