@@ -84141,6 +84141,8 @@ Library/words.ml	@binding:Library/words.ml:353:4:REAL_EQ_BITVAL:0	b	3
 Library/words.ml	@binding:Library/words.ml:353:4:REAL_EQ_BITVAL:0	c	3
 Library/words.ml	@binding:Library/words.ml:353:4:REAL_EQ_BITVAL:0	bitval	2
 Library/words.ml	@binding:Library/words.ml:353:4:REAL_EQ_BITVAL:0	real_of_num	2
+Library/words.ml	@binding:Library/words.ml:3562:16:__miz3_local_147265:0	x	6
+Library/words.ml	@binding:Library/words.ml:3569:16:__miz3_local_147545:0	x	1
 Library/words.ml	@binding:Library/words.ml:3607:4:VAL_WORD_ZX_GEN:0	x	3
 Library/words.ml	@binding:Library/words.ml:3607:4:VAL_WORD_ZX_GEN:0	val	2
 Library/words.ml	@binding:Library/words.ml:3607:4:VAL_WORD_ZX_GEN:0	dimindex	1

@@ -13,7 +13,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
 IEEE/float_thms.hl	78	89892	120
 Multivariate/realanalysis.ml	1351	89504	247
 Library/transc.ml	312	86615	122
-Library/words.ml	853	84104	193
+Library/words.ml	858	84111	193
 Jordan/jordan_curve_theorem.ml	1028	82990	187
 100/piseries.ml	85	80415	89
 Library/grouptheory.ml	1207	79794	205

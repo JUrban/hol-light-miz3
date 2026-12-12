@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Library/words.ml": "6dc58c0f2c9f0a84b46ca780e4eb4fe3164b1382d4a38a65fda6b3d6c5730143"
+  },
+  "loads": [
+    "Library/words.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/bdd.ml"
+  ],
+  "original_source_sha256": "38ebbbb2b3422c6bda93ba818b44d0c4f0363cfe9b478b9e79961fa1d3b58132"
+}

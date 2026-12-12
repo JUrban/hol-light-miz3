@@ -7244,7 +7244,9 @@ let BIT_PRED, NUMBIT_CONV =
     DISCH_THEN SUBST1_TAC THEN CONV_TAC BITS_ELIM_CONV THEN
     REWRITE_TAC [numbit; EXP; GSYM DIV_DIV;
       ARITH_RULE `(2 * n + 1) DIV 2 = n /\ (2 * n) DIV 2 = n`]) in
-  let thB1S = prove (`BIT1 i = SUC (BIT0 i)`, REWRITE_TAC [ARITH_SUC]) in
+  let thB1S = Miz3_inline.prove (`BIT1 i = SUC (BIT0 i)`, ("@binding:Library/words.ml:1350:14:__miz3_local_55133:0", {miz|parameter i be num;
+BIT1 i = SUC (BIT0 i) by REWRITE_TAC [ARITH_SUC];
+|miz})) in
   let thB10 = MATCH_MP (DISCH_ALL thS0) thB1S
   and thB11 = MATCH_MP (DISCH_ALL thS1) thB1S in
   let thSB1 = (UNDISCH o prove) (`i = SUC j ==> BIT0 i = SUC (BIT1 j)`,
@@ -7254,8 +7256,10 @@ let BIT_PRED, NUMBIT_CONV =
   let th0B00,th0B01 =
     let th = AP_TERM `numbit` (TRANS (AP_TERM `BIT0` (ASSUME `i = _0`)) B00) in
     TRANS (AP_THM th `BIT0 n`) th00, TRANS (AP_THM th `BIT1 n`) th01 in
-  let thN = prove
-   (`numbit (NUMERAL i) (NUMERAL n) = numbit i n`, REWRITE_TAC [NUMERAL]) in
+  let thN = Miz3_inline.prove
+   (`numbit (NUMERAL i) (NUMERAL n) = numbit i n`, ("@binding:Library/words.ml:1360:12:__miz3_local_55740:0", {miz|parameter i n be num;
+numbit (NUMERAL i) (NUMERAL n) <=> numbit i n by REWRITE_TAC [NUMERAL];
+|miz})) in
   let get_suc th = Some (rand (rhs (concl th))), th in
   let rec mk_pred = function
   | Comb(Const("BIT0",_),i') ->
@@ -20999,9 +21003,10 @@ let WORD_BITWISE_TAC = CONV_TAC WORD_BITWISE_RULE;;
 (* ------------------------------------------------------------------------- *)
 
 let WORD_ARITH_TAC =
-  let msb_pth = prove
+  let msb_pth = Miz3_inline.prove
    (`dimindex (:N) - 1 < dimindex(:N)`,
-    REWRITE_TAC[DIMINDEX_GE_1; ARITH_RULE `n - 1 < n <=> 1 <= n`])
+    ("@binding:Library/words.ml:3505:16:__miz3_local_144658:0", {miz|dimindex (:N) - 1 < dimindex (:N) by REWRITE_TAC [DIMINDEX_GE_1; ARITH_RULE `n - 1 < n <=> 1 <= n`];
+|miz}))
   and wordy tm =
     match tm with Var(_,Tyapp("word",[_])) -> true | _ -> false in
   REPEAT(CONJ_TAC ORELSE GEN_TAC) THEN REWRITE_TAC[WORD_USHR_MSB_EQ] THEN
@@ -21056,22 +21061,63 @@ let EMPOWER_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let VAL_EXPAND_CONV =
-  let pth_mod = prove
+  let pth_mod = Miz3_inline.prove
    (`!(x:N word) k.
            val x MOD 2 EXP k =
            if k = 0 then 0
            else nsum (0..k-1) (\i. 2 EXP i * bitval(bit i x))`,
-    REPEAT GEN_TAC THEN REWRITE_TAC[VAL_MOD; NUMSEG_LT] THEN
-    COND_CASES_TAC THEN ASM_REWRITE_TAC[NSUM_CLAUSES])
-  and pth_div = prove
+    ("@binding:Library/words.ml:3562:16:__miz3_local_147265:0", {miz|!(x :(N)word) k.
+    val (x :(N)word) MOD 2 EXP k =
+    (if k = 0
+     then 0
+     else nsum (0..k - 1) (\i. 2 EXP i * bitval (bit i (x :(N)word)))) [1]
+proof
+  !k (x :(N)word).
+      val (x :(N)word) MOD 2 EXP k =
+      (if k = 0
+       then 0
+       else nsum (0..k - 1) (\i. 2 EXP i * bitval (bit i (x :(N)word)))) [2]
+  proof
+    let k be num;
+    let x be (N)word;
+    k = 0
+    ==> nsum {} (\i. 2 EXP i * bitval (bit i x)) =
+    (if T then 0 else nsum (0..k - 1) (\i. 2 EXP i * bitval (bit i x))) [3]
+    proof
+      assume k = 0 [4];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [NSUM_CLAUSES]),4;
+    ~(k = 0)
+    ==> nsum (0..k - 1) (\i. 2 EXP i * bitval (bit i x)) =
+    (if F then 0 else nsum (0..k - 1) (\i. 2 EXP i * bitval (bit i x))) [5]
+    proof
+      assume ~(k = 0) [6];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [NSUM_CLAUSES]),6;
+    nsum (if k = 0 then {} else 0..k - 1) (\i. 2 EXP i * bitval (bit i x)) =
+    (if k = 0 then 0 else nsum (0..k - 1) (\i. 2 EXP i * bitval (bit i x))) [7]
+      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [VAL_MOD; NUMSEG_LT]),7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}))
+  and pth_div = Miz3_inline.prove
    (`!(x:N word) k.
            val x DIV 2 EXP k =
            nsum (k..dimindex(:N)-1) (\i. 2 EXP (i - k) * bitval(bit i x))`,
-    REPEAT GEN_TAC THEN REWRITE_TAC[VAL_DIV] THEN
-    AP_THM_TAC THEN AP_TERM_TAC THEN
-    REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_NUMSEG] THEN
-    SIMP_TAC[DIMINDEX_NONZERO; ARITH_RULE
-     `~(d = 0) ==> (x <= d - 1 <=> x < d)`]) in
+    ("@binding:Library/words.ml:3569:16:__miz3_local_147545:0", {miz|!(x:(N)word) k. (val x DIV 2 EXP k =
+nsum (k..dimindex (:N) - 1) (\i. 2 EXP (i - k) * bitval (bit i x)))
+proof
+  let x be (N)word;
+  let k be num;
+  forall x.
+      k <= x /\ x < dimindex (:N) <=> k <= x /\ x <= dimindex (:N) - 1 [sufficient4] by SIMP_TAC
+    [DIMINDEX_NONZERO;
+    ARITH_RULE `~(d = 0) ==> (x <= d - 1 <=> x < d)`];
+  {i | k <= i /\ i < dimindex (:N)} = k..dimindex (:N) - 1 [sufficient3] by REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_NUMSEG], sufficient4;
+  nsum {i | k <= i /\ i < dimindex (:N)} = nsum (k..dimindex (:N) - 1) [sufficient2] by AP_TERM_TAC, sufficient3;
+  nsum {i | k <= i /\ i < dimindex (:N)}
+  (\i. 2 EXP (i - k) * bitval (bit i x)) =
+  nsum (k..dimindex (:N) - 1) (\i. 2 EXP (i - k) * bitval (bit i x)) [sufficient] by AP_THM_TAC, sufficient2;
+qed by REWRITE_TAC [VAL_DIV], sufficient;
+|miz})) in
   let base_rule =
    PART_MATCH lhand VAL THENC
    LAND_CONV(RAND_CONV(LAND_CONV(!word_SIZE_CONV) THENC NUM_SUB_CONV))

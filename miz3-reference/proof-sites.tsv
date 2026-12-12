@@ -17368,8 +17368,8 @@ Library/words.ml	50753	51324	BIT_LSB_IWORD	checked call	@binding:Library/words.m
 Library/words.ml	51354	53033	TWOS_COMPLEMENT_GEN	checked call	@binding:Library/words.ml:1274:4:TWOS_COMPLEMENT_GEN:0	c6ce8a99a5932d59a30f755ecb6d55d28124362520947b772a0bca0e41adf4fb
 Library/words.ml	53059	53715	TWOS_COMPLEMENT	checked call	@binding:Library/words.ml:1308:4:TWOS_COMPLEMENT:0	f760406b2f91a6885fee9a20c1c30e26d7b494fa3067729ed595fec505ffbb0c
 Library/words.ml	54044	54122	NUMBIT_VAL	checked call	@binding:Library/words.ml:1329:4:NUMBIT_VAL:0	2a9cfa44a040088ddd74ce9aad999659560ca269485949fa3e50fcfdcc533e06
-Library/words.ml	55133	55189	thB1S	original call retained		1a10b931c0023ccf930b2dbf63c2ba8704035511ec2c62cc9a7f176af0da9d42
-Library/words.ml	55740	55819	thN	original call retained		e7cd6f7db989a0aa987a20acd86e16f060de4d3a974958de37c8ad9f4ac9766c
+Library/words.ml	55133	55189	thB1S	checked call	@binding:Library/words.ml:1350:14:__miz3_local_55133:0	1a10b931c0023ccf930b2dbf63c2ba8704035511ec2c62cc9a7f176af0da9d42
+Library/words.ml	55740	55819	thN	checked call	@binding:Library/words.ml:1360:12:__miz3_local_55740:0	e7cd6f7db989a0aa987a20acd86e16f060de4d3a974958de37c8ad9f4ac9766c
 Library/words.ml	57426	57533	IN_BITS_OF_NUM	checked call	@binding:Library/words.ml:1399:4:IN_BITS_OF_NUM:0	8af9d3cff81a1c730fdd0fe3aeaa1c7b0e6de2a35f11816c644ed80d6f806fe6
 Library/words.ml	57572	57745	BITS_OF_NUM_SUBSET_NUMSEG_LT	checked call	@binding:Library/words.ml:1403:4:BITS_OF_NUM_SUBSET_NUMSEG_LT:0	c423686fd9c711fefa712ebf7c1f85b8b0d648d6772f73186d395ba5f4fb439b
 Library/words.ml	57774	57886	FINITE_BITS_OF_NUM	checked call	@binding:Library/words.ml:1408:4:FINITE_BITS_OF_NUM:0	f405bf1e15ec1f81a420258ca25a9c0f74170ad1a9aeb94267f1c68128e52819
@@ -17615,10 +17615,10 @@ Library/words.ml	137654	139791	WORD_VAL_CONG_CONV/topth	checked call	@binding:Li
 Library/words.ml	140675	140917	WORD_RULE/pth	checked call	@binding:Library/words.ml:3416:12:__miz3_local_140675:0	b25c63b5ee6037d41d6ed02cd123fd309cc25746484385bc0a4eb334830b9f2e
 Library/words.ml	142618	142644	WORD_RULE/wordprover	original call retained		1eee47cf1562516883af7386f3d7e2fea92da736642d858bc8883ecedf786543
 Library/words.ml	144206	144232	WORD_BITWISE_RULE	original call retained		3c3b6528b1f70a29a61664b1ddfedda17d29d52fefe765213f33b0b5706c9637
-Library/words.ml	144658	144770	WORD_ARITH_TAC/msb_pth	original call retained		d4b5f3d3f651b2f5021fb771ca46b7c3ac543ac8f98b771010850788521d8293
+Library/words.ml	144658	144770	WORD_ARITH_TAC/msb_pth	checked call	@binding:Library/words.ml:3505:16:__miz3_local_144658:0	d4b5f3d3f651b2f5021fb771ca46b7c3ac543ac8f98b771010850788521d8293
 Library/words.ml	146028	146052	WORD_ARITH	original call retained		3260a2b127e2519256f0ce8dd3c4743905fb52152ce02b204e9d780d05e2fecc
-Library/words.ml	147265	147528	VAL_EXPAND_CONV/pth_mod	original call retained		b39e3175c9adfd882fa6b3d1da0ddf21d5c9156888fe313788f01536387c43be
-Library/words.ml	147545	147907	VAL_EXPAND_CONV/pth_div	original call retained		a9f57e66761b727b926404c310f161d8993ce77118aa3cef50df238e265b8881
+Library/words.ml	147265	147528	VAL_EXPAND_CONV/pth_mod	checked call	@binding:Library/words.ml:3562:16:__miz3_local_147265:0	b39e3175c9adfd882fa6b3d1da0ddf21d5c9156888fe313788f01536387c43be
+Library/words.ml	147545	147907	VAL_EXPAND_CONV/pth_div	checked call	@binding:Library/words.ml:3569:16:__miz3_local_147545:0	a9f57e66761b727b926404c310f161d8993ce77118aa3cef50df238e265b8881
 Library/words.ml	149119	149245	VAL_WORD_ZX_GEN	checked call	@binding:Library/words.ml:3607:4:VAL_WORD_ZX_GEN:0	93e1a317c4188fd31cfe91e5414ce86fd7c39cb9285704463bd16a7ac3786e7e
 Library/words.ml	149267	149566	VAL_WORD_ZX	checked call	@binding:Library/words.ml:3611:4:VAL_WORD_ZX:0	cc975135e11eb21495a06557421a6ab844a9a7e5b0444e08d806b59dea4fa63f
 Library/words.ml	149587	149875	WORD_ZX_ZX	checked call	@binding:Library/words.ml:3620:4:WORD_ZX_ZX:0	bc80b3a4f5ce6ade5052f34072dd0e497f313b3b8f7aab2c631d9ad803fc9431

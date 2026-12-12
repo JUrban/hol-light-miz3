@@ -19497,6 +19497,8 @@ Library/words.ml	@binding:Library/words.ml:1274:4:TWOS_COMPLEMENT_GEN:0	4863ae43
 Library/words.ml	@binding:Library/words.ml:127:4:DIGITSUM_SPLIT:0	454d2ccf248a8dc79644aa8a46eac9c3c107a3fbd133d3182c0f68cb31f90749	unknown	0	
 Library/words.ml	@binding:Library/words.ml:1308:4:TWOS_COMPLEMENT:0	28b5322a5383923732a4e5c19d081d7528a257352ab37c85fbbc30f7cbb286bd	unknown	0	
 Library/words.ml	@binding:Library/words.ml:1329:4:NUMBIT_VAL:0	f53e74cb5d644a1efd74ae7859f11fd2178d3170081cb3d3d9855ad144db84cc	unknown	0	
+Library/words.ml	@binding:Library/words.ml:1350:14:__miz3_local_55133:0	ed96f10e1430b8b564fe606a79529890c65c246c3647177d8a746cc88d2f4045	exporter_recorded	0	runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/proofs/fb7def1aaa985b1dec289fc0cb4b54ea.exported.tsv
+Library/words.ml	@binding:Library/words.ml:1360:12:__miz3_local_55740:0	615cf40410cb962fa35111a2af7e6ee441d02be7946cbcb118331eb46d780c92	exporter_recorded	0	runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/proofs/3972c6e8fa28054b3f1ff14ec370fe35.exported.tsv
 Library/words.ml	@binding:Library/words.ml:1399:4:IN_BITS_OF_NUM:0	b697dfb23685bb53f774897c16c9e57cb5d343266d085d17f94d28be1eb42863	unknown	0	
 Library/words.ml	@binding:Library/words.ml:139:17:DIGITSUM_MOD:0	278481cea6519e7b8c054e6bd3d09d989af07fe7ec7519f89a7ea002ade622a5	unknown	0	
 Library/words.ml	@binding:Library/words.ml:139:4:DIGITSUM_DIV:0	c057b68da64ee93cc11ddc03775271d8cd6f58a5b96cd41cc925f13c9cff59b2	unknown	0	
@@ -19778,7 +19780,10 @@ Library/words.ml	@binding:Library/words.ml:3416:12:__miz3_local_140675:0	714a14b
 Library/words.ml	@binding:Library/words.ml:341:4:REAL_LE_BITVAL:0	fbc51a66065ebd5b24e71f75e491f3f63c63c47b05aca065cb33089ff49b9225	unknown	0	
 Library/words.ml	@binding:Library/words.ml:345:4:EQ_BITVAL:0	7cefbbd871dbad15c9ca3e4ebb4dfbd33927e675bc3092f70f99e9e8d2d3f8e2	unknown	0	
 Library/words.ml	@binding:Library/words.ml:349:4:INT_EQ_BITVAL:0	ea7755d2de8606178112497647ae04a54d50c2e5dd3730a41073feb95cc07ff1	unknown	0	
+Library/words.ml	@binding:Library/words.ml:3505:16:__miz3_local_144658:0	2dd9abbcee321f9409bbbbe25fc18a877f1ecef2f8c9d57a534efd0237c26c2f	exporter_recorded	0	runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/proofs/885317b42c17ab9c79da706321f87cc3.exported.tsv
 Library/words.ml	@binding:Library/words.ml:353:4:REAL_EQ_BITVAL:0	828c70938b23fc24c3de1e8e5184b128607416ad3203a92030512735955250ee	unknown	0	
+Library/words.ml	@binding:Library/words.ml:3562:16:__miz3_local_147265:0	6d7a0bc6b058e3a9cca1b65fadec9f05defb3047c7b769f46cd069e8b40f13e9	exporter_recorded	0	runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/proofs/5eb2dc8f831f48e21e4af01b9b912f08.exported.tsv
+Library/words.ml	@binding:Library/words.ml:3569:16:__miz3_local_147545:0	0d78e6bd27e6f75e2e3bae0a696a7365c0534ce3e2740cc4503c2dc3465b2851	exporter_recorded	0	runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/proofs/890c64ffcf120642f3c33a06a39e31b8.exported.tsv
 Library/words.ml	@binding:Library/words.ml:3607:4:VAL_WORD_ZX_GEN:0	8f36c6566bdd55258ebcc22646cfadf7c56e6874ccbdeeea9338106040529265	unknown	0	
 Library/words.ml	@binding:Library/words.ml:3611:4:VAL_WORD_ZX:0	aa0caa3599dea6a99814222c524071dd8779be09db06728b6784e9290f5e2588	unknown	0	
 Library/words.ml	@binding:Library/words.ml:3620:4:WORD_ZX_ZX:0	2741bf6cc674f568c6b35dc3b6114c1335100d9f771665f472de12d826d8bb1b	unknown	0	

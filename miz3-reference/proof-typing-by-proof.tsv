@@ -14872,6 +14872,7 @@ Library/words.ml	@binding:Library/words.ml:1579:4:BITS_OF_NUM_VAL:0	6	4
 Library/words.ml	@binding:Library/words.ml:1737:4:INT_VAL_WORD_INT_MIN:0	6	5
 Library/words.ml	@binding:Library/words.ml:3066:4:WORD_ROR_ZERO:0	6	4
 Library/words.ml	@binding:Library/words.ml:3087:4:WORD_ROL_ZERO:0	6	4
+Library/words.ml	@binding:Library/words.ml:3562:16:__miz3_local_147265:0	6	1
 Library/words.ml	@binding:Library/words.ml:4100:4:WORD_ZX_SUBWORD:0	6	4
 Library/words.ml	@binding:Library/words.ml:4778:4:WORD_SUB_LZERO:0	6	4
 Library/words.ml	@binding:Library/words.ml:4802:4:WORD_NEG_EQ_0:0	6	3
@@ -24404,6 +24405,7 @@ Library/words.ml	@binding:Library/words.ml:1492:4:BITS_OF_NUM_1:0	1	1
 Library/words.ml	@binding:Library/words.ml:3297:22:__miz3_local_135460:0	1	1
 Library/words.ml	@binding:Library/words.ml:3301:21:__miz3_local_135631:0	1	1
 Library/words.ml	@binding:Library/words.ml:3342:21:__miz3_local_137486:0	1	1
+Library/words.ml	@binding:Library/words.ml:3569:16:__miz3_local_147545:0	1	1
 Library/words.ml	@binding:Library/words.ml:409:11:__miz3_local_17287:0	1	1
 Library/words.ml	@binding:Library/words.ml:53:4:DIMINDEX_8:0	1	1
 Library/words.ml	@binding:Library/words.ml:54:4:DIMINDEX_16:0	1	1
@@ -38364,10 +38366,13 @@ Library/transc.ml	@binding:Library/transc.ml:901:4:POW_ZERO:0	0	0
 Library/transc.ml	@binding:Library/transc.ml:908:4:POW_ZERO_EQ:0	0	0
 Library/transc.ml	@binding:Library/transc.ml:913:4:POW_LT:0	0	0
 Library/transc.ml	@binding:Library/transc.ml:920:4:POW_EQ:0	0	0
+Library/words.ml	@binding:Library/words.ml:1350:14:__miz3_local_55133:0	0	0
+Library/words.ml	@binding:Library/words.ml:1360:12:__miz3_local_55740:0	0	0
 Library/words.ml	@binding:Library/words.ml:3314:25:__miz3_local_136188:0	0	0
 Library/words.ml	@binding:Library/words.ml:3323:25:__miz3_local_136620:0	0	0
 Library/words.ml	@binding:Library/words.ml:3334:23:__miz3_local_137122:0	0	0
 Library/words.ml	@binding:Library/words.ml:3338:25:__miz3_local_137310:0	0	0
+Library/words.ml	@binding:Library/words.ml:3505:16:__miz3_local_144658:0	0	0
 Library/words.ml	@binding:Library/words.ml:45:4:HAS_SIZE_8:0	0	0
 Library/words.ml	@binding:Library/words.ml:46:4:HAS_SIZE_16:0	0	0
 Library/words.ml	@binding:Library/words.ml:47:4:HAS_SIZE_32:0	0	0
