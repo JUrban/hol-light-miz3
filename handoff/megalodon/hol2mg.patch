@@ -25,7 +25,7 @@ index 60b77ca..1a246b9 100644
 +           Sketch.run ~with_deadline reg ex.theorems index out_dir; exit 0
 +       | None -> ());
 diff --git a/lib/elab.ml b/lib/elab.ml
-index 940172f..8754c7b 100644
+index 940172f..7ab7773 100644
 --- a/lib/elab.ml
 +++ b/lib/elab.ml
 @@ -179,0 +180,4 @@ let rec reify ctx (t : Mg.tm) (v : view) : Mg.tm =
@@ -63,6 +63,9 @@ index 940172f..8754c7b 100644
 +      with_arguments ds (fun xs -> Mg.If (membership xs, Mg.Num 1, Mg.Num 0))
 +  | VMetaFun (ds, _) -> with_arguments ds (apply t)
 +  | VMetaPred ds -> with_arguments ds membership
+@@ -512 +518 @@ and elab_const ctx (t : tm) (c : string) (cty : ty) (args : tm list) (hint : vie
+-  | ("~" | "/\\" | "\\/" | "==>"), args when List.length args < (if c = "~" then 1 else 2) ->
++  | ("~" | "/\\" | "\\/" | "==>" | "="), args when List.length args < (if c = "~" then 1 else 2) ->
 @@ -545,0 +552,4 @@ and elab_const ctx (t : tm) (c : string) (cty : ty) (args : tm list) (hint : vie
 +  | "@", predicate :: (_ :: _ as arguments) ->
 +      let _, chosen_type = dest_fun_ty cty in
