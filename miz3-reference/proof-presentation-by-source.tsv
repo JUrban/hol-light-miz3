@@ -204,7 +204,7 @@ IEEE/ieee_thms.hl	32	1	1	7	405	15404
 IsabelleLight/make.ml	6	6	5	9	339	430
 IsabelleLight/meta_rules.ml	17	2	0	3	137	316
 Jordan/float.ml	95	17	17	110	202	55100
-Jordan/jordan_curve_theorem.ml	671	225	207	8896	987	874296
+Jordan/jordan_curve_theorem.ml	1028	468	444	25295	2350	1761660
 Jordan/metric_spaces.ml	171	47	47	841	626	90253
 Jordan/misc_defs_and_lemmas.ml	73	19	17	320	873	20342
 Jordan/num_ext_gcd.ml	9	7	6	21	740	14448

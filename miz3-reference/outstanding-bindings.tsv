@@ -493,671 +493,610 @@ selector	producer	independent_checker	run	detail
 @binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0	timeout		runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/	240s
 @binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0	timeout		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	360s
 @binding:Jordan/jordan_curve_theorem.ml:10040:4:squ_closure_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:10040:4:squ_closure_v:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:10085:4:squ_closure_right_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:10442:4:comp_pointI_long:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:10584:4:comp_squ_left_rect_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:10656:4:comp_squ_right_rect_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:10733:4:comp_squ_down_rect_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:10806:4:comp_squ_up_rect_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:11019:4:comp_squ_fill:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:11452:4:invo_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:10085:4:squ_closure_right_v:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:11842:4:homeo_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("AP_THM")
-@binding:Jordan/jordan_curve_theorem.ml:11972:4:homeo_closed:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:11842:4:homeo_bij:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:12026:4:IMAGE_INTERS:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:12070:4:homeo_closure:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:12026:4:IMAGE_INTERS:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:12170:4:INJ_IMAGE:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:12278:4:homeomorphism_inv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:12170:4:INJ_IMAGE:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:12439:4:image_powerset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:1250:4:convex_pointI:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("extra tactics after the refinement goal closed")
-@binding:Jordan/jordan_curve_theorem.ml:12581:4:homeo_num_closure:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:12702:4:reflA_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:12858:4:reflB_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13014:4:reflC_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:1320:4:floor_ineq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13289:4:image_unions:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13332:4:image_curve_cell_reflA:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13416:4:image_curve_cell_reflB:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13502:4:image_curve_cell_reflC:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13587:4:inj_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13613:4:homeomorphism_induced_top:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13668:4:ctop_reflA:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:13711:4:ctop_reflB:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:13754:4:ctop_reflC:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:13796:4:connected_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:12439:4:image_powerset:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:13881:4:component_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:13934:4:bij_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:13981:4:homeomorphism_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14053:4:component_reflA:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14074:4:component_reflB:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14095:4:component_reflC:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14116:4:subset_union_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:14126:4:squ_disj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14200:4:inter_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:14314:4:along_lemma7:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:14479:4:squ_squc:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14494:4:squ_squc_C:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14509:4:along_lemma8:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:13881:4:component_homeo:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:1453:4:floor_level:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `real_of_int a = real_of_int b`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:14664:4:along_lemma9:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:14834:4:along_lemma10:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:14892:4:along_lemma11:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:1453:4:floor_level:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:14941:16:dest_graph_t:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("unsupported HOL theorem expression: abbrev_type")
+@binding:Jordan/jordan_curve_theorem.ml:14941:16:dest_graph_t:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("unsupported HOL theorem expression: abbrev_type")
 @binding:Jordan/jordan_curve_theorem.ml:14941:5:mk_graph_t:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("unsupported HOL theorem expression: abbrev_type")
-@binding:Jordan/jordan_curve_theorem.ml:15042:4:min_real_le:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `x <= x /\\ x <= y`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:15056:4:subf_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15088:4:subf_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15273:4:mk_line_sub:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15337:4:mk_line_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:15357:4:mk_line_fin_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15456:4:h_seg_openball:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15522:4:openball_convex:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15631:4:euclid_eq_minus:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15674:4:euclid_scale_cancel:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15687:4:mk_segment_inj_image:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `false`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:15841:4:h_simple_polygonal:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `false`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:15898:4:pconn_refl:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15936:4:pconn_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:15945:4:compose_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15975:4:compose_image:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:15992:4:linear_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16038:4:linear_image_gen:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `&0 < b - a`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:16131:4:linear_image_rev:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `&0 < b - a`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:16224:4:linear_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16283:4:linear_inj_rev:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16342:4:comp_comp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16356:4:arc_reparameter_rev:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16491:4:arc_reparameter_gen:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16626:4:image_preimage:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16636:4:preimage_union2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16653:4:union_diff:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16663:4:preimage_closed:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16706:4:preimage_restrict:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16723:4:continuous_delta:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16746:4:continuous_neg_delta:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16771:4:compact_max_real:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16806:4:compact_min_real:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:16841:4:continuous_I:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16859:4:compact_sup:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16877:4:compact_inf:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:16895:4:preimage_compact:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:17037:4:preimage_first:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:17082:4:inj_subset_domain:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:17091:4:arc_restrict:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `c <= x /\\ x <= d`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:17126:4:continuous_induced_domain:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:17144:4:inj_split:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:17263:4:pconn_trans:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:17781:4:v_simple_polygonal:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `false`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:17840:4:p_conn_ball:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:17984:4:p_conn_euclid:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:18011:4:p_conn_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:18042:4:p_conn_diff:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:18085:4:p_conn_conn:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:18163:4:graph_isomorphic_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:18217:4:graph_isomorphic_trans:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:18255:4:graph_isomorphic_graph:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:18358:4:planar_iso:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP: No match")
-@binding:Jordan/jordan_curve_theorem.ml:18376:4:select_num_max:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:18420:4:select_image_num_max:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:18470:4:select_image_num_min:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:18510:4:select_card_max:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:18532:4:select_card_min:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:18571:4:inj_image_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:18580:4:subset_contain:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `c <= x /\\ x <= d`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:18590:4:curve_restriction:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19100:4:inj_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:14941:5:mk_graph_t:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("unsupported HOL theorem expression: abbrev_type")
 @binding:Jordan/jordan_curve_theorem.ml:19113:4:graph_edge_iso:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19163:4:plane_graph_mod:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("type_match")
-@binding:Jordan/jordan_curve_theorem.ml:19243:4:compact_point:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:19264:4:simple_arc_end_select:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:19314:4:graph_edge2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:19325:4:simple_arc_end_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19341:4:simple_arc_end_plane_select:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:19389:4:plane_graph_contain:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19487:4:graph_edge_end_select:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: expected type :A but got :?456030")
+@binding:Jordan/jordan_curve_theorem.ml:19113:4:graph_edge_iso:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:19515:4:inf:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("unsupported HOL theorem expression: jordan_def")
-@binding:Jordan/jordan_curve_theorem.ml:19534:4:half_closed:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19550:4:half_closed_above:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19566:4:inf_LB:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19657:4:inf_eps:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19679:4:supm_UB:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19717:4:supm_eps:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19749:4:exp_gt1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:19763:4:twopow_lt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:19793:4:compact_distance:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:20012:4:max_real_le:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `x <= x /\\ y <= x`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:20026:4:min_real_le:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `x <= x /\\ x <= y`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:20040:4:finite_UB:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:20069:4:finite_LB:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:20097:4:finite_compact:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:20257:4:bij_inj_image:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:20279:4:inj_domain_sub:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:20300:4:real_finite_increase:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:20458:4:connected_nogap:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:20502:4:connected_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:20610:4:closure_real_set:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:20649:4:real_middle1_lt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `a + a < a + b`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:20664:4:real_middle2_lt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `a + b < b + b`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:20679:4:real_sub_half:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:20695:4:closure_open_interval:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `a <= x /\\ x <= b`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:20790:4:interval_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `c <= x /\\ x <= d`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:20837:4:connected_open_closure:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:20927:4:closed_ball_subset_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:20939:4:closed_ball_compact:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:20976:4:set_dist_inf:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21012:4:set_dist_nn:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:21047:4:set_dist_eq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:21160:4:graph_vertex_exist:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21183:4:graph_vertex_2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21206:4:graph_disk_lemma1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:21254:4:set_dist_pos:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21291:4:closed_ball_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `d x y <= r + r'`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:21313:4:graph_disk:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:2153:4:open_half_plane2D_FLT:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:19515:4:inf:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("unsupported HOL theorem expression: jordan_def")
 @binding:Jordan/jordan_curve_theorem.ml:21614:4:norm2_0:0	timeout		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	300s
-@binding:Jordan/jordan_curve_theorem.ml:21629:4:cis_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21778:4:polar_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21806:4:norm2_bounds:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `&0 <= b - a`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:2180:4:open_half_plane2D_LTF:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21846:4:cis_exist_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:21961:4:cos_sin_reduce:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22039:4:polar_exist:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:2205:4:open_half_plane2D_SLT:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22110:4:subset_union_pair:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:22120:4:subset_inter_pair:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:22170:4:simple_arc_end_trans:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:2230:4:open_half_plane2D_LTS:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22345:4:continuous_uninduced:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22376:4:simple_arc_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22473:4:continuous_metric_extend:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22498:4:simple_arc_end_distinct:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22527:4:homeo_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:2255:4:closed_half_plane2D_FLE:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22560:4:simple_arc_coord:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22641:4:image_interval:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:2280:4:closed_half_plane2D_LEF:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22971:4:continuous_range:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:22994:4:metric_continuous_domain:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:23005:4:pair_order_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:23026:4:cont_extend_real_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:2305:4:closed_half_plane2D_SLE:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:23263:4:image_interval2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:2330:4:closed_half_plane2D_LES:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:23319:4:simple_arc_end_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:23485:4:simple_arc_end_cut:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:2355:4:line2D_F:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:23580:4:simple_closed_curve_pt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:2380:4:line2D_S:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:23976:4:shift_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `&0 <= x`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:24042:4:simple_arc_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:24090:4:simple_closed_cut:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:24289:4:simple_arc_end_end_closed:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:24316:4:simple_arc_sep3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:25118:4:simple_arc_sep2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:25378:4:simple_arc_sep:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:25430:4:type_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:25472:4:thr_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:25524:4:has_size3_bij2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:25560:4:cartesian_el:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:25608:4:k33_isgraph:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:25633:4:k33_iso:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:25819:4:mk_segment_inj_image2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26016:4:neg_point:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:26055:4:cis3pi2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26072:4:closedball_convex:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26193:4:mk_segment_hyperplane:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26281:4:d_euclid_mk_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26306:4:mk_segment_eq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26330:4:mk_segment_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26384:4:cases4:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `k = 0 \\/ k = 1 \\/ k = 2 \\/ k = 3`: REAL_ARITH `~(&0 <= real_of_int _943347 /\\\n  (real_of_int _943347 + &1 <= &0 \\/ &0 + &1 <= real_of_int _943347) /\\\n  (real_of_int _943347 + &1 <= &1 \\/ &1 + &1 <= real_of_int _943347) /\\\n  (real_of_int _943347 + &1 <= &2 \\/ &2 + &1 <= real_of_int _943347) /\\\n  (real_of_int _943347 + &1 <= &3 \\/ &3 + &1 <= real_of_int _943347))`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:26428:4:cis_distinct:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26505:4:d_euclidpq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26525:4:degree4_vertex_hv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26690:4:diff_pow1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26729:4:sinx_le_x:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `&0 < x`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:26814:4:abssinx_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `abs x = x`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:26850:4:abssinx_le:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26881:4:sin_half:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26906:4:cosdiff2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:26958:4:d_euclid_cis_ineq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `false`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:26980:4:polar_fg_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27016:4:polar_distinct:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `f x = f y`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:27078:4:one_over_plus1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `&0 < &1 + t /\\ t <= &1 * (&1 + t)`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:27091:4:polar_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27219:4:min_real_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `b = a`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:2722:4:h_edge_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27236:4:max_real_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `b = a`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:27253:4:curve_annulus_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27303:4:curve_circle_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27387:4:curve_simple_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27468:4:segpath_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `false`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:27543:4:segpath_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27570:4:degree_vertex_annulus:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27699:4:degree_vertex_disk:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:2773:4:hc_edge_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27941:4:euclid_cancel1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:27960:4:infinite_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:27969:4:EXPinj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `n **| y <=| n **| x`: REAL_ARITH `~(&0 <= real_of_int _943347 /\\\n  &0 <= real_of_int _943348 /\\\n  real_of_int _943347 + &1 <= real_of_int _943348)`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:28003:4:infinite_interval:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `false`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:28066:4:finite_augment1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:28101:4:finite_augment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:28155:4:degree_vertex_disk_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:28424:4:disk_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:28551:4:disk_endpoint_gen:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:28652:4:disk_endpoint_outer:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:28713:4:graph_edge_around_empty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:28731:4:graph_disk_hv_preliminaries:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:2925:4:v_edge_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:29425:4:graph_vertex_exhaust:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
-@binding:Jordan/jordan_curve_theorem.ml:29449:4:graph_disk_hv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:2969:4:vc_edge_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30006:4:mk_line_hyper2_e1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30032:4:mk_line_hyper2_e2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30058:4:hv_finite_hyper:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30143:4:graph_iso_around:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30205:4:graph_radius_exists:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30324:4:replace_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("extra tactics after the refinement goal closed")
-@binding:Jordan/jordan_curve_theorem.ml:30338:4:graph_replace_iso:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:30353:4:graph_replace_plane:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30406:4:good_replace:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30465:4:graph_replace_hv_finite_radius:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30555:4:graph_replace_card:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30634:4:graph_edge_end_select_other:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
-@binding:Jordan/jordan_curve_theorem.ml:30669:4:graph_rad_pt_select:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:30910:4:top_closed_unions:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:31004:4:component_imp_connected:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:31079:4:open_induced:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:31106:4:connected_induced:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:31159:4:connected_induced2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:31226:4:connected_metric:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:31241:4:connected_metric_pair:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:31276:4:construct_hv_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:31399:4:graph_rad_pt_center_piece:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:31953:4:planar_graph_hv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:25430:4:type_bij:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:32630:4:plane_graph_image_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:32630:4:plane_graph_image_bij:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:32666:4:plane_graph_image_iso:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:32666:4:plane_graph_image_iso:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("UNIFY_EXIST_TAC: unification not found.")
 @binding:Jordan/jordan_curve_theorem.ml:32745:4:simple_arc_end_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:32789:4:graph_edge_euclid:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:32745:4:simple_arc_end_cont:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:32801:4:plane_graph_image_plane:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:32801:4:plane_graph_image_plane:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:32966:4:cont_domain:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:32966:4:cont_domain:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:32979:4:h_translate_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:32979:4:h_translate_bij:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33008:4:v_translate_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:33008:4:v_translate_bij:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33040:4:r_scale_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP: No match")
+@binding:Jordan/jordan_curve_theorem.ml:33040:4:r_scale_bij:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("MATCH_MP_TAC: No match")
 @binding:Jordan/jordan_curve_theorem.ml:33101:4:u_scale_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP: No match")
+@binding:Jordan/jordan_curve_theorem.ml:33101:4:u_scale_bij:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("MATCH_MP_TAC: No match")
 @binding:Jordan/jordan_curve_theorem.ml:33160:4:h_translate_inv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `INV (h_translate r) (euclid 2) (euclid 2) x x' =\nx x' + --r * point (&1,&0) x'`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:33160:4:h_translate_inv:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33177:4:v_translate_inv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `INV (v_translate r) (euclid 2) (euclid 2) x x' =\nx x' + --r * point (&0,&1) x'`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:33177:4:v_translate_inv:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33228:4:r_scale_inv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:33228:4:r_scale_inv:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,11,0
 @binding:Jordan/jordan_curve_theorem.ml:33253:4:u_scale_inv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:33253:4:u_scale_inv:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,11,0
 @binding:Jordan/jordan_curve_theorem.ml:33279:4:metric_continuous_continuous_top2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:33279:4:metric_continuous_continuous_top2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33290:4:h_translate_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:33290:4:h_translate_cont:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:33313:4:v_translate_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:33313:4:v_translate_cont:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:33336:4:r_scale_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:33336:4:r_scale_cont:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:33448:4:u_scale_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:33448:4:u_scale_cont:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:33590:4:r_scale_hom:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:33590:4:r_scale_hom:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33607:4:u_scale_hom:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:33607:4:u_scale_hom:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33625:4:h_translate_h:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33655:4:v_translate_v:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33686:4:h_translate_v:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33715:4:v_translate_h:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:33766:4:h_compat_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:33766:4:h_compat_bij:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:33861:4:r_scale_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:33861:4:r_scale_h:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:33877:4:h_compat_bij2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:33877:4:h_compat_bij2:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:33977:4:u_scale_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UNIFY_EXIST_TAC: unification not found.")
+@binding:Jordan/jordan_curve_theorem.ml:33977:4:u_scale_h:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:34006:4:v_compat_bij2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:34006:4:v_compat_bij2:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:34106:4:r_scale_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UNIFY_EXIST_TAC: unification not found.")
+@binding:Jordan/jordan_curve_theorem.ml:34106:4:r_scale_v:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:34135:4:u_scale_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34135:4:u_scale_v:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:34156:4:mk_line_hyper2_fst:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34156:4:mk_line_hyper2_fst:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:34184:4:mk_line_hyper2_snd:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34184:4:mk_line_hyper2_snd:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:34211:4:hv_line_hyper:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34211:4:hv_line_hyper:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:34233:4:hv_line_hyper2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:34233:4:hv_line_hyper2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:34287:4:graph_edge_nonempty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34287:4:graph_edge_nonempty:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34300:4:graph_edge_around_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34300:4:graph_edge_around_finite:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34312:4:graph_edge_around4:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:34312:4:graph_edge_around4:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:34339:4:graph_near_support:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:34339:4:graph_near_support:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:34458:4:hyperplane1_h_translate:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34458:4:hyperplane1_h_translate:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34472:4:hyperplane2_h_translate:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34472:4:hyperplane2_h_translate:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34496:4:hyperplane2_v_translate:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34496:4:hyperplane2_v_translate:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34510:4:hyperplane1_v_translate:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34510:4:hyperplane1_v_translate:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34536:4:r_scale_point:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
 @binding:Jordan/jordan_curve_theorem.ml:34536:4:r_scale_point:0	check_failed		runs/jordan-refinement-state-replay/27477434078ce5a7b715/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34546:4:u_scale_point:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34546:4:u_scale_point:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34556:4:hyperplane2_r_scale:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34556:4:hyperplane2_r_scale:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:34582:4:hyperplane1_r_scale:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34582:4:hyperplane1_r_scale:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34597:4:hyperplane1_u_scale:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34597:4:hyperplane1_u_scale:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:34623:4:hyperplane2_u_scale:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:34623:4:hyperplane2_u_scale:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34640:4:homeomorphism_compose:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34640:4:homeomorphism_compose:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:34696:4:graph_support_init:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:34696:4:graph_support_init:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:34885:4:inductive_set_restrict:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:34885:4:inductive_set_restrict:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34902:4:inductive_set_adj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
+@binding:Jordan/jordan_curve_theorem.ml:34902:4:inductive_set_adj:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:34938:4:inductive_set_join:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:34938:4:inductive_set_join:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:34977:4:segment_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:35060:4:two_endpoint_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:34977:4:segment_union:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:35086:4:segment_union2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:35086:4:segment_union2:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("UND")
 @binding:Jordan/jordan_curve_theorem.ml:35209:4:card_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:35209:4:card_inj:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:35229:4:inj_bij_size:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:35229:4:inj_bij_size:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:35302:4:has_size2_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:35321:4:inj_subset2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:35302:4:has_size2_subset:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:35332:4:terminal_adj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:35332:4:terminal_adj:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:35453:4:psegment_order_induct_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:35453:4:psegment_order_induct_lemma:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:35717:4:psegment_order:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:35717:4:psegment_order:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:35732:4:psegment_order':0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:35732:4:psegment_order':0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:35755:4:order_imp_psegment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:35755:4:order_imp_psegment:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:35994:4:rectagon_nonsing:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:35994:4:rectagon_nonsing:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:36021:4:rectagon_2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:36021:4:rectagon_2:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("MATCH_MP_TAC: No match")
 @binding:Jordan/jordan_curve_theorem.ml:36118:4:closure_imp_adj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:36118:4:closure_imp_adj:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:36129:4:inductive_set_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:36129:4:inductive_set_endpoint:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:36162:4:endpoint_closure:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:36162:4:endpoint_closure:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:36184:4:rectagon_delete:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:36184:4:rectagon_delete:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("DISCH_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:36446:4:rectagon_adj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:36446:4:rectagon_adj:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("tryfind")
 @binding:Jordan/jordan_curve_theorem.ml:36562:4:rectagon_delete_end:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:36562:4:rectagon_delete_end:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("tryfind")
 @binding:Jordan/jordan_curve_theorem.ml:36610:4:rectagon_order:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:36610:4:rectagon_order:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:36837:4:order_imp_psegment_shift:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:36964:4:cls_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:36837:4:order_imp_psegment_shift:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,5,0
 @binding:Jordan/jordan_curve_theorem.ml:36982:4:adjv_adj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:36995:4:adjv_adj2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:3700:4:two_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CHOOSE_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:37022:4:adjv_unique:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:36982:4:adjv_adj:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:37046:4:adjv_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:37046:4:adjv_symm:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:37060:4:adjv_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
-@binding:Jordan/jordan_curve_theorem.ml:37103:4:num_closure_elt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:37060:4:adjv_segment:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:37120:4:rectagon_subset_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:37120:4:rectagon_subset_endpoint:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("tryfind")
 @binding:Jordan/jordan_curve_theorem.ml:37165:4:psegment_subset_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:37226:4:num_closure_pos:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:37165:4:psegment_subset_endpoint:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:37242:4:cut_rectagon:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("dest_eq")
-@binding:Jordan/jordan_curve_theorem.ml:37589:4:test_case_int_le_tac:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:37242:4:cut_rectagon:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("tryfind")
 @binding:Jordan/jordan_curve_theorem.ml:37618:4:segment_end_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:37630:4:segment_end_disj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:37618:4:segment_end_symm:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:37649:4:cut_psegment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:37649:4:cut_psegment:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:3794:4:inter_lattice:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJUNCT2")
-@binding:Jordan/jordan_curve_theorem.ml:37961:4:segment_end_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:3794:4:inter_lattice:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:37977:4:segment_end_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
 @binding:Jordan/jordan_curve_theorem.ml:37977:4:segment_end_finite:0	check_failed		runs/jordan-refinement-state-replay/27477434078ce5a7b715/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:37985:4:segment_superset_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:37985:4:segment_superset_endpoint:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38023:4:segment_end_union_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:38023:4:segment_end_union_lemma:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38132:4:segment_end_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:38169:4:segment_end_cls:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:38180:4:segment_end_cls2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:38191:4:card_subset_lt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:38132:4:segment_end_union:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:38205:4:segment_end_trans:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:38205:4:segment_end_trans:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38371:4:conn_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:38371:4:conn_union:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38429:4:finite_cls:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:38466:4:infinite_intpair:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:38429:4:finite_cls:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:38479:4:not_cls_exists:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:38479:4:not_cls_exists:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:38497:4:conn2_imp_conn:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:38497:4:conn2_imp_conn:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:38511:4:has_size1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:38511:4:has_size1:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:38523:4:card_gt_3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:38523:4:card_gt_3:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:38570:4:card_has_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:38592:4:cls_edge_size2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:38570:4:card_has_subset:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:38601:4:conn2_cls3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:38679:4:has_size2_subset_ne:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:38601:4:conn2_cls3:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38693:4:segment_end_sing:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:38693:4:segment_end_sing:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:38718:4:conn2_no1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:38718:4:conn2_no1:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38806:4:conn2_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:3884:4:midpoint_unique:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CHOOSE_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:38806:4:conn2_union:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38889:4:cut_rectagon_cls:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:38889:4:cut_rectagon_cls:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:38946:4:conn2_rectagon:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:38946:4:conn2_rectagon:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:39086:4:segment_end_union_rectagon:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:39086:4:segment_end_union_rectagon:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:39163:4:rectagon_rectangle_grid_sq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:39163:4:rectagon_rectangle_grid_sq:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,17,0
 @binding:Jordan/jordan_curve_theorem.ml:39222:4:conn2_union_edge:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:39222:4:conn2_union_edge:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:39246:4:rectangle_grid_h_conn2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("INT_ARITH `FST p <=: FST m\n==> FST m <=: FST p +: &:(SUC (SUC n))\n==> FST p <=: FST m /\\\n    FST m <=: FST p +: &:(SUC n) /\\\n    SND p <=: SND m /\\\n    SND m +: &:1 <=: SND p +: &:1 \\/\n    FST p +: &:(SUC n) <=: FST m /\\\n    FST m <=: FST p +: &:(SUC (SUC n)) /\\\n    SND p <=: SND m /\\\n    SND m +: &:1 <=: SND p +: &:1`: REAL_ARITH `~(real_of_int (FST p) <= real_of_int (FST m) /\\\n  real_of_int (FST m) <= real_of_int (FST p) + &(SUC (SUC n)) /\\\n  (real_of_int (FST m) + &1 <= real_of_int (FST p) \\/\n   (real_of_int (FST p) + &(SUC n)) + &1 <= real_of_int (FST m) \\/\n   real_of_int (SND m) + &1 <= real_of_int (SND p) \\/\n   (real_of_int (SND p) + &1) + &1 <= real_of_int (SND m) + &1) /\\\n  (real_of_int (FST m) + &1 <= real_of_int (FST p) + &(SUC n) \\/\n   (real_of_int (FST p) + &(SUC (SUC n))) + &1 <= real_of_int (FST m) \\/\n   real_of_int (SND m) + &1 <= real_of_int (SND p) \\/\n   (real_of_int (SND p) + &1) + &1 <= real_of_int (SND m) + &1))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:39246:4:rectangle_grid_h_conn2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,13,0
 @binding:Jordan/jordan_curve_theorem.ml:39314:4:rectangle_grid_conn2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("INT_ARITH `SND p <=: SND m'\n==> SND m' +: &:1 <=: SND p +: &:(SUC (SUC m))\n==> FST p <=: FST m' /\\\n    FST m' <=: FST p +: &:(SUC n) /\\\n    SND p <=: SND m' /\\\n    SND m' +: &:1 <=: SND p +: &:(SUC m) \\/\n    FST p <=: FST m' /\\\n    FST m' <=: FST p +: &:(SUC n) /\\\n    SND p +: &:(SUC m) <=: SND m' /\\\n    SND m' +: &:1 <=: SND p +: &:(SUC (SUC m))`: REAL_ARITH `~(real_of_int (SND p) <= real_of_int (SND m') /\\\n  real_of_int (SND m') + &1 <= real_of_int (SND p) + &(SUC (SUC m)) /\\\n  (real_of_int (FST m') + &1 <= real_of_int (FST p) \\/\n   (real_of_int (FST p) + &(SUC n)) + &1 <= real_of_int (FST m') \\/\n   real_of_int (SND m') + &1 <= real_of_int (SND p) \\/\n   (real_of_int (SND p) + &(SUC m)) + &1 <= real_of_int (SND m') + &1) /\\\n  (real_of_int (FST m') + &1 <= real_of_int (FST p) \\/\n   (real_of_int (FST p) + &(SUC n)) + &1 <= real_of_int (FST m') \\/\n   real_of_int (SND m') + &1 <= real_of_int (SND p) + &(SUC m) \\/\n   (real_of_int (SND p) + &(SUC (SUC m))) + &1 <= real_of_int (SND m') + &1))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:39314:4:rectangle_grid_conn2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,13,0
 @binding:Jordan/jordan_curve_theorem.ml:39378:4:conn2_has_rectagon:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `2 <=| CARD E ==> FINITE E /\\ 1 <=| CARD E`: REAL_ARITH `~(&0 <= real_of_int _943349 /\\\n  &2 <= real_of_int _943349 /\\\n  (~FINITE E \\/ real_of_int _943349 + &1 <= &1))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:39378:4:conn2_has_rectagon:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:39553:4:curve_closure_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:39648:4:curve_cell_squ_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:39553:4:curve_closure_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,16,0
 @binding:Jordan/jordan_curve_theorem.ml:39674:4:curve_point_unions_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:39674:4:curve_point_unions_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:39714:4:ctop_top2_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:39714:4:ctop_top2_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:39743:4:convex_connected_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:39743:4:convex_connected_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:39784:4:convex_component_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:39784:4:convex_component_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:39800:4:unions_cell_of_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP: No match")
+@binding:Jordan/jordan_curve_theorem.ml:39800:4:unions_cell_of_ver2:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:39853:4:curve_cell_empty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:39853:4:curve_cell_empty:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:39865:4:curve_cell_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:39865:4:curve_cell_union:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:39893:4:curve_cell_sing:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:39893:4:curve_cell_sing:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:39921:4:unbounded_elt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `x' 0 < real_of_int (FST m) + &1`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:39921:4:unbounded_elt:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:39988:4:mk_segment_convex:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("AP_TERM_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:39988:4:mk_segment_convex:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:40011:4:mk_segment_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:40011:4:mk_segment_h:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:40060:4:unbounded_comp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:40060:4:unbounded_comp:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:40142:4:bounded_unbounded_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
-@binding:Jordan/jordan_curve_theorem.ml:40170:4:unbounded_subset_unions:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:40142:4:bounded_unbounded_union:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:40179:4:unbounded_set_nonempty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:40179:4:unbounded_set_nonempty:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:40190:4:unbounded_set_comp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:40190:4:unbounded_set_comp:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:40226:4:unbounded_set_comp_elt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:40226:4:unbounded_set_comp_elt:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:40248:4:unbounded_even_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
-@binding:Jordan/jordan_curve_theorem.ml:40330:4:odd_bounded_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:40248:4:unbounded_even_subset:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("MATCH_MP_TAC: No match")
 @binding:Jordan/jordan_curve_theorem.ml:40358:4:unique_bounded:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:40358:4:unique_bounded:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:40418:4:odd_bounded:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: expected type :(num->real)->bool but got :?456183")
+@binding:Jordan/jordan_curve_theorem.ml:40418:4:odd_bounded:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:40468:4:unbounded_even:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:40468:4:unbounded_even:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:40502:4:par_cell_union_comp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:40502:4:par_cell_union_comp:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:40555:4:edge_subset_ctop:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:40555:4:edge_subset_ctop:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:40596:4:par_cell_pointI:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:40618:4:par_cell_pointI_trichot:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:40596:4:par_cell_pointI:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:40654:4:par_cell_nbd:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:40654:4:par_cell_nbd:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:40686:4:segment_in_comp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("type_match")
+@binding:Jordan/jordan_curve_theorem.ml:40686:4:segment_in_comp:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:40809:4:segment_end_select:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:40809:4:segment_end_select:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:40889:4:endpoint_cls:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:40889:4:endpoint_cls:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:40900:4:conn2_proper:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:41119:4:cell_ununion:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:40900:4:conn2_proper:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:41134:4:par_cell_cell_partition:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:41190:4:curve_cell_edge:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:41134:4:par_cell_cell_partition:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:41201:4:parity:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:41213:4:parity_unique:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:41201:4:parity:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:41237:4:unions_curve_cell:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:41237:4:unions_curve_cell:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:41258:4:even_num_lower_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("AP_TERM_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:41258:4:even_num_lower_union:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:41290:4:parity_point:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:41290:4:parity_point:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:41305:4:parity_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:41305:4:parity_h:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:41322:4:parity_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:41322:4:parity_v:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:41339:4:parity_squ:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:41339:4:parity_squ:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:41355:4:parity_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:41355:4:parity_union:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:41407:4:component_simple_arc:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:41407:4:component_simple_arc:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:41522:4:ctop_comp_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
-@binding:Jordan/jordan_curve_theorem.ml:4153:4:pair_swap_adj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP: No match")
+@binding:Jordan/jordan_curve_theorem.ml:41522:4:ctop_comp_open:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,8,0
 @binding:Jordan/jordan_curve_theorem.ml:41616:4:psegment_triple2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:41616:4:psegment_triple2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:41637:4:par_cell_closure:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:41637:4:par_cell_closure:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:41725:4:cell_unions_disj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:41725:4:cell_unions_disj:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:41756:4:unions_curve_cell_par_cell_disj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:41756:4:unions_curve_cell_par_cell_disj:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:41770:4:par_cell_simple_arc:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:41770:4:par_cell_simple_arc:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:41819:4:trap_triple_seg:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:41962:4:parity_even_cell:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:41819:4:trap_triple_seg:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:41973:4:par_cell_squ_neg:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:41973:4:par_cell_squ_neg:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:41990:4:triple_par_cell_distinct:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:41990:4:triple_par_cell_distinct:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:42092:4:triple_in_comp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:4209:4:terminal_edge_adj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:42092:4:triple_in_comp:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:42123:4:trap_odd_cell:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:42265:4:euclid_diff_par_cell:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:42123:4:trap_odd_cell:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:42315:4:par_cell_closure_cell:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:42315:4:par_cell_closure_cell:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:42370:4:rectagon_curve:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:42407:4:star_avoidance_lemma1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:42370:4:rectagon_curve:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:42457:4:curve_cell_imp_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:42472:4:unbound_set_x_axis:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:42457:4:curve_cell_imp_subset:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:42486:4:star_avoidance:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `R SUBSET edge ==> r'' <= s ==> r <= s`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:42627:4:star_avoidance_contrp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:42646:4:bounded_avoidance_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:42664:4:unbounded_avoidance_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:42486:4:star_avoidance:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:42711:4:unbounded_triple_avoidance:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:42711:4:unbounded_triple_avoidance:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,5,0
 @binding:Jordan/jordan_curve_theorem.ml:42785:4:unbounded_set_comp_elt_eq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:42785:4:unbounded_set_comp_elt_eq:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:42799:4:outer_segment_even:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:42799:4:outer_segment_even:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,10,0
 @binding:Jordan/jordan_curve_theorem.ml:42940:4:meeting_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:42940:4:meeting_lemma:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:42997:4:parity_union_triple:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:42997:4:parity_union_triple:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:43018:4:parity_union_triple_even:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:43018:4:parity_union_triple_even:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:43034:4:parity_union_triple_odd:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:43034:4:parity_union_triple_odd:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:43050:4:par_cell_even_imp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:43050:4:par_cell_even_imp:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:43115:4:par_cell_odd_imp:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:43115:4:par_cell_odd_imp:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:43186:4:curve_cell_cls:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:43186:4:curve_cell_cls:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:43199:4:conn2_rect_diff_inner:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:4357:4:segment_delete:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:43199:4:conn2_rect_diff_inner:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:43634:4:conn2_psegment_triple:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:43634:4:conn2_psegment_triple:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:43701:4:rectagon_surround_conn2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:43701:4:rectagon_surround_conn2:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:43797:4:curve_cell_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:43813:4:bounded_set_curve_cell_empty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
-@binding:Jordan/jordan_curve_theorem.ml:43828:4:unbounded_set_curve_cell_empty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:43797:4:curve_cell_subset:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:43843:4:bounded_triple_avoidance:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:43887:4:bounded_euclid:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:43897:4:unbounded_euclid:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:43843:4:bounded_triple_avoidance:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:43907:4:bounded_triple_inner_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:43907:4:bounded_triple_inner_union:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:44089:4:k33_rectagon_two_even:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:44089:4:k33_rectagon_two_even:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:44293:4:psegment_triple_odd_even:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:44293:4:psegment_triple_odd_even:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:44337:4:k33_rectagon_two_odd:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:44337:4:k33_rectagon_two_odd:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:44544:4:ABS3_012:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `REP3 (ABS3 0) = 0 /\\ REP3 (ABS3 1) = 1 /\\ REP3 (ABS3 2) = 2`: REAL_ARITH `~(&0 <= real_of_int _943347 /\\\n  &0 <= real_of_int _943348 /\\\n  &0 <= real_of_int _943349 /\\\n  ((real_of_int _943347 + &1 <= &0 \\/ &0 + &1 <= real_of_int _943347) \\/\n   (real_of_int _943349 + &1 <= &1 \\/ &1 + &1 <= real_of_int _943349) \\/\n   real_of_int _943348 + &1 <= &2 \\/\n   &2 + &1 <= real_of_int _943348))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:44544:4:ABS3_012:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:44554:4:three_t_not_sing:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `REP3 i = 1 ==> false`: REAL_ARITH `~(&0 <= real_of_int _943347 /\\ real_of_int _943347 = &1)`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:44554:4:three_t_not_sing:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:44579:4:three_t_eq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:44579:4:three_t_eq:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:44621:4:bool_size:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:44621:4:bool_size:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:44642:4:three_delete_size:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:44656:4:has_size_bij_set:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:44642:4:three_delete_size:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:44681:4:k33_rectagon_hyp_odd_exist:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:44723:4:k33_rectagon_hyp_false:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:44681:4:k33_rectagon_hyp_odd_exist:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:44787:4:rectagonal_graph_k33:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:44787:4:rectagonal_graph_k33:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:45042:4:rectagon_graph_k33_false:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:45042:4:rectagon_graph_k33_false:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:45490:4:eps_hyper_inj:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:45490:4:eps_hyper_inj:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:45510:4:iso_support_eps_nonempty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UNIFY_EXIST_TAC: unification not found.")
+@binding:Jordan/jordan_curve_theorem.ml:45510:4:iso_support_eps_nonempty:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:45555:4:iso_support_eps_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:45555:4:iso_support_eps_finite:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:45568:4:iso_eps_support0:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:45568:4:iso_eps_support0:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:45601:4:iso_support_eps_min:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:45601:4:iso_support_eps_min:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:45676:4:graph_eps_scale_image:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:45676:4:graph_eps_scale_image:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:45791:4:graph_eps_translate_image:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:45791:4:graph_eps_translate_image:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:45945:4:count_iso_scale:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:45945:4:count_iso_scale:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:46033:4:count_iso_translate:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:4608:4:endpoint_size2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:46033:4:count_iso_translate:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:46161:4:iso_support_min_int:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:46161:4:iso_support_min_int:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:46255:4:iso_int_model_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:46255:4:iso_int_model_lemma:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:46313:4:graph_int_model:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:46313:4:graph_int_model:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:46350:4:h_edge_ball:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:46350:4:h_edge_ball:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("CONJ_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:46380:4:v_edge_ball:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:46380:4:v_edge_ball:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("CONJ_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:46419:4:abs_dest_int_half:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:46419:4:abs_dest_int_half:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("MATCH_MP_TAC: No match")
 @binding:Jordan/jordan_curve_theorem.ml:46470:4:h_edge_closed_ball:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:46470:4:h_edge_closed_ball:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("CONJ_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:46596:4:v_edge_closed_ball:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:46596:4:v_edge_closed_ball:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("CONJ_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:46724:4:connected_in_edge:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:46724:4:connected_in_edge:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:46884:4:d_euclid_pointI_pos:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:46884:4:d_euclid_pointI_pos:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:46929:4:totally_bounded_pointI:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:46929:4:totally_bounded_pointI:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:46945:4:simple_arc_finite_pointI:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:46945:4:simple_arc_finite_pointI:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:47003:4:simple_arc_finite_lemma1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:47003:4:simple_arc_finite_lemma1:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,8,0
 @binding:Jordan/jordan_curve_theorem.ml:47047:4:simple_arc_finite_lemma2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:47047:4:simple_arc_finite_lemma2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:47085:4:connected_unions_common:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:47085:4:connected_unions_common:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:47152:4:connect_real_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:47152:4:connect_real_open:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:47221:4:closed_ball_subset_larger_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("REAL_ARITH `d_euclid a x <= r\n==> r < r'\n==> euclid n a /\\ euclid n x /\\ d_euclid a x < r'`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:47221:4:closed_ball_subset_larger_open:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:47232:4:simple_arc_end_edge_closure:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
-@binding:Jordan/jordan_curve_theorem.ml:47357:4:vc_edge_pointI:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:47370:4:hc_edge_pointI:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:47232:4:simple_arc_end_edge_closure:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:47383:4:mk_segment_v:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:47383:4:mk_segment_v:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:47434:4:mk_segment_vc:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:47434:4:mk_segment_vc:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("DISJ1_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:47475:4:mk_segment_hc:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:47475:4:mk_segment_hc:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,10,0
 @binding:Jordan/jordan_curve_theorem.ml:47509:4:simple_arc_end_edge_full_closure:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:47509:4:simple_arc_end_edge_full_closure:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:47587:4:simple_arc_finite_lemma3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:47587:4:simple_arc_finite_lemma3:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:47882:4:order_lt_imp_psegment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:47882:4:order_lt_imp_psegment:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:47912:4:simple_arc_finite_lemma4:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UNIFY_EXIST_TAC: unification not found.")
-@binding:Jordan/jordan_curve_theorem.ml:4805:4:inductive_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:47912:4:simple_arc_finite_lemma4:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("CONJ_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:48300:4:psegment_cls:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:48300:4:psegment_cls:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:48314:4:planar_graph_rectagonal:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("dest_type: type variable not a constructor")
-@binding:Jordan/jordan_curve_theorem.ml:48600:4:cartesian_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:48613:4:three_t_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:48314:4:planar_graph_rectagonal:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:48638:4:k33_nonplanar:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:48638:4:k33_nonplanar:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:48705:4:grid33_conn2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("INT_ARITH `FST m +: &:2 = FST m -: &:1 +: &:(SUC 2)`: REAL_ARITH `~((real_of_int (FST m) + &2) + &1 <= real_of_int (FST m) - &1 + &(SUC 2) \\/\n  (real_of_int (FST m) - &1 + &(SUC 2)) + &1 <= real_of_int (FST m) + &2)`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:48705:4:grid33_conn2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:48728:4:grid_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:48728:4:grid_finite:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:48774:4:floor_abs:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
-@binding:Jordan/jordan_curve_theorem.ml:48814:4:d_euclid_floor:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:48774:4:floor_abs:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:48854:4:grid_conn2_induct_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
-@binding:Jordan/jordan_curve_theorem.ml:48955:4:grid_conn2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `N <=| N /\\\nIMAGE f {x | &0 <= x /\\ x <= &1} SUBSET euclid 2 /\\\n(forall i. i <| N ==> d_euclid (f (&i / &N)) (f (&(SUC i) / &N)) < &1)`: REAL_ARITH `~(&0 <= real_of_int _943347 /\\\n  &0 <= real_of_int _943348 /\\\n  (real_of_int _943347 + &1 <= real_of_int _943347 \\/\n   ~(IMAGE f {x | &0 <= x /\\ x <= &1} SUBSET euclid 2) \\/\n   real_of_int _943348 + &1 <= real_of_int _943347 /\\\n   ~(d_euclid (f (&i / &N)) (f (&(i +| 1) / &N)) < &1)))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:48854:4:grid_conn2_induct_lemma:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,13,0
 @binding:Jordan/jordan_curve_theorem.ml:48968:4:simple_arc_uniformly_continuous:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:48968:4:simple_arc_uniformly_continuous:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:49037:4:delta_partition_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:49037:4:delta_partition_lemma:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,10,0
 @binding:Jordan/jordan_curve_theorem.ml:49095:4:simple_arc_ball_cover:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
+@binding:Jordan/jordan_curve_theorem.ml:49095:4:simple_arc_ball_cover:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:49171:4:grid_image_bounded:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:49171:4:grid_image_bounded:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:49327:4:conn2_sequence_lemma1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `x <=| 0 <=> {0} x`: REAL_ARITH `~(&0 <= real_of_int _943347 /\\\n  (&0 + &1 <= real_of_int _943347 \\/ ~{0} x) /\\\n  (real_of_int _943347 <= &0 \\/ {0} x))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:49327:4:conn2_sequence_lemma1:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,5,0
 @binding:Jordan/jordan_curve_theorem.ml:49371:4:thread_finite_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:49371:4:thread_finite_union:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:49398:4:conn2_sequence_lemma2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("find")
-@binding:Jordan/jordan_curve_theorem.ml:4943:4:segment_of_eq:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:49468:4:conn2_sequence_lemma3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:49398:4:conn2_sequence_lemma2:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:49480:4:unbounded_avoidance_subset_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:49480:4:unbounded_avoidance_subset_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:49498:4:conn2_sequence_lemma4:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `N <=| N /\\\n(forall i. i <=| N ==> conn2 (G i)) /\\\n(forall i. i <=| N ==> G i SUBSET edge) /\\\n(forall i. SUC i <=| N ==> ~(G i INTER G (SUC i) = {}))`: REAL_ARITH `~(&0 <= real_of_int _943349 /\\\n  &0 <= real_of_int _943350 /\\\n  (real_of_int _943349 + &1 <= real_of_int _943349 \\/\n   real_of_int _943350 <= real_of_int _943349 /\\ ~conn2 (G i) \\/\n   real_of_int _943350 <= real_of_int _943349 /\\ ~(G i SUBSET edge) \\/\n   real_of_int _943350 + &1 <= real_of_int _943349 /\\\n   G i INTER G (i +| 1) = {}))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:49498:4:conn2_sequence_lemma4:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:49628:4:endpoint_sub_rectagon:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:49628:4:endpoint_sub_rectagon:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:49707:4:cut_rectagon_unique:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:49707:4:cut_rectagon_unique:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:49836:4:conn2_sequence_lemma5:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:4993:4:segment_of_segment:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:49836:4:conn2_sequence_lemma5:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:50047:4:conn_splice:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:50047:4:conn_splice:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:50344:4:conn2_sequence:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ARITH_RULE `N <=| N /\\\n(forall i. i <=| N ==> conn2 (G i)) /\\\n(forall i. i <=| N ==> G i SUBSET edge) /\\\n(forall i. SUC i <=| N ==> ~(G i INTER G (SUC i) = {}))`: REAL_ARITH `~(&0 <= real_of_int _943375 /\\\n  &0 <= real_of_int _943376 /\\\n  (real_of_int _943375 + &1 <= real_of_int _943375 \\/\n   real_of_int _943376 <= real_of_int _943375 /\\ ~conn2 (G i) \\/\n   real_of_int _943376 <= real_of_int _943375 /\\ ~(G i SUBSET edge) \\/\n   real_of_int _943376 + &1 <= real_of_int _943375 /\\\n   G i INTER G (i +| 1) = {}))`: linear_ineqs: no contradiction")
-@binding:Jordan/jordan_curve_theorem.ml:50967:4:real_div_denom:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:50981:4:real_div_denom_lt:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:50344:4:conn2_sequence:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:50995:4:simple_arc_constants:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:50995:4:simple_arc_constants:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:51414:4:euclid_scale_bij:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:51414:4:euclid_scale_bij:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:51439:4:euclid_scale_cont:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:51439:4:euclid_scale_cont:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:51460:4:euclid_scale_inv:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:51460:4:euclid_scale_inv:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:51475:4:euclid_scale_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:51475:4:euclid_scale_homeo:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:51494:4:simple_arc_end_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CONJ_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:51494:4:simple_arc_end_homeo:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:51528:4:simple_arc_homeo:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:51528:4:simple_arc_homeo:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:51545:4:euclid_scale_simple_arc_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:5168:4:rectagon_h_edge:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:51545:4:euclid_scale_simple_arc_ver2:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:51766:4:delta_pos_arch:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:51766:4:delta_pos_arch:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:51812:4:delta_partition_lemma_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("UND")
+@binding:Jordan/jordan_curve_theorem.ml:51812:4:delta_partition_lemma_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,10,0
 @binding:Jordan/jordan_curve_theorem.ml:51881:4:simple_arc_ball_cover_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:51881:4:simple_arc_ball_cover_ver2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:51926:4:grid_image_bounded_ver2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:52119:4:curve_cell_finite_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:51926:4:grid_image_bounded_ver2:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:52130:4:grid33_unions:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("INT_ARITH `FST m +: &:1 <=: FST p +: &:2\n==> FST p -: &:1 <=: FST m /\\\n    FST m <=: FST p +: &:1 /\\\n    SND p -: &:1 <=: SND m /\\\n    SND m <=: SND p +: &:2`: REAL_ARITH `~(real_of_int (FST m) + &1 <= real_of_int (FST p) + &2 /\\\n  (real_of_int (FST m) + &1 <= real_of_int (FST p) - &1 \\/\n   (real_of_int (FST p) + &1) + &1 <= real_of_int (FST m) \\/\n   real_of_int (SND m) + &1 <= real_of_int (SND p) - &1 \\/\n   (real_of_int (SND p) + &2) + &1 <= real_of_int (SND m)))`: linear_ineqs: no contradiction")
+@binding:Jordan/jordan_curve_theorem.ml:52130:4:grid33_unions:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,8,0
 @binding:Jordan/jordan_curve_theorem.ml:52176:4:int_range_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:52235:4:subs_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:52176:4:int_range_finite:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:52273:4:int2_range_finite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:52273:4:int2_range_finite:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:52307:4:d_euclid_bound2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:52307:4:d_euclid_bound2:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:52325:4:grid33_radius:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:52325:4:grid33_radius:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,16,0
 @binding:Jordan/jordan_curve_theorem.ml:52402:4:simple_arc_grid_properties:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:52402:4:simple_arc_grid_properties:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,6,0
 @binding:Jordan/jordan_curve_theorem.ml:52527:4:unbounded_set_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:52527:4:unbounded_set_lemma:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:52582:4:simple_arc_end_subset_trans_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("ISPECL")
+@binding:Jordan/jordan_curve_theorem.ml:52582:4:simple_arc_end_subset_trans_lemma:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,3,0
 @binding:Jordan/jordan_curve_theorem.ml:52599:4:simple_arc_end_subset_trans:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:52599:4:simple_arc_end_subset_trans:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:52669:4:unbounded_set_trans_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:52669:4:unbounded_set_trans_lemma:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:52736:4:unbounded_set_empty:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:52770:4:continuous_real_const:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:52736:4:unbounded_set_empty:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:52793:4:continuous_real_mul:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
+@binding:Jordan/jordan_curve_theorem.ml:52793:4:continuous_real_mul:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:52813:4:polar_curve_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:52813:4:polar_curve_lemma:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,15,0
 @binding:Jordan/jordan_curve_theorem.ml:52899:4:unbounded_set_ball:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:5302:4:rectagon_v_edge:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:52899:4:unbounded_set_ball:0	source_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	Failure("CONJ_TAC")
 @binding:Jordan/jordan_curve_theorem.ml:53065:4:unbounded_connect:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:53065:4:unbounded_connect:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:53105:4:simple_arc_conn_complement:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:53445:4:cut_arc_symm:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:53105:4:simple_arc_conn_complement:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:53455:4:cut_arc_simple:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
-@binding:Jordan/jordan_curve_theorem.ml:53466:4:cut_arc_subset:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:53455:4:cut_arc_simple:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:53477:4:cut_arc_unique:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:53477:4:cut_arc_unique:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,4,0
 @binding:Jordan/jordan_curve_theorem.ml:53503:4:cut_arc_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:53503:4:cut_arc_inter:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:53527:4:simple_closed_curve_euclid:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:53545:4:open_real_interval:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:53527:4:simple_closed_curve_euclid:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,5,0
 @binding:Jordan/jordan_curve_theorem.ml:53561:4:simple_closed_curve_cut_unique:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:53561:4:simple_closed_curve_cut_unique:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:53955:4:simple_arc_infinite:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:53955:4:simple_arc_infinite:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:53968:4:simple_closed_curve_cut_unique_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:53968:4:simple_closed_curve_cut_unique_inter:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:53996:4:jordan_curve_access:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
+@binding:Jordan/jordan_curve_theorem.ml:53996:4:jordan_curve_access:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:54225:4:jordan_curve_seg3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("EXISTS_TAC: Goal not existentially quantified")
-@binding:Jordan/jordan_curve_theorem.ml:54314:4:abs3_distinct:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
+@binding:Jordan/jordan_curve_theorem.ml:54225:4:jordan_curve_seg3:0	timeout		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	75s
 @binding:Jordan/jordan_curve_theorem.ml:54337:4:three_t_univ:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("refinement script left an open HOL goal")
+@binding:Jordan/jordan_curve_theorem.ml:54337:4:three_t_univ:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:54349:4:simple_arc_sep_three_t:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("tryfind")
-@binding:Jordan/jordan_curve_theorem.ml:5527:4:fibre_card:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:5704:4:segment_of_endpoint:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:5801:4:fibre2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CHOOSE_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:5847:4:endpoint_even:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6143:4:endpoint_lemma:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6236:4:endpoint_lemma_small_fst:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6285:4:endpoint_lemma_big_fst:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6333:4:endpoint_lemma_big_snd:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6379:4:endpoint_lemma_mid_fst:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:639:4:open_half_space_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
-@binding:Jordan/jordan_curve_theorem.ml:6518:4:endpoint_lemma_upper_left:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6560:4:endpoint_lemma_upper_left:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6602:4:endpoint_lemma_upper_right:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6644:4:endpoint_lemma_summary:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:6787:4:inj_terminal:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:7229:4:bij_target_set_odd:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:54349:4:simple_arc_sep_three_t:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:7463:4:rectangle_lemma1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:7463:4:rectangle_lemma1:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:7492:4:rectangle_lemma2:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:7513:4:rectangle_lemma3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:7513:4:rectangle_lemma3:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:7560:4:rectangle_lemma4:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:7583:4:rectangle_lemma5:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:7602:4:rectangle_lemma6:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:7602:4:rectangle_lemma6:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:7797:4:two_two_lemma1:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("solve_goal: Too deep")
+@binding:Jordan/jordan_curve_theorem.ml:7797:4:two_two_lemma1:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:7818:4:two_two_lemma2:0	check_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:7839:4:two_two_lemma3:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:7867:4:two_two_union:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:8422:4:curve_closed:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("SPEC")
-@binding:Jordan/jordan_curve_theorem.ml:866:4:closure_unions:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("MATCH_MP_TAC: No match")
-@binding:Jordan/jordan_curve_theorem.ml:8805:4:par_cell_open:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:9011:4:mk_segment_image:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:9088:4:euclid_n_convex:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CHOOSE_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:9143:4:ctop_top2:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CHOOSE_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:9334:4:unions_cell_of:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("CHOOSE_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:9555:4:squc_inter:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
-@binding:Jordan/jordan_curve_theorem.ml:9613:4:squ_subset_sqc:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("GEN_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:7839:4:two_two_lemma3:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,1,0
 @binding:Jordan/jordan_curve_theorem.ml:9936:4:squ_closure_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:9936:4:squ_closure_h:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/jordan_curve_theorem.ml:9981:4:squ_closure_up_h:0	source_failed		runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/	Failure("DISCH_TAC")
+@binding:Jordan/jordan_curve_theorem.ml:9981:4:squ_closure_up_h:0	check_failed		runs/jordan-refinement-state-bulk/a7b34653222874ce007a/	header=true errors=0,2,0
 @binding:Jordan/metric_spaces.ml:116:4:DIFF_INTER:0	checked	errors=1,0,0	runs/jordan-refinement-retries/3adcba940375a114fd0d/	readable-structured
 @binding:Jordan/metric_spaces.ml:116:4:DIFF_INTER:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=1,0,0
 @binding:Jordan/metric_spaces.ml:162:4:finite_subset:0	check_failed		runs/jordan-refinement-retries/3adcba940375a114fd0d/	header=true errors=0,2,0

@@ -10347,7 +10347,7 @@ Jordan/float.ml	65125	65147	INTERVAL_OF_TERM/thm6	original call retained		2cb62b
 Jordan/jordan_curve_theorem.ml	1479	1561	SQRT_MONO_LE'	checked call	@binding:Jordan/jordan_curve_theorem.ml:41:4:SQRT_MONO_LE':0	aca9a7af55d9cd133b480b352f7a9c6b5cd70a69a4422d59fe240a426b644fcd
 Jordan/jordan_curve_theorem.ml	1585	1665	SQRT_MONO_LT'	checked call	@binding:Jordan/jordan_curve_theorem.ml:45:4:SQRT_MONO_LT':0	852f375574607eee15cf01ec2e23dbbae6e3bbf0e0b8d9df53572872f0ad2dd1
 Jordan/jordan_curve_theorem.ml	1694	1793	REAL_PROP_LT_SQRT'	checked call	@binding:Jordan/jordan_curve_theorem.ml:49:4:REAL_PROP_LT_SQRT':0	5f5acf418e643f2b9c7735645ebd5e12414dd7e8ccaa1f12e30abaf2f4d90fe7
-Jordan/jordan_curve_theorem.ml	1504039	1504132	continuous_real_const/lemma	original call retained		18dbcabe389093da245e17beebc0a9734143cd37329b577c48874d63cf215f93
+Jordan/jordan_curve_theorem.ml	1504039	1504132	continuous_real_const/lemma	within a checked replacement	@binding:Jordan/jordan_curve_theorem.ml:52770:4:continuous_real_const:0	18dbcabe389093da245e17beebc0a9734143cd37329b577c48874d63cf215f93
 Jordan/metric_spaces.ml	41254	41281	euclid1_abs	within a checked replacement	@binding:Jordan/metric_spaces.ml:1619:4:euclid1_abs:0	1a396ae1f47968be2f0b54bcb191d413b225972e80d213b5a3c02713fe2d9cd0
 Jordan/metric_spaces.ml	41430	41458	euclid1_abs	within a checked replacement	@binding:Jordan/metric_spaces.ml:1619:4:euclid1_abs:0	53b124fb9e1156634a430fb43f98ec2acccc253d8146d14cda5a57d9470fe2c2
 Jordan/metric_spaces.ml	111761	111875	integer_cube_finite	original call retained		6012f071504ed7e3597b9d4fb637db9a21f8de17ff4a9b77b2c3455a209dc7c0
