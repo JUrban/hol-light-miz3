@@ -10030,10055 +10030,6196 @@ let REAL_NON_MONOTONE = Miz3_inline.prove
         (!x y. P x /\ P y /\ x <= y ==> f y <= f x) <=>
         ~(?x y z. P x /\ P y /\ P z /\ x < y /\ y < z /\
                  (f x < f y /\ f z < f y \/ f y < f x /\ f y < f z))`,
-  ("@binding:Multivariate/misc.ml:1026:4:REAL_NON_MONOTONE:0", {miz|!(P:real->bool) (f:real->real).
-    ((!(x:real) (y:real).
-          (P:real->bool) (x:real) /\
-          (P:real->bool) (y:real) /\
-          (real_le:real->real->bool) (x:real) (y:real)
-          ==> (real_le:real->real->bool) ((f:real->real) (x:real))
-              ((f:real->real) (y:real))) \/
-     (!(x:real) (y:real).
-          (P:real->bool) (x:real) /\
-          (P:real->bool) (y:real) /\
-          (real_le:real->real->bool) (x:real) (y:real)
-          ==> (real_le:real->real->bool) ((f:real->real) (y:real))
-              ((f:real->real) (x:real)))) =
-    ~(?(x:real) (y:real) (z:real).
-          (P:real->bool) (x:real) /\
-          (P:real->bool) (y:real) /\
-          (P:real->bool) (z:real) /\
-          (real_lt:real->real->bool) (x:real) (y:real) /\
-          (real_lt:real->real->bool) (y:real) (z:real) /\
-          ((real_lt:real->real->bool) ((f:real->real) (x:real))
-           ((f:real->real) (y:real)) /\
-           (real_lt:real->real->bool) ((f:real->real) (z:real))
-           ((f:real->real) (y:real)) \/
-           (real_lt:real->real->bool) ((f:real->real) (y:real))
-           ((f:real->real) (x:real)) /\
-           (real_lt:real->real->bool) ((f:real->real) (y:real))
-           ((f:real->real) (z:real)))) [1]
+  ("@binding:Multivariate/misc.ml:1026:4:REAL_NON_MONOTONE:0", {miz|!P f.
+    ((!x y. P x /\ P y /\ real_le x y ==> real_le (f x) (f y)) \/
+     (!x y. P x /\ P y /\ real_le x y ==> real_le (f y) (f x))) =
+    ~(?x y z.
+          P x /\
+          P y /\
+          P z /\
+          real_lt x y /\
+          real_lt y z /\
+          (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+           real_lt (f y) (f x) /\ real_lt (f y) (f z))) [1]
 proof
   let P be real->bool;
   let f be real->real;
-  (!(x:real) (y:real).
-       (P:real->bool) (x:real) /\
-       (P:real->bool) (y:real) /\
-       (real_le:real->real->bool) (x:real) (y:real)
-       ==> (real_le:real->real->bool) ((f:real->real) (x:real))
-           ((f:real->real) (y:real))) \/
-  (!(x:real) (y:real).
-       (P:real->bool) (x:real) /\
-       (P:real->bool) (y:real) /\
-       (real_le:real->real->bool) (x:real) (y:real)
-       ==> (real_le:real->real->bool) ((f:real->real) (y:real))
-           ((f:real->real) (x:real)))
-  ==> ~(?(x:real) (y:real) (z:real).
-            (P:real->bool) (x:real) /\
-            (P:real->bool) (y:real) /\
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (x:real) (y:real) /\
-            (real_lt:real->real->bool) (y:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (x:real))
-             ((f:real->real) (y:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (y:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (y:real))
-             ((f:real->real) (x:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (y:real))
-             ((f:real->real) (z:real)))) [2]
+  (!x y. P x /\ P y /\ real_le x y ==> real_le (f x) (f y)) \/
+  (!x y. P x /\ P y /\ real_le x y ==> real_le (f y) (f x))
+  ==> ~(?x y z.
+            P x /\
+            P y /\
+            P z /\
+            real_lt x y /\
+            real_lt y z /\
+            (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+             real_lt (f y) (f x) /\ real_lt (f y) (f z))) [2]
     by MESON_TAC [REAL_LT_IMP_LE; REAL_LET_ANTISYM];
-  !(v:real) (u:real).
-      (P:real->bool) (u:real) /\
-      (P:real->bool) (v:real) /\
-      (real_lt:real->real->bool) (u:real) (v:real) /\
-      (real_lt:real->real->bool) ((f:real->real) (v:real))
-      ((f:real->real) (u:real))
-      ==> (!(x:real) (y:real).
-               (P:real->bool) (x:real) /\
-               (P:real->bool) (y:real) /\
-               (real_lt:real->real->bool) (x:real) (y:real) /\
-               (real_lt:real->real->bool) ((f:real->real) (x:real))
-               ((f:real->real) (y:real))
-               ==> (?(x':real) (y':real) (z:real).
-                        (P:real->bool) (x':real) /\
-                        (P:real->bool) (y':real) /\
-                        (P:real->bool) (z:real) /\
-                        (real_lt:real->real->bool) (x':real) (y':real) /\
-                        (real_lt:real->real->bool) (y':real) (z:real) /\
-                        ((real_lt:real->real->bool)
-                         ((f:real->real) (x':real))
-                         ((f:real->real) (y':real)) /\
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (z:real))
-                         ((f:real->real) (y':real)) \/
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (y':real))
-                         ((f:real->real) (x':real)) /\
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (y':real))
-                         ((f:real->real) (z:real))))) [3]
+  !v u.
+      P u /\ P v /\ real_lt u v /\ real_lt (f v) (f u)
+      ==> (!x y.
+               P x /\ P y /\ real_lt x y /\ real_lt (f x) (f y)
+               ==> (?x y z.
+                        P x /\
+                        P y /\
+                        P z /\
+                        real_lt x y /\
+                        real_lt y z /\
+                        (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                         real_lt (f y) (f x) /\ real_lt (f y) (f z)))) [3]
   proof
     let v u be real;
-    (real_lt:real->real->bool) ((f:real->real) (v:real))
-    ((f:real->real) (u:real))
-    ==> (real_lt:real->real->bool) (u:real) (v:real)
-    ==> (P:real->bool) (v:real)
-    ==> (P:real->bool) (u:real)
-    ==> (!(x:real) (y:real).
-             (P:real->bool) (x:real) /\
-             (P:real->bool) (y:real) /\
-             (real_lt:real->real->bool) (x:real) (y:real) /\
-             (real_lt:real->real->bool) ((f:real->real) (x:real))
-             ((f:real->real) (y:real))
-             ==> (?(x':real) (y':real) (z:real).
-                      (P:real->bool) (x':real) /\
-                      (P:real->bool) (y':real) /\
-                      (P:real->bool) (z:real) /\
-                      (real_lt:real->real->bool) (x':real) (y':real) /\
-                      (real_lt:real->real->bool) (y':real) (z:real) /\
-                      ((real_lt:real->real->bool)
-                       ((f:real->real) (x':real))
-                       ((f:real->real) (y':real)) /\
-                       (real_lt:real->real->bool)
-                       ((f:real->real) (z:real))
-                       ((f:real->real) (y':real)) \/
-                       (real_lt:real->real->bool)
-                       ((f:real->real) (y':real))
-                       ((f:real->real) (x':real)) /\
-                       (real_lt:real->real->bool)
-                       ((f:real->real) (y':real))
-                       ((f:real->real) (z:real))))) [4]
+    real_lt (f v) (f u)
+    ==> real_lt u v
+    ==> P v
+    ==> P u
+    ==> (!x y.
+    P x /\ P y /\ real_lt x y /\ real_lt (f x) (f y)
+    ==> (?x y z.
+            P x /\
+            P y /\
+            P z /\
+            real_lt x y /\
+            real_lt y z /\
+            (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+             real_lt (f y) (f x) /\ real_lt (f y) (f z)))) [4]
     proof
-      assume (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) [5];
-      assume (real_lt:real->real->bool) (u:real) (v:real) [6];
-      assume (P:real->bool) (v:real) [7];
-      assume (P:real->bool) (u:real) [8];
-      !(w:real) (z:real).
-          (P:real->bool) (w:real) /\
-          (P:real->bool) (z:real) /\
-          (real_lt:real->real->bool) (w:real) (z:real) /\
-          (real_lt:real->real->bool) ((f:real->real) (w:real))
-          ((f:real->real) (z:real))
-          ==> (?(x:real) (y:real) (z':real).
-                   (P:real->bool) (x:real) /\
-                   (P:real->bool) (y:real) /\
-                   (P:real->bool) (z':real) /\
-                   (real_lt:real->real->bool) (x:real) (y:real) /\
-                   (real_lt:real->real->bool) (y:real) (z':real) /\
-                   ((real_lt:real->real->bool)
-                    ((f:real->real) (x:real))
-                    ((f:real->real) (y:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z':real))
-                    ((f:real->real) (y:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (x:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (z':real)))) [9]
+      assume real_lt (f v) (f u) [5];
+      assume real_lt u v [6];
+      assume P v [7];
+      assume P u [8];
+      !w z.
+          P w /\ P z /\ real_lt w z /\ real_lt (f w) (f z)
+          ==> (?x y z.
+                   P x /\
+                   P y /\
+                   P z /\
+                   real_lt x y /\
+                   real_lt y z /\
+                   (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                    real_lt (f y) (f x) /\ real_lt (f y) (f z))) [9]
       proof
         let w z be real;
-        (real_lt:real->real->bool) ((f:real->real) (w:real))
-        ((f:real->real) (z:real))
-        ==> (real_lt:real->real->bool) (w:real) (z:real)
-        ==> (P:real->bool) (z:real)
-        ==> (P:real->bool) (w:real)
-        ==> (?(x:real) (y:real) (z':real).
-                 (P:real->bool) (x:real) /\
-                 (P:real->bool) (y:real) /\
-                 (P:real->bool) (z':real) /\
-                 (real_lt:real->real->bool) (x:real) (y:real) /\
-                 (real_lt:real->real->bool) (y:real) (z':real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (x:real))
-                  ((f:real->real) (y:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z':real))
-                  ((f:real->real) (y:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (y:real))
-                  ((f:real->real) (x:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (y:real))
-                  ((f:real->real) (z':real)))) [10]
+        real_lt (f w) (f z)
+        ==> real_lt w z
+        ==> P z
+        ==> P w
+        ==> (?x y z.
+                 P x /\
+                 P y /\
+                 P z /\
+                 real_lt x y /\
+                 real_lt y z /\
+                 (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                  real_lt (f y) (f x) /\ real_lt (f y) (f z))) [10]
         proof
-          assume (real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) [11];
-          assume (real_lt:real->real->bool) (w:real) (z:real) [12];
-          assume (P:real->bool) (z:real) [13];
-          assume (P:real->bool) (w:real) [14];
-          (u:real) = (w:real)
-          ==> (?(x:real) (y:real) (z:real).
-                   (P:real->bool) (x:real) /\
-                   (P:real->bool) (y:real) /\
-                   (P:real->bool) (z:real) /\
-                   (real_lt:real->real->bool) (x:real) (y:real) /\
-                   (real_lt:real->real->bool) (y:real) (z:real) /\
-                   ((real_lt:real->real->bool)
-                    ((f:real->real) (x:real))
-                    ((f:real->real) (y:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (y:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (x:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (z:real)))) [15]
+          assume real_lt (f w) (f z) [11];
+          assume real_lt w z [12];
+          assume P z [13];
+          assume P w [14];
+          u = w
+          ==> (?x y z.
+                   P x /\
+                   P y /\
+                   P z /\
+                   real_lt x y /\
+                   real_lt y z /\
+                   (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                    real_lt (f y) (f x) /\ real_lt (f y) (f z))) [15]
           proof
-            assume (u:real) = (w:real) [16];
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (z:real))
-            ==> (real_lt:real->real->bool) (w:real) (z:real)
-            ==> (P:real->bool) (z:real)
-            ==> (P:real->bool) (w:real)
-            ==> (real_lt:real->real->bool) ((f:real->real) (v:real))
-                ((f:real->real) (w:real))
-            ==> (real_lt:real->real->bool) (w:real) (v:real)
-            ==> (?(x:real) (y:real) (z':real).
-                     (P:real->bool) (x:real) /\
-                     (P:real->bool) (y:real) /\
-                     (P:real->bool) (z':real) /\
-                     (real_lt:real->real->bool) (x:real) (y:real) /\
-                     (real_lt:real->real->bool) (y:real) (z':real) /\
-                     ((real_lt:real->real->bool)
-                      ((f:real->real) (x:real))
-                      ((f:real->real) (y:real)) /\
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z':real))
-                      ((f:real->real) (y:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (y:real))
-                      ((f:real->real) (x:real)) /\
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (y:real))
-                      ((f:real->real) (z':real)))) [17]
+            assume u = w [16];
+            real_lt (f w) (f z)
+            ==> real_lt w z
+            ==> P z
+            ==> P w
+            ==> real_lt (f v) (f w)
+            ==> real_lt w v
+            ==> (?x y z.
+                     P x /\
+                     P y /\
+                     P z /\
+                     real_lt x y /\
+                     real_lt y z /\
+                     (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                      real_lt (f y) (f x) /\ real_lt (f y) (f z))) [17]
             proof
-              assume (real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) [18];
-              assume (real_lt:real->real->bool) (w:real) (z:real) [19];
-              assume (P:real->bool) (z:real) [20];
-              assume (P:real->bool) (w:real) [21];
-              assume (real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) [22];
-              assume (real_lt:real->real->bool) (w:real) (v:real) [23];
-              !(u:real).
-                  (u:real) = (w:real)
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [24]
+              assume real_lt (f w) (f z) [18];
+              assume real_lt w z [19];
+              assume P z [20];
+              assume P w [21];
+              assume real_lt (f v) (f w) [22];
+              assume real_lt w v [23];
+              !u.
+                  u = w
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [24]
               proof
                 let u be real;
-                assume (u:real) = (w:real) [25];
-                (u:real) = (z:real)
-                ==> ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [26]
+                assume u = w [25];
+                u = z
+                ==> ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt w v \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f w) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v [26]
                 proof
-                  assume (u:real) = (z:real) [27];
-                  (v:real) = (w:real)
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [28]
+                  assume u = z [27];
+                  v = w
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [28]
                   proof
-                    assume (v:real) = (w:real) [29];
+                    assume v = w [29];
                   qed
                     by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),25,27,29;
-                  ~((v:real) = (w:real))
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [30]
+                  ~(v = w)
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [30]
                   proof
-                    assume ~((v:real) = (w:real)) [31];
-                    (v:real) = (z:real)
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [32]
+                    assume ~(v = w) [31];
+                    v = z
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [32]
                     proof
-                      assume (v:real) = (z:real) [33];
-                      ~((w:real) = (w:real))
-                      ==> ~(P:real->bool) (w:real) \/
-                          ~(P:real->bool) (w:real) \/
-                          ~(P:real->bool) (w:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (w:real))
-                           ((f:real->real) (w:real)) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (w:real))
-                           ((f:real->real) (w:real)) [34]
+                      assume v = z [33];
+                      ~(w = w)
+                      ==> ~P w \/
+                          ~P w \/
+                          ~P w \/
+                          ~real_lt w w \/
+                          ~real_lt w w \/
+                          ~real_lt (f w) (f w) \/
+                          ~real_lt (f w) (f w) [34]
                       proof
-                        assume ~((w:real) = (w:real)) [35];
+                        assume ~(w = w) [35];
                       qed
                         by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),35;
-                      ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (z:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) [36]
+                      ~P z \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f z) (f w) \/
+                      ~real_lt (f w) (f z) [36]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),25,27,31,33,34;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,27,31,33,36;
-                    ~((v:real) = (z:real))
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [37]
+                    ~(v = z)
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [37]
                     proof
-                      assume ~((v:real) = (z:real)) [38];
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool) (v:real) (w:real) \/
-                      (real_lt:real->real->bool) (w:real) (v:real) [39]
+                      assume ~(v = z) [38];
+                      ~P v \/
+                      ~P w \/
+                      ~P w \/
+                      ~real_lt w v \/
+                      ~real_lt w w \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f w) \/
+                      real_lt v w \/
+                      real_lt w v [39]
                         by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),31,31;
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [40]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),25,27,31,38,39;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,27,31,38,40;
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [41]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),25,27,31,32,37;
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),25,27,31,38,39;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,27,31,41;
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (w:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) [42]
-                    by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),25,27,28,30;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),25,27,31,32,37;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,27,42;
-                ~((u:real) = (z:real))
-                ==> ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [43]
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),25,27,28,30;
+                ~(u = z)
+                ==> ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt w v \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f w) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v [40]
                 proof
-                  assume ~((u:real) = (z:real)) [44];
-                  (v:real) = (w:real)
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [45]
+                  assume ~(u = z) [41];
+                  v = w
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [42]
                   proof
-                    assume (v:real) = (w:real) [46];
+                    assume v = w [43];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),25,44,46;
-                  ~((v:real) = (w:real))
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [47]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),25,41,43;
+                  ~(v = w)
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [44]
                   proof
-                    assume ~((v:real) = (w:real)) [48];
-                    (v:real) = (z:real)
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [49]
+                    assume ~(v = w) [45];
+                    v = z
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [46]
                     proof
-                      assume (v:real) = (z:real) [50];
-                      ~((z:real) = (w:real))
-                      ==> ~((w:real) = (z:real))
-                      ==> ~(P:real->bool) (z:real) \/
-                          ~(P:real->bool) (w:real) \/
-                          ~(P:real->bool) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (z:real))
-                           ((f:real->real) (w:real)) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (w:real))
-                           ((f:real->real) (z:real)) [51]
+                      assume v = z [47];
+                      ~(z = w)
+                      ==> ~(w = z)
+                      ==> ~P z \/
+                          ~P w \/
+                          ~P z \/
+                          ~real_lt w z \/
+                          ~real_lt w z \/
+                          ~real_lt (f z) (f w) \/
+                          ~real_lt (f w) (f z) [48]
                       proof
-                        assume ~((z:real) = (w:real)) [52];
-                        assume ~((w:real) = (z:real)) [53];
+                        assume ~(z = w) [49];
+                        assume ~(w = z) [50];
                       qed
-                        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),53,52;
-                      ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (z:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) [54]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),25,44,48,50,51;
+                        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),50,49;
+                      ~P z \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f z) (f w) \/
+                      ~real_lt (f w) (f z) [51]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),25,41,45,47,48;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,44,48,50,54;
-                    ~((v:real) = (z:real))
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [55]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,41,45,47,51;
+                    ~(v = z)
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [52]
                     proof
-                      assume ~((v:real) = (z:real)) [56];
-                      ~((v:real) = (z:real))
-                      ==> ~((v:real) = (w:real))
-                      ==> ~((w:real) = (z:real))
-                      ==> ~(P:real->bool) (v:real) \/
-                          ~(P:real->bool) (w:real) \/
-                          ~(P:real->bool) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (v:real))
-                           ((f:real->real) (w:real)) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (w:real))
-                           ((f:real->real) (z:real)) \/
-                          (real_lt:real->real->bool) (v:real) (z:real) \/
-                          (real_lt:real->real->bool) (z:real) (v:real) [57]
+                      assume ~(v = z) [53];
+                      ~(v = z)
+                      ==> ~(v = w)
+                      ==> ~(w = z)
+                      ==> ~P v \/
+                          ~P w \/
+                          ~P z \/
+                          ~real_lt w v \/
+                          ~real_lt w z \/
+                          ~real_lt (f v) (f w) \/
+                          ~real_lt (f w) (f z) \/
+                          real_lt v z \/
+                          real_lt z v [54]
                       proof
-                        assume ~((v:real) = (z:real)) [58];
-                        assume ~((v:real) = (w:real)) [59];
-                        assume ~((w:real) = (z:real)) [60];
+                        assume ~(v = z) [55];
+                        assume ~(v = w) [56];
+                        assume ~(w = z) [57];
                       qed
-                        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),60,59,58;
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [61]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),25,44,48,56,57;
+                        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),57,56,55;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,44,48,56,61;
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [62]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),25,44,48,49,55;
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),25,41,45,53,54;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,44,48,62;
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (w:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) [63]
-                    by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),25,44,45,47;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),25,41,45,46,52;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,44,63;
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (w:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) [64]
-                  by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),25,26,43;
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),25,41,42,44;
               qed
-                by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),25,64;
-              !(u:real).
-                  ~((u:real) = (w:real))
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [65]
+                by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),25,26,40;
+              !u.
+                  ~(u = w)
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [58]
               proof
                 let u be real;
-                assume ~((u:real) = (w:real)) [66];
-                (u:real) = (z:real)
-                ==> ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [67]
+                assume ~(u = w) [59];
+                u = z
+                ==> ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt w v \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f w) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v [60]
                 proof
-                  assume (u:real) = (z:real) [68];
-                  (v:real) = (w:real)
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [69]
+                  assume u = z [61];
+                  v = w
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [62]
                   proof
-                    assume (v:real) = (w:real) [70];
+                    assume v = w [63];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),66,68,70;
-                  ~((v:real) = (w:real))
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [71]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),59,61,63;
+                  ~(v = w)
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [64]
                   proof
-                    assume ~((v:real) = (w:real)) [72];
-                    (v:real) = (z:real)
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [73]
+                    assume ~(v = w) [65];
+                    v = z
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [66]
                     proof
-                      assume (v:real) = (z:real) [74];
-                      ~((z:real) = (w:real))
-                      ==> ~((z:real) = (w:real))
-                      ==> ~(P:real->bool) (z:real) \/
-                          ~(P:real->bool) (w:real) \/
-                          ~(P:real->bool) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (z:real))
-                           ((f:real->real) (w:real)) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (w:real))
-                           ((f:real->real) (z:real)) [75]
+                      assume v = z [67];
+                      ~(z = w)
+                      ==> ~(z = w)
+                      ==> ~P z \/
+                          ~P w \/
+                          ~P z \/
+                          ~real_lt w z \/
+                          ~real_lt w z \/
+                          ~real_lt (f z) (f w) \/
+                          ~real_lt (f w) (f z) [68]
                       proof
-                        assume ~((z:real) = (w:real)) [76];
-                        assume ~((z:real) = (w:real)) [77];
+                        assume ~(z = w) [69];
+                        assume ~(z = w) [70];
                       qed
-                        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),77,77;
-                      ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (z:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) [78]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),66,68,72,74,75;
+                        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),70,70;
+                      ~P z \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f z) (f w) \/
+                      ~real_lt (f w) (f z) [71]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),59,61,65,67,68;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,68,72,74,78;
-                    ~((v:real) = (z:real))
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [79]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),59,61,65,67,71;
+                    ~(v = z)
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [72]
                     proof
-                      assume ~((v:real) = (z:real)) [80];
-                      ~((v:real) = (z:real))
-                      ==> ~((v:real) = (w:real))
-                      ==> ~((z:real) = (w:real))
-                      ==> ~(P:real->bool) (v:real) \/
-                          ~(P:real->bool) (w:real) \/
-                          ~(P:real->bool) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (v:real))
-                           ((f:real->real) (w:real)) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (w:real))
-                           ((f:real->real) (z:real)) \/
-                          (real_lt:real->real->bool) (v:real) (z:real) \/
-                          (real_lt:real->real->bool) (z:real) (v:real) [81]
+                      assume ~(v = z) [73];
+                      ~(v = z)
+                      ==> ~(v = w)
+                      ==> ~(z = w)
+                      ==> ~P v \/
+                          ~P w \/
+                          ~P z \/
+                          ~real_lt w v \/
+                          ~real_lt w z \/
+                          ~real_lt (f v) (f w) \/
+                          ~real_lt (f w) (f z) \/
+                          real_lt v z \/
+                          real_lt z v [74]
                       proof
-                        assume ~((v:real) = (z:real)) [82];
-                        assume ~((v:real) = (w:real)) [83];
-                        assume ~((z:real) = (w:real)) [84];
+                        assume ~(v = z) [75];
+                        assume ~(v = w) [76];
+                        assume ~(z = w) [77];
                       qed
-                        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),84,83,82;
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [85]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),66,68,72,80,81;
+                        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),77,76,75;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,68,72,80,85;
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [86]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),66,68,72,73,79;
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),59,61,65,73,74;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,68,72,86;
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (w:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) [87]
-                    by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),66,68,69,71;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),59,61,65,66,72;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,68,87;
-                ~((u:real) = (z:real))
-                ==> ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [88]
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),59,61,62,64;
+                ~(u = z)
+                ==> ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt w v \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f w) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v [78]
                 proof
-                  assume ~((u:real) = (z:real)) [89];
-                  (v:real) = (w:real)
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [90]
+                  assume ~(u = z) [79];
+                  v = w
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [80]
                   proof
-                    assume (v:real) = (w:real) [91];
+                    assume v = w [81];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),66,89,91;
-                  ~((v:real) = (w:real))
-                  ==> ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [92]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),59,79,81;
+                  ~(v = w)
+                  ==> ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w v \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f w) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v [82]
                   proof
-                    assume ~((v:real) = (w:real)) [93];
-                    (v:real) = (z:real)
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [94]
+                    assume ~(v = w) [83];
+                    v = z
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [84]
                     proof
-                      assume (v:real) = (z:real) [95];
-                      ~((z:real) = (w:real))
-                      ==> ~(P:real->bool) (z:real) \/
-                          ~(P:real->bool) (w:real) \/
-                          ~(P:real->bool) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (z:real))
-                           ((f:real->real) (w:real)) \/
-                          ~(real_lt:real->real->bool)
-                           ((f:real->real) (w:real))
-                           ((f:real->real) (z:real)) [96]
+                      assume v = z [85];
+                      ~(z = w)
+                      ==> ~P z \/
+                          ~P w \/
+                          ~P z \/
+                          ~real_lt w z \/
+                          ~real_lt w z \/
+                          ~real_lt (f z) (f w) \/
+                          ~real_lt (f w) (f z) [86]
                       proof
-                        assume ~((z:real) = (w:real)) [97];
+                        assume ~(z = w) [87];
                       qed
-                        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),66,89,97;
-                      ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (z:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) [98]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),66,89,93,95,96;
+                        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),59,79,87;
+                      ~P z \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f z) (f w) \/
+                      ~real_lt (f w) (f z) [88]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),59,79,83,85,86;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,89,93,95,98;
-                    ~((v:real) = (z:real))
-                    ==> ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) [99]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),59,79,83,85,88;
+                    ~(v = z)
+                    ==> ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt w v \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f w) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v [89]
                     proof
-                      assume ~((v:real) = (z:real)) [100];
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (w:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) [101]
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),66,89,93,100;
+                      assume ~(v = z) [90];
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,89,93,100,101;
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (w:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) [102]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),66,89,93,94,99;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),59,79,83,90;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,89,93,102;
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (w:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) [103]
-                    by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),66,89,90,92;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),59,79,83,84,89;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,89,103;
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (w:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (w:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) [104]
-                  by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),66,67,88;
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),59,79,80,82;
               qed
-                by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),66,104;
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (w:real) (v:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (w:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (v:real) (z:real) \/
-              (real_lt:real->real->bool) (z:real) (v:real) [105]
-                by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),24,65;
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (w:real) (v:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (w:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (v:real) (z:real) \/
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) [106] by TRY REAL_ARITH_TAC;
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (w:real) (v:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (w:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (z:real) (v:real) \/
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) [107] by TRY REAL_ARITH_TAC;
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (w:real) (v:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (w:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) [108] by TRY REAL_ARITH_TAC;
-              (~(P:real->bool) (v:real) \/
-               ~(P:real->bool) (w:real) \/
-               ~(P:real->bool) (z:real) \/
-               ~(real_lt:real->real->bool) (w:real) (v:real) \/
-               ~(real_lt:real->real->bool) (w:real) (z:real) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                ((f:real->real) (w:real)) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) \/
-               (real_lt:real->real->bool) (v:real) (z:real) \/
-               (real_lt:real->real->bool) (z:real) (v:real)) /\
-              (~(P:real->bool) (v:real) \/
-               ~(P:real->bool) (w:real) \/
-               ~(P:real->bool) (z:real) \/
-               ~(real_lt:real->real->bool) (w:real) (v:real) \/
-               ~(real_lt:real->real->bool) (w:real) (z:real) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                ((f:real->real) (w:real)) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) \/
-               (real_lt:real->real->bool) (v:real) (z:real) \/
-               (real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (z:real))) /\
-              (~(P:real->bool) (v:real) \/
-               ~(P:real->bool) (w:real) \/
-               ~(P:real->bool) (z:real) \/
-               ~(real_lt:real->real->bool) (w:real) (v:real) \/
-               ~(real_lt:real->real->bool) (w:real) (z:real) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                ((f:real->real) (w:real)) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) \/
-               (real_lt:real->real->bool) (z:real) (v:real) \/
-               (real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (z:real))) /\
-              (~(P:real->bool) (v:real) \/
-               ~(P:real->bool) (w:real) \/
-               ~(P:real->bool) (z:real) \/
-               ~(real_lt:real->real->bool) (w:real) (v:real) \/
-               ~(real_lt:real->real->bool) (w:real) (z:real) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                ((f:real->real) (w:real)) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) \/
-               (real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (z:real))) [109]
-                by MIZ3_HOL_BRANCHES [] 4 (REPEAT CONJ_TAC),105,106,107,108;
-              (~(P:real->bool) (w:real) \/
-               ~(P:real->bool) (v:real) \/
-               ~(real_lt:real->real->bool) (w:real) (v:real) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                ((f:real->real) (w:real)) \/
-               ~(P:real->bool) (w:real) \/
-               ~(P:real->bool) (z:real) \/
-               ~(real_lt:real->real->bool) (w:real) (z:real) \/
-               ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real))) \/
-              (real_lt:real->real->bool) (v:real) (z:real) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (z:real) (v:real) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) [110]
-                by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CNF_CONV),109;
-              (P:real->bool) (w:real) /\
-              (P:real->bool) (v:real) /\
-              (real_lt:real->real->bool) (w:real) (v:real) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (w:real)) /\
-              (P:real->bool) (w:real) /\
-              (P:real->bool) (z:real) /\
-              (real_lt:real->real->bool) (w:real) (z:real) /\
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real))
-              ==> (real_lt:real->real->bool) (v:real) (z:real) /\
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) /\
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (z:real)) [111]
-                by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NNFC_CONV),110;
-              (real_lt:real->real->bool) (v:real) (z:real) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (z:real) (v:real) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) [112]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) ((o) MP_TAC (end_itlist CONJ)) rev)),21,7,23,22,21,20,19,18,111;
-              (P:real->bool) (w:real) /\
-              (P:real->bool) (v:real) /\
-              (P:real->bool) (z:real) /\
-              (real_lt:real->real->bool) (w:real) (v:real) /\
-              (real_lt:real->real->bool) (v:real) (z:real) /\
-              ((real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (v:real)) /\
-               (real_lt:real->real->bool) ((f:real->real) (z:real))
-               ((f:real->real) (v:real)) \/
-               (real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (w:real)) /\
-               (real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (z:real))) \/
-              (P:real->bool) (w:real) /\
-              (P:real->bool) (z:real) /\
-              (P:real->bool) (v:real) /\
-              (real_lt:real->real->bool) (w:real) (z:real) /\
-              (real_lt:real->real->bool) (z:real) (v:real) /\
-              ((real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) /\
-               (real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (z:real)) \/
-               (real_lt:real->real->bool) ((f:real->real) (z:real))
-               ((f:real->real) (w:real)) /\
-               (real_lt:real->real->bool) ((f:real->real) (z:real))
-               ((f:real->real) (v:real))) [113]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_REFL; REAL_ARITH (parse_term "a < b ==> ~(b < a)")]),21,7,23,22,21,20,19,18,112;
+                by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),59,60,78;
+              ~P v \/
+              ~P w \/
+              ~P z \/
+              ~real_lt w v \/
+              ~real_lt w z \/
+              ~real_lt (f v) (f w) \/
+              ~real_lt (f w) (f z) \/
+              real_lt v z \/
+              real_lt z v [91]
+                by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),24,58;
+              ~P v \/
+              ~P w \/
+              ~P z \/
+              ~real_lt w v \/
+              ~real_lt w z \/
+              ~real_lt (f v) (f w) \/
+              ~real_lt (f w) (f z) \/
+              real_lt v z \/
+              real_lt (f v) (f z) [92] from TRY REAL_ARITH_TAC;
+              ~P v \/
+              ~P w \/
+              ~P z \/
+              ~real_lt w v \/
+              ~real_lt w z \/
+              ~real_lt (f v) (f w) \/
+              ~real_lt (f w) (f z) \/
+              real_lt z v \/
+              real_lt (f v) (f z) [93] from TRY REAL_ARITH_TAC;
+              ~P v \/
+              ~P w \/
+              ~P z \/
+              ~real_lt w v \/
+              ~real_lt w z \/
+              ~real_lt (f v) (f w) \/
+              ~real_lt (f w) (f z) \/
+              real_lt (f v) (f z) [94] from TRY REAL_ARITH_TAC;
+              (~P v \/
+               ~P w \/
+               ~P z \/
+               ~real_lt w v \/
+               ~real_lt w z \/
+               ~real_lt (f v) (f w) \/
+               ~real_lt (f w) (f z) \/
+               real_lt v z \/
+               real_lt z v) /\
+              (~P v \/
+               ~P w \/
+               ~P z \/
+               ~real_lt w v \/
+               ~real_lt w z \/
+               ~real_lt (f v) (f w) \/
+               ~real_lt (f w) (f z) \/
+               real_lt v z \/
+               real_lt (f v) (f z)) /\
+              (~P v \/
+               ~P w \/
+               ~P z \/
+               ~real_lt w v \/
+               ~real_lt w z \/
+               ~real_lt (f v) (f w) \/
+               ~real_lt (f w) (f z) \/
+               real_lt z v \/
+               real_lt (f v) (f z)) /\
+              (~P v \/
+               ~P w \/
+               ~P z \/
+               ~real_lt w v \/
+               ~real_lt w z \/
+               ~real_lt (f v) (f w) \/
+               ~real_lt (f w) (f z) \/
+               real_lt (f v) (f z)) [95]
+                by MIZ3_HOL_BRANCHES [] 4 (REPEAT CONJ_TAC),91,92,93,94;
+              (~P w \/
+               ~P v \/
+               ~real_lt w v \/
+               ~real_lt (f v) (f w) \/
+               ~P w \/
+               ~P z \/
+               ~real_lt w z \/
+               ~real_lt (f w) (f z)) \/
+              real_lt v z /\ real_lt (f v) (f z) \/
+              real_lt z v /\ real_lt (f v) (f z) [96]
+                by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CNF_CONV),95;
+              P w /\
+              P v /\
+              real_lt w v /\
+              real_lt (f v) (f w) /\
+              P w /\
+              P z /\
+              real_lt w z /\
+              real_lt (f w) (f z)
+              ==> real_lt v z /\ real_lt (f v) (f z) \/
+                  real_lt z v /\ real_lt (f v) (f z) [97]
+                by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NNFC_CONV),96;
+              real_lt v z /\ real_lt (f v) (f z) \/
+              real_lt z v /\ real_lt (f v) (f z) [98]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) ((o) MP_TAC (end_itlist CONJ)) rev)),21,7,23,22,21,20,19,18,97;
+              P w /\
+              P v /\
+              P z /\
+              real_lt w v /\
+              real_lt v z /\
+              (real_lt (f w) (f v) /\ real_lt (f z) (f v) \/
+               real_lt (f v) (f w) /\ real_lt (f v) (f z)) \/
+              P w /\
+              P z /\
+              P v /\
+              real_lt w z /\
+              real_lt z v /\
+              (real_lt (f w) (f z) /\ real_lt (f v) (f z) \/
+               real_lt (f z) (f w) /\ real_lt (f z) (f v)) [99]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_REFL; REAL_ARITH (parse_term "a < b ==> ~(b < a)")]),21,7,23,22,21,20,19,18,98;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
-  (MESON [] (parse_term "P w v z \\/ P w z v ==> ?x y z. P x y z"))),21,7,23,22,21,20,19,18,113;
+  (MESON [] (parse_term "P w v z \\/ P w z v ==> ?x y z. P x y z"))),21,7,23,22,21,20,19,18,99;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM SUBST_ALL_TAC),8,7,6,5,14,13,12,11,16,17;
-          (real_lt:real->real->bool) (u:real) (w:real)
-          ==> (?(x:real) (y:real) (z:real).
-                   (P:real->bool) (x:real) /\
-                   (P:real->bool) (y:real) /\
-                   (P:real->bool) (z:real) /\
-                   (real_lt:real->real->bool) (x:real) (y:real) /\
-                   (real_lt:real->real->bool) (y:real) (z:real) /\
-                   ((real_lt:real->real->bool)
-                    ((f:real->real) (x:real))
-                    ((f:real->real) (y:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (y:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (x:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (z:real)))) [114]
+          real_lt u w
+          ==> (?x y z.
+                   P x /\
+                   P y /\
+                   P z /\
+                   real_lt x y /\
+                   real_lt y z /\
+                   (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                    real_lt (f y) (f x) /\ real_lt (f y) (f z))) [100]
           proof
-            assume (real_lt:real->real->bool) (u:real) (w:real) [115];
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [116] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [117] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [118] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [119] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [120] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [121] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [122] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [123] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [124] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [125] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [126] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [127] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [128] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [129] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [130] by TRY REAL_ARITH_TAC;
-            (u:real) = (w:real)
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (v:real)) [131]
+            assume real_lt u w [101];
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt v z \/
+            real_lt w v \/
+            real_lt (f w) (f u) [102] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [103] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) [104] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt v z \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [105] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt v z \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) [106] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt w v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [107] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [108] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [109] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [110] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [111] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt w v \/
+            real_lt z v \/
+            real_lt (f w) (f u) [112] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt w v \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [113] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt w v \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [114] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt w v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [115] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt w v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [116] from TRY REAL_ARITH_TAC;
+            u = w
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt u w \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) \/
+                real_lt (f w) (f v) [117]
             proof
-              assume (u:real) = (w:real) [132];
+              assume u = w [118];
             qed
-              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),132;
-            ~((u:real) = (w:real))
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (v:real)) [133]
+              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),118;
+            ~(u = w)
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt u w \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) \/
+                real_lt (f w) (f v) [119]
             proof
-              assume ~((u:real) = (w:real)) [134];
-              (u:real) = (z:real)
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (v:real)) [135]
+              assume ~(u = w) [120];
+              u = z
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt u w \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) \/
+                  real_lt (f w) (f v) [121]
               proof
-                assume (u:real) = (z:real) [136];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (v:real)) [137]
+                assume u = z [122];
+                v = w
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt z w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) \/
+                    real_lt (f w) (f v) [123]
                 proof
-                  assume (v:real) = (w:real) [138];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [139]
+                  assume v = w [124];
+                  v = z
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [125]
                   proof
-                    assume (v:real) = (z:real) [140];
-                    ~((w:real) = (w:real))
-                    ==> ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) [141]
+                    assume v = z [126];
+                    ~(w = w)
+                    ==> ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt (f w) (f w) \/
+                        ~real_lt (f w) (f w) \/
+                        real_lt w w \/
+                        real_lt w w \/
+                        real_lt (f w) (f w) \/
+                        real_lt (f w) (f w) [127]
                     proof
-                      assume ~((w:real) = (w:real)) [142];
+                      assume ~(w = w) [128];
                     qed
-                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),142;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [143]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),134,136,138,140,141;
+                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),128;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,136,138,140,143;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [144]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),120,122,124,126,127;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [129]
                   proof
-                    assume ~((v:real) = (z:real)) [145];
-                    ~((w:real) = (z:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [146]
+                    assume ~(v = z) [130];
+                    ~(w = z)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z w \/
+                        ~real_lt z w \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) [131]
                     proof
-                      assume ~((w:real) = (z:real)) [147];
-                      assume ~((z:real) = (w:real)) [148];
+                      assume ~(w = z) [132];
+                      assume ~(z = w) [133];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),148,147;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [149]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),134,136,138,145,146;
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),133,132;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,136,138,145,149;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) [150]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),134,136,138,139,144;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),120,122,124,130,131;
+                  ~P z \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt z w \/
+                  ~real_lt z w \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f z) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f z) (f w) \/
+                  real_lt (f w) (f z) [134]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),120,122,124,125,129;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,136,138,150;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (v:real)) [151]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),120,122,124,134;
+                ~(v = w)
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt z w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) \/
+                    real_lt (f w) (f v) [135]
                 proof
-                  assume ~((v:real) = (w:real)) [152];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (v:real)) [153]
+                  assume ~(v = w) [136];
+                  v = z
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) \/
+                      real_lt (f w) (f v) [137]
                   proof
-                    assume (v:real) = (z:real) [154];
+                    assume v = z [138];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),134,136,152,154;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (v:real)) [155]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),120,122,136,138;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) \/
+                      real_lt (f w) (f v) [139]
                   proof
-                    assume ~((v:real) = (z:real)) [156];
-                    ~((v:real) = (z:real))
-                    ==> ~((v:real) = (w:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (v:real)) [157]
+                    assume ~(v = z) [140];
+                    ~(v = z)
+                    ==> ~(v = w)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z v \/
+                        ~real_lt z w \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) \/
+                        real_lt (f w) (f v) [141]
                     proof
-                      assume ~((v:real) = (z:real)) [158];
-                      assume ~((v:real) = (w:real)) [159];
-                      assume ~((z:real) = (w:real)) [160];
+                      assume ~(v = z) [142];
+                      assume ~(v = w) [143];
+                      assume ~(z = w) [144];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),160,159,158;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (v:real)) [161]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),134,136,152,156,157;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),144,143,142;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,136,152,156,161;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (v:real)) [162]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),134,136,152,153,155;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),120,122,136,140,141;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,136,152,162;
-                ~(P:real->bool) (z:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (z:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (v:real)) [163]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),134,136,137,151;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),120,122,136,137,139;
+                ~P z \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt z v \/
+                ~real_lt z w \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f z) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f z) (f w) \/
+                real_lt (f w) (f z) \/
+                real_lt (f w) (f v) [145]
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),120,122,123,135;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,136,163;
-              ~((u:real) = (z:real))
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (v:real)) [164]
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),120,122,145;
+              ~(u = z)
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt u w \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) \/
+                  real_lt (f w) (f v) [146]
               proof
-                assume ~((u:real) = (z:real)) [165];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (v:real)) [166]
+                assume ~(u = z) [147];
+                v = w
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt u w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) \/
+                    real_lt (f w) (f v) [148]
                 proof
-                  assume (v:real) = (w:real) [167];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [168]
+                  assume v = w [149];
+                  v = z
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [150]
                   proof
-                    assume (v:real) = (z:real) [169];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [170]
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),134,134;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [171]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),134,165,167,169,170;
+                    assume v = z [151];
+                    ~P u \/
+                    ~P w \/
+                    ~P w \/
+                    ~P w \/
+                    ~real_lt u w \/
+                    ~real_lt u w \/
+                    ~real_lt w w \/
+                    ~real_lt (f w) (f u) \/
+                    ~real_lt (f w) (f w) \/
+                    real_lt w w \/
+                    real_lt w w \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [152]
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),120,120;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,165,167,169,171;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [172]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),120,147,149,151,152;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [153]
                   proof
-                    assume ~((v:real) = (z:real)) [173];
-                    ~((w:real) = (z:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) [174]
+                    assume ~(v = z) [154];
+                    ~(w = z)
+                    ==> ~P u \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u w \/
+                        ~real_lt u w \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) [155]
                     proof
-                      assume ~((w:real) = (z:real)) [175];
+                      assume ~(w = z) [156];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),134,165,175;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [176]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),134,165,167,173,174;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),120,147,156;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,165,167,173,176;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [177]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),134,165,167,168,172;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),120,147,149,154,155;
+                  ~P u \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u w \/
+                  ~real_lt u w \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) [157]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),120,147,149,150,153;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,165,167,177;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (v:real)) [178]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),120,147,149,157;
+                ~(v = w)
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt u w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) \/
+                    real_lt (f w) (f v) [158]
                 proof
-                  assume ~((v:real) = (w:real)) [179];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (v:real)) [180]
+                  assume ~(v = w) [159];
+                  v = z
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) \/
+                      real_lt (f w) (f v) [160]
                   proof
-                    assume (v:real) = (z:real) [181];
-                    ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (z:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [182]
+                    assume v = z [161];
+                    ~(z = w)
+                    ==> ~P u \/
+                        ~P z \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u z \/
+                        ~real_lt u w \/
+                        ~real_lt w z \/
+                        ~real_lt (f z) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) \/
+                        real_lt (f w) (f z) [162]
                     proof
-                      assume ~((z:real) = (w:real)) [183];
+                      assume ~(z = w) [163];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),134,165,183;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (z:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [184]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),134,165,179,181,182;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),120,147,163;
+                    ~P u \/
+                    ~P z \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u z \/
+                    ~real_lt u w \/
+                    ~real_lt w z \/
+                    ~real_lt (f z) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) \/
+                    real_lt (f w) (f z) [164]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),120,147,159,161,162;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,165,179,181,184;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (v:real)) [185]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),120,147,159,161,164;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) \/
+                      real_lt (f w) (f v) [165]
                   proof
-                    assume ~((v:real) = (z:real)) [186];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (v:real)) [187]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),134,165,179,186;
+                    assume ~(v = z) [166];
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,165,179,186,187;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (v:real)) [188]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),134,165,179,180,185;
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),120,147,159,166;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,165,179,188;
-                ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (v:real)) [189]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),134,165,166,178;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),120,147,159,160,165;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,165,189;
-              ~(P:real->bool) (u:real) \/
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (u:real) (v:real) \/
-              ~(real_lt:real->real->bool) (u:real) (w:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (u:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (v:real) (z:real) \/
-              (real_lt:real->real->bool) (z:real) (v:real) \/
-              (real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (v:real)) [190]
-                by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),134,135,164;
+                by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),120,147,148,158;
             qed
-              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),134,190;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [191]
-              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),131,133;
-            (u:real) = (w:real)
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) [192]
+              by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),120,121,146;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [167]
+              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),117,119;
+            u = w
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt u w \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) [168]
             proof
-              assume (u:real) = (w:real) [193];
+              assume u = w [169];
             qed
-              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),193;
-            ~((u:real) = (w:real))
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) [194]
+              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),169;
+            ~(u = w)
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt u w \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) [170]
             proof
-              assume ~((u:real) = (w:real)) [195];
-              (u:real) = (z:real)
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [196]
+              assume ~(u = w) [171];
+              u = z
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt u w \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) [172]
               proof
-                assume (u:real) = (z:real) [197];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [198]
+                assume u = z [173];
+                v = w
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt z w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) [174]
                 proof
-                  assume (v:real) = (w:real) [199];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [200]
+                  assume v = w [175];
+                  v = z
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [176]
                   proof
-                    assume (v:real) = (z:real) [201];
-                    ~((w:real) = (w:real))
-                    ==> ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) [202]
+                    assume v = z [177];
+                    ~(w = w)
+                    ==> ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt (f w) (f w) \/
+                        ~real_lt (f w) (f w) \/
+                        real_lt w w \/
+                        real_lt w w \/
+                        real_lt (f w) (f w) \/
+                        real_lt (f w) (f w) [178]
                     proof
-                      assume ~((w:real) = (w:real)) [203];
+                      assume ~(w = w) [179];
                     qed
-                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),203;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [204]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),195,197,199,201,202;
+                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),179;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,197,199,201,204;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [205]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),171,173,175,177,178;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [180]
                   proof
-                    assume ~((v:real) = (z:real)) [206];
-                    ~((w:real) = (z:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [207]
+                    assume ~(v = z) [181];
+                    ~(w = z)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z w \/
+                        ~real_lt z w \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) [182]
                     proof
-                      assume ~((w:real) = (z:real)) [208];
-                      assume ~((z:real) = (w:real)) [209];
+                      assume ~(w = z) [183];
+                      assume ~(z = w) [184];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),209,208;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [210]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),195,197,199,206,207;
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),184,183;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,197,199,206,210;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) [211]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),195,197,199,200,205;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),171,173,175,181,182;
+                  ~P z \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt z w \/
+                  ~real_lt z w \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f z) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f z) (f w) \/
+                  real_lt (f w) (f z) [185]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),171,173,175,176,180;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,197,199,211;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [212]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),171,173,175,185;
+                ~(v = w)
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt z w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) [186]
                 proof
-                  assume ~((v:real) = (w:real)) [213];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [214]
+                  assume ~(v = w) [187];
+                  v = z
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [188]
                   proof
-                    assume (v:real) = (z:real) [215];
+                    assume v = z [189];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),195,197,213,215;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [216]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),171,173,187,189;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [190]
                   proof
-                    assume ~((v:real) = (z:real)) [217];
-                    ~((v:real) = (z:real))
-                    ==> ~((v:real) = (w:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [218]
+                    assume ~(v = z) [191];
+                    ~(v = z)
+                    ==> ~(v = w)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z v \/
+                        ~real_lt z w \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) [192]
                     proof
-                      assume ~((v:real) = (z:real)) [219];
-                      assume ~((v:real) = (w:real)) [220];
-                      assume ~((z:real) = (w:real)) [221];
+                      assume ~(v = z) [193];
+                      assume ~(v = w) [194];
+                      assume ~(z = w) [195];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),221,220,219;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [222]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),195,197,213,217,218;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),195,194,193;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,197,213,217,222;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) [223]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),195,197,213,214,216;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),171,173,187,191,192;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,197,213,223;
-                ~(P:real->bool) (z:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (z:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) [224]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),195,197,198,212;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),171,173,187,188,190;
+                ~P z \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt z v \/
+                ~real_lt z w \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f z) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f z) (f w) \/
+                real_lt (f w) (f z) [196]
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),171,173,174,186;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,197,224;
-              ~((u:real) = (z:real))
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [225]
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),171,173,196;
+              ~(u = z)
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt u w \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) [197]
               proof
-                assume ~((u:real) = (z:real)) [226];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [227]
+                assume ~(u = z) [198];
+                v = w
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt u w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [199]
                 proof
-                  assume (v:real) = (w:real) [228];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [229]
+                  assume v = w [200];
+                  v = z
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [201]
                   proof
-                    assume (v:real) = (z:real) [230];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [231]
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),195,195;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [232]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),195,226,228,230,231;
+                    assume v = z [202];
+                    ~P u \/
+                    ~P w \/
+                    ~P w \/
+                    ~P w \/
+                    ~real_lt u w \/
+                    ~real_lt u w \/
+                    ~real_lt w w \/
+                    ~real_lt (f w) (f u) \/
+                    ~real_lt (f w) (f w) \/
+                    real_lt w w \/
+                    real_lt w w \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [203]
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),171,171;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,226,228,230,232;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [233]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),171,198,200,202,203;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [204]
                   proof
-                    assume ~((v:real) = (z:real)) [234];
-                    ~((w:real) = (z:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) [235]
+                    assume ~(v = z) [205];
+                    ~(w = z)
+                    ==> ~P u \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u w \/
+                        ~real_lt u w \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) [206]
                     proof
-                      assume ~((w:real) = (z:real)) [236];
+                      assume ~(w = z) [207];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),195,226,236;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [237]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),195,226,228,234,235;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),171,198,207;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,226,228,234,237;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [238]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),195,226,228,229,233;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),171,198,200,205,206;
+                  ~P u \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u w \/
+                  ~real_lt u w \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) [208]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),171,198,200,201,204;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,226,228,238;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [239]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),171,198,200,208;
+                ~(v = w)
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt u w \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [209]
                 proof
-                  assume ~((v:real) = (w:real)) [240];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [241]
+                  assume ~(v = w) [210];
+                  v = z
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [211]
                   proof
-                    assume (v:real) = (z:real) [242];
-                    ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (z:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) [243]
+                    assume v = z [212];
+                    ~(z = w)
+                    ==> ~P u \/
+                        ~P z \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u z \/
+                        ~real_lt u w \/
+                        ~real_lt w z \/
+                        ~real_lt (f z) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) [213]
                     proof
-                      assume ~((z:real) = (w:real)) [244];
+                      assume ~(z = w) [214];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),195,226,244;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (z:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [245]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),195,226,240,242,243;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),171,198,214;
+                    ~P u \/
+                    ~P z \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u z \/
+                    ~real_lt u w \/
+                    ~real_lt w z \/
+                    ~real_lt (f z) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [215]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),171,198,210,212,213;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,226,240,242,245;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [246]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),171,198,210,212,215;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt u w \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [216]
                   proof
-                    assume ~((v:real) = (z:real)) [247];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [248]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),195,226,240,247;
+                    assume ~(v = z) [217];
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,226,240,247,248;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [249]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),195,226,240,241,246;
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),171,198,210,217;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,226,240,249;
-                ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) [250]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),195,226,227,239;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),171,198,210,211,216;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,226,250;
-              ~(P:real->bool) (u:real) \/
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (u:real) (v:real) \/
-              ~(real_lt:real->real->bool) (u:real) (w:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (u:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (v:real) (z:real) \/
-              (real_lt:real->real->bool) (z:real) (v:real) \/
-              (real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) [251]
-                by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),195,196,225;
+                by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),171,198,199,209;
             qed
-              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),195,251;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [252]
-              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),192,194;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [253] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [254] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [255] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [256] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [257] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [258] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [259] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [260] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [261] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [262] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [263] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [264] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [265] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [266] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [267] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [268] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [269] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [270] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [271] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [272] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [273] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [274] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [275] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [276] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [277] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [278] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [279] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [280] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [281] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [282] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [283] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [284] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [285] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [286] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [287] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [288] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [289] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [290] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [291] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [292] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [293] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [294] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (u:real) (w:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [295] by TRY REAL_ARITH_TAC;
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) [296]
-              by MIZ3_HOL_BRANCHES [] 60 (REPEAT CONJ_TAC),116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,191,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295;
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             ~(real_lt:real->real->bool) (u:real) (w:real)) \/
-            ((real_lt:real->real->bool) (w:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (w:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (v:real))) \/
-             (real_lt:real->real->bool) (u:real) (z:real) /\
-             (real_lt:real->real->bool) (z:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (z:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (u:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (v:real)))) \/
-            (real_lt:real->real->bool) (v:real) (z:real) /\
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [297]
-              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CNF_CONV),296;
-            (P:real->bool) (u:real) /\
-            (P:real->bool) (v:real) /\
-            (real_lt:real->real->bool) (u:real) (v:real) /\
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (u:real)) /\
-            (P:real->bool) (w:real) /\
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (w:real) (z:real) /\
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (z:real)) /\
-            (real_lt:real->real->bool) (u:real) (w:real)
-            ==> ((real_lt:real->real->bool) (w:real) (v:real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (v:real))) \/
-                 (real_lt:real->real->bool) (u:real) (z:real) /\
-                 (real_lt:real->real->bool) (z:real) (v:real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (z:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (u:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (v:real)))) \/
-                (real_lt:real->real->bool) (v:real) (z:real) /\
-                (real_lt:real->real->bool) ((f:real->real) (v:real))
-                ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) [298]
-              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NNFC_CONV),297;
-            ((real_lt:real->real->bool) (w:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (w:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (v:real))) \/
-             (real_lt:real->real->bool) (u:real) (z:real) /\
-             (real_lt:real->real->bool) (z:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (z:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (u:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (v:real)))) \/
-            (real_lt:real->real->bool) (v:real) (z:real) /\
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [299]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) ((o) MP_TAC (end_itlist CONJ)) rev)),8,7,6,5,14,13,12,11,115,298;
-            ((P:real->bool) (v:real) /\
-             (real_lt:real->real->bool) (v:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (v:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (v:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (v:real))) \/
-             (P:real->bool) (v:real) /\
-             (real_lt:real->real->bool) (w:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (w:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (v:real))) \/
-             (P:real->bool) (v:real) /\
-             (real_lt:real->real->bool) (u:real) (z:real) /\
-             (real_lt:real->real->bool) (z:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (z:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (u:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (v:real)))) \/
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (v:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (v:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real))) \/
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (w:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real))) \/
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (u:real) (z:real) /\
-            (real_lt:real->real->bool) (z:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (z:real))) [300]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_REFL; REAL_ARITH (parse_term "a < b ==> ~(b < a)")]),8,7,6,5,14,13,12,11,115,299;
-            ?(z':real).
-                (P:real->bool) (z':real) /\
-                (real_lt:real->real->bool) (v:real) (z':real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                 ((f:real->real) (v:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z':real))
-                 ((f:real->real) (v:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z':real))) \/
-                (P:real->bool) (z':real) /\
-                (real_lt:real->real->bool) (w:real) (z':real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                 ((f:real->real) (w:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z':real))
-                 ((f:real->real) (w:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (u:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z':real))) \/
-                (P:real->bool) (z':real) /\
-                (real_lt:real->real->bool) (u:real) (z:real) /\
-                (real_lt:real->real->bool) (z:real) (z':real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                 ((f:real->real) (z:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z':real))
-                 ((f:real->real) (z:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (z:real))
-                 ((f:real->real) (u:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z:real))
-                 ((f:real->real) (z':real))) [301]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (MESON [] (parse_term "P(v:real) \\/ P z ==> ?x. P x"))),8,7,6,5,14,13,12,11,115,300;
-            (?(z':real).
-                 (P:real->bool) (u:real) /\
-                 (P:real->bool) (v:real) /\
-                 (P:real->bool) (z':real) /\
-                 (real_lt:real->real->bool) (u:real) (v:real) /\
-                 (real_lt:real->real->bool) (v:real) (z':real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (v:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z':real))
-                  ((f:real->real) (v:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (u:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (z':real)))) \/
-            (?(z':real).
-                 (P:real->bool) (u:real) /\
-                 (P:real->bool) (w:real) /\
-                 (P:real->bool) (z':real) /\
-                 (real_lt:real->real->bool) (u:real) (w:real) /\
-                 (real_lt:real->real->bool) (w:real) (z':real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z':real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z':real)))) \/
-            (?(z':real).
-                 (P:real->bool) (u:real) /\
-                 (P:real->bool) (z:real) /\
-                 (P:real->bool) (z':real) /\
-                 (real_lt:real->real->bool) (u:real) (z:real) /\
-                 (real_lt:real->real->bool) (z:real) (z':real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (z:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z':real))
-                  ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (u:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (z':real)))) [302]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [OR_EXISTS_THM; REAL_LT_REFL]),8,7,6,5,14,13,12,11,115,301;
+              by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),171,172,197;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) [218]
+              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),168,170;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [219] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) [220] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [221] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [222] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [223] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [224] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [225] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [226] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [227] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [228] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [229] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [230] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [231] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [232] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [233] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [234] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [235] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [236] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt z v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [237] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [238] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [239] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [240] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [241] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [242] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [243] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [244] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [245] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [246] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [247] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [248] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [249] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [250] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [251] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [252] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [253] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [254] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [255] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [256] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [257] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [258] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f v) [259] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [260] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt u w \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [261] from TRY REAL_ARITH_TAC;
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt v z \/
+             real_lt w v \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt v z \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt v z \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt w v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt w v \/
+             real_lt z v \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt w v \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt w v \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt w v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt w v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt z v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt u w \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) [262]
+              by MIZ3_HOL_BRANCHES [] 60 (REPEAT CONJ_TAC),102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,167,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261;
+            (~P u \/
+             ~P v \/
+             ~real_lt u v \/
+             ~real_lt (f v) (f u) \/
+             ~P w \/
+             ~P z \/
+             ~real_lt w z \/
+             ~real_lt (f w) (f z) \/
+             ~real_lt u w) \/
+            (real_lt w v /\
+             (real_lt (f u) (f w) /\ real_lt (f v) (f w) \/
+              real_lt (f w) (f u) /\ real_lt (f w) (f v)) \/
+             real_lt u z /\
+             real_lt z v /\
+             (real_lt (f u) (f z) /\ real_lt (f v) (f z) \/
+              real_lt (f z) (f u) /\ real_lt (f z) (f v))) \/
+            real_lt v z /\ real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [263]
+              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CNF_CONV),262;
+            P u /\
+            P v /\
+            real_lt u v /\
+            real_lt (f v) (f u) /\
+            P w /\
+            P z /\
+            real_lt w z /\
+            real_lt (f w) (f z) /\
+            real_lt u w
+            ==> (real_lt w v /\
+                 (real_lt (f u) (f w) /\ real_lt (f v) (f w) \/
+                  real_lt (f w) (f u) /\ real_lt (f w) (f v)) \/
+                 real_lt u z /\
+                 real_lt z v /\
+                 (real_lt (f u) (f z) /\ real_lt (f v) (f z) \/
+                  real_lt (f z) (f u) /\ real_lt (f z) (f v))) \/
+                real_lt v z /\ real_lt (f v) (f z) \/
+                real_lt (f w) (f u) [264]
+              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NNFC_CONV),263;
+            (real_lt w v /\
+             (real_lt (f u) (f w) /\ real_lt (f v) (f w) \/
+              real_lt (f w) (f u) /\ real_lt (f w) (f v)) \/
+             real_lt u z /\
+             real_lt z v /\
+             (real_lt (f u) (f z) /\ real_lt (f v) (f z) \/
+              real_lt (f z) (f u) /\ real_lt (f z) (f v))) \/
+            real_lt v z /\ real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [265]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) ((o) MP_TAC (end_itlist CONJ)) rev)),8,7,6,5,14,13,12,11,101,264;
+            (P v /\
+             real_lt v v /\
+             (real_lt (f u) (f v) /\ real_lt (f v) (f v) \/
+              real_lt (f v) (f v)) \/
+             P v /\
+             real_lt w v /\
+             (real_lt (f u) (f w) /\ real_lt (f v) (f w) \/
+              real_lt (f w) (f u) /\ real_lt (f w) (f v)) \/
+             P v /\
+             real_lt u z /\
+             real_lt z v /\
+             (real_lt (f u) (f z) /\ real_lt (f v) (f z) \/
+              real_lt (f z) (f u) /\ real_lt (f z) (f v))) \/
+            P z /\
+            real_lt v z /\
+            (real_lt (f u) (f v) /\ real_lt (f z) (f v) \/
+             real_lt (f v) (f z)) \/
+            P z /\
+            real_lt w z /\
+            (real_lt (f u) (f w) /\ real_lt (f z) (f w) \/
+             real_lt (f w) (f u) /\ real_lt (f w) (f z)) \/
+            P z /\
+            real_lt u z /\
+            real_lt z z /\
+            (real_lt (f u) (f z) /\ real_lt (f z) (f z) \/
+             real_lt (f z) (f u) /\ real_lt (f z) (f z)) [266]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_REFL; REAL_ARITH (parse_term "a < b ==> ~(b < a)")]),8,7,6,5,14,13,12,11,101,265;
+            ?z'.
+                P z' /\
+                real_lt v z' /\
+                (real_lt (f u) (f v) /\ real_lt (f z') (f v) \/
+                 real_lt (f v) (f z')) \/
+                P z' /\
+                real_lt w z' /\
+                (real_lt (f u) (f w) /\ real_lt (f z') (f w) \/
+                 real_lt (f w) (f u) /\ real_lt (f w) (f z')) \/
+                P z' /\
+                real_lt u z /\
+                real_lt z z' /\
+                (real_lt (f u) (f z) /\ real_lt (f z') (f z) \/
+                 real_lt (f z) (f u) /\ real_lt (f z) (f z')) [267]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (MESON [] (parse_term "P(v:real) \\/ P z ==> ?x. P x"))),8,7,6,5,14,13,12,11,101,266;
+            (?z.
+                 P u /\
+                 P v /\
+                 P z /\
+                 real_lt u v /\
+                 real_lt v z /\
+                 (real_lt (f u) (f v) /\ real_lt (f z) (f v) \/
+                  real_lt (f v) (f u) /\ real_lt (f v) (f z))) \/
+            (?z.
+                 P u /\
+                 P w /\
+                 P z /\
+                 real_lt u w /\
+                 real_lt w z /\
+                 (real_lt (f u) (f w) /\ real_lt (f z) (f w) \/
+                  real_lt (f w) (f u) /\ real_lt (f w) (f z))) \/
+            (?z'.
+                 P u /\
+                 P z /\
+                 P z' /\
+                 real_lt u z /\
+                 real_lt z z' /\
+                 (real_lt (f u) (f z) /\ real_lt (f z') (f z) \/
+                  real_lt (f z) (f u) /\ real_lt (f z) (f z'))) [268]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [OR_EXISTS_THM; REAL_LT_REFL]),8,7,6,5,14,13,12,11,101,267;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
-  (MESON [] (parse_term "P u v \\/ P u w \\/ P u z ==> ?x y. P x y"))),8,7,6,5,14,13,12,11,115,302;
-          (real_lt:real->real->bool) (w:real) (u:real)
-          ==> (?(x:real) (y:real) (z:real).
-                   (P:real->bool) (x:real) /\
-                   (P:real->bool) (y:real) /\
-                   (P:real->bool) (z:real) /\
-                   (real_lt:real->real->bool) (x:real) (y:real) /\
-                   (real_lt:real->real->bool) (y:real) (z:real) /\
-                   ((real_lt:real->real->bool)
-                    ((f:real->real) (x:real))
-                    ((f:real->real) (y:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (y:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (x:real)) /\
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (y:real))
-                    ((f:real->real) (z:real)))) [303]
+  (MESON [] (parse_term "P u v \\/ P u w \\/ P u z ==> ?x y. P x y"))),8,7,6,5,14,13,12,11,101,268;
+          real_lt w u
+          ==> (?x y z.
+                   P x /\
+                   P y /\
+                   P z /\
+                   real_lt x y /\
+                   real_lt y z /\
+                   (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                    real_lt (f y) (f x) /\ real_lt (f y) (f z))) [269]
           proof
-            assume (real_lt:real->real->bool) (w:real) (u:real) [304];
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [305] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [306] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [307] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [308] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [309] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [310] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [311] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [312] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [313] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [314] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [315] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (u:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [316] by TRY REAL_ARITH_TAC;
-            (u:real) = (w:real)
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (z:real))
-                ((f:real->real) (u:real)) [317]
+            assume real_lt w u [270];
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f w) (f u) [271] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt v z \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [272] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt w v \/
+            real_lt z v \/
+            real_lt (f w) (f u) [273] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt w v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [274] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt z v \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [275] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt z v \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [276] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt z v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [277] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt z v \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [278] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [279] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [280] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [281] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt u z \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [282] from TRY REAL_ARITH_TAC;
+            u = w
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt w u \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) \/
+                real_lt (f z) (f u) [283]
             proof
-              assume (u:real) = (w:real) [318];
+              assume u = w [284];
             qed
-              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),318;
-            ~((u:real) = (w:real))
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (z:real))
-                ((f:real->real) (u:real)) [319]
+              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),284;
+            ~(u = w)
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt w u \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) \/
+                real_lt (f z) (f u) [285]
             proof
-              assume ~((u:real) = (w:real)) [320];
-              (u:real) = (z:real)
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (u:real)) [321]
+              assume ~(u = w) [286];
+              u = z
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt w u \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) \/
+                  real_lt (f z) (f u) [287]
               proof
-                assume (u:real) = (z:real) [322];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [323]
+                assume u = z [288];
+                v = w
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt w z \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) [289]
                 proof
-                  assume (v:real) = (w:real) [324];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [325]
+                  assume v = w [290];
+                  v = z
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [291]
                   proof
-                    assume (v:real) = (z:real) [326];
-                    ~((w:real) = (w:real))
-                    ==> ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) [327]
+                    assume v = z [292];
+                    ~(w = w)
+                    ==> ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt (f w) (f w) \/
+                        ~real_lt (f w) (f w) \/
+                        real_lt w w \/
+                        real_lt w w \/
+                        real_lt (f w) (f w) \/
+                        real_lt (f w) (f w) [293]
                     proof
-                      assume ~((w:real) = (w:real)) [328];
+                      assume ~(w = w) [294];
                     qed
-                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),328;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [329]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),320,322,324,326,327;
+                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),294;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,322,324,326,329;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [330]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),286,288,290,292,293;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [295]
                   proof
-                    assume ~((v:real) = (z:real)) [331];
-                    ~((w:real) = (z:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [332]
+                    assume ~(v = z) [296];
+                    ~(w = z)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z w \/
+                        ~real_lt w z \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) [297]
                     proof
-                      assume ~((w:real) = (z:real)) [333];
-                      assume ~((z:real) = (w:real)) [334];
+                      assume ~(w = z) [298];
+                      assume ~(z = w) [299];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),334,333;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [335]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),320,322,324,331,332;
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),299,298;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,322,324,331,335;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) [336]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),320,322,324,325,330;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),286,288,290,296,297;
+                  ~P z \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt z w \/
+                  ~real_lt w z \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f z) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f z) (f w) \/
+                  real_lt (f w) (f z) [300]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),286,288,290,291,295;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,322,324,336;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [337]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),286,288,290,300;
+                ~(v = w)
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt w z \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) [301]
                 proof
-                  assume ~((v:real) = (w:real)) [338];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [339]
+                  assume ~(v = w) [302];
+                  v = z
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [303]
                   proof
-                    assume (v:real) = (z:real) [340];
+                    assume v = z [304];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),320,322,338,340;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [341]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),286,288,302,304;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [305]
                   proof
-                    assume ~((v:real) = (z:real)) [342];
-                    ~((v:real) = (z:real))
-                    ==> ~((v:real) = (w:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [343]
+                    assume ~(v = z) [306];
+                    ~(v = z)
+                    ==> ~(v = w)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z v \/
+                        ~real_lt w z \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) [307]
                     proof
-                      assume ~((v:real) = (z:real)) [344];
-                      assume ~((v:real) = (w:real)) [345];
-                      assume ~((z:real) = (w:real)) [346];
+                      assume ~(v = z) [308];
+                      assume ~(v = w) [309];
+                      assume ~(z = w) [310];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),346,345,344;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [347]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),320,322,338,342,343;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),310,309,308;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,322,338,342,347;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) [348]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),320,322,338,339,341;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),286,288,302,306,307;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,322,338,348;
-                ~(P:real->bool) (z:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (z:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) [349]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),320,322,323,337;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),286,288,302,303,305;
+                ~P z \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt z v \/
+                ~real_lt w z \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f z) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f z) (f w) \/
+                real_lt (f w) (f z) [311]
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),286,288,289,301;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,322,349;
-              ~((u:real) = (z:real))
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (u:real)) [350]
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),286,288,311;
+              ~(u = z)
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt w u \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) \/
+                  real_lt (f z) (f u) [312]
               proof
-                assume ~((u:real) = (z:real)) [351];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (u:real)) [352]
+                assume ~(u = z) [313];
+                v = w
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt w u \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) \/
+                    real_lt (f z) (f u) [314]
                 proof
-                  assume (v:real) = (w:real) [353];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (u:real)) [354]
+                  assume v = w [315];
+                  v = z
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) \/
+                      real_lt (f z) (f u) [316]
                   proof
-                    assume (v:real) = (z:real) [355];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [356]
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),320,320;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (u:real)) [357]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),320,351,353,355,356;
+                    assume v = z [317];
+                    ~P u \/
+                    ~P w \/
+                    ~P w \/
+                    ~P w \/
+                    ~real_lt u w \/
+                    ~real_lt w u \/
+                    ~real_lt w w \/
+                    ~real_lt (f w) (f u) \/
+                    ~real_lt (f w) (f w) \/
+                    real_lt w w \/
+                    real_lt w w \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) \/
+                    real_lt (f w) (f u) [318]
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),286,286;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,351,353,355,357;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (u:real)) [358]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),286,313,315,317,318;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) \/
+                      real_lt (f z) (f u) [319]
                   proof
-                    assume ~((v:real) = (z:real)) [359];
-                    ~((w:real) = (z:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (u:real)) [360]
+                    assume ~(v = z) [320];
+                    ~(w = z)
+                    ==> ~P u \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u w \/
+                        ~real_lt w u \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) \/
+                        real_lt (f z) (f u) [321]
                     proof
-                      assume ~((w:real) = (z:real)) [361];
+                      assume ~(w = z) [322];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),320,351,361;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (u:real)) [362]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),320,351,353,359,360;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),286,313,322;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,351,353,359,362;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (u:real)) [363]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),320,351,353,354,358;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),286,313,315,320,321;
+                  ~P u \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u w \/
+                  ~real_lt w u \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) \/
+                  real_lt (f z) (f u) [323]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),286,313,315,316,319;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,351,353,363;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (u:real)) [364]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),286,313,315,323;
+                ~(v = w)
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt w u \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) \/
+                    real_lt (f z) (f u) [324]
                 proof
-                  assume ~((v:real) = (w:real)) [365];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (u:real)) [366]
+                  assume ~(v = w) [325];
+                  v = z
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) \/
+                      real_lt (f z) (f u) [326]
                   proof
-                    assume (v:real) = (z:real) [367];
-                    ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (z:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (u:real)) [368]
+                    assume v = z [327];
+                    ~(z = w)
+                    ==> ~P u \/
+                        ~P z \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u z \/
+                        ~real_lt w u \/
+                        ~real_lt w z \/
+                        ~real_lt (f z) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) \/
+                        real_lt (f z) (f u) [328]
                     proof
-                      assume ~((z:real) = (w:real)) [369];
+                      assume ~(z = w) [329];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),320,351,369;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (z:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (u:real)) [370]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),320,351,365,367,368;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),286,313,329;
+                    ~P u \/
+                    ~P z \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u z \/
+                    ~real_lt w u \/
+                    ~real_lt w z \/
+                    ~real_lt (f z) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) \/
+                    real_lt (f z) (f u) [330]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),286,313,325,327,328;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,351,365,367,370;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (u:real)) [371]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),286,313,325,327,330;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) \/
+                      real_lt (f z) (f u) [331]
                   proof
-                    assume ~((v:real) = (z:real)) [372];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (u:real)) [373]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),320,351,365,372;
+                    assume ~(v = z) [332];
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,351,365,372,373;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (u:real)) [374]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),320,351,365,366,371;
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),286,313,325,332;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,351,365,374;
-                ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (z:real))
-                ((f:real->real) (u:real)) [375]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),320,351,352,364;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),286,313,325,326,331;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,351,375;
-              ~(P:real->bool) (u:real) \/
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (u:real) (v:real) \/
-              ~(real_lt:real->real->bool) (w:real) (u:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (u:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (v:real) (z:real) \/
-              (real_lt:real->real->bool) (z:real) (v:real) \/
-              (real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (u:real)) [376]
-                by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),320,321,350;
+                by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),286,313,314,324;
             qed
-              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),320,376;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [377]
-              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),317,319;
-            (u:real) = (w:real)
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) [378]
+              by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),286,287,312;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [333]
+              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),283,285;
+            u = w
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt w u \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) [334]
             proof
-              assume (u:real) = (w:real) [379];
+              assume u = w [335];
             qed
-              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),379;
-            ~((u:real) = (w:real))
-            ==> ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) [380]
+              by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LT_REFL]),335;
+            ~(u = w)
+            ==> ~P u \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt u v \/
+                ~real_lt w u \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f u) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f u) (f w) \/
+                real_lt (f w) (f u) [336]
             proof
-              assume ~((u:real) = (w:real)) [381];
-              (u:real) = (z:real)
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [382]
+              assume ~(u = w) [337];
+              u = z
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt w u \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) [338]
               proof
-                assume (u:real) = (z:real) [383];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [384]
+                assume u = z [339];
+                v = w
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt w z \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) [340]
                 proof
-                  assume (v:real) = (w:real) [385];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [386]
+                  assume v = w [341];
+                  v = z
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [342]
                   proof
-                    assume (v:real) = (z:real) [387];
-                    ~((w:real) = (w:real))
-                    ==> ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool) (w:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (w:real)) [388]
+                    assume v = z [343];
+                    ~(w = w)
+                    ==> ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~P w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt w w \/
+                        ~real_lt (f w) (f w) \/
+                        ~real_lt (f w) (f w) \/
+                        real_lt w w \/
+                        real_lt w w \/
+                        real_lt (f w) (f w) \/
+                        real_lt (f w) (f w) [344]
                     proof
-                      assume ~((w:real) = (w:real)) [389];
+                      assume ~(w = w) [345];
                     qed
-                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),389;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [390]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),381,383,385,387,388;
+                      by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),345;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,383,385,387,390;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [391]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),337,339,341,343,344;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z w \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [346]
                   proof
-                    assume ~((v:real) = (z:real)) [392];
-                    ~((w:real) = (z:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [393]
+                    assume ~(v = z) [347];
+                    ~(w = z)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z w \/
+                        ~real_lt w z \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) [348]
                     proof
-                      assume ~((w:real) = (z:real)) [394];
-                      assume ~((z:real) = (w:real)) [395];
+                      assume ~(w = z) [349];
+                      assume ~(z = w) [350];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),395,394;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [396]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),381,383,385,392,393;
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),350,349;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,383,385,392,396;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) [397]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),381,383,385,386,391;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),337,339,341,347,348;
+                  ~P z \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt z w \/
+                  ~real_lt w z \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f z) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f z) (f w) \/
+                  real_lt (f w) (f z) [351]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),337,339,341,342,346;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,383,385,397;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [398]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),337,339,341,351;
+                ~(v = w)
+                ==> ~P z \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt z v \/
+                    ~real_lt w z \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f z) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f z) (f w) \/
+                    real_lt (f w) (f z) [352]
                 proof
-                  assume ~((v:real) = (w:real)) [399];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [400]
+                  assume ~(v = w) [353];
+                  v = z
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [354]
                   proof
-                    assume (v:real) = (z:real) [401];
+                    assume v = z [355];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),381,383,399,401;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (z:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (z:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (z:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (z:real)) [402]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_REFL]),337,339,353,355;
+                  ~(v = z)
+                  ==> ~P z \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt z v \/
+                      ~real_lt w z \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f z) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f z) (f w) \/
+                      real_lt (f w) (f z) [356]
                   proof
-                    assume ~((v:real) = (z:real)) [403];
-                    ~((v:real) = (z:real))
-                    ==> ~((v:real) = (w:real))
-                    ==> ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (v:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (v:real))
-                         ((f:real->real) (z:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (v:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (v:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (z:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (z:real)) [404]
+                    assume ~(v = z) [357];
+                    ~(v = z)
+                    ==> ~(v = w)
+                    ==> ~(z = w)
+                    ==> ~P z \/
+                        ~P v \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt z v \/
+                        ~real_lt w z \/
+                        ~real_lt w z \/
+                        ~real_lt (f v) (f z) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt v z \/
+                        real_lt z v \/
+                        real_lt (f z) (f w) \/
+                        real_lt (f w) (f z) [358]
                     proof
-                      assume ~((v:real) = (z:real)) [405];
-                      assume ~((v:real) = (w:real)) [406];
-                      assume ~((z:real) = (w:real)) [407];
+                      assume ~(v = z) [359];
+                      assume ~(v = w) [360];
+                      assume ~(z = w) [361];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),407,406,405;
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (z:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (z:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (z:real)) [408]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),381,383,399,403,404;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),361,360,359;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,383,399,403,408;
-                  ~(P:real->bool) (z:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (z:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) [409]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),381,383,399,400,402;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),337,339,353,357,358;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,383,399,409;
-                ~(P:real->bool) (z:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (z:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (z:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (z:real)) [410]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),381,383,384,398;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),337,339,353,354,356;
+                ~P z \/
+                ~P v \/
+                ~P w \/
+                ~P z \/
+                ~real_lt z v \/
+                ~real_lt w z \/
+                ~real_lt w z \/
+                ~real_lt (f v) (f z) \/
+                ~real_lt (f w) (f z) \/
+                real_lt v z \/
+                real_lt z v \/
+                real_lt (f z) (f w) \/
+                real_lt (f w) (f z) [362]
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),337,339,340,352;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,383,410;
-              ~((u:real) = (z:real))
-              ==> ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [411]
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),337,339,362;
+              ~(u = z)
+              ==> ~P u \/
+                  ~P v \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u v \/
+                  ~real_lt w u \/
+                  ~real_lt w z \/
+                  ~real_lt (f v) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt v z \/
+                  real_lt z v \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) [363]
               proof
-                assume ~((u:real) = (z:real)) [412];
-                (v:real) = (w:real)
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [413]
+                assume ~(u = z) [364];
+                v = w
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt w u \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [365]
                 proof
-                  assume (v:real) = (w:real) [414];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [415]
+                  assume v = w [366];
+                  v = z
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [367]
                   proof
-                    assume (v:real) = (z:real) [416];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (w:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool) (w:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [417]
-                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),381,381;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [418]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),381,412,414,416,417;
+                    assume v = z [368];
+                    ~P u \/
+                    ~P w \/
+                    ~P w \/
+                    ~P w \/
+                    ~real_lt u w \/
+                    ~real_lt w u \/
+                    ~real_lt w w \/
+                    ~real_lt (f w) (f u) \/
+                    ~real_lt (f w) (f w) \/
+                    real_lt w w \/
+                    real_lt w w \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [369]
+                      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),337,337;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,412,414,416,418;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (w:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (w:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [419]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),337,364,366,368,369;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P w \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u w \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f w) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt w z \/
+                      real_lt z w \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [370]
                   proof
-                    assume ~((v:real) = (z:real)) [420];
-                    ~((w:real) = (z:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool) (w:real) (z:real) \/
-                        (real_lt:real->real->bool) (z:real) (w:real) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) [421]
+                    assume ~(v = z) [371];
+                    ~(w = z)
+                    ==> ~P u \/
+                        ~P w \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u w \/
+                        ~real_lt w u \/
+                        ~real_lt w z \/
+                        ~real_lt (f w) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt w z \/
+                        real_lt z w \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) [372]
                     proof
-                      assume ~((w:real) = (z:real)) [422];
+                      assume ~(w = z) [373];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),381,412,422;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (w:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (w:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [423]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),381,412,414,420,421;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),337,364,373;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,412,414,420,423;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (w:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (w:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (w:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [424]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),381,412,414,415,419;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),337,364,366,371,372;
+                  ~P u \/
+                  ~P w \/
+                  ~P w \/
+                  ~P z \/
+                  ~real_lt u w \/
+                  ~real_lt w u \/
+                  ~real_lt w z \/
+                  ~real_lt (f w) (f u) \/
+                  ~real_lt (f w) (f z) \/
+                  real_lt w z \/
+                  real_lt z w \/
+                  real_lt (f u) (f w) \/
+                  real_lt (f w) (f u) [374]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),337,364,366,367,370;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,412,414,424;
-                ~((v:real) = (w:real))
-                ==> ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [425]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),337,364,366,374;
+                ~(v = w)
+                ==> ~P u \/
+                    ~P v \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u v \/
+                    ~real_lt w u \/
+                    ~real_lt w z \/
+                    ~real_lt (f v) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt v z \/
+                    real_lt z v \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [375]
                 proof
-                  assume ~((v:real) = (w:real)) [426];
-                  (v:real) = (z:real)
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [427]
+                  assume ~(v = w) [376];
+                  v = z
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [377]
                   proof
-                    assume (v:real) = (z:real) [428];
-                    ~((z:real) = (w:real))
-                    ==> ~(P:real->bool) (u:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(P:real->bool) (w:real) \/
-                        ~(P:real->bool) (z:real) \/
-                        ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                        ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (z:real))
-                         ((f:real->real) (u:real)) \/
-                        ~(real_lt:real->real->bool)
-                         ((f:real->real) (w:real))
-                         ((f:real->real) (z:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (u:real))
-                        ((f:real->real) (w:real)) \/
-                        (real_lt:real->real->bool)
-                        ((f:real->real) (w:real))
-                        ((f:real->real) (u:real)) [429]
+                    assume v = z [378];
+                    ~(z = w)
+                    ==> ~P u \/
+                        ~P z \/
+                        ~P w \/
+                        ~P z \/
+                        ~real_lt u z \/
+                        ~real_lt w u \/
+                        ~real_lt w z \/
+                        ~real_lt (f z) (f u) \/
+                        ~real_lt (f w) (f z) \/
+                        real_lt (f u) (f w) \/
+                        real_lt (f w) (f u) [379]
                     proof
-                      assume ~((z:real) = (w:real)) [430];
+                      assume ~(z = w) [380];
                     qed
-                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),381,412,430;
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (z:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (z:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [431]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),381,412,426,428,429;
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),337,364,380;
+                    ~P u \/
+                    ~P z \/
+                    ~P w \/
+                    ~P z \/
+                    ~real_lt u z \/
+                    ~real_lt w u \/
+                    ~real_lt w z \/
+                    ~real_lt (f z) (f u) \/
+                    ~real_lt (f w) (f z) \/
+                    real_lt (f u) (f w) \/
+                    real_lt (f w) (f u) [381]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),337,364,376,378,379;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,412,426,428,431;
-                  ~((v:real) = (z:real))
-                  ==> ~(P:real->bool) (u:real) \/
-                      ~(P:real->bool) (v:real) \/
-                      ~(P:real->bool) (w:real) \/
-                      ~(P:real->bool) (z:real) \/
-                      ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                      ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (v:real))
-                       ((f:real->real) (u:real)) \/
-                      ~(real_lt:real->real->bool)
-                       ((f:real->real) (w:real))
-                       ((f:real->real) (z:real)) \/
-                      (real_lt:real->real->bool) (v:real) (z:real) \/
-                      (real_lt:real->real->bool) (z:real) (v:real) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (u:real))
-                      ((f:real->real) (w:real)) \/
-                      (real_lt:real->real->bool)
-                      ((f:real->real) (w:real))
-                      ((f:real->real) (u:real)) [432]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),337,364,376,378,381;
+                  ~(v = z)
+                  ==> ~P u \/
+                      ~P v \/
+                      ~P w \/
+                      ~P z \/
+                      ~real_lt u v \/
+                      ~real_lt w u \/
+                      ~real_lt w z \/
+                      ~real_lt (f v) (f u) \/
+                      ~real_lt (f w) (f z) \/
+                      real_lt v z \/
+                      real_lt z v \/
+                      real_lt (f u) (f w) \/
+                      real_lt (f w) (f u) [382]
                   proof
-                    assume ~((v:real) = (z:real)) [433];
-                    ~(P:real->bool) (u:real) \/
-                    ~(P:real->bool) (v:real) \/
-                    ~(P:real->bool) (w:real) \/
-                    ~(P:real->bool) (z:real) \/
-                    ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                    ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (v:real))
-                     ((f:real->real) (u:real)) \/
-                    ~(real_lt:real->real->bool)
-                     ((f:real->real) (w:real))
-                     ((f:real->real) (z:real)) \/
-                    (real_lt:real->real->bool) (v:real) (z:real) \/
-                    (real_lt:real->real->bool) (z:real) (v:real) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (u:real))
-                    ((f:real->real) (w:real)) \/
-                    (real_lt:real->real->bool)
-                    ((f:real->real) (w:real))
-                    ((f:real->real) (u:real)) [434]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),381,412,426,433;
+                    assume ~(v = z) [383];
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,412,426,433,434;
-                  ~(P:real->bool) (u:real) \/
-                  ~(P:real->bool) (v:real) \/
-                  ~(P:real->bool) (w:real) \/
-                  ~(P:real->bool) (z:real) \/
-                  ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                  ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                   ((f:real->real) (u:real)) \/
-                  ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                   ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) (v:real) (z:real) \/
-                  (real_lt:real->real->bool) (z:real) (v:real) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) [435]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),381,412,426,427,432;
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),337,364,376,383;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,412,426,435;
-                ~(P:real->bool) (u:real) \/
-                ~(P:real->bool) (v:real) \/
-                ~(P:real->bool) (w:real) \/
-                ~(P:real->bool) (z:real) \/
-                ~(real_lt:real->real->bool) (u:real) (v:real) \/
-                ~(real_lt:real->real->bool) (w:real) (u:real) \/
-                ~(real_lt:real->real->bool) (w:real) (z:real) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (u:real)) \/
-                ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (z:real)) \/
-                (real_lt:real->real->bool) (v:real) (z:real) \/
-                (real_lt:real->real->bool) (z:real) (v:real) \/
-                (real_lt:real->real->bool) ((f:real->real) (u:real))
-                ((f:real->real) (w:real)) \/
-                (real_lt:real->real->bool) ((f:real->real) (w:real))
-                ((f:real->real) (u:real)) [436]
-                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),381,412,413,425;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = z")),337,364,376,377,382;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,412,436;
-              ~(P:real->bool) (u:real) \/
-              ~(P:real->bool) (v:real) \/
-              ~(P:real->bool) (w:real) \/
-              ~(P:real->bool) (z:real) \/
-              ~(real_lt:real->real->bool) (u:real) (v:real) \/
-              ~(real_lt:real->real->bool) (w:real) (u:real) \/
-              ~(real_lt:real->real->bool) (w:real) (z:real) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-               ((f:real->real) (u:real)) \/
-              ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-               ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) (v:real) (z:real) \/
-              (real_lt:real->real->bool) (z:real) (v:real) \/
-              (real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) [437]
-                by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),381,382,411;
+                by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "v:real = w")),337,364,365,375;
             qed
-              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_LT_REFL]),381,437;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [438]
-              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),378,380;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [439] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [440] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [441] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [442] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [443] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (v:real) (z:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [444] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [445] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [446] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [447] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [448] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [449] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [450] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [451] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (w:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) [452] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [453] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [454] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [455] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [456] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [457] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [458] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [459] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [460] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [461] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [462] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [463] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [464] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [465] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [466] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [467] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) (z:real) (v:real) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [468] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [469] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [470] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [471] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [472] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [473] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [474] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [475] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [476] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [477] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [478] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [479] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (w:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [480] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) [481] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [482] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (v:real)) [483] by TRY REAL_ARITH_TAC;
-            ~(P:real->bool) (u:real) \/
-            ~(P:real->bool) (v:real) \/
-            ~(P:real->bool) (w:real) \/
-            ~(P:real->bool) (z:real) \/
-            ~(real_lt:real->real->bool) (u:real) (v:real) \/
-            ~(real_lt:real->real->bool) (w:real) (u:real) \/
-            ~(real_lt:real->real->bool) (w:real) (z:real) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (u:real)) \/
-            ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (u:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (z:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (u:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (v:real)) [484] by TRY REAL_ARITH_TAC;
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (u:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (v:real) (z:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (w:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real))) /\
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real))) [485]
-              by MIZ3_HOL_BRANCHES [] 60 (REPEAT CONJ_TAC),305,306,307,308,309,310,311,312,313,314,315,316,377,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484;
-            (~(P:real->bool) (u:real) \/
-             ~(P:real->bool) (v:real) \/
-             ~(real_lt:real->real->bool) (u:real) (v:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-             ~(P:real->bool) (w:real) \/
-             ~(P:real->bool) (z:real) \/
-             ~(real_lt:real->real->bool) (w:real) (z:real) \/
-             ~(real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (z:real)) \/
-             ~(real_lt:real->real->bool) (w:real) (u:real)) \/
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) /\
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real))) \/
-            (real_lt:real->real->bool) (u:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real))) \/
-            (real_lt:real->real->bool) (w:real) (v:real) /\
-            (real_lt:real->real->bool) (v:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real))) [486]
-              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CNF_CONV),485;
-            (P:real->bool) (u:real) /\
-            (P:real->bool) (v:real) /\
-            (real_lt:real->real->bool) (u:real) (v:real) /\
-            (real_lt:real->real->bool) ((f:real->real) (v:real))
-            ((f:real->real) (u:real)) /\
-            (P:real->bool) (w:real) /\
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (w:real) (z:real) /\
-            (real_lt:real->real->bool) ((f:real->real) (w:real))
-            ((f:real->real) (z:real)) /\
-            (real_lt:real->real->bool) (w:real) (u:real)
-            ==> ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (u:real)) \/
-                 (real_lt:real->real->bool) (z:real) (v:real) /\
-                 (real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z:real))) \/
-                (real_lt:real->real->bool) (u:real) (z:real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (u:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z:real))
-                 ((f:real->real) (u:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (u:real))
-                 ((f:real->real) (w:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (u:real))
-                 ((f:real->real) (z:real))) \/
-                (real_lt:real->real->bool) (w:real) (v:real) /\
-                (real_lt:real->real->bool) (v:real) (z:real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (v:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z:real))
-                 ((f:real->real) (v:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (w:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z:real))) [487]
-              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NNFC_CONV),486;
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) (z:real) (v:real) /\
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real))) \/
-            (real_lt:real->real->bool) (u:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real))) \/
-            (real_lt:real->real->bool) (w:real) (v:real) /\
-            (real_lt:real->real->bool) (v:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real))) [488]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) ((o) MP_TAC (end_itlist CONJ)) rev)),8,7,6,5,14,13,12,11,304,487;
-            ((P:real->bool) (v:real) /\
-             (real_lt:real->real->bool) (u:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (u:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (u:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (w:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (u:real))
-              ((f:real->real) (v:real))) \/
-             (P:real->bool) (v:real) /\
-             (real_lt:real->real->bool) (w:real) (v:real) /\
-             (real_lt:real->real->bool) (v:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (w:real))
-              ((f:real->real) (v:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (v:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (w:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (v:real))) \/
-             (P:real->bool) (v:real) /\
-             (real_lt:real->real->bool) (z:real) (v:real) /\
-             ((real_lt:real->real->bool) ((f:real->real) (v:real))
-              ((f:real->real) (z:real)) \/
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (w:real)) /\
-              (real_lt:real->real->bool) ((f:real->real) (z:real))
-              ((f:real->real) (v:real)))) \/
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (u:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (u:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (u:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (u:real))
-             ((f:real->real) (z:real))) \/
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (w:real) (v:real) /\
-            (real_lt:real->real->bool) (v:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (w:real))
-             ((f:real->real) (v:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (v:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (v:real))
-             ((f:real->real) (z:real))) \/
-            (P:real->bool) (z:real) /\
-            (real_lt:real->real->bool) (z:real) (z:real) /\
-            ((real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (z:real)) \/
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (w:real)) /\
-             (real_lt:real->real->bool) ((f:real->real) (z:real))
-             ((f:real->real) (z:real))) [489]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_REFL; REAL_ARITH (parse_term "a < b ==> ~(b < a)")]),8,7,6,5,14,13,12,11,304,488;
-            ?(z':real).
-                (P:real->bool) (z':real) /\
-                (real_lt:real->real->bool) (u:real) (z':real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (u:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z':real))
-                 ((f:real->real) (u:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (u:real))
-                 ((f:real->real) (w:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (u:real))
-                 ((f:real->real) (z':real))) \/
-                (P:real->bool) (z':real) /\
-                (real_lt:real->real->bool) (w:real) (v:real) /\
-                (real_lt:real->real->bool) (v:real) (z':real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                 ((f:real->real) (v:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z':real))
-                 ((f:real->real) (v:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (w:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (v:real))
-                 ((f:real->real) (z':real))) \/
-                (P:real->bool) (z':real) /\
-                (real_lt:real->real->bool) (z:real) (z':real) /\
-                ((real_lt:real->real->bool) ((f:real->real) (z':real))
-                 ((f:real->real) (z:real)) \/
-                 (real_lt:real->real->bool) ((f:real->real) (z:real))
-                 ((f:real->real) (w:real)) /\
-                 (real_lt:real->real->bool) ((f:real->real) (z:real))
-                 ((f:real->real) (z':real))) [490]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (MESON [] (parse_term "P(v:real) \\/ P z ==> ?x. P x"))),8,7,6,5,14,13,12,11,304,489;
-            (?(z':real).
-                 (P:real->bool) (w:real) /\
-                 (P:real->bool) (u:real) /\
-                 (P:real->bool) (z':real) /\
-                 (real_lt:real->real->bool) (w:real) (u:real) /\
-                 (real_lt:real->real->bool) (u:real) (z':real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (u:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z':real))
-                  ((f:real->real) (u:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (w:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (u:real))
-                  ((f:real->real) (z':real)))) \/
-            (?(z':real).
-                 (P:real->bool) (w:real) /\
-                 (P:real->bool) (v:real) /\
-                 (P:real->bool) (z':real) /\
-                 (real_lt:real->real->bool) (w:real) (v:real) /\
-                 (real_lt:real->real->bool) (v:real) (z':real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (v:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z':real))
-                  ((f:real->real) (v:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (w:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (v:real))
-                  ((f:real->real) (z':real)))) \/
-            (?(z':real).
-                 (P:real->bool) (w:real) /\
-                 (P:real->bool) (z:real) /\
-                 (P:real->bool) (z':real) /\
-                 (real_lt:real->real->bool) (w:real) (z:real) /\
-                 (real_lt:real->real->bool) (z:real) (z':real) /\
-                 ((real_lt:real->real->bool) ((f:real->real) (w:real))
-                  ((f:real->real) (z:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z':real))
-                  ((f:real->real) (z:real)) \/
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (w:real)) /\
-                  (real_lt:real->real->bool) ((f:real->real) (z:real))
-                  ((f:real->real) (z':real)))) [491]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [OR_EXISTS_THM; REAL_LT_REFL]),8,7,6,5,14,13,12,11,304,490;
+              by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "u:real = z")),337,338,363;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) [384]
+              by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real = w")),334,336;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [385] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) [386] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [387] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [388] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [389] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt v z \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [390] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [391] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f w) (f u) [392] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [393] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f w) (f u) [394] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [395] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [396] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) [397] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt w v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) [398] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [399] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [400] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [401] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [402] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [403] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [404] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [405] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [406] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [407] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [408] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [409] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [410] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [411] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [412] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [413] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt z v \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [414] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [415] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [416] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [417] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [418] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [419] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [420] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [421] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [422] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [423] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [424] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [425] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f w) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [426] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) \/
+            real_lt (f z) (f u) [427] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f u) \/
+            real_lt (f z) (f v) [428] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f w) (f v) [429] from TRY REAL_ARITH_TAC;
+            ~P u \/
+            ~P v \/
+            ~P w \/
+            ~P z \/
+            ~real_lt u v \/
+            ~real_lt w u \/
+            ~real_lt w z \/
+            ~real_lt (f v) (f u) \/
+            ~real_lt (f w) (f z) \/
+            real_lt (f u) (f z) \/
+            real_lt (f v) (f z) \/
+            real_lt (f w) (f u) \/
+            real_lt (f z) (f v) [430] from TRY REAL_ARITH_TAC;
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt v z \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt w v \/
+             real_lt z v \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt w v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt z v \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt z v \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt z v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt z v \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt u z \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt v z \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt w v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt z v \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f w) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v) \/
+             real_lt (f z) (f u)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f u) \/
+             real_lt (f z) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f w) (f v)) /\
+            (~P u \/
+             ~P v \/
+             ~P w \/
+             ~P z \/
+             ~real_lt u v \/
+             ~real_lt w u \/
+             ~real_lt w z \/
+             ~real_lt (f v) (f u) \/
+             ~real_lt (f w) (f z) \/
+             real_lt (f u) (f z) \/
+             real_lt (f v) (f z) \/
+             real_lt (f w) (f u) \/
+             real_lt (f z) (f v)) [431]
+              by MIZ3_HOL_BRANCHES [] 60 (REPEAT CONJ_TAC),271,272,273,274,275,276,277,278,279,280,281,282,333,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430;
+            (~P u \/
+             ~P v \/
+             ~real_lt u v \/
+             ~real_lt (f v) (f u) \/
+             ~P w \/
+             ~P z \/
+             ~real_lt w z \/
+             ~real_lt (f w) (f z) \/
+             ~real_lt w u) \/
+            (real_lt (f w) (f u) \/ real_lt z v /\ real_lt (f v) (f z)) \/
+            real_lt u z /\
+            (real_lt (f w) (f u) /\ real_lt (f z) (f u) \/
+             real_lt (f u) (f w) /\ real_lt (f u) (f z)) \/
+            real_lt w v /\
+            real_lt v z /\
+            (real_lt (f w) (f v) /\ real_lt (f z) (f v) \/
+             real_lt (f v) (f w) /\ real_lt (f v) (f z)) [432]
+              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CNF_CONV),431;
+            P u /\
+            P v /\
+            real_lt u v /\
+            real_lt (f v) (f u) /\
+            P w /\
+            P z /\
+            real_lt w z /\
+            real_lt (f w) (f z) /\
+            real_lt w u
+            ==> (real_lt (f w) (f u) \/
+                 real_lt z v /\ real_lt (f v) (f z)) \/
+                real_lt u z /\
+                (real_lt (f w) (f u) /\ real_lt (f z) (f u) \/
+                 real_lt (f u) (f w) /\ real_lt (f u) (f z)) \/
+                real_lt w v /\
+                real_lt v z /\
+                (real_lt (f w) (f v) /\ real_lt (f z) (f v) \/
+                 real_lt (f v) (f w) /\ real_lt (f v) (f z)) [433]
+              by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NNFC_CONV),432;
+            (real_lt (f w) (f u) \/ real_lt z v /\ real_lt (f v) (f z)) \/
+            real_lt u z /\
+            (real_lt (f w) (f u) /\ real_lt (f z) (f u) \/
+             real_lt (f u) (f w) /\ real_lt (f u) (f z)) \/
+            real_lt w v /\
+            real_lt v z /\
+            (real_lt (f w) (f v) /\ real_lt (f z) (f v) \/
+             real_lt (f v) (f w) /\ real_lt (f v) (f z)) [434]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) ((o) MP_TAC (end_itlist CONJ)) rev)),8,7,6,5,14,13,12,11,270,433;
+            (P v /\
+             real_lt u v /\
+             (real_lt (f w) (f u) /\ real_lt (f v) (f u) \/
+              real_lt (f u) (f w) /\ real_lt (f u) (f v)) \/
+             P v /\
+             real_lt w v /\
+             real_lt v v /\
+             (real_lt (f w) (f v) /\ real_lt (f v) (f v) \/
+              real_lt (f v) (f w) /\ real_lt (f v) (f v)) \/
+             P v /\
+             real_lt z v /\
+             (real_lt (f v) (f z) \/
+              real_lt (f z) (f w) /\ real_lt (f z) (f v))) \/
+            P z /\
+            real_lt u z /\
+            (real_lt (f w) (f u) /\ real_lt (f z) (f u) \/
+             real_lt (f u) (f w) /\ real_lt (f u) (f z)) \/
+            P z /\
+            real_lt w v /\
+            real_lt v z /\
+            (real_lt (f w) (f v) /\ real_lt (f z) (f v) \/
+             real_lt (f v) (f w) /\ real_lt (f v) (f z)) \/
+            P z /\
+            real_lt z z /\
+            (real_lt (f z) (f z) \/
+             real_lt (f z) (f w) /\ real_lt (f z) (f z)) [435]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_REFL; REAL_ARITH (parse_term "a < b ==> ~(b < a)")]),8,7,6,5,14,13,12,11,270,434;
+            ?z'.
+                P z' /\
+                real_lt u z' /\
+                (real_lt (f w) (f u) /\ real_lt (f z') (f u) \/
+                 real_lt (f u) (f w) /\ real_lt (f u) (f z')) \/
+                P z' /\
+                real_lt w v /\
+                real_lt v z' /\
+                (real_lt (f w) (f v) /\ real_lt (f z') (f v) \/
+                 real_lt (f v) (f w) /\ real_lt (f v) (f z')) \/
+                P z' /\
+                real_lt z z' /\
+                (real_lt (f z') (f z) \/
+                 real_lt (f z) (f w) /\ real_lt (f z) (f z')) [436]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (MESON [] (parse_term "P(v:real) \\/ P z ==> ?x. P x"))),8,7,6,5,14,13,12,11,270,435;
+            (?z.
+                 P w /\
+                 P u /\
+                 P z /\
+                 real_lt w u /\
+                 real_lt u z /\
+                 (real_lt (f w) (f u) /\ real_lt (f z) (f u) \/
+                  real_lt (f u) (f w) /\ real_lt (f u) (f z))) \/
+            (?z.
+                 P w /\
+                 P v /\
+                 P z /\
+                 real_lt w v /\
+                 real_lt v z /\
+                 (real_lt (f w) (f v) /\ real_lt (f z) (f v) \/
+                  real_lt (f v) (f w) /\ real_lt (f v) (f z))) \/
+            (?z'.
+                 P w /\
+                 P z /\
+                 P z' /\
+                 real_lt w z /\
+                 real_lt z z' /\
+                 (real_lt (f w) (f z) /\ real_lt (f z') (f z) \/
+                  real_lt (f z) (f w) /\ real_lt (f z) (f z'))) [437]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [OR_EXISTS_THM; REAL_LT_REFL]),8,7,6,5,14,13,12,11,270,436;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
-  (MESON [] (parse_term "P w u \\/ P w v \\/ P w z ==> ?x y. P x y"))),8,7,6,5,14,13,12,11,304,491;
+  (MESON [] (parse_term "P w u \\/ P w v \\/ P w z ==> ?x y. P x y"))),8,7,6,5,14,13,12,11,270,437;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC
-  (REAL_ARITH (parse_term "u:real = w \\/ u < w \\/ w < u"))),8,7,6,5,14,13,12,11,15,114,303;
+  (REAL_ARITH (parse_term "u:real = w \\/ u < w \\/ w < u"))),8,7,6,5,14,13,12,11,15,100,269;
       qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),8,7,6,5,10;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "w:real"; parse_term "z:real"]),8,7,6,5,9;
   qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
-  !(x:real) (y:real).
-      (P:real->bool) (x:real) /\
-      (P:real->bool) (y:real) /\
-      (real_lt:real->real->bool) (x:real) (y:real) /\
-      (real_lt:real->real->bool) ((f:real->real) (y:real))
-      ((f:real->real) (x:real))
-      ==> (!(x':real) (y':real).
-               (P:real->bool) (x':real) /\
-               (P:real->bool) (y':real) /\
-               (real_lt:real->real->bool) (x':real) (y':real) /\
-               (real_lt:real->real->bool) ((f:real->real) (x':real))
-               ((f:real->real) (y':real))
-               ==> (?(x'':real) (y'':real) (z:real).
-                        (P:real->bool) (x'':real) /\
-                        (P:real->bool) (y'':real) /\
-                        (P:real->bool) (z:real) /\
-                        (real_lt:real->real->bool) (x'':real)
-                        (y'':real) /\
-                        (real_lt:real->real->bool) (y'':real) (z:real) /\
-                        ((real_lt:real->real->bool)
-                         ((f:real->real) (x'':real))
-                         ((f:real->real) (y'':real)) /\
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (z:real))
-                         ((f:real->real) (y'':real)) \/
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (y'':real))
-                         ((f:real->real) (x'':real)) /\
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (y'':real))
-                         ((f:real->real) (z:real))))) [492]
+  !x y.
+      P x /\ P y /\ real_lt x y /\ real_lt (f y) (f x)
+      ==> (!x y.
+               P x /\ P y /\ real_lt x y /\ real_lt (f x) (f y)
+               ==> (?x y z.
+                        P x /\
+                        P y /\
+                        P z /\
+                        real_lt x y /\
+                        real_lt y z /\
+                        (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                         real_lt (f y) (f x) /\ real_lt (f y) (f z)))) [438]
     by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "u:real"; parse_term "v:real"]),3;
-  !(x:real) (y:real).
-      ((P:real->bool) (x:real) /\
-       (P:real->bool) (y:real) /\
-       (real_le:real->real->bool) (x:real) (y:real)) /\
-      ~(real_le:real->real->bool) ((f:real->real) (x:real))
-       ((f:real->real) (y:real))
-      ==> (!(x':real) (y':real).
-               ((P:real->bool) (x':real) /\
-                (P:real->bool) (y':real) /\
-                (real_le:real->real->bool) (x':real) (y':real)) /\
-               ~(real_le:real->real->bool) ((f:real->real) (y':real))
-                ((f:real->real) (x':real))
-               ==> (?(x'':real) (y'':real) (z:real).
-                        (P:real->bool) (x'':real) /\
-                        (P:real->bool) (y'':real) /\
-                        (P:real->bool) (z:real) /\
-                        (real_lt:real->real->bool) (x'':real)
-                        (y'':real) /\
-                        (real_lt:real->real->bool) (y'':real) (z:real) /\
-                        ((real_lt:real->real->bool)
-                         ((f:real->real) (x'':real))
-                         ((f:real->real) (y'':real)) /\
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (z:real))
-                         ((f:real->real) (y'':real)) \/
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (y'':real))
-                         ((f:real->real) (x'':real)) /\
-                         (real_lt:real->real->bool)
-                         ((f:real->real) (y'':real))
-                         ((f:real->real) (z:real))))) [493]
+  !x y.
+      (P x /\ P y /\ real_le x y) /\ ~real_le (f x) (f y)
+      ==> (!x y.
+               (P x /\ P y /\ real_le x y) /\ ~real_le (f y) (f x)
+               ==> (?x y z.
+                        P x /\
+                        P y /\
+                        P z /\
+                        real_lt x y /\
+                        real_lt y z /\
+                        (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+                         real_lt (f y) (f x) /\ real_lt (f y) (f z)))) [439]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
   [GSYM CONJ_ASSOC;
   REAL_NOT_LE;
   MESON [REAL_LT_LE]
     (parse_term
-       "(x <= y /\\ (f:real->real) y < f x <=> x < y /\\ f y < f x) /\\\n    (x <= y /\\ f x < f y <=> x < y /\\ f x < f y)")]),492;
-  (?(x:real) (y:real).
-       ((P:real->bool) (x:real) /\
-        (P:real->bool) (y:real) /\
-        (real_le:real->real->bool) (x:real) (y:real)) /\
-       ~(real_le:real->real->bool) ((f:real->real) (x:real))
-        ((f:real->real) (y:real)))
-  ==> (?(x:real) (y:real).
-           ((P:real->bool) (x:real) /\
-            (P:real->bool) (y:real) /\
-            (real_le:real->real->bool) (x:real) (y:real)) /\
-           ~(real_le:real->real->bool) ((f:real->real) (y:real))
-            ((f:real->real) (x:real)))
-  ==> (?(x:real) (y:real) (z:real).
-           (P:real->bool) (x:real) /\
-           (P:real->bool) (y:real) /\
-           (P:real->bool) (z:real) /\
-           (real_lt:real->real->bool) (x:real) (y:real) /\
-           (real_lt:real->real->bool) (y:real) (z:real) /\
-           ((real_lt:real->real->bool) ((f:real->real) (x:real))
-            ((f:real->real) (y:real)) /\
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (y:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (y:real))
-            ((f:real->real) (x:real)) /\
-            (real_lt:real->real->bool) ((f:real->real) (y:real))
-            ((f:real->real) (z:real)))) [494]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),493;
-  (?(x:real) (y:real).
-       ((P:real->bool) (x:real) /\
-        (P:real->bool) (y:real) /\
-        (real_le:real->real->bool) (x:real) (y:real)) /\
-       ~(real_le:real->real->bool) ((f:real->real) (x:real))
-        ((f:real->real) (y:real))) /\
-  (?(x:real) (y:real).
-       ((P:real->bool) (x:real) /\
-        (P:real->bool) (y:real) /\
-        (real_le:real->real->bool) (x:real) (y:real)) /\
-       ~(real_le:real->real->bool) ((f:real->real) (y:real))
-        ((f:real->real) (x:real)))
-  ==> (?(x:real) (y:real) (z:real).
-           (P:real->bool) (x:real) /\
-           (P:real->bool) (y:real) /\
-           (P:real->bool) (z:real) /\
-           (real_lt:real->real->bool) (x:real) (y:real) /\
-           (real_lt:real->real->bool) (y:real) (z:real) /\
-           ((real_lt:real->real->bool) ((f:real->real) (x:real))
-            ((f:real->real) (y:real)) /\
-            (real_lt:real->real->bool) ((f:real->real) (z:real))
-            ((f:real->real) (y:real)) \/
-            (real_lt:real->real->bool) ((f:real->real) (y:real))
-            ((f:real->real) (x:real)) /\
-            (real_lt:real->real->bool) ((f:real->real) (y:real))
-            ((f:real->real) (z:real)))) [495]
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [IMP_CONJ]),494;
-  ~((!(x:real) (y:real).
-         (P:real->bool) (x:real) /\
-         (P:real->bool) (y:real) /\
-         (real_le:real->real->bool) (x:real) (y:real)
-         ==> (real_le:real->real->bool) ((f:real->real) (x:real))
-             ((f:real->real) (y:real))) \/
-    (!(x:real) (y:real).
-         (P:real->bool) (x:real) /\
-         (P:real->bool) (y:real) /\
-         (real_le:real->real->bool) (x:real) (y:real)
-         ==> (real_le:real->real->bool) ((f:real->real) (y:real))
-             ((f:real->real) (x:real))))
-  ==> ~ ~(?(x:real) (y:real) (z:real).
-              (P:real->bool) (x:real) /\
-              (P:real->bool) (y:real) /\
-              (P:real->bool) (z:real) /\
-              (real_lt:real->real->bool) (x:real) (y:real) /\
-              (real_lt:real->real->bool) (y:real) (z:real) /\
-              ((real_lt:real->real->bool) ((f:real->real) (x:real))
-               ((f:real->real) (y:real)) /\
-               (real_lt:real->real->bool) ((f:real->real) (z:real))
-               ((f:real->real) (y:real)) \/
-               (real_lt:real->real->bool) ((f:real->real) (y:real))
-               ((f:real->real) (x:real)) /\
-               (real_lt:real->real->bool) ((f:real->real) (y:real))
-               ((f:real->real) (z:real)))) [496]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_FORALL_THM; LEFT_IMP_EXISTS_THM; NOT_IMP; DE_MORGAN_THM]),495;
-  ~(?(x:real) (y:real) (z:real).
-        (P:real->bool) (x:real) /\
-        (P:real->bool) (y:real) /\
-        (P:real->bool) (z:real) /\
-        (real_lt:real->real->bool) (x:real) (y:real) /\
-        (real_lt:real->real->bool) (y:real) (z:real) /\
-        ((real_lt:real->real->bool) ((f:real->real) (x:real))
-         ((f:real->real) (y:real)) /\
-         (real_lt:real->real->bool) ((f:real->real) (z:real))
-         ((f:real->real) (y:real)) \/
-         (real_lt:real->real->bool) ((f:real->real) (y:real))
-         ((f:real->real) (x:real)) /\
-         (real_lt:real->real->bool) ((f:real->real) (y:real))
-         ((f:real->real) (z:real))))
-  ==> (!(x:real) (y:real).
-           (P:real->bool) (x:real) /\
-           (P:real->bool) (y:real) /\
-           (real_le:real->real->bool) (x:real) (y:real)
-           ==> (real_le:real->real->bool) ((f:real->real) (x:real))
-               ((f:real->real) (y:real))) \/
-      (!(x:real) (y:real).
-           (P:real->bool) (x:real) /\
-           (P:real->bool) (y:real) /\
-           (real_le:real->real->bool) (x:real) (y:real)
-           ==> (real_le:real->real->bool) ((f:real->real) (y:real))
-               ((f:real->real) (x:real))) [497]
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [GSYM CONTRAPOS_THM]),496;
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,497;
+       "(x <= y /\\ (f:real->real) y < f x <=> x < y /\\ f y < f x) /\\\n    (x <= y /\\ f x < f y <=> x < y /\\ f x < f y)")]),438;
+  (?x y. (P x /\ P y /\ real_le x y) /\ ~real_le (f x) (f y))
+  ==> (?x y. (P x /\ P y /\ real_le x y) /\ ~real_le (f y) (f x))
+  ==> (?x y z.
+           P x /\
+           P y /\
+           P z /\
+           real_lt x y /\
+           real_lt y z /\
+           (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+            real_lt (f y) (f x) /\ real_lt (f y) (f z))) [440]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),439;
+  (?x y. (P x /\ P y /\ real_le x y) /\ ~real_le (f x) (f y)) /\
+  (?x y. (P x /\ P y /\ real_le x y) /\ ~real_le (f y) (f x))
+  ==> (?x y z.
+           P x /\
+           P y /\
+           P z /\
+           real_lt x y /\
+           real_lt y z /\
+           (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+            real_lt (f y) (f x) /\ real_lt (f y) (f z))) [441]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [IMP_CONJ]),440;
+  ~((!x y. P x /\ P y /\ real_le x y ==> real_le (f x) (f y)) \/
+    (!x y. P x /\ P y /\ real_le x y ==> real_le (f y) (f x)))
+  ==> ~ ~(?x y z.
+              P x /\
+              P y /\
+              P z /\
+              real_lt x y /\
+              real_lt y z /\
+              (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+               real_lt (f y) (f x) /\ real_lt (f y) (f z))) [442]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_FORALL_THM; LEFT_IMP_EXISTS_THM; NOT_IMP; DE_MORGAN_THM]),441;
+  ~(?x y z.
+        P x /\
+        P y /\
+        P z /\
+        real_lt x y /\
+        real_lt y z /\
+        (real_lt (f x) (f y) /\ real_lt (f z) (f y) \/
+         real_lt (f y) (f x) /\ real_lt (f y) (f z)))
+  ==> (!x y. P x /\ P y /\ real_le x y ==> real_le (f x) (f y)) \/
+      (!x y. P x /\ P y /\ real_le x y ==> real_le (f y) (f x)) [443]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [GSYM CONTRAPOS_THM]),442;
+qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,443;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

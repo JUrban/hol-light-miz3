@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Quaternions/qnormalizer.hl": "0407b137bdb295f0677240bc2551ecf6984175e33f7e9d0a405f1c730e3e7c8a"
+  },
+  "loads": [
+    "Quaternions/qnormalizer.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Quaternions/make.ml",
+  "shared_needs_in_order": [
+    "Multivariate/derivatives.ml",
+    "Multivariate/complexes.ml"
+  ],
+  "original_driver_prefix_sha256": "56a8e20d0c78e17b5f7888a3e4444a5ae2d3612df55066a9c7bad00e9fc0acaf",
+  "original_driver_prefix_bytes": 686
+}

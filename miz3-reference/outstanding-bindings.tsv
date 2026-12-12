@@ -48,8 +48,28 @@ selector	producer	independent_checker	run	detail
 @binding:100/transcendence.ml:24140:4:zero_sum_algebraic_exp_algebraic:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
 @binding:100/transcendence.ml:4681:4:eval_const_x_pow:0	check_failed		runs/transcendence-progressive/1884678e095929b9ff04/	header=true errors=0,1,0
 @binding:100/transcendence.ml:8707:4:newton_identities_recurrence:0	check_failed		runs/transcendence-progressive/ca45d997737b2e072268/	header=true errors=0,1,0
+@binding:Autoformalization/fifteen_theorem.ml:17151:4:TERNARY_DISC10_TYPE6_SPECIAL:0	timeout		runs/fifteen-theorem-full/fd0a7e2556aa54daafbe/	360s
+@binding:Autoformalization/fifteen_theorem.ml:18408:4:TERNARY_DISC5_SECOND:0	timeout		runs/fifteen-theorem-full/fd0a7e2556aa54daafbe/	360s
+@binding:Autoformalization/fifteen_theorem.ml:21508:4:TERNARY_DISC7_TYPE1:0	timeout		runs/fifteen-theorem-full/6a4c311c40cdeb815c52/	360s
+@binding:Autoformalization/fifteen_theorem.ml:23179:4:DISC7_GENUS_REP_DESCEND49:0	check_failed		runs/fifteen-theorem-full/088fdc76ce56e77722ac/	Failure("ABS")
+@binding:Autoformalization/fifteen_theorem.ml:26395:4:CROSS124_GENERIC_OFFSET_FINITE_SHIFT:0	timeout		runs/fifteen-theorem-full/9aa537b2db209884810e/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27087:4:CROSS124_10_2_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27105:4:CROSS124_1_NEG1_3_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27123:4:CROSS124_10_3_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27159:4:CROSS124_0_NEG1_3_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27190:4:CROSS124_1_NEG1_4_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27221:4:CROSS124_0_NEG1_4_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27252:4:CROSS124_10_5_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27283:4:CROSS124_1_NEG1_6_BASE:0	timeout		runs/fifteen-theorem-full/736d6303888421ae5d08/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27314:4:CROSS124_10_6_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27345:4:CROSS124_0_NEG1_6_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27376:4:CROSS124_1_NEG1_7_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27407:4:CROSS124_0_NEG1_7_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
+@binding:Autoformalization/fifteen_theorem.ml:27853:4:CROSS124_10_7_ODD_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
 @binding:Autoformalization/fifteen_theorem.ml:3519:4:IQ_112_PARAMETERS:0	timeout		runs/fifteen-theorem-full/368c41ccc6bdb08db77e/	360s
+@binding:Autoformalization/fifteen_theorem.ml:3519:4:IQ_112_PARAMETERS:0	timeout		runs/fifteen-theorem-first-prefix/62f2ac2b3ea2842810c9/	360s
 @binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0	timeout		runs/fifteen-theorem-full/6a324374bf08a4da096a/	360s
+@binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0	timeout		runs/fifteen-theorem-first-prefix/3551890f465f68a96abb/	360s
 @binding:Autoformalization/fifteen_theorem.ml:5959:4:TERNARY_DISC3_TYPE5:0	timeout		runs/fifteen-theorem-full/a27041c2ada11c7989f5/	360s
 @binding:Autoformalization/fifteen_theorem.ml:7053:4:REP_113_DESCEND9:0	check_failed		runs/fifteen-theorem-full/a27041c2ada11c7989f5/	Failure("ABS")
 @binding:Autoformalization/fifteen_theorem.ml:9163:4:INT_YC123_NOT_10_4:0	timeout		runs/fifteen-theorem-full/1255b468a831736d9d3c/	360s

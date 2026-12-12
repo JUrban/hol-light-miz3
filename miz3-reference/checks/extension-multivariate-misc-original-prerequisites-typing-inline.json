@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/misc.ml": "f9830c7c0aceaf0b4fd368157e06bd05d5512e7005856bcc4dae384af0bb1cae"
+  },
+  "loads": [
+    "Multivariate/misc.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/card.ml",
+    "Library/floor.ml"
+  ],
+  "original_source_sha256": "53bdac5b7dec8d9aef0068e700f12760973429084152022a23f7859ac15ed387"
+}

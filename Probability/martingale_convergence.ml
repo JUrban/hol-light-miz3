@@ -31666,212 +31666,45 @@ proof
     proof
       signed_measure p mu /\
       (forall A. A IN prob_events p /\ prob p A = &0 ==> mu A = &0) [fact3] by REWRITE_RULE [absolutely_continuous], part2;
-      ((((==>) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          ((((=) :real->real->bool) ((mu :(A->bool)->real) (EMPTY :A->bool)))
-           ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-         (((!) :((num->A->bool)->bool)->bool)
-          (\(A :num->A->bool).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               (((!) :(num->bool)->bool)
-                (\(n :num).
-                 ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                   ((A :num->A->bool) (n :num)))
-                  ((prob_events :(A)prob_space->(A->bool)->bool)
-                   (p :(A)prob_space))))))
-              (((!) :(num->bool)->bool)
-               (\(i :num).
-                (((!) :(num->bool)->bool)
-                 (\(j :num).
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) (i :num)) (j :num))))
-                   (((DISJOINT :(A->bool)->(A->bool)->bool)
-                     ((A :num->A->bool) (i :num)))
-                    ((A :num->A->bool) (j :num))))))))))
-            (((((real_sums) :(num->real)->real->(num->bool)->bool)
-               (\(n :num).
-                ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-              ((mu :(A->bool)->real)
-               ((UNIONS :((A->bool)->bool)->A->bool)
-                ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                 (\(v :A->bool).
-                  (((?) :(num->bool)->bool)
-                   (\(n :num).
-                    ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                       (v :A->bool))
-                      ((((IN) :num->(num->bool)->bool) (n :num))
-                       (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-             ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))))))
-       ((((/\) :bool->bool->bool)
-         ((((=) :real->real->bool) ((mu :(A->bool)->real) (EMPTY :A->bool)))
-          ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-        (((!) :((num->A->bool)->bool)->bool)
-         (\(A :num->A->bool).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                  ((A :num->A->bool) (n :num))) (G :(A->bool)->bool)))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               (((!) :(num->bool)->bool)
-                (\(j :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (i :num)) (j :num))))
-                  (((DISJOINT :(A->bool)->(A->bool)->bool)
-                    ((A :num->A->bool) (i :num)))
-                   ((A :num->A->bool) (j :num))))))))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num).
-               ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                      (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))))))) [sufficient10]
+      mu {} = &0 /\
+      (forall A.
+           (forall n. A n IN prob_events p) /\
+           (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+           ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+               ((from) 0))
+      ==> mu {} = &0 /\
+          (forall A.
+               (forall n. A n IN G) /\
+               (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+               ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+                   ((from) 0)) [sufficient10]
       proof
-        assume ((((/\) :bool->bool->bool)
-          ((((=) :real->real->bool) ((mu :(A->bool)->real) (EMPTY :A->bool)))
-           ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-         (((!) :((num->A->bool)->bool)->bool)
-          (\(A :num->A->bool).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               (((!) :(num->bool)->bool)
-                (\(n :num).
-                 ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                   ((A :num->A->bool) (n :num)))
-                  ((prob_events :(A)prob_space->(A->bool)->bool)
-                   (p :(A)prob_space))))))
-              (((!) :(num->bool)->bool)
-               (\(i :num).
-                (((!) :(num->bool)->bool)
-                 (\(j :num).
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) (i :num)) (j :num))))
-                   (((DISJOINT :(A->bool)->(A->bool)->bool)
-                     ((A :num->A->bool) (i :num)))
-                    ((A :num->A->bool) (j :num))))))))))
-            (((((real_sums) :(num->real)->real->(num->bool)->bool)
-               (\(n :num).
-                ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-              ((mu :(A->bool)->real)
-               ((UNIONS :((A->bool)->bool)->A->bool)
-                ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                 (\(v :A->bool).
-                  (((?) :(num->bool)->bool)
-                   (\(n :num).
-                    ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                       (v :A->bool))
-                      ((((IN) :num->(num->bool)->bool) (n :num))
-                       (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-             ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))))) [hyp4];
+        assume mu {} = &0 /\
+        (forall A.
+             (forall n. A n IN prob_events p) /\
+             (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+             ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+                 ((from) 0)) [hyp4];
         mu {} = &0 [part7] by MESON_TAC, hyp4;
-        (((!) :((num->A->bool)->bool)->bool)
-         (\(A :num->A->bool).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                  ((A :num->A->bool) (n :num)))
-                 ((prob_events :(A)prob_space->(A->bool)->bool)
-                  (p :(A)prob_space))))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               (((!) :(num->bool)->bool)
-                (\(j :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (i :num)) (j :num))))
-                  (((DISJOINT :(A->bool)->(A->bool)->bool)
-                    ((A :num->A->bool) (i :num))) ((A :num->A->bool) (j :num))))))))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num). ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool) (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))))) [part8] by MESON_TAC, hyp4;
-        (((!) :((num->A->bool)->bool)->bool)
-         (\(A :num->A->bool).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                  ((A :num->A->bool) (n :num))) (G :(A->bool)->bool)))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               (((!) :(num->bool)->bool)
-                (\(j :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (i :num)) (j :num))))
-                  (((DISJOINT :(A->bool)->(A->bool)->bool)
-                    ((A :num->A->bool) (i :num))) ((A :num->A->bool) (j :num))))))))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num). ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool) (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))))) [sufficient11]
+        forall A.
+            (forall n. A n IN prob_events p) /\
+            (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+            ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+                ((from) 0) [part8] by MESON_TAC, hyp4;
+        forall A.
+            (forall n. A n IN G) /\
+            (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+            ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+                ((from) 0) [sufficient11]
         proof
           let A be num->A->bool;
           assume (forall n. A n IN G) /\ (forall i j. ~(i = j) ==> DISJOINT (A i) (A j)) [hyp5];
           forall n. A n IN G [part9] by MESON_TAC, hyp5;
           forall i j. ~(i = j) ==> DISJOINT (A i) (A j) [part10] by MESON_TAC, hyp5;
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                  ((A :num->A->bool) (n :num)))
-                 ((prob_events :(A)prob_space->(A->bool)->bool)
-                  (p :(A)prob_space))))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               (((!) :(num->bool)->bool)
-                (\(j :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (i :num)) (j :num))))
-                  (((DISJOINT :(A->bool)->(A->bool)->bool)
-                    ((A :num->A->bool) (i :num))) ((A :num->A->bool) (j :num))))))))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num). ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool) (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))) [fact4] by SPEC `A:num->A->bool`, part8;
+          (forall n. A n IN prob_events p) /\
+          (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+          ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+              ((from) 0) [fact4] by SPEC `A:num->A->bool`, part8;
           G SUBSET prob_events p [fact5] by MATCH_MP_TAC SUB_SIGMA_ALGEBRA_SUBSET, part;
           (forall n. A n IN prob_events p) /\
           (forall i j. ~(i = j) ==> DISJOINT (A i) (A j)) [first]
@@ -31879,238 +31712,44 @@ proof
             thus forall n. A n IN prob_events p by ASM_MESON_TAC [SUBSET], part, part7, part9, part10, fact5;
             thus forall i j. ~(i = j) ==> DISJOINT (A i) (A j) by ASM_REWRITE_TAC [], part10;
           end;
-          ((((==>) :bool->bool->bool)
-            (((((real_sums) :(num->real)->real->(num->bool)->bool)
-               (\(n :num). ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-              ((mu :(A->bool)->real)
-               ((UNIONS :((A->bool)->bool)->A->bool)
-                ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                 (\(v :A->bool).
-                  (((?) :(num->bool)->bool)
-                   (\(n :num).
-                    ((((SETSPEC :(A->bool)->bool->(A->bool)->bool) (v :A->bool))
-                      ((((IN) :num->(num->bool)->bool) (n :num))
-                       (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-             ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num). ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool) (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))) [second] by REWRITE_TAC [];
-          ((((==>) :bool->bool->bool)
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                (((!) :(num->bool)->bool)
-                 (\(n :num).
-                  ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                    ((A :num->A->bool) (n :num)))
-                   ((prob_events :(A)prob_space->(A->bool)->bool)
-                    (p :(A)prob_space))))))
-               (((!) :(num->bool)->bool)
-                (\(i :num).
-                 (((!) :(num->bool)->bool)
-                  (\(j :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (i :num)) (j :num))))
-                    (((DISJOINT :(A->bool)->(A->bool)->bool)
-                      ((A :num->A->bool) (i :num))) ((A :num->A->bool) (j :num))))))))))
-             (((((real_sums) :(num->real)->real->(num->bool)->bool)
-                (\(n :num). ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-               ((mu :(A->bool)->real)
-                ((UNIONS :((A->bool)->bool)->A->bool)
-                 ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                  (\(v :A->bool).
-                   (((?) :(num->bool)->bool)
-                    (\(n :num).
-                     ((((SETSPEC :(A->bool)->bool->(A->bool)->bool) (v :A->bool))
-                       ((((IN) :num->(num->bool)->bool) (n :num))
-                        (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-              ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num). ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool) (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))) [sufficient12] by ANTS_TAC, part, part7, part9, part10, fact5, first, second;
+          ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)})) ((from) 0)
+          ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+              ((from) 0) [second] by REWRITE_TAC [];
+          ((forall n. A n IN prob_events p) /\
+           (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+           ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+               ((from) 0))
+          ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+              ((from) 0) [sufficient12] by ANTS_TAC, part, part7, part9, part10, fact5, first, second;
         qed by MATCH_MP_TAC, sufficient12, fact4;
       qed by ASM_REWRITE_TAC [], part, part7, part8, sufficient11;
-      ((((==>) :bool->bool->bool)
-        (((signed_measure :(A)prob_space->((A->bool)->real)->bool)
-          (p :(A)prob_space)) (mu :(A->bool)->real)))
-       ((((/\) :bool->bool->bool)
-         ((((=) :real->real->bool) ((mu :(A->bool)->real) (EMPTY :A->bool)))
-          ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-        (((!) :((num->A->bool)->bool)->bool)
-         (\(A :num->A->bool).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                  ((A :num->A->bool) (n :num))) (G :(A->bool)->bool)))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               (((!) :(num->bool)->bool)
-                (\(j :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (i :num)) (j :num))))
-                  (((DISJOINT :(A->bool)->(A->bool)->bool)
-                    ((A :num->A->bool) (i :num)))
-                   ((A :num->A->bool) (j :num))))))))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num).
-               ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                      (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))))))) [sufficient9] by REWRITE_TAC [signed_measure], sufficient10;
-      ((((==>) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((signed_measure :(A)prob_space->((A->bool)->real)->bool)
-            (p :(A)prob_space)) (mu :(A->bool)->real)))
-         (((!) :((A->bool)->bool)->bool)
-          (\(A :A->bool).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((IN) :(A->bool)->((A->bool)->bool)->bool) (A :A->bool))
-                ((prob_events :(A)prob_space->(A->bool)->bool)
-                 (p :(A)prob_space))))
-              ((((=) :real->real->bool)
-                (((prob :(A)prob_space->(A->bool)->real) (p :(A)prob_space))
-                 (A :A->bool)))
-               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
-            ((((=) :real->real->bool) ((mu :(A->bool)->real) (A :A->bool)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))))
-       ((((/\) :bool->bool->bool)
-         ((((=) :real->real->bool) ((mu :(A->bool)->real) (EMPTY :A->bool)))
-          ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-        (((!) :((num->A->bool)->bool)->bool)
-         (\(A :num->A->bool).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                  ((A :num->A->bool) (n :num))) (G :(A->bool)->bool)))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               (((!) :(num->bool)->bool)
-                (\(j :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (i :num)) (j :num))))
-                  (((DISJOINT :(A->bool)->(A->bool)->bool)
-                    ((A :num->A->bool) (i :num)))
-                   ((A :num->A->bool) (j :num))))))))))
-           (((((real_sums) :(num->real)->real->(num->bool)->bool)
-              (\(n :num).
-               ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-             ((mu :(A->bool)->real)
-              ((UNIONS :((A->bool)->bool)->A->bool)
-               ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-                (\(v :A->bool).
-                 (((?) :(num->bool)->bool)
-                  (\(n :num).
-                   ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                      (v :A->bool))
-                     ((((IN) :num->(num->bool)->bool) (n :num))
-                      (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-            ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))))))) [sufficient8] by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC (K ALL_TAC)), part, sufficient9;
-      ((((/\) :bool->bool->bool)
-        ((((=) :real->real->bool) ((mu :(A->bool)->real) (EMPTY :A->bool)))
-         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-       (((!) :((num->A->bool)->bool)->bool)
-        (\(A :num->A->bool).
-         ((((==>) :bool->bool->bool)
-           ((((/\) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(n :num).
-               ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                 ((A :num->A->bool) (n :num))) (G :(A->bool)->bool)))))
-            (((!) :(num->bool)->bool)
-             (\(i :num).
-              (((!) :(num->bool)->bool)
-               (\(j :num).
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (i :num)) (j :num))))
-                 (((DISJOINT :(A->bool)->(A->bool)->bool)
-                   ((A :num->A->bool) (i :num)))
-                  ((A :num->A->bool) (j :num))))))))))
-          (((((real_sums) :(num->real)->real->(num->bool)->bool)
-             (\(n :num).
-              ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-            ((mu :(A->bool)->real)
-             ((UNIONS :((A->bool)->bool)->A->bool)
-              ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-               (\(v :A->bool).
-                (((?) :(num->bool)->bool)
-                 (\(n :num).
-                  ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                     (v :A->bool))
-                    ((((IN) :num->(num->bool)->bool) (n :num))
-                     (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-           ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))))) [sufficient7] by MATCH_MP_TAC, sufficient8, fact3;
-      ((((/\) :bool->bool->bool)
-        ((((=) :real->real->bool) ((mu :(A->bool)->real) (EMPTY :A->bool)))
-         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-       (((!) :((num->A->bool)->bool)->bool)
-        (\(A :num->A->bool).
-         ((((==>) :bool->bool->bool)
-           ((((/\) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(n :num).
-               ((((IN) :(A->bool)->((A->bool)->bool)->bool)
-                 ((A :num->A->bool) (n :num)))
-                ((prob_events :(A)prob_space->(A->bool)->bool)
-                 (((restrict_prob_space :(A)prob_space->((A->bool)->bool)->(A)prob_space)
-                   (p :(A)prob_space)) (G :(A->bool)->bool)))))))
-            (((!) :(num->bool)->bool)
-             (\(i :num).
-              (((!) :(num->bool)->bool)
-               (\(j :num).
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (i :num)) (j :num))))
-                 (((DISJOINT :(A->bool)->(A->bool)->bool)
-                   ((A :num->A->bool) (i :num)))
-                  ((A :num->A->bool) (j :num))))))))))
-          (((((real_sums) :(num->real)->real->(num->bool)->bool)
-             (\(n :num).
-              ((mu :(A->bool)->real) ((A :num->A->bool) (n :num)))))
-            ((mu :(A->bool)->real)
-             ((UNIONS :((A->bool)->bool)->A->bool)
-              ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-               (\(v :A->bool).
-                (((?) :(num->bool)->bool)
-                 (\(n :num).
-                  ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                     (v :A->bool))
-                    ((((IN) :num->(num->bool)->bool) (n :num))
-                     (UNIV :num->bool))) ((A :num->A->bool) (n :num))))))))))
-           ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))))) [sufficient6] by ASM_SIMP_TAC [RESTRICT_PROB_SPACE_EVENTS], part, part2, sufficient7;
+      signed_measure p mu
+      ==> mu {} = &0 /\
+          (forall A.
+               (forall n. A n IN G) /\
+               (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+               ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+                   ((from) 0)) [sufficient9] by REWRITE_TAC [signed_measure], sufficient10;
+      signed_measure p mu /\
+      (forall A. A IN prob_events p /\ prob p A = &0 ==> mu A = &0)
+      ==> mu {} = &0 /\
+          (forall A.
+               (forall n. A n IN G) /\
+               (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+               ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+                   ((from) 0)) [sufficient8] by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC (K ALL_TAC)), part, sufficient9;
+      mu {} = &0 /\
+      (forall A.
+           (forall n. A n IN G) /\
+           (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+           ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+               ((from) 0)) [sufficient7] by MATCH_MP_TAC, sufficient8, fact3;
+      mu {} = &0 /\
+      (forall A.
+           (forall n. A n IN prob_events (restrict_prob_space p G)) /\
+           (forall i j. ~(i = j) ==> DISJOINT (A i) (A j))
+           ==> ((\n. mu (A n)) real_sums mu (UNIONS {A n | n IN (:num)}))
+               ((from) 0)) [sufficient6] by ASM_SIMP_TAC [RESTRICT_PROB_SPACE_EVENTS], part, part2, sufficient7;
     qed by REWRITE_TAC [signed_measure], sufficient6;
     thus forall A. A IN G /\ prob p A = &0 ==> mu A = &0
     proof
@@ -77175,90 +76814,21 @@ let KRONECKER_RESCALED = Miz3_inline.prove
          ==> ((\n. inv(&1 + sum(0..n) v) *
                    sum(0..n) (\k. a k * (&1 + sum(0..k) v)))
               ---> &0) sequentially`,
-  ("@binding:Probability/martingale_convergence.ml:12976:4:KRONECKER_RESCALED:0", {miz|!a v. (((((==>) :bool->bool->bool)
-  ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(k :num).
-      (((real_le :real->real->bool)
-        ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-       ((v :num->real) (k :num))))))
-   ((((/\) :bool->bool->bool)
-     (((real_summable :(num->bool)->(num->real)->bool)
-       ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-      (a :num->real)))
-    (((!) :(real->bool)->bool)
-     (\(M :real).
-      (((?) :(num->bool)->bool)
-       (\(N :num).
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          ((((==>) :bool->bool->bool)
-            ((((<=) :num->num->bool) (N :num)) (n :num)))
-           (((real_le :real->real->bool) (M :real))
-            (((real_add :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (((sum :(num->bool)->(num->real)->real)
-               ((((..) :num->num->num->bool)
-                 ((NUMERAL :num->num) (_0 :num))) (n :num)))
-              (v :num->real))))))))))))))
- (((((--->) :(num->real)->real->(num)net->bool)
-    (\(n :num).
-     (((real_mul :real->real->real)
-       ((real_inv :real->real)
-        (((real_add :real->real->real)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-         (((sum :(num->bool)->(num->real)->real)
-           ((((..) :num->num->num->bool)
-             ((NUMERAL :num->num) (_0 :num))) (n :num)))
-          (v :num->real)))))
-      (((sum :(num->bool)->(num->real)->real)
-        ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-         (n :num)))
-       (\(k :num).
-        (((real_mul :real->real->real) ((a :num->real) (k :num)))
-         (((real_add :real->real->real)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((sum :(num->bool)->(num->real)->real)
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) (_0 :num))) (k :num)))
-           (v :num->real)))))))))
-   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-  (sequentially :(num)net))))
+  ("@binding:Probability/martingale_convergence.ml:12976:4:KRONECKER_RESCALED:0", {miz|!a v. ((forall k. &0 <= v k) /\
+real_summable ((from) 0) a /\
+(forall M. exists N. forall n. N <= n ==> M <= &1 + sum (0..n) v)
+==> ((\n.
+          inv (&1 + sum (0..n) v) *
+          sum (0..n) (\k. a k * (&1 + sum (0..k) v))) --->
+     &0)
+    sequentially)
 proof
   let a v be num->real;
-  assume ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(k :num).
-      (((real_le :real->real->bool)
-        ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-       ((v :num->real) (k :num))))))
-   ((((/\) :bool->bool->bool)
-     (((real_summable :(num->bool)->(num->real)->bool)
-       ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-      (a :num->real)))
-    (((!) :(real->bool)->bool)
-     (\(M :real).
-      (((?) :(num->bool)->bool)
-       (\(N :num).
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          ((((==>) :bool->bool->bool)
-            ((((<=) :num->num->bool) (N :num)) (n :num)))
-           (((real_le :real->real->bool) (M :real))
-            (((real_add :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (((sum :(num->bool)->(num->real)->real)
-               ((((..) :num->num->num->bool)
-                 ((NUMERAL :num->num) (_0 :num))) (n :num)))
-              (v :num->real))))))))))))) [hyp];
+  assume (forall k. &0 <= v k) /\
+  real_summable ((from) 0) a /\
+  (forall M. exists N. forall n. N <= n ==> M <= &1 + sum (0..n) v) [hyp];
   forall k. &0 <= v k [part] by MESON_TAC, hyp;
-  (((real_summable :(num->bool)->(num->real)->bool)
-    ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-   (a :num->real)) [part2] by MESON_TAC, hyp;
+  real_summable ((from) 0) a [part2] by MESON_TAC, hyp;
   forall M. exists N. forall n. N <= n ==> M <= &1 + sum (0..n) v [part3] by MESON_TAC, hyp;
   forall n. &0 < &1 + sum (0..n) v [fact]
   proof
@@ -77274,41 +76844,9 @@ proof
     let n be num;
     &0 < &1 + sum (0..n) v [sufficient7] by ASM_REWRITE_TAC [], fact;
   qed by MATCH_MP_TAC (REAL_ARITH `&0 < x ==> ~(x = &0)`), sufficient7;
-  ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(n :num).
-      (((real_le :real->real->bool)
-        (((real_add :real->real->real)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-         (((sum :(num->bool)->(num->real)->real)
-           ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-            (n :num))) (v :num->real))))
-       (((real_add :real->real->real)
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-           ((((+) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-         (v :num->real)))))))
-   (((real_summable :(num->bool)->(num->real)->bool)
-     ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-    (\(k :num).
-     (((real_div :real->real->real)
-       (((real_mul :real->real->real) ((a :num->real) (k :num)))
-        (((real_add :real->real->real)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-         (((sum :(num->bool)->(num->real)->real)
-           ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-            (k :num))) (v :num->real)))))
-      (((real_add :real->real->real)
-        ((real_of_num :num->real)
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-       (((sum :(num->bool)->(num->real)->real)
-         ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-          (k :num))) (v :num->real))))))) [sufficient4]
+  (forall n. &1 + sum (0..n) v <= &1 + sum (0..n + 1) v) /\
+  real_summable ((from) 0)
+  (\k. (a k * (&1 + sum (0..k) v)) / (&1 + sum (0..k) v)) [sufficient4]
   proof
     thus forall n. &1 + sum (0..n) v <= &1 + sum (0..n + 1) v
     proof
@@ -77320,23 +76858,8 @@ proof
       [ARITH_RULE `n + 1 = SUC n`;
       SUM_CLAUSES_NUMSEG;
       ARITH_RULE `0 <= SUC n`], sufficient6;
-    thus (((real_summable :(num->bool)->(num->real)->bool)
-      ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-     (\(k :num).
-      (((real_div :real->real->real)
-        (((real_mul :real->real->real) ((a :num->real) (k :num)))
-         (((real_add :real->real->real)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((sum :(num->bool)->(num->real)->real)
-            ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-             (k :num))) (v :num->real)))))
-       (((real_add :real->real->real)
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-           (k :num))) (v :num->real))))))
+    thus real_summable ((from) 0)
+    (\k. (a k * (&1 + sum (0..k) v)) / (&1 + sum (0..k) v))
     proof
       (\k. (a k * (&1 + sum (0..k) v)) / (&1 + sum (0..k) v)) = a [first]
       proof
@@ -77353,317 +76876,43 @@ proof
               (&1 + sum (0..k) v)) = a`
       SUBST1_TAC, part, part2, part3, fact, fact2, first, part2;
   end;
-  ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(n :num).
-      (((real_lt :real->real->bool)
-        ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-       (((real_add :real->real->real)
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-           (n :num))) (v :num->real)))))))
-   ((((/\) :bool->bool->bool)
-     (((!) :(num->bool)->bool)
-      (\(n :num).
-       (((real_le :real->real->bool)
-         (((real_add :real->real->real)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((sum :(num->bool)->(num->real)->real)
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) (_0 :num))) (n :num))) (v :num->real))))
-        (((real_add :real->real->real)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-         (((sum :(num->bool)->(num->real)->real)
-           ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-            ((((+) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-          (v :num->real)))))))
-    ((((/\) :bool->bool->bool)
-      (((!) :(real->bool)->bool)
-       (\(M :real).
-        (((?) :(num->bool)->bool)
-         (\(N :num).
-          (((!) :(num->bool)->bool)
-           (\(n :num).
-            ((((==>) :bool->bool->bool)
-              ((((<=) :num->num->bool) (N :num)) (n :num)))
-             (((real_le :real->real->bool) (M :real))
-              (((real_add :real->real->real)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((sum :(num->bool)->(num->real)->real)
-                 ((((..) :num->num->num->bool)
-                   ((NUMERAL :num->num) (_0 :num))) (n :num)))
-                (v :num->real))))))))))))
-     (((real_summable :(num->bool)->(num->real)->bool)
-       ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-      (\(k :num).
-       (((real_div :real->real->real)
-         (((real_mul :real->real->real) ((a :num->real) (k :num)))
-          (((real_add :real->real->real)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((sum :(num->bool)->(num->real)->real)
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) (_0 :num))) (k :num)))
-            (v :num->real)))))
-        (((real_add :real->real->real)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-         (((sum :(num->bool)->(num->real)->real)
-           ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-            (k :num))) (v :num->real))))))))) [sufficient3] by ASM_REWRITE_TAC [], part, part2, part3, fact, fact2, sufficient4;
-  ((((==>) :bool->bool->bool)
-    ((((==>) :bool->bool->bool)
-      ((((/\) :bool->bool->bool)
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          (((real_lt :real->real->bool)
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-           (((real_add :real->real->real)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            (((sum :(num->bool)->(num->real)->real)
-              ((((..) :num->num->num->bool)
-                ((NUMERAL :num->num) (_0 :num))) (n :num)))
-             (v :num->real)))))))
-       ((((/\) :bool->bool->bool)
-         (((!) :(num->bool)->bool)
-          (\(n :num).
-           (((real_le :real->real->bool)
-             (((real_add :real->real->real)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((sum :(num->bool)->(num->real)->real)
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) (_0 :num))) (n :num)))
-               (v :num->real))))
-            (((real_add :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (((sum :(num->bool)->(num->real)->real)
-               ((((..) :num->num->num->bool)
-                 ((NUMERAL :num->num) (_0 :num)))
-                ((((+) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              (v :num->real)))))))
-        ((((/\) :bool->bool->bool)
-          (((!) :(real->bool)->bool)
-           (\(M :real).
-            (((?) :(num->bool)->bool)
-             (\(N :num).
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((==>) :bool->bool->bool)
-                  ((((<=) :num->num->bool) (N :num)) (n :num)))
-                 (((real_le :real->real->bool) (M :real))
-                  (((real_add :real->real->real)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (((sum :(num->bool)->(num->real)->real)
-                     ((((..) :num->num->num->bool)
-                       ((NUMERAL :num->num) (_0 :num))) (n :num)))
-                    (v :num->real))))))))))))
-         (((real_summable :(num->bool)->(num->real)->bool)
-           ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-          (\(k :num).
-           (((real_div :real->real->real)
-             (((real_mul :real->real->real) ((a :num->real) (k :num)))
-              (((real_add :real->real->real)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((sum :(num->bool)->(num->real)->real)
-                 ((((..) :num->num->num->bool)
-                   ((NUMERAL :num->num) (_0 :num))) (k :num)))
-                (v :num->real)))))
-            (((real_add :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (((sum :(num->bool)->(num->real)->real)
-               ((((..) :num->num->num->bool)
-                 ((NUMERAL :num->num) (_0 :num))) (k :num)))
-              (v :num->real))))))))))
-     (((((--->) :(num->real)->real->(num)net->bool)
-        (\(n :num).
-         (((real_mul :real->real->real)
-           ((real_inv :real->real)
-            (((real_add :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (((sum :(num->bool)->(num->real)->real)
-               ((((..) :num->num->num->bool)
-                 ((NUMERAL :num->num) (_0 :num))) (n :num)))
-              (v :num->real)))))
-          (((sum :(num->bool)->(num->real)->real)
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) (_0 :num))) (n :num)))
-           (\(k :num).
-            (((real_mul :real->real->real) ((a :num->real) (k :num)))
-             (((real_add :real->real->real)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((sum :(num->bool)->(num->real)->real)
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) (_0 :num))) (k :num)))
-               (v :num->real)))))))))
-       ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-      (sequentially :(num)net))))
-   (((((--->) :(num->real)->real->(num)net->bool)
-      (\(n :num).
-       (((real_mul :real->real->real)
-         ((real_inv :real->real)
-          (((real_add :real->real->real)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((sum :(num->bool)->(num->real)->real)
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) (_0 :num))) (n :num)))
-            (v :num->real)))))
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-           (n :num)))
-         (\(k :num).
-          (((real_mul :real->real->real) ((a :num->real) (k :num)))
-           (((real_add :real->real->real)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            (((sum :(num->bool)->(num->real)->real)
-              ((((..) :num->num->num->bool)
-                ((NUMERAL :num->num) (_0 :num))) (k :num)))
-             (v :num->real)))))))))
-     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-    (sequentially :(num)net))) [sufficient2] by DISCH_THEN MATCH_MP_TAC, part, part2, part3, fact, fact2, sufficient3;
-  ((((==>) :bool->bool->bool)
-    ((((==>) :bool->bool->bool)
-      ((((/\) :bool->bool->bool)
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          (((real_lt :real->real->bool)
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-           ((\(n :num).
-             (((real_add :real->real->real)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((sum :(num->bool)->(num->real)->real)
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) (_0 :num))) (n :num)))
-               (v :num->real)))) (n :num))))))
-       ((((/\) :bool->bool->bool)
-         (((!) :(num->bool)->bool)
-          (\(n :num).
-           (((real_le :real->real->bool)
-             ((\(n :num).
-               (((real_add :real->real->real)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (((sum :(num->bool)->(num->real)->real)
-                  ((((..) :num->num->num->bool)
-                    ((NUMERAL :num->num) (_0 :num))) (n :num)))
-                 (v :num->real)))) (n :num)))
-            ((\(n :num).
-              (((real_add :real->real->real)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((sum :(num->bool)->(num->real)->real)
-                 ((((..) :num->num->num->bool)
-                   ((NUMERAL :num->num) (_0 :num))) (n :num)))
-                (v :num->real))))
-             ((((+) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-        ((((/\) :bool->bool->bool)
-          (((!) :(real->bool)->bool)
-           (\(M :real).
-            (((?) :(num->bool)->bool)
-             (\(N :num).
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                ((((==>) :bool->bool->bool)
-                  ((((<=) :num->num->bool) (N :num)) (n :num)))
-                 (((real_le :real->real->bool) (M :real))
-                  ((\(n :num).
-                    (((real_add :real->real->real)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                     (((sum :(num->bool)->(num->real)->real)
-                       ((((..) :num->num->num->bool)
-                         ((NUMERAL :num->num) (_0 :num))) (n :num)))
-                      (v :num->real)))) (n :num)))))))))))
-         (((real_summable :(num->bool)->(num->real)->bool)
-           ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
-          (\(k :num).
-           (((real_div :real->real->real)
-             ((\(k :num).
-               (((real_mul :real->real->real) ((a :num->real) (k :num)))
-                (((real_add :real->real->real)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (((sum :(num->bool)->(num->real)->real)
-                   ((((..) :num->num->num->bool)
-                     ((NUMERAL :num->num) (_0 :num))) (k :num)))
-                  (v :num->real))))) (k :num)))
-            ((\(n :num).
-              (((real_add :real->real->real)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((sum :(num->bool)->(num->real)->real)
-                 ((((..) :num->num->num->bool)
-                   ((NUMERAL :num->num) (_0 :num))) (n :num)))
-                (v :num->real)))) (k :num)))))))))
-     (((((--->) :(num->real)->real->(num)net->bool)
-        (\(n :num).
-         (((real_mul :real->real->real)
-           ((real_inv :real->real)
-            ((\(n :num).
-              (((real_add :real->real->real)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((sum :(num->bool)->(num->real)->real)
-                 ((((..) :num->num->num->bool)
-                   ((NUMERAL :num->num) (_0 :num))) (n :num)))
-                (v :num->real)))) (n :num))))
-          (((sum :(num->bool)->(num->real)->real)
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) (_0 :num))) (n :num)))
-           (\(k :num).
-            (((real_mul :real->real->real) ((a :num->real) (k :num)))
-             (((real_add :real->real->real)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((sum :(num->bool)->(num->real)->real)
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) (_0 :num))) (k :num)))
-               (v :num->real)))))))))
-       ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-      (sequentially :(num)net))))
-   (((((--->) :(num->real)->real->(num)net->bool)
-      (\(n :num).
-       (((real_mul :real->real->real)
-         ((real_inv :real->real)
-          (((real_add :real->real->real)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((sum :(num->bool)->(num->real)->real)
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) (_0 :num))) (n :num)))
-            (v :num->real)))))
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-           (n :num)))
-         (\(k :num).
-          (((real_mul :real->real->real) ((a :num->real) (k :num)))
-           (((real_add :real->real->real)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            (((sum :(num->bool)->(num->real)->real)
-              ((((..) :num->num->num->bool)
-                ((NUMERAL :num->num) (_0 :num))) (k :num)))
-             (v :num->real)))))))))
-     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-    (sequentially :(num)net))) [sufficient] by REWRITE_TAC [BETA_THM], sufficient2;
+  (forall n. &0 < &1 + sum (0..n) v) /\
+  (forall n. &1 + sum (0..n) v <= &1 + sum (0..n + 1) v) /\
+  (forall M. exists N. forall n. N <= n ==> M <= &1 + sum (0..n) v) /\
+  real_summable ((from) 0)
+  (\k. (a k * (&1 + sum (0..k) v)) / (&1 + sum (0..k) v)) [sufficient3] by ASM_REWRITE_TAC [], part, part2, part3, fact, fact2, sufficient4;
+  ((forall n. &0 < &1 + sum (0..n) v) /\
+   (forall n. &1 + sum (0..n) v <= &1 + sum (0..n + 1) v) /\
+   (forall M. exists N. forall n. N <= n ==> M <= &1 + sum (0..n) v) /\
+   real_summable ((from) 0)
+   (\k. (a k * (&1 + sum (0..k) v)) / (&1 + sum (0..k) v))
+   ==> ((\n.
+             inv (&1 + sum (0..n) v) *
+             sum (0..n) (\k. a k * (&1 + sum (0..k) v))) --->
+        &0)
+       sequentially)
+  ==> ((\n.
+            inv (&1 + sum (0..n) v) *
+            sum (0..n) (\k. a k * (&1 + sum (0..k) v))) --->
+       &0)
+      sequentially [sufficient2] by DISCH_THEN MATCH_MP_TAC, part, part2, part3, fact, fact2, sufficient3;
+  ((forall n. &0 < (\n. &1 + sum (0..n) v) n) /\
+   (forall n.
+        (\n. &1 + sum (0..n) v) n <= (\n. &1 + sum (0..n) v) (n + 1)) /\
+   (forall M.
+        exists N. forall n. N <= n ==> M <= (\n. &1 + sum (0..n) v) n) /\
+   real_summable ((from) 0)
+   (\k. (\k. a k * (&1 + sum (0..k) v)) k / (\n. &1 + sum (0..n) v) k)
+   ==> ((\n.
+             inv ((\n. &1 + sum (0..n) v) n) *
+             sum (0..n) (\k. a k * (&1 + sum (0..k) v))) --->
+        &0)
+       sequentially)
+  ==> ((\n.
+            inv (&1 + sum (0..n) v) *
+            sum (0..n) (\k. a k * (&1 + sum (0..k) v))) --->
+       &0)
+      sequentially [sufficient] by REWRITE_TAC [BETA_THM], sufficient2;
 qed by MP_TAC
   (ISPECL
      [`\k. (a:num->real) k * (&1 + sum(0..k) (v:num->real))`;

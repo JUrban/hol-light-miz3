@@ -18,7 +18,6 @@ Jordan/jordan_curve_theorem.ml	1028	82990	187
 100/piseries.ml	85	80415	89
 Library/grouptheory.ml	1207	79794	205
 Library/fieldtheory.ml	344	76390	187
-Multivariate/misc.ml	180	73717	170
 Unity/mk_leadsto.ml	183	71922	65
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	64668	149
@@ -26,6 +25,7 @@ Multivariate/paracompact.ml	35	64185	189
 Logic/unif.ml	66	63820	179
 Library/card.ml	286	62204	165
 Library/wo.ml	146	60490	93
+Multivariate/misc.ml	180	51250	170
 Logic/given.ml	73	47024	169
 Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
@@ -33,6 +33,7 @@ Library/analysis.ml	483	43918	113
 Multivariate/determinants.ml	319	42543	165
 Library/primitive.ml	57	40733	114
 Library/permutations.ml	140	37135	100
+Autoformalization/fifteen_theorem.ml	961	36869	65
 Logic/skolem.ml	31	34434	131
 Geometric_Algebra/geometricalgebra.ml	216	34315	125
 Library/pocklington.ml	201	33656	127
@@ -161,7 +162,6 @@ Jordan/float.ml	97	3923	45
 Quaternions/qisom.hl	37	3823	51
 Examples/gcdrecurrence.ml	15	3776	31
 Multivariate/geom.ml	97	3769	52
-Probability/martingale_convergence.ml	339	3767	83
 real.ml	329	3627	34
 Multivariate/homology.ml	322	3620	94
 Library/binomial.ml	31	3591	44
@@ -192,6 +192,7 @@ Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61
 Probability/independence.ml	38	2457	59
 normalizer.ml	2	2440	21
+Probability/martingale_convergence.ml	339	2427	74
 GL/misc.ml	24	2413	68
 Rqe/signs_thms.ml	22	2337	16
 Library/agm.ml	7	2329	25
@@ -413,7 +414,6 @@ bool.ml	1	1	1
 100/primerecip.ml	7	0	0
 Arithmetic/make.ml	0	0	0
 Arithmetic/pa.ml	1	0	0
-Autoformalization/fifteen_theorem.ml	0	0	0
 Autoformalization/three_squares.ml	0	0	0
 Boyer_Moore/boyer-moore.ml	0	0	0
 Boyer_Moore/counterexample.ml	0	0	0
@@ -563,7 +563,7 @@ QBF/mygraph.ml	0	0	0
 QBF/qbfr.ml	0	0	0
 Quaternions/make.ml	0	0	0
 Quaternions/qcalc.hl	1	0	0
-Quaternions/qnormalizer.hl	1	0	0
+Quaternions/qnormalizer.hl	15	0	0
 RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	0	0	0
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	150	0	0
 RichterHilbertAxiomGeometry/miz3/make.ml	0	0	0

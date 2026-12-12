@@ -34,13 +34,16 @@ let QUAT_POLY_CONV : conv =
   (* ---------------------------------------------------------------------- *)
 
   let POW_MUL_FUSE_CONV : conv =
-    let th1 = prove
+    let th1 = Miz3_inline.prove
      (`(!x m n. x:quat pow m * x pow n = x pow (m + n)) /\
        (!x n. x:quat * x pow n = x pow (n + 1)) /\
        (!x n. x:quat pow n * x = x pow (n + 1)) /\
        (!x. x:quat * x = x pow 2)`,
-      REWRITE_TAC[QUAT_POW_ADD; QUAT_POW_1; QUAT_POW_2] THEN
-      REWRITE_TAC[GSYM quat_pow; GSYM QUAT_POW_SUC_ALT]) in
+      ("@binding:Quaternions/qnormalizer.hl:36:14:__miz3_local_1529:0", {miz|(forall x m n. x pow m * x pow n = x pow (m + n)) /\
+(forall x n. x * x pow n = x pow (n + 1)) /\
+(forall x n. x pow n * x = x pow (n + 1)) /\
+(forall x. x * x = x pow 2) by REWRITE_TAC [QUAT_POW_ADD; QUAT_POW_1; QUAT_POW_2; GSYM quat_pow; GSYM QUAT_POW_SUC_ALT];
+|miz})) in
     GEN_REWRITE_CONV I [th1] THENC
     RAND_CONV NUM_NORMALIZE_CONV in
 
@@ -88,15 +91,18 @@ let QUAT_POLY_CONV : conv =
     MONOMIAL_MUL_CONV in
 
   let TERMS_FUSE_ADD_CONV : conv =
-    let th1 = prove
+    let th1 = Miz3_inline.prove
      (`!x y q. Hx x * q + Hx y * q = Hx(x+y) * q`,
-      REWRITE_TAC[HX_ADD; QUAT_ADD_RDISTRIB])
-    and th2 = prove
+      ("@binding:Quaternions/qnormalizer.hl:90:14:__miz3_local_3884:0", {miz|forall x y q. Hx x * q + Hx y * q = Hx (x + y) * q by REWRITE_TAC [HX_ADD; QUAT_ADD_RDISTRIB];
+|miz}))
+    and th2 = Miz3_inline.prove
      (`!x q. Hx x * q + q = Hx(x + &1) * q`,
-      REWRITE_TAC[HX_ADD; QUAT_ADD_RDISTRIB; QUAT_MUL_LID])
-    and th3 = prove
+      ("@binding:Quaternions/qnormalizer.hl:93:14:__miz3_local_4001:0", {miz|forall x q. Hx x * q + q = Hx (x + &1) * q by REWRITE_TAC [HX_ADD; QUAT_ADD_RDISTRIB; QUAT_MUL_LID];
+|miz}))
+    and th3 = Miz3_inline.prove
      (`!x q. q + Hx x * q = Hx(&1 + x) * q`,
-      REWRITE_TAC[HX_ADD; QUAT_ADD_RDISTRIB; QUAT_MUL_LID]) in
+      ("@binding:Quaternions/qnormalizer.hl:96:14:__miz3_local_4126:0", {miz|forall x q. q + Hx x * q = Hx (&1 + x) * q by REWRITE_TAC [HX_ADD; QUAT_ADD_RDISTRIB; QUAT_MUL_LID];
+|miz})) in
     (REWR_CONV QUAT_ADD_LID ORELSEC
      REWR_CONV QUAT_ADD_RID ORELSEC
      (REWR_CONV (GSYM HX_ADD) THENC RAND_CONV REAL_POLY_CONV) ORELSEC
@@ -151,9 +157,10 @@ let QUAT_POLY_CONV : conv =
   (* Term insertion.                                                        *)
   (* ---------------------------------------------------------------------- *)
 
-  let insert_term_th = prove
+  let insert_term_th = Miz3_inline.prove
    (`!p q r:quat. p + (q + r) = q + (p + r)`,
-    REWRITE_TAC[QUAT_ADD_AC]) in
+    ("@binding:Quaternions/qnormalizer.hl:153:23:__miz3_local_6146:0", {miz|forall p q r. p + q + r = q + p + r by REWRITE_TAC [QUAT_ADD_AC];
+|miz})) in
 
   let rec INSERT_TERM tm tms : thm =
     let ptm = mk_quat_add tm tms in
@@ -189,15 +196,21 @@ let QUAT_POLY_CONV : conv =
   (* Addition.                                                              *)
   (* ---------------------------------------------------------------------- *)
 
-  let th_add1 = prove
+  let th_add1 = Miz3_inline.prove
    (`!p q r:quat. (p + q) + (r + s) = (p + r) + (q + s)`,
-    REWRITE_TAC[QUAT_ADD_AC]) in
-  let th_add2 = prove
+    ("@binding:Quaternions/qnormalizer.hl:191:16:__miz3_local_7452:0", {miz|parameter s be real^4;
+forall p q r. (p + q) + r + s = (p + r) + q + s by REWRITE_TAC [QUAT_ADD_AC];
+|miz})) in
+  let th_add2 = Miz3_inline.prove
    (`!p q r:quat. (p + q) + (r + s) = p + (q + (r + s))`,
-    REWRITE_TAC[QUAT_ADD_AC]) in
-  let th_add3 = prove
+    ("@binding:Quaternions/qnormalizer.hl:194:16:__miz3_local_7565:0", {miz|parameter s be real^4;
+forall p q r. (p + q) + r + s = p + q + r + s by REWRITE_TAC [QUAT_ADD_AC];
+|miz})) in
+  let th_add3 = Miz3_inline.prove
    (`!p q r:quat. (p + q) + (r + s) = r + ((p + q) + s)`,
-    REWRITE_TAC[QUAT_ADD_AC]) in
+    ("@binding:Quaternions/qnormalizer.hl:197:16:__miz3_local_7678:0", {miz|parameter s be real^4;
+forall p q r. (p + q) + r + s = r + (p + q) + s by REWRITE_TAC [QUAT_ADD_AC];
+|miz})) in
 
   let rec PRE_ADD_CONV tm =
     let tm1,tm2 = dest_quat_add tm in
@@ -241,9 +254,10 @@ let QUAT_POLY_CONV : conv =
       tm in
     RDISTRIB_CONV in
 
-  let th_mul = prove
+  let th_mul = Miz3_inline.prove
    (`!p q r s:quat. (p + q) * (r + s) = p * r + ((p * s + q * r) + q * s)`,
-    REWRITE_TAC[QUAT_ADD_LDISTRIB; QUAT_ADD_RDISTRIB; QUAT_ADD_AC]) in
+    ("@binding:Quaternions/qnormalizer.hl:243:15:__miz3_local_9416:0", {miz|forall p q r s. (p + q) * (r + s) = p * r + (p * s + q * r) + q * s by REWRITE_TAC [QUAT_ADD_LDISTRIB; QUAT_ADD_RDISTRIB; QUAT_ADD_AC];
+|miz})) in
 
   let BINOP_CONV2 conv1 conv2 =
     LAND_CONV conv1 THENC RAND_CONV conv2 in
@@ -263,20 +277,32 @@ let QUAT_POLY_CONV : conv =
   (* ---------------------------------------------------------------------- *)
 
   let PRE_POW_CONV : conv =
-    let QUAT_POW_DENUMERAL = prove
+    let QUAT_POW_DENUMERAL = Miz3_inline.prove
      (`x:quat pow NUMERAL n = x pow n`,
-      REWRITE_TAC[NUMERAL])
-    and QUAT_POW_BIT0 = prove
+      ("@binding:Quaternions/qnormalizer.hl:265:29:__miz3_local_10305:0", {miz|parameter x be real^4;
+parameter n be num;
+x pow NUMERAL n = x pow n by REWRITE_TAC [NUMERAL];
+|miz}))
+    and QUAT_POW_BIT0 = Miz3_inline.prove
      (`!x n. x:quat pow BIT0 n = (x * x) pow n`,
-      REPEAT GEN_TAC THEN REWRITE_TAC[BIT0; QUAT_POW_ADD] THEN
-      REWRITE_TAC[GSYM QUAT_POW_2; QUAT_POW_POW; MULT_SYM])
-    and QUAT_POW_BIT1 = prove
+      ("@binding:Quaternions/qnormalizer.hl:268:24:__miz3_local_10403:0", {miz|forall x n. x pow BIT0 n = (x * x) pow n
+proof
+  let x be real^4;
+  let n be num;
+qed by REWRITE_TAC [BIT0; QUAT_POW_ADD; GSYM QUAT_POW_2; QUAT_POW_POW; MULT_SYM];
+|miz}))
+    and QUAT_POW_BIT1 = Miz3_inline.prove
      (`!x n. x:quat pow BIT1 n = x * (x * x) pow n`,
-      REPEAT GEN_TAC THEN REWRITE_TAC[BIT1; quat_pow; QUAT_POW_ADD] THEN
-      REWRITE_TAC[GSYM QUAT_POW_2; QUAT_POW_POW; MULT_SYM])
-    and QUAT_POW_0 = prove
+      ("@binding:Quaternions/qnormalizer.hl:272:24:__miz3_local_10605:0", {miz|forall x n. x pow BIT1 n = x * (x * x) pow n
+proof
+  let x be real^4;
+  let n be num;
+qed by REWRITE_TAC [BIT1; quat_pow; QUAT_POW_ADD; GSYM QUAT_POW_2; QUAT_POW_POW; MULT_SYM];
+|miz}))
+    and QUAT_POW_0 = Miz3_inline.prove
      (`!x. x pow _0 = Hx(&1)`,
-      REWRITE_TAC[DENUMERAL quat_pow; NUMERAL]) in
+      ("@binding:Quaternions/qnormalizer.hl:276:21:__miz3_local_10818:0", {miz|forall x. x pow _0 = Hx (&1) by REWRITE_TAC [DENUMERAL quat_pow; NUMERAL];
+|miz})) in
     let rec PRE_POW_CONV tm =
       (REWR_CONV QUAT_POW_0 ORELSEC
        (REWR_CONV QUAT_POW_BIT0 THENC
@@ -308,7 +334,7 @@ let QUAT_POLY_CONV : conv =
   (* ---------------------------------------------------------------------- *)
 
   let QUAT_DESUGAR_CONV =
-    let QUAT_DESUGAR_CLAUSES = prove
+    let QUAT_DESUGAR_CLAUSES = Miz3_inline.prove
       (`(!x. Hx (&0) + x = x) /\
          (!x. --x = Hx (-- &1) * x) /\
          (!x y. x - y = x + Hx (-- &1) * y) /\
@@ -325,8 +351,30 @@ let QUAT_POLY_CONV : conv =
          cnj ii =  Hx(-- &1) * ii /\
          cnj jj =  Hx(-- &1) * jj /\
          cnj kk =  Hx(-- &1) * kk`,
-       REWRITE_TAC[QUAT_POLY_CLAUSES; QUAT_CNJ_ADD; QUAT_CNJ_MUL;
-         QUAT_CNJ_INV; QUAT_CNJ_POW; CNJ_HX; QUAT_CNJ_UNITS]) in
+       ("@binding:Quaternions/qnormalizer.hl:310:31:__miz3_local_12282:0", {miz|(forall x. Hx (&0) + x = x) /\
+(forall x. --x = Hx (-- &1) * x) /\
+(forall x y. x - y = x + Hx (-- &1) * y) /\
+(forall x. Hx (&1) * x = x) /\
+(forall x. x * Hx (&1) = x) /\
+(forall x. Hx (&0) * x = Hx (&0)) /\
+(forall x. x * Hx (&0) = Hx (&0)) /\
+(forall x. x pow 0 = Hx (&1)) /\
+(forall x y. cnj (x + y) = cnj x + cnj y) /\
+(forall x y. cnj (x * y) = cnj y * cnj x) /\
+(forall x. cnj (inv x) = inv (cnj x)) /\
+(forall x n. cnj (x pow n) = cnj x pow n) /\
+(forall a. cnj (Hx a) = Hx a) /\
+cnj ii = Hx (-- &1) * ii /\
+cnj jj = Hx (-- &1) * jj /\
+cnj kk = Hx (-- &1) * kk by REWRITE_TAC
+  [QUAT_POLY_CLAUSES;
+  QUAT_CNJ_ADD;
+  QUAT_CNJ_MUL;
+  QUAT_CNJ_INV;
+  QUAT_CNJ_POW;
+  CNJ_HX;
+  QUAT_CNJ_UNITS];
+|miz})) in
     REWRITE_CONV[QUAT_DESUGAR_CLAUSES] in
 
   (* ---------------------------------------------------------------------- *)

@@ -73,6 +73,7 @@ Arithmetic/pa.ml	1	0	0	0	11449	11449
 Arithmetic/sigmacomplete.ml	52	28	14	570	1012	778123
 Arithmetic/tarski.ml	24	18	6	117	2361	190489
 Autoformalization/carleson.ml	1800	148	140	3606	3093	438985
+Autoformalization/fifteen_theorem.ml	961	121	118	5923	1955	4612274
 Autoformalization/fourier_transform.ml	341	15	15	349	2223	217609
 Autoformalization/sarkovskii.ml	157	108	107	4292	5056	1226900
 Boyer_Moore/clausal_form.ml	13	2	0	10	229	2303
@@ -308,7 +309,7 @@ Multivariate/integration.ml	863	116	101	5239	1514	740481
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	756	113	112	11565	2381	1698261
 Multivariate/metric.ml	2454	227	218	10185	1030	1146099
-Multivariate/misc.ml	180	116	64	1635	1079	545269
+Multivariate/misc.ml	180	116	64	1581	1079	346953
 Multivariate/moretop.ml	140	32	32	2448	3724	1153854
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/paracompact.ml	35	19	19	2522	33577	1821695
@@ -344,7 +345,7 @@ Quaternions/qanal.hl	58	2	2	48	245	54897
 Quaternions/qcalc.hl	1	0	0	0	124	124
 Quaternions/qderivative.hl	6	2	1	12	538	14951
 Quaternions/qisom.hl	37	3	3	77	145	137999
-Quaternions/qnormalizer.hl	1	0	0	0	92	92
+Quaternions/qnormalizer.hl	15	0	0	0	101	700
 Quaternions/quaternion.hl	192	3	3	12	113	14389
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	0	0	0	1113	6323
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	704	5450

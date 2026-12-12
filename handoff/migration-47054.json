@@ -1,0 +1,50 @@
+{
+  "tag": "miz3-migration-47054",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47054,
+  "files_with_proofs": 456,
+  "complete_file_receipts": 437,
+  "positions_with_original_inventory": 45989,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 242,
+  "proof_provenance": {
+    "proofs": 47054,
+    "exporter_recorded": 2310,
+    "archived_automatic": 31130,
+    "hand_edited": 12,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 13392,
+    "repaired_source_context": 390
+  },
+  "importer_runtime_commit": "e88d32eefa50b4d9124ef43c9cedf1998c3551ff",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Autoformalization/fifteen_theorem.ml": 961,
+    "Probability/martingale_convergence.ml": 339,
+    "Quaternions/qnormalizer.hl": 15,
+    "Multivariate/misc.ml": 180
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 73994065,
+      "sha256": "0bb4979c3a4b004ee25e0302cdb94eb184fd2cf7324203f91eeaa1d92518d964"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 211588230,
+      "sha256": "d26493f7186f3b4648f87eecc3d4947c0f61926c3d0330dcfaf8f06addbaeebb"
+    },
+    "hol-light-miz3-original-file-coverage-47054.csv": {
+      "bytes": 79380,
+      "sha256": "10ef354fcaf9476d02aa5e86c354288c1a3c753cac11fa57d6efa1d93088be99"
+    },
+    "hol-light-miz3-file-evidence-47054.jsonl.gz": {
+      "bytes": 3323145,
+      "sha256": "5ba44587f6f8e5eb9a811aea7e225d50c8b6a6dcbdcd29b550dd434cac81dad7"
+    }
+  }
+}

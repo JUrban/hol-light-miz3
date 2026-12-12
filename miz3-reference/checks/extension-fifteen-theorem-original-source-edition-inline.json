@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Autoformalization/fifteen_theorem.ml": "ab8cc667bba969825a5de1b18ba5c954ef6206ee470270f3a9ca32e0f5750dbb"
+  },
+  "loads": [
+    "Autoformalization/fifteen_theorem.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991",
+  "shared_needs_in_order": [
+    "Library/isum.ml",
+    "Autoformalization/three_squares.ml"
+  ]
+}

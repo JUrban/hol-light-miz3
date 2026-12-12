@@ -175,7 +175,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11341:4:HAS_R
 100/perfect.ml	@binding:100/perfect.ml:154:4:SIGMA_POW2:0	178	622	47
 Logic/positive.ml	@binding:Logic/positive.ml:750:4:SEMRESPROOF_CLAUSE:0	177	402	16
 Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:22569:4:endtoend:0	176	827	1
-Probability/martingale_convergence.ml	@binding:Probability/martingale_convergence.ml:5797:4:ABSOLUTELY_CONTINUOUS_RESTRICT:0	176	445	17
 Probability/expectation.ml	@binding:Probability/expectation.ml:17005:4:SLLN_SUBSEQ_DYADIC:0	175	695	1
 100/transcendence.ml	@binding:100/transcendence.ml:9475:4:complex_ring_clauses:0	172	929	8
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:16733:4:INTEGER_RING:0	172	820	8
@@ -228,7 +227,6 @@ Probability/random_variables.ml	@binding:Probability/random_variables.ml:780:4:D
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21177:4:ONORM_INVERSE_DET_LE_ONORM_POW:0	148	794	134
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1564:4:VSUM_NORM_ALLSUBSETS_BOUND:0	148	503	188
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:901:4:LEADSTO_thm18:0	148	378	1
-Probability/martingale_convergence.ml	@binding:Probability/martingale_convergence.ml:12976:4:KRONECKER_RESCALED:0	147	573	1
 Logic/resolution.ml	@binding:Logic/resolution.ml:817:4:RESPROOF_RULES:0	147	380	21
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17491:4:HOMOTOPIC_PATHS_REPARAMETRIZE:0	146	526	128
 Logic/support.ml	@binding:Logic/support.ml:589:4:SPRESPROOF_REFUTATION_COMPLETE:0	146	370	216

@@ -76,7 +76,7 @@ Arithmetic/pa.ml,2700,1126,1,1,parsed,1,1,1,c619ab9416496f47f9bd443fa386f0aabb74
 Arithmetic/sigmacomplete.ml,32543,27987,52,1,parsed,48,48,1,1d22d224a754ea41dccb5efe06669f661de7dc001679e2cf8a6988dbd4e8c97e
 Arithmetic/tarski.ml,14716,8963,24,1,parsed,24,24,1,6df62d5aaafb80b36f7dbd16ca161bbab15ff68adff3a8219199303c90384338
 Autoformalization/carleson.ml,2788221,2055223,1800,1,parsed,1799,1799,1,da0e01bfc1d31d49971d93fd7a4ab311533af1c6c26072cae9e058da25ca2bb7
-Autoformalization/fifteen_theorem.ml,1062226,0,0,0,parsed,949,0,0,9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991
+Autoformalization/fifteen_theorem.ml,1062226,924613,961,1,parsed,949,925,0,9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991
 Autoformalization/fourier_transform.ml,388579,288496,341,1,parsed,341,341,1,fc0f4e2b2eae38a4d7f531e60292ee86262b3dabf83ddbfe313c6a3a8cc04ddf
 Autoformalization/sarkovskii.ml,286814,275681,157,1,parsed,157,157,1,898ea90799a2a2925affc145d245bea80eb10c240bfbb307b0877ab049b57408
 Autoformalization/three_squares.ml,96964,0,0,0,parsed,86,0,0,174cf38a8d25aa8e1e5e4ddeb6e03359ec47c5b07d17c9051c815431b4c58e90
@@ -477,7 +477,7 @@ Quaternions/qanal.hl,20578,15480,58,1,parsed,56,56,1,a576972e04d14f12f2b0e4f99c9
 Quaternions/qcalc.hl,7469,125,1,1,parsed,9,1,0,5e5de8863bc9a0c10e7077955818dbe4e709bc51b7da176424ab0a88b8bcb0b6
 Quaternions/qderivative.hl,2989,2363,6,1,parsed,6,6,1,195ef83549927ece4d22adcf0a6eef727f665bc914c8436178c81efe2bd1e304
 Quaternions/qisom.hl,13403,10644,37,1,parsed,37,37,1,d04754e3bc61498287074c6011605ab91a28a36a40722f31aaf977fd31eda87c
-Quaternions/qnormalizer.hl,13798,99,1,1,parsed,16,1,0,5c5822ed569bd0af84e36baaa5eb36c6c306425bf29e777be30e65a25cdf4935
+Quaternions/qnormalizer.hl,13798,2551,15,1,parsed,16,15,0,5c5822ed569bd0af84e36baaa5eb36c6c306425bf29e777be30e65a25cdf4935
 Quaternions/quaternion.hl,46412,30542,192,1,parsed,192,190,0,bd1fb04975e2621916ee3540f6db537648fc28857ea93136b72a34d8cbff073d
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml,174300,160175,156,1,parsed,0,0,,bb995054502f99400fe2946f0f7a8b52b669e7bfbe6a7089a2e42e7e03ccb97d
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml,24316,19399,36,1,parsed,0,0,,7273453cd1985f62ff71c96545796c133e32265fc2195225f3f8a64d17b2b47a
