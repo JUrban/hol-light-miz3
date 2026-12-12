@@ -1,0 +1,71 @@
+{
+  "checkpoint": "native-164.zip",
+  "earlier_archive": "original-core-fixed-local-proof-retry/archives/e2d65d0be3d41119b688.zip",
+  "exact_whole_file_sequents": 500,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47592",
+  "importer_commit": "625b9ffedd0a8597b4908bbb31f4b2cd5956c91d",
+  "independent_archive": "int-divrem-original-composed-tactic-proofs/archives/ca8a9ddcdacdd009f5d9.zip",
+  "original_replay": {
+    "files": {
+      "int.ml": "cdb0b0ac06af2bb65a8b439f71a976ef1cafd2e59a34fb69f3882f75ee743145"
+    },
+    "loads": [
+      "int.ml"
+    ],
+    "original_bootstrap": {
+      "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c",
+      "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+    },
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "previously_unobserved": [
+    {
+      "bytes": 1916,
+      "explicit_typed_symbols": 0,
+      "proof_sha256": "0dd024228bc144b772d31827ca2b5dc2bc6816e4a72390b97c3d26679e74ddbe",
+      "selector": "@binding:int.ml:2240:26:__miz3_local_97329:0"
+    },
+    {
+      "bytes": 2532,
+      "explicit_typed_symbols": 0,
+      "proof_sha256": "a1f0c1b8bb14ae78303133f927b4997eb214da3d075a6478f01c1dd2a3d7fb02",
+      "selector": "@binding:int.ml:2247:27:__miz3_local_97546:0"
+    },
+    {
+      "bytes": 401,
+      "explicit_typed_symbols": 0,
+      "proof_sha256": "6eda1c6db2b3391a25e4e7b94c88b61fbe43845a117376de3752a7624a08cee7",
+      "selector": "@binding:int.ml:2255:30:__miz3_local_97819:0"
+    }
+  ],
+  "ring_generator": {
+    "archive": "ring-theory-original-monomial-runtime-generator/archives/original-generator-type.zip",
+    "archive_sha256": "5812de7256c48d84ef2ddc149b2c8b0df47ca062d1696b60d280b7e15c40a803",
+    "corpus_transcript": "runs/ring-theory-original-monomial-runtime-generator/original-generator-type/original.log",
+    "enclosing_binding": "MONOMIAL_RULE",
+    "file": "Library/ringtheory.ml",
+    "literal_call": "prove(tm,MONOMIAL_TAC)",
+    "native_replay": "runs/ring-theory-original-monomial-runtime-generator/original-generator-type/native-checker-comparison.ml",
+    "ordinary_signature": "MIZ3_GENERATOR_TYPE\tLibrary/ringtheory.ml\tMONOMIAL_RULE\t785584\t785611\tterm -> thm",
+    "original_range": [
+      785589,
+      785611
+    ],
+    "original_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81",
+    "reason": "The theorem goal comes from the term passed to MONOMIAL_RULE by its caller.",
+    "reproduction_source": "runs/ring-theory-original-monomial-runtime-generator/original-generator-type/stock-position-observer.ml",
+    "reproduction_source_sha256": "5f8e80b3069fc018a6bed64c99c539f0d1f7cbbac625f28823881890ec0d6159",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "transcript_line": 12,
+    "transcript_member": "original.log",
+    "transcript_sha256": "cb08d68440b157c988572114e8cfc167f23c72449d076534ec2c6cd036250bc9",
+    "typed_binding_range": [
+      785584,
+      785611
+    ]
+  },
+  "rqe_full_original_load_timeout": {
+    "archive": "rqe-examples-original-fixed-proof-full-driver/archives/d9163e939aee8ea5fb4a.zip",
+    "load_seconds": 7200
+  }
+}
