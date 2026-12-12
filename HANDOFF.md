@@ -138,7 +138,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,564 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 77 embedded sequents in `100/pnt.ml`. [Download the 47,564-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47564).
+The latest source edition embeds 47,564 independently checked proofs across 463 original files and has 459 complete-file receipts. It ships the importer and native regression transcript identified in the release manifest. [Download the 47,564-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47564-exporter-evidence).
+
+The prior source edition embeds 47,564 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 77 embedded sequents in `100/pnt.ml`. [Download the 47,564-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47564).
 
 The prior source edition embeds 47,561 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 16 embedded sequents in `EC/montgomery.ml`, 294 embedded sequents in `Formal_ineqs/lib/ssrnat.hl`. [Download the 47,561-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47561).
 

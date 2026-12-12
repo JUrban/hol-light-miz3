@@ -24,7 +24,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/divharmonic.ml	4	0	0	0	0	0	4	0
 100/e_is_transcendental.ml	175	175	0	0	0	0	0	0
 100/euler.ml	22	0	0	0	0	0	22	0
-100/feuerbach.ml	4	0	3	0	0	0	1	0
+100/feuerbach.ml	4	0	4	0	0	0	0	0
 100/four_squares.ml	37	3	0	0	0	0	34	0
 100/fourier.ml	156	0	156	0	0	0	0	0
 100/friendship.ml	20	0	1	0	0	0	19	0
@@ -78,7 +78,7 @@ Arithmetic/tarski.ml	24	0	0	0	0	0	24	0
 Autoformalization/carleson.ml	1800	0	1800	0	0	0	0	0
 Autoformalization/fifteen_theorem.ml	961	0	961	0	0	0	0	0
 Autoformalization/fourier_transform.ml	341	0	341	0	0	0	0	0
-Autoformalization/sarkovskii.ml	157	0	151	0	0	0	6	0
+Autoformalization/sarkovskii.ml	157	0	156	0	0	0	1	0
 Autoformalization/three_squares.ml	88	88	0	0	0	0	0	0
 Boyer_Moore/boyer-moore.ml	0	0	0	0	0	0	0	0
 Boyer_Moore/clausal_form.ml	13	0	0	0	0	0	13	0
@@ -127,7 +127,7 @@ EC/edmont.ml	16	0	16	0	0	0	0	0
 EC/edwards.ml	21	1	20	0	0	0	0	0
 EC/edwards25519.ml	5	0	5	0	0	0	0	0
 EC/edwards448.ml	20	0	20	0	0	0	0	0
-EC/excluderoots.ml	9	0	0	0	0	0	9	0
+EC/excluderoots.ml	9	0	8	0	0	0	1	0
 EC/exprojective.ml	17	0	17	0	0	0	0	0
 EC/family25519.ml	16	0	16	0	0	0	0	0
 EC/formulary_jacobian.ml	8	0	8	0	0	0	0	0
@@ -194,7 +194,7 @@ Examples/rectypes.ml	0	0	0	0	0	0	0	0
 Examples/reduct.ml	32	0	0	0	0	0	32	0
 Examples/safetyliveness.ml	3	0	0	0	0	0	3	0
 Examples/schnirelmann.ml	32	0	0	0	0	0	32	0
-Examples/solovay.ml	19	0	3	0	0	0	16	0
+Examples/solovay.ml	19	0	18	0	0	0	1	0
 Examples/sos.ml	1	0	0	0	0	0	1	0
 Examples/ste.ml	11	0	0	0	0	0	11	0
 Examples/sylvester_gallai.ml	3	0	0	0	0	0	3	0
@@ -202,7 +202,7 @@ Examples/update_database.ml	0	0	0	0	0	0	0	0
 Examples/vitali.ml	1	0	0	0	0	0	1	0
 Examples/zolotarev.ml	13	0	0	0	0	0	13	0
 Formal_ineqs/arith/arith_cache.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/arith/arith_float.hl	184	0	151	0	0	0	33	0
+Formal_ineqs/arith/arith_float.hl	184	0	161	0	0	0	23	0
 Formal_ineqs/arith/arith_nat.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/arith/arith_num.hl	63	2	0	0	0	0	61	0
 Formal_ineqs/arith/eval_interval.hl	0	0	0	0	0	0	0	0
@@ -528,7 +528,7 @@ Rqe/testform.ml	0	0	0	0	0	0	0	0
 Rqe/testform_thms.ml	32	0	0	0	0	0	32	0
 Rqe/timers.ml	0	0	0	0	0	0	0	0
 Rqe/util.ml	0	0	0	0	0	0	0	0
-Rqe/work_thms.ml	145	0	124	0	0	0	21	0
+Rqe/work_thms.ml	145	0	136	0	0	0	9	0
 TacticTrace/examples/conv.ml	3	0	0	0	0	0	3	0
 TacticTrace/examples/tactic.ml	1	0	0	0	0	0	1	0
 TacticTrace/exportTrace.ml	0	0	0	0	0	0	0	0
