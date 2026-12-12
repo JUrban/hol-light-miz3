@@ -1,0 +1,32 @@
+{
+  "checkpoint": "native-159.zip",
+  "files": [
+    {
+      "archive": "100-pnt-original-prerequisites-original-exact-retained-call-offsets/archives/57057105a6c255cb0584.zip",
+      "exact_whole_file_sequents": 77,
+      "file": "100/pnt.ml",
+      "independent_proof_targets": [
+        "@binding:100/pnt.ml:3456:14:__miz3_local_172604:0",
+        "@binding:100/pnt.ml:813:15:__miz3_local_40371:0",
+        "@binding:100/pnt.ml:825:15:__miz3_local_40932:0"
+      ],
+      "original_replay": {
+        "files": {
+          "100/pnt.ml": "e637edb553952781a638648f4c31f707458f1810b624817f4f227c9537b78c07"
+        },
+        "loads": [
+          "100/pnt.ml"
+        ],
+        "original_source_sha256": "6b39b727fd266b764f655e69e57765457b91a14068bf19b33a57ae2155a9bdc7",
+        "shared_needs_in_order": [
+          "Multivariate/cauchy.ml",
+          "Library/pocklington.ml",
+          "Examples/mangoldt.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "other_attempts": []
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47564"
+}
