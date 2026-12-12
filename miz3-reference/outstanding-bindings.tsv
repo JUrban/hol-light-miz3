@@ -809,4 +809,3 @@ selector	producer	independent_checker	run	detail
 @binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/	900s
-@binding:Tutorial/all.ml:153:0:__miz3_expression_153_0:0	timeout		runs/tutorial-all-first-session/d09b38274aa0157921c0/	240s

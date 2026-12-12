@@ -18231,8 +18231,13 @@ Tutorial/Vectors.ml	vector	6
 Tutorial/Vectors.ml	basis	3
 Tutorial/Vectors.ml	u	3
 Tutorial/Vectors.ml	orthogonal	1
+Tutorial/all.ml	orthogonal	289
+Tutorial/all.ml	vector	72
+Tutorial/all.ml	MEM	55
+Tutorial/all.ml	x	24
 Tutorial/all.ml	w	20
-Tutorial/all.ml	x	14
+Tutorial/all.ml	vec	13
+Tutorial/all.ml	basis	12
 Tutorial/all.ml	c	9
 Tutorial/all.ml	P	4
 Tutorial/all.ml	W	4
@@ -18240,6 +18245,7 @@ Tutorial/all.ml	e	4
 Tutorial/all.ml	p	4
 Tutorial/all.ml	a	3
 Tutorial/all.ml	f	3
+Tutorial/all.ml	u	3
 Tutorial/all.ml	b	2
 Tutorial/all.ml	d	2
 Tutorial/all.ml	g	2

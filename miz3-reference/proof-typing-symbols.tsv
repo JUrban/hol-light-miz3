@@ -1,5 +1,5 @@
 symbol	count
-x	515689
+x	515699
 real_of_num	191707
 n	181190
 y	170643
@@ -16,7 +16,7 @@ k	88413
 real_mul	80232
 v	74113
 real_lt	74046
-u	69485
+u	69488
 z	62206
 c	60622
 x'	57403
@@ -42,7 +42,7 @@ top	24360
 w	22280
 /\	22148
 fmt	22080
-vec	22050
+vec	22063
 !	20821
 real_abs	20694
 _0	19812
@@ -111,8 +111,8 @@ holds	6445
 cl	6420
 interpsign	6398
 f'	6390
+MEM	6307
 int_add	6276
-MEM	6252
 Cx	6179
 sgns	6124
 r'	6086
@@ -194,8 +194,8 @@ matrix_mul	3442
 Dom	3427
 c'	3323
 hyps	3317
+basis	3310
 ring_localequiv	3302
-basis	3298
 EVEN	3271
 x''	3271
 real_zpow	3243
@@ -365,6 +365,7 @@ ring_product	1496
 b1	1494
 functions_term	1492
 divsteps_s	1487
+orthogonal	1475
 subring_generated	1475
 interval_lowerbound	1463
 dim	1462
@@ -428,7 +429,6 @@ d1	1205
 sndcart	1202
 domain	1195
 carleson_phi	1188
-orthogonal	1186
 cartesian_product	1175
 bitval	1174
 vector_variation	1171
@@ -580,6 +580,7 @@ vv	701
 VSUBST	700
 compact_in	698
 group_operations	698
+vector	691
 complex_sub	689
 det	686
 pos	683
@@ -607,7 +608,6 @@ x7	623
 COLLINEAR	622
 level	621
 poly_var	619
-vector	619
 tautologous	618
 x8	618
 xinf	618

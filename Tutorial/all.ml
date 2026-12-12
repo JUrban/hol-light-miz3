@@ -286,18 +286,18 @@ qed by INDUCT_TAC, base, step;
 (a * a' + D * b * b') pow 2 - D * (a * b' + a' * b) pow 2) by INT_ARITH;
 |miz});;
 
-REAL_ARITH
- `!x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11:real.
-        x3 = abs(x2) - x1 /\
-        x4 = abs(x3) - x2 /\
-        x5 = abs(x4) - x3 /\
-        x6 = abs(x5) - x4 /\
-        x7 = abs(x6) - x5 /\
-        x8 = abs(x7) - x6 /\
-        x9 = abs(x8) - x7 /\
-        x10 = abs(x9) - x8 /\
-        x11 = abs(x10) - x9
-        ==> x1 = x10 /\ x2 = x11`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:153:0:__miz3_expression_153_0:0" {miz|forall x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11.
+    x3 = abs x2 - x1 /\
+    x4 = abs x3 - x2 /\
+    x5 = abs x4 - x3 /\
+    x6 = abs x5 - x4 /\
+    x7 = abs x6 - x5 /\
+    x8 = abs x7 - x6 /\
+    x9 = abs x8 - x7 /\
+    x10 = abs x9 - x8 /\
+    x11 = abs x10 - x9
+    ==> x1 = x10 /\ x2 = x11 by REAL_ARITH;
+|miz});;
 
 (Miz3_inline.theorem "@binding:Tutorial/all.ml:166:0:__miz3_expression_166_0:0" {miz|forall x y. x < y ==> x < (x + y) / &2 /\ (x + y) / &2 < y by REAL_ARITH;
 |miz});;
@@ -3196,8 +3196,32 @@ let rec norm e =
 let ite_INDUCT,ite_RECURSION = define_type
  "ite = False | True | Atomic num | Ite ite ite ite";;
 
-let eth = prove_general_recursive_function_exists
- `?norm. (norm False = False) /\
+let eth = (Miz3_inline.undisch_theorem "@binding:Tutorial/all.ml:1363:4:eth:0" {miz|(exists v.
+     WF v /\
+     (forall u v' w y z.
+          true
+          ==> (forall y'.
+                   v y' (Ite u (Ite v' y z) (Ite w y z))
+                   ==> v y' (Ite (Ite u v' w) y z))) /\
+     (forall y z.
+          true ==> (forall y'. v y' z ==> v y' (Ite False y z))) /\
+     (forall y z. true ==> (forall y'. v y' y ==> v y' (Ite True y z))) /\
+     (forall i y z. true ==> v z (Ite (Atomic i) y z)) /\
+     (forall i y z. true ==> v y (Ite (Atomic i) y z)))
+==> (exists norm.
+         norm False = False /\
+         norm True = True /\
+         (forall i. norm (Atomic i) = Atomic i) /\
+         (forall y z. norm (Ite False y z) = norm z) /\
+         (forall y z. norm (Ite True y z) = norm y) /\
+         (forall i y z.
+              norm (Ite (Atomic i) y z) =
+              Ite (Atomic i) (norm y) (norm z)) /\
+         (forall u v w y z.
+              norm (Ite (Ite u v w) y z) =
+              norm (Ite u (Ite v y z) (Ite w y z)))) by DISCH_ALL
+  (prove_general_recursive_function_exists
+     `?norm. (norm False = False) /\
          (norm True = True) /\
          (!i. norm (Atomic i) = Atomic i) /\
          (!y z. norm (Ite False y z) = norm z) /\
@@ -3205,7 +3229,8 @@ let eth = prove_general_recursive_function_exists
          (!i y z. norm (Ite (Atomic i) y z) =
                     Ite (Atomic i) (norm y) (norm z)) /\
          (!u v w y z. norm (Ite (Ite u v w) y z) =
-                        norm (Ite u (Ite v y z) (Ite w y z)))`;;
+                        norm (Ite u (Ite v y z) (Ite w y z)))`);
+|miz});;
 
 let sizeof = define
  `(sizeof False = 1) /\
@@ -3214,21 +3239,55 @@ let sizeof = define
   (sizeof(Ite x y z) = sizeof x * (1 + sizeof y + sizeof z))`;;
 
 let eth' =
-  let th = prove
-   (hd(hyp eth),
-    EXISTS_TAC `MEASURE sizeof` THEN
-    REWRITE_TAC[WF_MEASURE; MEASURE_LE; MEASURE; sizeof] THEN ARITH_TAC) in
-  PROVE_HYP th eth;;
+  (Miz3_inline.theorem "@binding:Tutorial/all.ml:1380:4:eth':0" {miz|exists norm.
+    norm False = False /\
+    norm True = True /\
+    (forall i. norm (Atomic i) = Atomic i) /\
+    (forall y z. norm (Ite False y z) = norm z) /\
+    (forall y z. norm (Ite True y z) = norm y) /\
+    (forall i y z.
+         norm (Ite (Atomic i) y z) = Ite (Atomic i) (norm y) (norm z)) /\
+    (forall u v w y z.
+         norm (Ite (Ite u v w) y z) =
+         norm (Ite u (Ite v y z) (Ite w y z)))
+proof
+  exists v.
+      WF v /\
+      (forall u v' w y z.
+           true
+           ==> (forall y'.
+                    v y' (Ite u (Ite v' y z) (Ite w y z))
+                    ==> v y' (Ite (Ite u v' w) y z))) /\
+      (forall y z. true ==> (forall y'. v y' z ==> v y' (Ite False y z))) /\
+      (forall y z. true ==> (forall y'. v y' y ==> v y' (Ite True y z))) /\
+      (forall i y z. true ==> v z (Ite (Atomic i) y z)) /\
+      (forall i y z. true ==> v y (Ite (Atomic i) y z)) [fact]
+  proof
+    take MEASURE sizeof;
+  qed by (REWRITE_TAC [WF_MEASURE; MEASURE_LE; MEASURE; sizeof] THEN ARITH_TAC);
+qed by ACCEPT_TAC eth, fact;
+|miz});;
 
 let norm = new_specification ["norm"] eth';;
 
-let SIZEOF_INDUCT = REWRITE_RULE[WF_IND; MEASURE]  (ISPEC`sizeof` WF_MEASURE);;
+let SIZEOF_INDUCT = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1389:4:SIZEOF_INDUCT:0" {miz|!P. ((forall x. (forall y. sizeof y < sizeof x ==> P y) ==> P x)
+==> (forall x. P x)) by REWRITE_RULE [WF_IND; MEASURE] (ISPEC `sizeof` WF_MEASURE);
+|miz});;
 
-let SIZEOF_NZ = prove
+let SIZEOF_NZ = Miz3_inline.prove
  (`!e. ~(sizeof e = 0)`,
-  MATCH_MP_TAC ite_INDUCT THEN SIMP_TAC[sizeof; ADD_EQ_0; MULT_EQ_0; ARITH]);;
+  ("@binding:Tutorial/all.ml:1391:4:SIZEOF_NZ:0", {miz|forall e. ~(sizeof e = 0)
+proof
+  ~(sizeof False = 0) /\
+  ~(sizeof True = 0) /\
+  (forall a. ~(sizeof (Atomic a) = 0)) /\
+  (forall a0 a1 a2.
+       ~(sizeof a0 = 0) /\ ~(sizeof a1 = 0) /\ ~(sizeof a2 = 0)
+       ==> ~(sizeof (Ite a0 a1 a2) = 0)) [sufficient] by SIMP_TAC [sizeof; ADD_EQ_0; MULT_EQ_0; ARITH];
+qed by MATCH_MP_TAC ite_INDUCT, sufficient;
+|miz}));;
 
-let ITE_INDUCT = prove
+let ITE_INDUCT = Miz3_inline.prove
  (`!P. P False /\
        P True /\
        (!i. P(Atomic i)) /\
@@ -3238,18 +3297,219 @@ let ITE_INDUCT = prove
        (!u v w x y z. P(Ite u (Ite v y z) (Ite w y z))
                       ==> P(Ite (Ite u v w) y z))
        ==> !e. P e`,
-  GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC SIZEOF_INDUCT THEN
-  MATCH_MP_TAC ite_INDUCT THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC ite_INDUCT THEN POP_ASSUM_LIST
-   (fun ths -> REPEAT STRIP_TAC THEN FIRST(mapfilter MATCH_MP_TAC ths)) THEN
-  REPEAT CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-  POP_ASSUM_LIST(K ALL_TAC) THEN
-  REWRITE_TAC[sizeof] THEN TRY ARITH_TAC THEN
-  REWRITE_TAC[LEFT_ADD_DISTRIB; RIGHT_ADD_DISTRIB; MULT_CLAUSES] THEN
-  REWRITE_TAC[MULT_AC; ADD_AC; LT_ADD_LCANCEL] THEN
-  REWRITE_TAC[ADD_ASSOC; LT_ADD_RCANCEL] THEN
-  MATCH_MP_TAC(ARITH_RULE `~(b = 0) /\ ~(c = 0) ==> a < (b + a) + c`) THEN
-  REWRITE_TAC[MULT_EQ_0; SIZEOF_NZ]);;
+  ("@binding:Tutorial/all.ml:1395:4:ITE_INDUCT:0", {miz|!P. (P False /\
+P True /\
+(forall i. P (Atomic i)) /\
+(forall y z. P z ==> P (Ite False y z)) /\
+(forall y z. P y ==> P (Ite True y z)) /\
+(forall i y z. P y /\ P z ==> P (Ite (Atomic i) y z)) /\
+(forall u v w (x :?143263) y z.
+     P (Ite u (Ite v y z) (Ite w y z)) ==> P (Ite (Ite u v w) y z))
+==> (forall e. P e))
+proof
+  let P be ite->bool;
+  assume P False /\
+  P True /\
+  (forall i. P (Atomic i)) /\
+  (forall y z. P z ==> P (Ite False y z)) /\
+  (forall y z. P y ==> P (Ite True y z)) /\
+  (forall i y z. P y /\ P z ==> P (Ite (Atomic i) y z)) /\
+  (forall u v w (x :?143263) y z.
+       P (Ite u (Ite v y z) (Ite w y z)) ==> P (Ite (Ite u v w) y z)) [hyp];
+  P False [part] by MESON_TAC, hyp;
+  P True [part2] by MESON_TAC, hyp;
+  forall i. P (Atomic i) [part3] by MESON_TAC, hyp;
+  forall y z. P z ==> P (Ite False y z) [part4] by MESON_TAC, hyp;
+  forall y z. P y ==> P (Ite True y z) [part5] by MESON_TAC, hyp;
+  forall i y z. P y /\ P z ==> P (Ite (Atomic i) y z) [part6] by MESON_TAC, hyp;
+  forall u v w (x :?143263) y z.
+      P (Ite u (Ite v y z) (Ite w y z)) ==> P (Ite (Ite u v w) y z) [part7] by MESON_TAC, hyp;
+  now [branch]
+    let a1 a2 be ite;
+    assume (forall y. sizeof y < sizeof False ==> P y) ==> P False [hyp2];
+    assume (forall y. sizeof y < sizeof a1 ==> P y) ==> P a1 [hyp3];
+    assume (forall y. sizeof y < sizeof a2 ==> P y) ==> P a2 [hyp4];
+    assume forall y. sizeof y < sizeof (Ite False a1 a2) ==> P y [hyp5];
+    thus P a2
+    proof
+      sizeof a2 < sizeof (Ite False a1 a2) [sufficient6] by (REWRITE_TAC [sizeof] THEN TRY ARITH_TAC);
+      sizeof a2 < sizeof (Ite False a1 a2) [sufficient5] by POP_ASSUM_LIST (K ALL_TAC), hyp2, hyp3, hyp4, sufficient6;
+    qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp2, hyp3, hyp4, hyp5, sufficient5;
+  end;
+  now [branch2]
+    let a2 a1 be ite;
+    assume (forall y. sizeof y < sizeof True ==> P y) ==> P True [hyp6];
+    assume (forall y. sizeof y < sizeof a1 ==> P y) ==> P a1 [hyp7];
+    assume (forall y. sizeof y < sizeof a2 ==> P y) ==> P a2 [hyp8];
+    assume forall y. sizeof y < sizeof (Ite True a1 a2) ==> P y [hyp9];
+    thus P a1
+    proof
+      sizeof a1 < sizeof (Ite True a1 a2) [sufficient8] by (REWRITE_TAC [sizeof] THEN TRY ARITH_TAC);
+      sizeof a1 < sizeof (Ite True a1 a2) [sufficient7] by POP_ASSUM_LIST (K ALL_TAC), hyp6, hyp7, hyp8, sufficient8;
+    qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp6, hyp7, hyp8, hyp9, sufficient7;
+  end;
+  now [branch3]
+    let a be num;
+    let a1 a2 be ite;
+    assume (forall y. sizeof y < sizeof (Atomic a) ==> P y) ==> P (Atomic a) [hyp10];
+    assume (forall y. sizeof y < sizeof a1 ==> P y) ==> P a1 [hyp11];
+    assume (forall y. sizeof y < sizeof a2 ==> P y) ==> P a2 [hyp12];
+    assume forall y. sizeof y < sizeof (Ite (Atomic a) a1 a2) ==> P y [hyp13];
+    thus P a1 /\ P a2
+    proof
+      thus P a1
+      proof
+        sizeof a1 < 1 * (1 + sizeof a1 + sizeof a2) [sufficient14] by TRY ARITH_TAC;
+        sizeof a1 < sizeof (Ite (Atomic a) a1 a2) [sufficient13] by REWRITE_TAC [sizeof], sufficient14;
+        sizeof a1 < sizeof (Ite (Atomic a) a1 a2) [sufficient12] by POP_ASSUM_LIST (K ALL_TAC), hyp10, hyp11, hyp12, sufficient13;
+      qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp10, hyp11, hyp12, hyp13, sufficient12;
+      thus P a2
+      proof
+        sizeof a2 < 1 * (1 + sizeof a1 + sizeof a2) [sufficient11] by TRY ARITH_TAC;
+        sizeof a2 < sizeof (Ite (Atomic a) a1 a2) [sufficient10] by REWRITE_TAC [sizeof], sufficient11;
+        sizeof a2 < sizeof (Ite (Atomic a) a1 a2) [sufficient9] by POP_ASSUM_LIST (K ALL_TAC), hyp10, hyp11, hyp12, sufficient10;
+      qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp10, hyp11, hyp12, hyp13, sufficient9;
+    end;
+  end;
+  now [branch4]
+    let a0 a1 a2 a1' a2' be ite;
+    assume forall a1 a2.
+        ((forall y. sizeof y < sizeof a0 ==> P y) ==> P a0) /\
+        ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+        ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+        ==> (forall y. sizeof y < sizeof (Ite a0 a1 a2) ==> P y)
+        ==> P (Ite a0 a1 a2) [hyp14];
+    assume forall a1' a2.
+        ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+        ((forall y. sizeof y < sizeof a1' ==> P y) ==> P a1') /\
+        ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+        ==> (forall y. sizeof y < sizeof (Ite a1 a1' a2) ==> P y)
+        ==> P (Ite a1 a1' a2) [hyp15];
+    assume forall a1 a2'.
+        ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2) /\
+        ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+        ((forall y. sizeof y < sizeof a2' ==> P y) ==> P a2')
+        ==> (forall y. sizeof y < sizeof (Ite a2 a1 a2') ==> P y)
+        ==> P (Ite a2 a1 a2') [hyp16];
+    assume (forall y. sizeof y < sizeof (Ite a0 a1 a2) ==> P y)
+    ==> P (Ite a0 a1 a2) [hyp17];
+    assume (forall y. sizeof y < sizeof a1' ==> P y) ==> P a1' [hyp18];
+    assume (forall y. sizeof y < sizeof a2' ==> P y) ==> P a2' [hyp19];
+    assume forall y. sizeof y < sizeof (Ite (Ite a0 a1 a2) a1' a2') ==> P y [hyp20];
+    thus P (Ite a0 (Ite a1 a1' a2') (Ite a2 a1' a2'))
+    proof
+      ~(sizeof a0 * sizeof a1' = 0) /\ ~(sizeof a0 * sizeof a2' = 0) [sufficient21] by REWRITE_TAC [MULT_EQ_0; SIZEOF_NZ];
+      sizeof a0 * sizeof a2 <
+      (sizeof a0 * sizeof a1' + sizeof a0 * sizeof a2) +
+      sizeof a0 * sizeof a2' [sufficient20] by MATCH_MP_TAC
+        (ARITH_RULE `~(b = 0) /\ ~(c = 0) ==> a < (b + a) + c`), sufficient21;
+      sizeof a0 * sizeof a2 +
+      sizeof a0 * sizeof a1 * sizeof a1' +
+      sizeof a0 * sizeof a1 * sizeof a2' +
+      sizeof a0 * sizeof a1' * sizeof a2 +
+      sizeof a0 * sizeof a2 * sizeof a2' +
+      sizeof a0 <
+      sizeof a0 * sizeof a1' +
+      sizeof a0 * sizeof a2 +
+      sizeof a0 * sizeof a2' +
+      sizeof a0 * sizeof a1 * sizeof a1' +
+      sizeof a0 * sizeof a1 * sizeof a2' +
+      sizeof a0 * sizeof a1' * sizeof a2 +
+      sizeof a0 * sizeof a2 * sizeof a2' +
+      sizeof a0 [sufficient19] by REWRITE_TAC [ADD_ASSOC; LT_ADD_RCANCEL], sufficient20;
+      sizeof a0 +
+      (sizeof a0 * sizeof a1 +
+       sizeof a0 * sizeof a1 * sizeof a1' +
+       sizeof a0 * sizeof a1 * sizeof a2') +
+      sizeof a0 * sizeof a2 +
+      sizeof a0 * sizeof a2 * sizeof a1' +
+      sizeof a0 * sizeof a2 * sizeof a2' <
+      (sizeof a0 + sizeof a0 * sizeof a1 + sizeof a0 * sizeof a2) +
+      (sizeof a0 * sizeof a1' +
+       (sizeof a0 * sizeof a1) * sizeof a1' +
+       (sizeof a0 * sizeof a2) * sizeof a1') +
+      sizeof a0 * sizeof a2' +
+      (sizeof a0 * sizeof a1) * sizeof a2' +
+      (sizeof a0 * sizeof a2) * sizeof a2' [sufficient18] by REWRITE_TAC [MULT_AC; ADD_AC; LT_ADD_LCANCEL], sufficient19;
+      sizeof a0 *
+      (1 +
+       sizeof a1 * (1 + sizeof a1' + sizeof a2') +
+       sizeof a2 * (1 + sizeof a1' + sizeof a2')) <
+      (sizeof a0 * (1 + sizeof a1 + sizeof a2)) *
+      (1 + sizeof a1' + sizeof a2') [sufficient17] by REWRITE_TAC [LEFT_ADD_DISTRIB; RIGHT_ADD_DISTRIB; MULT_CLAUSES], sufficient18;
+      sizeof (Ite a0 (Ite a1 a1' a2') (Ite a2 a1' a2')) <
+      sizeof (Ite (Ite a0 a1 a2) a1' a2') [sufficient16] by REWRITE_TAC [sizeof], sufficient17;
+      sizeof (Ite a0 (Ite a1 a1' a2') (Ite a2 a1' a2')) <
+      sizeof (Ite (Ite a0 a1 a2) a1' a2') [sufficient15] by POP_ASSUM_LIST (K ALL_TAC), hyp14, hyp15, hyp16, hyp17, hyp18, hyp19, sufficient16;
+    qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp14, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, sufficient15;
+  end;
+  (forall a1 a2.
+       ((forall y. sizeof y < sizeof False ==> P y) ==> P False) /\
+       ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+       ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+       ==> (forall y. sizeof y < sizeof (Ite False a1 a2) ==> P y)
+       ==> P (Ite False a1 a2)) /\
+  (forall a1 a2.
+       ((forall y. sizeof y < sizeof True ==> P y) ==> P True) /\
+       ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+       ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+       ==> (forall y. sizeof y < sizeof (Ite True a1 a2) ==> P y)
+       ==> P (Ite True a1 a2)) /\
+  (forall a a1 a2.
+       ((forall y. sizeof y < sizeof (Atomic a) ==> P y)
+        ==> P (Atomic a)) /\
+       ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+       ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+       ==> (forall y. sizeof y < sizeof (Ite (Atomic a) a1 a2) ==> P y)
+       ==> P (Ite (Atomic a) a1 a2)) /\
+  (forall a0 a1 a2.
+       (forall a1 a2.
+            ((forall y. sizeof y < sizeof a0 ==> P y) ==> P a0) /\
+            ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+            ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+            ==> (forall y. sizeof y < sizeof (Ite a0 a1 a2) ==> P y)
+            ==> P (Ite a0 a1 a2)) /\
+       (forall a1' a2.
+            ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+            ((forall y. sizeof y < sizeof a1' ==> P y) ==> P a1') /\
+            ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+            ==> (forall y. sizeof y < sizeof (Ite a1 a1' a2) ==> P y)
+            ==> P (Ite a1 a1' a2)) /\
+       (forall a1 a2'.
+            ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2) /\
+            ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+            ((forall y. sizeof y < sizeof a2' ==> P y) ==> P a2')
+            ==> (forall y. sizeof y < sizeof (Ite a2 a1 a2') ==> P y)
+            ==> P (Ite a2 a1 a2'))
+       ==> (forall a1' a2'.
+                ((forall y. sizeof y < sizeof (Ite a0 a1 a2) ==> P y)
+                 ==> P (Ite a0 a1 a2)) /\
+                ((forall y. sizeof y < sizeof a1' ==> P y) ==> P a1') /\
+                ((forall y. sizeof y < sizeof a2' ==> P y) ==> P a2')
+                ==> (forall y.
+                         sizeof y < sizeof (Ite (Ite a0 a1 a2) a1' a2')
+                         ==> P y)
+                ==> P (Ite (Ite a0 a1 a2) a1' a2'))) [sufficient4] by POP_ASSUM_LIST
+    (fun ths -> then_ (REPEAT STRIP_TAC) (FIRST (mapfilter MATCH_MP_TAC ths))), part, part2, part3, part4, part5, part6, part7, branch, branch2, branch3, branch4;
+  forall a0 a1 a2.
+      ((forall y. sizeof y < sizeof a0 ==> P y) ==> P a0) /\
+      ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+      ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+      ==> (forall y. sizeof y < sizeof (Ite a0 a1 a2) ==> P y)
+      ==> P (Ite a0 a1 a2) [sufficient3] by MATCH_MP_TAC ite_INDUCT, sufficient4;
+  ((forall y. sizeof y < sizeof False ==> P y) ==> P False) /\
+  ((forall y. sizeof y < sizeof True ==> P y) ==> P True) /\
+  (forall a.
+       (forall y. sizeof y < sizeof (Atomic a) ==> P y) ==> P (Atomic a)) /\
+  (forall a0 a1 a2.
+       ((forall y. sizeof y < sizeof a0 ==> P y) ==> P a0) /\
+       ((forall y. sizeof y < sizeof a1 ==> P y) ==> P a1) /\
+       ((forall y. sizeof y < sizeof a2 ==> P y) ==> P a2)
+       ==> (forall y. sizeof y < sizeof (Ite a0 a1 a2) ==> P y)
+       ==> P (Ite a0 a1 a2)) [sufficient2] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, part7, sufficient3;
+  forall e. (forall y. sizeof y < sizeof e ==> P y) ==> P e [sufficient] by MATCH_MP_TAC ite_INDUCT, sufficient2;
+qed by MATCH_MP_TAC SIZEOF_INDUCT, sufficient;
+|miz}));;
 
 let normalized = define
  `(normalized False <=> T) /\
@@ -3260,18 +3520,101 @@ let normalized = define
   (normalized(Ite (Atomic a) x y) <=> normalized x /\ normalized y) /\
   (normalized(Ite (Ite u v w) x y) <=> F)`;;
 
-let NORMALIZED_NORM = prove
+let NORMALIZED_NORM = Miz3_inline.prove
  (`!e. normalized(norm e)`,
-  MATCH_MP_TAC ITE_INDUCT THEN REWRITE_TAC[norm; normalized]);;
+  ("@binding:Tutorial/all.ml:1427:4:NORMALIZED_NORM:0", {miz|forall e. normalized (norm e)
+proof
+  normalized (norm False) /\
+  normalized (norm True) /\
+  (forall i. normalized (norm (Atomic i))) /\
+  (forall y z. normalized (norm z) ==> normalized (norm (Ite False y z))) /\
+  (forall y z. normalized (norm y) ==> normalized (norm (Ite True y z))) /\
+  (forall i y z.
+       normalized (norm y) /\ normalized (norm z)
+       ==> normalized (norm (Ite (Atomic i) y z))) /\
+  (forall u v w (x:?143263) y z.
+       normalized (norm (Ite u (Ite v y z) (Ite w y z)))
+       ==> normalized (norm (Ite (Ite u v w) y z))) [sufficient] by REWRITE_TAC [norm; normalized];
+qed by MATCH_MP_TAC ITE_INDUCT, sufficient;
+|miz}));;
 
-let NORMALIZED_INDUCT = prove
+let NORMALIZED_INDUCT = Miz3_inline.prove
  (`P False /\
    P True /\
    (!i. P (Atomic i)) /\
    (!i x y. P x /\ P y ==> P (Ite (Atomic i) x y))
    ==> !e. normalized e ==> P e`,
-  STRIP_TAC THEN MATCH_MP_TAC ite_INDUCT THEN ASM_REWRITE_TAC[normalized] THEN
-  MATCH_MP_TAC ite_INDUCT THEN ASM_MESON_TAC[normalized]);;
+  ("@binding:Tutorial/all.ml:1431:4:NORMALIZED_INDUCT:0", {miz|parameter P be ite->bool;
+P False /\
+P True /\
+(forall i. P (Atomic i)) /\
+(forall i x y. P x /\ P y ==> P (Ite (Atomic i) x y))
+==> (forall e. normalized e ==> P e)
+proof
+  assume P False /\
+  P True /\
+  (forall i. P (Atomic i)) /\
+  (forall i x y. P x /\ P y ==> P (Ite (Atomic i) x y)) [hyp];
+  (forall a1 a2.
+       (normalized False ==> P False) /\
+       (normalized a1 ==> P a1) /\
+       (normalized a2 ==> P a2)
+       ==> normalized (Ite False a1 a2)
+       ==> P (Ite False a1 a2)) /\
+  (forall a1 a2.
+       (normalized True ==> P True) /\
+       (normalized a1 ==> P a1) /\
+       (normalized a2 ==> P a2)
+       ==> normalized (Ite True a1 a2)
+       ==> P (Ite True a1 a2)) /\
+  (forall a a1 a2.
+       (normalized (Atomic a) ==> P (Atomic a)) /\
+       (normalized a1 ==> P a1) /\
+       (normalized a2 ==> P a2)
+       ==> normalized (Ite (Atomic a) a1 a2)
+       ==> P (Ite (Atomic a) a1 a2)) /\
+  (forall a0 a1 a2.
+       (forall a1 a2.
+            (normalized a0 ==> P a0) /\
+            (normalized a1 ==> P a1) /\
+            (normalized a2 ==> P a2)
+            ==> normalized (Ite a0 a1 a2)
+            ==> P (Ite a0 a1 a2)) /\
+       (forall a1' a2.
+            (normalized a1 ==> P a1) /\
+            (normalized a1' ==> P a1') /\
+            (normalized a2 ==> P a2)
+            ==> normalized (Ite a1 a1' a2)
+            ==> P (Ite a1 a1' a2)) /\
+       (forall a1 a2'.
+            (normalized a2 ==> P a2) /\
+            (normalized a1 ==> P a1) /\
+            (normalized a2' ==> P a2')
+            ==> normalized (Ite a2 a1 a2')
+            ==> P (Ite a2 a1 a2'))
+       ==> (forall a1' a2'.
+                (normalized (Ite a0 a1 a2) ==> P (Ite a0 a1 a2)) /\
+                (normalized a1' ==> P a1') /\
+                (normalized a2' ==> P a2')
+                ==> normalized (Ite (Ite a0 a1 a2) a1' a2')
+                ==> P (Ite (Ite a0 a1 a2) a1' a2'))) [sufficient3] by ASM_MESON_TAC [normalized], hyp;
+  forall a0 a1 a2.
+      (normalized a0 ==> P a0) /\
+      (normalized a1 ==> P a1) /\
+      (normalized a2 ==> P a2)
+      ==> normalized (Ite a0 a1 a2)
+      ==> P (Ite a0 a1 a2) [sufficient2] by MATCH_MP_TAC ite_INDUCT, sufficient3;
+  (normalized False ==> P False) /\
+  (normalized True ==> P True) /\
+  (forall a. normalized (Atomic a) ==> P (Atomic a)) /\
+  (forall a0 a1 a2.
+       (normalized a0 ==> P a0) /\
+       (normalized a1 ==> P a1) /\
+       (normalized a2 ==> P a2)
+       ==> normalized (Ite a0 a1 a2)
+       ==> P (Ite a0 a1 a2)) [sufficient] by ASM_REWRITE_TAC [normalized], hyp, sufficient2;
+qed by MATCH_MP_TAC ite_INDUCT, sufficient;
+|miz}));;
 
 let holds = define
  `(holds v False <=> F) /\
@@ -3279,10 +3622,65 @@ let holds = define
   (holds v (Atomic i) <=> v(i)) /\
   (holds v (Ite b x y) <=> if holds v b then holds v x else holds v y)`;;
 
-let HOLDS_NORM = prove
+let HOLDS_NORM = Miz3_inline.prove
  (`!e v. holds v (norm e) <=> holds v e`,
-  MATCH_MP_TAC ITE_INDUCT THEN SIMP_TAC[holds; norm] THEN
-  REPEAT STRIP_TAC THEN CONV_TAC TAUT);;
+  ("@binding:Tutorial/all.ml:1446:4:HOLDS_NORM:0", {miz|forall e v. holds v (norm e) <=> holds v e
+proof
+  now [sufficient3]
+    let u v w y z be ite;
+    let v' be num->bool;
+    assume forall v'.
+        holds v' (norm (Ite u (Ite v y z) (Ite w y z))) <=>
+        (if holds v' u
+         then if holds v' v then holds v' y else holds v' z
+         else if holds v' w then holds v' y else holds v' z) [hyp];
+    thus (if holds v' u
+     then if holds v' v then holds v' y else holds v' z
+     else if holds v' w then holds v' y else holds v' z) <=>
+    (if if holds v' u then holds v' v else holds v' w
+     then holds v' y
+     else holds v' z) by CONV_TAC TAUT, hyp;
+  end;
+  forall u v w y z.
+      (forall v'.
+           holds v' (norm (Ite u (Ite v y z) (Ite w y z))) <=>
+           (if holds v' u
+            then if holds v' v then holds v' y else holds v' z
+            else if holds v' w then holds v' y else holds v' z))
+      ==> (forall v'.
+               (if holds v' u
+                then if holds v' v then holds v' y else holds v' z
+                else if holds v' w then holds v' y else holds v' z) <=>
+               (if if holds v' u then holds v' v else holds v' w
+                then holds v' y
+                else holds v' z)) [sufficient2] by REPEAT STRIP_TAC, sufficient3;
+  (forall v. holds v (norm False) <=> holds v False) /\
+  (forall v. holds v (norm True) <=> holds v True) /\
+  (forall i v. holds v (norm (Atomic i)) <=> holds v (Atomic i)) /\
+  (forall y z.
+       (forall v. holds v (norm z) <=> holds v z)
+       ==> (forall v.
+                holds v (norm (Ite False y z)) <=>
+                holds v (Ite False y z))) /\
+  (forall y z.
+       (forall v. holds v (norm y) <=> holds v y)
+       ==> (forall v.
+                holds v (norm (Ite True y z)) <=> holds v (Ite True y z))) /\
+  (forall i y z.
+       (forall v. holds v (norm y) <=> holds v y) /\
+       (forall v. holds v (norm z) <=> holds v z)
+       ==> (forall v.
+                holds v (norm (Ite (Atomic i) y z)) <=>
+                holds v (Ite (Atomic i) y z))) /\
+  (forall u v w (x:?143263) y z.
+       (forall v'.
+            holds v' (norm (Ite u (Ite v y z) (Ite w y z))) <=>
+            holds v' (Ite u (Ite v y z) (Ite w y z)))
+       ==> (forall v'.
+                holds v' (norm (Ite (Ite u v w) y z)) <=>
+                holds v' (Ite (Ite u v w) y z))) [sufficient] by SIMP_TAC [holds; norm], sufficient2;
+qed by MATCH_MP_TAC ITE_INDUCT, sufficient;
+|miz}));;
 
 let taut = define
  `(taut (t,f) False <=> F) /\
@@ -3295,29 +3693,313 @@ let taut = define
 
 let tautology = define `tautology e = taut([],[]) (norm e)`;;
 
-let NORMALIZED_TAUT = prove
+let NORMALIZED_TAUT = Miz3_inline.prove
  (`!e. normalized e
        ==> !f t. (!a. ~(MEM a t /\ MEM a f))
                  ==> (taut (t,f) e <=>
                       !v. (!a. MEM a t ==> v(a)) /\ (!a. MEM a f ==> ~v(a))
                           ==> holds v e)`,
-  MATCH_MP_TAC NORMALIZED_INDUCT THEN REWRITE_TAC[holds; taut] THEN
-  REWRITE_TAC[NOT_FORALL_THM] THEN REPEAT CONJ_TAC THENL
-   [REPEAT STRIP_TAC THEN EXISTS_TAC `\a:num. MEM a t` THEN ASM_MESON_TAC[];
-    REPEAT STRIP_TAC THEN EQ_TAC THENL
-     [ALL_TAC; DISCH_THEN MATCH_MP_TAC] THEN ASM_MESON_TAC[];
-    REPEAT STRIP_TAC THEN REPEAT(COND_CASES_TAC THEN ASM_SIMP_TAC[])] THEN
-  ASM_SIMP_TAC[MEM; RIGHT_OR_DISTRIB; LEFT_OR_DISTRIB;
-               MESON[] `(!a. ~(MEM a t /\ a = i)) <=> ~(MEM i t)`;
-               MESON[] `(!a. ~(a = i /\ MEM a f)) <=> ~(MEM i f)`] THEN
-  ASM_REWRITE_TAC[AND_FORALL_THM] THEN AP_TERM_TAC THEN ABS_TAC THEN
-  MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:1462:4:NORMALIZED_TAUT:0", {miz|!e. (normalized e
+==> (forall f t.
+         (forall a. ~(MEM a t /\ MEM a f))
+         ==> (taut (t,f) e <=>
+              (forall v.
+                   (forall a. MEM a t ==> v a) /\
+                   (forall a. MEM a f ==> ~v a)
+                   ==> holds v e))))
+proof
+  forall f t.
+      (forall a.
+           ~((MEM :num->(num)list->bool) a t /\
+             (MEM :num->(num)list->bool) a f))
+      ==> (exists v.
+               (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+               (forall a. (MEM :num->(num)list->bool) a f ==> ~v a)) [branch]
+  proof
+    let f t be (num)list;
+    assume forall a. ~(MEM a t /\ MEM a f) [hyp];
+    take \a. MEM a t;
+  qed by ASM_MESON_TAC [], hyp;
+  forall i f t.
+      (forall a.
+           ~((MEM :num->(num)list->bool) a t /\
+             (MEM :num->(num)list->bool) a f))
+      ==> ((MEM :num->(num)list->bool) i t <=>
+           (forall v.
+                (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                (forall a. (MEM :num->(num)list->bool) a f ==> ~v a)
+                ==> v i)) [branch2]
+  proof
+    let i be num;
+    let f t be (num)list;
+    assume forall a. ~(MEM a t /\ MEM a f) [hyp2];
+    MEM i t
+    ==> (forall v.
+             (forall a. MEM a t ==> v a) /\ (forall a. MEM a f ==> ~v a)
+             ==> v i) [forward] by ASM_MESON_TAC [], hyp2;
+    (forall v.
+         (forall a. MEM a t ==> v a) /\ (forall a. MEM a f ==> ~v a)
+         ==> v i)
+    ==> MEM i t [backward]
+    proof
+      (forall a. MEM a t ==> MEM a t) /\ (forall a. MEM a f ==> ~MEM a t) [sufficient4] by ASM_MESON_TAC [], hyp2;
+    qed by DISCH_THEN MATCH_MP_TAC, hyp2, sufficient4;
+  qed by EQ_TAC, forward, backward;
+  forall i x y.
+      (forall f t.
+           (forall a. ~(MEM a t /\ MEM a f))
+           ==> (taut (t,f) x <=>
+                (forall v.
+                     (forall a. MEM a t ==> v a) /\
+                     (forall a. MEM a f ==> ~v a)
+                     ==> holds v x))) /\
+      (forall f t.
+           (forall a. ~(MEM a t /\ MEM a f))
+           ==> (taut (t,f) y <=>
+                (forall v.
+                     (forall a. MEM a t ==> v a) /\
+                     (forall a. MEM a f ==> ~v a)
+                     ==> holds v y)))
+      ==> (forall f t.
+               (forall a. ~(MEM a t /\ MEM a f))
+               ==> ((if MEM i t
+                     then taut (t,f) x
+                     else if MEM i f
+                          then taut (t,f) y
+                          else taut (CONS i t,f) x /\ taut (t,CONS i f) y) <=>
+                    (forall v.
+                         (forall a. MEM a t ==> v a) /\
+                         (forall a. MEM a f ==> ~v a)
+                         ==> (if v i then holds v x else holds v y)))) [branch3]
+  proof
+    let i be num;
+    let x y be ite;
+    assume (forall f t.
+         (forall a. ~(MEM a t /\ MEM a f))
+         ==> (taut (t,f) x <=>
+              (forall v.
+                   (forall a. MEM a t ==> v a) /\
+                   (forall a. MEM a f ==> ~v a)
+                   ==> holds v x))) /\
+    (forall f t.
+         (forall a. ~(MEM a t /\ MEM a f))
+         ==> (taut (t,f) y <=>
+              (forall v.
+                   (forall a. MEM a t ==> v a) /\
+                   (forall a. MEM a f ==> ~v a)
+                   ==> holds v y))) [hyp3];
+    let f t be (num)list;
+    assume forall a. ~(MEM a t /\ MEM a f) [hyp4];
+    now [sufficient5]
+      assume ~MEM i t [hyp5];
+      assume ~MEM i f [hyp6];
+      thus taut (CONS i t,f) x /\ taut (t,CONS i f) y <=>
+      (forall v.
+           (forall a. MEM a t ==> v a) /\ (forall a. MEM a f ==> ~v a)
+           ==> (if v i then holds v x else holds v y))
+      proof
+        now [sufficient9]
+          let v be num->bool;
+          thus ((forall a. (a = i \/ MEM a t ==> v a) /\ (MEM a f ==> ~v a))
+           ==> holds v x) /\
+          ((forall a. (MEM a t ==> v a) /\ (a = i \/ MEM a f ==> ~v a))
+           ==> holds v y) <=>
+          (forall a. (MEM a t ==> v a) /\ (MEM a f ==> ~v a))
+          ==> (if v i then holds v x else holds v y) by MESON_TAC [], hyp3, hyp4, hyp5, hyp6;
+        end;
+        (\v.
+             ((forall a. (a = i \/ MEM a t ==> v a) /\ (MEM a f ==> ~v a))
+              ==> holds v x) /\
+             ((forall a. (MEM a t ==> v a) /\ (a = i \/ MEM a f ==> ~v a))
+              ==> holds v y)) =
+        (\v.
+             (forall a. (MEM a t ==> v a) /\ (MEM a f ==> ~v a))
+             ==> (if v i then holds v x else holds v y)) [sufficient8] by ABS_TAC, hyp3, hyp4, hyp5, hyp6, sufficient9;
+        (forall v.
+             ((forall a. (a = i \/ MEM a t ==> v a) /\ (MEM a f ==> ~v a))
+              ==> holds v x) /\
+             ((forall a. (MEM a t ==> v a) /\ (a = i \/ MEM a f ==> ~v a))
+              ==> holds v y)) <=>
+        (forall v.
+             (forall a. (MEM a t ==> v a) /\ (MEM a f ==> ~v a))
+             ==> (if v i then holds v x else holds v y)) [sufficient7] by AP_TERM_TAC, sufficient8;
+        (forall v.
+             (forall a. a = i \/ MEM a t ==> v a) /\
+             (forall a. MEM a f ==> ~v a)
+             ==> holds v x) /\
+        (forall v.
+             (forall a. MEM a t ==> v a) /\
+             (forall a. a = i \/ MEM a f ==> ~v a)
+             ==> holds v y) <=>
+        (forall v.
+             (forall a. MEM a t ==> v a) /\ (forall a. MEM a f ==> ~v a)
+             ==> (if v i then holds v x else holds v y)) [sufficient6] by ASM_REWRITE_TAC [AND_FORALL_THM], hyp3, hyp4, hyp5, hyp6, sufficient7;
+      qed by ASM_SIMP_TAC
+        [MEM;
+        RIGHT_OR_DISTRIB;
+        LEFT_OR_DISTRIB;
+        MESON [] `(!a. ~(MEM a t /\ a = i)) <=> ~(MEM i t)`;
+        MESON [] `(!a. ~(a = i /\ MEM a f)) <=> ~(MEM i f)`], hyp3, hyp4, hyp5, hyp6, sufficient6;
+    end;
+  qed by REPEAT (then_ COND_CASES_TAC (ASM_SIMP_TAC [])), hyp3, hyp4, sufficient5;
+  (forall f t.
+       (forall a.
+            ~((MEM :num->(num)list->bool) a t /\
+              (MEM :num->(num)list->bool) a f))
+       ==> (exists v.
+                (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                (forall a. (MEM :num->(num)list->bool) a f ==> ~v a))) /\
+  (forall i f t.
+       (forall a.
+            ~((MEM :num->(num)list->bool) a t /\
+              (MEM :num->(num)list->bool) a f))
+       ==> ((MEM :num->(num)list->bool) i t <=>
+            (forall v.
+                 (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                 (forall a. (MEM :num->(num)list->bool) a f ==> ~v a)
+                 ==> v i))) /\
+  (forall i x y.
+       (forall f t.
+            (forall a.
+                 ~((MEM :num->(num)list->bool) a t /\
+                   (MEM :num->(num)list->bool) a f))
+            ==> (taut (t,f) x <=>
+                 (forall v.
+                      (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                      (forall a.
+                           (MEM :num->(num)list->bool) a f ==> ~v a)
+                      ==> holds v x))) /\
+       (forall f t.
+            (forall a.
+                 ~((MEM :num->(num)list->bool) a t /\
+                   (MEM :num->(num)list->bool) a f))
+            ==> (taut (t,f) y <=>
+                 (forall v.
+                      (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                      (forall a.
+                           (MEM :num->(num)list->bool) a f ==> ~v a)
+                      ==> holds v y)))
+       ==> (forall f t.
+                (forall a.
+                     ~((MEM :num->(num)list->bool) a t /\
+                       (MEM :num->(num)list->bool) a f))
+                ==> ((if (MEM :num->(num)list->bool) i t
+                      then taut (t,f) x
+                      else if (MEM :num->(num)list->bool) i f
+                           then taut (t,f) y
+                           else taut (CONS i t,f) x /\
+                                taut (t,CONS i f) y) <=>
+                     (forall v.
+                          (forall a.
+                               (MEM :num->(num)list->bool) a t ==> v a) /\
+                          (forall a.
+                               (MEM :num->(num)list->bool) a f ==> ~v a)
+                          ==> (if v i then holds v x else holds v y))))) [sufficient3] by REPEAT CONJ_TAC, branch, branch2, branch3;
+  (forall f t.
+       (forall a.
+            ~((MEM :num->(num)list->bool) a t /\
+              (MEM :num->(num)list->bool) a f))
+       ==> ~(forall v.
+                 ~((forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                   (forall a. (MEM :num->(num)list->bool) a f ==> ~v a)))) /\
+  (forall i f t.
+       (forall a.
+            ~((MEM :num->(num)list->bool) a t /\
+              (MEM :num->(num)list->bool) a f))
+       ==> ((MEM :num->(num)list->bool) i t <=>
+            (forall v.
+                 (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                 (forall a. (MEM :num->(num)list->bool) a f ==> ~v a)
+                 ==> v i))) /\
+  (forall i x y.
+       (forall f t.
+            (forall a.
+                 ~((MEM :num->(num)list->bool) a t /\
+                   (MEM :num->(num)list->bool) a f))
+            ==> (taut (t,f) x <=>
+                 (forall v.
+                      (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                      (forall a.
+                           (MEM :num->(num)list->bool) a f ==> ~v a)
+                      ==> holds v x))) /\
+       (forall f t.
+            (forall a.
+                 ~((MEM :num->(num)list->bool) a t /\
+                   (MEM :num->(num)list->bool) a f))
+            ==> (taut (t,f) y <=>
+                 (forall v.
+                      (forall a. (MEM :num->(num)list->bool) a t ==> v a) /\
+                      (forall a.
+                           (MEM :num->(num)list->bool) a f ==> ~v a)
+                      ==> holds v y)))
+       ==> (forall f t.
+                (forall a.
+                     ~((MEM :num->(num)list->bool) a t /\
+                       (MEM :num->(num)list->bool) a f))
+                ==> ((if (MEM :num->(num)list->bool) i t
+                      then taut (t,f) x
+                      else if (MEM :num->(num)list->bool) i f
+                           then taut (t,f) y
+                           else taut (CONS i t,f) x /\
+                                taut (t,CONS i f) y) <=>
+                     (forall v.
+                          (forall a.
+                               (MEM :num->(num)list->bool) a t ==> v a) /\
+                          (forall a.
+                               (MEM :num->(num)list->bool) a f ==> ~v a)
+                          ==> (if v i then holds v x else holds v y))))) [sufficient2] by REWRITE_TAC [NOT_FORALL_THM], sufficient3;
+  (forall f t.
+       (forall a. ~(MEM a t /\ MEM a f))
+       ==> (taut (t,f) False <=>
+            (forall v.
+                 (forall a. MEM a t ==> v a) /\
+                 (forall a. MEM a f ==> ~v a)
+                 ==> holds v False))) /\
+  (forall f t.
+       (forall a. ~(MEM a t /\ MEM a f))
+       ==> (taut (t,f) True <=>
+            (forall v.
+                 (forall a. MEM a t ==> v a) /\
+                 (forall a. MEM a f ==> ~v a)
+                 ==> holds v True))) /\
+  (forall i f t.
+       (forall a. ~(MEM a t /\ MEM a f))
+       ==> (taut (t,f) (Atomic i) <=>
+            (forall v.
+                 (forall a. MEM a t ==> v a) /\
+                 (forall a. MEM a f ==> ~v a)
+                 ==> holds v (Atomic i)))) /\
+  (forall i x y.
+       (forall f t.
+            (forall a. ~(MEM a t /\ MEM a f))
+            ==> (taut (t,f) x <=>
+                 (forall v.
+                      (forall a. MEM a t ==> v a) /\
+                      (forall a. MEM a f ==> ~v a)
+                      ==> holds v x))) /\
+       (forall f t.
+            (forall a. ~(MEM a t /\ MEM a f))
+            ==> (taut (t,f) y <=>
+                 (forall v.
+                      (forall a. MEM a t ==> v a) /\
+                      (forall a. MEM a f ==> ~v a)
+                      ==> holds v y)))
+       ==> (forall f t.
+                (forall a. ~(MEM a t /\ MEM a f))
+                ==> (taut (t,f) (Ite (Atomic i) x y) <=>
+                     (forall v.
+                          (forall a. MEM a t ==> v a) /\
+                          (forall a. MEM a f ==> ~v a)
+                          ==> holds v (Ite (Atomic i) x y))))) [sufficient] by REWRITE_TAC [holds; taut], sufficient2;
+qed by MATCH_MP_TAC NORMALIZED_INDUCT, sufficient;
+|miz}));;
 
-let TAUTOLOGY = prove
+let TAUTOLOGY = Miz3_inline.prove
  (`!e. tautology e <=> !v. holds v e`,
-  MESON_TAC[tautology; HOLDS_NORM; NORMALIZED_TAUT; MEM; NORMALIZED_NORM]);;
+  ("@binding:Tutorial/all.ml:1480:4:TAUTOLOGY:0", {miz|forall e. tautology e <=> (forall v. holds v e) by MESON_TAC [tautology; HOLDS_NORM; NORMALIZED_TAUT; MEM; NORMALIZED_NORM];
+|miz}));;
 
-let HOLDS_BACK = prove
+let HOLDS_BACK = Miz3_inline.prove
  (`!v. (F <=> holds v False) /\
        (T <=> holds v True) /\
        (!i. v i <=> holds v (Atomic i)) /\
@@ -3327,7 +4009,16 @@ let HOLDS_BACK = prove
        (!p q. (holds v p <=> holds v q) <=>
                    holds v (Ite p q (Ite q False True))) /\
        (!p q. holds v p ==> holds v q <=> holds v (Ite p q True))`,
-  REWRITE_TAC[holds] THEN CONV_TAC TAUT);;
+  ("@binding:Tutorial/all.ml:1484:4:HOLDS_BACK:0", {miz|!v. ((false <=> holds v False) /\
+(true <=> holds v True) /\
+(forall i. v i <=> holds v (Atomic i)) /\
+(forall p. ~holds v p <=> holds v (Ite p False True)) /\
+(forall p q. holds v p /\ holds v q <=> holds v (Ite p q False)) /\
+(forall p q. holds v p \/ holds v q <=> holds v (Ite p True q)) /\
+(forall p q.
+     (holds v p <=> holds v q) <=> holds v (Ite p q (Ite q False True))) /\
+(forall p q. holds v p ==> holds v q <=> holds v (Ite p q True))) by (REWRITE_TAC [holds] THEN CONV_TAC TAUT);
+|miz}));;
 
 let COND_CONV = GEN_REWRITE_CONV I [COND_CLAUSES];;
 let AND_CONV = GEN_REWRITE_CONV I [TAUT `(F /\ a <=> F) /\ (T /\ a <=> a)`];;
@@ -3390,44 +4081,124 @@ let EXAMPLE_0 = prove
 ****)
 
 needs "Rqe/make.ml";;
-let EXAMPLE_10 = prove
+let EXAMPLE_10 = Miz3_inline.prove
  (`!x:real^N y.
         x dot y > &0
         ==> ?u. &0 < u /\
                 !v. &0 < v /\ v <= u ==> norm(v % y - x) < norm x`,
-  SOLOVAY_VECTOR_TAC THEN
-  W(fun (asl,w) -> MAP_EVERY (fun v -> SPEC_TAC(v,v)) (frees w)) THEN
-  CONV_TAC REAL_QELIM_CONV);;
+  ("@binding:Tutorial/all.ml:1557:4:EXAMPLE_10:0", {miz|!(x :real^N) y.
+    real_gt ((x :real^N) dot y) (real_of_num 0)
+    ==> (?u.
+             real_lt (real_of_num 0) u /\
+             (!v.
+                  real_lt (real_of_num 0) v /\ real_le v u
+                  ==> real_lt
+                      (vector_norm (vector_sub (v % y) (x :real^N)))
+                      (vector_norm (x :real^N)))) [1]
+proof
+  !c h c'.
+      real_le (real_of_num 0) c' /\
+      real_le (real_of_num 0) c /\
+      real_lt (real_of_num 0) (real_mul h c')
+      ==> (?u.
+               real_lt (real_of_num 0) u /\
+               (!v.
+                    real_lt (real_of_num 0) v /\ real_le v u
+                    ==> real_lt
+                        (real_sub
+                         (real_mul v
+                         (real_sub
+                          (real_mul v
+                          (real_add (real_mul h (real_mul h c')) c))
+                         (real_mul h c')))
+                        (real_sub (real_mul v (real_mul h c')) c'))
+                        c')) [2]
+  proof
+    let c h c' be real;
+    !c' h c.
+    real_le (real_of_num 0) c' /\
+    real_le (real_of_num 0) c /\
+    real_lt (real_of_num 0) (real_mul h c')
+    ==> (?u.
+       real_lt (real_of_num 0) u /\
+       (!v.
+            real_lt (real_of_num 0) v /\ real_le v u
+            ==> real_lt
+                (real_sub
+                 (real_mul v
+                 (real_sub
+                  (real_mul v
+                  (real_add (real_mul h (real_mul h c')) c))
+                 (real_mul h c')))
+                (real_sub (real_mul v (real_mul h c')) c'))
+                c')) [3] by CONV_TAC REAL_QELIM_CONV;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (W (fun (asl, w) -> MAP_EVERY (fun v -> SPEC_TAC (v, v)) (frees w))),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (SOLOVAY_VECTOR_TAC),2;
+|miz}));;
 
-let FORALL_3 = prove
+let FORALL_3 = Miz3_inline.prove
  (`(!i. 1 <= i /\ i <= 3 ==> P i) <=> P 1 /\ P 2 /\ P 3`,
-  MESON_TAC[ARITH_RULE `1 <= i /\ i <= 3 <=> (i = 1) \/ (i = 2) \/ (i = 3)`]);;
+  ("@binding:Tutorial/all.ml:1566:4:FORALL_3:0", {miz|parameter P be num->bool;
+(forall i. 1 <= i /\ i <= 3 ==> P i) <=> P 1 /\ P 2 /\ P 3 by MESON_TAC
+  [ARITH_RULE
+     `1 <= i /\ i <= 3 <=> (i = 1) \/ (i = 2) \/ (i = 3)`];
+|miz}));;
 
-let SUM_3 = prove
+let SUM_3 = Miz3_inline.prove
  (`!t. sum(1..3) t = t(1) + t(2) + t(3)`,
-  REWRITE_TAC[num_CONV `3`; num_CONV `2`; SUM_CLAUSES_NUMSEG] THEN
-  REWRITE_TAC[SUM_SING_NUMSEG; ARITH; REAL_ADD_ASSOC]);;
+  ("@binding:Tutorial/all.ml:1570:4:SUM_3:0", {miz|forall t. sum (1..3) t = t 1 + t 2 + t 3
+proof
+  forall t.
+      (if 1 <= SUC (SUC 1)
+       then (if 1 <= SUC 1
+             then sum (1..1) t + t (SUC 1)
+             else sum (1..1) t) +
+            t (SUC (SUC 1))
+       else if 1 <= SUC 1 then sum (1..1) t + t (SUC 1) else sum (1..1) t) =
+      t 1 + t (SUC 1) + t (SUC (SUC 1)) [sufficient] by REWRITE_TAC [SUM_SING_NUMSEG; ARITH; REAL_ADD_ASSOC];
+qed by REWRITE_TAC
+  [num_CONV `3`; num_CONV `2`; SUM_CLAUSES_NUMSEG], sufficient;
+|miz}));;
 
-let VECTOR_3 = prove
+let VECTOR_3 = Miz3_inline.prove
  (`(vector [x;y;z] :real^3)$1 = x /\
    (vector [x;y;z] :real^3)$2 = y /\
    (vector [x;y;z] :real^3)$3 = z`,
-  SIMP_TAC[vector; LAMBDA_BETA; DIMINDEX_3; LENGTH; ARITH] THEN
-  REWRITE_TAC[num_CONV `2`; num_CONV `1`; EL; HD; TL]);;
+  ("@binding:Tutorial/all.ml:1575:4:VECTOR_3:0", {miz|parameter x y z be real;
+(vector :(real)list->real^3) [x; y; z]$1 = x /\
+(vector :(real)list->real^3) [x; y; z]$2 = y /\
+(vector :(real)list->real^3) [x; y; z]$3 = z
+proof
+  EL 0 [x; y; z] = x /\ EL 1 [x; y; z] = y /\ EL 2 [x; y; z] = z [sufficient] by REWRITE_TAC
+    [num_CONV `2`; num_CONV `1`; EL; HD; TL];
+qed by SIMP_TAC [vector; LAMBDA_BETA; DIMINDEX_3; LENGTH; ARITH], sufficient;
+|miz}));;
 
-let DOT_VECTOR = prove
+let DOT_VECTOR = Miz3_inline.prove
  (`(vector [x1;y1;z1] :real^3) dot (vector [x2;y2;z2]) =
        x1 * x2 + y1 * y2 + z1 * z2`,
-  REWRITE_TAC[dot; DIMINDEX_3; SUM_3; VECTOR_3]);;
+  ("@binding:Tutorial/all.ml:1582:4:DOT_VECTOR:0", {miz|parameter x1 x2 y1 y2 z1 z2 be real;
+(vector :(real)list->real^3) [x1; y1; z1] dot
+(vector :(real)list->real^3) [x2; y2; z2] =
+x1 * x2 + y1 * y2 + z1 * z2 by REWRITE_TAC [dot; DIMINDEX_3; SUM_3; VECTOR_3];
+|miz}));;
 
-let VECTOR_ZERO = prove
+let VECTOR_ZERO = Miz3_inline.prove
  (`(vector [x;y;z] :real^3 = vec 0) <=> x = &0 /\ y = &0 /\ z = &0`,
-  SIMP_TAC[CART_EQ; DIMINDEX_3; FORALL_3; VEC_COMPONENT; VECTOR_3; ARITH]);;
+  ("@binding:Tutorial/all.ml:1587:4:VECTOR_ZERO:0", {miz|parameter x y z be real;
+(vector :(real)list->real^3) [x; y; z] = vec 0 <=>
+x = &0 /\ y = &0 /\ z = &0 by SIMP_TAC [CART_EQ; DIMINDEX_3; FORALL_3; VEC_COMPONENT; VECTOR_3; ARITH];
+|miz}));;
 
-let ORTHOGONAL_VECTOR = prove
+let ORTHOGONAL_VECTOR = Miz3_inline.prove
  (`orthogonal (vector [x1;y1;z1] :real^3) (vector [x2;y2;z2]) =
         (x1 * x2 + y1 * y2 + z1 * z2 = &0)`,
-  REWRITE_TAC[orthogonal; DOT_VECTOR]);;
+  ("@binding:Tutorial/all.ml:1591:4:ORTHOGONAL_VECTOR:0", {miz|parameter x1 x2 y1 y2 z1 z2 be real;
+(orthogonal :real^3->real^3->bool) (vector [x1; y1; z1])
+(vector [x2; y2; z2]) <=>
+x1 * x2 + y1 * y2 + z1 * z2 = &0 by REWRITE_TAC [orthogonal; DOT_VECTOR];
+|miz}));;
 
 parse_as_infix("cross",(20,"right"));;
 
@@ -3444,41 +4215,91 @@ let VEC3_TAC =
 
 let VEC3_RULE tm = prove(tm,VEC3_TAC);;
 
-let ORTHOGONAL_CROSS = VEC3_RULE
- `!x y. orthogonal (x cross y) x /\ orthogonal (x cross y) y /\
-        orthogonal x (x cross y) /\ orthogonal y (x cross y)`;;
+let ORTHOGONAL_CROSS = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1611:4:ORTHOGONAL_CROSS:0" {miz|!x y. (orthogonal (x cross y) x /\
+orthogonal (x cross y) y /\
+orthogonal x (x cross y) /\
+orthogonal y (x cross y)) by VEC3_RULE;
+|miz});;
 
-let LEMMA_0 = VEC3_RULE
- `~(basis 1 :real^3 = vec 0) /\
-  ~(basis 2 :real^3 = vec 0) /\
-  ~(basis 3 :real^3 = vec 0)`;;
+let LEMMA_0 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1615:4:LEMMA_0:0" {miz|~((basis :num->real^3) 1 = vec 0) /\
+~((basis :num->real^3) 2 = vec 0) /\
+~((basis :num->real^3) 3 = vec 0) by VEC3_RULE;
+|miz});;
 
-let LEMMA_1 = VEC3_RULE `!u v. u dot (u cross v) = &0`;;
+let LEMMA_1 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1620:4:LEMMA_1:0" {miz|forall u v. u dot (u cross v) = &0 by VEC3_RULE;
+|miz});;
 
-let LEMMA_2 = VEC3_RULE `!u v. v dot (u cross v) = &0`;;
+let LEMMA_2 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1622:4:LEMMA_2:0" {miz|forall u v. v dot (u cross v) = &0 by VEC3_RULE;
+|miz});;
 
-let LEMMA_3 = VEC3_RULE `!u:real^3. vec 0 dot u = &0`;;
+let LEMMA_3 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1624:4:LEMMA_3:0" {miz|!(u:real^3). (vec 0 dot u = &0) by VEC3_RULE;
+|miz});;
 
-let LEMMA_4 = VEC3_RULE `!u:real^3. u dot vec 0 = &0`;;
+let LEMMA_4 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1626:4:LEMMA_4:0" {miz|!(u:real^3). (u dot vec 0 = &0) by VEC3_RULE;
+|miz});;
 
-let LEMMA_5 = VEC3_RULE `!x. x cross x = vec 0`;;
+let LEMMA_5 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1628:4:LEMMA_5:0" {miz|forall x. x cross x = vec 0 by VEC3_RULE;
+|miz});;
 
-let LEMMA_6 = VEC3_RULE
- `!u. ~(u = vec 0)
-      ==> ~(u cross basis 1 = vec 0) \/
-          ~(u cross basis 2 = vec 0) \/
-          ~(u cross basis 3 = vec 0)`;;
+let LEMMA_6 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1630:4:LEMMA_6:0" {miz|!u. (~(u = vec 0)
+==> ~(u cross basis 1 = vec 0) \/
+    ~(u cross basis 2 = vec 0) \/
+    ~(u cross basis 3 = vec 0)) by VEC3_RULE;
+|miz});;
 
-let LEMMA_7 = VEC3_RULE
- `!u v w. (u cross v = vec 0) ==> (u dot (v cross w) = &0)`;;
+let LEMMA_7 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1636:4:LEMMA_7:0" {miz|forall u v w. u cross v = vec 0 ==> u dot (v cross w) = &0 by VEC3_RULE;
+|miz});;
 
-let NORMAL_EXISTS = prove
+let NORMAL_EXISTS = Miz3_inline.prove
  (`!u v:real^3. ?w. ~(w = vec 0) /\ orthogonal u w /\ orthogonal v w`,
-  REPEAT GEN_TAC THEN MAP_EVERY ASM_CASES_TAC
-   [`u:real^3 = vec 0`; `v:real^3 = vec 0`; `u cross v = vec 0`] THEN
-  ASM_REWRITE_TAC[orthogonal] THEN
-  ASM_MESON_TAC[LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4;
-                LEMMA_5; LEMMA_6; LEMMA_7]);;
+  ("@binding:Tutorial/all.ml:1639:4:NORMAL_EXISTS:0", {miz|!(u:real^3) v. (exists w. ~(w = vec 0) /\ orthogonal u w /\ orthogonal v w)
+proof
+  let u v be real^3;
+  cases;
+  suppose u = vec 0 [case_hyp];
+    cases;
+    suppose v = vec 0 [case_hyp2];
+      cases;
+      suppose u cross v = vec 0 [case_hyp3];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp, case_hyp2, case_hyp3;
+      suppose ~(u cross v = vec 0) [case_hyp4];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp, case_hyp2, case_hyp4;
+    end;
+    suppose ~(v = vec 0) [case_hyp5];
+      cases;
+      suppose u cross v = vec 0 [case_hyp6];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp, case_hyp5, case_hyp6;
+      suppose ~(u cross v = vec 0) [case_hyp7];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp, case_hyp5, case_hyp7;
+    end;
+  end;
+  suppose ~(u = vec 0) [case_hyp8];
+    cases;
+    suppose v = vec 0 [case_hyp9];
+      cases;
+      suppose u cross v = vec 0 [case_hyp10];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp8, case_hyp9, case_hyp10;
+      suppose ~(u cross v = vec 0) [case_hyp11];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp8, case_hyp9, case_hyp11;
+    end;
+    suppose ~(v = vec 0) [case_hyp12];
+      cases;
+      suppose u cross v = vec 0 [case_hyp13];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp8, case_hyp12, case_hyp13;
+      suppose ~(u cross v = vec 0) [case_hyp14];
+      qed by (ASM_REWRITE_TAC [orthogonal] THEN ASM_MESON_TAC
+        [LEMMA_0; LEMMA_1; LEMMA_2; LEMMA_3; LEMMA_4; LEMMA_5; LEMMA_6; LEMMA_7]), case_hyp8, case_hyp12, case_hyp14;
+    end;
+  end;
+end;
+|miz}));;
 
 (* ========================================================================= *)
 (* Custom tactics                                                            *)
@@ -3524,9 +4345,10 @@ let hol_of_point =
   let ptm = `vector:(real)list->real^3` in
   fun (x,y,z) -> mk_comb(ptm,mk_flist(map hol_of_value [x;y;z]));;
 
-let SQRT_2_POW = prove
+let SQRT_2_POW = Miz3_inline.prove
  (`sqrt(&2) pow 2 = &2`,
-  SIMP_TAC[SQRT_POW_2; REAL_POS]);;
+  ("@binding:Tutorial/all.ml:1691:4:SQRT_2_POW:0", {miz|sqrt (&2) pow 2 = &2 by SIMP_TAC [SQRT_POW_2; REAL_POS];
+|miz}));;
 
 let PROVE_NONTRIVIAL =
   let ptm = `~(x :real^3 = vec 0)` and xtm = `x:real^3` in
@@ -3576,36 +4398,2166 @@ let rec KOCHEN_SPECKER_TAC set_0 set_1 =
        [KOCHEN_SPECKER_TAC set_0 (v::set_1);
         KOCHEN_SPECKER_TAC (v::set_0) set_1];;
 
-let KOCHEN_SPECKER_LEMMA = prove
+let KOCHEN_SPECKER_LEMMA = Miz3_inline.prove
  (`!P. (!x y:real^3. ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\
                      ~(P x) ==> P y) /\
        (!x y z. ~(x = vec 0) /\ ~(y = vec 0) /\ ~(z = vec 0) /\
                 orthogonal x y /\ orthogonal x z /\ orthogonal y z /\
                 P x /\ P y ==> ~(P z))
        ==> F`,
-  REPEAT STRIP_TAC THEN
-  MAP_EVERY (ASSUME_TAC o PROVE_NONTRIVIAL) points THEN
-  MAP_EVERY (ASSUME_TAC o PROVE_ORTHOGONAL) opairs THEN
-  KOCHEN_SPECKER_TAC [] []);;
+  ("@binding:Tutorial/all.ml:1743:4:KOCHEN_SPECKER_LEMMA:0", {miz|!P.
+    (!x y.
+         ~(x = (vec :num->real^3) 0) /\
+         ~(y = (vec :num->real^3) 0) /\
+         orthogonal x y /\
+         ~P x
+         ==> P y) /\
+    (!x y z.
+         ~(x = (vec :num->real^3) 0) /\
+         ~(y = (vec :num->real^3) 0) /\
+         ~(z = (vec :num->real^3) 0) /\
+         orthogonal x y /\
+         orthogonal x z /\
+         orthogonal y z /\
+         P x /\
+         P y
+         ==> ~P z)
+    ==> F [1]
+proof
+  !P.
+      (!x y z.
+           ~(x = (vec :num->real^3) 0) /\
+           ~(y = (vec :num->real^3) 0) /\
+           ~(z = (vec :num->real^3) 0) /\
+           orthogonal x y /\
+           orthogonal x z /\
+           orthogonal y z /\
+           P x /\
+           P y
+           ==> ~P z)
+      ==> (!x y.
+               ~(x = (vec :num->real^3) 0) /\
+               ~(y = (vec :num->real^3) 0) /\
+               orthogonal x y /\
+               ~P x
+               ==> P y)
+      ==> F [2]
+  proof
+    let P be real^3->bool;
+    assume !x y z.
+               ~(x = vec 0) /\
+               ~(y = vec 0) /\
+               ~(z = vec 0) /\
+               orthogonal x y /\
+               orthogonal x z /\
+               orthogonal y z /\
+               P x /\
+               P y
+               ==> ~P z [3];
+    assume !x y.
+               ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\ ~P x
+               ==> P y [4];
+    ~((vector :(real)list->real^3)
+    [(real_of_num 2); (real_of_num 2); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2))] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); (real_of_num 0); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); (real_of_num 0); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); (real_of_num 0); real_neg (sqrt (real_of_num 2))] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); real_neg (sqrt (real_of_num 2)); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+    real_neg (sqrt (real_of_num 2))] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [sqrt (real_of_num 2); (real_of_num 2); real_neg (sqrt (real_of_num 2))] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2)); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); (real_of_num 2); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); (real_of_num 2); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); (real_of_num 2); real_neg (sqrt (real_of_num 2))] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); (real_of_num 0); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [(real_of_num 0); real_neg (sqrt (real_of_num 2)); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [real_neg (sqrt (real_of_num 2)); (real_of_num 2); sqrt (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [real_neg (sqrt (real_of_num 2)); (real_of_num 2); (real_of_num 0)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+    real_neg (sqrt (real_of_num 2))] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [real_neg (sqrt (real_of_num 2)); (real_of_num 0); (real_of_num 2)] =
+    vec 0)
+    ==> ~((vector :(real)list->real^3)
+    [real_neg (sqrt (real_of_num 2)); real_neg (sqrt (real_of_num 2));
+    (real_of_num 2)] =
+    vec 0)
+    ==> F [5]
+    proof
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)] =
+               vec 0) [6];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)] =
+               vec 0) [7];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)] =
+               vec 0) [8];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))] =
+               vec 0) [9];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)] =
+               vec 0) [10];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)] =
+               vec 0) [11];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)] =
+               vec 0) [12];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))] =
+               vec 0) [13];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)] =
+               vec 0) [14];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)] =
+               vec 0) [15];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)] =
+               vec 0) [16];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))] =
+               vec 0) [17];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)] =
+               vec 0) [18];
+      assume ~((vector :(real)list->real^3)
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)] =
+               vec 0) [19];
+      assume ~((vector :(real)list->real^3)
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)] =
+               vec 0) [20];
+      assume ~((vector :(real)list->real^3)
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))] =
+               vec 0) [21];
+      assume ~((vector :(real)list->real^3)
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)] =
+               vec 0) [22];
+      assume ~((vector :(real)list->real^3)
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)] =
+               vec 0) [23];
+      assume ~((vector :(real)list->real^3)
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)] =
+               vec 0) [24];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)] =
+               vec 0) [25];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)] =
+               vec 0) [26];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)] =
+               vec 0) [27];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))] =
+               vec 0) [28];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)] =
+               vec 0) [29];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)] =
+               vec 0) [30];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)] =
+               vec 0) [31];
+      assume ~((vector :(real)list->real^3)
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)] =
+               vec 0) [32];
+      assume ~((vector :(real)list->real^3)
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)] =
+               vec 0) [33];
+      assume ~((vector :(real)list->real^3)
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)] =
+               vec 0) [34];
+      assume ~((vector :(real)list->real^3)
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))] =
+               vec 0) [35];
+      assume ~((vector :(real)list->real^3)
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)] =
+               vec 0) [36];
+      assume ~((vector :(real)list->real^3)
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)] =
+               vec 0) [37];
+      assume ~((vector :(real)list->real^3)
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)] =
+               vec 0) [38];
+      (orthogonal :real^3->real^3->bool)
+      (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      (vector
+      [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [(real_of_num 2); (real_of_num 0);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); (real_of_num 2); real_neg (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           sqrt (real_of_num 2)])
+          (vector
+          [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           (real_of_num 0)])
+          (vector [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 2); (real_of_num 0); real_neg (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [sqrt (real_of_num 2); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+          (vector
+          [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+          (vector [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+           (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2);
+           real_neg (sqrt (real_of_num 2))])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 2); sqrt (real_of_num 2); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+           sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+           (real_of_num 2)])
+          (vector [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+          (vector
+          [(real_of_num 2); real_neg (real_of_num 2); (real_of_num 0)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+          (vector
+          [sqrt (real_of_num 2); sqrt (real_of_num 2); (real_of_num 2)])
+      ==> (orthogonal :real^3->real^3->bool)
+          (vector
+          [real_neg (sqrt (real_of_num 2));
+           real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+          (vector
+          [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+      ==> F [39]
+      proof
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)]) [40];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [41];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [42];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)]) [43];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))]) [44];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)]) [45];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)]) [46];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)]) [47];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [48];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)]) [49];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)]) [50];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [51];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)]) [52];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)]) [53];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)]) [54];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)]) [55];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)]) [56];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [57];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [58];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)]) [59];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [60];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)]) [61];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)]) [62];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)]) [63];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)]) [64];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)]) [65];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [66];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [67];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)]) [68];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)]) [69];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [70];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [71];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)]) [72];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)]) [73];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [74];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [75];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)]) [76];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)]) [77];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [78];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [79];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [80];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)]) [81];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)]) [82];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)]) [83];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)]) [84];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)]) [85];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [86];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [87];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)]) [88];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)]) [89];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)]) [90];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)]) [91];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)]) [92];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)]) [93];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [94];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)]) [95];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)]) [96];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)]) [97];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [98];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [99];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)]) [100];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)]) [101];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))]) [102];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [103];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)]) [104];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)]) [105];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)]) [106];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)]) [107];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))]) [108];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)]) [109];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [110];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)]) [111];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [112];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))]) [113];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))]) [114];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [115];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)]) [116];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))]) [117];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)]) [118];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)]) [119];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [120];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [121];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)]) [122];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)]) [123];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [124];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [125];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [126];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)]) [127];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)]) [128];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)]) [129];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [130];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (sqrt (real_of_num 2))]) [131];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)]) [132];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 0); (real_of_num 2)]) [133];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [134];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)]) [135];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [136];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)]) [137];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)]) [138];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)]) [139];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)]) [140];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [141];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2))]) [142];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 2)]) [143];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [144];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [145];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [146];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [147];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)]) [148];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)]) [149];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [150];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 0)]) [151];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)]) [152];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2); (real_of_num 0)]) [153];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [154];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)]) [155];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 0)]) [156];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)]) [157];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)]) [158];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)])
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)]) [159];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)]) [160];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); (real_of_num 2)]) [161];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [162];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                sqrt (real_of_num 2)])
+               (vector
+               [(real_of_num 0); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [163];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)]) [164];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)]) [165];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [166];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                (real_of_num 0)])
+               (vector
+               [(real_of_num 0); (real_of_num 0); (real_of_num 2)]) [167];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2); (real_of_num 0)]) [168];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 2); (real_of_num 0);
+                real_neg (real_of_num 2)]) [169];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [sqrt (real_of_num 2); (real_of_num 2);
+                sqrt (real_of_num 2)]) [170];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))])
+               (vector
+               [(real_of_num 0); sqrt (real_of_num 2); (real_of_num 2)]) [171];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 2); (real_of_num 0)]) [172];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)]) [173];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); real_neg (sqrt (real_of_num 2));
+                (real_of_num 2)]) [174];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); sqrt (real_of_num 2);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2);
+                real_neg (sqrt (real_of_num 2))]) [175];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); sqrt (real_of_num 2);
+                sqrt (real_of_num 2)]) [176];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)]) [177];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (sqrt (real_of_num 2));
+                sqrt (real_of_num 2)]) [178];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2)); (real_of_num 0);
+                (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); (real_of_num 0)]) [179];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); (real_of_num 0); sqrt (real_of_num 2)]) [180];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+               (vector
+               [(real_of_num 2); real_neg (real_of_num 2);
+                (real_of_num 0)]) [181];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+               (vector
+               [sqrt (real_of_num 2); sqrt (real_of_num 2);
+                (real_of_num 2)]) [182];
+        assume (orthogonal :real^3->real^3->bool)
+               (vector
+               [real_neg (sqrt (real_of_num 2));
+                real_neg (sqrt (real_of_num 2)); (real_of_num 2)])
+               (vector
+               [(real_of_num 0); (real_of_num 2); sqrt (real_of_num 2)]) [183];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (KOCHEN_SPECKER_TAC [] []),4,3,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY ((o) ASSUME_TAC PROVE_ORTHOGONAL) opairs),4,3,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,39;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY ((o) ASSUME_TAC PROVE_NONTRIVIAL) points),4,3,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let NONTRIVIAL_CROSS = prove
+let NONTRIVIAL_CROSS = Miz3_inline.prove
  (`!x y. orthogonal x y /\ ~(x = vec 0) /\ ~(y = vec 0)
          ==> ~(x cross y = vec 0)`,
-  REWRITE_TAC[GSYM DOT_EQ_0] THEN VEC3_TAC);;
+  ("@binding:Tutorial/all.ml:1755:4:NONTRIVIAL_CROSS:0", {miz|forall x y.
+    orthogonal x y /\ ~(x = vec 0) /\ ~(y = vec 0)
+    ==> ~(x cross y = vec 0) by (REWRITE_TAC [GSYM DOT_EQ_0] THEN VEC3_TAC);
+|miz}));;
 
-let KOCHEN_SPECKER_PARADOX = prove
+let KOCHEN_SPECKER_PARADOX = Miz3_inline.prove
  (`~(?spin:real^3->num.
         !x y z. ~(x = vec 0) /\ ~(y = vec 0) /\ ~(z = vec 0) /\
                 orthogonal x y /\ orthogonal x z /\ orthogonal y z
                 ==> (spin x = 0) /\ (spin y = 1) /\ (spin z = 1) \/
                     (spin x = 1) /\ (spin y = 0) /\ (spin z = 1) \/
                     (spin x = 1) /\ (spin y = 1) /\ (spin z = 0))`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPEC `\x:real^3. spin(x) = 1` KOCHEN_SPECKER_LEMMA) THEN
-  ASM_REWRITE_TAC[] THEN CONJ_TAC THEN
-  POP_ASSUM MP_TAC THEN REPEAT(MATCH_MP_TAC MONO_FORALL THEN GEN_TAC) THEN
-  DISCH_THEN(fun th -> STRIP_TAC THEN MP_TAC th) THEN
-  ASM_MESON_TAC[ARITH_RULE `~(1 = 0)`; NONTRIVIAL_CROSS; ORTHOGONAL_CROSS]);;
+  ("@binding:Tutorial/all.ml:1760:4:KOCHEN_SPECKER_PARADOX:0", {miz|~(exists spin.
+      forall x y z.
+          ~(x = (vec :num->real^3) 0) /\
+          ~(y = (vec :num->real^3) 0) /\
+          ~(z = (vec :num->real^3) 0) /\
+          orthogonal x y /\
+          orthogonal x z /\
+          orthogonal y z
+          ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+              spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+              spin x = 1 /\ spin y = 1 /\ spin z = 0)
+proof
+  now [sufficient]
+    let spin be real^3->num;
+    assume forall x y z.
+        ~(x = vec 0) /\
+        ~(y = vec 0) /\
+        ~(z = vec 0) /\
+        orthogonal x y /\
+        orthogonal x z /\
+        orthogonal y z
+        ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+            spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+            spin x = 1 /\ spin y = 1 /\ spin z = 0 [hyp];
+    thus false
+    proof
+      (forall x y.
+           ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\ ~(spin x = 1)
+           ==> spin y = 1) /\
+      (forall x y z.
+           ~(x = vec 0) /\
+           ~(y = vec 0) /\
+           ~(z = vec 0) /\
+           orthogonal x y /\
+           orthogonal x z /\
+           orthogonal y z /\
+           spin x = 1 /\
+           spin y = 1
+           ==> ~(spin z = 1)) [sufficient3]
+      proof
+        thus forall x y.
+            ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\ ~(spin x = 1)
+            ==> spin y = 1
+        proof
+          now [sufficient8]
+            let x y be real^3;
+            thus (forall z.
+                 ~(x = vec 0) /\
+                 ~(y = vec 0) /\
+                 ~(z = vec 0) /\
+                 orthogonal x y /\
+                 orthogonal x z /\
+                 orthogonal y z
+                 ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 1 /\ spin z = 0)
+            ==> ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\ ~(spin x = 1)
+            ==> spin y = 1
+            proof
+              now [sufficient9]
+                assume ~(x = vec 0) [hyp10];
+                assume ~(y = vec 0) [hyp11];
+                assume orthogonal x y [hyp12];
+                assume ~(spin x = 1) [hyp13];
+                thus (forall z.
+                     ~(x = vec 0) /\
+                     ~(y = vec 0) /\
+                     ~(z = vec 0) /\
+                     orthogonal x y /\
+                     orthogonal x z /\
+                     orthogonal y z
+                     ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                         spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                         spin x = 1 /\ spin y = 1 /\ spin z = 0)
+                ==> spin y = 1 by ASM_MESON_TAC
+                  [ARITH_RULE `~(1 = 0)`; NONTRIVIAL_CROSS; ORTHOGONAL_CROSS], hyp10, hyp11, hyp12, hyp13;
+              end;
+            qed by DISCH_THEN (fun th -> then_ STRIP_TAC (MP_TAC th)), sufficient9;
+          end;
+          (forall x y z.
+               ~(x = vec 0) /\
+               ~(y = vec 0) /\
+               ~(z = vec 0) /\
+               orthogonal x y /\
+               orthogonal x z /\
+               orthogonal y z
+               ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 1 /\ spin z = 0)
+          ==> (forall x y.
+                   ~(x = vec 0) /\
+                   ~(y = vec 0) /\
+                   orthogonal x y /\
+                   ~(spin x = 1)
+                   ==> spin y = 1) [sufficient7] by REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC), sufficient8;
+        qed by MATCH_MP_TAC, sufficient7, hyp;
+        thus forall x y z.
+            ~(x = vec 0) /\
+            ~(y = vec 0) /\
+            ~(z = vec 0) /\
+            orthogonal x y /\
+            orthogonal x z /\
+            orthogonal y z /\
+            spin x = 1 /\
+            spin y = 1
+            ==> ~(spin z = 1)
+        proof
+          now [sufficient5]
+            let x y z be real^3;
+            thus (~(x = vec 0) /\
+             ~(y = vec 0) /\
+             ~(z = vec 0) /\
+             orthogonal x y /\
+             orthogonal x z /\
+             orthogonal y z
+             ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                 spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                 spin x = 1 /\ spin y = 1 /\ spin z = 0)
+            ==> ~(x = vec 0) /\
+                ~(y = vec 0) /\
+                ~(z = vec 0) /\
+                orthogonal x y /\
+                orthogonal x z /\
+                orthogonal y z /\
+                spin x = 1 /\
+                spin y = 1
+            ==> ~(spin z = 1)
+            proof
+              now [sufficient6]
+                assume ~(x = vec 0) [hyp2];
+                assume ~(y = vec 0) [hyp3];
+                assume ~(z = vec 0) [hyp4];
+                assume orthogonal x y [hyp5];
+                assume orthogonal x z [hyp6];
+                assume orthogonal y z [hyp7];
+                assume spin x = 1 [hyp8];
+                assume spin y = 1 [hyp9];
+                thus (~(x = vec 0) /\
+                 ~(y = vec 0) /\
+                 ~(z = vec 0) /\
+                 orthogonal x y /\
+                 orthogonal x z /\
+                 orthogonal y z
+                 ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 1 /\ spin z = 0)
+                ==> ~(spin z = 1) by ASM_MESON_TAC
+                  [ARITH_RULE `~(1 = 0)`; NONTRIVIAL_CROSS; ORTHOGONAL_CROSS], hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9;
+              end;
+            qed by DISCH_THEN (fun th -> then_ STRIP_TAC (MP_TAC th)), sufficient6;
+          end;
+          (forall x y z.
+               ~(x = vec 0) /\
+               ~(y = vec 0) /\
+               ~(z = vec 0) /\
+               orthogonal x y /\
+               orthogonal x z /\
+               orthogonal y z
+               ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 1 /\ spin z = 0)
+          ==> (forall x y z.
+                   ~(x = vec 0) /\
+                   ~(y = vec 0) /\
+                   ~(z = vec 0) /\
+                   orthogonal x y /\
+                   orthogonal x z /\
+                   orthogonal y z /\
+                   spin x = 1 /\
+                   spin y = 1
+                   ==> ~(spin z = 1)) [sufficient4] by REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC), sufficient5;
+        qed by MATCH_MP_TAC, sufficient4, hyp;
+      end;
+      ((forall x y.
+            ~(x = vec 0) /\
+            ~(y = vec 0) /\
+            orthogonal x y /\
+            ~(\x. spin x = 1) x
+            ==> (\x. spin x = 1) y) /\
+       (forall x y z.
+            ~(x = vec 0) /\
+            ~(y = vec 0) /\
+            ~(z = vec 0) /\
+            orthogonal x y /\
+            orthogonal x z /\
+            orthogonal y z /\
+            (\x. spin x = 1) x /\
+            (\x. spin x = 1) y
+            ==> ~(\x. spin x = 1) z)
+       ==> false)
+      ==> false [sufficient2] by ASM_REWRITE_TAC [], hyp, sufficient3;
+    qed by MP_TAC (SPEC `\x:real^3. spin(x) = 1` KOCHEN_SPECKER_LEMMA), hyp, sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* Defining new types                                                        *)
@@ -3623,70 +6575,369 @@ let perpdir = new_definition
 let pardir = new_definition
  `x || y <=> (dest_dir x) cross (dest_dir y) = vec 0`;;
 
-let DIRECTION_CLAUSES = prove
+let DIRECTION_CLAUSES = Miz3_inline.prove
  (`((!x. P(dest_dir x)) <=> (!x. ~(x = vec 0) ==> P x)) /\
    ((?x. P(dest_dir x)) <=> (?x. ~(x = vec 0) /\ P x))`,
-  MESON_TAC[direction_tybij]);;
+  ("@binding:Tutorial/all.ml:1790:4:DIRECTION_CLAUSES:0", {miz|parameter P be real^3->bool;
+((forall x. P (dest_dir x)) <=> (forall x. ~(x = vec 0) ==> P x)) /\
+((exists x. P (dest_dir x)) <=> (exists x. ~(x = vec 0) /\ P x)) by MESON_TAC [direction_tybij];
+|miz}));;
 
-let [PARDIR_REFL; PARDIR_SYM; PARDIR_TRANS] = (CONJUNCTS o prove)
- (`(!x. x || x) /\
-   (!x y. x || y <=> y || x) /\
-   (!x y z. x || y /\ y || z ==> x || z)`,
-  REWRITE_TAC[pardir; DIRECTION_CLAUSES] THEN VEC3_TAC);;
+let [PARDIR_REFL; PARDIR_SYM; PARDIR_TRANS] = [(Miz3_inline.theorem "@binding:Tutorial/all.ml:1795:5:PARDIR_REFL:0" {miz|!x. x || x [1]
+proof
+  (!x. ~(x = vec 0) ==> x cross x = vec 0) /\
+  (!x.
+       ~(x = vec 0)
+       ==> (!y.
+                ~(y = vec 0)
+                ==> (x cross y = vec 0) = y cross x = vec 0)) /\
+  (!x.
+       ~(x = vec 0)
+       ==> (!y.
+                ~(y = vec 0)
+                ==> (!z.
+                         ~(z = vec 0)
+                         ==> x cross y = vec 0 /\ y cross z = vec 0
+                         ==> x cross z = vec 0))) [2] by VEC3_TAC;
+  (!x. x || x) /\
+  (!x y. (x || y) = (y || x)) /\
+  (!x y z. x || y /\ y || z ==> x || z) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [pardir; DIRECTION_CLAUSES]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
+  "(!x. x || x) /\\\n   (!x y. x || y <=> y || x) /\\\n   (!x y z. x || y /\\ y || z ==> x || z)") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 0))),3;
+|miz});(Miz3_inline.theorem "@binding:Tutorial/all.ml:1795:18:PARDIR_SYM:0" {miz|!x y. (x || y) = (y || x) [1]
+proof
+  (!x. ~(x = vec 0) ==> x cross x = vec 0) /\
+  (!x.
+       ~(x = vec 0)
+       ==> (!y.
+                ~(y = vec 0)
+                ==> (x cross y = vec 0) = y cross x = vec 0)) /\
+  (!x.
+       ~(x = vec 0)
+       ==> (!y.
+                ~(y = vec 0)
+                ==> (!z.
+                         ~(z = vec 0)
+                         ==> x cross y = vec 0 /\ y cross z = vec 0
+                         ==> x cross z = vec 0))) [2] by VEC3_TAC;
+  (!x. x || x) /\
+  (!x y. (x || y) = (y || x)) /\
+  (!x y z. x || y /\ y || z ==> x || z) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [pardir; DIRECTION_CLAUSES]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
+  "(!x. x || x) /\\\n   (!x y. x || y <=> y || x) /\\\n   (!x y z. x || y /\\ y || z ==> x || z)") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 1))),3;
+|miz});(Miz3_inline.theorem "@binding:Tutorial/all.ml:1795:30:PARDIR_TRANS:0" {miz|!x y z. x || y /\ y || z ==> x || z [1]
+proof
+  (!x. ~(x = vec 0) ==> x cross x = vec 0) /\
+  (!x.
+       ~(x = vec 0)
+       ==> (!y.
+                ~(y = vec 0)
+                ==> (x cross y = vec 0) = y cross x = vec 0)) /\
+  (!x.
+       ~(x = vec 0)
+       ==> (!y.
+                ~(y = vec 0)
+                ==> (!z.
+                         ~(z = vec 0)
+                         ==> x cross y = vec 0 /\ y cross z = vec 0
+                         ==> x cross z = vec 0))) [2] by VEC3_TAC;
+  (!x. x || x) /\
+  (!x y. (x || y) = (y || x)) /\
+  (!x y z. x || y /\ y || z ==> x || z) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [pardir; DIRECTION_CLAUSES]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
+  "(!x. x || x) /\\\n   (!x y. x || y <=> y || x) /\\\n   (!x y z. x || y /\\ y || z ==> x || z)") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 2))),3;
+|miz})];;
 
-let DIRECTION_AXIOM_1 = prove
+let DIRECTION_AXIOM_1 = Miz3_inline.prove
  (`!p p'. ~(p || p') ==> ?l. p _|_ l /\ p' _|_ l /\
                              !l'. p _|_ l' /\ p' _|_ l' ==> l' || l`,
-  REWRITE_TAC[perpdir; pardir; DIRECTION_CLAUSES] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL [`p:real^3`; `p':real^3`] NORMAL_EXISTS) THEN
-  MATCH_MP_TAC MONO_EXISTS THEN
-  POP_ASSUM_LIST(MP_TAC o end_itlist CONJ) THEN VEC3_TAC);;
+  ("@binding:Tutorial/all.ml:1801:4:DIRECTION_AXIOM_1:0", {miz|!p p'.
+    ~(p || p')
+    ==> (?l.
+             p _|_ l /\
+             p' _|_ l /\
+             (!l'. p _|_ l' /\ p' _|_ l' ==> l' || l)) [1]
+proof
+  !p p'.
+      ~(p cross p' = vec 0)
+      ==> ~(p' = vec 0)
+      ==> ~(p = vec 0)
+      ==> (?l.
+               ~(l = vec 0) /\
+               orthogonal p l /\
+               orthogonal p' l /\
+               (!l'.
+                    ~(l' = vec 0)
+                    ==> orthogonal p l' /\ orthogonal p' l'
+                    ==> l' cross l = vec 0)) [2]
+  proof
+    let p p' be real^3;
+    assume ~(p cross p' = vec 0) [3];
+    assume ~(p' = vec 0) [4];
+    assume ~(p = vec 0) [5];
+    ~(p cross p' = vec 0) /\ ~(p' = vec 0) /\ ~(p = vec 0)
+    ==> (!w.
+    ~(w = vec 0) /\ orthogonal p w /\ orthogonal p' w
+    ==> ~(w = vec 0) /\
+       orthogonal p w /\
+       orthogonal p' w /\
+       (!l'.
+            ~(l' = vec 0)
+            ==> orthogonal p l' /\ orthogonal p' l'
+            ==> l' cross w = vec 0)) [6] from VEC3_TAC;
+    !w.
+    ~(w = vec 0) /\ orthogonal p w /\ orthogonal p' w
+    ==> ~(w = vec 0) /\
+    orthogonal p w /\
+    orthogonal p' w /\
+    (!l'.
+       ~(l' = vec 0)
+       ==> orthogonal p l' /\ orthogonal p' l'
+       ==> l' cross w = vec 0) [7]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),5,4,3,6;
+    (?w. ~(w = vec 0) /\ orthogonal p w /\ orthogonal p' w)
+    ==> (?l.
+    ~(l = vec 0) /\
+    orthogonal p l /\
+    orthogonal p' l /\
+    (!l'.
+        ~(l' = vec 0)
+        ==> orthogonal p l' /\ orthogonal p' l'
+        ==> l' cross l = vec 0)) [8]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),5,4,3,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPECL [parse_term "p:real^3"; parse_term "p':real^3"] NORMAL_EXISTS)),5,4,3,8;
+  !p.
+      ~(p = vec 0)
+      ==> (!p'.
+               ~(p' = vec 0)
+               ==> ~(p cross p' = vec 0)
+               ==> (?l.
+                        ~(l = vec 0) /\
+                        orthogonal p l /\
+                        orthogonal p' l /\
+                        (!l'.
+                             ~(l' = vec 0)
+                             ==> orthogonal p l' /\ orthogonal p' l'
+                             ==> l' cross l = vec 0))) [9]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [perpdir; pardir; DIRECTION_CLAUSES]),9;
+|miz}));;
 
-let DIRECTION_AXIOM_2 = prove
+let DIRECTION_AXIOM_2 = Miz3_inline.prove
  (`!l l'. ?p. p _|_ l /\ p _|_ l'`,
-  REWRITE_TAC[perpdir; DIRECTION_CLAUSES] THEN
-  MESON_TAC[NORMAL_EXISTS; ORTHOGONAL_SYM]);;
+  ("@binding:Tutorial/all.ml:1809:4:DIRECTION_AXIOM_2:0", {miz|forall l l'. exists p. p _|_ l /\ p _|_ l' by (REWRITE_TAC [perpdir; DIRECTION_CLAUSES] THEN MESON_TAC [NORMAL_EXISTS; ORTHOGONAL_SYM]);
+|miz}));;
 
-let DIRECTION_AXIOM_3 = prove
+let DIRECTION_AXIOM_3 = Miz3_inline.prove
  (`?p p' p''.
         ~(p || p') /\ ~(p' || p'') /\ ~(p || p'') /\
         ~(?l. p _|_ l /\ p' _|_ l /\ p'' _|_ l)`,
-  REWRITE_TAC[perpdir; pardir; DIRECTION_CLAUSES] THEN
-  MAP_EVERY (fun t -> EXISTS_TAC t THEN REWRITE_TAC[LEMMA_0])
-   [`basis 1 :real^3`; `basis 2 : real^3`; `basis 3 :real^3`] THEN
-  VEC3_TAC);;
+  ("@binding:Tutorial/all.ml:1814:4:DIRECTION_AXIOM_3:0", {miz|exists p p' p''.
+    ~(p || p') /\
+    ~(p' || p'') /\
+    ~(p || p'') /\
+    ~(exists l. p _|_ l /\ p' _|_ l /\ p'' _|_ l)
+proof
+  ~((basis :num->real^3) 1 cross (basis :num->real^3) 2 = vec 0) /\
+  ~((basis :num->real^3) 2 cross (basis :num->real^3) 3 = vec 0) /\
+  ~((basis :num->real^3) 1 cross (basis :num->real^3) 3 = vec 0) /\
+  ~(exists l.
+        ~(l = vec 0) /\
+        orthogonal ((basis :num->real^3) 1) l /\
+        orthogonal ((basis :num->real^3) 2) l /\
+        orthogonal ((basis :num->real^3) 3) l) [sufficient2] by VEC3_TAC;
+  exists p.
+      ~(p = vec 0) /\
+      (exists p'.
+           ~(p' = vec 0) /\
+           (exists p''.
+                ~(p'' = vec 0) /\
+                ~(p cross p' = vec 0) /\
+                ~(p' cross p'' = vec 0) /\
+                ~(p cross p'' = vec 0) /\
+                ~(exists l.
+                      ~(l = vec 0) /\
+                      orthogonal p l /\
+                      orthogonal p' l /\
+                      orthogonal p'' l))) [sufficient] by MAP_EVERY (fun t -> then_ (EXISTS_TAC t) (REWRITE_TAC [LEMMA_0]))
+    [`basis 1 :real^3`;
+    `basis 2 : real^3`;
+    `basis 3 :real^3`], sufficient2;
+qed by REWRITE_TAC [perpdir; pardir; DIRECTION_CLAUSES], sufficient;
+|miz}));;
 
-let CROSS_0 = VEC3_RULE `x cross vec 0 = vec 0 /\ vec 0 cross x = vec 0`;;
+let CROSS_0 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1823:4:CROSS_0:0" {miz|parameter x be real^3;
+x cross vec 0 = vec 0 /\ vec 0 cross x = vec 0 by VEC3_RULE;
+|miz});;
 
-let DIRECTION_AXIOM_4_WEAK = prove
+let DIRECTION_AXIOM_4_WEAK = Miz3_inline.prove
  (`!l. ?p p'. ~(p || p') /\ p _|_ l /\ p' _|_ l`,
-  REWRITE_TAC[DIRECTION_CLAUSES; pardir; perpdir] THEN REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN
-   `orthogonal (l cross basis 1) l /\ orthogonal (l cross basis 2) l /\
-    ~((l cross basis 1) cross (l cross basis 2) = vec 0) \/
-    orthogonal (l cross basis 1) l /\ orthogonal (l cross basis 3) l /\
-    ~((l cross basis 1) cross (l cross basis 3) = vec 0) \/
-    orthogonal (l cross basis 2) l /\ orthogonal (l cross basis 3) l /\
-    ~((l cross basis 2) cross (l cross basis 3) = vec 0)`
-  MP_TAC THENL [POP_ASSUM MP_TAC THEN VEC3_TAC; MESON_TAC[CROSS_0]]);;
+  ("@binding:Tutorial/all.ml:1825:4:DIRECTION_AXIOM_4_WEAK:0", {miz|forall l. exists p p'. ~(p || p') /\ p _|_ l /\ p' _|_ l
+proof
+  forall l.
+      ~(l = vec 0)
+      ==> (exists p.
+               ~(p = vec 0) /\
+               (exists p'.
+                    ~(p' = vec 0) /\
+                    ~(p cross p' = vec 0) /\
+                    orthogonal p l /\
+                    orthogonal p' l)) [sufficient]
+  proof
+    let l be real^3;
+    assume ~(l = vec 0) [hyp];
+    orthogonal (l cross basis 1) l /\
+    orthogonal (l cross basis 2) l /\
+    ~((l cross basis 1) cross l cross basis 2 = vec 0) \/
+    orthogonal (l cross basis 1) l /\
+    orthogonal (l cross basis 3) l /\
+    ~((l cross basis 1) cross l cross basis 3 = vec 0) \/
+    orthogonal (l cross basis 2) l /\
+    orthogonal (l cross basis 3) l /\
+    ~((l cross basis 2) cross l cross basis 3 = vec 0) [first]
+    proof
+      ~(l = vec 0)
+      ==> orthogonal (l cross basis 1) l /\
+          orthogonal (l cross basis 2) l /\
+          ~((l cross basis 1) cross l cross basis 2 = vec 0) \/
+          orthogonal (l cross basis 1) l /\
+          orthogonal (l cross basis 3) l /\
+          ~((l cross basis 1) cross l cross basis 3 = vec 0) \/
+          orthogonal (l cross basis 2) l /\
+          orthogonal (l cross basis 3) l /\
+          ~((l cross basis 2) cross l cross basis 3 = vec 0) [sufficient2] by VEC3_TAC;
+    qed by MATCH_MP_TAC, sufficient2, hyp;
+    orthogonal (l cross basis 1) l /\
+    orthogonal (l cross basis 2) l /\
+    ~((l cross basis 1) cross l cross basis 2 = vec 0) \/
+    orthogonal (l cross basis 1) l /\
+    orthogonal (l cross basis 3) l /\
+    ~((l cross basis 1) cross l cross basis 3 = vec 0) \/
+    orthogonal (l cross basis 2) l /\
+    orthogonal (l cross basis 3) l /\
+    ~((l cross basis 2) cross l cross basis 3 = vec 0)
+    ==> (exists p.
+             ~(p = vec 0) /\
+             (exists p'.
+                  ~(p' = vec 0) /\
+                  ~(p cross p' = vec 0) /\
+                  orthogonal p l /\
+                  orthogonal p' l)) [second] by MESON_TAC [CROSS_0], hyp;
+  qed by SUBGOAL_THEN
+    `orthogonal (l cross basis 1) l /\ orthogonal (l cross basis 2) l /\
+      ~((l cross basis 1) cross (l cross basis 2) = vec 0) \/
+      orthogonal (l cross basis 1) l /\ orthogonal (l cross basis 3) l /\
+      ~((l cross basis 1) cross (l cross basis 3) = vec 0) \/
+      orthogonal (l cross basis 2) l /\ orthogonal (l cross basis 3) l /\
+      ~((l cross basis 2) cross (l cross basis 3) = vec 0)`
+    MP_TAC, hyp, first, second;
+qed by REWRITE_TAC [DIRECTION_CLAUSES; pardir; perpdir], sufficient;
+|miz}));;
 
-let ORTHOGONAL_COMBINE = prove
+let ORTHOGONAL_COMBINE = Miz3_inline.prove
  (`!x a b. a _|_ x /\ b _|_ x /\ ~(a || b)
            ==> ?c. c _|_ x /\ ~(a || c) /\ ~(b || c)`,
-  REWRITE_TAC[DIRECTION_CLAUSES; pardir; perpdir] THEN
-  REPEAT STRIP_TAC THEN EXISTS_TAC `a + b:real^3` THEN
-  POP_ASSUM_LIST(MP_TAC o end_itlist CONJ) THEN VEC3_TAC);;
+  ("@binding:Tutorial/all.ml:1837:4:ORTHOGONAL_COMBINE:0", {miz|!x a b.
+    a _|_ x /\ b _|_ x /\ ~(a || b)
+    ==> (?c. c _|_ x /\ ~(a || c) /\ ~(b || c)) [1]
+proof
+  !x a b.
+      ~(a cross b = vec 0)
+      ==> orthogonal b x
+      ==> orthogonal a x
+      ==> ~(b = vec 0)
+      ==> ~(a = vec 0)
+      ==> ~(x = vec 0)
+      ==> (?c.
+               ~(c = vec 0) /\
+               orthogonal c x /\
+               ~(a cross c = vec 0) /\
+               ~(b cross c = vec 0)) [2]
+  proof
+    let x a b be real^3;
+    assume ~(a cross b = vec 0) [3];
+    assume orthogonal b x [4];
+    assume orthogonal a x [5];
+    assume ~(b = vec 0) [6];
+    assume ~(a = vec 0) [7];
+    assume ~(x = vec 0) [8];
+    ~(a cross b = vec 0) /\
+    orthogonal b x /\
+    orthogonal a x /\
+    ~(b = vec 0) /\
+    ~(a = vec 0) /\
+    ~(x = vec 0)
+    ==> ~(vector_add a b = vec 0) /\
+    orthogonal (vector_add a b) x /\
+    ~(a cross vector_add a b = vec 0) /\
+    ~(b cross vector_add a b = vec 0) [9] from VEC3_TAC;
+    ~(vector_add a b = vec 0) /\
+    orthogonal (vector_add a b) x /\
+    ~(a cross vector_add a b = vec 0) /\
+    ~(b cross vector_add a b = vec 0) [10]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),8,7,6,5,4,3,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a + b:real^3")),8,7,6,5,4,3,10;
+  !x.
+      ~(x = vec 0)
+      ==> (!a.
+               ~(a = vec 0)
+               ==> (!b.
+                        ~(b = vec 0)
+                        ==> orthogonal a x /\
+                            orthogonal b x /\
+                            ~(a cross b = vec 0)
+                        ==> (?c.
+                                 ~(c = vec 0) /\
+                                 orthogonal c x /\
+                                 ~(a cross c = vec 0) /\
+                                 ~(b cross c = vec 0)))) [11]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DIRECTION_CLAUSES; pardir; perpdir]),11;
+|miz}));;
 
-let DIRECTION_AXIOM_4 = prove
+let DIRECTION_AXIOM_4 = Miz3_inline.prove
  (`!l. ?p p' p''. ~(p || p') /\ ~(p' || p'') /\ ~(p || p'') /\
                   p _|_ l /\ p' _|_ l /\ p'' _|_ l`,
-  MESON_TAC[DIRECTION_AXIOM_4_WEAK; ORTHOGONAL_COMBINE]);;
+  ("@binding:Tutorial/all.ml:1844:4:DIRECTION_AXIOM_4:0", {miz|!l. (exists p p' p''.
+    ~(p || p') /\
+    ~(p' || p'') /\
+    ~(p || p'') /\
+    p _|_ l /\
+    p' _|_ l /\
+    p'' _|_ l) by MESON_TAC [DIRECTION_AXIOM_4_WEAK; ORTHOGONAL_COMBINE];
+|miz}));;
 
 let line_tybij = define_quotient_type "line" ("mk_line","dest_line") `(||)`;;
 
-let PERPDIR_WELLDEF = prove
+let PERPDIR_WELLDEF = Miz3_inline.prove
  (`!x y x' y'. x || x' /\ y || y' ==> (x _|_ y <=> x' _|_ y')`,
-  REWRITE_TAC[perpdir; pardir; DIRECTION_CLAUSES] THEN VEC3_TAC);;
+  ("@binding:Tutorial/all.ml:1851:4:PERPDIR_WELLDEF:0", {miz|!x y x' y'. x || x' /\ y || y' ==> (x _|_ y) = (x' _|_ y') [1]
+proof
+  !x.
+      ~(x = vec 0)
+      ==> (!y.
+               ~(y = vec 0)
+               ==> (!x'.
+                        ~(x' = vec 0)
+                        ==> (!y'.
+                                 ~(y' = vec 0)
+                                 ==> x cross x' = vec 0 /\
+                                     y cross y' = vec 0
+                                 ==> orthogonal x y = orthogonal x' y'))) [2]
+    by VEC3_TAC;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [perpdir; pardir; DIRECTION_CLAUSES]),2;
+|miz}));;
 
 let perpl,perpl_th =
   lift_function (snd line_tybij) (PARDIR_REFL,PARDIR_TRANS)
@@ -3695,44 +6946,86 @@ let perpl,perpl_th =
 let line_lift_thm = lift_theorem line_tybij
  (PARDIR_REFL,PARDIR_SYM,PARDIR_TRANS) [perpl_th];;
 
-let LINE_AXIOM_1 = line_lift_thm DIRECTION_AXIOM_1;;
-let LINE_AXIOM_2 = line_lift_thm DIRECTION_AXIOM_2;;
-let LINE_AXIOM_3 = line_lift_thm DIRECTION_AXIOM_3;;
-let LINE_AXIOM_4 = line_lift_thm DIRECTION_AXIOM_4;;
+let LINE_AXIOM_1 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1862:4:LINE_AXIOM_1:0" {miz|!p p'. (~(p = p')
+==> (exists l.
+         perpl p l /\
+         perpl p' l /\
+         (forall l'. perpl p l' /\ perpl p' l' ==> l' = l))) by line_lift_thm DIRECTION_AXIOM_1;
+|miz});;
+let LINE_AXIOM_2 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1863:4:LINE_AXIOM_2:0" {miz|forall l l'. exists p. perpl p l /\ perpl p l' by line_lift_thm DIRECTION_AXIOM_2;
+|miz});;
+let LINE_AXIOM_3 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1864:4:LINE_AXIOM_3:0" {miz|exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    ~(exists l. perpl p l /\ perpl p' l /\ perpl p'' l) by line_lift_thm DIRECTION_AXIOM_3;
+|miz});;
+let LINE_AXIOM_4 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1865:4:LINE_AXIOM_4:0" {miz|!l. (exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    perpl p l /\
+    perpl p' l /\
+    perpl p'' l) by line_lift_thm DIRECTION_AXIOM_4;
+|miz});;
 
 let point_tybij = new_type_definition "point" ("mk_point","dest_point")
- (prove(`?x:line. T`,REWRITE_TAC[]));;
+ (Miz3_inline.prove(`?x:line. T`,("@binding:Tutorial/all.ml:1868:1:__miz3_local_70277:0", {miz|exists (x :line). true by REWRITE_TAC [];
+|miz})));;
 
 parse_as_infix("on",(11,"right"));;
 
 let on = new_definition `p on l <=> perpl (dest_point p) l`;;
 
-let POINT_CLAUSES = prove
+let POINT_CLAUSES = Miz3_inline.prove
  (`((p = p') <=> (dest_point p = dest_point p')) /\
    ((!p. P (dest_point p)) <=> (!l. P l)) /\
    ((?p. P (dest_point p)) <=> (?l. P l))`,
-  MESON_TAC[point_tybij]);;
+  ("@binding:Tutorial/all.ml:1874:4:POINT_CLAUSES:0", {miz|parameter p p' be point;
+parameter P be line->bool;
+(p = p' <=> dest_point p = dest_point p') /\
+((forall p. P (dest_point p)) <=> (forall l. P l)) /\
+((exists p. P (dest_point p)) <=> (exists l. P l)) by MESON_TAC [point_tybij];
+|miz}));;
 
 let POINT_TAC th = REWRITE_TAC[on; POINT_CLAUSES] THEN ACCEPT_TAC th;;
 
-let AXIOM_1 = prove
+let AXIOM_1 = Miz3_inline.prove
  (`!p p'. ~(p = p') ==> ?l. p on l /\ p' on l /\
           !l'. p on l' /\ p' on l' ==> (l' = l)`,
-  POINT_TAC LINE_AXIOM_1);;
+  ("@binding:Tutorial/all.ml:1882:4:AXIOM_1:0", {miz|!p p'. (~(p = p')
+==> (exists l.
+         p on l /\
+         p' on l /\
+         (forall l'. p on l' /\ p' on l' ==> l' = l))) by POINT_TAC LINE_AXIOM_1;
+|miz}));;
 
-let AXIOM_2 = prove
+let AXIOM_2 = Miz3_inline.prove
  (`!l l'. ?p. p on l /\ p on l'`,
-  POINT_TAC LINE_AXIOM_2);;
+  ("@binding:Tutorial/all.ml:1887:4:AXIOM_2:0", {miz|forall l l'. exists p. p on l /\ p on l' by POINT_TAC LINE_AXIOM_2;
+|miz}));;
 
-let AXIOM_3 = prove
+let AXIOM_3 = Miz3_inline.prove
  (`?p p' p''. ~(p = p') /\ ~(p' = p'') /\ ~(p = p'') /\
     ~(?l. p on l /\ p' on l /\ p'' on l)`,
-  POINT_TAC LINE_AXIOM_3);;
+  ("@binding:Tutorial/all.ml:1891:4:AXIOM_3:0", {miz|exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    ~(exists l. p on l /\ p' on l /\ p'' on l) by POINT_TAC LINE_AXIOM_3;
+|miz}));;
 
-let AXIOM_4 = prove
+let AXIOM_4 = Miz3_inline.prove
  (`!l. ?p p' p''. ~(p = p') /\ ~(p' = p'') /\ ~(p = p'') /\
     p on l /\ p' on l /\ p'' on l`,
-  POINT_TAC LINE_AXIOM_4);;
+  ("@binding:Tutorial/all.ml:1896:4:AXIOM_4:0", {miz|!l. (exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    p on l /\
+    p' on l /\
+    p'' on l) by POINT_TAC LINE_AXIOM_4;
+|miz}));;
 
 (* ========================================================================= *)
 (* Custom inference rules                                                    *)

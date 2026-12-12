@@ -1841,6 +1841,7 @@ Library/binomial.ml	@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0	1	14	48
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:4:COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	13	16
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
+Tutorial/all.ml	@binding:Tutorial/all.ml:1743:4:KOCHEN_SPECKER_LEMMA:0	0	361	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19753:4:DET_OPEN_MAP:0	0	313	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9239:4:DISJOINT_INTERVAL:0	0	303	
 100/feuerbach.ml	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	0	240	
@@ -1898,6 +1899,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:13929:4:SUMS_INTERVAL
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9588:4:SUMS_INTERVALS:0	0	56	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2720:4:PASTING_LEMMA_EXISTS_CLOSED:0	0	55	
 Tutorial/HOL_as_a_functional_programming_language.ml	@binding:Tutorial/HOL_as_a_functional_programming_language.ml:113:4:NORMALIZED_TAUT:0	0	54	
+Tutorial/all.ml	@binding:Tutorial/all.ml:1462:4:NORMALIZED_TAUT:0	0	54	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5461:4:RING_ISOMORPHISMS:0	0	53	
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:42:4:QUAT_PRODUCT_GA020:0	0	52	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13641:4:GROUP_EPIMORPHISM_GROUP_SUM_GEN:0	0	52	

@@ -246,6 +246,7 @@ Quaternions/qderivative.hl	6	572	18
 Tutorial/Tactics_and_tacticals.ml	9	561	12
 class.ml	44	534	17
 Mizarlight/duality_holby.ml	17	531	29
+Tutorial/all.ml	198	530	23
 Examples/prover9.ml	11	509	18
 quot.ml	2	507	11
 Jordan/num_ext_gcd.ml	9	504	16
@@ -296,7 +297,6 @@ IsabelleLight/meta_rules.ml	17	93	8
 Boyer_Moore/environment.ml	1	90	5
 Examples/bdd_examples.ml	3	90	12
 Tutorial/Recursive_definitions.ml	5	84	4
-Tutorial/all.ml	143	76	17
 Minisat/sat_script.ml	12	72	6
 IsabelleLight/make.ml	6	69	5
 Formal_ineqs/list/list_conversions.hl	30	67	9

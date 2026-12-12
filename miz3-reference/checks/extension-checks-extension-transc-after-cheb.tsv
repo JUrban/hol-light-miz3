@@ -1,0 +1,15 @@
+@binding:Tutorial/all.ml:1177:4:IVT_LEMMA1:0	checked
+@binding:Tutorial/all.ml:1182:4:IVT_LEMMA2:0	checked
+@binding:Tutorial/all.ml:1189:4:SARKOVSKII_TRIVIAL:0	checked
+@binding:Tutorial/all.ml:1263:4:TAUT_1:0	checked
+@binding:Tutorial/all.ml:1264:4:TAUT_2:0	checked
+@binding:Tutorial/all.ml:1265:4:TAUT_3:0	checked
+@binding:Tutorial/all.ml:1266:4:TAUT_4:0	checked
+@binding:Tutorial/all.ml:1267:4:TAUT_5:0	checked
+@binding:Tutorial/all.ml:1268:4:TAUT_6:0	checked
+@binding:Tutorial/all.ml:1270:4:HOLDS_FORALL_LEMMA:0	checked
+@binding:Tutorial/all.ml:1282:4:MODAL_REFL:0	checked
+@binding:Tutorial/all.ml:1286:4:MODAL_TRANS:0	checked
+@binding:Tutorial/all.ml:1292:4:MODAL_SERIAL:0	checked
+@binding:Tutorial/all.ml:1297:4:MODAL_SYM:0	checked
+@binding:Tutorial/all.ml:1303:4:MODAL_WFTRANS:0	checked

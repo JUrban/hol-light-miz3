@@ -336,7 +336,7 @@ Tutorial/Sets_and_functions.ml	6	1	0	1	587	1306
 Tutorial/Tactics_and_tacticals.ml	9	9	7	32	1255	4802
 Tutorial/Vectors.ml	16	0	0	0	131	2258
 Tutorial/Wellfounded_induction.ml	1	0	0	0	1709	1709
-Tutorial/all.ml	143	4	3	35	193	10633
+Tutorial/all.ml	198	12	4	56	193	86582
 UnitTests/basic_tests.ml	9	6	0	8	203	983
 Unity/aux_definitions.ml	1	0	0	0	296	296
 Unity/mk_comp_unity.ml	28	25	18	134	4639	63046

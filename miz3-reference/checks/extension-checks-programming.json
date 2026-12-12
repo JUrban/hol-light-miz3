@@ -1,0 +1,18 @@
+{
+  "files": {
+    "Tutorial/all.ml": "1afb487b5f069596114bc1ebdd0570ecdc12c66daddb42a09eaca13e4ef3c2ac"
+  },
+  "loads": [
+    "Tutorial/all.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_window": {
+    "file": "Tutorial/all.ml",
+    "original_range": [
+      50236,
+      71207
+    ],
+    "original_window_sha256": "6caf391baf9082d38b0ce502cf9491912e4f52fb2f7ed78d8cc84a37319873a2",
+    "rewritten_window_sha256": "1afb487b5f069596114bc1ebdd0570ecdc12c66daddb42a09eaca13e4ef3c2ac"
+  }
+}
