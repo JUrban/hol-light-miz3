@@ -1,0 +1,23 @@
+{
+  "archive": "work/corpus-main/archives/221f52f4dde5de657136.zip",
+  "archive_sha256": "929cfa4755b2b4372246cb970789dbf25f7b86bb3006a97bb3e0bb4299aebb31",
+  "corpus_transcript": "runs/corpus-main/221f52f4dde5de657136/original.log",
+  "enclosing_binding": "PURE_WORD_AUTO_RULE",
+  "file": "Library/word_automata.ml",
+  "literal_call": "prove(tm,PURE_WORD_AUTO_TAC)",
+  "ordinary_signature": "val PURE_WORD_AUTO_RULE : term -> thm = <fun>",
+  "original_range": [
+    22742,
+    22770
+  ],
+  "original_sha256": "3d6ca5f929853e4959434ed380002375c5e47f0bebad53c41e077b0b2709f18a",
+  "reason": "The caller supplies the term to be proved by the word automata tactic.",
+  "reproduction_phrases": [
+    "needs \"Library/word_automata.ml\";;",
+    "PURE_WORD_AUTO_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 6163,
+  "transcript_member": "original.log",
+  "transcript_sha256": "922c6a622e77659e6ce42b673a73f8d67078f168870dc76cd83c7780b00308e6"
+}

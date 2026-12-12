@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-04b-expression-pilots/archives/e8f8dcd85aa21bfba752.zip",
+  "archive_sha256": "c7df9447e6312e34690b391f77aaca8ae457f8ead45646b06a828b999deb0e85",
+  "corpus_transcript": "runs/repair-wave-04b-expression-pilots/e8f8dcd85aa21bfba752/original.log",
+  "enclosing_binding": "SPLIT_FOL_THEN/action_fol/pfun",
+  "file": "Examples/holby.ml",
+  "literal_call": "(prove(tm,MESON_TAC[]))",
+  "ordinary_signature": "val SPLIT_FOL_THEN : (thm list -> thm) -> thm list -> thm = <fun>",
+  "original_range": [
+    4353,
+    4376
+  ],
+  "original_sha256": "ac151f7561a8925b2136443f499212fc606bdff75725ce358cdbf657f3cb69ce",
+  "reason": "The nested action_fol function constructs a proposition from the supplied premises and invokes MESON on demand.",
+  "reproduction_phrases": [
+    "needs \"Examples/holby.ml\";;",
+    "SPLIT_FOL_THEN;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 29,
+  "transcript_member": "original.log",
+  "transcript_sha256": "69f4e180c86b57f1e9395c87e33cc8c27fd05186713daccf78ada1d52046f56f"
+}

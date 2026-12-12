@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1267,
-  "member_count": 12137,
+  "raw_archives": 1271,
+  "member_count": 12146,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -576,6 +576,11 @@
       "file": "native-107.zip",
       "bytes": 319662,
       "sha256": "dea5099b72c272df9f66ed0222d40848242cd0ff24f178c2dce83aa60e6907ff"
+    },
+    {
+      "file": "native-108.zip",
+      "bytes": 289381,
+      "sha256": "28381036e843e781a33167440fe5b059376d1dde60d64579b73d848468f06a46"
     }
   ],
   "migration_checkpoint": {
@@ -2312,6 +2317,27 @@
         "100/dirichlet": {
           "archives": 5,
           "independently_checked_positions": 23
+        }
+      }
+    },
+    {
+      "part": "native-108.zip",
+      "native_runs": {
+        "source/Jordan/misc_defs_and_lemmas.ml": {
+          "archives": 1,
+          "independently_checked_positions": 10
+        },
+        "100/dirichlet": {
+          "archives": 1,
+          "independently_checked_positions": 36
+        },
+        "Examples/cooper": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "Library/bitmatch": {
+          "archives": 1,
+          "independently_checked_positions": 0
         }
       }
     }
