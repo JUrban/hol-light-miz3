@@ -1172,12 +1172,12 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/piseries.ml	149340	151780	TAYLOR_COTX_BOUND	checked call	@binding:100/piseries.ml:3143:4:TAYLOR_COTX_BOUND:0	01d0e458b22d59d4ff90906fee413cdc80906297c3e6d6d683b6056422d46697
 100/piseries.ml	151809	155811	TAYLOR_COTXX_BOUND	checked call	@binding:100/piseries.ml:3191:4:TAYLOR_COTXX_BOUND:0	2fa6025127731143a6bc182d6ccd36c2c8d1b0dcf7082b8ab0fa49f4b4e2a111
 100/piseries.ml	155845	157880	TAYLOR_COTXX_SQRT_BOUND	checked call	@binding:100/piseries.ml:3274:4:TAYLOR_COTXX_SQRT_BOUND:0	15532d342a24cee3560d34ed22af607b2c2862abdca89cc2d5f245629fe6911d
-100/platonic.ml	2869	2923	REAL_RAT5_OF_RAT_CONV/pth	original call retained		76f21b4021620122ea9fafaab9add5beb5d36eda99193d89d32f28d8f45c2e24
+100/platonic.ml	2869	2923	REAL_RAT5_OF_RAT_CONV/pth	checked call	@binding:100/platonic.ml:69:12:__miz3_local_2869:0	76f21b4021620122ea9fafaab9add5beb5d36eda99193d89d32f28d8f45c2e24
 100/platonic.ml	3056	3110	REAL_RAT_OF_RAT5_CONV/pth	original call retained		3d2b77f9537fce08379ee46cfec2f57ecbe7134f0c09a3f118418a0be22a7967
 100/platonic.ml	3188	3307	REAL_RAT5_ADD_CONV/pth	original call retained		21f04352f668fc72587bb05752f202cfabe8817e32b1a4b427dd557a6e01490d
 100/platonic.ml	3566	3685	REAL_RAT5_SUB_CONV/pth	original call retained		1bfdd72d3d9808abec36497f21e731917198b80560e4f538217decfc9d576e48
 100/platonic.ml	3944	4128	REAL_RAT5_MUL_CONV/pth	original call retained		88ebe2d0143c9f0f61287fefafd6deecfa0ac4d82f31d62727aa5a8e48a9e3df
-100/platonic.ml	4535	5038	REAL_RAT5_INV_CONV/pth	original call retained		a09e41b63be67b4fe81fd1d00ebb6615554f92dfb2cab2a90e99402fa8d6d477
+100/platonic.ml	4535	5038	REAL_RAT5_INV_CONV/pth	checked call	@binding:100/platonic.ml:121:12:__miz3_local_4535:0	a09e41b63be67b4fe81fd1d00ebb6615554f92dfb2cab2a90e99402fa8d6d477
 100/platonic.ml	6174	6751	REAL_RAT5_LE_CONV/lemma	original call retained		9a608a23b072529ae9635013174dd189199e4cbff8c8e3dfdd7de53600249fb4
 100/platonic.ml	6767	7143	REAL_RAT5_LE_CONV/pth	original call retained		55ad0b1bfcc438a68b5eb379cf10b0b7b33fe516051c01198d7d795119296f84
 100/platonic.ml	7703	7891	VECTOR3_SUB_CONV/pth	original call retained		0b09fd1ec4e76143ae6df81ee6c30d818f85de0d485ff4744b6390da686b81f3
@@ -1197,7 +1197,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/platonic.ml	33225	36968	ICOSAHEDRON_FACETS	checked call	@binding:100/platonic.ml:691:4:ICOSAHEDRON_FACETS:0	7bdd33c9798bd1f160c0f39d7e2294e0c486613eab6c91c8d9d37045e36787d6
 100/platonic.ml	36998	40885	DODECAHEDRON_FACETS	original call retained		9b8ac5b959f0af8ea918e464700d1a113dcdca992bacae405fb34836b79bdc77
 100/platonic.ml	42874	57824	COMPUTE_FACES_1	checked call	@binding:100/platonic.ml:776:4:COMPUTE_FACES_1:0	62bbd7167fda3e83b50d33098f937d5fc50b0b37fa98b1473631acd6e83f58ca
-100/platonic.ml	58108	58302	COMPUTE_EDGES_CONV/lemma	original call retained		86175267885d4b92451bd0b5753e14deefe72eebe8511b3be9cf8a89258e1551
+100/platonic.ml	58108	58302	COMPUTE_EDGES_CONV/lemma	checked call	@binding:100/platonic.ml:1063:14:__miz3_local_58108:0	86175267885d4b92451bd0b5753e14deefe72eebe8511b3be9cf8a89258e1551
 100/platonic.ml	59912	60125	CARD_EQ_LEMMA	checked call	@binding:100/platonic.ml:1102:4:CARD_EQ_LEMMA:0	2432df1b3de9f6ff92f1d9e78939dfbd0e71fe33aeae4f1d2dc471ff51b22885
 100/platonic.ml	61568	61774	TETRAHEDRON_EDGES_PER_FACE	checked call	@binding:100/platonic.ml:1137:4:TETRAHEDRON_EDGES_PER_FACE:0	3241c70f0605ca6ff441e0509bed20bea3e6a1b73fcbd6992feccd766a4db6a7
 100/platonic.ml	61804	61989	CUBE_EDGES_PER_FACE	checked call	@binding:100/platonic.ml:1143:4:CUBE_EDGES_PER_FACE:0	244d8e4f8f1f8b3a552eca956607e47f618f6a6f685cd89c6fe744fc427e586f

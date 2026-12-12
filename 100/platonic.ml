@@ -66,9 +66,11 @@ let std_icosahedron = new_definition
 (* ------------------------------------------------------------------------- *)
 
 let REAL_RAT5_OF_RAT_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`p = p + &0 * sqrt(&5)`,
-    REAL_ARITH_TAC) in
+    ("@binding:100/platonic.ml:69:12:__miz3_local_2869:0", {miz|parameter p be real;
+p = p + &0 * sqrt (&5) by REAL_ARITH_TAC;
+|miz})) in
   let conv = REWR_CONV pth in
   fun tm -> if is_ratconst tm then conv tm else REFL tm;;
 
@@ -118,18 +120,30 @@ let REAL_RAT5_MUL_CONV =
    REAL_RAT_OF_RAT5_CONV);;
 
 let REAL_RAT5_INV_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`~(a pow 2 = &5 * b pow 2)
      ==> inv(a + b * sqrt(&5)) =
          a / (a pow 2 - &5 * b pow 2) +
          --b / (a pow 2 - &5 * b pow 2) * sqrt(&5)`,
-    REPEAT GEN_TAC THEN
-    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [GSYM REAL_SUB_0] THEN
-    SUBGOAL_THEN
-     `a pow 2 - &5 * b pow 2 = (a + b * sqrt(&5)) * (a - b * sqrt(&5))`
-    SUBST1_TAC THENL
-     [MP_TAC(SPEC `&5` SQRT_POW_2) THEN CONV_TAC REAL_FIELD;
-      REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM] THEN CONV_TAC REAL_FIELD]) in
+    ("@binding:100/platonic.ml:121:12:__miz3_local_4535:0", {miz|parameter a b be real;
+~(a pow 2 = &5 * b pow 2)
+==> inv (a + b * sqrt (&5)) =
+    a / (a pow 2 - &5 * b pow 2) +
+    --b / (a pow 2 - &5 * b pow 2) * sqrt (&5)
+proof
+  a pow 2 - &5 * b pow 2 = (a + b * sqrt (&5)) * (a - b * sqrt (&5)) [first] by (MP_TAC (SPEC `&5` SQRT_POW_2) THEN CONV_TAC REAL_FIELD);
+  ~((a + b * sqrt (&5)) * (a - b * sqrt (&5)) = &0)
+  ==> inv (a + b * sqrt (&5)) =
+      a / ((a + b * sqrt (&5)) * (a - b * sqrt (&5))) +
+      --b / ((a + b * sqrt (&5)) * (a - b * sqrt (&5))) * sqrt (&5) [second] by (REWRITE_TAC [REAL_ENTIRE; DE_MORGAN_THM] THEN CONV_TAC REAL_FIELD);
+  ~(a pow 2 - &5 * b pow 2 = &0)
+  ==> inv (a + b * sqrt (&5)) =
+      a / (a pow 2 - &5 * b pow 2) +
+      --b / (a pow 2 - &5 * b pow 2) * sqrt (&5) [sufficient] by SUBGOAL_THEN
+    `a pow 2 - &5 * b pow 2 = (a + b * sqrt(&5)) * (a - b * sqrt(&5))`
+    SUBST1_TAC, first, second;
+qed by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [GSYM REAL_SUB_0], sufficient;
+|miz})) in
   fun tm ->
     try REAL_RAT_INV_CONV tm with Failure _ ->
     let th1 = PART_MATCH (lhs o rand) pth tm in
@@ -6699,11 +6713,24 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* ------------------------------------------------------------------------- *)
 
 let COMPUTE_EDGES_CONV =
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`(x INSERT s) INTER {x | P x} =
                         if P x then x INSERT (s INTER {x | P x})
                         else s INTER {x | P x}`,
-    COND_CASES_TAC THEN ASM SET_TAC[]) in
+    ("@binding:100/platonic.ml:1063:14:__miz3_local_58108:0", {miz|parameter x be ?1290122;
+parameter s P be ?1290122->bool;
+x INSERT s INTER {x | P x} =
+(if P x then x INSERT (s INTER {x | P x}) else s INTER {x | P x})
+proof
+  cases;
+  suppose P x [case_hyp];
+    x INSERT s INTER {x | P x} = x INSERT (s INTER {x | P x}) [reduced] by ASM SET_TAC [], case_hyp;
+  qed by REWRITE_TAC, case_hyp, reduced;
+  suppose ~P x [case_hyp2];
+    x INSERT s INTER {x | P x} = s INTER {x | P x} [reduced2] by ASM SET_TAC [], case_hyp2;
+  qed by REWRITE_TAC, case_hyp2, reduced2;
+end;
+|miz})) in
   fun tm ->
     let th1 = MATCH_MP COMPUTE_FACES_1 (COPLANAR_HYPERPLANE_RULE tm) in
     let th2 = MP (CONV_RULE(LAND_CONV

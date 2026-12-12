@@ -122,7 +122,7 @@ Formal_ineqs/lib/ssrnat.hl	294	6792	36
 Formal_ineqs/trig/cos_eval.hl	49	6646	48
 Library/poly.ml	118	6556	83
 Model/modelset.ml	63	6510	101
-100/platonic.ml	56	5976	45
+100/platonic.ml	59	5976	45
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
 Jordan/misc_defs_and_lemmas.ml	83	5728	88

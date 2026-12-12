@@ -1,0 +1,14 @@
+{
+  "files": {
+    "100/platonic.ml": "8257159ba56cff1cb1904a741cde63a2445a790dfd2132c8e726fc716832db5d"
+  },
+  "loads": [
+    "100/platonic.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "ec208c94ef8069c4085479ce575f4954bede5a00de9e75febae14e6e89c41c36",
+  "shared_needs_in_order": [
+    "100/polyhedron.ml",
+    "Multivariate/cross.ml"
+  ]
+}

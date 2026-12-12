@@ -33658,6 +33658,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pick.ml	@binding:100/pick.ml:1467:4:DISTINGUISHING_ROTATION_EXISTS:0	0	0
 100/pick.ml	@binding:100/pick.ml:33:4:INTERIOR_CONVEX_HULL_3_0:0	0	0
 100/piseries.ml	@binding:100/piseries.ml:2284:19:__miz3_local_108729:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:1063:14:__miz3_local_58108:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1137:4:TETRAHEDRON_EDGES_PER_FACE:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1143:4:CUBE_EDGES_PER_FACE:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1149:4:OCTAHEDRON_EDGES_PER_FACE:0	0	0
@@ -33667,6 +33668,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:1208:4:STD_TETRAHEDRON_FULLDIM:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1212:4:STD_CUBE_FULLDIM:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1216:4:STD_OCTAHEDRON_FULLDIM:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:121:12:__miz3_local_4535:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1220:4:STD_DODECAHEDRON_FULLDIM:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1224:4:STD_ICOSAHEDRON_FULLDIM:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1261:4:TETRAHEDRON_EDGES:0	0	0
@@ -33700,6 +33702,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:667:4:CUBE_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:678:4:OCTAHEDRON_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:691:4:ICOSAHEDRON_FACETS:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:69:12:__miz3_local_2869:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:776:4:COMPUTE_FACES_1:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1050:4:NEARZETA_NONZERO:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1062:4:NORM_CLOG_BOUND:0	0	0
