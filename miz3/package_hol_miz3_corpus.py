@@ -75,6 +75,10 @@ def included(name, interrupted=False):
         return True
     if name.startswith(('ordinary-declarations/', 'prior-originals/')) and name.endswith('.sequent'):
         return True
+    if re.fullmatch(r'sequents/[0-9]+-[0-9]+\.sequent', name) or name in {
+            'native-reproduction.ml', 'original-verifier-driver-prefix.ml',
+            'original-tuple-observer.ml', 'original-load-diagnostic.txt'}:
+        return True
     if name.startswith('stock-comparison/') or name in {
             'generator-evidence.tsv','comparison.tsv','source-comparisons.tsv','declaration-comparison.tsv','interruption.json','reader-interruption.json','original-loaded.ok','independent-loaded.ok','original-source-failure.json',
             'candidate-inventory.tsv','candidate-results.tsv','previous-bodies.tsv','first-reader.tsv',
