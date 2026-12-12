@@ -366,6 +366,8 @@ The two parallel settings control different work. `--profiles-at-once` runs inde
 
 A small article can bring thousands of earlier bindings into the observed HOL context. For a targeted import, add `--entry-bindings-only`. HOL executes all entry files in the order specified by the upstream profile. The exporter inventories their bindings and includes historical proofs cited by a written body. Add `--include-binding-directory DIR` to inventory bindings from other tracked files under that directory when the original load visits them. The sealed profile records which of those files actually loaded. A partial reader checkpoint gives credit for the individual proofs it checked. Geometry articles that invoke `REAL_SOS` need CSDP on the PATH of both HOL sessions. The original demonstration phrases in `Library/pratt.ml` similarly require PARI/GP (`gp`).
 
+Use `--checker-before-source` for a development that rebinds an OCaml identifier or a HOL parser name used when Miz3 starts. The producer and independent reader both initialize the checker before running the original source. The run archive records this order. Corpus and batch runs also retain each exact Miz3 module in their output's `modules` directory under the SHA-256 digest listed in the archive's runtime manifest.
+
 For example, the pinned `holtest.mk` recipe for formal inequalities loads `Formal_ineqs/make.ml`, then `examples.hl`, `examples_poly.hl` and `examples_flyspeck.hl` from that directory. The first file sets up the verifier and its load path for the three examples. Run the recipe as one profile to preserve those bindings.
 
 ```sh

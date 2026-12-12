@@ -46,7 +46,7 @@ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 use_dmtcp=bool(os.getenv('MIZ3_DMTCP_CACHE'))
 if not use_dmtcp:
     sys.path.insert(0,str(root/'miz3'))
-from run_hol_miz3 import ml_string as ml,phrase_prefixes,runtime_snapshot,source_simplifier_setup
+from run_hol_miz3 import archive_runtime,ml_string as ml,phrase_prefixes,runtime_snapshot,source_simplifier_setup
 from hol_miz3_worker import WarmHOL
 from run_hol_miz3_corpus import archive_profile,ml_list,source_batches,trace_source_loads,upstream_plan
 
@@ -107,7 +107,7 @@ if args.runtime_dir is not None:
     if frozen.keys()!=runtime.keys():
         parser.error('the frozen runtime must supply the full set of Miz3 modules')
     runtime=frozen
-table=''.join(name+'\t'+sha256(data).hexdigest()+'\n' for name,data in sorted(runtime.items()))
+table=archive_runtime(runtime,out)
 archives=out/'archives'
 archives.mkdir(exist_ok=True)
 def write(path,data):

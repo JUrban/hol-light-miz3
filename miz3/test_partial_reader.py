@@ -1,5 +1,5 @@
 """Check interruption boundaries using the ordinary HOL reader's on-disk format."""
-from hashlib import md5
+from hashlib import md5, sha256
 import json
 from pathlib import Path
 import subprocess
@@ -9,10 +9,23 @@ import unittest
 from zipfile import ZipFile
 
 from hol_miz3_worker import WarmHOL
+from run_hol_miz3 import archive_runtime
 from run_hol_miz3_corpus import archive_profile, checkpoint_reader, recover_reader, start_reader_receipts
 
 
 class ReaderInterruptionTests(unittest.TestCase):
+    def test_runtime_snapshot_survives_a_later_run(self):
+        with tempfile.TemporaryDirectory() as name:
+            output = Path(name)
+            module = 'reader.ml'
+            snapshots = (b'let reader = 1;;\n', b'let reader = 2;;\n')
+            for body in snapshots:
+                digest = sha256(body).hexdigest()
+                self.assertEqual(archive_runtime({module: body}, output), f'{module}\t{digest}\n')
+            for body in snapshots:
+                digest = sha256(body).hexdigest()
+                self.assertEqual((output / 'modules' / (digest + '.ml')).read_bytes(), body)
+
     def test_fork_finishes_after_the_server_exits(self):
         with tempfile.TemporaryDirectory() as name:
             path = Path(name)

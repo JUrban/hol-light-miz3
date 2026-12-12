@@ -16,7 +16,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
-from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string, phrase_prefixes, source_simplifier_setup, source_window
+from run_hol_miz3 import archive_runtime, core_loads, has_proofs_to_check, ml_string, phrase_prefixes, source_simplifier_setup, source_window
 
 
 def ml_list(items):
@@ -584,6 +584,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+allowed+
                 ml_list(files)+' '+ml_string(shared)+' '+receipt+';;\n')
     fixed_runtime = runtime if workers is None else None
+    runtime_bytes = archive_runtime(fixed_runtime, out).encode() if fixed_runtime is not None else None
     if workers is not None:
         producer,reader=workers
     else:
@@ -624,8 +625,9 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         # after the checker has captured the original OCaml one. The article
         # on transcendence of e also introduces a HOL constant g that would
         # capture a free variable in the checker startup (Examples/holby.ml).
-        early_checker = any(f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml','100/chords.ml',
-                                   '100/e_is_transcendental.ml') for f in roots)
+        early_checker = getattr(args, 'checker_before_source', False) or any(
+            f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml','100/chords.ml',
+                  '100/e_is_transcendental.ml') for f in roots)
         if early_checker:cache_name+='\0checker-before-source' 
         if refresh:cache_name+='\0presentation-renderer\0'+renderer
         if prefixes:cache_name+='\0source-prefix\0'+json.dumps(prefix_receipt,sort_keys=True)
@@ -661,20 +663,11 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         (directory/'profile.json').write_text(json.dumps(meta))
         runtime_file=directory/'toolchain-runtime.tsv'
         reader_file=directory/'reader-toolchain-runtime.tsv'
-        runtime_bytes=(''.join(f'{file}\t{hashlib.sha256(data).hexdigest()}\n'
-                               for file,data in fixed_runtime.items()).encode()
-                       if fixed_runtime is not None else None)
         if not (directory/'original.ok').exists():
             if runtime_bytes is None:
                 runtime_file.unlink(missing_ok=True)
             else:
                 runtime_file.write_bytes(runtime_bytes)
-        # A resumed independent job can have a different frozen toolchain.
-        # A supplied worker without a snapshot cannot attest either version.
-        if runtime_bytes is not None and (not runtime_file.exists() or runtime_file.read_bytes()!=runtime_bytes):
-            reader_file.write_bytes(runtime_bytes)
-        else:
-            reader_file.unlink(missing_ok=True)
         if implementation_profile(name):
             status=implementation_profile(name)
             (directory/'status.txt').write_text(status+'\n')
@@ -713,8 +706,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             # Compile the checker while its core tactic and alpha-conversion
             # bindings are still visible. Observe the actual theories afterward.
             if early_checker:
-                preload='needs "miz3/miz3_corpus_profile.ml";;\n'
-                reader_preload='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
+                preload='needs "miz3/miz3_corpus_profile.ml";;\n'+preload
+                reader_preload='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'+reader_preload
             load_commands = ['loadt '+ml_string(f)+';;\n' for f in roots]
             if roots == NATIVE_SUITE:
                 # The suite loads the checker itself, which creates a fresh
@@ -850,6 +843,12 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                                '<> md then failwith ("Different reader source prefix: "^file)) '
                                f'[{expected}];;\n'+check)
                     start_reader_receipts(directory)
+                    # Preserve the actual reader runtime each time it starts.
+                    # It can differ from an earlier producer on resume.
+                    if runtime_bytes is None:
+                        reader_file.unlink(missing_ok=True)
+                    else:
+                        reader_file.write_bytes(runtime_bytes)
                     (directory/'independent.ok').unlink(missing_ok=True)
                     finished=reader.wait(reader.start(directory,ordinary_fork('reader')+check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds)
                     if finished:status='checked'
@@ -967,6 +966,8 @@ if __name__=='__main__':
     p.add_argument('--profiles-at-once',type=int,default=2)
     p.add_argument('--load-seconds',type=int,default=1800,help='wall-clock budget for each ordinary source load')
     p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')
+    p.add_argument('--checker-before-source',action='store_true',
+                   help='initialize Miz3 in both HOL sessions before the original development loads')
     p.add_argument('--entry-bindings-only',action='store_true',
                    help='export the entry and its proof dependencies while recording the full original load')
     p.add_argument('--include-binding-directory',action='append',default=[],metavar='DIR',

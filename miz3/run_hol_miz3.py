@@ -100,6 +100,25 @@ def runtime_snapshot(root):
     return {f.name: f.read_bytes() for f in sorted(runtime.glob("*.ml"))}
 
 
+def archive_runtime(runtime, output):
+    modules = output / 'modules'
+    modules.mkdir(exist_ok=True)
+    rows = []
+    for name, data in sorted(runtime.items()):
+        digest = hashlib.sha256(data).hexdigest()
+        path = modules / (digest + '.ml')
+        if path.exists():
+            if path.read_bytes() != data:
+                raise ValueError(f'Archived runtime digest differs for {name}')
+        else:
+            with tempfile.NamedTemporaryFile(dir=modules, delete=False) as stream:
+                pending = Path(stream.name)
+                stream.write(data)
+            pending.replace(path)
+        rows.append(f'{name}\t{digest}\n')
+    return ''.join(rows)
+
+
 def stage_runtime(root, shadow, files):
     library = shadow / "miz3"
     library.unlink()  # the temporary checkout initially links this directory
