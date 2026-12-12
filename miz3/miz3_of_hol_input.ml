@@ -1008,7 +1008,7 @@ module Miz3_hol_input = struct
          with Env.Error _ | Typecore.Error _ | Not_found -> false)
     | "GEN_REWRITE_RULE",[_;_]
     | ("REWRITE_RULE" | "ONCE_REWRITE_RULE" | "PURE_REWRITE_RULE" | "PURE_ONCE_REWRITE_RULE" |
-       "SIMP_RULE" | "SPEC" | "SPECL" |
+       "SIMP_RULE" | "MATCH_MP" | "SPEC" | "SPECL" |
        "ISPEC" | "ISPECL" | "DISCH" | "CONV_RULE" | "GEN" | "GENL"),[_] ->
         (* A partial rule in a composition must already have type thm -> thm.
            Check the historical OCaml environment without evaluating the rule. *)

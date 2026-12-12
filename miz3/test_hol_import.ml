@@ -30,6 +30,9 @@ let miz3_conjunction_introduction = prove
 let miz3_projection_fact = TAUT `p ==> q ==> ((p /\ q) /\ (q /\ p))`;;
 let miz3_composed_projection =
   (GEN_ALL o DISCH_ALL o CONJUNCT1 o UNDISCH o UNDISCH o SPEC_ALL) miz3_projection_fact;;
+let miz3_arithmetic_bound = ARITH_RULE `!n:num. 5 <= n + 5`;;
+let miz3_composed_bound =
+  (MATCH_MP (ARITH_RULE `!n:num. 5 <= n ==> 3 <= n`) o SPEC_ALL) miz3_arithmetic_bound;;
 let [miz3_normalized_left; miz3_normalized_right] =
   let pair = (`!n:num. n + 0 = n /\ 0 + n = n`, REWRITE_TAC[ADD_CLAUSES]) in
   (CONJUNCTS o REWRITE_RULE [FORALL_AND_THM] o prove) pair;;
@@ -93,6 +96,8 @@ let test_miz3_hol_import () =
   if not(contains projection "by MESON_TAC, miz3_projection_fact;") then
     failwith ("missing named projection premise: " ^ projection);
   exact "composed logical projection" miz3_composed_projection (thm_of_string projection);
+  let bound = miz3_of_hol_text fixture "miz3_composed_bound" in
+  exact "partially applied MATCH_MP in a theorem rule" miz3_composed_bound (thm_of_string bound);
   (match miz3_of_hol_extended fixture "miz3_undisch_proof" with
    | Miz3_hol_input.Sketch("UNDISCH",step) ->
        let closed=thm_of_string (string_of_miz3_theorem step) in
