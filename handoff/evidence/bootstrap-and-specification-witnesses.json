@@ -1,0 +1,99 @@
+{
+  "added_generator_evidence": 9,
+  "archives": [
+    "arith-core-original-conjunct-initializer/archives/6b6f8a323ac66f213328.zip",
+    "arithmetic-core-original-fixed-initializers/archives/390e334c4a68e7fa20ff.zip",
+    "arithmetic-core-original-fixed-initializers/archives/a0f48ce45b33cb28b1c6.zip",
+    "arithmetic-core-original-fixed-initializers/archives/e9136474c04320f7f7d2.zip",
+    "functionspaces-l2-original-specification-witnesses/archives/0e38be37a561ac362a72.zip",
+    "int-original-bootstrap-unclassified-automation/archives/30b16fa8af614ba4e88b.zip",
+    "rqe-work-thms-original-driver-ranked-parity-typing/archives/dda6aa06c8801233ff4f.zip"
+  ],
+  "checkpoint": "native-139.zip",
+  "int_unclassified": 5,
+  "integer_automation": {
+    "annotations": [
+      10150,
+      17
+    ],
+    "file": "int.ml",
+    "matched_sequents": 497,
+    "natively_checked": 314,
+    "original_sequent_digests": {},
+    "rewritten_sha256": "e56bc429442ddca67396f50d5c5fa078e5aa0e8bb47a7a202b2bafcecb6b0c38",
+    "selected_automatic": 314,
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47451",
+  "replays": [
+    {
+      "file": "arith.ml",
+      "matched_sequents": 251,
+      "new_proofs": 2,
+      "original_context": {
+        "following_original_loads": [],
+        "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "source_sha256": "48beecab03fb7391dfa7a3b21cf7d516b6b0148369d9f95a7a41f45cc3056910"
+    },
+    {
+      "file": "calc_num.ml",
+      "matched_sequents": 28,
+      "new_proofs": 2,
+      "original_context": {
+        "following_original_loads": [
+          "arith.ml",
+          "wf.ml"
+        ],
+        "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "source_sha256": "b25356346ef33a8109ae5dbef05c7bfe0434b4b9abb47ba45bebc04c272d985d"
+    },
+    {
+      "file": "calc_rat.ml",
+      "matched_sequents": 32,
+      "new_proofs": 2,
+      "original_context": {
+        "following_original_loads": [
+          "lists.ml",
+          "realax.ml",
+          "calc_int.ml",
+          "realarith.ml",
+          "real.ml"
+        ],
+        "original_hol_lib_prefix_sha256": "89b6a69ba2f911b7da05c2ef5f4657f0a5f25bc144d734f5a63b7c2c0233bee3",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "source_sha256": "082f694969e634c5dc6635c64122bcadedac4d794eda69df4b1c388be99562ae"
+    },
+    {
+      "file": "Functionspaces/L2.ml",
+      "matched_sequents": 15,
+      "new_proofs": 2,
+      "original_context": "Functionspaces/make.ml",
+      "source_sha256": "12a65c2a5de1ef81755e99fb9e53186ac2b8d8502f8f377261878568d7d5ff0d"
+    },
+    {
+      "file": "int.ml",
+      "matched_sequents": 497,
+      "new_proofs": 0,
+      "original_context": {
+        "following_original_loads": [],
+        "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "source_sha256": "e56bc429442ddca67396f50d5c5fa078e5aa0e8bb47a7a202b2bafcecb6b0c38"
+    },
+    {
+      "file": "Rqe/work_thms.ml",
+      "matched_sequents": 145,
+      "new_proofs": 0,
+      "original_context": "Rqe/make.ml",
+      "source_sha256": "dbfc4304c36bfc73759e4e99ca1d38b526a26299923536aa3467a3152b5aced8"
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "unreached_original_calls": 4
+}
