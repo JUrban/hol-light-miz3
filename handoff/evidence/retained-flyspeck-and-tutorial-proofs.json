@@ -1,0 +1,67 @@
+{
+  "checkpoint": "native-178.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47615",
+  "original_contexts": {
+    "Multivariate/flyspeck.ml": {
+      "archives": [
+        "multivariate-flyspeck-original-prerequisites-original-tactics-with-local-lemma/archives/d31e731b328e2d758283.zip",
+        "multivariate-flyspeck-original-prerequisites-original-tactics-before-tracing/archives/0a818503e5aa4a0af385.zip"
+      ],
+      "matched": 288,
+      "original_replay": {
+        "files": {
+          "Multivariate/flyspeck.ml": "67787adc31a8a79e0fb5df2c85c07ecccc6330e4858ff61b4eac8e6a9c1f9ab5"
+        },
+        "loads": [
+          "Multivariate/flyspeck.ml"
+        ],
+        "original_source_sha256": "fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555",
+        "shared_needs_in_order": [
+          "Multivariate/polytope.ml",
+          "Multivariate/realanalysis.ml",
+          "Multivariate/geom.ml",
+          "Multivariate/cross.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0": {
+          "archive": "multivariate-flyspeck-original-prerequisites-original-tactics-with-local-lemma/archives/d31e731b328e2d758283.zip",
+          "original_sequent_sha256": "b58fa376bc8bc1565244159c034d2dc8a2262e9b85ab9a479c5952e9a1d54d84",
+          "proof_sha256": "5250ff6a6da4fc8bd98f820589728dd2df6b2cac85a39324a1ea4c35ff0b73d8"
+        },
+        "@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0": {
+          "archive": "multivariate-flyspeck-original-prerequisites-original-tactics-before-tracing/archives/0a818503e5aa4a0af385.zip",
+          "original_sequent_sha256": "cbf79df81e95a0ee4161388d15c860cb141b2c0d63e68e6a5ed2d6deb68b3b6d",
+          "proof_sha256": "afe742d3a5ce9e8e57dd8e674658fb9a0c1b77fd763bb4ebd390397ae7b10cf2"
+        }
+      }
+    },
+    "Tutorial/Custom_tactics.ml": {
+      "archives": [
+        "tutorial-custom_tactics-original-prerequisites-original-kochen-specker-proof/archives/18064b64904645f1f4f7.zip"
+      ],
+      "matched": 4,
+      "original_replay": {
+        "files": {
+          "Tutorial/Custom_tactics.ml": "a7090d1cf73fe11b9b9f10a0c86ddaad4c3d194fbd1d22be9e9c7042bab76e78"
+        },
+        "loads": [
+          "Tutorial/Custom_tactics.ml"
+        ],
+        "original_source_sha256": "4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408",
+        "shared_needs_in_order": [
+          "Tutorial/Vectors.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0": {
+          "archive": "tutorial-custom_tactics-original-prerequisites-original-kochen-specker-proof/archives/18064b64904645f1f4f7.zip",
+          "original_sequent_sha256": "d328170ac533063dd5bb29537bf70d9c3f6d9022e4ce738e80d6b19cd29d6882",
+          "proof_sha256": "f07f594e7ad3d170c469c946507d05a2247b38e655e613f3b6c47c979b018d2c"
+        }
+      }
+    }
+  }
+}
