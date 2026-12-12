@@ -136,15 +136,15 @@ let rec step_of_prooftree prefix n context t =
   let frees_of_goal = miz3_goal_frees and extra_ass = miz3_extra_assms in
   let lets prefix vars =
     map (fun vs -> step_of_substep prefix (Let vs)) (miz3_group_vars vars) in
-  let rec intros prefix n ass =
+  let rec intros scope prefix n ass =
     match ass with
     | [] -> [],n,[]
     | a::ass' ->
-        let steps,n',context = intros prefix (n + 1) ass' in
+        let steps,n',context = intros scope prefix (n + 1) ass' in
         let lab = string_of_int n in
-        (step_of_substep prefix (Assume(a,[lab]))::steps),
+        (step_of_substep ~scope prefix (Assume(a,[lab]))::steps),
         n',((a,lab)::context) in
-  let rec steps_of_prooftrees prefix n context (asl,_ as g) tl =
+  let rec steps_of_prooftrees scope prefix n context (asl,_ as g) tl =
     match tl with
     | [] -> [],[],n,context
     | t'::tl' ->
@@ -159,28 +159,29 @@ let rec step_of_prooftree prefix n context t =
         try
           let lab = assoc w'' context in
           let steps,labs,n',context' =
-            steps_of_prooftrees prefix n context g tl' in
+            steps_of_prooftrees scope prefix n context g tl' in
           steps,Label lab::labs,n',context'
         with Failure "find" ->
           if vars = [] && ass = [] then
             let steps,just,n',context' =
-              steps_of_prooftree prefix n context t' in
+              steps_of_prooftree scope prefix n context t' in
             try
               let lab = assoc w'' context' in
               let steps',labs,n'',context'' =
-                steps_of_prooftrees prefix n' context' g tl' in
+                steps_of_prooftrees scope prefix n' context' g tl' in
               (steps@steps'),Label lab::labs,n'',context''
             with Failure "find" ->
               let lab = string_of_int n' in
               let steps',labs,n'',context'' =
-                steps_of_prooftrees prefix (n' + 1)
+                steps_of_prooftrees scope prefix (n' + 1)
                   ((w',lab)::context') g tl' in
               (steps@
-               [rewrap_step (step_of_substep prefix (Have(w'',[lab],just)))]@
+               [rewrap_step (step_of_substep ~scope prefix (Have(w'',[lab],just)))]@
                steps'),Label lab::labs,n'',context''
           else
             let lab = string_of_int n in
-            let steps,n',context' = intros prefix' (n + 1) ass in
+            let inner_scope=vars@scope in
+            let steps,n',context' = intros inner_scope prefix' (n + 1) ass in
             (* A tactic can remove d from its child and an induction can
                reintroduce a different d further down. Miz3's let then hides
                outer labels which use the previous variable. Reprove such
@@ -188,20 +189,20 @@ let rec step_of_prooftree prefix n context t =
             let visible = filter (fun (claim,_) ->
               not (exists (fun v -> free_in v claim) vars)) context in
             let steps',just,n'',_ =
-              steps_of_prooftree prefix' n' (rev context'@visible) t' in
+              steps_of_prooftree inner_scope prefix' n' (rev context'@visible) t' in
             let qed = [rewrap_step (step_of_substep prefix (Qed just))] in
             (* Keep the nested proof's scope. Flattening it can leave an
                assumption label accessible only in a preceding sibling. *)
             let steps'' = steps'@qed in
             let steps''',labs,n'''',context''' =
               (* Only the proved lemma escapes this subproof. *)
-              steps_of_prooftrees prefix n'' ((w'',lab)::context) g tl' in
-            (step_of_substep prefix
+              steps_of_prooftrees scope prefix n'' ((w'',lab)::context) g tl' in
+            (step_of_substep ~scope prefix
               (Have(w'',[lab],
                Proof (Some (step_of_substep prefix Bracket_proof),
                  (ll@steps@steps''), None)))::
             steps'''),Label lab::labs,n'''',context'''
-  and steps_of_prooftree prefix n context t =
+  and steps_of_prooftree scope prefix n context t =
     let asl,w = goal_of_prooftree t in
     let assumption = List.find_map (fun (_,th) ->
       if aconv (concl th) w then List.assoc_opt (concl th) context else None) asl in
@@ -213,10 +214,10 @@ let rec step_of_prooftree prefix n context t =
     | Prooftree(g,_,[child]),_ when g = goal_of_prooftree child ->
         (* The child proves the identical labelled sequent. Preserve steps
            that reorder or rename assumptions or change their hypotheses. *)
-        steps_of_prooftree prefix n context child
+        steps_of_prooftree scope prefix n context child
     | Prooftree((_,w as g),(s,tac),tl),_ ->
         let steps,f_labs,n',context' =
-          steps_of_prooftrees prefix n context g tl in
+          steps_of_prooftrees scope prefix n context g tl in
         let b_labs = map ((fun x -> Label x) o C assoc context o concl o snd)
           (rev (fst g)) in
         let names = rev (map fst (fst g)) in
@@ -254,14 +255,15 @@ let rec step_of_prooftree prefix n context t =
     | Open_goal _,_ -> [],By([Hole],[],false),n,context in
   match t with
   | Prooftree((_,w as g),_,children) ->
+      let scope=frees_of_goal g in
       let single () =
-        match steps_of_prooftrees prefix n context g [t] with
+        match steps_of_prooftrees scope prefix n context g [t] with
         | [_,_,Have(_,_,just)],_,_,_ -> just
         | _ -> failwith "step_of_prooftree" in
       let just = if children=[] then single () else
         (* Build the nested body with its final indentation and labels once.
            A tree that collapses to a single step uses the outer layout. *)
-        match steps_of_prooftrees (prefix^(!proof_indent)) (n + 1) context g [t] with
+        match steps_of_prooftrees scope (prefix^(!proof_indent)) (n + 1) context g [t] with
         | [_],_,_,_ -> single ()
         | steps,[Label lab],_,_ ->
             let body,final = match last steps with
@@ -274,7 +276,7 @@ let rec step_of_prooftree prefix n context t =
             Proof(Some (step_of_substep prefix Bracket_proof),
                   body@[rewrap_step (step_of_substep prefix (Qed final))],None)
         | _ -> failwith "step_of_prooftree" in
-      step_of_substep prefix (Have(w,[string_of_int n],just))
+      step_of_substep ~scope prefix (Have(w,[string_of_int n],just))
   | _ -> failwith "step_of_prooftree";;
 
 let miz3_of_hol filename lemmaname =

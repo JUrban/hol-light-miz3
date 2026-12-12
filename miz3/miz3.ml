@@ -1027,7 +1027,7 @@ let miz3_explicit_term fmt tm =
    and at their original source position. Ordinary Miz3 uses one grammar. *)
 let miz3_second_parse : ((unit -> bool) -> bool) option ref = ref None;;
 let miz3_reader_spelling : ((unit -> string) -> string) option ref = ref None;;
-let string_of_term1,miz3_compact_term1 =
+let string_of_term1,miz3_compact_term1,miz3_compact_term_in_scope =
   let render = print_to_string1 pp_print_term
   and explicit = print_to_string1 miz3_explicit_term in
   (* HOL's printer joins a numeral coercion to its argument for the usual
@@ -1063,10 +1063,11 @@ let string_of_term1,miz3_compact_term1 =
         let f,x = dest_comb t and g,y = dest_comb u in walk f g && walk x y
       else true in
     original = parsed || walk original parsed in
-  let render_term compact prefix width t =
+  let render_term compact scope prefix width t =
+    let env = scope @ subtract (frees t) scope in
     let reread s () = try
       let tokens = lex2 s in
-      let err,reparsed = term_of_hol false (frees t) tokens in
+      let err,reparsed = term_of_hol false env tokens in
       if err = 0 &&
          not (exists (function _,Resword w,_ -> mem w mizar_words | _ -> false) tokens)
       then Some reparsed else None
@@ -1193,7 +1194,7 @@ let string_of_term1,miz3_compact_term1 =
             compare_types v w; compare_types b c
           end in
         let inspect () =
-          Option.iter (compare_types t) (miz3_infer_term (frees t) (lex2 plain)); true in
+          Option.iter (compare_types t) (miz3_infer_term env (lex2 plain)); true in
         ignore(inspect ()); Option.iter (fun reader -> ignore(reader inspect)) !miz3_second_parse;
         let rec small depth u =
           if is_var u || is_const u then true else
@@ -1229,28 +1230,37 @@ let string_of_term1,miz3_compact_term1 =
               then seen,kept else differences@seen,u::kept) ([],[]) candidates in
             if needed=[] || List.length needed>12 then None else choose needed) in
     match short with Some text -> Result.Ok text | None -> conventional () in
-  let format compact prefix width tm =
+  let format compact scope prefix width tm =
     let original=miz3_printable_term tm in
     let key="miz3 named numeral coercions" in
-    install_user_printer(key,word_coercion);
-    Fun.protect ~finally:(fun () -> delete_user_printer key) (fun () ->
-      match render_term compact prefix width original with
+    let render () = match render_term compact scope prefix width original with
       | Result.Ok text -> text
       | Result.Error raw ->
           (* A later specification can give a constant the name of an earlier
              bound recursion variable, sometimes at a different type. Rename
              only binders, and retry only if all original spellings failed. *)
           let renamed=miz3_printable_term ~avoid_constants:true tm in
-          if original=renamed then raw else match render_term compact prefix width renamed with
-          | Result.Ok text -> text | Result.Error _ -> raw) in
-  format false,format true;;
+          if original=renamed then raw else match render_term compact scope prefix width renamed with
+          | Result.Ok text -> text | Result.Error _ -> raw in
+    install_user_printer(key,word_coercion);
+    Fun.protect ~finally:(fun () -> delete_user_printer key) (fun () ->
+      let ambiguous = List.filter (fun v ->
+        List.exists (fun u -> u<>v && fst(dest_var u)=fst(dest_var v)) scope) (frees original) in
+      if ambiguous=[] then render () else
+      let key="miz3 variables with ambiguous types in scope" in
+      let print fmt v =
+        if not(mem v ambiguous) then failwith "unambiguous variable";
+        let name,ty=dest_var v in Format.fprintf fmt "(%s :%a)" name pp_print_type ty in
+      install_user_printer(key,print);
+      Fun.protect ~finally:(fun () -> delete_user_printer key) render) in
+  format false [],format true [],format true;;
 let string_of_type1 = print_to_string1 pp_print_type;;
 
-let string_of_substep prefix substep =
+let string_of_substep ?(scope=[]) prefix substep =
   let string_of_vars tl = implode (map (fun v -> " "^miz3_declaration_name v) tl) in
   let string_of_labs l = implode (map (fun s -> " ["^s^"]") l) in
   let print_claim indent tm =
-    let text=miz3_compact_term1 prefix indent tm in
+    let text=miz3_compact_term_in_scope scope prefix indent tm in
     if String.ends_with ~suffix:"]" text then "("^text^")" else text in
   let rec string_of_by_items x l =
     match l with
@@ -1306,8 +1316,8 @@ let string_of_substep prefix substep =
   | Error_point -> "")^
   "\n";;
 
-let step_of_substep prefix substep =
-  (-1,split_step (lex2 (string_of_substep prefix substep)),substep :step);;
+let step_of_substep ?(scope=[]) prefix substep =
+  (-1,split_step (lex2 (string_of_substep ~scope prefix substep)),substep :step);;
 
 let step_of_obligation prefix lab tl ass tm =
   let hole = By([Hole],[],false) in

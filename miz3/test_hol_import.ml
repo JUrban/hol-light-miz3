@@ -77,6 +77,14 @@ let test_miz3_hol_import () =
     let n=String.length part in
     let rec scan i=i+n<=String.length text &&
       (String.sub text i n=part || scan(i+1)) in scan 0 in
+  let numeric=mk_var("shadow",`:num`) and logical=mk_var("shadow",`:bool`) in
+  let both=CONJ (REFL numeric) (REFL logical) in
+  let tree=prooftree_of_script ([],concl both)
+    [Tac("CONJ_TAC",CONJ_TAC);Par[[Tac("REFL_TAC",REFL_TAC)];[Tac("REFL_TAC",REFL_TAC)]]] in
+  let text=string_of_miz3_theorem (step_of_prooftree "" 1 [] tree) in
+  if not(contains text "(shadow :num)" && contains text "(shadow :bool)") then
+    failwith ("missing local ascriptions for same-named variables: " ^ text);
+  exact "same-named variables in fallback proof scope" both (thm_of_string text);
   let check_presentation file name markers =
     match miz3_of_hol_extended (Filename.concat !hol_dir file) name with
     | Miz3_hol_input.Sketch(method_name,step)
