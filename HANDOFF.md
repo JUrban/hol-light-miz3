@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-129.zip` preserves the automatic Words re-export, all 18 Morley proofs, and six Gamma initializer proofs and five arithmetic initializer proofs. The [replay records](handoff/evidence/words-morley-and-gamma-replays.json) link the independent checks, whole-file replays, and typing measurements.
+
 Checkpoint part `native-128.zip` preserves the local proof exports in `define.ml`, `int.ml`, `ind_types.ml`, `lists.ml`, Homology, and Padics, and the ranked typing re-exports in real calculation, Polylog, and Four Squares. The [replay records](handoff/evidence/core-homology-and-typing-replays.json) link the original-context checks and annotation counts.
 
 Checkpoint part `native-127.zip` preserves the eight Metric proofs recovered from timeouts and the automatic Cardinality re-export, plus the split Sylvester proof in Topology. The [replay records](handoff/evidence/metric-and-card-original-replays.json) give the complete original-file checks, proof counts, provenance, and typing changes.

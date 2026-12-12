@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1349,
-  "member_count": 12265,
+  "raw_archives": 1354,
+  "member_count": 12270,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -681,6 +681,11 @@
       "file": "native-128.zip",
       "bytes": 641736,
       "sha256": "af152554d7f914e16b2d4c00b8d6f73827ea83ee7feeac5fe9993f1bffd3df32"
+    },
+    {
+      "file": "native-129.zip",
+      "bytes": 1093775,
+      "sha256": "6b2f7866fee3cad050097b2816af3c44aded0632d757dfe76a114bba888f276b"
     }
   ],
   "migration_checkpoint": {
@@ -2778,6 +2783,27 @@
         "Library/analysis-transc": {
           "archives": 1,
           "independently_checked_positions": 4
+        }
+      }
+    },
+    {
+      "part": "native-129.zip",
+      "native_runs": {
+        "Library/words": {
+          "archives": 1,
+          "independently_checked_positions": 810
+        },
+        "100/morley": {
+          "archives": 1,
+          "independently_checked_positions": 18
+        },
+        "Multivariate/gamma": {
+          "archives": 1,
+          "independently_checked_positions": 6
+        },
+        "Formal_ineqs/make-ineqs": {
+          "archives": 2,
+          "independently_checked_positions": 5
         }
       }
     }

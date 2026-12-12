@@ -227,7 +227,8 @@ def evidence_rows(source, corpus, state=None, spans=None):
                                                        proof_receipt=check + '.tsv'))
     site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
     retained_calls = group((row for row in table(source, REFERENCE + 'proof-sites.tsv')
-                            if row['placement'] == 'original call retained'), lambda row: row['file'])
+                            if row['placement'] in ('original call retained', 'overlaps a checked replacement')),
+                           lambda row: row['file'])
     positions, enclosing = call_binding_positions(spans)
     checked = {}
     if positions:
@@ -315,6 +316,9 @@ def evidence_rows(source, corpus, state=None, spans=None):
             call = dict(original_range=[start, end], enclosing_bindings=site['enclosing_bindings'])
             if 'original_call_sha256' in site:
                 call['original_call_sha256'] = site['original_call_sha256']
+            if site['placement'] == 'overlaps a checked replacement':
+                call['placement'] = site['placement']
+                call['embedded_replacement_selectors'] = site['selectors'].split('|')
             bindings = [binding_evidence(*position) for position in sorted(positions.get((file, start, end), ()))]
             if bindings:
                 call['original_binding_positions'] = bindings
