@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1136,
-  "member_count": 11931,
+  "raw_archives": 1138,
+  "member_count": 11935,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -436,6 +436,11 @@
       "file": "native-079.zip",
       "bytes": 89968,
       "sha256": "bfbeb591dfbe4e2d53680f6f6ce71cdac322685fcdab885a53e30841b36e554a"
+    },
+    {
+      "file": "native-080.zip",
+      "bytes": 245687,
+      "sha256": "5dc04f89a3560e11c41251d94b074b0bb6fb78d55fa8e902c993440bff0f8a91"
     }
   ],
   "migration_checkpoint": {
@@ -1666,6 +1671,19 @@
           "independently_checked_positions": 9
         },
         "Multivariate/topology-homeomorphic-unrestricted-readable": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        }
+      }
+    },
+    {
+      "part": "native-080.zip",
+      "native_runs": {
+        "Multivariate/homology": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "Multivariate/homology-local-meson-repair": {
           "archives": 1,
           "independently_checked_positions": 1
         }
