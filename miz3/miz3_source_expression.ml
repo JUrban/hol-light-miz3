@@ -160,6 +160,10 @@ module Miz3_source_expression = struct
       | Some proof -> Option.map (fun deps -> proof.pexp_loc,deps,rhs) (local_dependencies scope rhs)
       | None -> Option.map (fun proof -> rhs.pexp_loc,[],if source_form then proof else rhs)
           (literal_prover_application scope rhs) in
+    let consumes_proof_tactic e = direct_proof e ||
+      match call e [] with
+      | "o",[_;prover;_] -> call prover []=("prove",[])
+      | _ -> false in
     let rec walk scope e = match e.pexp_desc with
       | Pexp_apply _ when Option.is_some(type_witness e) ->
           let fn,a,b,proof=Option.get(type_witness e) in
@@ -168,24 +172,28 @@ module Miz3_source_expression = struct
                let loc=proof.pexp_loc in
                {e with pexp_desc=Pexp_apply(fn,[a;b;Asttypes.Nolabel,transform (local_name loc) loc deps proof])}
            | None -> e)
-      | Pexp_apply (fn,[Asttypes.Nolabel,({pexp_desc=Pexp_tuple [goal;
-          ({pexp_desc=Pexp_let _;_} as tactic)];_} as pair)]) when direct_proof e ->
-          (* A tactic's outer lets evaluate when the original prove call is
-             built. Observe those results in place, before prove uses them. *)
-          let pair={pair with pexp_desc=Pexp_tuple [goal;walk scope tactic]} in
-          {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,pair])}
       | Pexp_apply (fn,args) ->
-          let name,previous=call fn [] in
-          (match rewrite_list_argument name with
-           | Some index when index < List.length previous ->
-               {e with pexp_desc=Pexp_apply(walk scope fn,args)}
-           | Some index ->
-               let index=index - List.length previous in
-               let args=List.mapi (fun pos (label,arg) ->
-                 if pos=index && label=Asttypes.Nolabel then label,walk_rules scope arg
-                 else label,arg) args in
+          (match List.rev args with
+           | (Asttypes.Nolabel,({pexp_desc=Pexp_tuple [goal;
+                 ({pexp_desc=Pexp_let _;_} as tactic)];_} as pair))::preceding
+                 when consumes_proof_tactic e ->
+               (* The lets run when OCaml constructs the tactic argument.
+                  A postprocessing rule such as CONJ_PAIR still runs in place. *)
+               let pair={pair with pexp_desc=Pexp_tuple [goal;walk scope tactic]} in
+               let args=List.rev_append preceding [Asttypes.Nolabel,pair] in
                {e with pexp_desc=Pexp_apply(fn,args)}
-           | None -> finish scope e)
+           | _ ->
+               let name,previous=call fn [] in
+               match rewrite_list_argument name with
+               | Some index when index < List.length previous ->
+                   {e with pexp_desc=Pexp_apply(walk scope fn,args)}
+               | Some index ->
+                   let index=index - List.length previous in
+                   let args=List.mapi (fun pos (label,arg) ->
+                     if pos=index && label=Asttypes.Nolabel then label,walk_rules scope arg
+                     else label,arg) args in
+                   {e with pexp_desc=Pexp_apply(fn,args)}
+               | None -> finish scope e)
       | Pexp_construct ({txt=Longident.Lident "::";_},_) -> walk_rules scope e
       | Pexp_constraint (inner,typ) -> {e with pexp_desc=Pexp_constraint(walk scope inner,typ)}
       | Pexp_let(recursion,bindings,body) ->

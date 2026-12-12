@@ -580,6 +580,9 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let rules = [prove (`p <=> p`, REFL_TAC)] in (REWRITE_CONV rules, REWRITE_TAC rules);;" <> [[]]
   then failwith "missing eager proof in a local list";
+  if initializer_dependencies
+     "let left,right = (CONJ_PAIR o prove) (`T /\\ T`, let fact = prove (`T`, REWRITE_TAC[]) in CONJ_TAC THEN ACCEPT_TAC fact);;" <> [[]]
+  then failwith "missing an eager tactic initializer under a composed proof";
   let local_prover_calls source_form source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     ignore(Miz3_source_expression.initial_expression_proofs ~source_form
