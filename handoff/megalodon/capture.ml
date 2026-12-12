@@ -157,7 +157,7 @@ module Miz3_sketch_capture = struct
     encode_terms ~quote id conclusion hypotheses roots
 
   let capture ?(at=(fun _ f -> f ())) ?(prepare=ignore) ?selectors ?(read_skeleton=false)
-      ?(skeleton_batch=1) ~input ~output ~jobs ~seconds () =
+      ?(skeleton_batch=1) ?(source_missing=(fun _ -> None)) ~input ~output ~jobs ~seconds () =
     if skeleton_batch < 1 then invalid_arg "Miz3 skeleton batch size";
     let list_file = Option.value selectors ~default:(Filename.concat input "selectors.txt") in
     let rows = String.split_on_char '\n' (Miz3_hol_recheck.read list_file) in
@@ -202,7 +202,14 @@ module Miz3_sketch_capture = struct
       match String.split_on_char '\t' (Miz3_hol_recheck.read receipt) with
       | selector::("checked" | "archive_checked")::_ -> selector = id
       | _ -> false in
-    let pending () = List.filter (fun id -> id <> "" && not (completed id)) rows in
+    let rows = List.filter (fun id ->
+      if id = "" then false else
+        match source_missing id with
+        | None -> true
+        | Some message ->
+            if not (completed id) then record id "source_load_failure" message;
+            false) rows in
+    let pending () = List.filter (fun id -> not (completed id)) rows in
     let seconds = float_of_int seconds in
     if read_skeleton && skeleton_batch > 1 then begin
       (* A batch can share one fork while the skeleton reader stays in each saved

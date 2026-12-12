@@ -71,17 +71,27 @@ def setup(args, record, runtime):
         f"loadt {ml_string(reader / 'capture.ml')};;",
         f"Miz3_inline.use_prerequisites {ml_string(args.edition / 'miz3-reference/prerequisites')};;",
     ]
-    statements += [f"needs {ml_string(path)};;" for path in (args.load or [source])]
-    statements += [
-        f"close_out (open_out {ml_string(args.out / 'source-returned')});;",
-        f"Miz3_sketch_capture.register_references {ml_string(inputs)} (Miz3_binding_log.bindings ());;",
-    ]
+    loads = [f"needs {ml_string(path)}" for path in (args.load or [source])]
+    loads.append(f"close_out (open_out {ml_string(args.out / 'source-returned')})")
+    source_failed = ml_string(args.out / "source-failed")
+    if args.capture_partial:
+        statements.append(f"let () = try {'; '.join(loads)} with error -> "
+                          f'Miz3_hol_jobs.write {source_failed} (Printexc.to_string error ^ "\\n");;')
+    else:
+        statements += [load + ";;" for load in loads]
+    statements.append(f"Miz3_sketch_capture.register_references {ml_string(inputs)} (Miz3_binding_log.bindings ());;")
     if args.hol2mg:
         statements += export_profile(args, record)
+    availability = ""
+    if args.capture_partial:
+        statements.append(f"let sketch_unavailable id = if not (Hashtbl.mem Miz3_source_scope.saved id) "
+                          f"&& Sys.file_exists {source_failed} then Some (Miz3_hol_recheck.read {source_failed}) else None;;")
+        availability = "~source_missing:sketch_unavailable "
     statements += [
         'let sketch_at id f = if Hashtbl.mem Miz3_source_scope.saved id then Miz3_source_scope.at_reader id f\n'
         '  else failwith ("missing original source scope for " ^ id);;',
         f"Miz3_sketch_capture.capture ~at:sketch_at ~prepare:(!Miz3_inline.before_proof) "
+        f"{availability}"
         f"~selectors:{ml_string(selectors)} ~input:{ml_string(inputs)} ~output:{ml_string(traces)} "
         f"~jobs:{args.jobs} ~seconds:{args.proof_seconds} ~read_skeleton:{str(args.skeleton).lower()} "
         f"~skeleton_batch:{args.skeleton_batch} ();;",
@@ -163,7 +173,7 @@ def run(args):
     write(args.out / "borrowed-checkpoint.json", (json.dumps(dict(
         path=str(args.checkpoint), receipt_sha256=digest(receipt), driver_sha256=driver_hash,
         needs=record["needs"], source_files=args.source_file or [source], additional_loads=args.load,
-        image_bytes=record["bytes"], reader=reader), indent=2) + "\n").encode())
+        capture_partial=args.capture_partial, image_bytes=record["bytes"], reader=reader), indent=2) + "\n").encode())
 
     binary_dir = origin.parent.parent / "tool/bin"
     if os.environ.get("HOME") != identity["environment"].get("HOME"):
@@ -181,7 +191,7 @@ def run(args):
     dmtcp = binary_dir / "dmtcp_restart"
     ready, failed = (args.out / name for name in ("replay.ok", "replay.failed"))
     resumed = work / "resumed"
-    for path in (ready, failed, resumed, work / "request.ml"):
+    for path in (ready, failed, resumed, work / "request.ml", args.out / "source-returned", args.out / "source-failed"):
         path.unlink(missing_ok=True)
     control = work / "request.ml"
     process = None
@@ -257,12 +267,15 @@ def main():
     p.add_argument("--seconds", type=int, default=5400)
     p.add_argument("--skeleton", action="store_true")
     p.add_argument("--skeleton-batch", type=int, default=1, help="maximum skeleton statements per isolated worker")
+    p.add_argument("--capture-partial", action="store_true", help="capture source scopes already observed when a later original load fails")
     p.add_argument("--export-loaded", action="store_true", help="export the context saved in the checkpoint")
     args = p.parse_args()
     if min(args.jobs, args.proof_seconds, args.seconds, args.skeleton_batch) < 1:
         p.error("worker counts and time limits must be positive")
     if args.export_loaded and not args.hol2mg:
         p.error("--export-loaded requires --hol2mg")
+    if args.export_loaded and args.capture_partial:
+        p.error("--capture-partial requires native replay")
     if not args.export_loaded and not args.input:
         p.error("native replay requires --input")
     for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg", "selectors"):
