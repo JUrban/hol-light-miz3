@@ -44684,6 +44684,7 @@ Probability/distributions.ml	@binding:Probability/distributions.ml:1513:4:NEG_BI
 Probability/distributions.ml	@binding:Probability/distributions.ml:1548:4:GEOMETRIC_IS_NEG_BINOMIAL_1:0	0	0
 Probability/distributions.ml	@binding:Probability/distributions.ml:1557:4:BINOM_KBINOM_IDENTITY:0	0	0
 Probability/distributions.ml	@binding:Probability/distributions.ml:1670:4:BINOM_KBINOM_IDENTITY2:0	0	0
+Probability/distributions.ml	@binding:Probability/distributions.ml:1694:4:NEG_BINOMIAL_SECOND_FACTORIAL_MOMENT:0	0	0
 Probability/distributions.ml	@binding:Probability/distributions.ml:1912:4:STD_NORMAL_CDF_ZERO:0	0	0
 Probability/distributions.ml	@binding:Probability/distributions.ml:1918:4:STD_NORMAL_INTEGRAL_INTERVAL_TENDS_1:0	0	0
 Probability/distributions.ml	@binding:Probability/distributions.ml:2013:4:STD_NORMAL_CDF_SEQ_TENDS_1:0	0	0

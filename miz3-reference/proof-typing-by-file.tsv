@@ -94,7 +94,7 @@ EC/x25519.ml	27	12535	93
 Library/pratt.ml	43	12138	75
 int.ml	495	11544	76
 Examples/division_algebras.ml	6	11342	72
-Probability/distributions.ml	192	11304	80
+Probability/distributions.ml	193	11304	80
 Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	62	11203	93
 Examples/cooper.ml	117	10970	63

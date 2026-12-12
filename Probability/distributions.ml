@@ -9896,104 +9896,975 @@ qed by MP_TAC (SPECL [`k - 1`; `r + 1`] BINOM_KBINOM_IDENTITY), hyp, fact, suffi
 |miz}));;
 
 (* Second factorial moment: E[X(X-1)] = r(r+1)((1-p)/p)^2 *)
-let NEG_BINOMIAL_SECOND_FACTORIAL_MOMENT = prove
+let NEG_BINOMIAL_SECOND_FACTORIAL_MOMENT = Miz3_inline.prove
  (`!r p. 1 <= r /\ &0 < p /\ p <= &1
          ==> ((\k. &k * (&k - &1) * neg_binomial_pmf r p k) real_sums
               &r * (&r + &1) * ((&1 - p) / p) pow 2) (from 0)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[neg_binomial_pmf] THEN
-  ABBREV_TAC
-    `f = \k. &k * (&k - &1) * &(binom (k + r - 1,k)) *
-             p pow r * (&1 - p) pow k` THEN
-  MP_TAC(SPECL [`f:num->real`;
-    `&r * (&r + &1) * ((&1 - p) / p) pow 2`; `2`; `0`]
-    REAL_SUMS_OFFSET_REV) THEN
-  REWRITE_TAC[ARITH] THEN
-  SUBGOAL_THEN `sum (0..1) f = &0` (fun th -> REWRITE_TAC[th]) THENL
-  [EXPAND_TAC "f" THEN
-   REWRITE_TAC[num_CONV `1`; SUM_CLAUSES_NUMSEG; LE_0] THEN
-   CONV_TAC NUM_REDUCE_CONV THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  REWRITE_TAC[REAL_ADD_RID] THEN
-  DISCH_TAC THEN FIRST_ASSUM(fun th -> MATCH_MP_TAC th) THEN
-  POP_ASSUM(K ALL_TAC) THEN EXPAND_TAC "f" THEN
-  GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [ARITH_RULE `2 = 0 + 2`] THEN
-  REWRITE_TAC[GSYM(SPEC `2` REAL_SUMS_REINDEX)] THEN
-  SUBGOAL_THEN `!x:num. (x + 2) + r - 1 = x + r + 1`
-    (fun th -> REWRITE_TAC[th]) THENL
-  [GEN_TAC THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `!x:num. &(x + 2) - &1 = &(x + 1)`
-    (fun th -> REWRITE_TAC[th]) THENL
-  [GEN_TAC THEN REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN REAL_ARITH_TAC;
-   ALL_TAC] THEN
-  SUBGOAL_THEN
-    `(\x. &(x + 2) * &(x + 1) * &(binom (x + r + 1,x + 2)) *
-          p pow r * (&1 - p) pow (x + 2)) =
-     (\x. &r * (&r + &1) * (&1 - p) pow 2 * p pow r *
-          (&(binom(x + (r + 1), x)) * (&1 - p) pow x))`
-    SUBST1_TAC THENL
-  [REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `x:num` THEN
-   SUBGOAL_THEN `(x + 2) * (x + 1) * binom(x + r + 1, x + 2) =
-                 r * (r + 1) * binom(x + r + 1, x)` ASSUME_TAC THENL
-   [MP_TAC(SPECL [`x + 2`; `r:num`] BINOM_KBINOM_IDENTITY2) THEN
-    ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-    SUBGOAL_THEN `(x + 2) + r - 1 = x + r + 1`
-      (fun th -> REWRITE_TAC[th]) THENL
-    [ASM_ARITH_TAC; ALL_TAC] THEN
-    SUBGOAL_THEN `(x + 2) - 1 = x + 1 /\ (x + 2) - 2 = x`
-      (fun th -> REWRITE_TAC[th]) THEN
-    ARITH_TAC;
-    ALL_TAC] THEN
-   SUBGOAL_THEN `(&1 - p) pow (x + 2) = (&1 - p) pow 2 * (&1 - p) pow x`
-     SUBST1_TAC THENL
-   [REWRITE_TAC[GSYM REAL_POW_ADD] THEN AP_TERM_TAC THEN ARITH_TAC;
-    ALL_TAC] THEN
-   FIRST_X_ASSUM(ASSUME_TAC o
-     REWRITE_RULE[GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_EQ]) THEN
-   SUBGOAL_THEN `x + r + 1 = x + (r + 1)` (fun th -> REWRITE_TAC[th]) THENL
-   [ARITH_TAC; ALL_TAC] THEN
-   SUBGOAL_THEN `&(r + 1) = &r + &1` ASSUME_TAC THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-   RULE_ASSUM_TAC(REWRITE_RULE[REAL_MUL_ASSOC]) THEN
-   REWRITE_TAC[REAL_MUL_ASSOC] THEN ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
-   ALL_TAC] THEN
-  SUBGOAL_THEN `abs(&1 - p) < &1` ASSUME_TAC THENL
-  [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  MP_TAC(SPECL [`r + 1`; `&1 - p`] NB_SERIES) THEN ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `&1 - (&1 - p) = p` SUBST1_TAC THENL
-  [REAL_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP REAL_SERIES_LMUL) THEN
-  DISCH_THEN(MP_TAC o SPEC `&r * (&r + &1) * (&1 - p) pow 2 * p pow r`) THEN
-  REWRITE_TAC[] THEN DISCH_TAC THEN
-  SUBGOAL_THEN
-    `(\x:num. &r * (&r + &1) * (&1 - p) pow 2 * p pow r *
-              &(binom (x + (r + 1),x)) * (&1 - p) pow x) =
-     (\n. (&r * (&r + &1) * (&1 - p) pow 2 * p pow r) *
-          &(binom (n + (r + 1),n)) * (&1 - p) pow n)`
-    SUBST1_TAC THENL
-  [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN
-    `&r * (&r + &1) * ((&1 - p) / p) pow 2 =
-     (&r * (&r + &1) * (&1 - p) pow 2 * p pow r) * inv (p pow SUC (r + 1))`
-    SUBST1_TAC THENL
-  [REWRITE_TAC[REAL_POW_DIV; real_div; REAL_MUL_ASSOC] THEN
-   SUBGOAL_THEN `~(p = &0)` ASSUME_TAC THENL
-   [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-   SUBGOAL_THEN `~(p pow r = &0)` ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_POW_EQ_0; DE_MORGAN_THM] THEN
-    DISJ1_TAC THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-   SUBGOAL_THEN `SUC(r + 1) = 2 + r` (fun th -> REWRITE_TAC[th]) THENL
-   [ARITH_TAC; ALL_TAC] THEN
-   REWRITE_TAC[REAL_POW_ADD; REAL_INV_MUL] THEN
-   SUBGOAL_THEN `p pow r * inv(p pow r) = &1` ASSUME_TAC THENL
-   [ASM_SIMP_TAC[REAL_MUL_RINV]; ALL_TAC] THEN
-   REWRITE_TAC[REAL_MUL_ASSOC] THEN
-   SUBGOAL_THEN
-     `((((&r * (&r + &1)) * (&1 - p) pow 2) * p pow r) * inv (p pow 2)) *
-      inv (p pow r) =
-      (((&r * (&r + &1)) * (&1 - p) pow 2) * inv (p pow 2)) *
-      (p pow r * inv(p pow r))`
-     SUBST1_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-   ASM_REWRITE_TAC[REAL_MUL_RID];
-   ASM_REWRITE_TAC[]]);;
+  ("@binding:Probability/distributions.ml:1694:4:NEG_BINOMIAL_SECOND_FACTORIAL_MOMENT:0", {miz|!r p.
+    1 <= r /\ real_lt (real_of_num 0) p /\ real_le p (real_of_num 1)
+    ==> ((\k.
+              real_mul (real_of_num k)
+              (real_mul (real_sub (real_of_num k) (real_of_num 1))
+              (neg_binomial_pmf r p k))) real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) 0) [1]
+proof
+  !r p.
+      real_le p (real_of_num 1)
+      ==> real_lt (real_of_num 0) p
+      ==> 1 <= r
+      ==> ((\k.
+                real_mul (real_of_num k)
+                (real_mul (real_sub (real_of_num k) (real_of_num 1))
+                (neg_binomial_pmf r p k))) real_sums
+           real_mul (real_of_num r)
+           (real_mul (real_add (real_of_num r) (real_of_num 1))
+           (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+          ((from) 0) [2]
+  proof
+    let r be num;
+    let p be real;
+    assume real_le p (real_of_num 1) [3];
+    assume real_lt (real_of_num 0) p [4];
+    assume 1 <= r [5];
+    !f.
+    (\k.
+    real_mul (real_of_num k)
+    (real_mul (real_sub (real_of_num k) (real_of_num 1))
+    (real_mul (real_of_num (binom (k + r - 1,k)))
+    (real_mul (real_pow p r) (real_pow (real_sub (real_of_num 1) p) k))))) =
+    f
+    ==> (f real_sums
+    real_mul (real_of_num r)
+    (real_mul (real_add (real_of_num r) (real_of_num 1))
+    (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+    ((from) 0) [6]
+    proof
+      let f be num->real;
+      assume (\k.
+                  real_mul (real_of_num k)
+                  (real_mul (real_sub (real_of_num k) (real_of_num 1))
+                  (real_mul (real_of_num (binom (k + r - 1,k)))
+                  (real_mul (real_pow p r)
+                  (real_pow (real_sub (real_of_num 1) p) k))))) =
+             f [7];
+      real_add
+      (real_mul (real_of_num 0)
+      (real_mul (real_sub (real_of_num 0) (real_of_num 1))
+      (real_mul (real_of_num (binom (0 + r - 1,0)))
+      (real_mul (real_pow p r)
+      (real_pow (real_sub (real_of_num 1) p) 0)))))
+      (real_mul (real_of_num 1)
+      (real_mul (real_sub (real_of_num 1) (real_of_num 1))
+      (real_mul (real_of_num (binom (1 + r - 1,1)))
+      (real_mul (real_pow p r)
+      (real_pow (real_sub (real_of_num 1) p) 1))))) =
+      (real_of_num 0) [8]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REAL_ARITH_TAC),5,4,3,7;
+      real_add
+      (real_mul (real_of_num 0)
+      (real_mul (real_sub (real_of_num 0) (real_of_num (SUC 0)))
+      (real_mul (real_of_num (binom (0 + r - SUC 0,0)))
+      (real_mul (real_pow p r)
+      (real_pow (real_sub (real_of_num (SUC 0)) p) 0)))))
+      (real_mul (real_of_num (SUC 0))
+      (real_mul (real_sub (real_of_num (SUC 0)) (real_of_num (SUC 0)))
+      (real_mul (real_of_num (binom (SUC 0 + r - SUC 0,SUC 0)))
+      (real_mul (real_pow p r)
+      (real_pow (real_sub (real_of_num (SUC 0)) p) (SUC 0)))))) =
+      (real_of_num 0) [9]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),5,4,3,7,8;
+      sum (0..1)
+      (\k.
+           real_mul (real_of_num k)
+           (real_mul (real_sub (real_of_num k) (real_of_num 1))
+           (real_mul (real_of_num (binom (k + r - 1,k)))
+           (real_mul (real_pow p r)
+           (real_pow (real_sub (real_of_num 1) p) k))))) =
+      (real_of_num 0) [10]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [num_CONV (parse_term "1"); SUM_CLAUSES_NUMSEG; LE_0]),5,4,3,7,9;
+      sum (0..1) f = (real_of_num 0) [11]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXPAND_TAC "f"),5,4,3,7,10;
+      ((f real_sums
+        real_mul (real_of_num r)
+        (real_mul (real_add (real_of_num r) (real_of_num 1))
+        (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+       ((from) 2)
+       ==> (f real_sums
+            real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+           ((from) 0))
+      ==> (f real_sums
+           real_mul (real_of_num r)
+           (real_mul (real_add (real_of_num r) (real_of_num 1))
+           (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+          ((from) 0) [12]
+      proof
+        assume (f real_sums
+                real_mul (real_of_num r)
+                (real_mul (real_add (real_of_num r) (real_of_num 1))
+                (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+               ((from) 2)
+               ==> (f real_sums
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_pow (real_div (real_sub (real_of_num 1) p) p)
+                    2)))
+                   ((from) 0) [13];
+        !x. (x + 2) + r - 1 = x + r + 1 [14]
+        proof
+          let x be num;
+        qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_ARITH_TAC),5,4,3,7;
+        !x.
+            real_sub (real_of_num (x + 2)) (real_of_num 1) =
+            (real_of_num (x + 1)) [15]
+        proof
+          let x be num;
+          real_sub (real_add (real_of_num x) (real_of_num 2))
+          (real_of_num 1) =
+          real_add (real_of_num x) (real_of_num 1) [16]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REAL_ARITH_TAC),5,4,3,7;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),5,4,3,7,16;
+        !x.
+            real_mul (real_of_num (x + 2))
+            (real_mul (real_of_num (x + 1))
+            (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+            (real_mul (real_pow p r)
+            (real_pow (real_sub (real_of_num 1) p) (x + 2))))) =
+            real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+            (real_mul (real_pow p r)
+            (real_mul (real_of_num (binom (x + r + 1,x)))
+            (real_pow (real_sub (real_of_num 1) p) x))))) [17]
+        proof
+          let x be num;
+          2 <= x + 2 /\ 1 <= r [18]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_ARITH_TAC),5,4,3,7;
+          (x + 2) + r - 1 = x + r + 1 [19]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_ARITH_TAC),5,4,3,7;
+          (x + 2) - 1 = x + 1 /\ (x + 2) - 2 = x [20]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),5,4,3,7;
+          (x + 2) * ((x + 2) - 1) * binom (x + r + 1,x + 2) =
+          r * (r + 1) * binom (x + r + 1,(x + 2) - 2)
+          ==> (x + 2) * (x + 1) * binom (x + r + 1,x + 2) =
+              r * (r + 1) * binom (x + r + 1,x) [21] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "(x + 2) - 1 = x + 1 /\\ (x + 2) - 2 = x")
+  (fun th -> REWRITE_TAC [th])),5,4,3,7,20;
+          (x + 2) * ((x + 2) - 1) * binom ((x + 2) + r - 1,x + 2) =
+          r * (r + 1) * binom ((x + 2) + r - 1,(x + 2) - 2)
+          ==> (x + 2) * (x + 1) * binom (x + r + 1,x + 2) =
+              r * (r + 1) * binom (x + r + 1,x) [22] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(x + 2) + r - 1 = x + r + 1")
+  (fun th -> REWRITE_TAC [th])),5,4,3,7,19,21;
+          (2 <= x + 2 /\ 1 <= r
+           ==> (x + 2) * ((x + 2) - 1) * binom ((x + 2) + r - 1,x + 2) =
+               r * (r + 1) * binom ((x + 2) + r - 1,(x + 2) - 2))
+          ==> (x + 2) * (x + 1) * binom (x + r + 1,x + 2) =
+              r * (r + 1) * binom (x + r + 1,x) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ANTS_TAC),5,4,3,7,18,22;
+          (x + 2) * (x + 1) * binom (x + r + 1,x + 2) =
+          r * (r + 1) * binom (x + r + 1,x) [24]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC
+  (SPECL [parse_term "x + 2"; parse_term "r:num"] BINOM_KBINOM_IDENTITY2)),5,4,3,7,23;
+          (x + 2) * (x + 1) * binom (x + r + 1,x + 2) =
+          r * (r + 1) * binom (x + r + 1,x)
+          ==> real_mul (real_of_num (x + 2))
+              (real_mul (real_of_num (x + 1))
+              (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+              (real_mul (real_pow p r)
+              (real_pow (real_sub (real_of_num 1) p) (x + 2))))) =
+              real_mul (real_of_num r)
+              (real_mul (real_add (real_of_num r) (real_of_num 1))
+              (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+              (real_mul (real_pow p r)
+              (real_mul (real_of_num (binom (x + r + 1,x)))
+              (real_pow (real_sub (real_of_num 1) p) x))))) [25]
+          proof
+            assume (x + 2) * (x + 1) * binom (x + r + 1,x + 2) =
+                   r * (r + 1) * binom (x + r + 1,x) [26];
+            x + 2 = 2 + x [27]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ARITH_TAC),5,4,3,7,26;
+            real_pow (real_sub (real_of_num 1) p) (x + 2) =
+            real_pow (real_sub (real_of_num 1) p) (2 + x) [28]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (AP_TERM_TAC),5,4,3,7,26,27;
+            real_pow (real_sub (real_of_num 1) p) (x + 2) =
+            real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+            (real_pow (real_sub (real_of_num 1) p) x) [29]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_POW_ADD]),5,4,3,7,26,28;
+            real_mul (real_of_num (x + 2))
+            (real_mul (real_of_num (x + 1))
+            (real_of_num (binom (x + r + 1,x + 2)))) =
+            real_mul (real_of_num r)
+            (real_mul (real_of_num (r + 1))
+            (real_of_num (binom (x + r + 1,x))))
+            ==> real_mul (real_of_num (x + 2))
+                (real_mul (real_of_num (x + 1))
+                (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+                (real_mul (real_pow p r)
+                (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                (real_pow (real_sub (real_of_num 1) p) x))))) =
+                real_mul (real_of_num r)
+                (real_mul (real_add (real_of_num r) (real_of_num 1))
+                (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                (real_mul (real_pow p r)
+                (real_mul (real_of_num (binom (x + r + 1,x)))
+                (real_pow (real_sub (real_of_num 1) p) x))))) [30]
+            proof
+              assume real_mul (real_of_num (x + 2))
+                     (real_mul (real_of_num (x + 1))
+                     (real_of_num (binom (x + r + 1,x + 2)))) =
+                     real_mul (real_of_num r)
+                     (real_mul (real_of_num (r + 1))
+                     (real_of_num (binom (x + r + 1,x)))) [31];
+              x + r + 1 = x + r + 1 [32]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ARITH_TAC),5,4,3,7,31;
+              (real_of_num (r + 1)) =
+              real_add (real_of_num r) (real_of_num 1) [33]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),5,4,3,7,31;
+              (real_of_num (r + 1)) =
+              real_add (real_of_num r) (real_of_num 1)
+              ==> real_mul (real_of_num (x + 2))
+                  (real_mul (real_of_num (x + 1))
+                  (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+                  (real_mul (real_pow p r)
+                  (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                  (real_pow (real_sub (real_of_num 1) p) x))))) =
+                  real_mul (real_of_num r)
+                  (real_mul (real_add (real_of_num r) (real_of_num 1))
+                  (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                  (real_mul (real_pow p r)
+                  (real_mul (real_of_num (binom (x + r + 1,x)))
+                  (real_pow (real_sub (real_of_num 1) p) x))))) [34]
+              proof
+                assume (real_of_num (r + 1)) =
+                       real_add (real_of_num r) (real_of_num 1) [35];
+                (real_of_num (r + 1)) =
+                real_add (real_of_num r) (real_of_num 1)
+                ==> real_mul
+                    (real_mul (real_of_num (x + 2))
+                    (real_of_num (x + 1)))
+                    (real_of_num (binom (x + r + 1,x + 2))) =
+                    real_mul
+                    (real_mul (real_of_num r) (real_of_num (r + 1)))
+                    (real_of_num (binom (x + r + 1,x)))
+                ==> (\k.
+                         real_mul
+                         (real_mul
+                          (real_mul
+                           (real_mul (real_of_num k)
+                           (real_sub (real_of_num k) (real_of_num 1)))
+                          (real_of_num (binom (k + r - 1,k))))
+                         (real_pow p r))
+                         (real_pow (real_sub (real_of_num 1) p) k)) =
+                    f
+                ==> real_mul (real_of_num (x + 2))
+                    (real_mul (real_of_num (x + 1))
+                    (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+                    (real_mul (real_pow p r)
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_pow (real_sub (real_of_num 1) p) x))))) =
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_mul (real_pow p r)
+                    (real_mul (real_of_num (binom (x + r + 1,x)))
+                    (real_pow (real_sub (real_of_num 1) p) x))))) [36]
+                proof
+                  assume (real_of_num (r + 1)) =
+                         real_add (real_of_num r) (real_of_num 1) [37];
+                  assume real_mul
+                         (real_mul (real_of_num (x + 2))
+                         (real_of_num (x + 1)))
+                         (real_of_num (binom (x + r + 1,x + 2))) =
+                         real_mul
+                         (real_mul (real_of_num r)
+                         (real_of_num (r + 1)))
+                         (real_of_num (binom (x + r + 1,x))) [38];
+                  assume (\k.
+                              real_mul
+                              (real_mul
+                               (real_mul
+                                (real_mul (real_of_num k)
+                                (real_sub (real_of_num k)
+                                (real_of_num 1)))
+                               (real_of_num (binom (k + r - 1,k))))
+                              (real_pow p r))
+                              (real_pow (real_sub (real_of_num 1) p) k)) =
+                         f [39];
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul
+                     (real_mul (real_of_num r)
+                     (real_add (real_of_num r) (real_of_num 1)))
+                    (real_of_num (binom (x + r + 1,x))))
+                   (real_pow p r))
+                  (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_pow (real_sub (real_of_num 1) p) x) =
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul
+                     (real_mul (real_of_num r)
+                     (real_add (real_of_num r) (real_of_num 1)))
+                    (real_pow (real_sub (real_of_num 1) p) 2))
+                   (real_pow p r))
+                  (real_of_num (binom (x + r + 1,x))))
+                  (real_pow (real_sub (real_of_num 1) p) x) [40]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),5,4,3,39,38,37;
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul
+                     (real_mul (real_of_num (x + 2))
+                     (real_of_num (x + 1)))
+                    (real_of_num (binom (x + r + 1,x + 2))))
+                   (real_pow p r))
+                  (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_pow (real_sub (real_of_num 1) p) x) =
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul
+                     (real_mul (real_of_num r)
+                     (real_add (real_of_num r) (real_of_num 1)))
+                    (real_pow (real_sub (real_of_num 1) p) 2))
+                   (real_pow p r))
+                  (real_of_num (binom (x + r + 1,x))))
+                  (real_pow (real_sub (real_of_num 1) p) x) [41]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,39,38,37,40;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),5,4,3,39,38,37,41;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_MUL_ASSOC])),5,4,3,7,31,35,36;
+              real_mul (real_of_num (x + 2))
+              (real_mul (real_of_num (x + 1))
+              (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+              (real_mul (real_pow p r)
+              (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+              (real_pow (real_sub (real_of_num 1) p) x))))) =
+              real_mul (real_of_num r)
+              (real_mul (real_add (real_of_num r) (real_of_num 1))
+              (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+              (real_mul (real_pow p r)
+              (real_mul (real_of_num (binom (x + r + 1,x)))
+              (real_pow (real_sub (real_of_num 1) p) x))))) [42]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&(r + 1) = &r + &1") ASSUME_TAC),5,4,3,7,31,33,34;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "x + r + 1 = x + (r + 1)")
+  (fun th -> REWRITE_TAC [th])),5,4,3,7,31,32,42;
+            real_mul (real_of_num (x + 2))
+            (real_mul (real_of_num (x + 1))
+            (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+            (real_mul (real_pow p r)
+            (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+            (real_pow (real_sub (real_of_num 1) p) x))))) =
+            real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+            (real_mul (real_pow p r)
+            (real_mul (real_of_num (binom (x + r + 1,x)))
+            (real_pow (real_sub (real_of_num 1) p) x))))) [43]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) ASSUME_TAC (REWRITE_RULE [GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_EQ]))),5,4,3,7,26,30;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(&1 - p) pow (x + 2) = (&1 - p) pow 2 * (&1 - p) pow x")
+  SUBST1_TAC),5,4,3,7,26,29,43;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(x + 2) * (x + 1) * binom(x + r + 1, x + 2) =\n                 r * (r + 1) * binom(x + r + 1, x)")
+  ASSUME_TAC),5,4,3,7,24,25;
+        (\x.
+             real_mul (real_of_num (x + 2))
+             (real_mul (real_of_num (x + 1))
+             (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+             (real_mul (real_pow p r)
+             (real_pow (real_sub (real_of_num 1) p) (x + 2)))))) =
+        (\x.
+             real_mul (real_of_num r)
+             (real_mul (real_add (real_of_num r) (real_of_num 1))
+             (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+             (real_mul (real_pow p r)
+             (real_mul (real_of_num (binom (x + r + 1,x)))
+             (real_pow (real_sub (real_of_num 1) p) x)))))) [44]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),5,4,3,7,17;
+        real_lt (real_abs (real_sub (real_of_num 1) p)) (real_of_num 1) [45]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7;
+        real_lt (real_abs (real_sub (real_of_num 1) p)) (real_of_num 1)
+        ==> ((\x.
+                  real_mul (real_of_num r)
+                  (real_mul (real_add (real_of_num r) (real_of_num 1))
+                  (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                  (real_mul (real_pow p r)
+                  (real_mul (real_of_num (binom (x + r + 1,x)))
+                  (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+             real_mul (real_of_num r)
+             (real_mul (real_add (real_of_num r) (real_of_num 1))
+             (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+            ((from) 0) [46]
+        proof
+          assume real_lt (real_abs (real_sub (real_of_num 1) p))
+                 (real_of_num 1) [47];
+          real_sub (real_of_num 1) (real_sub (real_of_num 1) p) = p [48]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REAL_ARITH_TAC),5,4,3,7,47;
+          ((\n.
+                real_mul
+                (real_mul (real_of_num r)
+                (real_mul (real_add (real_of_num r) (real_of_num 1))
+                (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                (real_pow p r))))
+                (real_mul (real_of_num (binom (n + r + 1,n)))
+                (real_pow (real_sub (real_of_num 1) p) n))) real_sums
+           real_mul
+           (real_mul (real_of_num r)
+           (real_mul (real_add (real_of_num r) (real_of_num 1))
+           (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+           (real_pow p r))))
+           (real_inv (real_pow p (SUC (r + 1)))))
+          ((from) 0)
+          ==> ((\x.
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_mul (real_pow p r)
+                    (real_mul (real_of_num (binom (x + r + 1,x)))
+                    (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+               real_mul (real_of_num r)
+               (real_mul (real_add (real_of_num r) (real_of_num 1))
+               (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+              ((from) 0) [49]
+          proof
+            assume ((\n.
+                         real_mul
+                         (real_mul (real_of_num r)
+                         (real_mul
+                          (real_add (real_of_num r) (real_of_num 1))
+                         (real_mul
+                          (real_pow (real_sub (real_of_num 1) p) 2)
+                         (real_pow p r))))
+                         (real_mul (real_of_num (binom (n + r + 1,n)))
+                         (real_pow (real_sub (real_of_num 1) p) n))) real_sums
+                    real_mul
+                    (real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_pow p r))))
+                    (real_inv (real_pow p (SUC (r + 1)))))
+                   ((from) 0) [50];
+            !x.
+                real_mul (real_of_num r)
+                (real_mul (real_add (real_of_num r) (real_of_num 1))
+                (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                (real_mul (real_pow p r)
+                (real_mul (real_of_num (binom (x + r + 1,x)))
+                (real_pow (real_sub (real_of_num 1) p) x))))) =
+                real_mul
+                (real_mul (real_of_num r)
+                (real_mul (real_add (real_of_num r) (real_of_num 1))
+                (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                (real_pow p r))))
+                (real_mul (real_of_num (binom (x + r + 1,x)))
+                (real_pow (real_sub (real_of_num 1) p) x)) [51]
+            proof
+              let x be num;
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),5,4,3,7,47,50;
+            (\x.
+                 real_mul (real_of_num r)
+                 (real_mul (real_add (real_of_num r) (real_of_num 1))
+                 (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                 (real_mul (real_pow p r)
+                 (real_mul (real_of_num (binom (x + r + 1,x)))
+                 (real_pow (real_sub (real_of_num 1) p) x)))))) =
+            (\n.
+                 real_mul
+                 (real_mul (real_of_num r)
+                 (real_mul (real_add (real_of_num r) (real_of_num 1))
+                 (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                 (real_pow p r))))
+                 (real_mul (real_of_num (binom (n + r + 1,n)))
+                 (real_pow (real_sub (real_of_num 1) p) n))) [52]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),5,4,3,7,47,50,51;
+            ~(p = (real_of_num 0)) [53]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,47,50;
+            ~(p = (real_of_num 0))
+            ==> real_mul
+                (real_mul
+                 (real_mul (real_of_num r)
+                 (real_add (real_of_num r) (real_of_num 1)))
+                (real_pow (real_sub (real_of_num 1) p) 2))
+                (real_inv (real_pow p 2)) =
+                real_mul
+                (real_mul
+                 (real_mul
+                  (real_mul (real_of_num r)
+                  (real_add (real_of_num r) (real_of_num 1)))
+                 (real_pow (real_sub (real_of_num 1) p) 2))
+                (real_pow p r))
+                (real_inv (real_pow p (SUC (r + 1)))) [54]
+            proof
+              assume ~(p = (real_of_num 0)) [55];
+              ~(p = (real_of_num 0)) \/ r = 0 [56]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISJ1_TAC),5,4,3,7,47,50,55,55;
+              ~(real_pow p r = (real_of_num 0)) [57]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_EQ_0; DE_MORGAN_THM]),5,4,3,7,47,50,55,56;
+              ~(real_pow p r = (real_of_num 0))
+              ==> real_mul
+                  (real_mul
+                   (real_mul (real_of_num r)
+                   (real_add (real_of_num r) (real_of_num 1)))
+                  (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_inv (real_pow p 2)) =
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul (real_of_num r)
+                    (real_add (real_of_num r) (real_of_num 1)))
+                   (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_pow p r))
+                  (real_inv (real_pow p (SUC (r + 1)))) [58]
+              proof
+                assume ~(real_pow p r = (real_of_num 0)) [59];
+                SUC (r + 1) = 2 + r [60]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),5,4,3,7,47,50,55,59;
+                real_mul (real_pow p r) (real_inv (real_pow p r)) =
+                (real_of_num 1) [61]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [REAL_MUL_RINV]),5,4,3,7,47,50,55,59;
+                real_mul (real_pow p r) (real_inv (real_pow p r)) =
+                (real_of_num 1)
+                ==> real_mul
+                    (real_mul
+                     (real_mul (real_of_num r)
+                     (real_add (real_of_num r) (real_of_num 1)))
+                    (real_pow (real_sub (real_of_num 1) p) 2))
+                    (real_inv (real_pow p 2)) =
+                    real_mul
+                    (real_mul
+                     (real_mul
+                      (real_mul (real_of_num r)
+                      (real_add (real_of_num r) (real_of_num 1)))
+                     (real_pow (real_sub (real_of_num 1) p) 2))
+                    (real_pow p r))
+                    (real_mul (real_inv (real_pow p 2))
+                    (real_inv (real_pow p r))) [62]
+                proof
+                  assume real_mul (real_pow p r)
+                         (real_inv (real_pow p r)) =
+                         (real_of_num 1) [63];
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul
+                     (real_mul (real_of_num r)
+                     (real_add (real_of_num r) (real_of_num 1)))
+                    (real_pow (real_sub (real_of_num 1) p) 2))
+                   (real_pow p r))
+                  (real_inv (real_pow p 2)))
+                  (real_inv (real_pow p r)) =
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul (real_of_num r)
+                    (real_add (real_of_num r) (real_of_num 1)))
+                   (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_inv (real_pow p 2)))
+                  (real_mul (real_pow p r) (real_inv (real_pow p r))) [64]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),5,4,3,7,47,50,55,59,63;
+                  real_mul
+                  (real_mul
+                   (real_mul (real_of_num r)
+                   (real_add (real_of_num r) (real_of_num 1)))
+                  (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_inv (real_pow p 2)) =
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul (real_of_num r)
+                    (real_add (real_of_num r) (real_of_num 1)))
+                   (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_inv (real_pow p 2)))
+                  (real_mul (real_pow p r) (real_inv (real_pow p r))) [65]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_MUL_RID]),5,4,3,7,47,50,55,59,63;
+                  real_mul
+                  (real_mul
+                   (real_mul (real_of_num r)
+                   (real_add (real_of_num r) (real_of_num 1)))
+                  (real_pow (real_sub (real_of_num 1) p) 2))
+                  (real_inv (real_pow p 2)) =
+                  real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul
+                     (real_mul (real_of_num r)
+                     (real_add (real_of_num r) (real_of_num 1)))
+                    (real_pow (real_sub (real_of_num 1) p) 2))
+                   (real_pow p r))
+                  (real_inv (real_pow p 2)))
+                  (real_inv (real_pow p r)) [66] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "((((&r * (&r + &1)) * (&1 - p) pow 2) * p pow r) * inv (p pow 2)) *\n      inv (p pow r) =\n      (((&r * (&r + &1)) * (&1 - p) pow 2) * inv (p pow 2)) *\n      (p pow r * inv(p pow r))")
+  SUBST1_TAC),5,4,3,7,47,50,55,59,63,64,65;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),5,4,3,7,47,50,55,59,63,66;
+                real_mul
+                (real_mul
+                 (real_mul (real_of_num r)
+                 (real_add (real_of_num r) (real_of_num 1)))
+                (real_pow (real_sub (real_of_num 1) p) 2))
+                (real_inv (real_pow p 2)) =
+                real_mul
+                (real_mul
+                 (real_mul
+                  (real_mul (real_of_num r)
+                  (real_add (real_of_num r) (real_of_num 1)))
+                 (real_pow (real_sub (real_of_num 1) p) 2))
+                (real_pow p r))
+                (real_mul (real_inv (real_pow p 2))
+                (real_inv (real_pow p r))) [67]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "p pow r * inv(p pow r) = &1") ASSUME_TAC),5,4,3,7,47,50,55,59,61,62;
+                real_mul
+                (real_mul
+                 (real_mul (real_of_num r)
+                 (real_add (real_of_num r) (real_of_num 1)))
+                (real_pow (real_sub (real_of_num 1) p) 2))
+                (real_inv (real_pow p 2)) =
+                real_mul
+                (real_mul
+                 (real_mul
+                  (real_mul (real_of_num r)
+                  (real_add (real_of_num r) (real_of_num 1)))
+                 (real_pow (real_sub (real_of_num 1) p) 2))
+                (real_pow p r))
+                (real_inv (real_pow p (2 + r))) [68]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_ADD; REAL_INV_MUL]),5,4,3,7,47,50,55,59,67;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "SUC(r + 1) = 2 + r") (fun th -> REWRITE_TAC [th])),5,4,3,7,47,50,55,59,60,68;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(p pow r = &0)") ASSUME_TAC),5,4,3,7,47,50,55,57,58;
+            real_mul
+            (real_mul
+             (real_mul (real_of_num r)
+             (real_add (real_of_num r) (real_of_num 1)))
+            (real_pow (real_sub (real_of_num 1) p) 2))
+            (real_inv (real_pow p 2)) =
+            real_mul
+            (real_mul
+             (real_mul
+              (real_mul (real_of_num r)
+              (real_add (real_of_num r) (real_of_num 1)))
+             (real_pow (real_sub (real_of_num 1) p) 2))
+            (real_pow p r))
+            (real_inv (real_pow p (SUC (r + 1)))) [69]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(p = &0)") ASSUME_TAC),5,4,3,7,47,50,53,54;
+            real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)) =
+            real_mul
+            (real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+            (real_pow p r))))
+            (real_inv (real_pow p (SUC (r + 1)))) [70]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_DIV; real_div; REAL_MUL_ASSOC]),5,4,3,7,47,50,69;
+            ((\n.
+                  real_mul
+                  (real_mul (real_of_num r)
+                  (real_mul (real_add (real_of_num r) (real_of_num 1))
+                  (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                  (real_pow p r))))
+                  (real_mul (real_of_num (binom (n + r + 1,n)))
+                  (real_pow (real_sub (real_of_num 1) p) n))) real_sums
+             real_mul (real_of_num r)
+             (real_mul (real_add (real_of_num r) (real_of_num 1))
+             (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+            ((from) 0) [71] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "&r * (&r + &1) * ((&1 - p) / p) pow 2 =\n     (&r * (&r + &1) * (&1 - p) pow 2 * p pow r) * inv (p pow SUC (r + 1))")
+  SUBST1_TAC),5,4,3,7,47,50,70,50;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\x:num. &r * (&r + &1) * (&1 - p) pow 2 * p pow r *\n              &(binom (x + (r + 1),x)) * (&1 - p) pow x) =\n     (\\n. (&r * (&r + &1) * (&1 - p) pow 2 * p pow r) *\n          &(binom (n + (r + 1),n)) * (&1 - p) pow n)")
+  SUBST1_TAC),5,4,3,7,47,50,52,71;
+          ((\n.
+                real_mul
+                (real_mul (real_of_num r)
+                (real_mul (real_add (real_of_num r) (real_of_num 1))
+                (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                (real_pow p r))))
+                ((\k.
+                      real_mul (real_of_num (binom (k + r + 1,k)))
+                      (real_pow (real_sub (real_of_num 1) p) k))
+                n)) real_sums
+           real_mul
+           (real_mul (real_of_num r)
+           (real_mul (real_add (real_of_num r) (real_of_num 1))
+           (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+           (real_pow p r))))
+           (real_inv (real_pow p (SUC (r + 1)))))
+          ((from) 0)
+          ==> ((\x.
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_mul (real_pow p r)
+                    (real_mul (real_of_num (binom (x + r + 1,x)))
+                    (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+               real_mul (real_of_num r)
+               (real_mul (real_add (real_of_num r) (real_of_num 1))
+               (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+              ((from) 0) [72]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),5,4,3,7,47,49;
+          (!c.
+               ((\n.
+                     real_mul c
+                     ((\k.
+                           real_mul (real_of_num (binom (k + r + 1,k)))
+                           (real_pow (real_sub (real_of_num 1) p) k))
+                     n)) real_sums
+                real_mul c (real_inv (real_pow p (SUC (r + 1)))))
+               ((from) 0))
+          ==> ((\x.
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_mul (real_pow p r)
+                    (real_mul (real_of_num (binom (x + r + 1,x)))
+                    (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+               real_mul (real_of_num r)
+               (real_mul (real_add (real_of_num r) (real_of_num 1))
+               (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+              ((from) 0) [73]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) MP_TAC (SPEC (parse_term "&r * (&r + &1) * (&1 - p) pow 2 * p pow r"))))),5,4,3,7,47,72;
+          ((\k.
+                real_mul (real_of_num (binom (k + r + 1,k)))
+                (real_pow (real_sub (real_of_num 1) p) k)) real_sums
+           real_inv (real_pow p (SUC (r + 1))))
+          ((from) 0)
+          ==> ((\x.
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_mul (real_pow p r)
+                    (real_mul (real_of_num (binom (x + r + 1,x)))
+                    (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+               real_mul (real_of_num r)
+               (real_mul (real_add (real_of_num r) (real_of_num 1))
+               (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+              ((from) 0) [74]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_SERIES_LMUL))),5,4,3,7,47,73;
+          ((\k.
+                real_mul (real_of_num (binom (k + r + 1,k)))
+                (real_pow (real_sub (real_of_num 1) p) k)) real_sums
+           real_inv
+           (real_pow
+            (real_sub (real_of_num 1) (real_sub (real_of_num 1) p))
+           (SUC (r + 1))))
+          ((from) 0)
+          ==> ((\x.
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_mul (real_pow p r)
+                    (real_mul (real_of_num (binom (x + r + 1,x)))
+                    (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+               real_mul (real_of_num r)
+               (real_mul (real_add (real_of_num r) (real_of_num 1))
+               (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+              ((from) 0) [75]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&1 - (&1 - p) = p") SUBST1_TAC),5,4,3,7,47,48,74;
+          (real_lt (real_abs (real_sub (real_of_num 1) p))
+           (real_of_num 1)
+           ==> ((\k.
+                     real_mul (real_of_num (binom (k + r + 1,k)))
+                     (real_pow (real_sub (real_of_num 1) p) k)) real_sums
+                real_inv
+                (real_pow
+                 (real_sub (real_of_num 1)
+                 (real_sub (real_of_num 1) p))
+                (SUC (r + 1))))
+               ((from) 0))
+          ==> ((\x.
+                    real_mul (real_of_num r)
+                    (real_mul
+                     (real_add (real_of_num r) (real_of_num 1))
+                    (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+                    (real_mul (real_pow p r)
+                    (real_mul (real_of_num (binom (x + r + 1,x)))
+                    (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+               real_mul (real_of_num r)
+               (real_mul (real_add (real_of_num r) (real_of_num 1))
+               (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+              ((from) 0) [76]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,7,47,75;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC (SPECL [parse_term "r + 1"; parse_term "&1 - p"] NB_SERIES)),5,4,3,7,47,76;
+        ((\x.
+              real_mul (real_of_num r)
+              (real_mul (real_add (real_of_num r) (real_of_num 1))
+              (real_mul (real_pow (real_sub (real_of_num 1) p) 2)
+              (real_mul (real_pow p r)
+              (real_mul (real_of_num (binom (x + r + 1,x)))
+              (real_pow (real_sub (real_of_num 1) p) x)))))) real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) 0) [77]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(&1 - p) < &1") ASSUME_TAC),5,4,3,7,45,46;
+        ((\x.
+              real_mul (real_of_num (x + 2))
+              (real_mul (real_of_num (x + 1))
+              (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+              (real_mul (real_pow p r)
+              (real_pow (real_sub (real_of_num 1) p) (x + 2)))))) real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) 0) [78] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\x. &(x + 2) * &(x + 1) * &(binom (x + r + 1,x + 2)) *\n          p pow r * (&1 - p) pow (x + 2)) =\n     (\\x. &r * (&r + &1) * (&1 - p) pow 2 * p pow r *\n          (&(binom(x + (r + 1), x)) * (&1 - p) pow x))")
+  SUBST1_TAC),5,4,3,7,44,77;
+        ((\x.
+              real_mul (real_of_num (x + 2))
+              (real_mul
+               (real_sub (real_of_num (x + 2)) (real_of_num 1))
+              (real_mul (real_of_num (binom (x + r + 1,x + 2)))
+              (real_mul (real_pow p r)
+              (real_pow (real_sub (real_of_num 1) p) (x + 2)))))) real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) 0) [79] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!x:num. &(x + 2) - &1 = &(x + 1)")
+  (fun th -> REWRITE_TAC [th])),5,4,3,7,15,78;
+        ((\x.
+              real_mul (real_of_num (x + 2))
+              (real_mul
+               (real_sub (real_of_num (x + 2)) (real_of_num 1))
+              (real_mul (real_of_num (binom ((x + 2) + r - 1,x + 2)))
+              (real_mul (real_pow p r)
+              (real_pow (real_sub (real_of_num 1) p) (x + 2)))))) real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) 0) [80] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!x:num. (x + 2) + r - 1 = x + r + 1")
+  (fun th -> REWRITE_TAC [th])),5,4,3,7,14,79;
+        ((\k.
+              real_mul (real_of_num k)
+              (real_mul (real_sub (real_of_num k) (real_of_num 1))
+              (real_mul (real_of_num (binom (k + r - 1,k)))
+              (real_mul (real_pow p r)
+              (real_pow (real_sub (real_of_num 1) p) k))))) real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) (0 + 2)) [81]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM (SPEC (parse_term "2") REAL_SUMS_REINDEX)]),5,4,3,7,80;
+        ((\k.
+              real_mul (real_of_num k)
+              (real_mul (real_sub (real_of_num k) (real_of_num 1))
+              (real_mul (real_of_num (binom (k + r - 1,k)))
+              (real_mul (real_pow p r)
+              (real_pow (real_sub (real_of_num 1) p) k))))) real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) 2) [82] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV)
+  [ARITH_RULE (parse_term "2 = 0 + 2")]),5,4,3,7,81;
+        (f real_sums
+         real_mul (real_of_num r)
+         (real_mul (real_add (real_of_num r) (real_of_num 1))
+         (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+        ((from) 2) [83]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXPAND_TAC "f"),5,4,3,7,82;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> MATCH_MP_TAC th)),5,4,3,7,13,83;
+      ((f real_sums
+        real_mul (real_of_num r)
+        (real_mul (real_add (real_of_num r) (real_of_num 1))
+        (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+       ((from) 2)
+       ==> (f real_sums
+            real_add
+            (real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+            (real_of_num 0))
+           ((from) 0))
+      ==> (f real_sums
+           real_mul (real_of_num r)
+           (real_mul (real_add (real_of_num r) (real_of_num 1))
+           (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+          ((from) 0) [84]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ADD_RID]),5,4,3,7,12;
+      ((f real_sums
+        real_mul (real_of_num r)
+        (real_mul (real_add (real_of_num r) (real_of_num 1))
+        (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+       ((from) 2)
+       ==> (f real_sums
+            real_add
+            (real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+            (sum (0..1) f))
+           ((from) 0))
+      ==> (f real_sums
+           real_mul (real_of_num r)
+           (real_mul (real_add (real_of_num r) (real_of_num 1))
+           (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+          ((from) 0) [85]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "sum (0..1) f = &0") (fun th -> REWRITE_TAC [th])),5,4,3,7,11,84;
+      ((f real_sums
+        real_mul (real_of_num r)
+        (real_mul (real_add (real_of_num r) (real_of_num 1))
+        (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+       ((from) 2) /\
+       0 < 2
+       ==> (f real_sums
+            real_add
+            (real_mul (real_of_num r)
+            (real_mul (real_add (real_of_num r) (real_of_num 1))
+            (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+            (sum (0..2 - 1) f))
+           ((from) 0))
+      ==> (f real_sums
+           real_mul (real_of_num r)
+           (real_mul (real_add (real_of_num r) (real_of_num 1))
+           (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+          ((from) 0) [86]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [ARITH]),5,4,3,7,85;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "f:num->real";
+     parse_term "&r * (&r + &1) * ((&1 - p) / p) pow 2";
+     parse_term "2";
+     parse_term "0"] REAL_SUMS_OFFSET_REV)),5,4,3,7,86;
+    ((\k.
+    real_mul (real_of_num k)
+    (real_mul (real_sub (real_of_num k) (real_of_num 1))
+    (real_mul (real_of_num (binom (k + r - 1,k)))
+    (real_mul (real_pow p r) (real_pow (real_sub (real_of_num 1) p) k))))) real_sums
+    real_mul (real_of_num r)
+    (real_mul (real_add (real_of_num r) (real_of_num 1))
+    (real_pow (real_div (real_sub (real_of_num 1) p) p) 2)))
+    ((from) 0) [87]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "f = \\k. &k * (&k - &1) * &(binom (k + r - 1,k)) *\n             p pow r * (&1 - p) pow k")),5,4,3,6;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [neg_binomial_pmf]),5,4,3,87;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* Variance of negative binomial: Var(X) = r(1-p)/p^2 *)
 let NEG_BINOMIAL_VARIANCE_SERIES = Miz3_inline.prove

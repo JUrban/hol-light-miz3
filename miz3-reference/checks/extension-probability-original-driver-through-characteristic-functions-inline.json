@@ -1,7 +1,6 @@
 {
   "files": {
-    "Probability/characteristic_functions.ml": "e61f953a6d9b49ed4ac126b3af4ef9fd944c88b92ec773b80f687fd9c38a7be3",
-    "Probability/martingale_convergence.ml": "09caf1785ca36d2bbfd74138d291db1a02d95a3becc75ffa4103f3539cedd2a6"
+    "Probability/characteristic_functions.ml": "e61f953a6d9b49ed4ac126b3af4ef9fd944c88b92ec773b80f687fd9c38a7be3"
   },
   "loads": [
     "Probability/make.ml"
