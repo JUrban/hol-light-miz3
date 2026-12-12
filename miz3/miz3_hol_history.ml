@@ -184,6 +184,7 @@ module Miz3_hol_history = struct
     | _ -> failwith "no earlier rule composition"
 
   let source_input cite entry b expr =
+    let expr = bind_local_quotations b expr in
     try qualify_rhs ~source_opens:b.opens entry.name expr with Env.Error _ as original ->
       match Hashtbl.find_opt Miz3_binding_log.private_inputs entry.id with
       | None -> raise original

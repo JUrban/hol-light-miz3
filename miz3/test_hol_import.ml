@@ -546,6 +546,19 @@ let test_miz3_hol_import () =
     | _ -> failwith "expected a single test initializer" in
   let returns_functions source = inspect_initializer source (fun phrase expression ->
     Hashtbl.mem (Miz3_binding_log.function_results phrase) expression.Parsetree.pexp_loc) in
+  let initializer_dependencies source = inspect_initializer source (fun _ expression ->
+    let captured = ref [] in
+    ignore(Miz3_source_expression.initial_expression_proofs
+      (fun _ _ dependencies rhs -> captured := dependencies :: !captured; rhs) expression);
+    !captured) in
+  (match initializer_dependencies
+     "let test = let witness,other = `0:num`,`1:num` in let fact = prove (`?n. n = 0`, EXISTS_TAC witness THEN REFL_TAC) in fun _ -> fact;;"
+   with
+   | [["witness",Miz3_source_expression.Quotation _]] -> ()
+   | _ -> failwith "missing quoted local witness in an eager proof");
+  if initializer_dependencies
+     "let test = let witness = `0:num` in let witness = unavailable in let fact = prove (`?n. n = 0`, EXISTS_TAC witness THEN REFL_TAC) in fun _ -> fact;;" <> []
+  then failwith "an unsupported local value shadowed a quoted witness";
   if not (returns_functions "let test = FIRST_CONV [REWR_CONV TRUTH];;" &&
           returns_functions "let test = (REWR_CONV TRUTH, REWRITE_RULE []);;") ||
      returns_functions "let test = (REWR_CONV TRUTH, TRUTH);;" ||

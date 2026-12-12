@@ -79,9 +79,22 @@ module Miz3_source_expression = struct
       base.pat self p in
     let iter={base with pat} in iter.pat iter pattern; !names,!local_module
 
+  type local_dependency = Proof of Location.t | Quotation of expression
+
+  let rec record_quotations scope pattern value =
+    match pattern.ppat_desc,value.pexp_desc with
+    | Ppat_var name,_ ->
+        (match call value [] with
+         | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] ->
+             Names.add name.Location.txt (Some(Quotation value)) scope
+         | _ -> scope)
+    | Ppat_tuple patterns,Pexp_tuple values when List.length patterns=List.length values ->
+        List.fold_left2 record_quotations scope patterns values
+    | _ -> scope
+
   (* Walk eager let initializers only. A local name used by a proof must
-     resolve to another observed proof. A plain value, tactic or argument
-     with the same name must never be picked up from the toplevel. *)
+     resolve to another observed proof or a literal HOL quotation. A plain
+     value, tactic or argument must never be picked up from the toplevel. *)
   let local_dependencies scope rhs =
     if Names.is_empty scope then Some [] else
     let used=ref Names.empty and supported=ref true in
@@ -90,7 +103,7 @@ module Miz3_source_expression = struct
       (match e.pexp_desc with
        | Pexp_ident {Location.txt=Longident.Lident n;_} ->
            (match Names.find_opt n scope with
-            | Some(Some loc) -> used:=Names.add n loc !used
+            | Some(Some value) -> used:=Names.add n value !used
             | Some None -> supported:=false
             | None -> ())
        | _ -> ());
@@ -139,10 +152,12 @@ module Miz3_source_expression = struct
                 (match local_dependencies scope rhs with
                  | Some deps ->
                      let loc=proof.pexp_loc in
-                     after:=Names.add n.Location.txt (Some loc) !after;
+                     after:=Names.add n.Location.txt (Some(Proof loc)) !after;
                      {b with pvb_expr=transform (local_name loc) loc deps rhs}
                  | None -> b)
-            | _ -> {b with pvb_expr=walk scope rhs} in
+            | _ ->
+                after:=record_quotations !after b.pvb_pat rhs;
+                {b with pvb_expr=walk scope rhs} in
           let bs=List.map rewrite bindings in
           let body=if !introduced_module then body else walk !after body in
           {e with pexp_desc=Pexp_let(recursion,bs,body)}

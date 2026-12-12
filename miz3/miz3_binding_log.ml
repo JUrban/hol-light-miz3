@@ -380,7 +380,9 @@ module Miz3_binding_log = struct
                           end in
                         ignore(map_locals (fun _ _ loc deps rhs ->
                           let pos=offset loc in
-                          Hashtbl.add earlier pos (List.map (fun (_,l) -> offset l) deps);
+                          Hashtbl.add earlier pos (List.filter_map (function
+                            | _,Miz3_source_expression.Proof loc -> Some(offset loc)
+                            | _,Miz3_source_expression.Quotation _ -> None) deps);
                           if List.mem (file,pos) !local_sites then require pos;
                           rhs))
                     | _ -> ())
