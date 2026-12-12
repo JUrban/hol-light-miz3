@@ -2,7 +2,6 @@ file	selector	typed_symbols	distinct_symbols
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	24204	80
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0	22893	86
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
-Multivariate/paths.ml	@binding:Multivariate/paths.ml:24440:4:COVERING_SPACE_LIFT_HOMOTOPY:0	19535	85
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	16098	78
@@ -19,12 +18,10 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:10288:4:MEASURABLE_ON_S
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	13307	40
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:22827:4:ABSOLUTE_INTEGRATION_BY_PARTS:0	13162	56
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0	12804	67
-Multivariate/paths.ml	@binding:Multivariate/paths.ml:8592:4:LOCALLY_FCCOVERABLE_ALT:0	12613	64
 Logic/given.ml	@binding:Logic/given.ml:158:4:ISARESOLVENT_SYM:0	12501	74
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0	11813	75
 Logic/linear.ml	@binding:Logic/linear.ml:272:4:LINEARIZATION:0	11562	41
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23498:4:ABSOLUTELY_CONTINUOUS_ON_INTERIOR:0	11515	55
-Multivariate/paths.ml	@binding:Multivariate/paths.ml:8145:4:LOCALLY_FCCOVERABLE:0	11320	57
 Library/transc.ml	@binding:Library/transc.ml:4597:4:DEFINT_COMBINE:0	11163	50
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
@@ -37,7 +34,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:11333:4:DOMINAT
 Model/semantics.ml	@binding:Model/semantics.ml:469:4:SEMANTICS_VSUBST:0	10719	62
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20918:4:POLY_EXTEND_EXTEND:0	10654	43
 Logic/skolem.ml	@binding:Logic/skolem.ml:25:4:HOLDS_SKOLEM1:0	10283	69
-Multivariate/paths.ml	@binding:Multivariate/paths.ml:26156:4:PROPER_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP:0	9688	54
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5321:19:__miz3_local_249990:0	9590	57
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20116:4:CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM:0	9496	43
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:25753:4:PICARD_LINDELOF_RIGHT:0	9289	70
@@ -47,11 +43,8 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:13184:4:STONE
 100/transcendence.ml	@binding:100/transcendence.ml:19302:4:symmetric_subring_if_poly_subring_lemma:0	8964	57
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:823:4:EQLOGIC_COMPLETE:0	8738	95
 Library/primitive.ml	@binding:Library/primitive.ml:1321:4:COUNT_ROOTS_MODULO_ODD_GEN:0	8652	54
-Multivariate/paths.ml	@binding:Multivariate/paths.ml:26627:4:UNIVERSAL_COVERING_SPACE:0	8643	52
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13516:4:UFD_EQ_UNIQUE_FACTORIZATION:0	8543	43
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:27868:4:FUBINI_MEASURE:0	8482	51
-Multivariate/paths.ml	@binding:Multivariate/paths.ml:25299:4:COVERING_SPACE_LIFT_GENERAL:0	8428	66
-Multivariate/paths.ml	@binding:Multivariate/paths.ml:21795:4:SIMPLY_CONNECTED_UNION:0	8412	62
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17494:4:MEASURE_BOUNDED_DIFFERENTIABLE_IMAGE:0	8394	67
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17493:4:MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE:0	8389	67
 100/polyhedron.ml	@binding:100/polyhedron.ml:1664:4:EULER_POINCARE_LEMMA:0	8307	71
@@ -5275,6 +5268,7 @@ Logic/prenex.ml	@binding:Logic/prenex.ml:535:4:PRENEX_LEFT_EXISTS_LANGUAGE:0	72	
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:378:4:COMPLEX_VECTOR_MAP:0	72	10
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10861:4:ABSOLUTELY_INTEGRABLE_MAX_1:0	72	12
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10892:4:ABSOLUTELY_INTEGRABLE_MIN_1:0	72	12
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:24440:4:COVERING_SPACE_LIFT_HOMOTOPY:0	72	12
 Permutation/permuted.ml	@binding:Permutation/permuted.ml:50:4:PERMUTED_MAP:0	72	12
 Rqe/asym.ml	@binding:Rqe/asym.ml:538:4:NORMALIZE_PAIR:0	72	5
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:794:4:DISJ_CONJ_lemma1:0	72	4
@@ -8333,6 +8327,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:9351:4:PROPER_IMP_CONTINU
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4026:4:BORSUK_MAPS_HOMOTOPIC_IN_PATH_COMPONENT:0	16	4
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:6071:4:BORSUKIAN_IMP_UNICOHERENT:0	16	5
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:354:4:MSUM_UNIONS_NONZERO:0	16	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:25299:4:COVERING_SPACE_LIFT_GENERAL:0	16	6
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2933:4:PATH_CONNECTED_CONTINUOUS_IMAGE:0	16	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:2049:4:OPEN_IN_SAME_CONIC_HULL:0	16	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1231:4:REAL_SUMMABLE_ZETA_INTEGER:0	16	14
@@ -8545,6 +8540,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:9138:4:COMPACT_IN_PROPER_
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9881:4:HAUSDORFF_SPACE_PROPER_MAP_IMAGE:0	15	3
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4659:4:SIMPLY_CONNECTED_SPHERE_EQ:0	15	5
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13806:4:INTERIOR_SIMPLE_PATH_IMAGE:0	15	3
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:26627:4:UNIVERSAL_COVERING_SPACE:0	15	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:3111:4:PATH_CONNECTED_SCALING:0	15	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:2030:4:CLOSURE_CONIC_HULL:0	15	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7236:4:POLYTOPE_FACET_LOWER_BOUND:0	15	4
@@ -9683,6 +9679,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:11244:4:CONNECTED_EQ_COMPON
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1329:4:SIMPLE_PATH_SUBPATH:0	11	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14240:4:HOMEOMORPHISM_MOVING_POINTS_EXISTS:0	11	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21208:4:CONTRACTIBLE_PUNCTURED_SPHERE_GEN:0	11	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:26156:4:PROPER_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP:0	11	4
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:473:4:PATH_REVERSEPATH:0	11	3
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1517:4:EXTREME_POINT_OF_STILLCONVEX:0	11	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1712:4:EXPOSED_POINT_OF_FURTHEST_POINT:0	11	2
@@ -12903,6 +12900,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:25265:4:COVERING_SPACE_HOMO
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:3235:4:PATH_CONNECTED_SEMIOPEN_SEGMENT:0	5	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:425:4:JOINPATHS:0	5	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:7860:4:SUBMETRIC_EUCLIDEAN_METRIC:0	5	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:8145:4:LOCALLY_FCCOVERABLE:0	5	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9697:4:CONNECTED_CLOSED_POINTIMAGES_IMP_CONTINUOUS_ON:0	5	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1964:4:CLOSED_IN_CONIC_HULL:0	5	4
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:2398:4:CONIC_HULL_INTER:0	5	1
@@ -13873,6 +13871,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:3230:4:PATH_CONNECTED_SEGME
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4519:4:OPEN_SET_COCOUNTABLE_COORDINATES:0	4	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:457:4:PATHFINISH_JOIN:0	4	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:587:4:PATH_IMAGE_JOIN_SUBSET:0	4	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:8592:4:LOCALLY_FCCOVERABLE_ALT:0	4	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9337:4:GDELTA_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED:0	4	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9362:4:GDELTA_CONNECTED_LOCALLY_CONNECTED_IMP_PATH_CONNECTED:0	4	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9673:4:CONTINUOUS_EQ_COMPACT_CONNECTED_PRESERVING:0	4	2
@@ -27291,6 +27290,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:20924:4:CONTRACTIBLE_INJECT
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:212:4:ARC_TRANSLATION_EQ:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2139:4:NOT_ON_PATH_BALL:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2154:4:NOT_ON_PATH_CBALL:0	1	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:21795:4:SIMPLY_CONNECTED_UNION:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:219:4:ARC_LINEAR_IMAGE_EQ:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22072:4:DIMENSION_GE:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22076:4:DIMENSION_LE_IMP_GE:0	1	1

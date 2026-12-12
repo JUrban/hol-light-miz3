@@ -1936,6 +1936,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:18938:4:IMAGE_AFFINIT
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2160:4:open_inters:0	0	58	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4121:4:RING_IDEAL_QUOTIENT:0	0	58	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:24440:4:COVERING_SPACE_LIFT_HOMOTOPY:0	0	58	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18507:5:SIMPLY_CONNECTED_EQ_WINDING_NUMBER_ZERO:0	0	57	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18508:5:SIMPLY_CONNECTED_EQ_PATH_INTEGRAL_ZERO:0	0	57	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18509:5:SIMPLY_CONNECTED_EQ_GLOBAL_PRIMITIVE:0	0	57	
@@ -3068,6 +3069,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4026:4:BORSUK_MAPS_HOMO
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13806:4:INTERIOR_SIMPLE_PATH_IMAGE:0	0	12	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:229:4:SIMPLE_PATH_CONTINUOUS_IMAGE:0	0	12	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:239:4:ARC_CONTINUOUS_IMAGE:0	0	12	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:26627:4:UNIVERSAL_COVERING_SPACE:0	0	12	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12670:4:CLOSURE_PCROSS:0	0	12	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17956:4:HOMEOMORPHIC_HYPERPLANE_STANDARD_HYPERPLANE:0	0	12	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26974:4:CLOSURE_RATIONAL_COORDINATES:0	0	12	
