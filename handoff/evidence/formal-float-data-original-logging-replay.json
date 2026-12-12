@@ -1,0 +1,55 @@
+{
+  "checkpoint": "native-168.zip",
+  "default_archive": "formal-original-computed-examples/archives/float_data.zip",
+  "default_diagnostic": "Failure(\"Error in included file /project/.git/miz3-recovery/nested-aligned-typing-stock/Formal_ineqs/tests/float_data.hl\")",
+  "default_native_error": "Exception: Sys_error \"No such file or directory\".",
+  "driver": "Formal_ineqs/make.ml",
+  "driver_prefix_range": [
+    0,
+    931
+  ],
+  "driver_prefix_sha256": "c6fdbaa988f4e7d93a522a56c1fd0397331a159ee51ef6e42b160f452625fdcf",
+  "native_archive": "formal-original-float-data-with-logging/archives/float_data.zip",
+  "ordinary_shared_parent": true,
+  "original_diagnostic": null,
+  "original_option": {
+    "assignment": "Arith_options.float_log := true;;",
+    "file": "Formal_ineqs/arith_options.hl"
+  },
+  "original_source_sha256": "f01620e1d12e4e2a609c8ae8f0c5ae5d817850de30ef95808defd285a0d771b3",
+  "profile": "source/Formal_ineqs/tests/float_data.hl",
+  "roots": [
+    "Formal_ineqs/tests/float_data.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_returned": true,
+  "theorem_components": [
+    {
+      "member": "sequents/260-348.sequent",
+      "original_call_sha256": "5d394a275ba33353b83624053f902dbffe3552604461e1162c231d07d7921297",
+      "original_range": [
+        260,
+        348
+      ],
+      "theorem_sequent_sha256": "5909f72118259596a136d5618fafdfb857ece5cecfd01bf6a2791ee2e4806e60"
+    },
+    {
+      "member": "sequents/406-435.sequent",
+      "original_call_sha256": "534e171a6c2c96fe04c995b2b0edfeccc6c490115aec7c510f5f672fc66f4ac5",
+      "original_range": [
+        406,
+        435
+      ],
+      "theorem_sequent_sha256": "2415b06d80fcd9a6e54a712d4d3aa38347c1628c13beba45c642a0cc35370460"
+    },
+    {
+      "member": "sequents/490-514.sequent",
+      "original_call_sha256": "24b28599948e4544a0666e5d523ce6c5590dee8389dcb76be70b4ad36d904173",
+      "original_range": [
+        490,
+        514
+      ],
+      "theorem_sequent_sha256": "c2bf8fc073f5ba246e83e8009a0cfec74c221661ae949d23aaf6f1696b35b749"
+    }
+  ]
+}
