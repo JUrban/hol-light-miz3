@@ -56,7 +56,7 @@ Complex/complexnumbers.ml	extension-complex-original-structured-typing-refinemen
 Complex/quelim.ml	extension-complex-conversion-lemma-original-driver-inline	Complex/make.ml	a6404f3445c2c674935e9f7a9b296a01a35d95f4c4bee98ad8539d6851ea0418	completed
 Divstep/divstep.ml	divstep-source-check	Divstep/make.ml	f6b1d31d31bd30f0493698ba109f156adb5d32c1b663d40c996aab4d04309538	completed
 Divstep/divstep_bounds.ml	divstep-source-check	Divstep/make.ml	54aa1f2800809c04bc6877bf570597e8f1ce2a395d5abd6d4b057559ef12b0ae	completed
-Divstep/hull_light.ml	extension-divstep-original-forwarded-lattice-proof-inline	Divstep/make.ml	7c936ecfd07b7f128f0ff3d4d0f07481b00c74743a5dc51ad002d155357f2301	completed
+Divstep/hull_light.ml	extension-divstep-original-proof-origins-inline	Divstep/make.ml	9751db884acee55d2969746b4c18ce2c0a1ed5bd8fca2606627b7c5d670e2674	completed
 Divstep/idivstep.ml	divstep-source-check	Divstep/make.ml	09f9e484404b8a323d3c862ee6cbf76011cefef9cd0dbabf7b56e3a70388fd93	completed
 Divstep/idivstep.ml	public-9676d63e-3-idivstep	Divstep/make.ml	09f9e484404b8a323d3c862ee6cbf76011cefef9cd0dbabf7b56e3a70388fd93	completed
 EC/ccsm2.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	0d652edfbd80c6f14ffeeedb64e23375d6d831e9d87b04f64daf1525b40b688f	file returned before driver completion
@@ -209,8 +209,24 @@ Library/symmetric_group.ml	file-1717f9aa0bcc41115317	Library/symmetric_group.ml	
 Library/transc.ml	extension-transc-inline	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	8b0ecbef4562776e45287ce557d67f8386dfc7a541eb7cb90dcf799d97d8a229	completed
 Library/wo.ml	extension-library-wo-invented-type-renumbering-inline	Library/wo.ml	7e3b8426f2a5028ea080ce029323c4a43032c135d87413c2815c48fa3c6ec118	completed
 Library/words.ml	extension-library-words-original-prerequisites-unknown-provenance-replay-inline	Library/words.ml	ad147ee2e5ad0a28a39ffbd61bd4f2570e2140d7437a74451937de648a3e7fe2	completed
-Logic/fole.ml	extension-Logic-inline	Logic/make.ml	1126acb320f363bd73a13eab94e1dcc64d31ec4fc0d60b814903d2f2e5d66942	completed
-Logic/skolem.ml	extension-Logic-inline	Logic/make.ml	b1e01c90e6858edd940f24e76922314bf5ece2ad27a22a950b03ec318dec16ce	completed
+Logic/birkhoff.ml	extension-attempt-00-inline	Logic/make.ml	39d7524a3c18804e373795a70f6a5a5280ebb53c609d909413740ffcc19b83bd	completed
+Logic/canon.ml	extension-attempt-00-inline	Logic/make.ml	37dca3757ba5382edf2cd7f280c6bbe9c4b11e424176741e5adf4df4e18deaf8	completed
+Logic/fol.ml	extension-attempt-00-inline	Logic/make.ml	6274356f0fbbb435344932365c8e4437c13f4c31a6e347beacd322a197c52759	completed
+Logic/fol_prop.ml	extension-attempt-00-inline	Logic/make.ml	1458ebfba1a2dd70cfb2512d23328daff417ab585ef2a01dcf6d7c71f2283ee3	completed
+Logic/fole.ml	extension-attempt-00-inline	Logic/make.ml	483bac5da58446546d40ac2545bc7f6d2ec6782c7a4fc35bd05e14764532af78	completed
+Logic/given.ml	extension-attempt-00-inline	Logic/make.ml	8c84ff967667961df5f45bd6a41a26b66ca3c79abf8d22cd7a816286cff35089	completed
+Logic/givensem.ml	extension-attempt-00-inline	Logic/make.ml	8193a1afd227ed77a6a7f0ead5000d519308027fff06eb1bd838598328763161	completed
+Logic/herbrand.ml	extension-attempt-00-inline	Logic/make.ml	5ea0d21d44171eb8e38c09d92ec0c226d201e452b848913abc0af30248d6f723	completed
+Logic/linear.ml	extension-attempt-00-inline	Logic/make.ml	b2ca7cc43cbdef451f83f70a470439636106e25b96e6308247e05c0da62921e7	completed
+Logic/lpo.ml	extension-attempt-00-inline	Logic/make.ml	8b5e5820595d5ac1fbd71a37c5f088692ff0438919bbfe3b37ae9e0ea4ef54b5	completed
+Logic/positive.ml	extension-attempt-00-inline	Logic/make.ml	7285c6f3148e014670187254416e3fa31251b1f06f3512b355bebdd57b47dcfc	completed
+Logic/prenex.ml	extension-attempt-00-inline	Logic/make.ml	893272b9d38b1b24bd3c2e7e62cc602a4fc2c65c06adecebc562b3474bf7b358	completed
+Logic/prolog.ml	extension-attempt-00-inline	Logic/make.ml	2889c8c0daf92fb8f98e73dcae6bd1919e64b8e09b53bd84e50a8784868233a0	completed
+Logic/resolution.ml	extension-attempt-00-inline	Logic/make.ml	d1ba0594ba16bc41b1cefb1b6b6b7e389d288a3b2eea1bff393918f1dce1b261	completed
+Logic/skolem.ml	extension-attempt-00-inline	Logic/make.ml	ec58d0d678e7523a80e9a1ef3869b02c783759a6ac01249f714afbc70a2f30fc	completed
+Logic/support.ml	extension-attempt-00-inline	Logic/make.ml	cb91cff172fa9640e2969b04a528085046864e7282615222b22a0b3b00e775c8	completed
+Logic/trs.ml	extension-attempt-00-inline	Logic/make.ml	71004a24998d4c547e05181318c6c383b7053f1ed814fb18989f69818473b93e	completed
+Logic/unif.ml	extension-attempt-00-inline	Logic/make.ml	b9f2e420f83a85b644b56d56bce22d0b98af5ea399f9ee0892bd4fcde15cbc72	completed
 Model/modelset.ml	extension-modelset-exact-original-driver-choice-initializer-inline	Model/modelset.ml	46063c6a58c41d5ee604b34d705837e8366eab978a432cb9c556232b1602093e	completed
 Model/semantics.ml	extension-Model-inline	Model/make.ml	e79d5bdf40c6f22788cd779fb02ebc667dd86d392154917f2cf01595723a3d04	completed
 Multivariate/canal.ml	extension-multivariate-canal-recovered-local-spans-direct-restore-inline	Multivariate/canal.ml	7ae65b570c0cc2e70da5b7c03a5fff794485484dc51d85abe9acb6edd6d9f336	completed

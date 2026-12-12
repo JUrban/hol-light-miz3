@@ -23,243 +23,90 @@ let QFREE = Miz3_inline.prove
    (!p q. qfree (p <-> q) <=> qfree p /\ qfree q) /\
    (!x p. qfree (!! x p) <=> F) /\
    (!x p. qfree (?? x p) <=> F)`,
-  ("@binding:Logic/prenex.ml:15:4:QFREE:0", {miz|(qfree:form->bool) (False:form) = (T:bool) /\
-(qfree:form->bool) (True:form) = (T:bool) /\
-(!(a:num) (l:(term)list).
-     (qfree:form->bool)
-     ((Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-     (T:bool)) /\
-(!(p:form).
-     (qfree:form->bool) ((Not:form->form) (p:form)) =
-     (qfree:form->bool) (p:form)) /\
-(!(p:form) (q:form).
-     (qfree:form->bool) ((p:form) || (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form))) /\
-(!(p:form) (q:form).
-     (qfree:form->bool) ((p:form) && (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form))) /\
-(!(p:form) (q:form).
-     (qfree:form->bool) ((p:form) --> (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form))) /\
-(!(p:form) (q:form).
-     (qfree:form->bool) ((p:form) <-> (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form))) /\
-(!(x:num) (p:form).
-     (qfree:form->bool) ((!! :num->form->form) (x:num) (p:form)) =
-     (F:bool)) /\
-(!(x:num) (p:form).
-     (qfree:form->bool) ((?? :num->form->form) (x:num) (p:form)) =
-     (F:bool)) [1] by REWRITE_TAC
+  ("@binding:Logic/prenex.ml:15:4:QFREE:0", {miz|(qfree False <=> true) /\
+(qfree True <=> true) /\
+(forall a l. qfree (Atom a l) <=> true) /\
+(forall p. qfree (Not p) <=> qfree p) /\
+(forall p q. qfree (p || q) <=> qfree p /\ qfree q) /\
+(forall p q. qfree (p && q) <=> qfree p /\ qfree q) /\
+(forall p q. qfree (p --> q) <=> qfree p /\ qfree q) /\
+(forall p q. qfree (p <-> q) <=> qfree p /\ qfree q) /\
+(forall x p. qfree (!! x p) <=> false) /\
+(forall x p. qfree (?? x p) <=> false) by REWRITE_TAC
   [Not_DEF; True_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; qfree; CONJ_ACI];
 |miz}));;
 
 let QFREE_FORMSUBST = Miz3_inline.prove
  (`!p v. qfree (formsubst v p) <=> qfree p`,
-  ("@binding:Logic/prenex.ml:29:4:QFREE_FORMSUBST:0", {miz|!(p:form) (v:num->term).
-    (qfree:form->bool)
-    ((formsubst:(num->term)->form->form) (v:num->term) (p:form)) =
-    (qfree:form->bool) (p:form) [1]
+  ("@binding:Logic/prenex.ml:29:4:QFREE_FORMSUBST:0", {miz|forall p v. qfree (formsubst v p) <=> qfree p
 proof
-  !(v:num->term) (a0:form) (a1:form).
-      (!(v:num->term).
-           (qfree:form->bool)
-           ((formsubst:(num->term)->form->form) (v:num->term)
-           (a1:form)) =
-           (qfree:form->bool) (a1:form))
-      ==> (!(v:num->term).
-               (qfree:form->bool)
-               ((formsubst:(num->term)->form->form) (v:num->term)
-               (a0:form)) =
-               (qfree:form->bool) (a0:form))
-      ==> ((qfree:form->bool)
-           ((formsubst:(num->term)->form->form) (v:num->term)
-           (a0:form)) /\
-           (qfree:form->bool)
-           ((formsubst:(num->term)->form->form) (v:num->term)
-           (a1:form))) =
-          ((qfree:form->bool) (a0:form) /\
-           (qfree:form->bool) (a1:form)) [2]
+  forall a0 a1.
+      (forall v. qfree (formsubst v a0) <=> qfree a0) /\
+      (forall v. qfree (formsubst v a1) <=> qfree a1)
+      ==> (forall v.
+               qfree (formsubst v a0) /\ qfree (formsubst v a1) <=>
+               qfree a0 /\ qfree a1) [sufficient2]
   proof
-    let v be num->term;
     let a0 a1 be form;
-    assume !(v:num->term).
-               (qfree:form->bool)
-               ((formsubst:(num->term)->form->form) (v:num->term)
-               (a1:form)) =
-               (qfree:form->bool) (a1:form) [3];
-    assume !(v:num->term).
-               (qfree:form->bool)
-               ((formsubst:(num->term)->form->form) (v:num->term)
-               (a0:form)) =
-               (qfree:form->bool) (a0:form) [4];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),4,3;
-  !(a0:form) (a1:form).
-      (!(v:num->term).
-           (qfree:form->bool)
-           ((formsubst:(num->term)->form->form) (v:num->term)
-           (a0:form)) =
-           (qfree:form->bool) (a0:form)) /\
-      (!(v:num->term).
-           (qfree:form->bool)
-           ((formsubst:(num->term)->form->form) (v:num->term)
-           (a1:form)) =
-           (qfree:form->bool) (a1:form))
-      ==> (!(v:num->term).
-               ((qfree:form->bool)
-                ((formsubst:(num->term)->form->form) (v:num->term)
-                (a0:form)) /\
-                (qfree:form->bool)
-                ((formsubst:(num->term)->form->form) (v:num->term)
-                (a1:form))) =
-               ((qfree:form->bool) (a0:form) /\
-                (qfree:form->bool) (a1:form))) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-  (!(v:num->term).
-       (qfree:form->bool)
-       ((formsubst:(num->term)->form->form) (v:num->term) (False:form)) =
-       (qfree:form->bool) (False:form)) /\
-  (!(a0:num) (a1:(term)list) (v:num->term).
-       (qfree:form->bool)
-       ((formsubst:(num->term)->form->form) (v:num->term)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) =
-       (qfree:form->bool)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) /\
-  (!(a0:form) (a1:form).
-       (!(v:num->term).
-            (qfree:form->bool)
-            ((formsubst:(num->term)->form->form) (v:num->term)
-            (a0:form)) =
-            (qfree:form->bool) (a0:form)) /\
-       (!(v:num->term).
-            (qfree:form->bool)
-            ((formsubst:(num->term)->form->form) (v:num->term)
-            (a1:form)) =
-            (qfree:form->bool) (a1:form))
-       ==> (!(v:num->term).
-                (qfree:form->bool)
-                ((formsubst:(num->term)->form->form) (v:num->term)
-                ((a0:form) --> (a1:form))) =
-                (qfree:form->bool) ((a0:form) --> (a1:form)))) /\
-  (!(a0:num) (a1:form).
-       (!(v:num->term).
-            (qfree:form->bool)
-            ((formsubst:(num->term)->form->form) (v:num->term)
-            (a1:form)) =
-            (qfree:form->bool) (a1:form))
-       ==> (!(v:num->term).
-                (qfree:form->bool)
-                ((formsubst:(num->term)->form->form) (v:num->term)
-                ((!! :num->form->form) (a0:num) (a1:form))) =
-                (qfree:form->bool)
-                ((!! :num->form->form) (a0:num) (a1:form)))) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (ASM_REWRITE_TAC [formsubst; qfree; LET_DEF; LET_END_DEF]),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),6;
+    assume (forall v. qfree (formsubst v a0) <=> qfree a0) /\
+    (forall v. qfree (formsubst v a1) <=> qfree a1) [hyp];
+    let v be num->term;
+  qed by ASM_REWRITE_TAC [], hyp;
+  (forall v. qfree (formsubst v False) <=> qfree False) /\
+  (forall a0 a1 v.
+       qfree (formsubst v (Atom a0 a1)) <=> qfree (Atom a0 a1)) /\
+  (forall a0 a1.
+       (forall v. qfree (formsubst v a0) <=> qfree a0) /\
+       (forall v. qfree (formsubst v a1) <=> qfree a1)
+       ==> (forall v.
+                qfree (formsubst v (a0 --> a1)) <=> qfree (a0 --> a1))) /\
+  (forall a0 a1.
+       (forall v. qfree (formsubst v a1) <=> qfree a1)
+       ==> (forall v.
+                qfree (formsubst v (!! a0 a1)) <=> qfree (!! a0 a1))) [sufficient] by ASM_REWRITE_TAC [formsubst; qfree; LET_DEF; LET_END_DEF], sufficient2;
+qed by MATCH_MP_TAC form_INDUCTION, sufficient;
 |miz}));;
 
 let QFREE_BV_EMPTY = Miz3_inline.prove
  (`!p. qfree(p) <=> (BV(p) = EMPTY)`,
-  ("@binding:Logic/prenex.ml:35:4:QFREE_BV_EMPTY:0", {miz|!(p:form).
-    (qfree:form->bool) (p:form) = (BV:form->num->bool) (p:form) = {} [1]
+  ("@binding:Logic/prenex.ml:35:4:QFREE_BV_EMPTY:0", {miz|!p. qfree p = BV p = {} [1]
 proof
-  !(a0:form) (a1:form).
-      (qfree:form->bool) (a1:form) =
-      (BV:form->num->bool) (a1:form) =
-      {}
-      ==> (qfree:form->bool) (a0:form) =
-          (BV:form->num->bool) (a0:form) =
-          {}
-      ==> ((qfree:form->bool) (a0:form) /\
-           (qfree:form->bool) (a1:form)) =
-          (BV:form->num->bool) (a0:form) UNION
-          (BV:form->num->bool) (a1:form) =
-          {} [2]
+  !a0 a1.
+      qfree a1 = BV a1 = {}
+      ==> qfree a0 = BV a0 = {}
+      ==> (qfree a0 /\ qfree a1) = BV a0 UNION BV a1 = {} [2]
   proof
     let a0 a1 be form;
-    assume (qfree:form->bool) (a1:form) =
-           (BV:form->num->bool) (a1:form) =
-           {} [3];
-    assume (qfree:form->bool) (a0:form) =
-           (BV:form->num->bool) (a0:form) =
-           {} [4];
+    assume qfree a1 = BV a1 = {} [3];
+    assume qfree a0 = BV a0 = {} [4];
   qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [EMPTY_UNION]),4,3;
-  !(a0:num) (a1:form).
-      (a0:num) INSERT (BV:form->num->bool) (a1:form) = {}
-      ==> (qfree:form->bool) (a1:form) =
-          (BV:form->num->bool) (a1:form) =
-          {}
-      ==> (F:bool) [5]
+  !a0 a1. a0 INSERT BV a1 = {} ==> qfree a1 = BV a1 = {} ==> F [5]
   proof
     let a0 be num;
     let a1 be form;
-    assume (a0:num) INSERT (BV:form->num->bool) (a1:form) = {} [6];
-    assume (qfree:form->bool) (a1:form) =
-           (BV:form->num->bool) (a1:form) =
-           {} [7];
-    (!(x:num).
-         ~((x:num) = (a0:num) \/
-           (x:num) IN (BV:form->num->bool) (a1:form)))
-    ==> (qfree:form->bool) (a1:form) =
-        (!(x:num). ~((x:num) IN (BV:form->num->bool) (a1:form)))
-    ==> (F:bool) [8]
+    assume a0 INSERT BV a1 = {} [6];
+    assume qfree a1 = BV a1 = {} [7];
+    (!x. ~(x = a0 \/ x IN BV a1)) ==> qfree a1 = (!x. ~(x IN BV a1)) ==> F [8]
     proof
-      assume !(x:num).
-                 ~((x:num) = (a0:num) \/
-                   (x:num) IN (BV:form->num->bool) (a1:form)) [9];
-      assume (qfree:form->bool) (a1:form) =
-             (!(x:num). ~((x:num) IN (BV:form->num->bool) (a1:form))) [10];
+      assume !x. ~(x = a0 \/ x IN BV a1) [9];
+      assume qfree a1 = (!x. ~(x IN BV a1)) [10];
     qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),10,9;
-    (F:bool) [11]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [EXTENSION; IN_INSERT; NOT_IN_EMPTY])),7,6,8;
   qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [EMPTY_UNION]),7,6,11;
-  (!(a0:form) (a1:form).
-       (qfree:form->bool) (a0:form) =
-       (BV:form->num->bool) (a0:form) =
-       {} /\
-       (qfree:form->bool) (a1:form) =
-       (BV:form->num->bool) (a1:form) =
-       {}
-       ==> ((qfree:form->bool) (a0:form) /\
-            (qfree:form->bool) (a1:form)) =
-           (BV:form->num->bool) (a0:form) UNION
-           (BV:form->num->bool) (a1:form) =
-           {}) /\
-  (!(a0:num) (a1:form).
-       (qfree:form->bool) (a1:form) =
-       (BV:form->num->bool) (a1:form) =
-       {}
-       ==> ~((a0:num) INSERT (BV:form->num->bool) (a1:form) = {})) [12]
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [EXTENSION; IN_INSERT; NOT_IN_EMPTY])),7,6,8;
+  (!a0 a1.
+       qfree a0 = BV a0 = {} /\ qfree a1 = BV a1 = {}
+       ==> (qfree a0 /\ qfree a1) = BV a0 UNION BV a1 = {}) /\
+  (!a0 a1. qfree a1 = BV a1 = {} ==> ~(a0 INSERT BV a1 = {})) [11]
     by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,5;
-  (qfree:form->bool) (False:form) =
-  (BV:form->num->bool) (False:form) =
-  {} /\
-  (!(a0:num) (a1:(term)list).
-       (qfree:form->bool)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
-       (BV:form->num->bool)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
-       {}) /\
-  (!(a0:form) (a1:form).
-       (qfree:form->bool) (a0:form) =
-       (BV:form->num->bool) (a0:form) =
-       {} /\
-       (qfree:form->bool) (a1:form) =
-       (BV:form->num->bool) (a1:form) =
-       {}
-       ==> (qfree:form->bool) ((a0:form) --> (a1:form)) =
-           (BV:form->num->bool) ((a0:form) --> (a1:form)) =
-           {}) /\
-  (!(a0:num) (a1:form).
-       (qfree:form->bool) (a1:form) =
-       (BV:form->num->bool) (a1:form) =
-       {}
-       ==> (qfree:form->bool)
-           ((!! :num->form->form) (a0:num) (a1:form)) =
-           (BV:form->num->bool)
-           ((!! :num->form->form) (a0:num) (a1:form)) =
-           {}) [13]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [qfree; BV]),12;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),13;
+  qfree False = BV False = {} /\
+  (!a0 a1. qfree (Atom a0 a1) = BV (Atom a0 a1) = {}) /\
+  (!a0 a1.
+       qfree a0 = BV a0 = {} /\ qfree a1 = BV a1 = {}
+       ==> qfree (a0 --> a1) = BV (a0 --> a1) = {}) /\
+  (!a0 a1.
+       qfree a1 = BV a1 = {} ==> qfree (!! a0 a1) = BV (!! a0 a1) = {}) [12]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [qfree; BV]),11;
+qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),12;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -281,61 +128,19 @@ let prenex_INDUCT_NOT = Miz3_inline.prove
        (!x p. P p ==> P (!! x p)) /\
        (!x p. P p ==> P (Not p))
        ==> !a. prenex a ==> P a`,
-  ("@binding:Logic/prenex.ml:56:4:prenex_INDUCT_NOT:0", {miz|!(P:form->bool).
-    (!(p:form).
-         (qfree:form->bool) (p:form) ==> (P:form->bool) (p:form)) /\
-    (!(x:num) (p:form).
-         (P:form->bool) (p:form)
-         ==> (P:form->bool) ((!! :num->form->form) (x:num) (p:form))) /\
-    (!(x:?190030) (p:form).
-         (P:form->bool) (p:form)
-         ==> (P:form->bool) ((Not:form->form) (p:form)))
-    ==> (!(a:form).
-             (prenex:form->bool) (a:form) ==> (P:form->bool) (a:form)) [1]
+  ("@binding:Logic/prenex.ml:56:4:prenex_INDUCT_NOT:0", {miz|!P. ((forall p. qfree p ==> P p) /\
+(forall x p. P p ==> P (!! x p)) /\
+(forall (x :?190030) p. P p ==> P (Not p))
+==> (forall a. prenex a ==> P a))
 proof
   let P be form->bool;
-  (!(p:form). (qfree:form->bool) (p:form) ==> (P:form->bool) (p:form)) /\
-  (!(x:num) (p:form).
-       (P:form->bool) (p:form)
-       ==> (P:form->bool) ((!! :num->form->form) (x:num) (p:form))) /\
-  (!(x:?190030) (p:form).
-       (P:form->bool) (p:form)
-       ==> (P:form->bool) ((Not:form->form) (p:form)))
-  ==> (!(a:form).
-           (prenex:form->bool) (a:form) ==> (P:form->bool) (a:form)) [2]
-  proof
-    assume (!(p:form).
-                (qfree:form->bool) (p:form) ==> (P:form->bool) (p:form)) /\
-           (!(x:num) (p:form).
-                (P:form->bool) (p:form)
-                ==> (P:form->bool)
-                    ((!! :num->form->form) (x:num) (p:form))) /\
-           (!(x:?190030) (p:form).
-                (P:form->bool) (p:form)
-                ==> (P:form->bool) ((Not:form->form) (p:form))) [3];
-    (!(p:form).
-         (qfree:form->bool) (p:form) ==> (P:form->bool) (p:form)) /\
-    (!(x:num) (p:form).
-         (P:form->bool) (p:form)
-         ==> (P:form->bool) ((!! :num->form->form) (x:num) (p:form))) /\
-    (!(x:num) (p:form).
-         (P:form->bool) (p:form)
-         ==> (P:form->bool)
-             ((Not:form->form)
-             ((!! :num->form->form) (x:num)
-             ((Not:form->form) (p:form))))) [4]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),3;
-    (!(p:form).
-         (qfree:form->bool) (p:form) ==> (P:form->bool) (p:form)) /\
-    (!(x:num) (p:form).
-         (P:form->bool) (p:form)
-         ==> (P:form->bool) ((!! :num->form->form) (x:num) (p:form))) /\
-    (!(x:num) (p:form).
-         (P:form->bool) (p:form)
-         ==> (P:form->bool) ((?? :num->form->form) (x:num) (p:form))) [5]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [Exists_DEF]),3,4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC prenex_INDUCT),3,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
+  assume (forall p. qfree p ==> P p) /\
+  (forall x p. P p ==> P (!! x p)) /\
+  (forall (x :?190030) p. P p ==> P (Not p)) [hyp];
+  (forall p. qfree p ==> P p) /\
+  (forall x p. P p ==> P (!! x p)) /\
+  (forall x p. P p ==> P (?? x p)) [sufficient] by (REWRITE_TAC [Exists_DEF] THEN ASM_MESON_TAC []), hyp;
+qed by MATCH_MP_TAC prenex_INDUCT, sufficient;
 |miz}));;
 
 let PRENEX = Miz3_inline.prove
@@ -350,420 +155,140 @@ let PRENEX = Miz3_inline.prove
    (!p q. prenex (p <-> q) <=> qfree p /\ qfree q) /\
    (!x p. prenex (!! x p) <=> prenex p) /\
    (!x p. prenex (?? x p) <=> prenex p)`,
-  ("@binding:Logic/prenex.ml:64:4:PRENEX:0", {miz|(prenex:form->bool) (False:form) = (T:bool) /\
-(prenex:form->bool) (True:form) = (T:bool) /\
-(!(a:num) (l:(term)list).
-     (prenex:form->bool)
-     ((Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-     (T:bool)) /\
-(!(p:form).
-     (prenex:form->bool) ((Not:form->form) (p:form)) =
-     ((qfree:form->bool) (p:form) \/
-      (?(q:form) (x:num).
-           (Not:form->form) (p:form) =
-           (?? :num->form->form) (x:num) (q:form) /\
-           (prenex:form->bool) (q:form)))) /\
-(!(p:form) (q:form).
-     (prenex:form->bool) ((p:form) || (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form))) /\
-(!(p:form) (q:form).
-     (prenex:form->bool) ((p:form) && (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form))) /\
-(!(p:form) (q:form).
-     (prenex:form->bool) ((p:form) --> (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form) \/
-      (?(r:form) (x:num).
-           (p:form) --> (q:form) =
-           (?? :num->form->form) (x:num) (r:form) /\
-           (prenex:form->bool) (r:form)))) /\
-(!(p:form) (q:form).
-     (prenex:form->bool) ((p:form) <-> (q:form)) =
-     ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form))) /\
-(!(x:num) (p:form).
-     (prenex:form->bool) ((!! :num->form->form) (x:num) (p:form)) =
-     (prenex:form->bool) (p:form)) /\
-(!(x:num) (p:form).
-     (prenex:form->bool) ((?? :num->form->form) (x:num) (p:form)) =
-     (prenex:form->bool) (p:form)) [1]
+  ("@binding:Logic/prenex.ml:64:4:PRENEX:0", {miz|(prenex False <=> true) /\
+(prenex True <=> true) /\
+(forall a l. prenex (Atom a l) <=> true) /\
+(forall p.
+     prenex (Not p) <=>
+     qfree p \/ (exists q x. Not p = ?? x q /\ prenex q)) /\
+(forall p q. prenex (p || q) <=> qfree p /\ qfree q) /\
+(forall p q. prenex (p && q) <=> qfree p /\ qfree q) /\
+(forall p q.
+     prenex (p --> q) <=>
+     qfree p /\ qfree q \/ (exists r x. p --> q = ?? x r /\ prenex r)) /\
+(forall p q. prenex (p <-> q) <=> qfree p /\ qfree q) /\
+(forall x p. prenex (!! x p) <=> prenex p) /\
+(forall x p. prenex (?? x p) <=> prenex p)
 proof
-  (qfree:form->bool) (False:form) \/
-  (?(x:num) (p:form).
-       (False:form) = (!! :num->form->form) (x:num) (p:form) /\
-       (prenex:form->bool) (p:form)) \/
-  (?(x:num) (p:form).
-       (False:form) =
-       (!! :num->form->form) (x:num) ((p:form) --> (False:form)) -->
-       (False:form) /\
-       (prenex:form->bool) (p:form)) [2]
-    by REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
-  ((qfree:form->bool) (False:form) \/
-   (?(x:num) (p:form).
-        (False:form) = (!! :num->form->form) (x:num) (p:form) /\
-        (prenex:form->bool) (p:form)) \/
-   (?(x:num) (p:form).
-        (False:form) = (?? :num->form->form) (x:num) (p:form) /\
-        (prenex:form->bool) (p:form))) =
-  (T:bool) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),2;
-  (prenex:form->bool) (False:form) = (T:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),3;
-  (qfree:form->bool) ((False:form) --> (False:form)) \/
-  (?(x:num) (p:form).
-       (False:form) --> (False:form) =
-       (!! :num->form->form) (x:num) (p:form) /\
-       (prenex:form->bool) (p:form)) \/
-  (?(x:num) (p:form).
-       (False:form) --> (False:form) =
-       (!! :num->form->form) (x:num) ((p:form) --> (False:form)) -->
-       (False:form) /\
-       (prenex:form->bool) (p:form)) [5]
-    from REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
-  ((qfree:form->bool) (True:form) \/
-   (?(x:num) (p:form).
-        (True:form) = (!! :num->form->form) (x:num) (p:form) /\
-        (prenex:form->bool) (p:form)) \/
-   (?(x:num) (p:form).
-        (True:form) = (?? :num->form->form) (x:num) (p:form) /\
-        (prenex:form->bool) (p:form))) =
-  (T:bool) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),5;
-  (prenex:form->bool) (True:form) = (T:bool) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),6;
-  !(a:num) (l:(term)list).
-      (prenex:form->bool)
-      ((Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-      (T:bool) [8]
+  prenex False <=> true [branch]
   proof
+    qfree False \/
+    (exists x p. False = !! x p /\ prenex p) \/
+    (exists x p. False = ?? x p /\ prenex p) <=>
+    true [sufficient] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
+  qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient;
+  prenex True <=> true [branch2]
+  proof
+    qfree True \/
+    (exists x p. True = !! x p /\ prenex p) \/
+    (exists x p. True = ?? x p /\ prenex p) <=>
+    true [sufficient2] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
+  qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient2;
+  now [branch3]
     let a be num;
     let l be (term)list;
-    (qfree:form->bool)
-    ((Atom:num->(term)list->form) (a:num) (l:(term)list)) \/
-    (?(x:num) (p:form).
-       (Atom:num->(term)list->form) (a:num) (l:(term)list) =
-       (!! :num->form->form) (x:num) (p:form) /\
-       (prenex:form->bool) (p:form)) \/
-    (?(x:num) (p:form).
-       (Atom:num->(term)list->form) (a:num) (l:(term)list) =
-       (!! :num->form->form) (x:num) ((p:form) --> (False:form)) -->
-       (False:form) /\
-       (prenex:form->bool) (p:form)) [9]
-      from REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
-    ((qfree:form->bool)
-     ((Atom:num->(term)list->form) (a:num) (l:(term)list)) \/
-     (?(x:num) (p:form).
-          (Atom:num->(term)list->form) (a:num) (l:(term)list) =
-          (!! :num->form->form) (x:num) (p:form) /\
-          (prenex:form->bool) (p:form)) \/
-     (?(x:num) (p:form).
-          (Atom:num->(term)list->form) (a:num) (l:(term)list) =
-          (?? :num->form->form) (x:num) (p:form) /\
-          (prenex:form->bool) (p:form))) =
-    (T:bool) [10]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),9;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),10;
-  !(p:form).
-      (prenex:form->bool) ((Not:form->form) (p:form)) =
-      ((qfree:form->bool) (p:form) \/
-       (?(q:form) (x:num).
-            (Not:form->form) (p:form) =
-            (?? :num->form->form) (x:num) (q:form) /\
-            (prenex:form->bool) (q:form))) [11]
-  proof
+    thus prenex (Atom a l) <=> true
+    proof
+      qfree (Atom a l) \/
+      (exists x p. Atom a l = !! x p /\ prenex p) \/
+      (exists x p. Atom a l = ?? x p /\ prenex p) <=>
+      true [sufficient3] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient3;
+  end;
+  now [branch4]
     let p be form;
-    ((qfree:form->bool) (p:form) \/
-     (?(x:num) (p':form).
-          (p:form) =
-          (!! :num->form->form) (x:num) ((p':form) --> (False:form)) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) \/
-     (?(q:form) (x:num).
-          (p:form) =
-          (!! :num->form->form) (x:num) ((q:form) --> (False:form)) /\
-          (prenex:form->bool) (q:form))) [12] from MESON_TAC [];
-    ((qfree:form->bool) ((p:form) --> (False:form)) \/
-     (?(x:num) (p':form).
-          (p:form) --> (False:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          (p:form) --> (False:form) =
-          (!! :num->form->form) (x:num) ((p':form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) \/
-     (?(q:form) (x:num).
-          (p:form) --> (False:form) =
-          (!! :num->form->form) (x:num) ((q:form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (q:form))) [13]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI]),12;
-    ((qfree:form->bool) ((Not:form->form) (p:form)) \/
-     (?(x:num) (p':form).
-          (Not:form->form) (p:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          (Not:form->form) (p:form) =
-          (?? :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) \/
-     (?(q:form) (x:num).
-          (Not:form->form) (p:form) =
-          (?? :num->form->form) (x:num) (q:form) /\
-          (prenex:form->bool) (q:form))) [14]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),13;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),14;
-  !(p:form) (q:form).
-      (prenex:form->bool) ((p:form) || (q:form)) =
-      ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [15]
-  proof
+    thus prenex (Not p) <=> qfree p \/ (exists q x. Not p = ?? x q /\ prenex q)
+    proof
+      qfree (p --> False) \/
+      (exists x p'. p --> False = !! x p' /\ prenex p') \/
+      (exists x p'. p --> False = !! x (p' --> False) --> False /\ prenex p') <=>
+      qfree p \/
+      (exists q x. p --> False = !! x (q --> False) --> False /\ prenex q) [sufficient5] by (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI] THEN MESON_TAC []);
+      qfree (Not p) \/
+      (exists x p'. Not p = !! x p' /\ prenex p') \/
+      (exists x p'. Not p = ?? x p' /\ prenex p') <=>
+      qfree p \/ (exists q x. Not p = ?? x q /\ prenex q) [sufficient4] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF], sufficient5;
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient4;
+  end;
+  now [branch5]
     let p q be form;
-    ((qfree:form->bool) (((p:form) --> (q:form)) --> (q:form)) \/
-     (?(x:num) (p':form).
-          ((p:form) --> (q:form)) --> (q:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          ((p:form) --> (q:form)) --> (q:form) =
-          (!! :num->form->form) (x:num) ((p':form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [16]
-      from REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
-    ((qfree:form->bool) ((p:form) || (q:form)) \/
-     (?(x:num) (p':form).
-          (p:form) || (q:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          (p:form) || (q:form) =
-          (?? :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [17]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),16;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),17;
-  !(p:form) (q:form).
-      (prenex:form->bool) ((p:form) && (q:form)) =
-      ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [18]
-  proof
+    thus prenex (p || q) <=> qfree p /\ qfree q
+    proof
+      qfree (p || q) \/
+      (exists x p'. p || q = !! x p' /\ prenex p') \/
+      (exists x p'. p || q = ?? x p' /\ prenex p') <=>
+      qfree p /\ qfree q [sufficient6] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient6;
+  end;
+  now [branch6]
     let p q be form;
-    ((qfree:form->bool)
-     (((((p:form) --> (False:form)) --> (q:form) --> (False:form)) -->
-       (q:form) -->
-       (False:form)) -->
-      (False:form)) \/
-     (?(x:num) (p':form).
-          ((((p:form) --> (False:form)) --> (q:form) --> (False:form)) -->
-           (q:form) -->
-           (False:form)) -->
-          (False:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          ((((p:form) --> (False:form)) --> (q:form) --> (False:form)) -->
-           (q:form) -->
-           (False:form)) -->
-          (False:form) =
-          (!! :num->form->form) (x:num) ((p':form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [19]
-      from REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
-    ((qfree:form->bool) ((p:form) && (q:form)) \/
-     (?(x:num) (p':form).
-          (p:form) && (q:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          (p:form) && (q:form) =
-          (?? :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [20]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),19;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),20;
-  !(p:form) (q:form).
-      (prenex:form->bool) ((p:form) --> (q:form)) =
-      ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form) \/
-       (?(r:form) (x:num).
-            (p:form) --> (q:form) =
-            (?? :num->form->form) (x:num) (r:form) /\
-            (prenex:form->bool) (r:form))) [21]
-  proof
+    thus prenex (p && q) <=> qfree p /\ qfree q
+    proof
+      qfree (p && q) \/
+      (exists x p'. p && q = !! x p' /\ prenex p') \/
+      (exists x p'. p && q = ?? x p' /\ prenex p') <=>
+      qfree p /\ qfree q [sufficient7] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient7;
+  end;
+  now [branch7]
     let p q be form;
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form) \/
-     (?(x:num) (p':form).
-          (p:form) =
-          (!! :num->form->form) (x:num) ((p':form) --> (False:form)) /\
-          (q:form) = (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form) \/
-     (?(r:form) (x:num).
-          (p:form) =
-          (!! :num->form->form) (x:num) ((r:form) --> (False:form)) /\
-          (q:form) = (False:form) /\
-          (prenex:form->bool) (r:form))) [22] from MESON_TAC [];
-    ((qfree:form->bool) ((p:form) --> (q:form)) \/
-     (?(x:num) (p':form).
-          (p:form) --> (q:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          (p:form) --> (q:form) =
-          (!! :num->form->form) (x:num) ((p':form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form) \/
-     (?(r:form) (x:num).
-          (p:form) --> (q:form) =
-          (!! :num->form->form) (x:num) ((r:form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (r:form))) [23]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI]),22;
-    ((qfree:form->bool) ((p:form) --> (q:form)) \/
-     (?(x:num) (p':form).
-          (p:form) --> (q:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          (p:form) --> (q:form) =
-          (?? :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form) \/
-     (?(r:form) (x:num).
-          (p:form) --> (q:form) =
-          (?? :num->form->form) (x:num) (r:form) /\
-          (prenex:form->bool) (r:form))) [24]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),23;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),24;
-  !(p:form) (q:form).
-      (prenex:form->bool) ((p:form) <-> (q:form)) =
-      ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [25]
-  proof
+    thus prenex (p --> q) <=>
+    qfree p /\ qfree q \/ (exists r x. p --> q = ?? x r /\ prenex r)
+    proof
+      qfree (p --> q) \/
+      (exists x p'. p --> q = !! x p' /\ prenex p') \/
+      (exists x p'. p --> q = !! x (p' --> False) --> False /\ prenex p') <=>
+      qfree p /\ qfree q \/
+      (exists r x. p --> q = !! x (r --> False) --> False /\ prenex r) [sufficient9] by (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI] THEN MESON_TAC []);
+      qfree (p --> q) \/
+      (exists x p'. p --> q = !! x p' /\ prenex p') \/
+      (exists x p'. p --> q = ?? x p' /\ prenex p') <=>
+      qfree p /\ qfree q \/ (exists r x. p --> q = ?? x r /\ prenex r) [sufficient8] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF], sufficient9;
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient8;
+  end;
+  now [branch8]
     let p q be form;
-    ((qfree:form->bool)
-     ((((((p:form) --> (q:form)) --> (False:form)) -->
-        ((q:form) --> (p:form)) -->
-        (False:form)) -->
-       ((q:form) --> (p:form)) -->
-       (False:form)) -->
-      (False:form)) \/
-     (?(x:num) (p':form).
-          (((((p:form) --> (q:form)) --> (False:form)) -->
-            ((q:form) --> (p:form)) -->
-            (False:form)) -->
-           ((q:form) --> (p:form)) -->
-           (False:form)) -->
-          (False:form) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          (((((p:form) --> (q:form)) --> (False:form)) -->
-            ((q:form) --> (p:form)) -->
-            (False:form)) -->
-           ((q:form) --> (p:form)) -->
-           (False:form)) -->
-          (False:form) =
-          (!! :num->form->form) (x:num) ((p':form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [26]
-      from REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
-    ((qfree:form->bool) ((p:form) <-> (q:form)) \/
-     (?(x:num) (p':form).
-          ((p:form) <-> (q:form)) =
-          (!! :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x:num) (p':form).
-          ((p:form) <-> (q:form)) =
-          (?? :num->form->form) (x:num) (p':form) /\
-          (prenex:form->bool) (p':form))) =
-    ((qfree:form->bool) (p:form) /\ (qfree:form->bool) (q:form)) [27]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),26;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),27;
-  !(x:num) (p:form).
-      (prenex:form->bool) ((!! :num->form->form) (x:num) (p:form)) =
-      (prenex:form->bool) (p:form) [28]
-  proof
+    thus prenex (p <-> q) <=> qfree p /\ qfree q
+    proof
+      qfree (p <-> q) \/
+      (exists x p'. (p <-> q) = !! x p' /\ prenex p') \/
+      (exists x p'. (p <-> q) = ?? x p' /\ prenex p') <=>
+      qfree p /\ qfree q [sufficient10] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; form_DISTINCT; form_INJ; QFREE; CONJ_ACI];
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient10;
+  end;
+  now [branch9]
     let x be num;
     let p be form;
-    (?(x':num) (p':form).
-         (p:form) = (p':form) /\
-         (x:num) = (x':num) /\
-         (prenex:form->bool) (p':form)) =
-    (prenex:form->bool) (p:form) [29] from MESON_TAC [];
-    ((qfree:form->bool) ((!! :num->form->form) (x:num) (p:form)) \/
-     (?(x':num) (p':form).
-          (!! :num->form->form) (x:num) (p:form) =
-          (!! :num->form->form) (x':num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x':num) (p':form).
-          (!! :num->form->form) (x:num) (p:form) =
-          (!! :num->form->form) (x':num) ((p':form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    (prenex:form->bool) (p:form) [30]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI]),29;
-    ((qfree:form->bool) ((!! :num->form->form) (x:num) (p:form)) \/
-     (?(x':num) (p':form).
-          (!! :num->form->form) (x:num) (p:form) =
-          (!! :num->form->form) (x':num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x':num) (p':form).
-          (!! :num->form->form) (x:num) (p:form) =
-          (?? :num->form->form) (x':num) (p':form) /\
-          (prenex:form->bool) (p':form))) =
-    (prenex:form->bool) (p:form) [31]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),30;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),31;
-  !(x:num) (p:form).
-      (prenex:form->bool) ((?? :num->form->form) (x:num) (p:form)) =
-      (prenex:form->bool) (p:form) [32]
-  proof
+    thus prenex (!! x p) <=> prenex p
+    proof
+      qfree (!! x p) \/
+      (exists x' p'. !! x p = !! x' p' /\ prenex p') \/
+      (exists x' p'. !! x p = !! x' (p' --> False) --> False /\ prenex p') <=>
+      prenex p [sufficient12] by (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI] THEN MESON_TAC []);
+      qfree (!! x p) \/
+      (exists x' p'. !! x p = !! x' p' /\ prenex p') \/
+      (exists x' p'. !! x p = ?? x' p' /\ prenex p') <=>
+      prenex p [sufficient11] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF], sufficient12;
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient11;
+  end;
+  now [branch10]
     let x be num;
     let p be form;
-    (?(x':num) (p':form).
-         (p:form) = (p':form) /\
-         (x:num) = (x':num) /\
-         (prenex:form->bool) (p':form)) =
-    (prenex:form->bool) (p:form) [33] from MESON_TAC [];
-    ((qfree:form->bool)
-     ((!! :num->form->form) (x:num) ((p:form) --> (False:form)) -->
-      (False:form)) \/
-     (?(x':num) (p':form).
-          (!! :num->form->form) (x:num) ((p:form) --> (False:form)) -->
-          (False:form) =
-          (!! :num->form->form) (x':num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x':num) (p':form).
-          (!! :num->form->form) (x:num) ((p:form) --> (False:form)) -->
-          (False:form) =
-          (!! :num->form->form) (x':num) ((p':form) --> (False:form)) -->
-          (False:form) /\
-          (prenex:form->bool) (p':form))) =
-    (prenex:form->bool) (p:form) [34]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI]),33;
-    ((qfree:form->bool) ((?? :num->form->form) (x:num) (p:form)) \/
-     (?(x':num) (p':form).
-          (?? :num->form->form) (x:num) (p:form) =
-          (!! :num->form->form) (x':num) (p':form) /\
-          (prenex:form->bool) (p':form)) \/
-     (?(x':num) (p':form).
-          (?? :num->form->form) (x:num) (p:form) =
-          (?? :num->form->form) (x':num) (p':form) /\
-          (prenex:form->bool) (p':form))) =
-    (prenex:form->bool) (p:form) [35]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF]),34;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [prenex_CASES]),35;
-qed
-  by MIZ3_HOL_BRANCHES [] 10 (REPEAT STRIP_TAC),4,7,8,11,15,18,21,25,28,32;
+    thus prenex (?? x p) <=> prenex p
+    proof
+      qfree (!! x (p --> False) --> False) \/
+      (exists x' p'. !! x (p --> False) --> False = !! x' p' /\ prenex p') \/
+      (exists x' p'.
+           !! x (p --> False) --> False = !! x' (p' --> False) --> False /\
+           prenex p') <=>
+      prenex p [sufficient14] by (REWRITE_TAC [form_DISTINCT; form_INJ; QFREE; CONJ_ACI] THEN MESON_TAC []);
+      qfree (?? x p) \/
+      (exists x' p'. ?? x p = !! x' p' /\ prenex p') \/
+      (exists x' p'. ?? x p = ?? x' p' /\ prenex p') <=>
+      prenex p [sufficient13] by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF], sufficient14;
+    qed by GEN_REWRITE_TAC LAND_CONV [prenex_CASES], sufficient13;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3, branch4, branch5, branch6, branch7, branch8, branch9, branch10;
 |miz}));;
 
 let FORMSUBST_STRUCTURE_LEMMA = Miz3_inline.prove
@@ -771,1358 +296,461 @@ let FORMSUBST_STRUCTURE_LEMMA = Miz3_inline.prove
          ((?a l. formsubst i p = Atom a l) <=> (?a l. p = Atom a l)) /\
          ((?q r. formsubst i p = q --> r) <=> (?q r. p = q --> r)) /\
          ((?x q. formsubst i p = !!x q) <=> (?x q. p = !!x q))`,
-  ("@binding:Logic/prenex.ml:81:4:FORMSUBST_STRUCTURE_LEMMA:0", {miz|!(p:form) (i:num->term).
-    ((formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-     (False:form)) =
-    (p:form) =
-    (False:form) /\
-    (?(a:num) (l:(term)list).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-    (?(a:num) (l:(term)list).
-         (p:form) = (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-    (?(q:form) (r:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (q:form) --> (r:form)) =
-    (?(q:form) (r:form). (p:form) = (q:form) --> (r:form)) /\
-    (?(x:num) (q:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (!! :num->form->form) (x:num) (q:form)) =
-    (?(x:num) (q:form).
-         (p:form) = (!! :num->form->form) (x:num) (q:form)) [1]
+  ("@binding:Logic/prenex.ml:81:4:FORMSUBST_STRUCTURE_LEMMA:0", {miz|!p i. ((formsubst i p = False <=> p = False) /\
+((exists a l. formsubst i p = Atom a l) <=> (exists a l. p = Atom a l)) /\
+((exists q r. formsubst i p = q --> r) <=> (exists q r. p = q --> r)) /\
+((exists x q. formsubst i p = !! x q) <=> (exists x q. p = !! x q)))
 proof
-  !(i:num->term) (a0:num) (a1:(term)list).
-      (?(a:num) (l:(term)list).
-           (a0:num) = (a:num) /\
-           (MAP:(term->term)->(term)list->(term)list)
-           ((termsubst:(num->term)->term->term) (i:num->term))
-           (a1:(term)list) =
-           (l:(term)list)) =
-      (?(a:num) (l:(term)list).
-           (a0:num) = (a:num) /\ (a1:(term)list) = (l:(term)list)) [2]
-  proof
+  now [branch]
     let i be num->term;
     let a0 be num;
     let a1 be (term)list;
-  qed by MESON_TAC [];
-  !(i:num->term) (a0:form) (a1:form).
-      (!(i:num->term).
-           ((formsubst:(num->term)->form->form) (i:num->term) (a1:form) =
-            (False:form)) =
-           (a1:form) =
-           (False:form) /\
-           (?(a:num) (l:(term)list).
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-           (?(a:num) (l:(term)list).
-                (a1:form) =
-                (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-           (?(q:form) (r:form).
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (q:form) --> (r:form)) =
-           (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-           (?(x:num) (q:form).
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (!! :num->form->form) (x:num) (q:form)) =
-           (?(x:num) (q:form).
-                (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-      ==> (!(i:num->term).
-               ((formsubst:(num->term)->form->form) (i:num->term)
-                (a0:form) =
-                (False:form)) =
-               (a0:form) =
-               (False:form) /\
-               (?(a:num) (l:(term)list).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a0:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-               (?(a:num) (l:(term)list).
-                    (a0:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-               (?(q:form) (r:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a0:form) =
-                    (q:form) --> (r:form)) =
-               (?(q:form) (r:form). (a0:form) = (q:form) --> (r:form)) /\
-               (?(x:num) (q:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a0:form) =
-                    (!! :num->form->form) (x:num) (q:form)) =
-               (?(x:num) (q:form).
-                    (a0:form) = (!! :num->form->form) (x:num) (q:form)))
-      ==> (?(q:form) (r:form).
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (a0:form) =
-               (q:form) /\
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (a1:form) =
-               (r:form)) =
-          (?(q:form) (r:form).
-               (a0:form) = (q:form) /\ (a1:form) = (r:form)) [3]
-  proof
+    thus (exists a l. a0 = a /\ MAP (termsubst i) a1 = l) <=>
+    (exists a l. a0 = a /\ a1 = l) by MESON_TAC [];
+  end;
+  now [branch2]
     let i be num->term;
     let a0 a1 be form;
-    assume !(i:num->term).
-               ((formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (False:form)) =
-               (a1:form) =
-               (False:form) /\
-               (?(a:num) (l:(term)list).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a1:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-               (?(a:num) (l:(term)list).
-                    (a1:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-               (?(q:form) (r:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a1:form) =
-                    (q:form) --> (r:form)) =
-               (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-               (?(x:num) (q:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a1:form) =
-                    (!! :num->form->form) (x:num) (q:form)) =
-               (?(x:num) (q:form).
-                    (a1:form) = (!! :num->form->form) (x:num) (q:form)) [4];
-    assume !(i:num->term).
-               ((formsubst:(num->term)->form->form) (i:num->term)
-                (a0:form) =
-                (False:form)) =
-               (a0:form) =
-               (False:form) /\
-               (?(a:num) (l:(term)list).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a0:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-               (?(a:num) (l:(term)list).
-                    (a0:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-               (?(q:form) (r:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a0:form) =
-                    (q:form) --> (r:form)) =
-               (?(q:form) (r:form). (a0:form) = (q:form) --> (r:form)) /\
-               (?(x:num) (q:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a0:form) =
-                    (!! :num->form->form) (x:num) (q:form)) =
-               (?(x:num) (q:form).
-                    (a0:form) = (!! :num->form->form) (x:num) (q:form)) [5];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),5,4;
-  !(i:num->term) (a0:num) (a1:form).
-      (!(i:num->term).
-           ((formsubst:(num->term)->form->form) (i:num->term) (a1:form) =
-            (False:form)) =
-           (a1:form) =
-           (False:form) /\
-           (?(a:num) (l:(term)list).
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-           (?(a:num) (l:(term)list).
-                (a1:form) =
-                (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-           (?(q:form) (r:form).
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (q:form) --> (r:form)) =
-           (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-           (?(x:num) (q:form).
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (!! :num->form->form) (x:num) (q:form)) =
-           (?(x:num) (q:form).
-                (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-      ==> (?(x:num) (q:form).
-               (if ?(y:num).
-                       (y:num) IN
-                       (FV:form->num->bool)
-                       ((!! :num->form->form) (a0:num) (a1:form)) /\
-                       (a0:num) IN
-                       (FVT:term->num->bool)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((a0:num),(V:num->term) (a0:num))
-                        (i:num->term)
-                       (y:num))
-                then (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((a0:num),(V:num->term) (a0:num))
-                      (i:num->term))
-                     (a1:form)))
-                else (a0:num)) =
-               (x:num) /\
-               (formsubst:(num->term)->form->form)
-               ((valmod:num#term->(num->term)->num->term)
-                ((a0:num),
-                 (V:num->term)
-                 (if ?(y:num).
-                         (y:num) IN
-                         (FV:form->num->bool)
-                         ((!! :num->form->form) (a0:num) (a1:form)) /\
-                         (a0:num) IN
-                         (FVT:term->num->bool)
-                         ((valmod:num#term->(num->term)->num->term)
-                          ((a0:num),(V:num->term) (a0:num))
-                          (i:num->term)
-                         (y:num))
-                  then (VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool)
-                       ((formsubst:(num->term)->form->form)
-                        ((valmod:num#term->(num->term)->num->term)
-                         ((a0:num),(V:num->term) (a0:num))
-                        (i:num->term))
-                       (a1:form)))
-                  else (a0:num)))
-               (i:num->term))
-               (a1:form) =
-               (q:form)) =
-          (?(x:num) (q:form).
-               (a0:num) = (x:num) /\ (a1:form) = (q:form)) [6]
-  proof
+    assume forall i.
+        (formsubst i a0 = False <=> a0 = False) /\
+        ((exists a l. formsubst i a0 = Atom a l) <=>
+         (exists a l. a0 = Atom a l)) /\
+        ((exists q r. formsubst i a0 = q --> r) <=>
+         (exists q r. a0 = q --> r)) /\
+        ((exists x q. formsubst i a0 = !! x q) <=>
+         (exists x q. a0 = !! x q)) [hyp];
+    assume forall i.
+        (formsubst i a1 = False <=> a1 = False) /\
+        ((exists a l. formsubst i a1 = Atom a l) <=>
+         (exists a l. a1 = Atom a l)) /\
+        ((exists q r. formsubst i a1 = q --> r) <=>
+         (exists q r. a1 = q --> r)) /\
+        ((exists x q. formsubst i a1 = !! x q) <=>
+         (exists x q. a1 = !! x q)) [hyp2];
+    thus (exists q r. formsubst i a0 = q /\ formsubst i a1 = r) <=>
+    (exists q r. a0 = q /\ a1 = r) by MESON_TAC [], hyp, hyp2;
+  end;
+  now [branch3]
     let i be num->term;
     let a0 be num;
     let a1 be form;
-    assume !(i:num->term).
-               ((formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form) =
-                (False:form)) =
-               (a1:form) =
-               (False:form) /\
-               (?(a:num) (l:(term)list).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a1:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-               (?(a:num) (l:(term)list).
-                    (a1:form) =
-                    (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-               (?(q:form) (r:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a1:form) =
-                    (q:form) --> (r:form)) =
-               (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-               (?(x:num) (q:form).
-                    (formsubst:(num->term)->form->form) (i:num->term)
-                    (a1:form) =
-                    (!! :num->form->form) (x:num) (q:form)) =
-               (?(x:num) (q:form).
-                    (a1:form) = (!! :num->form->form) (x:num) (q:form)) [7];
-  qed by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),7;
-  (!(a0:num) (a1:(term)list) (i:num->term).
-       (?(a:num) (l:(term)list).
-            (a0:num) = (a:num) /\
-            (MAP:(term->term)->(term)list->(term)list)
-            ((termsubst:(num->term)->term->term) (i:num->term))
-            (a1:(term)list) =
-            (l:(term)list)) =
-       (?(a:num) (l:(term)list).
-            (a0:num) = (a:num) /\ (a1:(term)list) = (l:(term)list))) /\
-  (!(a0:form) (a1:form).
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a0:form) =
-             (False:form)) =
-            (a0:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a0:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a0:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a0:form) = (!! :num->form->form) (x:num) (q:form))) /\
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a1:form) =
-             (False:form)) =
-            (a1:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-       ==> (!(i:num->term).
-                (?(q:form) (r:form).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a0:form) =
-                     (q:form) /\
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a1:form) =
-                     (r:form)) =
-                (?(q:form) (r:form).
-                     (a0:form) = (q:form) /\ (a1:form) = (r:form)))) /\
-  (!(a0:num) (a1:form).
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a1:form) =
-             (False:form)) =
-            (a1:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-       ==> (!(i:num->term).
-                (?(x:num) (q:form).
-                     (if ?(y:num).
-                             (y:num) IN
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (a0:num) (a1:form)) /\
-                             (a0:num) IN
-                             (FVT:term->num->bool)
-                             ((valmod:num#term->(num->term)->num->term)
-                              ((a0:num),(V:num->term) (a0:num))
-                              (i:num->term)
-                             (y:num))
-                      then (VARIANT:(num->bool)->num)
-                           ((FV:form->num->bool)
-                           ((formsubst:(num->term)->form->form)
-                            ((valmod:num#term->(num->term)->num->term)
-                             ((a0:num),(V:num->term) (a0:num))
-                            (i:num->term))
-                           (a1:form)))
-                      else (a0:num)) =
-                     (x:num) /\
-                     (formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((a0:num),
-                       (V:num->term)
-                       (if ?(y:num).
-                               (y:num) IN
-                               (FV:form->num->bool)
-                               ((!! :num->form->form) (a0:num)
-                               (a1:form)) /\
-                               (a0:num) IN
-                               (FVT:term->num->bool)
-                               ((valmod:num#term->(num->term)->num->term)
-                                ((a0:num),(V:num->term) (a0:num))
-                                (i:num->term)
-                               (y:num))
-                        then (VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                             ((formsubst:(num->term)->form->form)
-                              ((valmod:num#term->(num->term)->num->term)
-                               ((a0:num),(V:num->term) (a0:num))
-                              (i:num->term))
-                             (a1:form)))
-                        else (a0:num)))
-                     (i:num->term))
-                     (a1:form) =
-                     (q:form)) =
-                (?(x:num) (q:form).
-                     (a0:num) = (x:num) /\ (a1:form) = (q:form)))) [8]
-    by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,3,6;
-  (!(a0:num) (a1:(term)list) (i:num->term).
-       ((Atom:num->(term)list->form) (a0:num)
-        ((MAP:(term->term)->(term)list->(term)list)
-         ((termsubst:(num->term)->term->term) (i:num->term))
-        (a1:(term)list)) =
-        (False:form)) =
-       (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-       (False:form) /\
-       (?(a:num) (l:(term)list).
-            (Atom:num->(term)list->form) (a0:num)
-            ((MAP:(term->term)->(term)list->(term)list)
-             ((termsubst:(num->term)->term->term) (i:num->term))
-            (a1:(term)list)) =
-            (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-       (?(a:num) (l:(term)list).
-            (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-            (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-       (?(q:form) (r:form).
-            (Atom:num->(term)list->form) (a0:num)
-            ((MAP:(term->term)->(term)list->(term)list)
-             ((termsubst:(num->term)->term->term) (i:num->term))
-            (a1:(term)list)) =
-            (q:form) --> (r:form)) =
-       (?(q:form) (r:form).
-            (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-            (q:form) --> (r:form)) /\
-       (?(x:num) (q:form).
-            (Atom:num->(term)list->form) (a0:num)
-            ((MAP:(term->term)->(term)list->(term)list)
-             ((termsubst:(num->term)->term->term) (i:num->term))
-            (a1:(term)list)) =
-            (!! :num->form->form) (x:num) (q:form)) =
-       (?(x:num) (q:form).
-            (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-            (!! :num->form->form) (x:num) (q:form))) /\
-  (!(a0:form) (a1:form).
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a0:form) =
-             (False:form)) =
-            (a0:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a0:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a0:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a0:form) = (!! :num->form->form) (x:num) (q:form))) /\
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a1:form) =
-             (False:form)) =
-            (a1:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-       ==> (!(i:num->term).
-                ((formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) -->
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (False:form)) =
-                (a0:form) --> (a1:form) =
-                (False:form) /\
-                (?(a:num) (l:(term)list).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a0:form) -->
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a1:form) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) =
-                (?(a:num) (l:(term)list).
-                     (a0:form) --> (a1:form) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) /\
-                (?(q:form) (r:form).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a0:form) -->
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a1:form) =
-                     (q:form) --> (r:form)) =
-                (?(q:form) (r:form).
-                     (a0:form) --> (a1:form) = (q:form) --> (r:form)) /\
-                (?(x:num) (q:form).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a0:form) -->
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     (a1:form) =
-                     (!! :num->form->form) (x:num) (q:form)) =
-                (?(x:num) (q:form).
-                     (a0:form) --> (a1:form) =
-                     (!! :num->form->form) (x:num) (q:form)))) /\
-  (!(a0:num) (a1:form).
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a1:form) =
-             (False:form)) =
-            (a1:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-       ==> (!(i:num->term).
-                ((!! :num->form->form)
-                 (if ?(y:num).
-                         (y:num) IN
-                         (FV:form->num->bool)
-                         ((!! :num->form->form) (a0:num) (a1:form)) /\
-                         (a0:num) IN
-                         (FVT:term->num->bool)
-                         ((valmod:num#term->(num->term)->num->term)
-                          ((a0:num),(V:num->term) (a0:num))
-                          (i:num->term)
-                         (y:num))
-                  then (VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool)
-                       ((formsubst:(num->term)->form->form)
-                        ((valmod:num#term->(num->term)->num->term)
-                         ((a0:num),(V:num->term) (a0:num))
-                        (i:num->term))
-                       (a1:form)))
-                  else (a0:num))
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((a0:num),
-                    (V:num->term)
-                    (if ?(y:num).
-                            (y:num) IN
-                            (FV:form->num->bool)
-                            ((!! :num->form->form) (a0:num) (a1:form)) /\
-                            (a0:num) IN
-                            (FVT:term->num->bool)
-                            ((valmod:num#term->(num->term)->num->term)
-                             ((a0:num),(V:num->term) (a0:num))
-                             (i:num->term)
-                            (y:num))
-                     then (VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((a0:num),(V:num->term) (a0:num))
-                           (i:num->term))
-                          (a1:form)))
-                     else (a0:num)))
-                  (i:num->term))
-                 (a1:form)) =
-                 (False:form)) =
-                (!! :num->form->form) (a0:num) (a1:form) =
-                (False:form) /\
-                (?(a:num) (l:(term)list).
-                     (!! :num->form->form)
-                     (if ?(y:num).
-                             (y:num) IN
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (a0:num) (a1:form)) /\
-                             (a0:num) IN
-                             (FVT:term->num->bool)
-                             ((valmod:num#term->(num->term)->num->term)
-                              ((a0:num),(V:num->term) (a0:num))
-                              (i:num->term)
-                             (y:num))
-                      then (VARIANT:(num->bool)->num)
-                           ((FV:form->num->bool)
-                           ((formsubst:(num->term)->form->form)
-                            ((valmod:num#term->(num->term)->num->term)
-                             ((a0:num),(V:num->term) (a0:num))
-                            (i:num->term))
-                           (a1:form)))
-                      else (a0:num))
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((a0:num),
-                        (V:num->term)
-                        (if ?(y:num).
-                                (y:num) IN
-                                (FV:form->num->bool)
-                                ((!! :num->form->form) (a0:num)
-                                (a1:form)) /\
-                                (a0:num) IN
-                                (FVT:term->num->bool)
-                                ((valmod:num#term->(num->term)->num->term)
-                                 ((a0:num),(V:num->term) (a0:num))
-                                 (i:num->term)
-                                (y:num))
-                         then (VARIANT:(num->bool)->num)
-                              ((FV:form->num->bool)
-                              ((formsubst:(num->term)->form->form)
-                               ((valmod:num#term->(num->term)->num->term)
-                                ((a0:num),(V:num->term) (a0:num))
-                               (i:num->term))
-                              (a1:form)))
-                         else (a0:num)))
-                      (i:num->term))
-                     (a1:form)) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) =
-                (?(a:num) (l:(term)list).
-                     (!! :num->form->form) (a0:num) (a1:form) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) /\
-                (?(q:form) (r:form).
-                     (!! :num->form->form)
-                     (if ?(y:num).
-                             (y:num) IN
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (a0:num) (a1:form)) /\
-                             (a0:num) IN
-                             (FVT:term->num->bool)
-                             ((valmod:num#term->(num->term)->num->term)
-                              ((a0:num),(V:num->term) (a0:num))
-                              (i:num->term)
-                             (y:num))
-                      then (VARIANT:(num->bool)->num)
-                           ((FV:form->num->bool)
-                           ((formsubst:(num->term)->form->form)
-                            ((valmod:num#term->(num->term)->num->term)
-                             ((a0:num),(V:num->term) (a0:num))
-                            (i:num->term))
-                           (a1:form)))
-                      else (a0:num))
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((a0:num),
-                        (V:num->term)
-                        (if ?(y:num).
-                                (y:num) IN
-                                (FV:form->num->bool)
-                                ((!! :num->form->form) (a0:num)
-                                (a1:form)) /\
-                                (a0:num) IN
-                                (FVT:term->num->bool)
-                                ((valmod:num#term->(num->term)->num->term)
-                                 ((a0:num),(V:num->term) (a0:num))
-                                 (i:num->term)
-                                (y:num))
-                         then (VARIANT:(num->bool)->num)
-                              ((FV:form->num->bool)
-                              ((formsubst:(num->term)->form->form)
-                               ((valmod:num#term->(num->term)->num->term)
-                                ((a0:num),(V:num->term) (a0:num))
-                               (i:num->term))
-                              (a1:form)))
-                         else (a0:num)))
-                      (i:num->term))
-                     (a1:form)) =
-                     (q:form) --> (r:form)) =
-                (?(q:form) (r:form).
-                     (!! :num->form->form) (a0:num) (a1:form) =
-                     (q:form) --> (r:form)) /\
-                (?(x:num) (q:form).
-                     (!! :num->form->form)
-                     (if ?(y:num).
-                             (y:num) IN
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (a0:num) (a1:form)) /\
-                             (a0:num) IN
-                             (FVT:term->num->bool)
-                             ((valmod:num#term->(num->term)->num->term)
-                              ((a0:num),(V:num->term) (a0:num))
-                              (i:num->term)
-                             (y:num))
-                      then (VARIANT:(num->bool)->num)
-                           ((FV:form->num->bool)
-                           ((formsubst:(num->term)->form->form)
-                            ((valmod:num#term->(num->term)->num->term)
-                             ((a0:num),(V:num->term) (a0:num))
-                            (i:num->term))
-                           (a1:form)))
-                      else (a0:num))
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((a0:num),
-                        (V:num->term)
-                        (if ?(y:num).
-                                (y:num) IN
-                                (FV:form->num->bool)
-                                ((!! :num->form->form) (a0:num)
-                                (a1:form)) /\
-                                (a0:num) IN
-                                (FVT:term->num->bool)
-                                ((valmod:num#term->(num->term)->num->term)
-                                 ((a0:num),(V:num->term) (a0:num))
-                                 (i:num->term)
-                                (y:num))
-                         then (VARIANT:(num->bool)->num)
-                              ((FV:form->num->bool)
-                              ((formsubst:(num->term)->form->form)
-                               ((valmod:num#term->(num->term)->num->term)
-                                ((a0:num),(V:num->term) (a0:num))
-                               (i:num->term))
-                              (a1:form)))
-                         else (a0:num)))
-                      (i:num->term))
-                     (a1:form)) =
-                     (!! :num->form->form) (x:num) (q:form)) =
-                (?(x:num) (q:form).
-                     (!! :num->form->form) (a0:num) (a1:form) =
-                     (!! :num->form->form) (x:num) (q:form)))) [9]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [form_DISTINCT; form_INJ]),8;
-  (!(i:num->term).
-       ((formsubst:(num->term)->form->form) (i:num->term) (False:form) =
-        (False:form)) =
-       (False:form) =
-       (False:form) /\
-       (?(a:num) (l:(term)list).
-            (formsubst:(num->term)->form->form) (i:num->term)
-            (False:form) =
-            (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-       (?(a:num) (l:(term)list).
-            (False:form) =
-            (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-       (?(q:form) (r:form).
-            (formsubst:(num->term)->form->form) (i:num->term)
-            (False:form) =
-            (q:form) --> (r:form)) =
-       (?(q:form) (r:form). (False:form) = (q:form) --> (r:form)) /\
-       (?(x:num) (q:form).
-            (formsubst:(num->term)->form->form) (i:num->term)
-            (False:form) =
-            (!! :num->form->form) (x:num) (q:form)) =
-       (?(x:num) (q:form).
-            (False:form) = (!! :num->form->form) (x:num) (q:form))) /\
-  (!(a0:num) (a1:(term)list) (i:num->term).
-       ((formsubst:(num->term)->form->form) (i:num->term)
-        ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
-        (False:form)) =
-       (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-       (False:form) /\
-       (?(a:num) (l:(term)list).
-            (formsubst:(num->term)->form->form) (i:num->term)
-            ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
-            (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-       (?(a:num) (l:(term)list).
-            (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-            (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-       (?(q:form) (r:form).
-            (formsubst:(num->term)->form->form) (i:num->term)
-            ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
-            (q:form) --> (r:form)) =
-       (?(q:form) (r:form).
-            (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-            (q:form) --> (r:form)) /\
-       (?(x:num) (q:form).
-            (formsubst:(num->term)->form->form) (i:num->term)
-            ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
-            (!! :num->form->form) (x:num) (q:form)) =
-       (?(x:num) (q:form).
-            (Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
-            (!! :num->form->form) (x:num) (q:form))) /\
-  (!(a0:form) (a1:form).
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a0:form) =
-             (False:form)) =
-            (a0:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a0:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a0:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a0:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a0:form) = (!! :num->form->form) (x:num) (q:form))) /\
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a1:form) =
-             (False:form)) =
-            (a1:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-       ==> (!(i:num->term).
-                ((formsubst:(num->term)->form->form) (i:num->term)
-                 ((a0:form) --> (a1:form)) =
-                 (False:form)) =
-                (a0:form) --> (a1:form) =
-                (False:form) /\
-                (?(a:num) (l:(term)list).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     ((a0:form) --> (a1:form)) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) =
-                (?(a:num) (l:(term)list).
-                     (a0:form) --> (a1:form) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) /\
-                (?(q:form) (r:form).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     ((a0:form) --> (a1:form)) =
-                     (q:form) --> (r:form)) =
-                (?(q:form) (r:form).
-                     (a0:form) --> (a1:form) = (q:form) --> (r:form)) /\
-                (?(x:num) (q:form).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     ((a0:form) --> (a1:form)) =
-                     (!! :num->form->form) (x:num) (q:form)) =
-                (?(x:num) (q:form).
-                     (a0:form) --> (a1:form) =
-                     (!! :num->form->form) (x:num) (q:form)))) /\
-  (!(a0:num) (a1:form).
-       (!(i:num->term).
-            ((formsubst:(num->term)->form->form) (i:num->term)
-             (a1:form) =
-             (False:form)) =
-            (a1:form) =
-            (False:form) /\
-            (?(a:num) (l:(term)list).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-            (?(a:num) (l:(term)list).
-                 (a1:form) =
-                 (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-            (?(q:form) (r:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (q:form) --> (r:form)) =
-            (?(q:form) (r:form). (a1:form) = (q:form) --> (r:form)) /\
-            (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (a1:form) =
-                 (!! :num->form->form) (x:num) (q:form)) =
-            (?(x:num) (q:form).
-                 (a1:form) = (!! :num->form->form) (x:num) (q:form)))
-       ==> (!(i:num->term).
-                ((formsubst:(num->term)->form->form) (i:num->term)
-                 ((!! :num->form->form) (a0:num) (a1:form)) =
-                 (False:form)) =
-                (!! :num->form->form) (a0:num) (a1:form) =
-                (False:form) /\
-                (?(a:num) (l:(term)list).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     ((!! :num->form->form) (a0:num) (a1:form)) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) =
-                (?(a:num) (l:(term)list).
-                     (!! :num->form->form) (a0:num) (a1:form) =
-                     (Atom:num->(term)list->form) (a:num)
-                     (l:(term)list)) /\
-                (?(q:form) (r:form).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     ((!! :num->form->form) (a0:num) (a1:form)) =
-                     (q:form) --> (r:form)) =
-                (?(q:form) (r:form).
-                     (!! :num->form->form) (a0:num) (a1:form) =
-                     (q:form) --> (r:form)) /\
-                (?(x:num) (q:form).
-                     (formsubst:(num->term)->form->form) (i:num->term)
-                     ((!! :num->form->form) (a0:num) (a1:form)) =
-                     (!! :num->form->form) (x:num) (q:form)) =
-                (?(x:num) (q:form).
-                     (!! :num->form->form) (a0:num) (a1:form) =
-                     (!! :num->form->form) (x:num) (q:form)))) [10]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [formsubst; LET_DEF; LET_END_DEF]),9;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),10;
+    assume forall i.
+        (formsubst i a1 = False <=> a1 = False) /\
+        ((exists a l. formsubst i a1 = Atom a l) <=>
+         (exists a l. a1 = Atom a l)) /\
+        ((exists q r. formsubst i a1 = q --> r) <=>
+         (exists q r. a1 = q --> r)) /\
+        ((exists x q. formsubst i a1 = !! x q) <=>
+         (exists x q. a1 = !! x q)) [hyp3];
+    thus (exists x q.
+         (if exists y.
+                 y IN FV (!! a0 a1) /\ a0 IN FVT (valmod (a0,V a0) i y)
+          then VARIANT (FV (formsubst (valmod (a0,V a0) i) a1))
+          else a0) =
+         x /\
+         formsubst
+         (valmod
+          (a0,
+           V
+           (if exists y.
+                   y IN FV (!! a0 a1) /\ a0 IN FVT (valmod (a0,V a0) i y)
+            then VARIANT (FV (formsubst (valmod (a0,V a0) i) a1))
+            else a0))
+         i)
+         a1 =
+         q) <=>
+    (exists x q. a0 = x /\ a1 = q) by MESON_TAC [], hyp3;
+  end;
+  (forall a0 a1 i.
+       (exists (a :num) l. a0 = (a :num) /\ MAP (termsubst i) a1 = l) <=>
+       (exists (a :num) l. a0 = (a :num) /\ a1 = l)) /\
+  (forall a0 a1.
+       (forall i.
+            (formsubst i a0 = False <=> a0 = False) /\
+            ((exists (a :num) l. formsubst i a0 = Atom (a :num) l) <=>
+             (exists (a :num) l. a0 = Atom (a :num) l)) /\
+            ((exists q r. formsubst i a0 = q --> r) <=>
+             (exists q r. a0 = q --> r)) /\
+            ((exists x q. formsubst i a0 = !! x q) <=>
+             (exists x q. a0 = !! x q))) /\
+       (forall i.
+            (formsubst i a1 = False <=> a1 = False) /\
+            ((exists (a :num) l. formsubst i a1 = Atom (a :num) l) <=>
+             (exists (a :num) l. a1 = Atom (a :num) l)) /\
+            ((exists q r. formsubst i a1 = q --> r) <=>
+             (exists q r. a1 = q --> r)) /\
+            ((exists x q. formsubst i a1 = !! x q) <=>
+             (exists x q. a1 = !! x q)))
+       ==> (forall i.
+                (exists q r. formsubst i a0 = q /\ formsubst i a1 = r) <=>
+                (exists q r. a0 = q /\ a1 = r))) /\
+  (forall a0 a1.
+       (forall i.
+            (formsubst i a1 = False <=> a1 = False) /\
+            ((exists (a :num) l. formsubst i a1 = Atom (a :num) l) <=>
+             (exists (a :num) l. a1 = Atom (a :num) l)) /\
+            ((exists q r. formsubst i a1 = q --> r) <=>
+             (exists q r. a1 = q --> r)) /\
+            ((exists x q. formsubst i a1 = !! x q) <=>
+             (exists x q. a1 = !! x q)))
+       ==> (forall i.
+                (exists x q.
+                     (if exists y.
+                             y IN FV (!! a0 a1) /\
+                             a0 IN FVT (valmod (a0,V a0) i y)
+                      then VARIANT
+                           (FV (formsubst (valmod (a0,V a0) i) a1))
+                      else a0) =
+                     x /\
+                     formsubst
+                     (valmod
+                      (a0,
+                       V
+                       (if exists y.
+                               y IN FV (!! a0 a1) /\
+                               a0 IN FVT (valmod (a0,V a0) i y)
+                        then VARIANT
+                             (FV (formsubst (valmod (a0,V a0) i) a1))
+                        else a0))
+                     i)
+                     a1 =
+                     q) <=>
+                (exists x q. a0 = x /\ a1 = q))) [sufficient3] by REPEAT STRIP_TAC, branch, branch2, branch3;
+  (forall a0 a1 i.
+       (Atom a0 (MAP (termsubst i) a1) = False <=> Atom a0 a1 = False) /\
+       ((exists a l. Atom a0 (MAP (termsubst i) a1) = Atom a l) <=>
+        (exists a l. Atom a0 a1 = Atom a l)) /\
+       ((exists q r. Atom a0 (MAP (termsubst i) a1) = q --> r) <=>
+        (exists q r. Atom a0 a1 = q --> r)) /\
+       ((exists x q. Atom a0 (MAP (termsubst i) a1) = !! x q) <=>
+        (exists x q. Atom a0 a1 = !! x q))) /\
+  (forall a0 a1.
+       (forall i.
+            (formsubst i a0 = False <=> a0 = False) /\
+            ((exists a l. formsubst i a0 = Atom a l) <=>
+             (exists a l. a0 = Atom a l)) /\
+            ((exists q r. formsubst i a0 = q --> r) <=>
+             (exists q r. a0 = q --> r)) /\
+            ((exists x q. formsubst i a0 = !! x q) <=>
+             (exists x q. a0 = !! x q))) /\
+       (forall i.
+            (formsubst i a1 = False <=> a1 = False) /\
+            ((exists a l. formsubst i a1 = Atom a l) <=>
+             (exists a l. a1 = Atom a l)) /\
+            ((exists q r. formsubst i a1 = q --> r) <=>
+             (exists q r. a1 = q --> r)) /\
+            ((exists x q. formsubst i a1 = !! x q) <=>
+             (exists x q. a1 = !! x q)))
+       ==> (forall i.
+                (formsubst i a0 --> formsubst i a1 = False <=>
+                 a0 --> a1 = False) /\
+                ((exists a l.
+                      formsubst i a0 --> formsubst i a1 = Atom a l) <=>
+                 (exists a l. a0 --> a1 = Atom a l)) /\
+                ((exists q r.
+                      formsubst i a0 --> formsubst i a1 = q --> r) <=>
+                 (exists q r. a0 --> a1 = q --> r)) /\
+                ((exists x q. formsubst i a0 --> formsubst i a1 = !! x q) <=>
+                 (exists x q. a0 --> a1 = !! x q)))) /\
+  (forall a0 a1.
+       (forall i.
+            (formsubst i a1 = False <=> a1 = False) /\
+            ((exists a l. formsubst i a1 = Atom a l) <=>
+             (exists a l. a1 = Atom a l)) /\
+            ((exists q r. formsubst i a1 = q --> r) <=>
+             (exists q r. a1 = q --> r)) /\
+            ((exists x q. formsubst i a1 = !! x q) <=>
+             (exists x q. a1 = !! x q)))
+       ==> (forall i.
+                (!!
+                 (if exists y.
+                         y IN FV (!! a0 a1) /\
+                         a0 IN FVT (valmod (a0,V a0) i y)
+                  then VARIANT (FV (formsubst (valmod (a0,V a0) i) a1))
+                  else a0)
+                 (formsubst
+                  (valmod
+                   (a0,
+                    V
+                    (if exists y.
+                            y IN FV (!! a0 a1) /\
+                            a0 IN FVT (valmod (a0,V a0) i y)
+                     then VARIANT
+                          (FV (formsubst (valmod (a0,V a0) i) a1))
+                     else a0))
+                  i)
+                 a1) =
+                 False <=>
+                 !! a0 a1 = False) /\
+                ((exists a l.
+                      !!
+                      (if exists y.
+                              y IN FV (!! a0 a1) /\
+                              a0 IN FVT (valmod (a0,V a0) i y)
+                       then VARIANT
+                            (FV (formsubst (valmod (a0,V a0) i) a1))
+                       else a0)
+                      (formsubst
+                       (valmod
+                        (a0,
+                         V
+                         (if exists y.
+                                 y IN FV (!! a0 a1) /\
+                                 a0 IN FVT (valmod (a0,V a0) i y)
+                          then VARIANT
+                               (FV (formsubst (valmod (a0,V a0) i) a1))
+                          else a0))
+                       i)
+                      a1) =
+                      Atom a l) <=>
+                 (exists a l. !! a0 a1 = Atom a l)) /\
+                ((exists q r.
+                      !!
+                      (if exists y.
+                              y IN FV (!! a0 a1) /\
+                              a0 IN FVT (valmod (a0,V a0) i y)
+                       then VARIANT
+                            (FV (formsubst (valmod (a0,V a0) i) a1))
+                       else a0)
+                      (formsubst
+                       (valmod
+                        (a0,
+                         V
+                         (if exists y.
+                                 y IN FV (!! a0 a1) /\
+                                 a0 IN FVT (valmod (a0,V a0) i y)
+                          then VARIANT
+                               (FV (formsubst (valmod (a0,V a0) i) a1))
+                          else a0))
+                       i)
+                      a1) =
+                      q --> r) <=>
+                 (exists q r. !! a0 a1 = q --> r)) /\
+                ((exists x q.
+                      !!
+                      (if exists y.
+                              y IN FV (!! a0 a1) /\
+                              a0 IN FVT (valmod (a0,V a0) i y)
+                       then VARIANT
+                            (FV (formsubst (valmod (a0,V a0) i) a1))
+                       else a0)
+                      (formsubst
+                       (valmod
+                        (a0,
+                         V
+                         (if exists y.
+                                 y IN FV (!! a0 a1) /\
+                                 a0 IN FVT (valmod (a0,V a0) i y)
+                          then VARIANT
+                               (FV (formsubst (valmod (a0,V a0) i) a1))
+                          else a0))
+                       i)
+                      a1) =
+                      !! x q) <=>
+                 (exists x q. !! a0 a1 = !! x q)))) [sufficient2] by REWRITE_TAC [form_DISTINCT; form_INJ], sufficient3;
+  (forall i.
+       (formsubst i False = False <=> False = False) /\
+       ((exists a l. formsubst i False = Atom a l) <=>
+        (exists a l. False = Atom a l)) /\
+       ((exists q r. formsubst i False = q --> r) <=>
+        (exists q r. False = q --> r)) /\
+       ((exists x q. formsubst i False = !! x q) <=>
+        (exists x q. False = !! x q))) /\
+  (forall a0 a1 i.
+       (formsubst i (Atom a0 a1) = False <=> Atom a0 a1 = False) /\
+       ((exists a l. formsubst i (Atom a0 a1) = Atom a l) <=>
+        (exists a l. Atom a0 a1 = Atom a l)) /\
+       ((exists q r. formsubst i (Atom a0 a1) = q --> r) <=>
+        (exists q r. Atom a0 a1 = q --> r)) /\
+       ((exists x q. formsubst i (Atom a0 a1) = !! x q) <=>
+        (exists x q. Atom a0 a1 = !! x q))) /\
+  (forall a0 a1.
+       (forall i.
+            (formsubst i a0 = False <=> a0 = False) /\
+            ((exists a l. formsubst i a0 = Atom a l) <=>
+             (exists a l. a0 = Atom a l)) /\
+            ((exists q r. formsubst i a0 = q --> r) <=>
+             (exists q r. a0 = q --> r)) /\
+            ((exists x q. formsubst i a0 = !! x q) <=>
+             (exists x q. a0 = !! x q))) /\
+       (forall i.
+            (formsubst i a1 = False <=> a1 = False) /\
+            ((exists a l. formsubst i a1 = Atom a l) <=>
+             (exists a l. a1 = Atom a l)) /\
+            ((exists q r. formsubst i a1 = q --> r) <=>
+             (exists q r. a1 = q --> r)) /\
+            ((exists x q. formsubst i a1 = !! x q) <=>
+             (exists x q. a1 = !! x q)))
+       ==> (forall i.
+                (formsubst i (a0 --> a1) = False <=> a0 --> a1 = False) /\
+                ((exists a l. formsubst i (a0 --> a1) = Atom a l) <=>
+                 (exists a l. a0 --> a1 = Atom a l)) /\
+                ((exists q r. formsubst i (a0 --> a1) = q --> r) <=>
+                 (exists q r. a0 --> a1 = q --> r)) /\
+                ((exists x q. formsubst i (a0 --> a1) = !! x q) <=>
+                 (exists x q. a0 --> a1 = !! x q)))) /\
+  (forall a0 a1.
+       (forall i.
+            (formsubst i a1 = False <=> a1 = False) /\
+            ((exists a l. formsubst i a1 = Atom a l) <=>
+             (exists a l. a1 = Atom a l)) /\
+            ((exists q r. formsubst i a1 = q --> r) <=>
+             (exists q r. a1 = q --> r)) /\
+            ((exists x q. formsubst i a1 = !! x q) <=>
+             (exists x q. a1 = !! x q)))
+       ==> (forall i.
+                (formsubst i (!! a0 a1) = False <=> !! a0 a1 = False) /\
+                ((exists a l. formsubst i (!! a0 a1) = Atom a l) <=>
+                 (exists a l. !! a0 a1 = Atom a l)) /\
+                ((exists q r. formsubst i (!! a0 a1) = q --> r) <=>
+                 (exists q r. !! a0 a1 = q --> r)) /\
+                ((exists x q. formsubst i (!! a0 a1) = !! x q) <=>
+                 (exists x q. !! a0 a1 = !! x q)))) [sufficient] by REWRITE_TAC [formsubst; LET_DEF; LET_END_DEF], sufficient2;
+qed by MATCH_MP_TAC form_INDUCTION, sufficient;
 |miz}));;
 
 let FORMSUBST_STRUCTURE_NOT = Miz3_inline.prove
  (`!p i. (?q. formsubst i p = Not q) <=> (?q. p = Not q)`,
-  ("@binding:Logic/prenex.ml:91:4:FORMSUBST_STRUCTURE_NOT:0", {miz|!(p:form) (i:num->term).
-    (?(q:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (Not:form->form) (q:form)) =
-    (?(q:form). (p:form) = (Not:form->form) (q:form)) [1]
+  ("@binding:Logic/prenex.ml:91:4:FORMSUBST_STRUCTURE_NOT:0", {miz|forall p i. (exists q. formsubst i p = Not q) <=> (exists q. p = Not q)
 proof
-  !(i:num->term) (p:form).
-      (?(q:form).
-           (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-           (q:form) --> (False:form)) =
-      (?(q:form). (p:form) = (q:form) --> (False:form)) [2]
+  forall p i.
+      (exists q. formsubst i p = q --> False) <=>
+      (exists q. p = q --> False) [sufficient]
   proof
-    let i be num->term;
     let p be form;
-    !(q:form).
-        (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-        (q:form) --> (False:form)
-        ==> (?(q:form). (p:form) = (q:form) --> (False:form)) [3]
+    let i be num->term;
+    (exists q. formsubst i p = q --> False) ==> (exists q. p = q --> False) [forward]
     proof
-      let q be form;
-      assume (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-             (q:form) --> (False:form) [4];
-      !(q':form) (r:form).
-          (formsubst:(num->term)->form->form) (i:num->term)
-          ((q':form) --> (r:form)) =
-          (q:form) --> (False:form)
-          ==> (?(q:form).
-                   (q':form) --> (r:form) = (q:form) --> (False:form)) [5]
-      proof
+      assume exists q. formsubst i p = q --> False [given];
+      consider q such that formsubst i p = q --> False [given_fact] by MESON_TAC, given;
+      now [sufficient7]
         let q' r be form;
-        assume (formsubst:(num->term)->form->form) (i:num->term)
-               ((q':form) --> (r:form)) =
-               (q:form) --> (False:form) [6];
-        (formsubst:(num->term)->form->form) (i:num->term) (q':form) =
-        (q:form) /\
-        (r:form) = (False:form)
-        ==> (?(q:form).
-                 (q':form) = (q:form) /\ (r:form) = (False:form)) [7]
-          from MESON_TAC [];
-        (formsubst:(num->term)->form->form) (i:num->term)
-        ((q':form) --> (r:form)) =
-        (q:form) --> (False:form)
-        ==> (?(q:form).
-                 (q':form) --> (r:form) = (q:form) --> (False:form)) [8]
-          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [formsubst; FORMSUBST_STRUCTURE_LEMMA; form_INJ]),7;
-      qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),6,8;
-      (?(q:form) (r:form). (p:form) = (q:form) --> (r:form))
-      ==> (?(q:form). (p:form) = (q:form) --> (False:form)) [9]
-        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (REPEAT_TCL CHOOSE_THEN SUBST_ALL_TAC)),4,5;
-      ((formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-       (q:form) --> (False:form)
-       ==> (?(q:form) (r:form). (p:form) = (q:form) --> (r:form)))
-      ==> (?(q:form). (p:form) = (q:form) --> (False:form)) [10]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,9;
-      (!(q:form) (r:form).
-           (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-           (q:form) --> (r:form)
-           ==> (?(q:form) (r:form). (p:form) = (q:form) --> (r:form)))
-      ==> (?(q:form). (p:form) = (q:form) --> (False:form)) [11]
-        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "q:form"; parse_term "False"]))),4,10;
-      ((?(q:form) (r:form).
-            (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-            (q:form) --> (r:form))
-       ==> (?(q:form) (r:form). (p:form) = (q:form) --> (r:form)))
-      ==> (?(q:form). (p:form) = (q:form) --> (False:form)) [12]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),4,11;
-      (?(q:form) (r:form).
-           (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-           (q:form) --> (r:form)) =
-      (?(q:form) (r:form). (p:form) = (q:form) --> (r:form))
-      ==> (?(q:form). (p:form) = (q:form) --> (False:form)) [13]
-        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) ((o) MP_TAC fst) EQ_IMP_RULE)),4,12;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (el 2 (CONJUNCTS (SPEC_ALL FORMSUBST_STRUCTURE_LEMMA)))),4,13;
-    (?(q:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (q:form) --> (False:form))
-    ==> (?(q:form). (p:form) = (q:form) --> (False:form)) [14]
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "q:form"))),3;
-    !(q:form).
-        (p:form) = (q:form) --> (False:form)
-        ==> (?(q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (p:form) =
-                 (q:form) --> (False:form)) [15]
+        assume formsubst i (q' --> r) = q --> False [hyp];
+        thus exists q. q' --> r = q --> False
+        proof
+          formsubst i (q' --> r) = q --> False
+          ==> (exists q. q' --> r = q --> False) [sufficient8] by (REWRITE_TAC [formsubst; FORMSUBST_STRUCTURE_LEMMA; form_INJ] THEN MESON_TAC []);
+        qed by MATCH_MP_TAC, sufficient8, hyp;
+      end;
+      (exists q r. p = q --> r) ==> (exists q. p = q --> False) [sufficient6] by DISCH_THEN (REPEAT_TCL CHOOSE_THEN SUBST_ALL_TAC), given_fact, sufficient7;
+      (formsubst i p = q --> False ==> (exists q r. p = q --> r))
+      ==> (exists q. p = q --> False) [sufficient5] by ASM_REWRITE_TAC [], given_fact, sufficient6;
+      (forall q r. formsubst i p = q --> r ==> (exists q r. p = q --> r))
+      ==> (exists q. p = q --> False) [sufficient4] by DISCH_THEN ((o) MP_TAC (SPECL [`q:form`; `False`])), given_fact, sufficient5;
+      ((exists q r. formsubst i p = q --> r) ==> (exists q r. p = q --> r))
+      ==> (exists q. p = q --> False) [sufficient3] by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient4;
+      ((exists q r. formsubst i p = q --> r) <=> (exists q r. p = q --> r))
+      ==> (exists q. p = q --> False) [sufficient2] by DISCH_THEN ((o) ((o) MP_TAC fst) EQ_IMP_RULE), given_fact, sufficient3;
+    qed by MP_TAC (el 2 (CONJUNCTS (SPEC_ALL FORMSUBST_STRUCTURE_LEMMA))), given_fact, sufficient2;
+    (exists q. p = q --> False) ==> (exists q. formsubst i p = q --> False) [backward]
     proof
-      let q be form;
-      assume (p:form) = (q:form) --> (False:form) [16];
-      ?(q':form).
-          (formsubst:(num->term)->form->form) (i:num->term) (q:form) -->
-          (False:form) =
-          (q':form) --> (False:form) [17]
-        by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),16;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [formsubst]),16,17;
-    (?(q:form). (p:form) = (q:form) --> (False:form))
-    ==> (?(q:form).
-             (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-             (q:form) --> (False:form)) [18]
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "q:form"))),15;
-  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),14,18;
-  !(p:form) (i:num->term).
-      (?(q:form).
-           (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-           (q:form) --> (False:form)) =
-      (?(q:form). (p:form) = (q:form) --> (False:form)) [19]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Not_DEF; FORMSUBST_STRUCTURE_LEMMA]),19;
+      assume exists q. p = q --> False [given2];
+      consider q such that p = q --> False [given_fact2] by MESON_TAC, given2;
+    qed by (ASM_REWRITE_TAC [formsubst] THEN MESON_TAC []), given_fact2;
+  qed by EQ_TAC, forward, backward;
+qed by REWRITE_TAC [Not_DEF; FORMSUBST_STRUCTURE_LEMMA], sufficient;
 |miz}));;
 
 let FORMSUBST_STRUCTURE_EXISTS = Miz3_inline.prove
  (`!p i. (?x q. formsubst i p = ??x q) <=> (?x q. p = ??x q)`,
-  ("@binding:Logic/prenex.ml:106:4:FORMSUBST_STRUCTURE_EXISTS:0", {miz|!(p:form) (i:num->term).
-    (?(x:num) (q:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (?? :num->form->form) (x:num) (q:form)) =
-    (?(x:num) (q:form).
-         (p:form) = (?? :num->form->form) (x:num) (q:form)) [1]
+  ("@binding:Logic/prenex.ml:106:4:FORMSUBST_STRUCTURE_EXISTS:0", {miz|!p i. (?x q. formsubst i p = ?? x q) = (?x q. p = ?? x q) [1]
 proof
-  !(i:num->term) (p:form).
-      (?(x:num) (q:form).
-           (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-           (?? :num->form->form) (x:num) (q:form)) =
-      (?(x:num) (q:form).
-           (p:form) = (?? :num->form->form) (x:num) (q:form)) [2]
+  !i p. (?x q. formsubst i p = ?? x q) = (?x q. p = ?? x q) [2]
   proof
     let i be num->term;
     let p be form;
-    !(x:num) (q:form).
-        (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-        (Not:form->form)
-        ((!! :num->form->form) (x:num) ((Not:form->form) (q:form)))
-        ==> (?(x:num) (q:form).
-                 (p:form) =
-                 (Not:form->form)
-                 ((!! :num->form->form) (x:num)
-                 ((Not:form->form) (q:form)))) [3]
+    !x q. formsubst i p = Not (!! x (Not q)) ==> (?x q. p = Not (!! x (Not q))) [3]
     proof
       let x be num;
       let q be form;
-      assume (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-             (Not:form->form)
-             ((!! :num->form->form) (x:num)
-             ((Not:form->form) (q:form))) [4];
-      !(r:form).
-          (formsubst:(num->term)->form->form) (i:num->term)
-          ((Not:form->form) (r:form)) =
-          (Not:form->form)
-          ((!! :num->form->form) (x:num) ((Not:form->form) (q:form)))
-          ==> (?(x:num) (q:form).
-                   (Not:form->form) (r:form) =
-                   (Not:form->form)
-                   ((!! :num->form->form) (x:num)
-                   ((Not:form->form) (q:form)))) [5]
+      assume formsubst i p = Not (!! x (Not q)) [4];
+      !r.
+          formsubst i (Not r) = Not (!! x (Not q))
+          ==> (?x q. Not r = Not (!! x (Not q))) [5]
       proof
         let r be form;
-        assume (formsubst:(num->term)->form->form) (i:num->term)
-               ((Not:form->form) (r:form)) =
-               (Not:form->form)
-               ((!! :num->form->form) (x:num)
-               ((Not:form->form) (q:form))) [6];
-        (formsubst:(num->term)->form->form) (i:num->term) (r:form) =
-        (!! :num->form->form) (x:num) ((Not:form->form) (q:form))
-        ==> (?(x:num) (q:form).
-                 (r:form) =
-                 (!! :num->form->form) (x:num)
-                 ((Not:form->form) (q:form))) [7]
+        assume formsubst i (Not r) = Not (!! x (Not q)) [6];
+        formsubst i r = !! x (Not q) ==> (?x q. r = !! x (Not q)) [7]
         proof
-          assume (formsubst:(num->term)->form->form) (i:num->term)
-                 (r:form) =
-                 (!! :num->form->form) (x:num)
-                 ((Not:form->form) (q:form)) [8];
-          !(y:num) (s:form).
-              (formsubst:(num->term)->form->form) (i:num->term)
-              ((!! :num->form->form) (y:num) (s:form)) =
-              (!! :num->form->form) (x:num) ((Not:form->form) (q:form))
-              ==> (?(x:num) (q:form).
-                       (!! :num->form->form) (y:num) (s:form) =
-                       (!! :num->form->form) (x:num)
-                       ((Not:form->form) (q:form))) [9]
+          assume formsubst i r = !! x (Not q) [8];
+          !y s.
+              formsubst i (!! y s) = !! x (Not q)
+              ==> (?x q. !! y s = !! x (Not q)) [9]
           proof
             let y be num;
             let s be form;
-            assume (formsubst:(num->term)->form->form) (i:num->term)
-                   ((!! :num->form->form) (y:num) (s:form)) =
-                   (!! :num->form->form) (x:num)
-                   ((Not:form->form) (q:form)) [10];
-            (?(y':num).
-                 (y':num) IN
-                 (FV:form->num->bool)
-                 ((!! :num->form->form) (y:num) (s:form)) /\
-                 (y:num) IN
-                 (FVT:term->num->bool)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((y:num),(V:num->term) (y:num))
-                  (i:num->term)
-                 (y':num)))
-            ==> (VARIANT:(num->bool)->num)
-                ((FV:form->num->bool)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((y:num),(V:num->term) (y:num))
-                 (i:num->term))
-                (s:form))) =
-                (x:num) /\
-                (formsubst:(num->term)->form->form)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((y:num),
-                  (V:num->term)
-                  ((VARIANT:(num->bool)->num)
-                  ((FV:form->num->bool)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((y:num),(V:num->term) (y:num))
-                   (i:num->term))
-                  (s:form)))))
-                (i:num->term))
-                (s:form) =
-                (q:form) --> (False:form)
-            ==> (?(x:num) (q:form).
-                     (y:num) = (x:num) /\
-                     (s:form) = (q:form) --> (False:form)) [11]
+            assume formsubst i (!! y s) = !! x (Not q) [10];
+            (?y'. y' IN FV (!! y s) /\ y IN FVT (valmod (y,V y) i y'))
+            ==> VARIANT (FV (formsubst (valmod (y,V y) i) s)) = x /\
+                formsubst
+                (valmod
+                 (y,V (VARIANT (FV (formsubst (valmod (y,V y) i) s))))
+                i)
+                s =
+                q --> False
+            ==> (?x q. y = x /\ s = q --> False) [11]
             proof
-              assume ?(y':num).
-                       (y':num) IN
-                       (FV:form->num->bool)
-                       ((!! :num->form->form) (y:num) (s:form)) /\
-                       (y:num) IN
-                       (FVT:term->num->bool)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((y:num),(V:num->term) (y:num))
-                        (i:num->term)
-                       (y':num)) [12];
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool)
-              ((formsubst:(num->term)->form->form)
-               ((valmod:num#term->(num->term)->num->term)
-                ((y:num),(V:num->term) (y:num))
-               (i:num->term))
-              (s:form))) =
-              (x:num) /\
-              (formsubst:(num->term)->form->form)
-              ((valmod:num#term->(num->term)->num->term)
-               ((y:num),
-                (V:num->term)
-                ((VARIANT:(num->bool)->num)
-                ((FV:form->num->bool)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((y:num),(V:num->term) (y:num))
-                 (i:num->term))
-                (s:form)))))
-              (i:num->term))
-              (s:form) =
-              (Not:form->form) (q:form)
-              ==> (?(x:num) (q:form).
-                       (y:num) = (x:num) /\
-                       (s:form) = (Not:form->form) (q:form)) [13]
+              assume ?y'.
+                         y' IN FV (!! y s) /\
+                         y IN FVT (valmod (y,V y) i y') [12];
+              VARIANT (FV (formsubst (valmod (y,V y) i) s)) = x /\
+              formsubst
+              (valmod
+               (y,V (VARIANT (FV (formsubst (valmod (y,V y) i) s))))
+              i)
+              s =
+              Not q
+              ==> (?x q. y = x /\ s = Not q) [13]
                 by MIZ3_HOL_CONTEXT [""] (MESON_TAC [FORMSUBST_STRUCTURE_NOT]),12;
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool)
-              ((formsubst:(num->term)->form->form)
-               ((valmod:num#term->(num->term)->num->term)
-                ((y:num),(V:num->term) (y:num))
-               (i:num->term))
-              (s:form))) =
-              (x:num) /\
-              (formsubst:(num->term)->form->form)
-              ((valmod:num#term->(num->term)->num->term)
-               ((y:num),
-                (V:num->term)
-                ((VARIANT:(num->bool)->num)
-                ((FV:form->num->bool)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((y:num),(V:num->term) (y:num))
-                 (i:num->term))
-                (s:form)))))
-              (i:num->term))
-              (s:form) =
-              (q:form) --> (False:form)
-              ==> (?(x:num) (q:form).
-                       (y:num) = (x:num) /\
-                       (s:form) = (q:form) --> (False:form)) [14]
-                by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM Not_DEF]),12,13;
-            qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),12,14;
-            ~(?(y':num).
-                  (y':num) IN
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (y:num) (s:form)) /\
-                  (y:num) IN
-                  (FVT:term->num->bool)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((y:num),(V:num->term) (y:num))
-                   (i:num->term)
-                  (y':num)))
-            ==> (y:num) = (x:num) /\
-                (formsubst:(num->term)->form->form)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((y:num),(V:num->term) (y:num))
-                (i:num->term))
-                (s:form) =
-                (q:form) --> (False:form)
-            ==> (?(x:num) (q:form).
-                     (y:num) = (x:num) /\
-                     (s:form) = (q:form) --> (False:form)) [15]
+            qed
+              by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM Not_DEF]),12,13;
+            ~(?y'. y' IN FV (!! y s) /\ y IN FVT (valmod (y,V y) i y'))
+            ==> y = x /\ formsubst (valmod (y,V y) i) s = q --> False
+            ==> (?x q. y = x /\ s = q --> False) [14]
             proof
-              assume ~(?(y':num).
-                     (y':num) IN
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (y:num) (s:form)) /\
-                     (y:num) IN
-                     (FVT:term->num->bool)
-                     ((valmod:num#term->(num->term)->num->term)
-                     ((y:num),(V:num->term) (y:num))
-                     (i:num->term)
-                     (y':num))) [16];
-              (y:num) = (x:num) /\
-              (formsubst:(num->term)->form->form)
-              ((valmod:num#term->(num->term)->num->term)
-               ((y:num),(V:num->term) (y:num))
-              (i:num->term))
-              (s:form) =
-              (Not:form->form) (q:form)
-              ==> (?(x:num) (q:form).
-                       (y:num) = (x:num) /\
-                       (s:form) = (Not:form->form) (q:form)) [17]
-                by MIZ3_HOL_CONTEXT [""] (MESON_TAC [FORMSUBST_STRUCTURE_NOT]),16;
-              (y:num) = (x:num) /\
-              (formsubst:(num->term)->form->form)
-              ((valmod:num#term->(num->term)->num->term)
-               ((y:num),(V:num->term) (y:num))
-              (i:num->term))
-              (s:form) =
-              (q:form) --> (False:form)
-              ==> (?(x:num) (q:form).
-                       (y:num) = (x:num) /\
-                       (s:form) = (q:form) --> (False:form)) [18]
-                by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM Not_DEF]),16,17;
-            qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),16,18;
-            (if ?(y':num).
-                    (y':num) IN
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (y:num) (s:form)) /\
-                    (y:num) IN
-                    (FVT:term->num->bool)
-                    ((valmod:num#term->(num->term)->num->term)
-                     ((y:num),(V:num->term) (y:num))
-                     (i:num->term)
-                    (y':num))
-             then (VARIANT:(num->bool)->num)
-                  ((FV:form->num->bool)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((y:num),(V:num->term) (y:num))
-                   (i:num->term))
-                  (s:form)))
-             else (y:num)) =
-            (x:num) /\
-            (formsubst:(num->term)->form->form)
-            ((valmod:num#term->(num->term)->num->term)
-             ((y:num),
-              (V:num->term)
-              (if ?(y':num).
-                      (y':num) IN
-                      (FV:form->num->bool)
-                      ((!! :num->form->form) (y:num) (s:form)) /\
-                      (y:num) IN
-                      (FVT:term->num->bool)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((y:num),(V:num->term) (y:num))
-                       (i:num->term)
-                      (y':num))
-               then (VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((y:num),(V:num->term) (y:num))
-                     (i:num->term))
-                    (s:form)))
-               else (y:num)))
-            (i:num->term))
-            (s:form) =
-            (q:form) --> (False:form)
-            ==> (?(x:num) (q:form).
-                     (y:num) = (x:num) /\
-                     (s:form) = (q:form) --> (False:form)) [19]
-              by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),11,15;
-            (formsubst:(num->term)->form->form) (i:num->term)
-            ((!! :num->form->form) (y:num) (s:form)) =
-            (!! :num->form->form) (x:num) ((Not:form->form) (q:form))
-            ==> (?(x:num) (q:form).
-                     (!! :num->form->form) (y:num) (s:form) =
-                     (!! :num->form->form) (x:num)
-                     ((Not:form->form) (q:form))) [20]
-              by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [formsubst; Not_DEF; form_INJ; LET_DEF; LET_END_DEF]),19;
-          qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),10,20;
-          (?(x:num) (q:form).
-               (r:form) = (!! :num->form->form) (x:num) (q:form))
-          ==> (?(x:num) (q:form).
-                   (r:form) =
-                   (!! :num->form->form) (x:num)
-                   ((Not:form->form) (q:form))) [21] by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+              assume ~(?y'.
+                           y' IN FV (!! y s) /\
+                           y IN FVT (valmod (y,V y) i y')) [15];
+              y = x /\ formsubst (valmod (y,V y) i) s = Not q
+              ==> (?x q. y = x /\ s = Not q) [16]
+                by MIZ3_HOL_CONTEXT [""] (MESON_TAC [FORMSUBST_STRUCTURE_NOT]),15;
+            qed
+              by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM Not_DEF]),15,16;
+            (if ?y'.
+                    y' IN FV (!! y s) /\ y IN FVT (valmod (y,V y) i y')
+             then VARIANT (FV (formsubst (valmod (y,V y) i) s))
+             else y) =
+            x /\
+            formsubst
+            (valmod
+             (y,
+              V
+              (if ?y'.
+                      y' IN FV (!! y s) /\
+                      y IN FVT (valmod (y,V y) i y')
+               then VARIANT (FV (formsubst (valmod (y,V y) i) s))
+               else y))
+            i)
+            s =
+            q --> False
+            ==> (?x q. y = x /\ s = q --> False) [17]
+              by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),11,14;
+            formsubst i (!! y s) = !! x (Not q)
+            ==> (?x q. !! y s = !! x (Not q)) [18]
+              by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [formsubst; Not_DEF; form_INJ; LET_DEF; LET_END_DEF]),17;
+          qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),10,18;
+          (?x q. r = !! x q) ==> (?x q. r = !! x (Not q)) [19] by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
   (X_CHOOSE_THEN (parse_term "y:num")
      (X_CHOOSE_THEN (parse_term "s:form") SUBST_ALL_TAC))),8,9;
-          ((formsubst:(num->term)->form->form) (i:num->term) (r:form) =
-           (!! :num->form->form) (x:num) ((Not:form->form) (q:form))
-           ==> (?(x:num) (q:form).
-                    (r:form) = (!! :num->form->form) (x:num) (q:form)))
-          ==> (?(x:num) (q:form).
-                   (r:form) =
-                   (!! :num->form->form) (x:num)
-                   ((Not:form->form) (q:form))) [22]
-            by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),8,21;
-          (!(x:num) (q:form).
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (r:form) =
-               (!! :num->form->form) (x:num) (q:form)
-               ==> (?(x:num) (q:form).
-                        (r:form) =
-                        (!! :num->form->form) (x:num) (q:form)))
-          ==> (?(x:num) (q:form).
-                   (r:form) =
-                   (!! :num->form->form) (x:num)
-                   ((Not:form->form) (q:form))) [23]
-            by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x:num"; parse_term "Not q"]))),8,22;
-          ((?(x:num) (q:form).
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (r:form) =
-                (!! :num->form->form) (x:num) (q:form))
-           ==> (?(x:num) (q:form).
-                    (r:form) = (!! :num->form->form) (x:num) (q:form)))
-          ==> (?(x:num) (q:form).
-                   (r:form) =
-                   (!! :num->form->form) (x:num)
-                   ((Not:form->form) (q:form))) [24]
-            by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),8,23;
+          (formsubst i r = !! x (Not q) ==> (?x q. r = !! x q))
+          ==> (?x q. r = !! x (Not q)) [20]
+            by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),8,19;
+          (!x q. formsubst i r = !! x q ==> (?x q. r = !! x q))
+          ==> (?x q. r = !! x (Not q)) [21]
+            by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x:num"; parse_term "Not q"]))),8,20;
+          ((?x q. formsubst i r = !! x q) ==> (?x q. r = !! x q))
+          ==> (?x q. r = !! x (Not q)) [22]
+            by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),8,21;
         qed
           by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
   (fst
@@ -2130,771 +758,260 @@ proof
         (last
            (CONJUNCTS
               (SPEC_ALL
-                 (SPEC (parse_term "r:form") FORMSUBST_STRUCTURE_LEMMA))))))),8,24;
-        (formsubst:(num->term)->form->form) (i:num->term) (r:form) =
-        (!! :num->form->form) (x:num) ((q:form) --> (False:form))
-        ==> (?(x:num) (q:form).
-                 (r:form) =
-                 (!! :num->form->form) (x:num)
-                 ((q:form) --> (False:form))) [25]
+                 (SPEC (parse_term "r:form") FORMSUBST_STRUCTURE_LEMMA))))))),8,22;
+        formsubst i r = !! x (q --> False)
+        ==> (?x q. r = !! x (q --> False)) [23]
           by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM Not_DEF]),7;
-        (formsubst:(num->term)->form->form) (i:num->term)
-        ((Not:form->form) (r:form)) =
-        (Not:form->form)
-        ((!! :num->form->form) (x:num) ((Not:form->form) (q:form)))
-        ==> (?(x:num) (q:form).
-                 (Not:form->form) (r:form) =
-                 (Not:form->form)
-                 ((!! :num->form->form) (x:num)
-                 ((Not:form->form) (q:form)))) [26]
-          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [formsubst; Not_DEF; form_INJ; LET_DEF; LET_END_DEF]),25;
-      qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),6,26;
-      (?(q:form). (p:form) = (Not:form->form) (q:form))
-      ==> (?(x:num) (q:form).
-               (p:form) =
-               (Not:form->form)
-               ((!! :num->form->form) (x:num)
-               ((Not:form->form) (q:form)))) [27]
+        formsubst i (Not r) = Not (!! x (Not q))
+        ==> (?x q. Not r = Not (!! x (Not q))) [24]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [formsubst; Not_DEF; form_INJ; LET_DEF; LET_END_DEF]),23;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),6,24;
+      (?q. p = Not q) ==> (?x q. p = Not (!! x (Not q))) [25]
         by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "r:form") SUBST_ALL_TAC)),4,5;
-      ((formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-       (Not:form->form)
-       ((!! :num->form->form) (x:num) ((Not:form->form) (q:form)))
-       ==> (?(q:form). (p:form) = (Not:form->form) (q:form)))
-      ==> (?(x:num) (q:form).
-               (p:form) =
-               (Not:form->form)
-               ((!! :num->form->form) (x:num)
-               ((Not:form->form) (q:form)))) [28]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,27;
-      (!(q:form).
-           (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-           (Not:form->form) (q:form)
-           ==> (?(q:form). (p:form) = (Not:form->form) (q:form)))
-      ==> (?(x:num) (q:form).
-               (p:form) =
-               (Not:form->form)
-               ((!! :num->form->form) (x:num)
-               ((Not:form->form) (q:form)))) [29]
-        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "!! x (Not q)")))),4,28;
-      ((?(q:form).
-            (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-            (Not:form->form) (q:form))
-       ==> (?(q:form). (p:form) = (Not:form->form) (q:form)))
-      ==> (?(x:num) (q:form).
-               (p:form) =
-               (Not:form->form)
-               ((!! :num->form->form) (x:num)
-               ((Not:form->form) (q:form)))) [30]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),4,29;
-      ?(x:num) (q:form).
-          (p:form) =
-          (Not:form->form)
-          ((!! :num->form->form) (x:num) ((Not:form->form) (q:form))) [31]
-        by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (fst (EQ_IMP_RULE (SPEC_ALL FORMSUBST_STRUCTURE_NOT)))),4,30;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),4,31;
-    (?(x:num) (q:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (Not:form->form)
-         ((!! :num->form->form) (x:num) ((Not:form->form) (q:form))))
-    ==> (?(x:num) (q:form).
-             (p:form) =
-             (Not:form->form)
-             ((!! :num->form->form) (x:num)
-             ((Not:form->form) (q:form)))) [32]
+      (formsubst i p = Not (!! x (Not q)) ==> (?q. p = Not q))
+      ==> (?x q. p = Not (!! x (Not q))) [26]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,25;
+      (!q. formsubst i p = Not q ==> (?q. p = Not q))
+      ==> (?x q. p = Not (!! x (Not q))) [27]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "!! x (Not q)")))),4,26;
+      ((?q. formsubst i p = Not q) ==> (?q. p = Not q))
+      ==> (?x q. p = Not (!! x (Not q))) [28]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),4,27;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (fst (EQ_IMP_RULE (SPEC_ALL FORMSUBST_STRUCTURE_NOT)))),4,28;
+    (?x q. formsubst i p = Not (!! x (Not q))) ==> (?x q. p = Not (!! x (Not q))) [29]
       by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
-    !(x:num) (q:form).
-        (p:form) =
-        (Not:form->form)
-        ((!! :num->form->form) (x:num) ((Not:form->form) (q:form)))
-        ==> (?(x:num) (q:form).
-                 (formsubst:(num->term)->form->form) (i:num->term)
-                 (p:form) =
-                 (Not:form->form)
-                 ((!! :num->form->form) (x:num)
-                 ((Not:form->form) (q:form)))) [33]
+    !x q. p = Not (!! x (Not q)) ==> (?x q. formsubst i p = Not (!! x (Not q))) [30]
     proof
       let x be num;
       let q be form;
-      assume (p:form) =
-             (Not:form->form)
-             ((!! :num->form->form) (x:num)
-             ((Not:form->form) (q:form))) [34];
-      ?(x':num) (q':form).
-          (!! :num->form->form)
-          (if ?(y:num).
-                  (y:num) IN
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num)
-                  ((q:form) --> (False:form))) /\
-                  (x:num) IN
-                  (FVT:term->num->bool)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (x:num))
-                   (i:num->term)
-                  (y:num))
-           then (VARIANT:(num->bool)->num)
-                ((FV:form->num->bool)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (x:num))
-                 (i:num->term))
-                 (q:form) -->
-                 (False:form)))
-           else (x:num))
-          ((formsubst:(num->term)->form->form)
-           ((valmod:num#term->(num->term)->num->term)
-            ((x:num),
-             (V:num->term)
-             (if ?(y:num).
-                     (y:num) IN
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (x:num)
-                     ((q:form) --> (False:form))) /\
-                     (x:num) IN
-                     (FVT:term->num->bool)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),(V:num->term) (x:num))
-                      (i:num->term)
-                     (y:num))
-              then (VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool)
-                   ((formsubst:(num->term)->form->form)
-                    ((valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (x:num))
-                    (i:num->term))
-                    (q:form) -->
-                    (False:form)))
-              else (x:num)))
-           (i:num->term))
-           (q:form) -->
-           (False:form)) -->
-          (False:form) =
-          (!! :num->form->form) (x':num) ((q':form) --> (False:form)) -->
-          (False:form) [35] by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),34;
+      assume p = Not (!! x (Not q)) [31];
+      ?x' q'.
+          !!
+          (if ?y.
+                  y IN FV (!! x (q --> False)) /\
+                  x IN FVT (valmod (x,V x) i y)
+           then VARIANT (FV (formsubst (valmod (x,V x) i) q --> False))
+           else x)
+          (formsubst
+           (valmod
+            (x,
+             V
+             (if ?y.
+                     y IN FV (!! x (q --> False)) /\
+                     x IN FVT (valmod (x,V x) i y)
+              then VARIANT
+                   (FV (formsubst (valmod (x,V x) i) q --> False))
+              else x))
+           i)
+           q -->
+           False) -->
+          False =
+          !! x' (q' --> False) --> False [32]
+        by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),31;
     qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [Not_DEF; formsubst; LET_DEF; LET_END_DEF]),34,35;
-    (?(x:num) (q:form).
-         (p:form) =
-         (Not:form->form)
-         ((!! :num->form->form) (x:num) ((Not:form->form) (q:form))))
-    ==> (?(x:num) (q:form).
-             (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-             (Not:form->form)
-             ((!! :num->form->form) (x:num)
-             ((Not:form->form) (q:form)))) [36]
-      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),33;
-    (?(x:num) (q:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
-         (Not:form->form)
-         ((!! :num->form->form) (x:num) ((Not:form->form) (q:form)))) =
-    (?(x:num) (q:form).
-         (p:form) =
-         (Not:form->form)
-         ((!! :num->form->form) (x:num) ((Not:form->form) (q:form)))) [37]
-      by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),32,36;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Exists_DEF]),37;
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [Not_DEF; formsubst; LET_DEF; LET_END_DEF]),31,32;
+    (?x q. p = Not (!! x (Not q))) ==> (?x q. formsubst i p = Not (!! x (Not q))) [33]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),30;
+    (?x q. formsubst i p = Not (!! x (Not q))) = (?x q. p = Not (!! x (Not q))) [34]
+      by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),29,33;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Exists_DEF]),34;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 let PRENEX_FORMSUBST_LEMMA = Miz3_inline.prove
  (`!p. prenex p ==> !i q. (p = formsubst i q) ==> prenex q`,
-  ("@binding:Logic/prenex.ml:130:4:PRENEX_FORMSUBST_LEMMA:0", {miz|!(p:form).
-    (prenex:form->bool) (p:form)
-    ==> (!(i:num->term) (q:form).
-             (p:form) =
-             (formsubst:(num->term)->form->form) (i:num->term) (q:form)
-             ==> (prenex:form->bool) (q:form)) [1]
+  ("@binding:Logic/prenex.ml:130:4:PRENEX_FORMSUBST_LEMMA:0", {miz|!p. prenex p ==> (!i q. p = formsubst i q ==> prenex q) [1]
 proof
-  !(p:form).
-      (qfree:form->bool) (p:form)
-      ==> (!(i:num->term) (q:form).
-               (p:form) =
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (q:form)
-               ==> (prenex:form->bool) (q:form)) [2]
+  !p. qfree p ==> (!i q. p = formsubst i q ==> prenex q) [2]
     by MESON_TAC [QFREE_FORMSUBST; prenex_RULES];
-  !(x:num) (i:num->term) (p:form) (q:form).
-      (!! :num->form->form) (x:num) (p:form) =
-      (formsubst:(num->term)->form->form) (i:num->term) (q:form)
-      ==> (!(i:num->term) (q:form).
-               (p:form) =
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (q:form)
-               ==> (prenex:form->bool) (q:form))
-      ==> (prenex:form->bool) (q:form) [3]
+  !x i p q.
+      !! x p = formsubst i q
+      ==> (!i q. p = formsubst i q ==> prenex q)
+      ==> prenex q [3]
   proof
     let x be num;
     let i be num->term;
     let p q be form;
-    assume (!! :num->form->form) (x:num) (p:form) =
-           (formsubst:(num->term)->form->form) (i:num->term) (q:form) [4];
-    assume !(i:num->term) (q:form).
-               (p:form) =
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (q:form)
-               ==> (prenex:form->bool) (q:form) [5];
-    !(y:num) (r:form).
-        (!! :num->form->form) (x:num) (p:form) =
-        (formsubst:(num->term)->form->form) (i:num->term)
-        ((!! :num->form->form) (y:num) (r:form))
-        ==> (prenex:form->bool)
-            ((!! :num->form->form) (y:num) (r:form)) [6]
+    assume !! x p = formsubst i q [4];
+    assume !i q. p = formsubst i q ==> prenex q [5];
+    !y r. !! x p = formsubst i (!! y r) ==> prenex (!! y r) [6]
     proof
       let y be num;
       let r be form;
-      assume (!! :num->form->form) (x:num) (p:form) =
-             (formsubst:(num->term)->form->form) (i:num->term)
-             ((!! :num->form->form) (y:num) (r:form)) [7];
-      (x:num) =
-      (if ?(y':num).
-              (y':num) IN
-              (FV:form->num->bool)
-              ((!! :num->form->form) (y:num) (r:form)) /\
-              (y:num) IN
-              (FVT:term->num->bool)
-              ((valmod:num#term->(num->term)->num->term)
-               ((y:num),(V:num->term) (y:num))
-               (i:num->term)
-              (y':num))
-       then (VARIANT:(num->bool)->num)
-            ((FV:form->num->bool)
-            ((formsubst:(num->term)->form->form)
-             ((valmod:num#term->(num->term)->num->term)
-              ((y:num),(V:num->term) (y:num))
-             (i:num->term))
-            (r:form)))
-       else (y:num)) /\
-      (p:form) =
-      (formsubst:(num->term)->form->form)
-      ((valmod:num#term->(num->term)->num->term)
-       ((y:num),
-        (V:num->term)
-        (if ?(y':num).
-                (y':num) IN
-                (FV:form->num->bool)
-                ((!! :num->form->form) (y:num) (r:form)) /\
-                (y:num) IN
-                (FVT:term->num->bool)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((y:num),(V:num->term) (y:num))
-                 (i:num->term)
-                (y':num))
-         then (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool)
-              ((formsubst:(num->term)->form->form)
-               ((valmod:num#term->(num->term)->num->term)
-                ((y:num),(V:num->term) (y:num))
-               (i:num->term))
-              (r:form)))
-         else (y:num)))
-      (i:num->term))
-      (r:form)
-      ==> (prenex:form->bool) (r:form) [8]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),5;
-      (!! :num->form->form) (x:num) (p:form) =
-      (formsubst:(num->term)->form->form) (i:num->term)
-      ((!! :num->form->form) (y:num) (r:form))
-      ==> (prenex:form->bool) ((!! :num->form->form) (y:num) (r:form)) [9]
+      assume !! x p = formsubst i (!! y r) [7];
+      x =
+      (if ?y'. y' IN FV (!! y r) /\ y IN FVT (valmod (y,V y) i y')
+       then VARIANT (FV (formsubst (valmod (y,V y) i) r))
+       else y) /\
+      p =
+      formsubst
+      (valmod
+       (y,
+        V
+        (if ?y'. y' IN FV (!! y r) /\ y IN FVT (valmod (y,V y) i y')
+         then VARIANT (FV (formsubst (valmod (y,V y) i) r))
+         else y))
+      i)
+      r
+      ==> prenex r [8] by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),5;
+      !! x p = formsubst i (!! y r) ==> prenex (!! y r) [9]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [formsubst; form_INJ; PRENEX; LET_DEF; LET_END_DEF]),5,8;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (UNDISCH_TAC (parse_term "!! x p = formsubst i (!! y r)")),5,7,9;
-    (?(x:num) (q':form).
-         (q:form) = (!! :num->form->form) (x:num) (q':form))
-    ==> (prenex:form->bool) (q:form) [10] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+    (?x q'. q = !! x q') ==> prenex q [10] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
   (X_CHOOSE_THEN (parse_term "y:num")
      (X_CHOOSE_THEN (parse_term "r:form") SUBST_ALL_TAC))),5,4,6;
-    ((formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-     (!! :num->form->form) (x:num) (p:form)
-     ==> (?(x:num) (q':form).
-              (q:form) = (!! :num->form->form) (x:num) (q':form)))
-    ==> (prenex:form->bool) (q:form) [11]
+    (formsubst i q = !! x p ==> (?x q'. q = !! x q')) ==> prenex q [11]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),5,4,10;
-    (!(x:num) (q':form).
-         (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-         (!! :num->form->form) (x:num) (q':form)
-         ==> (?(x:num) (q':form).
-                  (q:form) = (!! :num->form->form) (x:num) (q':form)))
-    ==> (prenex:form->bool) (q:form) [12]
+    (!x q'. formsubst i q = !! x q' ==> (?x q'. q = !! x q')) ==> prenex q [12]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x:num"; parse_term "p:form"]))),5,4,11;
-    ((?(x:num) (q':form).
-          (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-          (!! :num->form->form) (x:num) (q':form))
-     ==> (?(x:num) (q':form).
-              (q:form) = (!! :num->form->form) (x:num) (q':form)))
-    ==> (prenex:form->bool) (q:form) [13]
+    ((?x q'. formsubst i q = !! x q') ==> (?x q'. q = !! x q')) ==> prenex q [13]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),5,4,12;
-    ((formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-     (False:form)) =
-    (q:form) =
-    (False:form) /\
-    (?(a:num) (l:(term)list).
-         (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-         (Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-    (?(a:num) (l:(term)list).
-         (q:form) = (Atom:num->(term)list->form) (a:num) (l:(term)list)) /\
-    (?(q':form) (r:form).
-         (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-         (q':form) --> (r:form)) =
-    (?(q':form) (r:form). (q:form) = (q':form) --> (r:form)) /\
-    (?(x:num) (q':form).
-         (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-         (!! :num->form->form) (x:num) (q':form)) =
-    (?(x:num) (q':form).
-         (q:form) = (!! :num->form->form) (x:num) (q':form))
-    ==> (prenex:form->bool) (q:form) [14]
+    (formsubst i q = False) = q = False /\
+    (?a l. formsubst i q = Atom a l) = (?a l. q = Atom a l) /\
+    (?q' r. formsubst i q = q' --> r) = (?q' r. q = q' --> r) /\
+    (?x q'. formsubst i q = !! x q') = (?x q'. q = !! x q')
+    ==> prenex q [14]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) ((o) ((o) ((o) MP_TAC fst) EQ_IMP_RULE) last) CONJUNCTS)),5,4,13;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
   (SPECL [parse_term "q:form"; parse_term "i:num->term"]
      FORMSUBST_STRUCTURE_LEMMA)),5,4,14;
-  !(x:num) (p:form).
-      (!(i:num->term) (q:form).
-           (p:form) =
-           (formsubst:(num->term)->form->form) (i:num->term) (q:form)
-           ==> (prenex:form->bool) (q:form))
-      ==> (!(i:num->term) (q:form).
-               (!! :num->form->form) (x:num) (p:form) =
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (q:form)
-               ==> (prenex:form->bool) (q:form)) [15]
+  !x p.
+      (!i q. p = formsubst i q ==> prenex q)
+      ==> (!i q. !! x p = formsubst i q ==> prenex q) [15]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),3;
-  !(x:num) (i:num->term) (p:form) (q:form).
-      (?? :num->form->form) (x:num) (p:form) =
-      (formsubst:(num->term)->form->form) (i:num->term) (q:form)
-      ==> (!(i:num->term) (q:form).
-               (p:form) =
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (q:form)
-               ==> (prenex:form->bool) (q:form))
-      ==> (prenex:form->bool) (q:form) [16]
+  !x i p q.
+      ?? x p = formsubst i q
+      ==> (!i q. p = formsubst i q ==> prenex q)
+      ==> prenex q [16]
   proof
     let x be num;
     let i be num->term;
     let p q be form;
-    assume (?? :num->form->form) (x:num) (p:form) =
-           (formsubst:(num->term)->form->form) (i:num->term) (q:form) [17];
-    assume !(i:num->term) (q:form).
-               (p:form) =
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (q:form)
-               ==> (prenex:form->bool) (q:form) [18];
-    !(y:num) (r:form).
-        (?? :num->form->form) (x:num) (p:form) =
-        (formsubst:(num->term)->form->form) (i:num->term)
-        ((?? :num->form->form) (y:num) (r:form))
-        ==> (prenex:form->bool)
-            ((?? :num->form->form) (y:num) (r:form)) [19]
+    assume ?? x p = formsubst i q [17];
+    assume !i q. p = formsubst i q ==> prenex q [18];
+    !y r. ?? x p = formsubst i (?? y r) ==> prenex (?? y r) [19]
     proof
       let y be num;
       let r be form;
-      assume (?? :num->form->form) (x:num) (p:form) =
-             (formsubst:(num->term)->form->form) (i:num->term)
-             ((?? :num->form->form) (y:num) (r:form)) [20];
-      (x:num) =
-      (if ?(y':num).
-              (y':num) IN
-              (FV:form->num->bool)
-              ((!! :num->form->form) (y:num)
-              ((r:form) --> (False:form))) /\
-              (y:num) IN
-              (FVT:term->num->bool)
-              ((valmod:num#term->(num->term)->num->term)
-               ((y:num),(V:num->term) (y:num))
-               (i:num->term)
-              (y':num))
-       then (VARIANT:(num->bool)->num)
-            ((FV:form->num->bool)
-            ((formsubst:(num->term)->form->form)
-             ((valmod:num#term->(num->term)->num->term)
-              ((y:num),(V:num->term) (y:num))
-             (i:num->term))
-             (r:form) -->
-             (False:form)))
-       else (y:num)) /\
-      (p:form) =
-      (formsubst:(num->term)->form->form)
-      ((valmod:num#term->(num->term)->num->term)
-       ((y:num),
-        (V:num->term)
-        (if ?(y':num).
-                (y':num) IN
-                (FV:form->num->bool)
-                ((!! :num->form->form) (y:num)
-                ((r:form) --> (False:form))) /\
-                (y:num) IN
-                (FVT:term->num->bool)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((y:num),(V:num->term) (y:num))
-                 (i:num->term)
-                (y':num))
-         then (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool)
-              ((formsubst:(num->term)->form->form)
-               ((valmod:num#term->(num->term)->num->term)
-                ((y:num),(V:num->term) (y:num))
-               (i:num->term))
-               (r:form) -->
-               (False:form)))
-         else (y:num)))
-      (i:num->term))
-      (r:form)
-      ==> (prenex:form->bool) (r:form) [21]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),18;
-      (?? :num->form->form) (x:num) (p:form) =
-      (formsubst:(num->term)->form->form) (i:num->term)
-      ((?? :num->form->form) (y:num) (r:form))
-      ==> (prenex:form->bool) (r:form) [22]
+      assume ?? x p = formsubst i (?? y r) [20];
+      x =
+      (if ?y'.
+              y' IN FV (!! y (r --> False)) /\
+              y IN FVT (valmod (y,V y) i y')
+       then VARIANT (FV (formsubst (valmod (y,V y) i) r --> False))
+       else y) /\
+      p =
+      formsubst
+      (valmod
+       (y,
+        V
+        (if ?y'.
+                y' IN FV (!! y (r --> False)) /\
+                y IN FVT (valmod (y,V y) i y')
+         then VARIANT (FV (formsubst (valmod (y,V y) i) r --> False))
+         else y))
+      i)
+      r
+      ==> prenex r [21] by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),18;
+      ?? x p = formsubst i (?? y r) ==> prenex r [22]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [Exists_DEF; Not_DEF; formsubst; form_INJ; LET_DEF; LET_END_DEF]),18,21;
-      (?? :num->form->form) (x:num) (p:form) =
-      (formsubst:(num->term)->form->form) (i:num->term)
-      ((?? :num->form->form) (y:num) (r:form))
-      ==> (prenex:form->bool) ((?? :num->form->form) (y:num) (r:form)) [23]
+      ?? x p = formsubst i (?? y r) ==> prenex (?? y r) [23]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [PRENEX]),18,22;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (UNDISCH_TAC (parse_term "?? x p = formsubst i (?? y r)")),18,20,23;
-    (?(x:num) (q':form).
-         (q:form) = (?? :num->form->form) (x:num) (q':form))
-    ==> (prenex:form->bool) (q:form) [24] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+    (?x q'. q = ?? x q') ==> prenex q [24] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
   (X_CHOOSE_THEN (parse_term "y:num")
      (X_CHOOSE_THEN (parse_term "r:form") SUBST_ALL_TAC))),18,17,19;
-    ((formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-     (?? :num->form->form) (x:num) (p:form)
-     ==> (?(x:num) (q':form).
-              (q:form) = (?? :num->form->form) (x:num) (q':form)))
-    ==> (prenex:form->bool) (q:form) [25]
+    (formsubst i q = ?? x p ==> (?x q'. q = ?? x q')) ==> prenex q [25]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),18,17,24;
-    (!(x:num) (q':form).
-         (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-         (?? :num->form->form) (x:num) (q':form)
-         ==> (?(x:num) (q':form).
-                  (q:form) = (?? :num->form->form) (x:num) (q':form)))
-    ==> (prenex:form->bool) (q:form) [26]
+    (!x q'. formsubst i q = ?? x q' ==> (?x q'. q = ?? x q')) ==> prenex q [26]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x:num"; parse_term "p:form"]))),18,17,25;
-    ((?(x:num) (q':form).
-          (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-          (?? :num->form->form) (x:num) (q':form))
-     ==> (?(x:num) (q':form).
-              (q:form) = (?? :num->form->form) (x:num) (q':form)))
-    ==> (prenex:form->bool) (q:form) [27]
+    ((?x q'. formsubst i q = ?? x q') ==> (?x q'. q = ?? x q')) ==> prenex q [27]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),18,17,26;
-    (?(x:num) (q':form).
-         (formsubst:(num->term)->form->form) (i:num->term) (q:form) =
-         (?? :num->form->form) (x:num) (q':form)) =
-    (?(x:num) (q':form).
-         (q:form) = (?? :num->form->form) (x:num) (q':form))
-    ==> (prenex:form->bool) (q:form) [28]
+    (?x q'. formsubst i q = ?? x q') = (?x q'. q = ?? x q') ==> prenex q [28]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) ((o) ((o) ((o) MP_TAC fst) EQ_IMP_RULE) last) CONJUNCTS)),18,17,27;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
   (SPECL [parse_term "q:form"; parse_term "i:num->term"]
      FORMSUBST_STRUCTURE_EXISTS)),18,17,28;
-  !(x:num) (p:form).
-      (!(i:num->term) (q:form).
-           (p:form) =
-           (formsubst:(num->term)->form->form) (i:num->term) (q:form)
-           ==> (prenex:form->bool) (q:form))
-      ==> (!(i:num->term) (q:form).
-               (?? :num->form->form) (x:num) (p:form) =
-               (formsubst:(num->term)->form->form) (i:num->term)
-               (q:form)
-               ==> (prenex:form->bool) (q:form)) [29]
+  !x p.
+      (!i q. p = formsubst i q ==> prenex q)
+      ==> (!i q. ?? x p = formsubst i q ==> prenex q) [29]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),16;
-  (!(p:form).
-       (qfree:form->bool) (p:form)
-       ==> (!(i:num->term) (q:form).
-                (p:form) =
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (q:form)
-                ==> (prenex:form->bool) (q:form))) /\
-  (!(x:num) (p:form).
-       (!(i:num->term) (q:form).
-            (p:form) =
-            (formsubst:(num->term)->form->form) (i:num->term) (q:form)
-            ==> (prenex:form->bool) (q:form))
-       ==> (!(i:num->term) (q:form).
-                (!! :num->form->form) (x:num) (p:form) =
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (q:form)
-                ==> (prenex:form->bool) (q:form))) /\
-  (!(x:num) (p:form).
-       (!(i:num->term) (q:form).
-            (p:form) =
-            (formsubst:(num->term)->form->form) (i:num->term) (q:form)
-            ==> (prenex:form->bool) (q:form))
-       ==> (!(i:num->term) (q:form).
-                (?? :num->form->form) (x:num) (p:form) =
-                (formsubst:(num->term)->form->form) (i:num->term)
-                (q:form)
-                ==> (prenex:form->bool) (q:form))) [30]
+  (!p. qfree p ==> (!i q. p = formsubst i q ==> prenex q)) /\
+  (!x p.
+       (!i q. p = formsubst i q ==> prenex q)
+       ==> (!i q. !! x p = formsubst i q ==> prenex q)) /\
+  (!x p.
+       (!i q. p = formsubst i q ==> prenex q)
+       ==> (!i q. ?? x p = formsubst i q ==> prenex q)) [30]
     by MIZ3_HOL_BRANCHES [] 3 (REPEAT CONJ_TAC),2,15,29;
 qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC prenex_INDUCT),30;
 |miz}));;
 
 let PRENEX_FORMSUBST = Miz3_inline.prove
  (`!p i. prenex(formsubst i p) = prenex p`,
-  ("@binding:Logic/prenex.ml:156:4:PRENEX_FORMSUBST:0", {miz|!(p:form) (i:num->term).
-    (prenex:form->bool)
-    ((formsubst:(num->term)->form->form) (i:num->term) (p:form)) =
-    (prenex:form->bool) (p:form) [1]
+  ("@binding:Logic/prenex.ml:156:4:PRENEX_FORMSUBST:0", {miz|forall p i. prenex (formsubst i p) <=> prenex p
 proof
-  !(i:num->term) (p:form).
-      (prenex:form->bool)
-      ((formsubst:(num->term)->form->form) (i:num->term) (p:form)) =
-      (prenex:form->bool) (p:form) [2]
+  let p be form;
+  let i be num->term;
+  prenex (formsubst i p) ==> prenex p [forward] by MESON_TAC [PRENEX_FORMSUBST_LEMMA];
+  prenex p ==> prenex (formsubst i p) [backward]
   proof
-    let i be num->term;
-    let p be form;
-    (prenex:form->bool)
-    ((formsubst:(num->term)->form->form) (i:num->term) (p:form))
-    ==> (prenex:form->bool) (p:form) [3]
-      by MESON_TAC [PRENEX_FORMSUBST_LEMMA];
-    !(i:num->term) (p:form).
-        (qfree:form->bool) (p:form)
-        ==> (prenex:form->bool)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (p:form)) [4]
-    proof
+    now [branch]
       let i be num->term;
       let p be form;
-      assume (qfree:form->bool) (p:form) [5];
-      (prenex:form->bool)
-      ((formsubst:(num->term)->form->form) (i:num->term) (p:form)) [6]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [QFREE_FORMSUBST; prenex_RULES]),5;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [formsubst; LET_DEF; LET_END_DEF]),5,6;
-    !(i:num->term) (x:num) (p:form).
-        (!(i:num->term).
-             (prenex:form->bool)
-             ((formsubst:(num->term)->form->form) (i:num->term)
-             (p:form)))
-        ==> (prenex:form->bool)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            ((!! :num->form->form) (x:num) (p:form))) [7]
-    proof
+      assume qfree p [hyp];
+      thus prenex (formsubst i p) by ASM_MESON_TAC [QFREE_FORMSUBST; prenex_RULES], hyp;
+    end;
+    now [branch2]
       let i be num->term;
       let x be num;
       let p be form;
-      assume !(i:num->term).
-                 (prenex:form->bool)
-                 ((formsubst:(num->term)->form->form) (i:num->term)
-                 (p:form)) [8];
-      (prenex:form->bool)
-      ((!! :num->form->form)
-       (if ?(y:num).
-               (y:num) IN
-               (FV:form->num->bool)
-               ((!! :num->form->form) (x:num) (p:form)) /\
-               (x:num) IN
-               (FVT:term->num->bool)
-               ((valmod:num#term->(num->term)->num->term)
-                ((x:num),(V:num->term) (x:num))
-                (i:num->term)
-               (y:num))
-        then (VARIANT:(num->bool)->num)
-             ((FV:form->num->bool)
-             ((formsubst:(num->term)->form->form)
-              ((valmod:num#term->(num->term)->num->term)
-               ((x:num),(V:num->term) (x:num))
-              (i:num->term))
-             (p:form)))
-        else (x:num))
-      ((formsubst:(num->term)->form->form)
-       ((valmod:num#term->(num->term)->num->term)
-        ((x:num),
-         (V:num->term)
-         (if ?(y:num).
-                 (y:num) IN
-                 (FV:form->num->bool)
-                 ((!! :num->form->form) (x:num) (p:form)) /\
-                 (x:num) IN
-                 (FVT:term->num->bool)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (x:num))
-                  (i:num->term)
-                 (y:num))
-          then (VARIANT:(num->bool)->num)
-               ((FV:form->num->bool)
-               ((formsubst:(num->term)->form->form)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((x:num),(V:num->term) (x:num))
-                (i:num->term))
-               (p:form)))
-          else (x:num)))
-       (i:num->term))
-      (p:form))) [9]
-        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [PRENEX]),8;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [formsubst; LET_DEF; LET_END_DEF]),8,9;
-    !(i:num->term) (x:num) (p:form).
-        (!(i:num->term).
-             (prenex:form->bool)
-             ((formsubst:(num->term)->form->form) (i:num->term)
-             (p:form)))
-        ==> (prenex:form->bool)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            ((?? :num->form->form) (x:num) (p:form))) [10]
-    proof
+      assume forall i. prenex (formsubst i p) [hyp2];
+      thus prenex (formsubst i (!! x p)) by ASM_REWRITE_TAC [formsubst; LET_DEF; LET_END_DEF; PRENEX], hyp2;
+    end;
+    now [branch3]
       let i be num->term;
       let x be num;
       let p be form;
-      assume !(i:num->term).
-                 (prenex:form->bool)
-                 ((formsubst:(num->term)->form->form) (i:num->term)
-                 (p:form)) [11];
-      (prenex:form->bool)
-      ((?? :num->form->form)
-       (if ?(y:num).
-               (y:num) IN
-               (FV:form->num->bool)
-               ((!! :num->form->form) (x:num)
-               ((Not:form->form) (p:form))) /\
-               (x:num) IN
-               (FVT:term->num->bool)
-               ((valmod:num#term->(num->term)->num->term)
-                ((x:num),(V:num->term) (x:num))
-                (i:num->term)
-               (y:num))
-        then (VARIANT:(num->bool)->num)
-             ((FV:form->num->bool)
-             ((Not:form->form)
-             ((formsubst:(num->term)->form->form)
-              ((valmod:num#term->(num->term)->num->term)
-               ((x:num),(V:num->term) (x:num))
-              (i:num->term))
-             (p:form))))
-        else (x:num))
-      ((formsubst:(num->term)->form->form)
-       ((valmod:num#term->(num->term)->num->term)
-        ((x:num),
-         (V:num->term)
-         (if ?(y:num).
-                 (y:num) IN
-                 (FV:form->num->bool)
-                 ((!! :num->form->form) (x:num)
-                 ((Not:form->form) (p:form))) /\
-                 (x:num) IN
-                 (FVT:term->num->bool)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (x:num))
-                  (i:num->term)
-                 (y:num))
-          then (VARIANT:(num->bool)->num)
-               ((FV:form->num->bool)
-               ((Not:form->form)
-               ((formsubst:(num->term)->form->form)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((x:num),(V:num->term) (x:num))
-                (i:num->term))
-               (p:form))))
-          else (x:num)))
-       (i:num->term))
-      (p:form))) [12]
-        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [PRENEX]),11;
-      (prenex:form->bool)
-      ((!! :num->form->form)
-       (if ?(y:num).
-               (y:num) IN
-               (FV:form->num->bool)
-               ((!! :num->form->form) (x:num)
-               ((p:form) --> (False:form))) /\
-               (x:num) IN
-               (FVT:term->num->bool)
-               ((valmod:num#term->(num->term)->num->term)
-                ((x:num),(V:num->term) (x:num))
-                (i:num->term)
-               (y:num))
-        then (VARIANT:(num->bool)->num)
-             ((FV:form->num->bool)
-             ((formsubst:(num->term)->form->form)
-              ((valmod:num#term->(num->term)->num->term)
-               ((x:num),(V:num->term) (x:num))
-              (i:num->term))
-              (p:form) -->
-              (False:form)))
-        else (x:num))
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),
-          (V:num->term)
-          (if ?(y:num).
-                  (y:num) IN
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num)
-                  ((p:form) --> (False:form))) /\
-                  (x:num) IN
-                  (FVT:term->num->bool)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (x:num))
-                   (i:num->term)
-                  (y:num))
-           then (VARIANT:(num->bool)->num)
-                ((FV:form->num->bool)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (x:num))
-                 (i:num->term))
-                 (p:form) -->
-                 (False:form)))
-           else (x:num)))
-        (i:num->term))
-        (p:form) -->
-        (False:form)) -->
-       (False:form)) [13]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM Not_DEF; GSYM Exists_DEF]),11,12;
-      (prenex:form->bool)
-      ((formsubst:(num->term)->form->form) (i:num->term)
-      ((?? :num->form->form) (x:num) (p:form))) [14]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [formsubst; Not_DEF; Exists_DEF; LET_DEF; LET_END_DEF]),11,13;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [formsubst; LET_DEF; LET_END_DEF]),11,14;
-    (!(p:form).
-         (qfree:form->bool) (p:form)
-         ==> (!(i:num->term).
-                  (prenex:form->bool)
-                  ((formsubst:(num->term)->form->form) (i:num->term)
-                  (p:form)))) /\
-    (!(x:num) (p:form).
-         (!(i:num->term).
-              (prenex:form->bool)
-              ((formsubst:(num->term)->form->form) (i:num->term)
-              (p:form)))
-         ==> (!(i:num->term).
-                  (prenex:form->bool)
-                  ((formsubst:(num->term)->form->form) (i:num->term)
-                  ((!! :num->form->form) (x:num) (p:form))))) /\
-    (!(x:num) (p:form).
-         (!(i:num->term).
-              (prenex:form->bool)
-              ((formsubst:(num->term)->form->form) (i:num->term)
-              (p:form)))
-         ==> (!(i:num->term).
-                  (prenex:form->bool)
-                  ((formsubst:(num->term)->form->form) (i:num->term)
-                  ((?? :num->form->form) (x:num) (p:form))))) [15]
-      by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),4,7,10;
-    !(p:form).
-        (prenex:form->bool) (p:form)
-        ==> (!(i:num->term).
-                 (prenex:form->bool)
-                 ((formsubst:(num->term)->form->form) (i:num->term)
-                 (p:form))) [16]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC prenex_INDUCT),15;
-    (prenex:form->bool) (p:form)
-    ==> (!(i:num->term).
-             (prenex:form->bool)
-             ((formsubst:(num->term)->form->form) (i:num->term)
-             (p:form))) [17]
-      by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "p:form"), (parse_term "p:form"))),16;
-    !(i:num->term).
-        (prenex:form->bool) (p:form)
-        ==> (prenex:form->bool)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (p:form)) [18]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RIGHT_FORALL_IMP_THM]),17;
-    (prenex:form->bool) (p:form)
-    ==> (prenex:form->bool)
-        ((formsubst:(num->term)->form->form) (i:num->term) (p:form)) [19]
-      by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "i:num->term"), (parse_term "i:num->term"))),18;
-  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,19;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+      assume forall i. prenex (formsubst i p) [hyp3];
+      thus prenex (formsubst i (?? x p))
+      proof
+        prenex
+        (!!
+         (if exists y.
+                 y IN FV (!! x (p --> False)) /\ x IN FVT (valmod (x,V x) i y)
+          then VARIANT (FV (formsubst (valmod (x,V x) i) p --> False))
+          else x)
+         (formsubst
+          (valmod
+           (x,
+            V
+            (if exists y.
+                    y IN FV (!! x (p --> False)) /\
+                    x IN FVT (valmod (x,V x) i y)
+             then VARIANT (FV (formsubst (valmod (x,V x) i) p --> False))
+             else x))
+          i)
+          p -->
+          False) -->
+         False) [sufficient5] by (REWRITE_TAC [GSYM Not_DEF; GSYM Exists_DEF] THEN ASM_REWRITE_TAC [PRENEX]), hyp3;
+      qed by REWRITE_TAC [formsubst; Not_DEF; Exists_DEF; LET_DEF; LET_END_DEF], sufficient5;
+    end;
+    (forall p. qfree p ==> (forall i. prenex (formsubst i p))) /\
+    (forall x p.
+         (forall i. prenex (formsubst i p))
+         ==> (forall i. prenex (formsubst i (!! x p)))) /\
+    (forall x p.
+         (forall i. prenex (formsubst i p))
+         ==> (forall i. prenex (formsubst i (?? x p)))) [sufficient4] by REPEAT STRIP_TAC, branch, branch2, branch3;
+    forall p. prenex p ==> (forall i. prenex (formsubst i p)) [sufficient3] by MATCH_MP_TAC prenex_INDUCT, sufficient4;
+    prenex p ==> (forall i. prenex (formsubst i p)) [sufficient2] by SPEC_TAC (`p:form`, `p:form`), sufficient3;
+    forall i. prenex p ==> prenex (formsubst i p) [sufficient] by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient2;
+  qed by SPEC_TAC (`i:num->term`, `i:num->term`), sufficient;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -2918,282 +1035,121 @@ let SIZE = Miz3_inline.prove
    (!p q. size (p <-> q) = 3 * size p + 3 * size q + 4) /\
    (!x p.size (!! x p) = 1 + size p) /\
    (!x p. size (?? x p) = 3 + size p)`,
-  ("@binding:Logic/prenex.ml:182:4:SIZE:0", {miz|(size:form->num) (False:form) = 1 /\
-(size:form->num) (True:form) = 2 /\
-(!(a:num) (l:(term)list).
-     (size:form->num)
-     ((Atom:num->(term)list->form) (a:num) (l:(term)list)) =
-     1) /\
-(!(p:form).
-     (size:form->num) ((Not:form->form) (p:form)) =
-     1 + (size:form->num) (p:form)) /\
-(!(p:form) (q:form).
-     (size:form->num) ((p:form) || (q:form)) =
-     (size:form->num) (p:form) + 2 * (size:form->num) (q:form)) /\
-(!(p:form) (q:form).
-     (size:form->num) ((p:form) && (q:form)) =
-     (size:form->num) (p:form) + 2 * (size:form->num) (q:form) + 4) /\
-(!(p:form) (q:form).
-     (size:form->num) ((p:form) --> (q:form)) =
-     (size:form->num) (p:form) + (size:form->num) (q:form)) /\
-(!(p:form) (q:form).
-     (size:form->num) ((p:form) <-> (q:form)) =
-     3 * (size:form->num) (p:form) + 3 * (size:form->num) (q:form) + 4) /\
-(!(x:num) (p:form).
-     (size:form->num) ((!! :num->form->form) (x:num) (p:form)) =
-     1 + (size:form->num) (p:form)) /\
-(!(x:num) (p:form).
-     (size:form->num) ((?? :num->form->form) (x:num) (p:form)) =
-     3 + (size:form->num) (p:form)) [1]
+  ("@binding:Logic/prenex.ml:182:4:SIZE:0", {miz|size False = 1 /\
+size True = 2 /\
+(forall a l. size (Atom a l) = 1) /\
+(forall p. size (Not p) = 1 + size p) /\
+(forall p q. size (p || q) = size p + 2 * size q) /\
+(forall p q. size (p && q) = size p + 2 * size q + 4) /\
+(forall p q. size (p --> q) = size p + size q) /\
+(forall p q. size (p <-> q) = 3 * size p + 3 * size q + 4) /\
+(forall x p. size (!! x p) = 1 + size p) /\
+(forall x p. size (?? x p) = 3 + size p)
 proof
-  1 + 1 = 2 [2] by ARITH_TAC;
-  !(p:form).
-      (size:form->num) (p:form) + 1 = 1 + (size:form->num) (p:form) [3]
-  proof
+  1 + 1 = 2 [branch] by ARITH_TAC;
+  now [branch2]
     let p be form;
-  qed from ARITH_TAC;
-  !(p:form) (q:form).
-      ((size:form->num) (p:form) + (size:form->num) (q:form)) +
-      (size:form->num) (q:form) =
-      (size:form->num) (p:form) + 2 * (size:form->num) (q:form) [4]
-  proof
+    thus size p + 1 = 1 + size p by ARITH_TAC;
+  end;
+  now [branch3]
     let p q be form;
-  qed from ARITH_TAC;
-  !(p:form) (q:form).
-      ((((size:form->num) (p:form) + 1) +
-        (size:form->num) (q:form) +
-        1) +
-       (size:form->num) (q:form) +
-       1) +
-      1 =
-      (size:form->num) (p:form) + 2 * (size:form->num) (q:form) + 4 [5]
-  proof
+    thus (size p + size q) + size q = size p + 2 * size q by ARITH_TAC;
+  end;
+  now [branch4]
     let p q be form;
-  qed from ARITH_TAC;
-  !(p:form) (q:form).
-      (((((size:form->num) (p:form) + (size:form->num) (q:form)) + 1) +
-        ((size:form->num) (q:form) + (size:form->num) (p:form)) +
-        1) +
-       ((size:form->num) (q:form) + (size:form->num) (p:form)) +
-       1) +
-      1 =
-      3 * (size:form->num) (p:form) + 3 * (size:form->num) (q:form) + 4 [6]
-  proof
+    thus (((size p + 1) + size q + 1) + size q + 1) + 1 =
+    size p + 2 * size q + 4 by ARITH_TAC;
+  end;
+  now [branch5]
     let p q be form;
-  qed from ARITH_TAC;
-  !(p:form).
-      (1 + (size:form->num) (p:form) + 1) + 1 =
-      3 + (size:form->num) (p:form) [7]
-  proof
+    thus ((((size p + size q) + 1) + (size q + size p) + 1) +
+     (size q + size p) +
+     1) +
+    1 =
+    3 * size p + 3 * size q + 4 by ARITH_TAC;
+  end;
+  now [branch6]
     let p be form;
-  qed from ARITH_TAC;
+    thus (1 + size p + 1) + 1 = 3 + size p by ARITH_TAC;
+  end;
   1 + 1 = 2 /\
-  (!(p:form).
-       (size:form->num) (p:form) + 1 = 1 + (size:form->num) (p:form)) /\
-  (!(p:form) (q:form).
-       ((size:form->num) (p:form) + (size:form->num) (q:form)) +
-       (size:form->num) (q:form) =
-       (size:form->num) (p:form) + 2 * (size:form->num) (q:form)) /\
-  (!(p:form) (q:form).
-       ((((size:form->num) (p:form) + 1) +
-         (size:form->num) (q:form) +
-         1) +
-        (size:form->num) (q:form) +
+  (forall p. size p + 1 = 1 + size p) /\
+  (forall p q. (size p + size q) + size q = size p + 2 * size q) /\
+  (forall p q.
+       (((size p + 1) + size q + 1) + size q + 1) + 1 =
+       size p + 2 * size q + 4) /\
+  (forall p q.
+       ((((size p + size q) + 1) + (size q + size p) + 1) +
+        (size q + size p) +
         1) +
        1 =
-       (size:form->num) (p:form) + 2 * (size:form->num) (q:form) + 4) /\
-  (!(p:form) (q:form).
-       (((((size:form->num) (p:form) + (size:form->num) (q:form)) + 1) +
-         ((size:form->num) (q:form) + (size:form->num) (p:form)) +
-         1) +
-        ((size:form->num) (q:form) + (size:form->num) (p:form)) +
-        1) +
-       1 =
-       3 * (size:form->num) (p:form) +
-       3 * (size:form->num) (q:form) +
-       4) /\
-  (!(p:form).
-       (1 + (size:form->num) (p:form) + 1) + 1 =
-       3 + (size:form->num) (p:form)) [8]
-    by MIZ3_HOL_BRANCHES [] 6 (REPEAT STRIP_TAC),2,3,4,5,6,7;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; size]),8;
+       3 * size p + 3 * size q + 4) /\
+  (forall p. (1 + size p + 1) + 1 = 3 + size p) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3, branch4, branch5, branch6;
+qed by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; size], sufficient;
 |miz}));;
 
 let SIZE_FORMSUBST = Miz3_inline.prove
  (`!p i. size (formsubst i p) = size p`,
-  ("@binding:Logic/prenex.ml:196:4:SIZE_FORMSUBST:0", {miz|!(p:form) (i:num->term).
-    (size:form->num)
-    ((formsubst:(num->term)->form->form) (i:num->term) (p:form)) =
-    (size:form->num) (p:form) [1]
+  ("@binding:Logic/prenex.ml:196:4:SIZE_FORMSUBST:0", {miz|forall p i. size (formsubst i p) = size p
 proof
-  !(i:num->term) (a0:form) (a1:form).
-      (!(i:num->term).
-           (size:form->num)
-           ((formsubst:(num->term)->form->form) (i:num->term)
-           (a1:form)) =
-           (size:form->num) (a1:form))
-      ==> (!(i:num->term).
-               (size:form->num)
-               ((formsubst:(num->term)->form->form) (i:num->term)
-               (a0:form)) =
-               (size:form->num) (a0:form))
-      ==> (size:form->num)
-          ((formsubst:(num->term)->form->form) (i:num->term) (a0:form)) +
-          (size:form->num)
-          ((formsubst:(num->term)->form->form) (i:num->term) (a1:form)) =
-          (size:form->num) (a0:form) + (size:form->num) (a1:form) [2]
-  proof
+  now [first]
     let i be num->term;
     let a0 a1 be form;
-    assume !(i:num->term).
-               (size:form->num)
-               ((formsubst:(num->term)->form->form) (i:num->term)
-               (a1:form)) =
-               (size:form->num) (a1:form) [3];
-    assume !(i:num->term).
-               (size:form->num)
-               ((formsubst:(num->term)->form->form) (i:num->term)
-               (a0:form)) =
-               (size:form->num) (a0:form) [4];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),4,3;
-  !(a0:num) (i:num->term) (a1:form).
-      (!(i:num->term).
-           (size:form->num)
-           ((formsubst:(num->term)->form->form) (i:num->term)
-           (a1:form)) =
-           (size:form->num) (a1:form))
-      ==> 1 +
-          (size:form->num)
-          ((formsubst:(num->term)->form->form)
-           ((valmod:num#term->(num->term)->num->term)
-            ((a0:num),
-             (V:num->term)
-             (if ?(y:num).
-                     (y:num) IN
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (a0:num) (a1:form)) /\
-                     (a0:num) IN
-                     (FVT:term->num->bool)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((a0:num),(V:num->term) (a0:num))
-                      (i:num->term)
-                     (y:num))
-              then (VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool)
-                   ((formsubst:(num->term)->form->form)
-                    ((valmod:num#term->(num->term)->num->term)
-                     ((a0:num),(V:num->term) (a0:num))
-                    (i:num->term))
-                   (a1:form)))
-              else (a0:num)))
-           (i:num->term))
-          (a1:form)) =
-          1 + (size:form->num) (a1:form) [5]
-  proof
+    assume forall i. size (formsubst i a0) = size a0 [hyp];
+    assume forall i. size (formsubst i a1) = size a1 [hyp2];
+    thus size (formsubst i a0) + size (formsubst i a1) = size a0 + size a1 by ASM_REWRITE_TAC [], hyp, hyp2;
+  end;
+  now [second]
     let a0 be num;
     let i be num->term;
     let a1 be form;
-    assume !(i:num->term).
-               (size:form->num)
-               ((formsubst:(num->term)->form->form) (i:num->term)
-               (a1:form)) =
-               (size:form->num) (a1:form) [6];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),6;
-  (!(a0:form) (a1:form).
-       (!(i:num->term).
-            (size:form->num)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (a0:form)) =
-            (size:form->num) (a0:form)) /\
-       (!(i:num->term).
-            (size:form->num)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (a1:form)) =
-            (size:form->num) (a1:form))
-       ==> (!(i:num->term).
-                (size:form->num)
-                ((formsubst:(num->term)->form->form) (i:num->term)
-                (a0:form)) +
-                (size:form->num)
-                ((formsubst:(num->term)->form->form) (i:num->term)
-                (a1:form)) =
-                (size:form->num) (a0:form) + (size:form->num) (a1:form))) /\
-  (!(a0:num) (a1:form).
-       (!(i:num->term).
-            (size:form->num)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (a1:form)) =
-            (size:form->num) (a1:form))
-       ==> (!(i:num->term).
+    assume forall i. size (formsubst i a1) = size a1 [hyp3];
+    thus 1 +
+    size
+    (formsubst
+     (valmod
+      (a0,
+       V
+       (if exists y. y IN FV (!! a0 a1) /\ a0 IN FVT (valmod (a0,V a0) i y)
+        then VARIANT (FV (formsubst (valmod (a0,V a0) i) a1))
+        else a0))
+     i)
+    a1) =
+    1 + size a1 by ASM_REWRITE_TAC [], hyp3;
+  end;
+  (forall a0 a1.
+       (forall i. size (formsubst i a0) = size a0) /\
+       (forall i. size (formsubst i a1) = size a1)
+       ==> (forall i.
+                size (formsubst i a0) + size (formsubst i a1) =
+                size a0 + size a1)) /\
+  (forall a0 a1.
+       (forall i. size (formsubst i a1) = size a1)
+       ==> (forall i.
                 1 +
-                (size:form->num)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((a0:num),
-                   (V:num->term)
-                   (if ?(y:num).
-                           (y:num) IN
-                           (FV:form->num->bool)
-                           ((!! :num->form->form) (a0:num) (a1:form)) /\
-                           (a0:num) IN
-                           (FVT:term->num->bool)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((a0:num),(V:num->term) (a0:num))
-                            (i:num->term)
-                           (y:num))
-                    then (VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((a0:num),(V:num->term) (a0:num))
-                          (i:num->term))
-                         (a1:form)))
-                    else (a0:num)))
-                 (i:num->term))
-                (a1:form)) =
-                1 + (size:form->num) (a1:form))) [7]
-    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,5;
-  (!(i:num->term).
-       (size:form->num)
-       ((formsubst:(num->term)->form->form) (i:num->term) (False:form)) =
-       (size:form->num) (False:form)) /\
-  (!(a0:num) (a1:(term)list) (i:num->term).
-       (size:form->num)
-       ((formsubst:(num->term)->form->form) (i:num->term)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) =
-       (size:form->num)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) /\
-  (!(a0:form) (a1:form).
-       (!(i:num->term).
-            (size:form->num)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (a0:form)) =
-            (size:form->num) (a0:form)) /\
-       (!(i:num->term).
-            (size:form->num)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (a1:form)) =
-            (size:form->num) (a1:form))
-       ==> (!(i:num->term).
-                (size:form->num)
-                ((formsubst:(num->term)->form->form) (i:num->term)
-                ((a0:form) --> (a1:form))) =
-                (size:form->num) ((a0:form) --> (a1:form)))) /\
-  (!(a0:num) (a1:form).
-       (!(i:num->term).
-            (size:form->num)
-            ((formsubst:(num->term)->form->form) (i:num->term)
-            (a1:form)) =
-            (size:form->num) (a1:form))
-       ==> (!(i:num->term).
-                (size:form->num)
-                ((formsubst:(num->term)->form->form) (i:num->term)
-                ((!! :num->form->form) (a0:num) (a1:form))) =
-                (size:form->num)
-                ((!! :num->form->form) (a0:num) (a1:form)))) [8]
-    by MIZ3_HOL_BRANCHES [] 1 (ASM_REWRITE_TAC [formsubst; size; LET_END_DEF; LET_DEF]),7;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),8;
+                size
+                (formsubst
+                 (valmod
+                  (a0,
+                   V
+                   (if exists y.
+                           y IN FV (!! a0 a1) /\
+                           a0 IN FVT (valmod (a0,V a0) i y)
+                    then VARIANT (FV (formsubst (valmod (a0,V a0) i) a1))
+                    else a0))
+                 i)
+                a1) =
+                1 + size a1)) [sufficient2] by REPEAT STRIP_TAC, first, second;
+  (forall i. size (formsubst i False) = size False) /\
+  (forall a0 a1 i. size (formsubst i (Atom a0 a1)) = size (Atom a0 a1)) /\
+  (forall a0 a1.
+       (forall i. size (formsubst i a0) = size a0) /\
+       (forall i. size (formsubst i a1) = size a1)
+       ==> (forall i. size (formsubst i (a0 --> a1)) = size (a0 --> a1))) /\
+  (forall a0 a1.
+       (forall i. size (formsubst i a1) = size a1)
+       ==> (forall i. size (formsubst i (!! a0 a1)) = size (!! a0 a1))) [sufficient] by ASM_REWRITE_TAC [formsubst; size; LET_END_DEF; LET_DEF], sufficient2;
+qed by MATCH_MP_TAC form_INDUCTION, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3214,15 +1170,10 @@ let PRENEX_DISTINCT = Miz3_inline.prove
  (`!x y p q. ((!!x p = !!y q) <=> (x = y) /\ (p = q)) /\
              ((??x p = ??y q) <=> (x = y) /\ (p = q)) /\
              ~(!!x p = ??y q)`,
-  ("@binding:Logic/prenex.ml:216:4:PRENEX_DISTINCT:0", {miz|!(x:num) (y:num) (p:form) (q:form).
-    ((!! :num->form->form) (x:num) (p:form) =
-     (!! :num->form->form) (y:num) (q:form)) =
-    ((x:num) = (y:num) /\ (p:form) = (q:form)) /\
-    ((?? :num->form->form) (x:num) (p:form) =
-     (?? :num->form->form) (y:num) (q:form)) =
-    ((x:num) = (y:num) /\ (p:form) = (q:form)) /\
-    ~((!! :num->form->form) (x:num) (p:form) =
-      (?? :num->form->form) (y:num) (q:form)) [1] by REWRITE_TAC [Exists_DEF; Not_DEF; form_DISTINCT; form_INJ];
+  ("@binding:Logic/prenex.ml:216:4:PRENEX_DISTINCT:0", {miz|forall x y p q.
+    (!! x p = !! y q <=> x = y /\ p = q) /\
+    (?? x p = ?? y q <=> x = y /\ p = q) /\
+    ~(!! x p = ?? y q) by REWRITE_TAC [Exists_DEF; Not_DEF; form_DISTINCT; form_INJ];
 |miz}));;
 
 let PPAT = Miz3_inline.prove
@@ -3230,367 +1181,123 @@ let PPAT = Miz3_inline.prove
            (!x p. PPAT A B C (??x p) = B x p) /\
            !r. ~(?x p. r = !!x p) /\ ~(?x p. r = ??x p)
                ==> (PPAT A B C  r = C r)`,
-  ("@binding:Logic/prenex.ml:222:4:PPAT:0", {miz|!(A:num->form->A) (B:num->form->A) (C:form->A).
-    (!(x:num) (p:form).
-         (PPAT:(num->form->A)->(num->form->A)->(form->A)->form->A)
-         (A:num->form->A)
-         (B:num->form->A)
-         (C:form->A)
-         ((!! :num->form->form) (x:num) (p:form)) =
-         (A:num->form->A) (x:num) (p:form)) /\
-    (!(x:num) (p:form).
-         (PPAT:(num->form->A)->(num->form->A)->(form->A)->form->A)
-         (A:num->form->A)
-         (B:num->form->A)
-         (C:form->A)
-         ((?? :num->form->form) (x:num) (p:form)) =
-         (B:num->form->A) (x:num) (p:form)) /\
-    (!(r:form).
-         ~(?(x:num) (p:form).
-               (r:form) = (!! :num->form->form) (x:num) (p:form)) /\
-         ~(?(x:num) (p:form).
-               (r:form) = (?? :num->form->form) (x:num) (p:form))
-         ==> (PPAT:(num->form->A)->(num->form->A)->(form->A)->form->A)
-             (A:num->form->A)
-             (B:num->form->A)
-             (C:form->A)
-             (r:form) =
-             (C:form->A) (r:form)) [1]
+  ("@binding:Logic/prenex.ml:222:4:PPAT:0", {miz|!(A:num->form->A) B C. ((forall x p. PPAT A B C (!! x p) = A x p) /\
+(forall x p. PPAT A B C (?? x p) = B x p) /\
+(forall r.
+     ~(exists x p. r = !! x p) /\ ~(exists x p. r = ?? x p)
+     ==> PPAT A B C r = C r))
 proof
   let A B be num->form->A;
   let C be form->A;
-  !(x:num) (p:form).
-      (if ?(x':num) (p':form).
-              (!! :num->form->form) (x:num) (p:form) =
-              (!! :num->form->form) (x':num) (p':form)
-       then (A:num->form->A)
-            (@(x':num).
-                 ?(p':form).
-                     (!! :num->form->form) (x:num) (p:form) =
-                     (!! :num->form->form) (x':num) (p':form))
-            (@(p':form).
-                 (!! :num->form->form) (x:num) (p:form) =
-                 (!! :num->form->form)
-                 (@(x':num).
-                      ?(p':form).
-                          (!! :num->form->form) (x:num) (p:form) =
-                          (!! :num->form->form) (x':num) (p':form))
-                 (p':form))
-       else if ?(x':num) (p':form).
-                   (!! :num->form->form) (x:num) (p:form) =
-                   (?? :num->form->form) (x':num) (p':form)
-            then (B:num->form->A)
-                 (@(x':num).
-                      ?(p':form).
-                          (!! :num->form->form) (x:num) (p:form) =
-                          (?? :num->form->form) (x':num) (p':form))
-                 (@(p':form).
-                      (!! :num->form->form) (x:num) (p:form) =
-                      (?? :num->form->form)
-                      (@(x':num).
-                           ?(p':form).
-                               (!! :num->form->form) (x:num) (p:form) =
-                               (?? :num->form->form) (x':num) (p':form))
-                      (p':form))
-            else (C:form->A) ((!! :num->form->form) (x:num) (p:form))) =
-      (A:num->form->A) (x:num) (p:form) [2]
-  proof
+  now [branch]
     let x be num;
     let p be form;
-    (?(x':num) (p':form). (x:num) = (x':num) /\ (p:form) = (p':form))
-    ==> (A:num->form->A)
-        (@(x':num).
-             ?(p':form). (x:num) = (x':num) /\ (p:form) = (p':form))
-        (@(p':form).
-             (x:num) =
-             (@(x':num).
-                  ?(p':form).
-                      (x:num) = (x':num) /\ (p:form) = (p':form)) /\
-             (p:form) = (p':form)) =
-        (A:num->form->A) (x:num) (p:form) [3]
+    thus (if exists x' p'. !! x p = !! x' p'
+     then A (@x'. exists p'. !! x p = !! x' p')
+          (@p'. !! x p = !! (@x'. exists p'. !! x p = !! x' p') p')
+     else if exists x' p'. !! x p = ?? x' p'
+          then B (@x'. exists p'. !! x p = ?? x' p')
+               (@p'. !! x p = ?? (@x'. exists p'. !! x p = ?? x' p') p')
+          else C (!! x p)) =
+    A x p
     proof
-      assume ?(x':num) (p':form).
-                 (x:num) = (x':num) /\ (p:form) = (p':form) [4];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC
-  [RIGHT_EXISTS_AND_THM;
-  EXISTS_REFL;
-  GSYM EXISTS_REFL;
-  SELECT_REFL;
-  CONV_RULE (LAND_CONV (ONCE_DEPTH_CONV SYM_CONV)) (SPEC_ALL SELECT_REFL)]),4;
-    (if ?(x':num) (p':form). (x:num) = (x':num) /\ (p:form) = (p':form)
-     then (A:num->form->A)
-          (@(x':num).
-               ?(p':form). (x:num) = (x':num) /\ (p:form) = (p':form))
-          (@(p':form).
-               (x:num) =
-               (@(x':num).
-                    ?(p':form).
-                        (x:num) = (x':num) /\ (p:form) = (p':form)) /\
-               (p:form) = (p':form))
-     else (C:form->A) ((!! :num->form->form) (x:num) (p:form))) =
-    (A:num->form->A) (x:num) (p:form) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []]),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (ASM_REWRITE_TAC [PRENEX_DISTINCT]),5;
-  !(x:num) (p:form).
-      (if ?(x':num) (p':form).
-              (?? :num->form->form) (x:num) (p:form) =
-              (!! :num->form->form) (x':num) (p':form)
-       then (A:num->form->A)
-            (@(x':num).
-                 ?(p':form).
-                     (?? :num->form->form) (x:num) (p:form) =
-                     (!! :num->form->form) (x':num) (p':form))
-            (@(p':form).
-                 (?? :num->form->form) (x:num) (p:form) =
-                 (!! :num->form->form)
-                 (@(x':num).
-                      ?(p':form).
-                          (?? :num->form->form) (x:num) (p:form) =
-                          (!! :num->form->form) (x':num) (p':form))
-                 (p':form))
-       else if ?(x':num) (p':form).
-                   (?? :num->form->form) (x:num) (p:form) =
-                   (?? :num->form->form) (x':num) (p':form)
-            then (B:num->form->A)
-                 (@(x':num).
-                      ?(p':form).
-                          (?? :num->form->form) (x:num) (p:form) =
-                          (?? :num->form->form) (x':num) (p':form))
-                 (@(p':form).
-                      (?? :num->form->form) (x:num) (p:form) =
-                      (?? :num->form->form)
-                      (@(x':num).
-                           ?(p':form).
-                               (?? :num->form->form) (x:num) (p:form) =
-                               (?? :num->form->form) (x':num) (p':form))
-                      (p':form))
-            else (C:form->A) ((?? :num->form->form) (x:num) (p:form))) =
-      (B:num->form->A) (x:num) (p:form) [6]
-  proof
+      A (@x'. exists p'. x = x' /\ p = p')
+      (@p'. x = (@x'. exists p'. x = x' /\ p = p') /\ p = p') =
+      A x p [sufficient3] by REWRITE_TAC
+        [RIGHT_EXISTS_AND_THM;
+        EXISTS_REFL;
+        GSYM EXISTS_REFL;
+        SELECT_REFL;
+        CONV_RULE (LAND_CONV (ONCE_DEPTH_CONV SYM_CONV)) (SPEC_ALL SELECT_REFL)];
+      (if exists x' p'. x = x' /\ p = p'
+       then A (@x'. exists p'. x = x' /\ p = p')
+            (@p'. x = (@x'. exists p'. x = x' /\ p = p') /\ p = p')
+       else C (!! x p)) =
+      A x p [sufficient2] by thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []], sufficient3;
+    qed by ASM_REWRITE_TAC [PRENEX_DISTINCT], sufficient2;
+  end;
+  now [branch2]
     let x be num;
     let p be form;
-    (?(x':num) (p':form). (x:num) = (x':num) /\ (p:form) = (p':form))
-    ==> (B:num->form->A)
-        (@(x':num).
-             ?(p':form). (x:num) = (x':num) /\ (p:form) = (p':form))
-        (@(p':form).
-             (x:num) =
-             (@(x':num).
-                  ?(p':form).
-                      (x:num) = (x':num) /\ (p:form) = (p':form)) /\
-             (p:form) = (p':form)) =
-        (B:num->form->A) (x:num) (p:form) [7]
+    thus (if exists x' p'. ?? x p = !! x' p'
+     then A (@x'. exists p'. ?? x p = !! x' p')
+          (@p'. ?? x p = !! (@x'. exists p'. ?? x p = !! x' p') p')
+     else if exists x' p'. ?? x p = ?? x' p'
+          then B (@x'. exists p'. ?? x p = ?? x' p')
+               (@p'. ?? x p = ?? (@x'. exists p'. ?? x p = ?? x' p') p')
+          else C (?? x p)) =
+    B x p
     proof
-      assume ?(x':num) (p':form).
-                 (x:num) = (x':num) /\ (p:form) = (p':form) [8];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC
-  [RIGHT_EXISTS_AND_THM;
-  EXISTS_REFL;
-  GSYM EXISTS_REFL;
-  SELECT_REFL;
-  CONV_RULE (LAND_CONV (ONCE_DEPTH_CONV SYM_CONV)) (SPEC_ALL SELECT_REFL)]),8;
-    (if ?(x':num) (p':form). (x:num) = (x':num) /\ (p:form) = (p':form)
-     then (B:num->form->A)
-          (@(x':num).
-               ?(p':form). (x:num) = (x':num) /\ (p:form) = (p':form))
-          (@(p':form).
-               (x:num) =
-               (@(x':num).
-                    ?(p':form).
-                        (x:num) = (x':num) /\ (p:form) = (p':form)) /\
-               (p:form) = (p':form))
-     else (C:form->A) ((?? :num->form->form) (x:num) (p:form))) =
-    (B:num->form->A) (x:num) (p:form) [9]
-      by MIZ3_HOL_BRANCHES [] 1 (thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []]),7;
-  qed by MIZ3_HOL_BRANCHES [] 1 (ASM_REWRITE_TAC [PRENEX_DISTINCT]),9;
-  !(r:form).
-      ~(?(x:num) (p:form).
-            (r:form) = (?? :num->form->form) (x:num) (p:form))
-      ==> ~(?(x:num) (p:form).
-                (r:form) = (!! :num->form->form) (x:num) (p:form))
-      ==> (if ?(x:num) (p:form).
-                  (r:form) = (!! :num->form->form) (x:num) (p:form)
-           then (A:num->form->A)
-                (@(x:num).
-                     ?(p:form).
-                         (r:form) =
-                         (!! :num->form->form) (x:num) (p:form))
-                (@(p:form).
-                     (r:form) =
-                     (!! :num->form->form)
-                     (@(x:num).
-                          ?(p:form).
-                              (r:form) =
-                              (!! :num->form->form) (x:num) (p:form))
-                     (p:form))
-           else if ?(x:num) (p:form).
-                       (r:form) =
-                       (?? :num->form->form) (x:num) (p:form)
-                then (B:num->form->A)
-                     (@(x:num).
-                          ?(p:form).
-                              (r:form) =
-                              (?? :num->form->form) (x:num) (p:form))
-                     (@(p:form).
-                          (r:form) =
-                          (?? :num->form->form)
-                          (@(x:num).
-                               ?(p:form).
-                                   (r:form) =
-                                   (?? :num->form->form) (x:num)
-                                   (p:form))
-                          (p:form))
-                else (C:form->A) (r:form)) =
-          (C:form->A) (r:form) [10]
-  proof
+      B (@x'. exists p'. x = x' /\ p = p')
+      (@p'. x = (@x'. exists p'. x = x' /\ p = p') /\ p = p') =
+      B x p [sufficient5] by REWRITE_TAC
+        [RIGHT_EXISTS_AND_THM;
+        EXISTS_REFL;
+        GSYM EXISTS_REFL;
+        SELECT_REFL;
+        CONV_RULE (LAND_CONV (ONCE_DEPTH_CONV SYM_CONV)) (SPEC_ALL SELECT_REFL)];
+      (if exists x' p'. x = x' /\ p = p'
+       then B (@x'. exists p'. x = x' /\ p = p')
+            (@p'. x = (@x'. exists p'. x = x' /\ p = p') /\ p = p')
+       else C (?? x p)) =
+      B x p [sufficient4] by thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []], sufficient5;
+    qed by ASM_REWRITE_TAC [PRENEX_DISTINCT], sufficient4;
+  end;
+  now [branch3]
     let r be form;
-    assume ~(?(x:num) (p:form).
-                 (r:form) = (?? :num->form->form) (x:num) (p:form)) [11];
-    assume ~(?(x:num) (p:form).
-                 (r:form) = (!! :num->form->form) (x:num) (p:form)) [12];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [PRENEX_DISTINCT]),12,11;
-  (!(x:num) (p:form).
-       (if ?(x':num) (p':form).
-               (!! :num->form->form) (x:num) (p:form) =
-               (!! :num->form->form) (x':num) (p':form)
-        then (A:num->form->A)
-             (@(x':num).
-                  ?(p':form).
-                      (!! :num->form->form) (x:num) (p:form) =
-                      (!! :num->form->form) (x':num) (p':form))
-             (@(p':form).
-                  (!! :num->form->form) (x:num) (p:form) =
-                  (!! :num->form->form)
-                  (@(x':num).
-                       ?(p':form).
-                           (!! :num->form->form) (x:num) (p:form) =
-                           (!! :num->form->form) (x':num) (p':form))
-                  (p':form))
-        else if ?(x':num) (p':form).
-                    (!! :num->form->form) (x:num) (p:form) =
-                    (?? :num->form->form) (x':num) (p':form)
-             then (B:num->form->A)
-                  (@(x':num).
-                       ?(p':form).
-                           (!! :num->form->form) (x:num) (p:form) =
-                           (?? :num->form->form) (x':num) (p':form))
-                  (@(p':form).
-                       (!! :num->form->form) (x:num) (p:form) =
-                       (?? :num->form->form)
-                       (@(x':num).
-                            ?(p':form).
-                                (!! :num->form->form) (x:num) (p:form) =
-                                (?? :num->form->form) (x':num)
-                                (p':form))
-                       (p':form))
-             else (C:form->A) ((!! :num->form->form) (x:num) (p:form))) =
-       (A:num->form->A) (x:num) (p:form)) /\
-  (!(x:num) (p:form).
-       (if ?(x':num) (p':form).
-               (?? :num->form->form) (x:num) (p:form) =
-               (!! :num->form->form) (x':num) (p':form)
-        then (A:num->form->A)
-             (@(x':num).
-                  ?(p':form).
-                      (?? :num->form->form) (x:num) (p:form) =
-                      (!! :num->form->form) (x':num) (p':form))
-             (@(p':form).
-                  (?? :num->form->form) (x:num) (p:form) =
-                  (!! :num->form->form)
-                  (@(x':num).
-                       ?(p':form).
-                           (?? :num->form->form) (x:num) (p:form) =
-                           (!! :num->form->form) (x':num) (p':form))
-                  (p':form))
-        else if ?(x':num) (p':form).
-                    (?? :num->form->form) (x:num) (p:form) =
-                    (?? :num->form->form) (x':num) (p':form)
-             then (B:num->form->A)
-                  (@(x':num).
-                       ?(p':form).
-                           (?? :num->form->form) (x:num) (p:form) =
-                           (?? :num->form->form) (x':num) (p':form))
-                  (@(p':form).
-                       (?? :num->form->form) (x:num) (p:form) =
-                       (?? :num->form->form)
-                       (@(x':num).
-                            ?(p':form).
-                                (?? :num->form->form) (x:num) (p:form) =
-                                (?? :num->form->form) (x':num)
-                                (p':form))
-                       (p':form))
-             else (C:form->A) ((?? :num->form->form) (x:num) (p:form))) =
-       (B:num->form->A) (x:num) (p:form)) /\
-  (!(r:form).
-       ~(?(x:num) (p:form).
-             (r:form) = (!! :num->form->form) (x:num) (p:form)) /\
-       ~(?(x:num) (p:form).
-             (r:form) = (?? :num->form->form) (x:num) (p:form))
-       ==> (if ?(x:num) (p:form).
-                   (r:form) = (!! :num->form->form) (x:num) (p:form)
-            then (A:num->form->A)
-                 (@(x:num).
-                      ?(p:form).
-                          (r:form) =
-                          (!! :num->form->form) (x:num) (p:form))
-                 (@(p:form).
-                      (r:form) =
-                      (!! :num->form->form)
-                      (@(x:num).
-                           ?(p:form).
-                               (r:form) =
-                               (!! :num->form->form) (x:num) (p:form))
-                      (p:form))
-            else if ?(x:num) (p:form).
-                        (r:form) =
-                        (?? :num->form->form) (x:num) (p:form)
-                 then (B:num->form->A)
-                      (@(x:num).
-                           ?(p:form).
-                               (r:form) =
-                               (?? :num->form->form) (x:num) (p:form))
-                      (@(p:form).
-                           (r:form) =
-                           (?? :num->form->form)
-                           (@(x:num).
-                                ?(p:form).
-                                    (r:form) =
-                                    (?? :num->form->form) (x:num)
-                                    (p:form))
-                           (p:form))
-                 else (C:form->A) (r:form)) =
-           (C:form->A) (r:form)) [13]
-    by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,6,10;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [PPAT_DEF]),13;
+    assume ~(exists x p. r = !! x p) [hyp3];
+    assume ~(exists x p. r = ?? x p) [hyp4];
+    thus (if exists x p. r = !! x p
+     then A (@x. exists p. r = !! x p)
+          (@p. r = !! (@x. exists p. r = !! x p) p)
+     else if exists x p. r = ?? x p
+          then B (@x. exists p. r = ?? x p)
+               (@p. r = ?? (@x. exists p. r = ?? x p) p)
+          else C r) =
+    C r by ASM_REWRITE_TAC [PRENEX_DISTINCT], hyp3, hyp4;
+  end;
+  (forall x p.
+       (if exists x' p'. !! x p = !! x' p'
+        then A (@x'. exists p'. !! x p = !! x' p')
+             (@p'. !! x p = !! (@x'. exists p'. !! x p = !! x' p') p')
+        else if exists x' p'. !! x p = ?? x' p'
+             then B (@x'. exists p'. !! x p = ?? x' p')
+                  (@p'.
+                       !! x p = ?? (@x'. exists p'. !! x p = ?? x' p') p')
+             else C (!! x p)) =
+       A x p) /\
+  (forall x p.
+       (if exists x' p'. ?? x p = !! x' p'
+        then A (@x'. exists p'. ?? x p = !! x' p')
+             (@p'. ?? x p = !! (@x'. exists p'. ?? x p = !! x' p') p')
+        else if exists x' p'. ?? x p = ?? x' p'
+             then B (@x'. exists p'. ?? x p = ?? x' p')
+                  (@p'.
+                       ?? x p = ?? (@x'. exists p'. ?? x p = ?? x' p') p')
+             else C (?? x p)) =
+       B x p) /\
+  (forall r.
+       ~(exists x p. r = !! x p) /\ ~(exists x p. r = ?? x p)
+       ==> (if exists x p. r = !! x p
+            then A (@x. exists p. r = !! x p)
+                 (@p. r = !! (@x. exists p. r = !! x p) p)
+            else if exists x p. r = ?? x p
+                 then B (@x. exists p. r = ?? x p)
+                      (@p. r = ?? (@x. exists p. r = ?? x p) p)
+                 else C r) =
+           C r) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3;
+qed by REWRITE_TAC [PPAT_DEF], sufficient;
 |miz}));;
 
 let SIZE_REC = Miz3_inline.prove
  (`!H. (!f g x. (!z. size z < size x ==> (f z = g z)) ==> (H f x = H g x))
        ==> (?f. !x. f x = H f x)`,
-  ("@binding:Logic/prenex.ml:234:4:SIZE_REC:0", {miz|!(H:(form->?191075)->form->?191075).
-    (!(f:form->?191075) (g:form->?191075) (x:form).
-         (!(z:form).
-              (size:form->num) (z:form) < (size:form->num) (x:form)
-              ==> (f:form->?191075) (z:form) =
-                  (g:form->?191075) (z:form))
-         ==> (H:(form->?191075)->form->?191075) (f:form->?191075)
-             (x:form) =
-             (H:(form->?191075)->form->?191075) (g:form->?191075)
-             (x:form))
-    ==> (?(f:form->?191075).
-             !(x:form).
-                 (f:form->?191075) (x:form) =
-                 (H:(form->?191075)->form->?191075) (f:form->?191075)
-                 (x:form)) [1]
+  ("@binding:Logic/prenex.ml:234:4:SIZE_REC:0", {miz|!(H:(form->?191075)->form->?191075). ((forall f g x.
+     (forall z. size z < size x ==> f z = g z) ==> H f x = H g x)
+==> (exists f. forall x. f x = H f x))
 proof
-  (WF:(form->form->bool)->bool)
-  (\(z:form) (x:form).
-       (size:form->num) (z:form) < (size:form->num) (x:form)) [2]
-    by REWRITE_TAC [REWRITE_RULE [MEASURE] WF_MEASURE];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC WF_REC),2;
+  WF (\z x. size z < size x) [sufficient] by REWRITE_TAC [REWRITE_RULE [MEASURE] WF_MEASURE];
+qed by MATCH_MP_TAC WF_REC, sufficient;
 |miz}));;
 
 let PRENEX_RIGHT_EXISTENCE = Miz3_inline.prove
@@ -8524,731 +6231,235 @@ let PRENEX_RIGHT_FORALL = Miz3_inline.prove
 parameter v be num->A;
 parameter p q be form;
 parameter x be num;
-~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-  {})
-==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((!! :num->form->form)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form))))
-    ((p:form) -->
-     (formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),
-       (V:num->term)
-       ((VARIANT:(num->bool)->num)
-       ((FV:form->num->bool) (p:form) UNION
-        (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form)))))
-     (V:num->term))
-     (q:form))) [1]
+~(Dom M = {})
+==> holds M v (p --> !! x q) =
+    holds M v
+    (!! (VARIANT (FV p UNION FV (!! x q)))
+    (p -->
+     formsubst (valmod (x,V (VARIANT (FV p UNION FV (!! x q)))) V) q)) [1]
 proof
-  assume ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {}) [2];
-  !(y:num).
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form))) =
-      (y:num)
-      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((!! :num->form->form) (y:num)
-          ((p:form) -->
-           (formsubst:(num->term)->form->form)
-           ((valmod:num#term->(num->term)->num->term)
-            ((x:num),(V:num->term) (y:num))
-           (V:num->term))
-           (q:form))) [3]
+  assume ~(Dom M = {}) [2];
+  !y.
+      VARIANT (FV p UNION FV (!! x q)) = y
+      ==> holds M v (p --> !! x q) =
+          holds M v (!! y (p --> formsubst (valmod (x,V y) V) q)) [3]
   proof
     let y be num;
-    assume (VARIANT:(num->bool)->num)
-           ((FV:form->num->bool) (p:form) UNION
-            (FV:form->num->bool)
-            ((!! :num->form->form) (x:num) (q:form))) =
-           (y:num) [4];
-    ~((VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form))) IN
-      (FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form))) [5]
+    assume VARIANT (FV p UNION FV (!! x q)) = y [4];
+    ~(VARIANT (FV p UNION FV (!! x q)) IN FV p UNION FV (!! x q)) [5]
       by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [VARIANT_THM; GSYM FV]),2,4;
-    ~((y:num) IN
-      (FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form))) [6]
+    ~(y IN FV p UNION FV (!! x q)) [6]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (EXPAND_TAC "y"),2,4,5;
-    ~((y:num) IN (FV:form->num->bool) (p:form)) /\
-    ~((y:num) IN
-      (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form))) [7]
+    ~(y IN FV p) /\ ~(y IN FV (!! x q)) [7]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM DE_MORGAN_THM; GSYM IN_UNION]),2,4,6;
-    ~((y:num) IN
-      (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form)))
-    ==> ~((y:num) IN (FV:form->num->bool) (p:form))
-    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) -->
-         (!! :num->form->form) (y:num)
-         ((formsubst:(num->term)->form->form)
-          ((valmod:num#term->(num->term)->num->term)
-           ((x:num),(V:num->term) (y:num))
-          (V:num->term))
-         (q:form))) /\
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) -->
-         (!! :num->form->form) (y:num)
-         ((formsubst:(num->term)->form->form)
-          ((valmod:num#term->(num->term)->num->term)
-           ((x:num),(V:num->term) (y:num))
-          (V:num->term))
-         (q:form))) =
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((!! :num->form->form) (y:num)
-        ((p:form) -->
-         (formsubst:(num->term)->form->form)
-         ((valmod:num#term->(num->term)->num->term)
-          ((x:num),(V:num->term) (y:num))
-         (V:num->term))
-         (q:form))) [8]
+    ~(y IN FV (!! x q))
+    ==> ~(y IN FV p)
+    ==> holds M v (p --> !! x q) =
+    holds M v (p --> !! y (formsubst (valmod (x,V y) V) q)) /\
+    holds M v (p --> !! y (formsubst (valmod (x,V y) V) q)) =
+    holds M v (!! y (p --> formsubst (valmod (x,V y) V) q)) [8]
     proof
-      assume ~((y:num) IN
-               (FV:form->num->bool)
-               ((!! :num->form->form) (x:num) (q:form))) [9];
-      assume ~((y:num) IN (FV:form->num->bool) (p:form)) [10];
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      (p:form)
-      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((!! :num->form->form) (x:num) (q:form)) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((!! :num->form->form) (y:num)
-          ((formsubst:(num->term)->form->form)
-           ((valmod:num#term->(num->term)->num->term)
-            ((x:num),(V:num->term) (y:num))
-           (V:num->term))
-          (q:form))) [11]
+      assume ~(y IN FV (!! x q)) [9];
+      assume ~(y IN FV p) [10];
+      holds M v p
+      ==> holds M v (!! x q) =
+          holds M v (!! y (formsubst (valmod (x,V y) V) q)) [11]
       proof
-        assume (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               (p:form) [12];
-        !(a:A).
-            ((a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                 (v:num->A))
-                 (q:form)) =
-            ((a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                  ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                  (v:num->A)) o
-                  (valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (y:num))
-                  (V:num->term))
-                 (q:form)) [13]
+        assume holds M v p [12];
+        !a.
+            (a IN Dom M ==> holds M (valmod (x,a) v) q) =
+            (a IN Dom M
+             ==> holds M
+                 (termval M (valmod (y,a) v) o valmod (x,V y) V)
+                 q) [13]
         proof
           let a be A;
-          (a:A) IN
-          (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-              ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-              (v:num->A))
-              (q:form) =
-              (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-              ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-               (v:num->A)) o
-               (valmod:num#term->(num->term)->num->term)
-               ((x:num),(V:num->term) (y:num))
-               (V:num->term))
-              (q:form) [14]
+          a IN Dom M
+          ==> holds M (valmod (x,a) v) q =
+              holds M (termval M (valmod (y,a) v) o valmod (x,V y) V) q [14]
           proof
-            assume (a:A) IN
-                   (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) [15];
-            !(z:num).
-                (z:num) IN (FV:form->num->bool) (q:form)
-                ==> (valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                    (v:num->A)
-                    (z:num) =
-                    ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                     (v:num->A)) o
-                     (valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (z:num) [16]
+            assume a IN Dom M [15];
+            !z.
+                z IN FV q
+                ==> valmod (x,a) v z =
+                    (termval M (valmod (y,a) v) o valmod (x,V y) V) z [16]
             proof
               let z be num;
-              (z:num) IN (FV:form->num->bool) (q:form)
-              ==> (valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                  (v:num->A)
-                  (z:num) =
-                  ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                   (v:num->A)) o
-                   (valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (z:num) [17]
+              z IN FV q
+              ==> valmod (x,a) v z =
+                  (termval M (valmod (y,a) v) o valmod (x,V y) V) z [17]
               proof
-                assume (z:num) IN (FV:form->num->bool) (q:form) [18];
-                (z:num) = (x:num)
-                ==> (a:A) =
-                    (termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (\(y':num).
-                         if (y':num) = (y:num)
-                         then (a:A)
-                         else (v:num->A) (y':num))
-                    (if (T:bool)
-                     then (V:num->term) (y:num)
-                     else (V:num->term) (z:num)) [19]
+                assume z IN FV q [18];
+                z = x
+                ==> a =
+                    termval M (\y'. if y' = y then a else v y')
+                    (if T then V y else V z) [19]
                 proof
-                  assume (z:num) = (x:num) [20];
+                  assume z = x [20];
                 qed
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [termval]),2,4,10,9,12,15,18,20;
-                ~((z:num) = (x:num))
-                ==> (v:num->A) (z:num) =
-                    (termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (\(y':num).
-                         if (y':num) = (y:num)
-                         then (a:A)
-                         else (v:num->A) (y':num))
-                    (if (F:bool)
-                     then (V:num->term) (y:num)
-                     else (V:num->term) (z:num)) [21]
+                ~(z = x)
+                ==> v z =
+                    termval M (\y'. if y' = y then a else v y')
+                    (if F then V y else V z) [21]
                 proof
-                  assume ~((z:num) = (x:num)) [22];
-                  (z:num) = (y:num) ==> (v:num->A) (z:num) = (a:A) [23]
+                  assume ~(z = x) [22];
+                  z = y ==> v z = a [23]
                   proof
-                    assume (z:num) = (y:num) [24];
-                    ~((y:num) IN (FV:form->num->bool) (q:form) /\
-                      ~((y:num) = (x:num)))
-                    ==> (v:num->A) (y:num) = (a:A) [25]
+                    assume z = y [24];
+                    ~(y IN FV q /\ ~(y = x)) ==> v y = a [25]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,4,10,12,15,18,22,24;
-                    ~((y:num) IN
-                      (FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (q:form)))
-                    ==> (v:num->A) (z:num) = (a:A) [26]
+                    ~(y IN FV (!! x q)) ==> v z = a [26]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FV; IN_DELETE]),2,4,10,12,15,18,22,24,25;
-                    (v:num->A) (z:num) = (a:A) [27]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(y IN FV(!!x q))")),2,4,10,9,12,15,18,22,24,26;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),2,4,10,9,12,15,18,22,24,27;
-                  ~((z:num) = (y:num))
-                  ==> (v:num->A) (z:num) = (v:num->A) (z:num) [28]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(y IN FV(!!x q))")),2,4,10,9,12,15,18,22,24,26;
+                  ~(z = y) ==> v z = v z [27]
                   proof
-                    assume ~((z:num) = (y:num)) [29];
+                    assume ~(z = y) [28];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC []),2,4,10,9,12,15,18,22,29;
-                  (v:num->A) (z:num) =
-                  (if (z:num) = (y:num)
-                   then (a:A)
-                   else (v:num->A) (z:num)) [30]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,12,15,18,22,23,28;
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC []),2,4,10,9,12,15,18,22,28;
+                  v z = (if z = y then a else v z) [29]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,12,15,18,22,23,27;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [termval]),2,4,10,9,12,15,18,22,30;
-                (if (z:num) = (x:num)
-                 then (a:A)
-                 else (v:num->A) (z:num)) =
-                (termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (\(y':num).
-                     if (y':num) = (y:num)
-                     then (a:A)
-                     else (v:num->A) (y':num))
-                (if (z:num) = (x:num)
-                 then (V:num->term) (y:num)
-                 else (V:num->term) (z:num)) [31]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [termval]),2,4,10,9,12,15,18,22,29;
+                (if z = x then a else v z) =
+                termval M (\y'. if y' = y then a else v y')
+                (if z = x then V y else V z) [30]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,12,15,18,19,21;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [valmod; o_THM]),2,4,10,9,12,15,18,31;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [valmod; o_THM]),2,4,10,9,12,15,18,30;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),2,4,10,9,12,15,17;
-            !(x':num).
-                (x':num) IN (FV:form->num->bool) (q:form)
-                ==> (valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                    (v:num->A)
-                    (x':num) =
-                    ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                     (v:num->A)) o
-                     (valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (x':num) [32]
+            !x'.
+                x' IN FV q
+                ==> valmod (x,a) v x' =
+                    (termval M (valmod (y,a) v) o valmod (x,V y) V) x' [31]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num")),2,4,10,9,12,15,16;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,12,15,32;
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,12,15,31;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (TAUT (parse_term "(a ==> (b <=> c)) ==> ((a ==> b) <=> (a ==> c))"))),2,4,10,9,12,14;
-        (\(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                 (v:num->A))
-                 (q:form)) =
-        (\(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                  ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                  (v:num->A)) o
-                  (valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (y:num))
-                  (V:num->term))
-                 (q:form)) [33]
+        (\a. a IN Dom M ==> holds M (valmod (x,a) v) q) =
+        (\a.
+             a IN Dom M
+             ==> holds M
+                 (termval M (valmod (y,a) v) o valmod (x,V y) V)
+                 q) [32]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABS_TAC),2,4,10,9,12,13;
-        (!(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                 (v:num->A))
-                 (q:form)) =
-        (!(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                  ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                  (v:num->A)) o
-                  (valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (y:num))
-                  (V:num->term))
-                 (q:form)) [34]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (AP_TERM_TAC),2,4,10,9,12,33;
+        (!a. a IN Dom M ==> holds M (valmod (x,a) v) q) =
+        (!a.
+             a IN Dom M
+             ==> holds M
+                 (termval M (valmod (y,a) v) o valmod (x,V y) V)
+                 q) [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (AP_TERM_TAC),2,4,10,9,12,32;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS; HOLDS_FORMSUBST]),2,4,10,9,12,34;
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           ((!! :num->form->form) (x:num) (q:form))) =
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           ((!! :num->form->form) (y:num)
-           ((formsubst:(num->term)->form->form)
-            ((valmod:num#term->(num->term)->num->term)
-             ((x:num),(V:num->term) (y:num))
-            (V:num->term))
-           (q:form)))) [35]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS; HOLDS_FORMSUBST]),2,4,10,9,12,33;
+      (holds M v p ==> holds M v (!! x q)) =
+      (holds M v p
+       ==> holds M v (!! y (formsubst (valmod (x,V y) V) q))) [34]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
   (TAUT (parse_term "(a ==> (b <=> c)) ==> ((a ==> b) <=> (a ==> c))"))),2,4,10,9,11;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (!! :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) [36]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [holds]),2,4,10,9,35;
-      !(a:A) (v:num->A).
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A)) (v:num->A))
-          (p:form) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          (p:form) [37]
+      holds M v (p --> !! x q) =
+      holds M v (p --> !! y (formsubst (valmod (x,V y) V) q)) [35]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [holds]),2,4,10,9,34;
+      !a v. holds M (valmod (y,a) v) p = holds M v p [36]
       proof
         let a be A;
         let v be num->A;
-        !(x':num).
-            (x':num) IN (FV:form->num->bool) (p:form)
-            ==> (valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A)
-                (x':num) =
-                (v:num->A) (x':num) [38]
+        !x'. x' IN FV p ==> valmod (y,a) v x' = v x' [37]
         proof
           let x' be num;
-          (x':num) = (y:num)
-          ==> (x':num) IN (FV:form->num->bool) (p:form)
-          ==> (a:A) = (v:num->A) (x':num) [39]
+          x' = y ==> x' IN FV p ==> a = v x' [38]
           proof
-            assume (x':num) = (y:num) [40];
+            assume x' = y [39];
           qed
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,40;
-          ~((x':num) = (y:num))
-          ==> (x':num) IN (FV:form->num->bool) (p:form)
-          ==> (v:num->A) (x':num) = (v:num->A) (x':num) [41]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,39;
+          ~(x' = y) ==> x' IN FV p ==> v x' = v x' [40]
           proof
-            assume ~((x':num) = (y:num)) [42];
+            assume ~(x' = y) [41];
           qed
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,42;
-          (x':num) IN (FV:form->num->bool) (p:form)
-          ==> (if (x':num) = (y:num)
-               then (a:A)
-               else (v:num->A) (x':num)) =
-              (v:num->A) (x':num) [43]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,39,41;
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,41;
+          x' IN FV p ==> (if x' = y then a else v x') = v x' [42]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,38,40;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),2,4,10,9,43;
-        !(x:num).
-            (x:num) IN (FV:form->num->bool) (p:form)
-            ==> (valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A)
-                (x:num) =
-                (v:num->A) (x:num) [44]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_TAC),2,4,10,9,38;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),2,4,10,9,42;
+        !x. x IN FV p ==> valmod (y,a) v x = v x [43]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_TAC),2,4,10,9,37;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,44;
-      !(v:num->A) (a:A).
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A)) (v:num->A))
-          (p:form) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          (p:form) [45]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT GEN_TAC),2,4,10,9,37;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      (p:form)
-      ==> ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form)
-           ==> (!(a:A).
-                    (a:A) IN
-                    (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                        ((valmod:num#A->(num->A)->num->A)
-                         ((y:num),(a:A))
-                        (v:num->A))
-                        ((formsubst:(num->term)->form->form)
-                         ((valmod:num#term->(num->term)->num->term)
-                          ((x:num),(V:num->term) (y:num))
-                         (V:num->term))
-                        (q:form)))) =
-          (!(a:A).
-               (a:A) IN
-               (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   (v:num->A)
-                   (p:form)
-               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                   (v:num->A))
-                   ((formsubst:(num->term)->form->form)
-                    ((valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                    (V:num->term))
-                   (q:form))) [46]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,43;
+      !v a. holds M (valmod (y,a) v) p = holds M v p [44]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT GEN_TAC),2,4,10,9,36;
+      holds M v p
+      ==> (holds M v p
+           ==> (!a.
+                    a IN Dom M
+                    ==> holds M (valmod (y,a) v)
+                        (formsubst (valmod (x,V y) V) q))) =
+          (!a.
+               a IN Dom M
+               ==> holds M v p
+               ==> holds M (valmod (y,a) v)
+                   (formsubst (valmod (x,V y) V) q)) [45]
       proof
-        assume (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               (p:form) [47];
+        assume holds M v p [46];
       qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,47;
-      ~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-      ==> ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form)
-           ==> (!(a:A).
-                    (a:A) IN
-                    (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                        ((valmod:num#A->(num->A)->num->A)
-                         ((y:num),(a:A))
-                        (v:num->A))
-                        ((formsubst:(num->term)->form->form)
-                         ((valmod:num#term->(num->term)->num->term)
-                          ((x:num),(V:num->term) (y:num))
-                         (V:num->term))
-                        (q:form)))) =
-          (!(a:A).
-               (a:A) IN
-               (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   (v:num->A)
-                   (p:form)
-               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                   (v:num->A))
-                   ((formsubst:(num->term)->form->form)
-                    ((valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                    (V:num->term))
-                   (q:form))) [48]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,46;
+      ~holds M v p
+      ==> (holds M v p
+           ==> (!a.
+                    a IN Dom M
+                    ==> holds M (valmod (y,a) v)
+                        (formsubst (valmod (x,V y) V) q))) =
+          (!a.
+               a IN Dom M
+               ==> holds M v p
+               ==> holds M (valmod (y,a) v)
+                   (formsubst (valmod (x,V y) V) q)) [47]
       proof
-        assume ~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (p:form) [49];
+        assume ~holds M v p [48];
       qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,49;
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (!(a:A).
-                (a:A) IN
-                (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                    (v:num->A))
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (q:form)))) =
-      (!(a:A).
-           (a:A) IN
-           (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               (p:form)
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-               (v:num->A))
-               ((formsubst:(num->term)->form->form)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((x:num),(V:num->term) (y:num))
-                (V:num->term))
-               (q:form))) [50]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "holds M (v:num->A) p")),2,4,10,9,46,48;
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (!(a:A).
-                (a:A) IN
-                (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                    (v:num->A))
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (q:form)))) =
-      (!(a:A).
-           (a:A) IN
-           (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-               (v:num->A))
-               (p:form)
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-               (v:num->A))
-               ((formsubst:(num->term)->form->form)
-                ((valmod:num#term->(num->term)->num->term)
-                 ((x:num),(V:num->term) (y:num))
-                (V:num->term))
-               (q:form))) [51] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!v a:A. holds M (valmod (y,a) v) p = holds M v p")
-  (fun th -> REWRITE_TAC [th])),2,4,10,9,45,50;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (!! :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((!! :num->form->form) (y:num)
-      ((p:form) -->
-       (formsubst:(num->term)->form->form)
-       ((valmod:num#term->(num->term)->num->term)
-        ((x:num),(V:num->term) (y:num))
-       (V:num->term))
-       (q:form))) [52]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS]),2,4,10,9,51;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (!! :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) /\
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (!! :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((!! :num->form->form) (y:num)
-      ((p:form) -->
-       (formsubst:(num->term)->form->form)
-       ((valmod:num#term->(num->term)->num->term)
-        ((x:num),(V:num->term) (y:num))
-       (V:num->term))
-       (q:form))) [53]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),2,4,10,9,36,52;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ALL_TAC),2,4,10,9,53;
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) -->
-     (!! :num->form->form) (y:num)
-     ((formsubst:(num->term)->form->form)
-      ((valmod:num#term->(num->term)->num->term)
-       ((x:num),(V:num->term) (y:num))
-      (V:num->term))
-     (q:form))) /\
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) -->
-     (!! :num->form->form) (y:num)
-     ((formsubst:(num->term)->form->form)
-      ((valmod:num#term->(num->term)->num->term)
-       ((x:num),(V:num->term) (y:num))
-      (V:num->term))
-     (q:form))) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((!! :num->form->form) (y:num)
-    ((p:form) -->
-     (formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),(V:num->term) (y:num))
-     (V:num->term))
-     (q:form))) [54] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "~(y IN FV(p)) /\\ ~(y IN FV(!!x q))")
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,48;
+      (holds M v p
+       ==> (!a.
+                a IN Dom M
+                ==> holds M (valmod (y,a) v)
+                    (formsubst (valmod (x,V y) V) q))) =
+      (!a.
+           a IN Dom M
+           ==> holds M v p
+           ==> holds M (valmod (y,a) v)
+               (formsubst (valmod (x,V y) V) q)) [49]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "holds M (v:num->A) p")),2,4,10,9,45,47;
+      (holds M v p
+       ==> (!a.
+                a IN Dom M
+                ==> holds M (valmod (y,a) v)
+                    (formsubst (valmod (x,V y) V) q))) =
+      (!a.
+           a IN Dom M
+           ==> holds M (valmod (y,a) v) p
+           ==> holds M (valmod (y,a) v)
+               (formsubst (valmod (x,V y) V) q)) [50] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!v a:A. holds M (valmod (y,a) v) p = holds M v p")
+  (fun th -> REWRITE_TAC [th])),2,4,10,9,44,49;
+      holds M v (p --> !! y (formsubst (valmod (x,V y) V) q)) =
+      holds M v (!! y (p --> formsubst (valmod (x,V y) V) q)) [51]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS]),2,4,10,9,50;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),2,4,10,9,35,51;
+    holds M v (p --> !! x q) =
+    holds M v (p --> !! y (formsubst (valmod (x,V y) V) q)) /\
+    holds M v (p --> !! y (formsubst (valmod (x,V y) V) q)) =
+    holds M v (!! y (p --> formsubst (valmod (x,V y) V) q)) [52] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "~(y IN FV(p)) /\\ ~(y IN FV(!!x q))")
   STRIP_ASSUME_TAC),2,4,7,8;
-    ?(y':bool).
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-        (y':bool) /\
-        (y':bool) =
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((!! :num->form->form) (y:num)
-        ((p:form) -->
-         (formsubst:(num->term)->form->form)
-         ((valmod:num#term->(num->term)->num->term)
-          ((x:num),(V:num->term) (y:num))
-         (V:num->term))
-         (q:form))) [55]
+    ?y'.
+    holds M v (p --> !! x q) = y' /\
+    y' = holds M v (!! y (p --> formsubst (valmod (x,V y) V) q)) [53]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
   (parse_term
-     "holds M (v:num->A)\n                    (p --> !!y (formsubst (valmod (x,V y) V) q))")),2,4,54;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_TRANS),2,4,55;
+     "holds M (v:num->A)\n                    (p --> !!y (formsubst (valmod (x,V y) V) q))")),2,4,52;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_TRANS),2,4,53;
 qed
   by MIZ3_HOL_BRANCHES [""] 1 (ABBREV_TAC (parse_term "y = VARIANT (FV(p) UNION FV(!!x q))")),2,3;
 |miz}));;
@@ -9263,734 +6474,231 @@ let PRENEX_RIGHT_EXISTS = Miz3_inline.prove
 parameter v be num->A;
 parameter p q be form;
 parameter x be num;
-~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-  {})
-==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((?? :num->form->form)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form))))
-    ((p:form) -->
-     (formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),
-       (V:num->term)
-       ((VARIANT:(num->bool)->num)
-       ((FV:form->num->bool) (p:form) UNION
-        (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form)))))
-     (V:num->term))
-     (q:form))) [1]
+~(Dom M = {})
+==> holds M v (p --> ?? x q) =
+    holds M v
+    (?? (VARIANT (FV p UNION FV (?? x q)))
+    (p -->
+     formsubst (valmod (x,V (VARIANT (FV p UNION FV (?? x q)))) V) q)) [1]
 proof
-  assume ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {}) [2];
-  !(y:num).
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form))) =
-      (y:num)
-      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((?? :num->form->form) (y:num)
-          ((p:form) -->
-           (formsubst:(num->term)->form->form)
-           ((valmod:num#term->(num->term)->num->term)
-            ((x:num),(V:num->term) (y:num))
-           (V:num->term))
-           (q:form))) [3]
+  assume ~(Dom M = {}) [2];
+  !y.
+      VARIANT (FV p UNION FV (?? x q)) = y
+      ==> holds M v (p --> ?? x q) =
+          holds M v (?? y (p --> formsubst (valmod (x,V y) V) q)) [3]
   proof
     let y be num;
-    assume (VARIANT:(num->bool)->num)
-           ((FV:form->num->bool) (p:form) UNION
-            (FV:form->num->bool)
-            ((?? :num->form->form) (x:num) (q:form))) =
-           (y:num) [4];
-    ~((VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form))) IN
-      (FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form))) [5]
+    assume VARIANT (FV p UNION FV (?? x q)) = y [4];
+    ~(VARIANT (FV p UNION FV (?? x q)) IN FV p UNION FV (?? x q)) [5]
       by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [VARIANT_THM; GSYM FV]),2,4;
-    ~((y:num) IN
-      (FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form))) [6]
+    ~(y IN FV p UNION FV (?? x q)) [6]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (EXPAND_TAC "y"),2,4,5;
-    ~((y:num) IN (FV:form->num->bool) (p:form)) /\
-    ~((y:num) IN
-      (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form))) [7]
+    ~(y IN FV p) /\ ~(y IN FV (?? x q)) [7]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM DE_MORGAN_THM; GSYM IN_UNION]),2,4,6;
-    ~((y:num) IN
-      (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form)))
-    ==> ~((y:num) IN (FV:form->num->bool) (p:form))
-    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) -->
-         (?? :num->form->form) (y:num)
-         ((formsubst:(num->term)->form->form)
-          ((valmod:num#term->(num->term)->num->term)
-           ((x:num),(V:num->term) (y:num))
-          (V:num->term))
-         (q:form))) /\
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) -->
-         (?? :num->form->form) (y:num)
-         ((formsubst:(num->term)->form->form)
-          ((valmod:num#term->(num->term)->num->term)
-           ((x:num),(V:num->term) (y:num))
-          (V:num->term))
-         (q:form))) =
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((?? :num->form->form) (y:num)
-        ((p:form) -->
-         (formsubst:(num->term)->form->form)
-         ((valmod:num#term->(num->term)->num->term)
-          ((x:num),(V:num->term) (y:num))
-         (V:num->term))
-         (q:form))) [8]
+    ~(y IN FV (?? x q))
+    ==> ~(y IN FV p)
+    ==> holds M v (p --> ?? x q) =
+    holds M v (p --> ?? y (formsubst (valmod (x,V y) V) q)) /\
+    holds M v (p --> ?? y (formsubst (valmod (x,V y) V) q)) =
+    holds M v (?? y (p --> formsubst (valmod (x,V y) V) q)) [8]
     proof
-      assume ~((y:num) IN
-               (FV:form->num->bool)
-               ((?? :num->form->form) (x:num) (q:form))) [9];
-      assume ~((y:num) IN (FV:form->num->bool) (p:form)) [10];
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      (p:form)
-      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((?? :num->form->form) (x:num) (q:form)) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          ((?? :num->form->form) (y:num)
-          ((formsubst:(num->term)->form->form)
-           ((valmod:num#term->(num->term)->num->term)
-            ((x:num),(V:num->term) (y:num))
-           (V:num->term))
-          (q:form))) [11]
+      assume ~(y IN FV (?? x q)) [9];
+      assume ~(y IN FV p) [10];
+      holds M v p
+      ==> holds M v (?? x q) =
+          holds M v (?? y (formsubst (valmod (x,V y) V) q)) [11]
       proof
-        assume (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               (p:form) [12];
-        !(a:A).
-            ((a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-             (v:num->A))
-             (q:form)) =
-            ((a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-              ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-              (v:num->A)) o
-              (valmod:num#term->(num->term)->num->term)
-              ((x:num),(V:num->term) (y:num))
-              (V:num->term))
-             (q:form)) [13]
+        assume holds M v p [12];
+        !a.
+            (a IN Dom M /\ holds M (valmod (x,a) v) q) =
+            (a IN Dom M /\
+             holds M (termval M (valmod (y,a) v) o valmod (x,V y) V) q) [13]
         proof
           let a be A;
-          (a:A) IN
-          (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-              ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-              (v:num->A))
-              (q:form) =
-              (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-              ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-               (v:num->A)) o
-               (valmod:num#term->(num->term)->num->term)
-               ((x:num),(V:num->term) (y:num))
-               (V:num->term))
-              (q:form) [14]
+          a IN Dom M
+          ==> holds M (valmod (x,a) v) q =
+              holds M (termval M (valmod (y,a) v) o valmod (x,V y) V) q [14]
           proof
-            assume (a:A) IN
-                   (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) [15];
-            !(z:num).
-                (z:num) IN (FV:form->num->bool) (q:form)
-                ==> (valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                    (v:num->A)
-                    (z:num) =
-                    ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                     (v:num->A)) o
-                     (valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (z:num) [16]
+            assume a IN Dom M [15];
+            !z.
+                z IN FV q
+                ==> valmod (x,a) v z =
+                    (termval M (valmod (y,a) v) o valmod (x,V y) V) z [16]
             proof
               let z be num;
-              (z:num) IN (FV:form->num->bool) (q:form)
-              ==> (valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                  (v:num->A)
-                  (z:num) =
-                  ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                   (v:num->A)) o
-                   (valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (z:num) [17]
+              z IN FV q
+              ==> valmod (x,a) v z =
+                  (termval M (valmod (y,a) v) o valmod (x,V y) V) z [17]
               proof
-                assume (z:num) IN (FV:form->num->bool) (q:form) [18];
-                (z:num) = (x:num)
-                ==> (a:A) =
-                    (termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (\(y':num).
-                         if (y':num) = (y:num)
-                         then (a:A)
-                         else (v:num->A) (y':num))
-                    (if (T:bool)
-                     then (V:num->term) (y:num)
-                     else (V:num->term) (z:num)) [19]
+                assume z IN FV q [18];
+                z = x
+                ==> a =
+                    termval M (\y'. if y' = y then a else v y')
+                    (if T then V y else V z) [19]
                 proof
-                  assume (z:num) = (x:num) [20];
+                  assume z = x [20];
                 qed
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [termval]),2,4,10,9,12,15,18,20;
-                ~((z:num) = (x:num))
-                ==> (v:num->A) (z:num) =
-                    (termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (\(y':num).
-                         if (y':num) = (y:num)
-                         then (a:A)
-                         else (v:num->A) (y':num))
-                    (if (F:bool)
-                     then (V:num->term) (y:num)
-                     else (V:num->term) (z:num)) [21]
+                ~(z = x)
+                ==> v z =
+                    termval M (\y'. if y' = y then a else v y')
+                    (if F then V y else V z) [21]
                 proof
-                  assume ~((z:num) = (x:num)) [22];
-                  (z:num) = (y:num) ==> (v:num->A) (z:num) = (a:A) [23]
+                  assume ~(z = x) [22];
+                  z = y ==> v z = a [23]
                   proof
-                    assume (z:num) = (y:num) [24];
-                    ~((y:num) IN (FV:form->num->bool) (q:form) /\
-                      ~((y:num) = (x:num)))
-                    ==> (v:num->A) (y:num) = (a:A) [25]
+                    assume z = y [24];
+                    ~(y IN FV q /\ ~(y = x)) ==> v y = a [25]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,4,10,12,15,18,22,24;
-                    ~((y:num) IN
-                      (FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (q:form)))
-                    ==> (v:num->A) (z:num) = (a:A) [26]
+                    ~(y IN FV (?? x q)) ==> v z = a [26]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FV; Not_DEF; Exists_DEF; UNION_EMPTY; IN_DELETE]),2,4,10,12,15,18,22,24,25;
-                    (v:num->A) (z:num) = (a:A) [27]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(y IN FV(??x q))")),2,4,10,9,12,15,18,22,24,26;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),2,4,10,9,12,15,18,22,24,27;
-                  ~((z:num) = (y:num))
-                  ==> (v:num->A) (z:num) = (v:num->A) (z:num) [28]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(y IN FV(??x q))")),2,4,10,9,12,15,18,22,24,26;
+                  ~(z = y) ==> v z = v z [27]
                   proof
-                    assume ~((z:num) = (y:num)) [29];
+                    assume ~(z = y) [28];
                   qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC []),2,4,10,9,12,15,18,22,29;
-                  (v:num->A) (z:num) =
-                  (if (z:num) = (y:num)
-                   then (a:A)
-                   else (v:num->A) (z:num)) [30]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,12,15,18,22,23,28;
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC []),2,4,10,9,12,15,18,22,28;
+                  v z = (if z = y then a else v z) [29]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,12,15,18,22,23,27;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [termval]),2,4,10,9,12,15,18,22,30;
-                (if (z:num) = (x:num)
-                 then (a:A)
-                 else (v:num->A) (z:num)) =
-                (termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (\(y':num).
-                     if (y':num) = (y:num)
-                     then (a:A)
-                     else (v:num->A) (y':num))
-                (if (z:num) = (x:num)
-                 then (V:num->term) (y:num)
-                 else (V:num->term) (z:num)) [31]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [termval]),2,4,10,9,12,15,18,22,29;
+                (if z = x then a else v z) =
+                termval M (\y'. if y' = y then a else v y')
+                (if z = x then V y else V z) [30]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,12,15,18,19,21;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [valmod; o_THM]),2,4,10,9,12,15,18,31;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [valmod; o_THM]),2,4,10,9,12,15,18,30;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),2,4,10,9,12,15,17;
-            !(x':num).
-                (x':num) IN (FV:form->num->bool) (q:form)
-                ==> (valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-                    (v:num->A)
-                    (x':num) =
-                    ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                     (v:num->A)) o
-                     (valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (x':num) [32]
+            !x'.
+                x' IN FV q
+                ==> valmod (x,a) v x' =
+                    (termval M (valmod (y,a) v) o valmod (x,V y) V) x' [31]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num")),2,4,10,9,12,15,16;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,12,15,32;
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,12,15,31;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (TAUT (parse_term "(a ==> (b <=> c)) ==> ((a /\\ b) <=> (a /\\ c))"))),2,4,10,9,12,14;
-        (\(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-             (v:num->A))
-             (q:form)) =
-        (\(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-              ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-              (v:num->A)) o
-              (valmod:num#term->(num->term)->num->term)
-              ((x:num),(V:num->term) (y:num))
-              (V:num->term))
-             (q:form)) [33]
+        (\a. a IN Dom M /\ holds M (valmod (x,a) v) q) =
+        (\a.
+             a IN Dom M /\
+             holds M (termval M (valmod (y,a) v) o valmod (x,V y) V) q) [32]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABS_TAC),2,4,10,9,12,13;
-        (?(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ((valmod:num#A->(num->A)->num->A) ((x:num),(a:A))
-             (v:num->A))
-             (q:form)) =
-        (?(a:A).
-             (a:A) IN
-             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             ((termval:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->term->A)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-              ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-              (v:num->A)) o
-              (valmod:num#term->(num->term)->num->term)
-              ((x:num),(V:num->term) (y:num))
-              (V:num->term))
-             (q:form)) [34]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (AP_TERM_TAC),2,4,10,9,12,33;
+        (?a. a IN Dom M /\ holds M (valmod (x,a) v) q) =
+        (?a.
+             a IN Dom M /\
+             holds M (termval M (valmod (y,a) v) o valmod (x,V y) V) q) [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (AP_TERM_TAC),2,4,10,9,12,32;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS; HOLDS_FORMSUBST]),2,4,10,9,12,34;
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           ((?? :num->form->form) (x:num) (q:form))) =
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           ((?? :num->form->form) (y:num)
-           ((formsubst:(num->term)->form->form)
-            ((valmod:num#term->(num->term)->num->term)
-             ((x:num),(V:num->term) (y:num))
-            (V:num->term))
-           (q:form)))) [35]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS; HOLDS_FORMSUBST]),2,4,10,9,12,33;
+      (holds M v p ==> holds M v (?? x q)) =
+      (holds M v p
+       ==> holds M v (?? y (formsubst (valmod (x,V y) V) q))) [34]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
   (TAUT (parse_term "(a ==> (b <=> c)) ==> ((a ==> b) <=> (a ==> c))"))),2,4,10,9,11;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (?? :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) [36]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [holds]),2,4,10,9,35;
-      !(a:A) (v:num->A).
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A)) (v:num->A))
-          (p:form) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          (p:form) [37]
+      holds M v (p --> ?? x q) =
+      holds M v (p --> ?? y (formsubst (valmod (x,V y) V) q)) [35]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [holds]),2,4,10,9,34;
+      !a v. holds M (valmod (y,a) v) p = holds M v p [36]
       proof
         let a be A;
         let v be num->A;
-        !(x':num).
-            (x':num) IN (FV:form->num->bool) (p:form)
-            ==> (valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A)
-                (x':num) =
-                (v:num->A) (x':num) [38]
+        !x'. x' IN FV p ==> valmod (y,a) v x' = v x' [37]
         proof
           let x' be num;
-          (x':num) = (y:num)
-          ==> (x':num) IN (FV:form->num->bool) (p:form)
-          ==> (a:A) = (v:num->A) (x':num) [39]
+          x' = y ==> x' IN FV p ==> a = v x' [38]
           proof
-            assume (x':num) = (y:num) [40];
+            assume x' = y [39];
           qed
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,40;
-          ~((x':num) = (y:num))
-          ==> (x':num) IN (FV:form->num->bool) (p:form)
-          ==> (v:num->A) (x':num) = (v:num->A) (x':num) [41]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,39;
+          ~(x' = y) ==> x' IN FV p ==> v x' = v x' [40]
           proof
-            assume ~((x':num) = (y:num)) [42];
+            assume ~(x' = y) [41];
           qed
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,42;
-          (x':num) IN (FV:form->num->bool) (p:form)
-          ==> (if (x':num) = (y:num)
-               then (a:A)
-               else (v:num->A) (x':num)) =
-              (v:num->A) (x':num) [43]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,39,41;
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,41;
+          x' IN FV p ==> (if x' = y then a else v x') = v x' [42]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (COND_CASES_TAC),2,4,10,9,38,40;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),2,4,10,9,43;
-        !(x:num).
-            (x:num) IN (FV:form->num->bool) (p:form)
-            ==> (valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A)
-                (x:num) =
-                (v:num->A) (x:num) [44]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_TAC),2,4,10,9,38;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),2,4,10,9,42;
+        !x. x IN FV p ==> valmod (y,a) v x = v x [43]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_TAC),2,4,10,9,37;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,44;
-      !(v:num->A) (a:A).
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A)) (v:num->A))
-          (p:form) =
-          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-          (v:num->A)
-          (p:form) [45]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT GEN_TAC),2,4,10,9,37;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      (p:form)
-      ==> ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form)
-           ==> (?(a:A).
-                    (a:A) IN
-                    (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                    (v:num->A))
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (q:form)))) =
-          (?(a:A).
-               (a:A) IN
-               (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-               ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (p:form)
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                    (v:num->A))
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (q:form)))) [46]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),2,4,10,9,43;
+      !v a. holds M (valmod (y,a) v) p = holds M v p [44]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT GEN_TAC),2,4,10,9,36;
+      holds M v p
+      ==> (holds M v p
+           ==> (?a.
+                    a IN Dom M /\
+                    holds M (valmod (y,a) v)
+                    (formsubst (valmod (x,V y) V) q))) =
+          (?a.
+               a IN Dom M /\
+               (holds M v p
+                ==> holds M (valmod (y,a) v)
+                    (formsubst (valmod (x,V y) V) q))) [45]
       proof
-        assume (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               (p:form) [47];
+        assume holds M v p [46];
       qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,47;
-      ~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-      ==> ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form)
-           ==> (?(a:A).
-                    (a:A) IN
-                    (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                    (v:num->A))
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (q:form)))) =
-          (?(a:A).
-               (a:A) IN
-               (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-               ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (p:form)
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                    (v:num->A))
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),(V:num->term) (y:num))
-                     (V:num->term))
-                    (q:form)))) [48]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,10,9,46;
+      ~holds M v p
+      ==> (holds M v p
+           ==> (?a.
+                    a IN Dom M /\
+                    holds M (valmod (y,a) v)
+                    (formsubst (valmod (x,V y) V) q))) =
+          (?a.
+               a IN Dom M /\
+               (holds M v p
+                ==> holds M (valmod (y,a) v)
+                    (formsubst (valmod (x,V y) V) q))) [47]
       proof
-        assume ~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (p:form) [49];
-        ?(a:A).
-            (a:A) IN
-            (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) [50]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [MEMBER_NOT_EMPTY]),2,4,10,9,49;
+        assume ~holds M v p [48];
+        ?a. a IN Dom M [49]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [MEMBER_NOT_EMPTY]),2,4,10,9,48;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,4,10,9,49,50;
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (?(a:A).
-                (a:A) IN
-                (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A))
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (y:num))
-                 (V:num->term))
-                (q:form)))) =
-      (?(a:A).
-           (a:A) IN
-           (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-           ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-            (v:num->A)
-            (p:form)
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A))
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (y:num))
-                 (V:num->term))
-                (q:form)))) [51]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "holds M (v:num->A) p")),2,4,10,9,46,48;
-      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-       (v:num->A)
-       (p:form)
-       ==> (?(a:A).
-                (a:A) IN
-                (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A))
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (y:num))
-                 (V:num->term))
-                (q:form)))) =
-      (?(a:A).
-           (a:A) IN
-           (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) /\
-           ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-            ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-            (v:num->A))
-            (p:form)
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                ((valmod:num#A->(num->A)->num->A) ((y:num),(a:A))
-                (v:num->A))
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),(V:num->term) (y:num))
-                 (V:num->term))
-                (q:form)))) [52] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!v a:A. holds M (valmod (y,a) v) p = holds M v p")
-  (fun th -> REWRITE_TAC [th])),2,4,10,9,45,51;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (?? :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((?? :num->form->form) (y:num)
-      ((p:form) -->
-       (formsubst:(num->term)->form->form)
-       ((valmod:num#term->(num->term)->num->term)
-        ((x:num),(V:num->term) (y:num))
-       (V:num->term))
-       (q:form))) [53]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS]),2,4,10,9,52;
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (?? :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) /\
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((p:form) -->
-       (?? :num->form->form) (y:num)
-       ((formsubst:(num->term)->form->form)
-        ((valmod:num#term->(num->term)->num->term)
-         ((x:num),(V:num->term) (y:num))
-        (V:num->term))
-       (q:form))) =
-      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-      (v:num->A)
-      ((?? :num->form->form) (y:num)
-      ((p:form) -->
-       (formsubst:(num->term)->form->form)
-       ((valmod:num#term->(num->term)->num->term)
-        ((x:num),(V:num->term) (y:num))
-       (V:num->term))
-       (q:form))) [54]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),2,4,10,9,36,53;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ALL_TAC),2,4,10,9,54;
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) -->
-     (?? :num->form->form) (y:num)
-     ((formsubst:(num->term)->form->form)
-      ((valmod:num#term->(num->term)->num->term)
-       ((x:num),(V:num->term) (y:num))
-      (V:num->term))
-     (q:form))) /\
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((p:form) -->
-     (?? :num->form->form) (y:num)
-     ((formsubst:(num->term)->form->form)
-      ((valmod:num#term->(num->term)->num->term)
-       ((x:num),(V:num->term) (y:num))
-      (V:num->term))
-     (q:form))) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((?? :num->form->form) (y:num)
-    ((p:form) -->
-     (formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),(V:num->term) (y:num))
-     (V:num->term))
-     (q:form))) [55] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "~(y IN FV(p)) /\\ ~(y IN FV(??x q))")
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,4,10,9,48,49;
+      (holds M v p
+       ==> (?a.
+                a IN Dom M /\
+                holds M (valmod (y,a) v)
+                (formsubst (valmod (x,V y) V) q))) =
+      (?a.
+           a IN Dom M /\
+           (holds M v p
+            ==> holds M (valmod (y,a) v)
+                (formsubst (valmod (x,V y) V) q))) [50]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "holds M (v:num->A) p")),2,4,10,9,45,47;
+      (holds M v p
+       ==> (?a.
+                a IN Dom M /\
+                holds M (valmod (y,a) v)
+                (formsubst (valmod (x,V y) V) q))) =
+      (?a.
+           a IN Dom M /\
+           (holds M (valmod (y,a) v) p
+            ==> holds M (valmod (y,a) v)
+                (formsubst (valmod (x,V y) V) q))) [51] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!v a:A. holds M (valmod (y,a) v) p = holds M v p")
+  (fun th -> REWRITE_TAC [th])),2,4,10,9,44,50;
+      holds M v (p --> ?? y (formsubst (valmod (x,V y) V) q)) =
+      holds M v (?? y (p --> formsubst (valmod (x,V y) V) q)) [52]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS]),2,4,10,9,51;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),2,4,10,9,35,52;
+    holds M v (p --> ?? x q) =
+    holds M v (p --> ?? y (formsubst (valmod (x,V y) V) q)) /\
+    holds M v (p --> ?? y (formsubst (valmod (x,V y) V) q)) =
+    holds M v (?? y (p --> formsubst (valmod (x,V y) V) q)) [53] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "~(y IN FV(p)) /\\ ~(y IN FV(??x q))")
   STRIP_ASSUME_TAC),2,4,7,8;
-    ?(y':bool).
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-        (y':bool) /\
-        (y':bool) =
-        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-        (v:num->A)
-        ((?? :num->form->form) (y:num)
-        ((p:form) -->
-         (formsubst:(num->term)->form->form)
-         ((valmod:num#term->(num->term)->num->term)
-          ((x:num),(V:num->term) (y:num))
-         (V:num->term))
-         (q:form))) [56]
+    ?y'.
+    holds M v (p --> ?? x q) = y' /\
+    y' = holds M v (?? y (p --> formsubst (valmod (x,V y) V) q)) [54]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
   (parse_term
-     "holds M (v:num->A)\n                    (p --> ??y (formsubst (valmod (x,V y) V) q))")),2,4,55;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_TRANS),2,4,56;
+     "holds M (v:num->A)\n                    (p --> ??y (formsubst (valmod (x,V y) V) q))")),2,4,53;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_TRANS),2,4,54;
 qed
   by MIZ3_HOL_BRANCHES [""] 1 (ABBREV_TAC (parse_term "y = VARIANT (FV(p) UNION FV(??x q))")),2,3;
 |miz}));;
@@ -10090,135 +6798,28 @@ let PRENEX_LEFT_FORALL = Miz3_inline.prove
 parameter v be num->A;
 parameter x be num;
 parameter p q be form;
-~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-  {})
-==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((!! :num->form->form) (x:num) (p:form) --> (q:form)) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((?? :num->form->form)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-      (FV:form->num->bool) (q:form)))
-    ((formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),
-       (V:num->term)
-       ((VARIANT:(num->bool)->num)
-       ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-        (FV:form->num->bool) (q:form))))
-     (V:num->term))
-     (p:form) -->
-     (q:form))) [1]
+~(Dom M = {})
+==> (holds M v (!! x p --> q) <=>
+     holds M v
+     (?? (VARIANT (FV (!! x p) UNION FV q))
+     (formsubst (valmod (x,V (VARIANT (FV (!! x p) UNION FV q))) V) p -->
+      q)))
 proof
-  assume ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {}) [2];
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((!! :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-    (FV:form->num->bool) (q:form)))
-   ((((q:form) --> (False:form)) -->
-     (formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),
-       (V:num->term)
-       ((VARIANT:(num->bool)->num)
-       ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-        (FV:form->num->bool) (q:form))))
-     (V:num->term))
-     ((p:form) --> (False:form))) -->
-    (False:form)) -->
-   (False:form)) =
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((!! :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-    (FV:form->num->bool) (q:form)))
-   (((formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),
-       (V:num->term)
-       ((VARIANT:(num->bool)->num)
-       ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-        (FV:form->num->bool) (q:form))))
-     (V:num->term))
-     (p:form) -->
-     (q:form)) -->
-    (False:form)) -->
-   (False:form)) [3]
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [holds; formsubst; TAUT (parse_term "(~a ==> ~b) <=> (b ==> a)")]),2;
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((?? :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((Not:form->form) (q:form)) UNION
-    (FV:form->num->bool)
-    ((?? :num->form->form) (x:num) ((Not:form->form) (p:form)))))
-  ((Not:form->form) (q:form) -->
-   (formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((Not:form->form) (q:form)) UNION
-      (FV:form->num->bool)
-      ((?? :num->form->form) (x:num) ((Not:form->form) (p:form))))))
-   (V:num->term))
-   ((Not:form->form) (p:form)))) =
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((?? :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-    (FV:form->num->bool) (q:form)))
-  ((formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-      (FV:form->num->bool) (q:form))))
-   (V:num->term))
-   (p:form) -->
-   (q:form))) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [Exists_DEF; Not_DEF; FV; UNION_EMPTY; UNION_COMM]),2,3;
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((Not:form->form) (q:form) -->
-   (?? :num->form->form) (x:num) ((Not:form->form) (p:form))) =
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((?? :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-    (FV:form->num->bool) (q:form)))
-  ((formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-      (FV:form->num->bool) (q:form))))
-   (V:num->term))
-   (p:form) -->
-   (q:form))) [5]
-    by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP PRENEX_RIGHT_EXISTS th])),2,4;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [PRENEX_DUALITY_LEMMAS]),2,5;
+  assume ~(Dom M = {}) [hyp];
+  holds M v
+  (?? (VARIANT (FV (Not q) UNION FV (?? x (Not p))))
+  (Not q -->
+   formsubst
+   (valmod (x,V (VARIANT (FV (Not q) UNION FV (?? x (Not p))))) V)
+   (Not p))) <=>
+  holds M v
+  (?? (VARIANT (FV (!! x p) UNION FV q))
+  (formsubst (valmod (x,V (VARIANT (FV (!! x p) UNION FV q))) V) p --> q)) [sufficient2] by REWRITE_TAC [Exists_DEF; Not_DEF; FV; UNION_EMPTY; UNION_COMM; holds; formsubst; TAUT `(~a ==> ~b) <=> (b ==> a)`];
+  holds M v (Not q --> ?? x (Not p)) <=>
+  holds M v
+  (?? (VARIANT (FV (!! x p) UNION FV q))
+  (formsubst (valmod (x,V (VARIANT (FV (!! x p) UNION FV q))) V) p --> q)) [sufficient] by FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP PRENEX_RIGHT_EXISTS th]), hyp, sufficient2;
+qed by REWRITE_TAC [PRENEX_DUALITY_LEMMAS], sufficient;
 |miz}));;
 
 let PRENEX_LEFT_EXISTS = Miz3_inline.prove
@@ -10231,131 +6832,28 @@ let PRENEX_LEFT_EXISTS = Miz3_inline.prove
 parameter v be num->A;
 parameter x be num;
 parameter p q be form;
-~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-  {})
-==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((?? :num->form->form) (x:num) (p:form) --> (q:form)) =
-    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-    (v:num->A)
-    ((!! :num->form->form)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-      (FV:form->num->bool) (q:form)))
-    ((formsubst:(num->term)->form->form)
-     ((valmod:num#term->(num->term)->num->term)
-      ((x:num),
-       (V:num->term)
-       ((VARIANT:(num->bool)->num)
-       ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-        (FV:form->num->bool) (q:form))))
-     (V:num->term))
-     (p:form) -->
-     (q:form))) [1]
+~(Dom M = {})
+==> (holds M v (?? x p --> q) <=>
+     holds M v
+     (!! (VARIANT (FV (?? x p) UNION FV q))
+     (formsubst (valmod (x,V (VARIANT (FV (?? x p) UNION FV q))) V) p -->
+      q)))
 proof
-  assume ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {}) [2];
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((!! :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-    (FV:form->num->bool) (q:form)))
-  (((q:form) --> (False:form)) -->
-   (formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-      (FV:form->num->bool) (q:form))))
-   (V:num->term))
-   ((p:form) --> (False:form)))) =
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((!! :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-    (FV:form->num->bool) (q:form)))
-  ((formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-      (FV:form->num->bool) (q:form))))
-   (V:num->term))
-   (p:form) -->
-   (q:form))) [3]
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [holds; formsubst; TAUT (parse_term "(~a ==> ~b) <=> (b ==> a)")]),2;
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((!! :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((Not:form->form) (q:form)) UNION
-    (FV:form->num->bool)
-    ((!! :num->form->form) (x:num) ((Not:form->form) (p:form)))))
-  ((Not:form->form) (q:form) -->
-   (formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((Not:form->form) (q:form)) UNION
-      (FV:form->num->bool)
-      ((!! :num->form->form) (x:num) ((Not:form->form) (p:form))))))
-   (V:num->term))
-   ((Not:form->form) (p:form)))) =
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((!! :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-    (FV:form->num->bool) (q:form)))
-  ((formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-      (FV:form->num->bool) (q:form))))
-   (V:num->term))
-   (p:form) -->
-   (q:form))) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [Exists_DEF; Not_DEF; FV; UNION_EMPTY; UNION_COMM]),2,3;
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((Not:form->form) (q:form) -->
-   (!! :num->form->form) (x:num) ((Not:form->form) (p:form))) =
-  (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-  (v:num->A)
-  ((!! :num->form->form)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-    (FV:form->num->bool) (q:form)))
-  ((formsubst:(num->term)->form->form)
-   ((valmod:num#term->(num->term)->num->term)
-    ((x:num),
-     (V:num->term)
-     ((VARIANT:(num->bool)->num)
-     ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-      (FV:form->num->bool) (q:form))))
-   (V:num->term))
-   (p:form) -->
-   (q:form))) [5]
-    by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP PRENEX_RIGHT_FORALL th])),2,4;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [PRENEX_DUALITY_LEMMAS]),2,5;
+  assume ~(Dom M = {}) [hyp];
+  holds M v
+  (!! (VARIANT (FV (Not q) UNION FV (!! x (Not p))))
+  (Not q -->
+   formsubst
+   (valmod (x,V (VARIANT (FV (Not q) UNION FV (!! x (Not p))))) V)
+   (Not p))) <=>
+  holds M v
+  (!! (VARIANT (FV (?? x p) UNION FV q))
+  (formsubst (valmod (x,V (VARIANT (FV (?? x p) UNION FV q))) V) p --> q)) [sufficient2] by REWRITE_TAC [Exists_DEF; Not_DEF; FV; UNION_EMPTY; UNION_COMM; holds; formsubst; TAUT `(~a ==> ~b) <=> (b ==> a)`];
+  holds M v (Not q --> !! x (Not p)) <=>
+  holds M v
+  (!! (VARIANT (FV (?? x p) UNION FV q))
+  (formsubst (valmod (x,V (VARIANT (FV (?? x p) UNION FV q))) V) p --> q)) [sufficient] by FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP PRENEX_RIGHT_FORALL th]), hyp, sufficient2;
+qed by REWRITE_TAC [PRENEX_DUALITY_LEMMAS], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -10368,83 +6866,19 @@ let PRENEX_RIGHT_FORALL_FV = Miz3_inline.prove
                               (x,V(VARIANT (FV(p) UNION FV(!!x q)))) V) q))`,
   ("@binding:Logic/prenex.ml:460:4:PRENEX_RIGHT_FORALL_FV:0", {miz|parameter p q be form;
 parameter x be num;
-(FV:form->num->bool)
-((p:form) --> (!! :num->form->form) (x:num) (q:form)) =
-(FV:form->num->bool)
-((!! :num->form->form)
- ((VARIANT:(num->bool)->num)
- ((FV:form->num->bool) (p:form) UNION
-  (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form))))
-((p:form) -->
- (formsubst:(num->term)->form->form)
- ((valmod:num#term->(num->term)->num->term)
-  ((x:num),
-   (V:num->term)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) (p:form) UNION
-    (FV:form->num->bool) ((!! :num->form->form) (x:num) (q:form)))))
- (V:num->term))
- (q:form))) [1]
+FV (p --> !! x q) =
+FV
+(!! (VARIANT (FV p UNION FV (!! x q)))
+(p --> formsubst (valmod (x,V (VARIANT (FV p UNION FV (!! x q)))) V) q))
 proof
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) UNION
-     (FV:form->num->bool) (q:form) DELETE (x:num)) IN
-    (FV:form->num->bool) (p:form) \/
-    (VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) UNION
-     (FV:form->num->bool) (q:form) DELETE (x:num)) IN
-    (FV:form->num->bool) (q:form) /\
-    ~((VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) (q:form) DELETE (x:num)) =
-      (x:num)))
-  ==> (!(x':num).
-           ((x':num) IN (FV:form->num->bool) (p:form) \/
-            (x':num) IN (FV:form->num->bool) (q:form) /\
-            ~((x':num) = (x:num))) =
-           ((x':num) IN (FV:form->num->bool) (p:form) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) UNION
-               (FV:form->num->bool) (q:form) DELETE (x:num))) \/
-            ((x':num) IN (FV:form->num->bool) (q:form) /\
-             ~((x':num) = (x:num))) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) UNION
-               (FV:form->num->bool) (q:form) DELETE (x:num))))) [2]
-    by MESON_TAC [];
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool)
-    ((p:form) --> (!! :num->form->form) (x:num) (q:form))) IN
-    (FV:form->num->bool)
-    ((p:form) --> (!! :num->form->form) (x:num) (q:form)))
-  ==> (FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) (q:form) DELETE (x:num) =
-      (FV:form->num->bool) (p:form) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) (q:form) DELETE (x:num)) UNION
-      (FV:form->num->bool) (q:form) DELETE
-      (x:num) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) (q:form) DELETE (x:num)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; FV; IN_UNION; IN_DELETE]),2;
-  (FV:form->num->bool) (p:form) UNION
-  (FV:form->num->bool) (q:form) DELETE (x:num) =
-  (FV:form->num->bool) (p:form) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) UNION
-   (FV:form->num->bool) (q:form) DELETE (x:num)) UNION
-  (FV:form->num->bool) (q:form) DELETE
-  (x:num) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) UNION
-   (FV:form->num->bool) (q:form) DELETE (x:num)) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (SPEC (parse_term "p --> !!x q") VARIANT_THM)),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FORMSUBST_RENAME; lemma]"),4;
+  ~(VARIANT (FV (p --> !! x q)) IN FV (p --> !! x q))
+  ==> FV p UNION FV q DELETE x =
+      FV p DELETE VARIANT (FV p UNION FV q DELETE x) UNION
+      FV q DELETE x DELETE VARIANT (FV p UNION FV q DELETE x) [sufficient2] by (REWRITE_TAC [EXTENSION; FV; IN_UNION; IN_DELETE] THEN MESON_TAC []);
+  FV p UNION FV q DELETE x =
+  FV p DELETE VARIANT (FV p UNION FV q DELETE x) UNION
+  FV q DELETE x DELETE VARIANT (FV p UNION FV q DELETE x) [sufficient] by MP_TAC (SPEC `p --> !!x q` VARIANT_THM), sufficient2;
+qed by exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FORMSUBST_RENAME; lemma]", sufficient;
 |miz}));;
 
 let PRENEX_RIGHT_EXISTS_FV = Miz3_inline.prove
@@ -10454,83 +6888,19 @@ let PRENEX_RIGHT_EXISTS_FV = Miz3_inline.prove
                    (x,V(VARIANT (FV(p) UNION FV(??x q)))) V) q))`,
   ("@binding:Logic/prenex.ml:470:4:PRENEX_RIGHT_EXISTS_FV:0", {miz|parameter p q be form;
 parameter x be num;
-(FV:form->num->bool)
-((p:form) --> (?? :num->form->form) (x:num) (q:form)) =
-(FV:form->num->bool)
-((?? :num->form->form)
- ((VARIANT:(num->bool)->num)
- ((FV:form->num->bool) (p:form) UNION
-  (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form))))
-((p:form) -->
- (formsubst:(num->term)->form->form)
- ((valmod:num#term->(num->term)->num->term)
-  ((x:num),
-   (V:num->term)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) (p:form) UNION
-    (FV:form->num->bool) ((?? :num->form->form) (x:num) (q:form)))))
- (V:num->term))
- (q:form))) [1]
+FV (p --> ?? x q) =
+FV
+(?? (VARIANT (FV p UNION FV (?? x q)))
+(p --> formsubst (valmod (x,V (VARIANT (FV p UNION FV (?? x q)))) V) q))
 proof
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) UNION
-     (FV:form->num->bool) (q:form) DELETE (x:num)) IN
-    (FV:form->num->bool) (p:form) \/
-    (VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) UNION
-     (FV:form->num->bool) (q:form) DELETE (x:num)) IN
-    (FV:form->num->bool) (q:form) /\
-    ~((VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) (q:form) DELETE (x:num)) =
-      (x:num)))
-  ==> (!(x':num).
-           ((x':num) IN (FV:form->num->bool) (p:form) \/
-            (x':num) IN (FV:form->num->bool) (q:form) /\
-            ~((x':num) = (x:num))) =
-           ((x':num) IN (FV:form->num->bool) (p:form) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) UNION
-               (FV:form->num->bool) (q:form) DELETE (x:num))) \/
-            ((x':num) IN (FV:form->num->bool) (q:form) /\
-             ~((x':num) = (x:num))) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) UNION
-               (FV:form->num->bool) (q:form) DELETE (x:num))))) [2]
-    by MESON_TAC [];
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool)
-    ((p:form) --> (?? :num->form->form) (x:num) (q:form))) IN
-    (FV:form->num->bool)
-    ((p:form) --> (?? :num->form->form) (x:num) (q:form)))
-  ==> (FV:form->num->bool) (p:form) UNION
-      (FV:form->num->bool) (q:form) DELETE (x:num) =
-      (FV:form->num->bool) (p:form) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) (q:form) DELETE (x:num)) UNION
-      (FV:form->num->bool) (q:form) DELETE
-      (x:num) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) UNION
-       (FV:form->num->bool) (q:form) DELETE (x:num)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; FV; FV_EXISTS; IN_UNION; IN_DELETE]),2;
-  (FV:form->num->bool) (p:form) UNION
-  (FV:form->num->bool) (q:form) DELETE (x:num) =
-  (FV:form->num->bool) (p:form) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) UNION
-   (FV:form->num->bool) (q:form) DELETE (x:num)) UNION
-  (FV:form->num->bool) (q:form) DELETE
-  (x:num) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) UNION
-   (FV:form->num->bool) (q:form) DELETE (x:num)) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (SPEC (parse_term "p --> ??x q") VARIANT_THM)),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FV_EXISTS; FORMSUBST_RENAME; lemma]"),4;
+  ~(VARIANT (FV (p --> ?? x q)) IN FV (p --> ?? x q))
+  ==> FV p UNION FV q DELETE x =
+      FV p DELETE VARIANT (FV p UNION FV q DELETE x) UNION
+      FV q DELETE x DELETE VARIANT (FV p UNION FV q DELETE x) [sufficient2] by (REWRITE_TAC [EXTENSION; FV; FV_EXISTS; IN_UNION; IN_DELETE] THEN MESON_TAC []);
+  FV p UNION FV q DELETE x =
+  FV p DELETE VARIANT (FV p UNION FV q DELETE x) UNION
+  FV q DELETE x DELETE VARIANT (FV p UNION FV q DELETE x) [sufficient] by MP_TAC (SPEC `p --> ??x q` VARIANT_THM), sufficient2;
+qed by exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FV_EXISTS; FORMSUBST_RENAME; lemma]", sufficient;
 |miz}));;
 
 let PRENEX_LEFT_FORALL_FV = Miz3_inline.prove
@@ -10540,82 +6910,19 @@ let PRENEX_LEFT_FORALL_FV = Miz3_inline.prove
                         (x,V(VARIANT (FV(!!x p) UNION FV(q)))) V) p --> q))`,
   ("@binding:Logic/prenex.ml:482:4:PRENEX_LEFT_FORALL_FV:0", {miz|parameter x be num;
 parameter p q be form;
-(FV:form->num->bool)
-((!! :num->form->form) (x:num) (p:form) --> (q:form)) =
-(FV:form->num->bool)
-((?? :num->form->form)
- ((VARIANT:(num->bool)->num)
- ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-  (FV:form->num->bool) (q:form)))
-((formsubst:(num->term)->form->form)
- ((valmod:num#term->(num->term)->num->term)
-  ((x:num),
-   (V:num->term)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((!! :num->form->form) (x:num) (p:form)) UNION
-    (FV:form->num->bool) (q:form))))
- (V:num->term))
- (p:form) -->
- (q:form))) [1]
+FV (!! x p --> q) =
+FV
+(?? (VARIANT (FV (!! x p) UNION FV q))
+(formsubst (valmod (x,V (VARIANT (FV (!! x p) UNION FV q))) V) p --> q))
 proof
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-     (FV:form->num->bool) (q:form)) IN
-    (FV:form->num->bool) (p:form) /\
-    ~((VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-       (FV:form->num->bool) (q:form)) =
-      (x:num)) \/
-    (VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-     (FV:form->num->bool) (q:form)) IN
-    (FV:form->num->bool) (q:form))
-  ==> (!(x':num).
-           ((x':num) IN (FV:form->num->bool) (p:form) /\
-            ~((x':num) = (x:num)) \/
-            (x':num) IN (FV:form->num->bool) (q:form)) =
-           (((x':num) IN (FV:form->num->bool) (p:form) /\
-             ~((x':num) = (x:num))) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-               (FV:form->num->bool) (q:form))) \/
-            (x':num) IN (FV:form->num->bool) (q:form) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-               (FV:form->num->bool) (q:form))))) [2] by MESON_TAC [];
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool)
-    ((!! :num->form->form) (x:num) (p:form) --> (q:form))) IN
-    (FV:form->num->bool)
-    ((!! :num->form->form) (x:num) (p:form) --> (q:form)))
-  ==> (FV:form->num->bool) (p:form) DELETE (x:num) UNION
-      (FV:form->num->bool) (q:form) =
-      (FV:form->num->bool) (p:form) DELETE
-      (x:num) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-       (FV:form->num->bool) (q:form)) UNION
-      (FV:form->num->bool) (q:form) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-       (FV:form->num->bool) (q:form)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; FV; FV_EXISTS; IN_UNION; IN_DELETE]),2;
-  (FV:form->num->bool) (p:form) DELETE (x:num) UNION
-  (FV:form->num->bool) (q:form) =
-  (FV:form->num->bool) (p:form) DELETE
-  (x:num) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-   (FV:form->num->bool) (q:form)) UNION
-  (FV:form->num->bool) (q:form) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-   (FV:form->num->bool) (q:form)) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (SPEC (parse_term "!!x p --> q") VARIANT_THM)),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FV_EXISTS; FORMSUBST_RENAME; lemma]"),4;
+  ~(VARIANT (FV (!! x p --> q)) IN FV (!! x p --> q))
+  ==> FV p DELETE x UNION FV q =
+      FV p DELETE x DELETE VARIANT (FV p DELETE x UNION FV q) UNION
+      FV q DELETE VARIANT (FV p DELETE x UNION FV q) [sufficient2] by (REWRITE_TAC [EXTENSION; FV; FV_EXISTS; IN_UNION; IN_DELETE] THEN MESON_TAC []);
+  FV p DELETE x UNION FV q =
+  FV p DELETE x DELETE VARIANT (FV p DELETE x UNION FV q) UNION
+  FV q DELETE VARIANT (FV p DELETE x UNION FV q) [sufficient] by MP_TAC (SPEC `!!x p --> q` VARIANT_THM), sufficient2;
+qed by exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FV_EXISTS; FORMSUBST_RENAME; lemma]", sufficient;
 |miz}));;
 
 let PRENEX_LEFT_EXISTS_FV = Miz3_inline.prove
@@ -10625,82 +6932,19 @@ let PRENEX_LEFT_EXISTS_FV = Miz3_inline.prove
                         (x,V(VARIANT (FV(??x p) UNION FV(q)))) V) p --> q))`,
   ("@binding:Logic/prenex.ml:494:4:PRENEX_LEFT_EXISTS_FV:0", {miz|parameter x be num;
 parameter p q be form;
-(FV:form->num->bool)
-((?? :num->form->form) (x:num) (p:form) --> (q:form)) =
-(FV:form->num->bool)
-((!! :num->form->form)
- ((VARIANT:(num->bool)->num)
- ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-  (FV:form->num->bool) (q:form)))
-((formsubst:(num->term)->form->form)
- ((valmod:num#term->(num->term)->num->term)
-  ((x:num),
-   (V:num->term)
-   ((VARIANT:(num->bool)->num)
-   ((FV:form->num->bool) ((?? :num->form->form) (x:num) (p:form)) UNION
-    (FV:form->num->bool) (q:form))))
- (V:num->term))
- (p:form) -->
- (q:form))) [1]
+FV (?? x p --> q) =
+FV
+(!! (VARIANT (FV (?? x p) UNION FV q))
+(formsubst (valmod (x,V (VARIANT (FV (?? x p) UNION FV q))) V) p --> q))
 proof
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-     (FV:form->num->bool) (q:form)) IN
-    (FV:form->num->bool) (p:form) /\
-    ~((VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-       (FV:form->num->bool) (q:form)) =
-      (x:num)) \/
-    (VARIANT:(num->bool)->num)
-    ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-     (FV:form->num->bool) (q:form)) IN
-    (FV:form->num->bool) (q:form))
-  ==> (!(x':num).
-           ((x':num) IN (FV:form->num->bool) (p:form) /\
-            ~((x':num) = (x:num)) \/
-            (x':num) IN (FV:form->num->bool) (q:form)) =
-           (((x':num) IN (FV:form->num->bool) (p:form) /\
-             ~((x':num) = (x:num))) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-               (FV:form->num->bool) (q:form))) \/
-            (x':num) IN (FV:form->num->bool) (q:form) /\
-            ~((x':num) =
-              (VARIANT:(num->bool)->num)
-              ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-               (FV:form->num->bool) (q:form))))) [2] by MESON_TAC [];
-  ~((VARIANT:(num->bool)->num)
-    ((FV:form->num->bool)
-    ((?? :num->form->form) (x:num) (p:form) --> (q:form))) IN
-    (FV:form->num->bool)
-    ((?? :num->form->form) (x:num) (p:form) --> (q:form)))
-  ==> (FV:form->num->bool) (p:form) DELETE (x:num) UNION
-      (FV:form->num->bool) (q:form) =
-      (FV:form->num->bool) (p:form) DELETE
-      (x:num) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-       (FV:form->num->bool) (q:form)) UNION
-      (FV:form->num->bool) (q:form) DELETE
-      (VARIANT:(num->bool)->num)
-      ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-       (FV:form->num->bool) (q:form)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; FV; FV_EXISTS; IN_UNION; IN_DELETE]),2;
-  (FV:form->num->bool) (p:form) DELETE (x:num) UNION
-  (FV:form->num->bool) (q:form) =
-  (FV:form->num->bool) (p:form) DELETE
-  (x:num) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-   (FV:form->num->bool) (q:form)) UNION
-  (FV:form->num->bool) (q:form) DELETE
-  (VARIANT:(num->bool)->num)
-  ((FV:form->num->bool) (p:form) DELETE (x:num) UNION
-   (FV:form->num->bool) (q:form)) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (SPEC (parse_term "??x p --> q") VARIANT_THM)),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FV_EXISTS; FORMSUBST_RENAME; lemma]"),4;
+  ~(VARIANT (FV (?? x p --> q)) IN FV (?? x p --> q))
+  ==> FV p DELETE x UNION FV q =
+      FV p DELETE x DELETE VARIANT (FV p DELETE x UNION FV q) UNION
+      FV q DELETE VARIANT (FV p DELETE x UNION FV q) [sufficient2] by (REWRITE_TAC [EXTENSION; FV; FV_EXISTS; IN_UNION; IN_DELETE] THEN MESON_TAC []);
+  FV p DELETE x UNION FV q =
+  FV p DELETE x DELETE VARIANT (FV p DELETE x UNION FV q) UNION
+  FV q DELETE VARIANT (FV p DELETE x UNION FV q) [sufficient] by MP_TAC (SPEC `??x p --> q` VARIANT_THM), sufficient2;
+qed by exec_tactic "let lemma =\n  prove\n    ((parse_term \"(s UNION t) DELETE x = (s DELETE x) UNION (t DELETE x)\"),\n      (SET_TAC [])) in\nREWRITE_TAC [FV; FV_EXISTS; FORMSUBST_RENAME; lemma]", sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -10970,169 +7214,43 @@ let PRENEX_LEMMA_FORALL = Miz3_inline.prove
   ("@binding:Logic/prenex.ml:548:4:PRENEX_LEMMA_FORALL:0", {miz|parameter P be bool;
 parameter r1 r2 p q be form;
 parameter z x be num;
-(P:bool) /\
-(FV:form->num->bool) (r1:form) = (FV:form->num->bool) (r2:form) /\
-(language:(form->bool)->(num#num->bool)#(num#num->bool)) {(r1:form)} =
-(language:(form->bool)->(num#num->bool)#(num#num->bool)) {(r2:form)} /\
-(!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-     (v:num->A).
-     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-       {})
-     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-         (v:num->A)
-         (p:form) =
-         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-         (v:num->A)
-         (q:form))
-==> (P:bool) /\
-    (FV:form->num->bool) ((!! :num->form->form) (z:num) (r1:form)) =
-    (FV:form->num->bool) ((!! :num->form->form) (z:num) (r2:form)) /\
-    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-    {(!! :num->form->form) (z:num) (r1:form)} =
-    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-    {(!! :num->form->form) (z:num) (r2:form)} /\
-    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-         (v:num->A).
-         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {})
-         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             ((!! :num->form->form) (x:num) (p:form)) =
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             ((!! :num->form->form) (x:num) (q:form))) [1]
+P /\
+FV r1 = FV r2 /\
+language {r1} = language {r2} /\
+(!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+ forall v. ~(Dom M = {}) ==> (holds M v p <=> holds M v q))
+==> P /\
+    FV (!! z r1) = FV (!! z r2) /\
+    language {!! z r1} = language {!! z r2} /\
+    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+     forall v.
+         ~(Dom M = {}) ==> (holds M v (!! x p) <=> holds M v (!! x q)))
 proof
-  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-       (v:num->A).
-       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-         {})
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form) =
-           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (q:form))
-  ==> (predicates_form:form->num#num->bool) (r1:form) =
-      (predicates_form:form->num#num->bool) (r2:form)
-  ==> (functions_form:form->num#num->bool) (r1:form) =
-      (functions_form:form->num#num->bool) (r2:form)
-  ==> (FV:form->num->bool) (r1:form) = (FV:form->num->bool) (r2:form)
-  ==> (P:bool)
-  ==> (P:bool) /\
-      (FV:form->num->bool) ((!! :num->form->form) (z:num) (r1:form)) =
-      (FV:form->num->bool) ((!! :num->form->form) (z:num) (r2:form)) /\
-      ((functions_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r1:form)) =
-       (functions_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r2:form)) /\
-       (predicates_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r1:form)) =
-       (predicates_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r2:form))) /\
-      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-           (v:num->A).
-           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-             {})
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((!! :num->form->form) (x:num) (p:form)) =
-               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((!! :num->form->form) (x:num) (q:form))) [2]
+  P /\
+  FV r1 = FV r2 /\
+  (functions_form r1 = functions_form r2 /\
+   predicates_form r1 = predicates_form r2) /\
+  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+   forall v. ~(Dom M = {}) ==> (holds M v p <=> holds M v q))
+  ==> P /\
+      FV (!! z r1) = FV (!! z r2) /\
+      (functions_form (!! z r1) = functions_form (!! z r2) /\
+       predicates_form (!! z r1) = predicates_form (!! z r2)) /\
+      (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+       forall v.
+           ~(Dom M = {}) ==> (holds M v (!! x p) <=> holds M v (!! x q))) [sufficient]
   proof
-    assume !(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-               (v:num->A).
-               ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                 {})
-               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   (v:num->A)
-                   (p:form) =
-                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   (v:num->A)
-                   (q:form) [3];
-    assume (predicates_form:form->num#num->bool) (r1:form) =
-           (predicates_form:form->num#num->bool) (r2:form) [4];
-    assume (functions_form:form->num#num->bool) (r1:form) =
-           (functions_form:form->num#num->bool) (r2:form) [5];
-    assume (FV:form->num->bool) (r1:form) =
-           (FV:form->num->bool) (r2:form) [6];
-    assume (P:bool) [7];
-    !(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-        (v:num->A).
-        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-          {})
-        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-            (v:num->A)
-            ((!! :num->form->form) (x:num) (p:form)) =
-            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-            (v:num->A)
-            ((!! :num->form->form) (x:num) (q:form)) [8]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [HOLDS]),7,6,5,4,3;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FV; functions_form; predicates_form]),7,6,5,4,3,8;
-  (P:bool) /\
-  (FV:form->num->bool) (r1:form) = (FV:form->num->bool) (r2:form) /\
-  ((functions_form:form->num#num->bool) (r1:form) =
-   (functions_form:form->num#num->bool) (r2:form) /\
-   (predicates_form:form->num#num->bool) (r1:form) =
-   (predicates_form:form->num#num->bool) (r2:form)) /\
-  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-       (v:num->A).
-       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-         {})
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form) =
-           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (q:form))
-  ==> (P:bool) /\
-      (FV:form->num->bool) ((!! :num->form->form) (z:num) (r1:form)) =
-      (FV:form->num->bool) ((!! :num->form->form) (z:num) (r2:form)) /\
-      ((functions_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r1:form)) =
-       (functions_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r2:form)) /\
-       (predicates_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r1:form)) =
-       (predicates_form:form->num#num->bool)
-       ((!! :num->form->form) (z:num) (r2:form))) /\
-      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-           (v:num->A).
-           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-             {})
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((!! :num->form->form) (x:num) (p:form)) =
-               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((!! :num->form->form) (x:num) (q:form))) [9]
-    by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LANGUAGE_1; PAIR_EQ]),9;
+    assume P /\
+    FV r1 = FV r2 /\
+    (functions_form r1 = functions_form r2 /\
+     predicates_form r1 = predicates_form r2) /\
+    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+     forall v. ~(Dom M = {}) ==> (holds M v p <=> holds M v q)) [hyp];
+    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+     forall v.
+         ~(Dom M = {}) ==> (holds M v (!! x p) <=> holds M v (!! x q))) [sufficient2] by ASM_SIMP_TAC [HOLDS], hyp;
+  qed by ASM_REWRITE_TAC [FV; functions_form; predicates_form], hyp, sufficient2;
+qed by REWRITE_TAC [LANGUAGE_1; PAIR_EQ], sufficient;
 |miz}));;
 
 let PRENEX_LEMMA_EXISTS = Miz3_inline.prove
@@ -11148,186 +7266,47 @@ let PRENEX_LEMMA_EXISTS = Miz3_inline.prove
   ("@binding:Logic/prenex.ml:562:4:PRENEX_LEMMA_EXISTS:0", {miz|parameter P be bool;
 parameter r1 r2 p q be form;
 parameter z x be num;
-(P:bool) /\
-(FV:form->num->bool) (r1:form) = (FV:form->num->bool) (r2:form) /\
-(language:(form->bool)->(num#num->bool)#(num#num->bool)) {(r1:form)} =
-(language:(form->bool)->(num#num->bool)#(num#num->bool)) {(r2:form)} /\
-(!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-     (v:num->A).
-     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-       {})
-     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-         (v:num->A)
-         (p:form) =
-         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-         (v:num->A)
-         (q:form))
-==> (P:bool) /\
-    (FV:form->num->bool) ((?? :num->form->form) (z:num) (r1:form)) =
-    (FV:form->num->bool) ((?? :num->form->form) (z:num) (r2:form)) /\
-    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-    {(?? :num->form->form) (z:num) (r1:form)} =
-    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-    {(?? :num->form->form) (z:num) (r2:form)} /\
-    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-         (v:num->A).
-         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {})
-         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             ((?? :num->form->form) (x:num) (p:form)) =
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             ((?? :num->form->form) (x:num) (q:form))) [1]
+P /\
+FV r1 = FV r2 /\
+language {r1} = language {r2} /\
+(!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+ forall v. ~(Dom M = {}) ==> (holds M v p <=> holds M v q))
+==> P /\
+    FV (?? z r1) = FV (?? z r2) /\
+    language {?? z r1} = language {?? z r2} /\
+    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+     forall v.
+         ~(Dom M = {}) ==> (holds M v (?? x p) <=> holds M v (?? x q)))
 proof
-  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-       (v:num->A).
-       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-         {})
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form) =
-           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (q:form))
-  ==> (predicates_form:form->num#num->bool) (r1:form) =
-      (predicates_form:form->num#num->bool) (r2:form)
-  ==> (functions_form:form->num#num->bool) (r1:form) =
-      (functions_form:form->num#num->bool) (r2:form)
-  ==> (FV:form->num->bool) (r1:form) = (FV:form->num->bool) (r2:form)
-  ==> (P:bool)
-  ==> (P:bool) /\
-      (FV:form->num->bool) ((?? :num->form->form) (z:num) (r1:form)) =
-      (FV:form->num->bool) ((?? :num->form->form) (z:num) (r2:form)) /\
-      ((functions_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r1:form)) =
-       (functions_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r2:form)) /\
-       (predicates_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r1:form)) =
-       (predicates_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r2:form))) /\
-      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-           (v:num->A).
-           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-             {})
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((?? :num->form->form) (x:num) (p:form)) =
-               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((?? :num->form->form) (x:num) (q:form))) [2]
+  P /\
+  FV r1 = FV r2 /\
+  (functions_form r1 = functions_form r2 /\
+   predicates_form r1 = predicates_form r2) /\
+  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+   forall v. ~(Dom M = {}) ==> (holds M v p <=> holds M v q))
+  ==> P /\
+      FV (?? z r1) = FV (?? z r2) /\
+      (functions_form (?? z r1) = functions_form (?? z r2) /\
+       predicates_form (?? z r1) = predicates_form (?? z r2)) /\
+      (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+       forall v.
+           ~(Dom M = {}) ==> (holds M v (?? x p) <=> holds M v (?? x q))) [sufficient]
   proof
-    assume !(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-               (v:num->A).
-               ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                 {})
-               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   (v:num->A)
-                   (p:form) =
-                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                   (v:num->A)
-                   (q:form) [3];
-    assume (predicates_form:form->num#num->bool) (r1:form) =
-           (predicates_form:form->num#num->bool) (r2:form) [4];
-    assume (functions_form:form->num#num->bool) (r1:form) =
-           (functions_form:form->num#num->bool) (r2:form) [5];
-    assume (FV:form->num->bool) (r1:form) =
-           (FV:form->num->bool) (r2:form) [6];
-    assume (P:bool) [7];
-    (functions_form:form->num#num->bool)
-    ((?? :num->form->form) (z:num) (r1:form)) =
-    (functions_form:form->num#num->bool)
-    ((?? :num->form->form) (z:num) (r2:form)) /\
-    (predicates_form:form->num#num->bool)
-    ((?? :num->form->form) (z:num) (r1:form)) =
-    (predicates_form:form->num#num->bool)
-    ((?? :num->form->form) (z:num) (r2:form)) [8]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [Exists_DEF; Not_DEF; functions_form; predicates_form]),7,6,5,4,3;
-    ((functions_form:form->num#num->bool)
-     ((?? :num->form->form) (z:num) (r1:form)) =
-     (functions_form:form->num#num->bool)
-     ((?? :num->form->form) (z:num) (r2:form)) /\
-     (predicates_form:form->num#num->bool)
-     ((?? :num->form->form) (z:num) (r1:form)) =
-     (predicates_form:form->num#num->bool)
-     ((?? :num->form->form) (z:num) (r2:form))) /\
-    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-         (v:num->A).
-         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {})
-         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             ((?? :num->form->form) (x:num) (p:form)) =
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             ((?? :num->form->form) (x:num) (q:form))) [9]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [HOLDS]),7,6,5,4,3,8;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FV; FV_EXISTS]),7,6,5,4,3,9;
-  (P:bool) /\
-  (FV:form->num->bool) (r1:form) = (FV:form->num->bool) (r2:form) /\
-  ((functions_form:form->num#num->bool) (r1:form) =
-   (functions_form:form->num#num->bool) (r2:form) /\
-   (predicates_form:form->num#num->bool) (r1:form) =
-   (predicates_form:form->num#num->bool) (r2:form)) /\
-  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-       (v:num->A).
-       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-         {})
-       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (p:form) =
-           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-           (v:num->A)
-           (q:form))
-  ==> (P:bool) /\
-      (FV:form->num->bool) ((?? :num->form->form) (z:num) (r1:form)) =
-      (FV:form->num->bool) ((?? :num->form->form) (z:num) (r2:form)) /\
-      ((functions_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r1:form)) =
-       (functions_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r2:form)) /\
-       (predicates_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r1:form)) =
-       (predicates_form:form->num#num->bool)
-       ((?? :num->form->form) (z:num) (r2:form))) /\
-      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-           (v:num->A).
-           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-             {})
-           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((?? :num->form->form) (x:num) (p:form)) =
-               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-               (v:num->A)
-               ((?? :num->form->form) (x:num) (q:form))) [10]
-    by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LANGUAGE_1; PAIR_EQ]),10;
+    assume P /\
+    FV r1 = FV r2 /\
+    (functions_form r1 = functions_form r2 /\
+     predicates_form r1 = predicates_form r2) /\
+    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+     forall v. ~(Dom M = {}) ==> (holds M v p <=> holds M v q)) [hyp];
+    functions_form (?? z r1) = functions_form (?? z r2) /\
+    predicates_form (?? z r1) = predicates_form (?? z r2) [sufficient3] by ASM_REWRITE_TAC [Exists_DEF; Not_DEF; functions_form; predicates_form], hyp;
+    (functions_form (?? z r1) = functions_form (?? z r2) /\
+     predicates_form (?? z r1) = predicates_form (?? z r2)) /\
+    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+     forall v.
+         ~(Dom M = {}) ==> (holds M v (?? x p) <=> holds M v (?? x q))) [sufficient2] by ASM_SIMP_TAC [HOLDS], hyp, sufficient3;
+  qed by ASM_REWRITE_TAC [FV; FV_EXISTS], hyp, sufficient2;
+qed by REWRITE_TAC [LANGUAGE_1; PAIR_EQ], sufficient;
 |miz}));;
 
 let PRENEX_RIGHT_THM = Miz3_inline.prove
@@ -11338,2019 +7317,848 @@ let PRENEX_RIGHT_THM = Miz3_inline.prove
              (!M v. ~(Dom M :A->bool = EMPTY)
                     ==> (holds M v (Prenex_right p q) <=>
                          holds M v (p --> q)))`,
-  ("@binding:Logic/prenex.ml:578:4:PRENEX_RIGHT_THM:0", {miz|!(p:form) (q:form).
-    (qfree:form->bool) (p:form) /\ (prenex:form->bool) (q:form)
-    ==> (prenex:form->bool)
-        ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-        (FV:form->num->bool)
-        ((Prenex_right:form->form->form) (p:form) (q:form)) =
-        (FV:form->num->bool) ((p:form) --> (q:form)) /\
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(Prenex_right:form->form->form) (p:form) (q:form)} =
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {((p:form) --> (q:form))} /\
-        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-             (v:num->A).
-             ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-               {})
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 ((p:form) --> (q:form))) [1]
+  ("@binding:Logic/prenex.ml:578:4:PRENEX_RIGHT_THM:0", {miz|!p q.
+    qfree p /\ prenex q
+    ==> prenex (Prenex_right p q) /\
+        FV (Prenex_right p q) = FV (p --> q) /\
+        language {Prenex_right p q} = language {(p --> q)} /\
+        (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+         !v.
+             ~(Dom M = {})
+             ==> holds M v (Prenex_right p q) = holds M v (p --> q)) [1]
 proof
-  !(p:form).
-      (qfree:form->bool) (p:form)
-      ==> (!(n:num) (q:form).
-               (prenex:form->bool) (q:form) /\
-               (size:form->num) (q:form) = (n:num)
-               ==> (prenex:form->bool)
-                   ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                   (FV:form->num->bool)
-                   ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                   (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                   {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                   {((p:form) --> (q:form))} /\
-                   (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                        (v:num->A).
-                        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                          {})
-                        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                            (v:num->A)
-                            ((Prenex_right:form->form->form) (p:form)
-                            (q:form)) =
-                            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                            (v:num->A)
-                            ((p:form) --> (q:form)))) [2]
+  !p.
+      qfree p
+      ==> (!n q.
+               prenex q /\ size q = n
+               ==> prenex (Prenex_right p q) /\
+                   FV (Prenex_right p q) = FV (p --> q) /\
+                   language {Prenex_right p q} = language {(p --> q)} /\
+                   (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                    !v.
+                        ~(Dom M = {})
+                        ==> holds M v (Prenex_right p q) =
+                            holds M v (p --> q))) [2]
   proof
     let p be form;
-    (qfree:form->bool) (p:form)
-    ==> (!(n:num) (q:form).
-             (prenex:form->bool) (q:form) /\
-             (size:form->num) (q:form) = (n:num)
-             ==> (prenex:form->bool)
-                 ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                 (FV:form->num->bool)
-                 ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                 (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                 {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                 {((p:form) --> (q:form))} /\
-                 (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                      (v:num->A).
-                      ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                        {})
-                      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                          (v:num->A)
-                          ((Prenex_right:form->form->form) (p:form)
-                          (q:form)) =
-                          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                          (v:num->A)
-                          ((p:form) --> (q:form)))) [3]
+    qfree p
+    ==> (!n q.
+    prenex q /\ size q = n
+    ==> prenex (Prenex_right p q) /\
+       FV (Prenex_right p q) = FV (p --> q) /\
+       language {Prenex_right p q} = language {(p --> q)} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        !v.
+            ~(Dom M = {})
+            ==> holds M v (Prenex_right p q) = holds M v (p --> q))) [3]
     proof
-      assume (qfree:form->bool) (p:form) [4];
-      !(n:num).
-          (!(m:num).
-               (m:num) < (n:num)
-               ==> (!(q:form).
-                        (prenex:form->bool) (q:form) /\
-                        (size:form->num) (q:form) = (m:num)
-                        ==> (prenex:form->bool)
-                            ((Prenex_right:form->form->form) (p:form)
-                            (q:form)) /\
-                            (FV:form->num->bool)
-                            ((Prenex_right:form->form->form) (p:form)
-                            (q:form)) =
-                            (FV:form->num->bool)
-                            ((p:form) --> (q:form)) /\
-                            (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                            {(Prenex_right:form->form->form) (p:form)
-                             (q:form)} =
-                            (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                            {((p:form) --> (q:form))} /\
-                            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                 (v:num->A).
-                                 ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                   {})
-                                 ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                     (v:num->A)
-                                     ((Prenex_right:form->form->form)
-                                      (p:form)
-                                     (q:form)) =
-                                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                     (v:num->A)
-                                     ((p:form) --> (q:form)))))
-          ==> (!(q:form).
-                   (prenex:form->bool) (q:form) /\
-                   (size:form->num) (q:form) = (n:num)
-                   ==> (prenex:form->bool)
-                       ((Prenex_right:form->form->form) (p:form)
-                       (q:form)) /\
-                       (FV:form->num->bool)
-                       ((Prenex_right:form->form->form) (p:form)
-                       (q:form)) =
-                       (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                       {(Prenex_right:form->form->form) (p:form)
-                        (q:form)} =
-                       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                       {((p:form) --> (q:form))} /\
-                       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                            (v:num->A).
-                            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                              {})
-                            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                (v:num->A)
-                                ((Prenex_right:form->form->form)
-                                 (p:form)
-                                (q:form)) =
-                                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                (v:num->A)
-                                ((p:form) --> (q:form)))) [5]
+      assume qfree p [4];
+      !n.
+          (!m.
+               m < n
+               ==> (!q.
+                        prenex q /\ size q = m
+                        ==> prenex (Prenex_right p q) /\
+                            FV (Prenex_right p q) = FV (p --> q) /\
+                            language {Prenex_right p q} =
+                            language {(p --> q)} /\
+                            (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                             !v.
+                                 ~(Dom M = {})
+                                 ==> holds M v (Prenex_right p q) =
+                                     holds M v (p --> q))))
+          ==> (!q.
+                   prenex q /\ size q = n
+                   ==> prenex (Prenex_right p q) /\
+                       FV (Prenex_right p q) = FV (p --> q) /\
+                       language {Prenex_right p q} =
+                       language {(p --> q)} /\
+                       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                        !v.
+                            ~(Dom M = {})
+                            ==> holds M v (Prenex_right p q) =
+                                holds M v (p --> q))) [5]
       proof
         let n be num;
-        (!(m:num).
-             (m:num) < (n:num)
-             ==> (!(q:form).
-                      (prenex:form->bool) (q:form) /\
-                      (size:form->num) (q:form) = (m:num)
-                      ==> (prenex:form->bool)
-                          ((Prenex_right:form->form->form) (p:form)
-                          (q:form)) /\
-                          (FV:form->num->bool)
-                          ((Prenex_right:form->form->form) (p:form)
-                          (q:form)) =
-                          (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                          (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                          {(Prenex_right:form->form->form) (p:form)
-                           (q:form)} =
-                          (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                          {((p:form) --> (q:form))} /\
-                          (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                               (v:num->A).
-                               ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                 {})
-                               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                   (v:num->A)
-                                   ((Prenex_right:form->form->form)
-                                    (p:form)
-                                   (q:form)) =
-                                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                   (v:num->A)
-                                   ((p:form) --> (q:form)))))
-        ==> (!(q:form).
-                 (prenex:form->bool) (q:form) /\
-                 (size:form->num) (q:form) = (n:num)
-                 ==> (prenex:form->bool)
-                     ((Prenex_right:form->form->form) (p:form)
-                     (q:form)) /\
-                     (FV:form->num->bool)
-                     ((Prenex_right:form->form->form) (p:form)
-                     (q:form)) =
-                     (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                     (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                     {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                     (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                     {((p:form) --> (q:form))} /\
-                     (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                          (v:num->A).
-                          ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                            {})
-                          ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                              (v:num->A)
-                              ((Prenex_right:form->form->form) (p:form)
-                              (q:form)) =
-                              (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                              (v:num->A)
-                              ((p:form) --> (q:form)))) [6]
+        (!m.
+             m < n
+             ==> (!q.
+                      prenex q /\ size q = m
+                      ==> prenex (Prenex_right p q) /\
+                          FV (Prenex_right p q) = FV (p --> q) /\
+                          language {Prenex_right p q} =
+                          language {(p --> q)} /\
+                          (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                           !v.
+                               ~(Dom M = {})
+                               ==> holds M v (Prenex_right p q) =
+                                   holds M v (p --> q))))
+        ==> (!q.
+                 prenex q /\ size q = n
+                 ==> prenex (Prenex_right p q) /\
+                     FV (Prenex_right p q) = FV (p --> q) /\
+                     language {Prenex_right p q} = language {(p --> q)} /\
+                     (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                      !v.
+                          ~(Dom M = {})
+                          ==> holds M v (Prenex_right p q) =
+                              holds M v (p --> q))) [6]
         proof
-          assume !(m:num).
-                     (m:num) < (n:num)
-                     ==> (!(q:form).
-                              (prenex:form->bool) (q:form) /\
-                              (size:form->num) (q:form) = (m:num)
-                              ==> (prenex:form->bool)
-                                  ((Prenex_right:form->form->form)
-                                   (p:form)
-                                  (q:form)) /\
-                                  (FV:form->num->bool)
-                                  ((Prenex_right:form->form->form)
-                                   (p:form)
-                                  (q:form)) =
-                                  (FV:form->num->bool)
-                                  ((p:form) --> (q:form)) /\
-                                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                  {(Prenex_right:form->form->form)
-                                   (p:form)
-                                   (q:form)} =
-                                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                  {((p:form) --> (q:form))} /\
-                                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                       (v:num->A).
-                                       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                         {})
-                                       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                           (v:num->A)
-                                           ((Prenex_right:form->form->form)
-                                            (p:form)
-                                           (q:form)) =
-                                           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                           (v:num->A)
-                                           ((p:form) --> (q:form)))) [7];
-          !(q:form).
-              (prenex:form->bool) (q:form) /\
-              (size:form->num) (q:form) = (n:num)
-              ==> (prenex:form->bool)
-                  ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                  (FV:form->num->bool)
-                  ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                  (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {((p:form) --> (q:form))} /\
-                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                       (v:num->A).
-                       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                         {})
-                       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((Prenex_right:form->form->form) (p:form)
-                           (q:form)) =
-                           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((p:form) --> (q:form))) [8]
+          assume !m.
+                     m < n
+                     ==> (!q.
+                              prenex q /\ size q = m
+                              ==> prenex (Prenex_right p q) /\
+                                  FV (Prenex_right p q) = FV (p --> q) /\
+                                  language {Prenex_right p q} =
+                                  language {(p --> q)} /\
+                                  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                   !v.
+                                       ~(Dom M = {})
+                                       ==> holds M v (Prenex_right p q) =
+                                           holds M v (p --> q))) [7];
+          !q.
+              prenex q /\ size q = n
+              ==> prenex (Prenex_right p q) /\
+                  FV (Prenex_right p q) = FV (p --> q) /\
+                  language {Prenex_right p q} = language {(p --> q)} /\
+                  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                   !v.
+                       ~(Dom M = {})
+                       ==> holds M v (Prenex_right p q) =
+                           holds M v (p --> q)) [8]
           proof
             let q be form;
-            (size:form->num) (q:form) = (n:num)
-            ==> (prenex:form->bool) (q:form)
-            ==> (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_right:form->form->form) (p:form)
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) --> (q:form))) [9]
+            size q = n
+            ==> prenex q
+            ==> prenex (Prenex_right p q) /\
+                FV (Prenex_right p q) = FV (p --> q) /\
+                language {Prenex_right p q} = language {(p --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v (Prenex_right p q) =
+                         holds M v (p --> q)) [9]
             proof
-              assume (size:form->num) (q:form) = (n:num) [10];
-              assume (prenex:form->bool) (q:form) [11];
-              (qfree:form->bool) (q:form)
-              ==> (prenex:form->bool)
-                  ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                  (FV:form->num->bool)
-                  ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                  (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {((p:form) --> (q:form))} /\
-                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                       (v:num->A).
-                       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                         {})
-                       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((Prenex_right:form->form->form) (p:form)
-                           (q:form)) =
-                           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((p:form) --> (q:form))) [12]
+              assume size q = n [10];
+              assume prenex q [11];
+              qfree q
+              ==> prenex (Prenex_right p q) /\
+                  FV (Prenex_right p q) = FV (p --> q) /\
+                  language {Prenex_right p q} = language {(p --> q)} /\
+                  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                   !v.
+                       ~(Dom M = {})
+                       ==> holds M v (Prenex_right p q) =
+                           holds M v (p --> q)) [12]
               proof
-                assume (qfree:form->bool) (q:form) [13];
+                assume qfree q [13];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [PRENEX_RIGHT; PRENEX]),4,7,10,13;
-              !(x:num) (p':form).
-                  (prenex:form->bool) (p':form)
-                  ==> (q:form) =
-                      (!! :num->form->form) (x:num) (p':form)
-                  ==> (prenex:form->bool)
-                      ((Prenex_right:form->form->form) (p:form)
-                      (q:form)) /\
-                      (FV:form->num->bool)
-                      ((Prenex_right:form->form->form) (p:form)
-                      (q:form)) =
-                      (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {(Prenex_right:form->form->form) (p:form)
-                       (q:form)} =
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {((p:form) --> (q:form))} /\
-                      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                           (v:num->A).
-                           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                             {})
-                           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q:form)) =
-                               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((p:form) --> (q:form))) [14]
+              !x p'.
+                  prenex p'
+                  ==> q = !! x p'
+                  ==> prenex (Prenex_right p q) /\
+                      FV (Prenex_right p q) = FV (p --> q) /\
+                      language {Prenex_right p q} =
+                      language {(p --> q)} /\
+                      (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                       !v.
+                           ~(Dom M = {})
+                           ==> holds M v (Prenex_right p q) =
+                               holds M v (p --> q)) [14]
               proof
                 let x be num;
                 let p' be form;
-                assume (prenex:form->bool) (p':form) [15];
-                assume (q:form) =
-                       (!! :num->form->form) (x:num) (p':form) [16];
-                (prenex:form->bool) (p':form)
-                ==> (q:form) = (!! :num->form->form) (x:num) (p':form)
-                ==> (size:form->num) (q:form) = (n:num)
-                ==> (!(m:num) (q:form).
-                         (m:num) < (n:num) /\
-                         (prenex:form->bool) (q:form) /\
-                         (size:form->num) (q:form) = (m:num)
-                         ==> (prenex:form->bool)
-                             ((Prenex_right:form->form->form) (p:form)
-                             (q:form)) /\
-                             (FV:form->num->bool)
-                             ((Prenex_right:form->form->form) (p:form)
-                             (q:form)) =
-                             (FV:form->num->bool)
-                             ((p:form) --> (q:form)) /\
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {(Prenex_right:form->form->form) (p:form)
-                              (q:form)} =
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {((p:form) --> (q:form))} /\
-                             (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                  (v:num->A).
-                                  ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                    {})
-                                  ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((Prenex_right:form->form->form)
-                                       (p:form)
-                                      (q:form)) =
-                                      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((p:form) --> (q:form))))
-                ==> (prenex:form->bool)
-                    ((Prenex_right:form->form->form) (p:form)
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool) (p:form) UNION
-                        (FV:form->num->bool)
-                        ((!! :num->form->form) (x:num) (p':form)))))
-                     (V:num->term))
-                    (p':form))) /\
-                    (FV:form->num->bool)
-                    ((Prenex_right:form->form->form) (p:form)
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool) (p:form) UNION
-                        (FV:form->num->bool)
-                        ((!! :num->form->form) (x:num) (p':form)))))
-                     (V:num->term))
-                    (p':form))) =
-                    (FV:form->num->bool)
-                    ((p:form) -->
-                     (formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool) (p:form) UNION
-                        (FV:form->num->bool)
-                        ((!! :num->form->form) (x:num) (p':form)))))
-                     (V:num->term))
-                     (p':form)) /\
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {(Prenex_right:form->form->form) (p:form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool) (p:form) UNION
-                         (FV:form->num->bool)
-                         ((!! :num->form->form) (x:num) (p':form)))))
-                      (V:num->term))
-                     (p':form))} =
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {((p:form) -->
-                      (formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool) (p:form) UNION
-                         (FV:form->num->bool)
-                         ((!! :num->form->form) (x:num) (p':form)))))
-                      (V:num->term))
-                      (p':form))} /\
-                    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                         (v:num->A).
-                         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                           {})
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((Prenex_right:form->form->form) (p:form)
-                             ((formsubst:(num->term)->form->form)
-                              ((valmod:num#term->(num->term)->num->term)
-                               ((x:num),
-                                (V:num->term)
-                                ((VARIANT:(num->bool)->num)
-                                ((FV:form->num->bool) (p:form) UNION
-                                 (FV:form->num->bool)
-                                 ((!! :num->form->form) (x:num)
-                                 (p':form)))))
-                              (V:num->term))
-                             (p':form))) =
-                             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((p:form) -->
-                              (formsubst:(num->term)->form->form)
-                              ((valmod:num#term->(num->term)->num->term)
-                               ((x:num),
-                                (V:num->term)
-                                ((VARIANT:(num->bool)->num)
-                                ((FV:form->num->bool) (p:form) UNION
-                                 (FV:form->num->bool)
-                                 ((!! :num->form->form) (x:num)
-                                 (p':form)))))
-                              (V:num->term))
-                              (p':form))) [17]
+                assume prenex p' [15];
+                assume q = !! x p' [16];
+                prenex p'
+                ==> q = !! x p'
+                ==> size q = n
+                ==> (!m q.
+                         m < n /\ prenex q /\ size q = m
+                         ==> prenex (Prenex_right p q) /\
+                             FV (Prenex_right p q) = FV (p --> q) /\
+                             language {Prenex_right p q} =
+                             language {(p --> q)} /\
+                             (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                              !v.
+                                  ~(Dom M = {})
+                                  ==> holds M v (Prenex_right p q) =
+                                      holds M v (p --> q)))
+                ==> prenex
+                    (Prenex_right p
+                    (formsubst
+                     (valmod (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                     V)
+                    p')) /\
+                    FV
+                    (Prenex_right p
+                    (formsubst
+                     (valmod (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                     V)
+                    p')) =
+                    FV
+                    (p -->
+                     formsubst
+                     (valmod (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                     V)
+                     p') /\
+                    language
+                    {Prenex_right p
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                      V)
+                     p')} =
+                    language
+                    {(p -->
+                      formsubst
+                      (valmod (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                      V)
+                      p')} /\
+                    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                     !v.
+                         ~(Dom M = {})
+                         ==> holds M v
+                             (Prenex_right p
+                             (formsubst
+                              (valmod
+                               (x,
+                                V (VARIANT (FV p UNION FV (!! x p'))))
+                              V)
+                             p')) =
+                             holds M v
+                             (p -->
+                              formsubst
+                              (valmod
+                               (x,
+                                V (VARIANT (FV p UNION FV (!! x p'))))
+                              V)
+                              p')) [17]
                 proof
-                  assume (prenex:form->bool) (p':form) [18];
-                  assume (q:form) =
-                         (!! :num->form->form) (x:num) (p':form) [19];
-                  assume (size:form->num) (q:form) = (n:num) [20];
-                  assume !(m:num) (q:form).
-                           (m:num) < (n:num) /\
-                           (prenex:form->bool) (q:form) /\
-                           (size:form->num) (q:form) = (m:num)
-                           ==> (prenex:form->bool)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q:form)) /\
-                               (FV:form->num->bool)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q:form)) =
-                               (FV:form->num->bool)
-                               ((p:form) --> (q:form)) /\
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {(Prenex_right:form->form->form)
-                                (p:form)
-                                (q:form)} =
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {((p:form) --> (q:form))} /\
-                               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                    (v:num->A).
-                                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                      {})
-                                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((Prenex_right:form->form->form)
-                                         (p:form)
-                                        (q:form)) =
-                                        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((p:form) --> (q:form))) [21];
-                  (prenex:form->bool) (p':form)
-                  ==> (q:form) =
-                      (!! :num->form->form) (x:num) (p':form)
-                  ==> (!(m:num) (q':form).
-                           (m:num) < (size:form->num) (q:form) /\
-                           (prenex:form->bool) (q':form) /\
-                           (size:form->num) (q':form) = (m:num)
-                           ==> (prenex:form->bool)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q':form)) /\
-                               (FV:form->num->bool)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q':form)) =
-                               (FV:form->num->bool)
-                               ((p:form) --> (q':form)) /\
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {(Prenex_right:form->form->form)
-                                (p:form)
-                                (q':form)} =
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {((p:form) --> (q':form))} /\
-                               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                    (v:num->A).
-                                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                      {})
-                                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((Prenex_right:form->form->form)
-                                         (p:form)
-                                        (q':form)) =
-                                        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((p:form) --> (q':form))))
-                  ==> (size:form->num) (p':form) <
-                      (size:form->num) (q:form) /\
-                      (prenex:form->bool) (p':form) [22]
+                  assume prenex p' [18];
+                  assume q = !! x p' [19];
+                  assume size q = n [20];
+                  assume !m q.
+                             m < n /\ prenex q /\ size q = m
+                             ==> prenex (Prenex_right p q) /\
+                                 FV (Prenex_right p q) = FV (p --> q) /\
+                                 language {Prenex_right p q} =
+                                 language {(p --> q)} /\
+                                 (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                  !v.
+                                      ~(Dom M = {})
+                                      ==> holds M v (Prenex_right p q) =
+                                          holds M v (p --> q)) [21];
+                  prenex p'
+                  ==> q = !! x p'
+                  ==> (!m q'.
+                           m < size q /\ prenex q' /\ size q' = m
+                           ==> prenex (Prenex_right p q') /\
+                               FV (Prenex_right p q') = FV (p --> q') /\
+                               language {Prenex_right p q'} =
+                               language {(p --> q')} /\
+                               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                !v.
+                                    ~(Dom M = {})
+                                    ==> holds M v (Prenex_right p q') =
+                                        holds M v (p --> q')))
+                  ==> size p' < size q /\ prenex p' [22]
                   proof
-                    assume (prenex:form->bool) (p':form) [23];
-                    assume (q:form) =
-                           (!! :num->form->form) (x:num) (p':form) [24];
-                    assume !(m:num) (q':form).
-                               (m:num) < (size:form->num) (q:form) /\
-                               (prenex:form->bool) (q':form) /\
-                               (size:form->num) (q':form) = (m:num)
-                               ==> (prenex:form->bool)
-                                   ((Prenex_right:form->form->form)
-                                    (p:form)
-                                   (q':form)) /\
-                                   (FV:form->num->bool)
-                                   ((Prenex_right:form->form->form)
-                                    (p:form)
-                                   (q':form)) =
-                                   (FV:form->num->bool)
-                                   ((p:form) --> (q':form)) /\
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {(Prenex_right:form->form->form)
-                                    (p:form)
-                                    (q':form)} =
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {((p:form) --> (q':form))} /\
-                                   (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                        (v:num->A).
-                                        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                          {})
-                                        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((Prenex_right:form->form->form)
-                                             (p:form)
-                                            (q':form)) =
-                                            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((p:form) --> (q':form))) [25];
-                    (size:form->num) (p':form) <
-                    1 + (size:form->num) (p':form) [26]
+                    assume prenex p' [23];
+                    assume q = !! x p' [24];
+                    assume !m q'.
+                               m < size q /\ prenex q' /\ size q' = m
+                               ==> prenex (Prenex_right p q') /\
+                                   FV (Prenex_right p q') =
+                                   FV (p --> q') /\
+                                   language {Prenex_right p q'} =
+                                   language {(p --> q')} /\
+                                   (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                    !v.
+                                        ~(Dom M = {})
+                                        ==> holds M v
+                                            (Prenex_right p q') =
+                                            holds M v (p --> q')) [25];
+                    size p' < 1 + size p' [26]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),4,25,24,23;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SIZE]),4,25,24,23,26;
-                  (size:form->num) (q:form) = (n:num)
-                  ==> (size:form->num) (p':form) < (n:num) /\
-                      (prenex:form->bool) (p':form) [27]
+                  size q = n ==> size p' < n /\ prenex p' [27]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),4,21,19,18,22;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool) (p':form) [28]
+                  size p' < n /\ prenex p' [28]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "size q = n")),4,21,20,19,18,27;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)))))
-                   (V:num->term))
-                  (p':form)) /\
-                  (size:form->num)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)))))
-                   (V:num->term))
-                  (p':form)) =
-                  (size:form->num) (p':form) [29]
+                  size p' < n /\
+                  prenex
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                  p') /\
+                  size
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                  p') =
+                  size p' [29]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_FORMSUBST; SIZE_FORMSUBST]),4,21,20,19,18,28;
-                  ?(m:num).
-                      (m:num) < (n:num) /\
-                      (prenex:form->bool)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool) (p:form) UNION
-                          (FV:form->num->bool)
-                          ((!! :num->form->form) (x:num) (p':form)))))
-                       (V:num->term))
-                      (p':form)) /\
-                      (size:form->num)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool) (p:form) UNION
-                          (FV:form->num->bool)
-                          ((!! :num->form->form) (x:num) (p':form)))))
-                       (V:num->term))
-                      (p':form)) =
-                      (m:num) [30]
+                  ?m.
+                      m < n /\
+                      prenex
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                       V)
+                      p') /\
+                      size
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                       V)
+                      p') =
+                      m [30]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "size p'")),4,21,20,19,18,29;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,21,20,19,18,30;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) =
-                (FV:form->num->bool)
-                ((p:form) -->
-                 (formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                 (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) -->
-                  (formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                  (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) -->
-                          (formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                          (p':form))) [31]
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p')) /\
+                FV
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p')) =
+                FV
+                (p -->
+                 formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                 p') /\
+                language
+                {Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                 p')} =
+                language
+                {(p -->
+                  formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                  p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                          V)
+                         p')) =
+                         holds M v
+                         (p -->
+                          formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                          V)
+                          p')) [31]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RIGHT_IMP_FORALL_THM; IMP_IMP])),4,7,10,16,15,17;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form)))) =
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                ((p:form) -->
-                 (formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                 (p':form))) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                 ((p:form) -->
-                  (formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                  (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form))))
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form))))
-                         ((p:form) -->
-                          (formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                          (p':form)))) [32]
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p')) /\
+                FV
+                (!! (VARIANT (FV p UNION FV (!! x p')))
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p'))) =
+                FV
+                (!! (VARIANT (FV p UNION FV (!! x p')))
+                (p -->
+                 formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                 p')) /\
+                language
+                {!! (VARIANT (FV p UNION FV (!! x p')))
+                 (Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                 p'))} =
+                language
+                {!! (VARIANT (FV p UNION FV (!! x p')))
+                 (p -->
+                  formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                  p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (!! (VARIANT (FV p UNION FV (!! x p')))
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                          V)
+                         p'))) =
+                         holds M v
+                         (!! (VARIANT (FV p UNION FV (!! x p')))
+                         (p -->
+                          formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                          V)
+                          p'))) [32]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRENEX_LEMMA_FORALL),4,7,10,16,15,31;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form)))) =
-                (FV:form->num->bool)
-                ((p:form) --> (!! :num->form->form) (x:num) (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (!! :num->form->form) (x:num) (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form))))
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form))))
-                         ((p:form) -->
-                          (formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                          (p':form)))) [33]
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p')) /\
+                FV
+                (!! (VARIANT (FV p UNION FV (!! x p')))
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p'))) =
+                FV (p --> !! x p') /\
+                language
+                {!! (VARIANT (FV p UNION FV (!! x p')))
+                 (Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                 p'))} =
+                language {(p --> !! x p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (!! (VARIANT (FV p UNION FV (!! x p')))
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                          V)
+                         p'))) =
+                         holds M v
+                         (!! (VARIANT (FV p UNION FV (!! x p')))
+                         (p -->
+                          formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                          V)
+                          p'))) [33]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_RIGHT_FORALL_FV; PRENEX_RIGHT_FORALL_LANGUAGE]),4,7,10,16,15,32;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form)))) =
-                (FV:form->num->bool)
-                ((p:form) --> (!! :num->form->form) (x:num) (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form))))
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (!! :num->form->form) (x:num) (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form))))
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) -->
-                          (!! :num->form->form) (x:num) (p':form))) [34]
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p')) /\
+                FV
+                (!! (VARIANT (FV p UNION FV (!! x p')))
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                p'))) =
+                FV (p --> !! x p') /\
+                language
+                {!! (VARIANT (FV p UNION FV (!! x p')))
+                 (Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (!! x p')))) V)
+                 p'))} =
+                language {(p --> !! x p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (!! (VARIANT (FV p UNION FV (!! x p')))
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (!! x p'))))
+                          V)
+                         p'))) =
+                         holds M v (p --> !! x p')) [34]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SIMP_TAC [PRENEX_RIGHT_FORALL; PRENEX_RIGHT_EXISTS]),4,7,10,16,15,33;
-                (prenex:form->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form))) in
-                 (!! :num->form->form) (y:num)
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (y:num))
-                  (V:num->term))
-                 (p':form)))) /\
-                (FV:form->num->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form))) in
-                 (!! :num->form->form) (y:num)
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (y:num))
-                  (V:num->term))
-                 (p':form)))) =
-                (FV:form->num->bool)
-                ((p:form) --> (!! :num->form->form) (x:num) (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(let (y:num) =
-                      (VARIANT:(num->bool)->num)
-                      ((FV:form->num->bool) (p:form) UNION
-                       (FV:form->num->bool)
-                       ((!! :num->form->form) (x:num) (p':form))) in
-                  (!! :num->form->form) (y:num)
-                  ((Prenex_right:form->form->form) (p:form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (p':form))))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (!! :num->form->form) (x:num) (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (let (y:num) =
-                              (VARIANT:(num->bool)->num)
-                              ((FV:form->num->bool) (p:form) UNION
-                               (FV:form->num->bool)
-                               ((!! :num->form->form) (x:num)
-                               (p':form))) in
-                          (!! :num->form->form) (y:num)
-                          ((Prenex_right:form->form->form) (p:form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),(V:num->term) (y:num))
-                           (V:num->term))
-                          (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) -->
-                          (!! :num->form->form) (x:num) (p':form))) [35]
+                prenex
+                (let y = VARIANT (FV p UNION FV (!! x p')) in
+                 !! y
+                 (Prenex_right p (formsubst (valmod (x,V y) V) p'))) /\
+                FV
+                (let y = VARIANT (FV p UNION FV (!! x p')) in
+                 !! y
+                 (Prenex_right p (formsubst (valmod (x,V y) V) p'))) =
+                FV (p --> !! x p') /\
+                language
+                {(let y = VARIANT (FV p UNION FV (!! x p')) in
+                  !! y
+                  (Prenex_right p (formsubst (valmod (x,V y) V) p')))} =
+                language {(p --> !! x p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (let y = VARIANT (FV p UNION FV (!! x p')) in
+                          !! y
+                          (Prenex_right p
+                          (formsubst (valmod (x,V y) V) p'))) =
+                         holds M v (p --> !! x p')) [35]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF; PRENEX]),4,7,10,16,15,34;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_right:form->form->form) (p:form)
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) --> (q:form))) [36]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_RIGHT]),4,7,10,16,15,35;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),4,7,10,16,15,36;
-              !(x:num) (p':form).
-                  (prenex:form->bool) (p':form)
-                  ==> (q:form) =
-                      (?? :num->form->form) (x:num) (p':form)
-                  ==> (prenex:form->bool)
-                      ((Prenex_right:form->form->form) (p:form)
-                      (q:form)) /\
-                      (FV:form->num->bool)
-                      ((Prenex_right:form->form->form) (p:form)
-                      (q:form)) =
-                      (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {(Prenex_right:form->form->form) (p:form)
-                       (q:form)} =
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {((p:form) --> (q:form))} /\
-                      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                           (v:num->A).
-                           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                             {})
-                           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q:form)) =
-                               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((p:form) --> (q:form))) [37]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_RIGHT]),4,7,10,16,15,35;
+              !x p'.
+                  prenex p'
+                  ==> q = ?? x p'
+                  ==> prenex (Prenex_right p q) /\
+                      FV (Prenex_right p q) = FV (p --> q) /\
+                      language {Prenex_right p q} =
+                      language {(p --> q)} /\
+                      (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                       !v.
+                           ~(Dom M = {})
+                           ==> holds M v (Prenex_right p q) =
+                               holds M v (p --> q)) [36]
               proof
                 let x be num;
                 let p' be form;
-                assume (prenex:form->bool) (p':form) [38];
-                assume (q:form) =
-                       (?? :num->form->form) (x:num) (p':form) [39];
-                (prenex:form->bool) (p':form)
-                ==> (q:form) = (?? :num->form->form) (x:num) (p':form)
-                ==> (size:form->num) (q:form) = (n:num)
-                ==> (!(m:num) (q:form).
-                         (m:num) < (n:num) /\
-                         (prenex:form->bool) (q:form) /\
-                         (size:form->num) (q:form) = (m:num)
-                         ==> (prenex:form->bool)
-                             ((Prenex_right:form->form->form) (p:form)
-                             (q:form)) /\
-                             (FV:form->num->bool)
-                             ((Prenex_right:form->form->form) (p:form)
-                             (q:form)) =
-                             (FV:form->num->bool)
-                             ((p:form) --> (q:form)) /\
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {(Prenex_right:form->form->form) (p:form)
-                              (q:form)} =
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {((p:form) --> (q:form))} /\
-                             (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                  (v:num->A).
-                                  ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                    {})
-                                  ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((Prenex_right:form->form->form)
-                                       (p:form)
-                                      (q:form)) =
-                                      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((p:form) --> (q:form))))
-                ==> (prenex:form->bool)
-                    ((Prenex_right:form->form->form) (p:form)
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool) (p:form) UNION
-                        (FV:form->num->bool)
-                        ((?? :num->form->form) (x:num) (p':form)))))
-                     (V:num->term))
-                    (p':form))) /\
-                    (FV:form->num->bool)
-                    ((Prenex_right:form->form->form) (p:form)
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool) (p:form) UNION
-                        (FV:form->num->bool)
-                        ((?? :num->form->form) (x:num) (p':form)))))
-                     (V:num->term))
-                    (p':form))) =
-                    (FV:form->num->bool)
-                    ((p:form) -->
-                     (formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool) (p:form) UNION
-                        (FV:form->num->bool)
-                        ((?? :num->form->form) (x:num) (p':form)))))
-                     (V:num->term))
-                     (p':form)) /\
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {(Prenex_right:form->form->form) (p:form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool) (p:form) UNION
-                         (FV:form->num->bool)
-                         ((?? :num->form->form) (x:num) (p':form)))))
-                      (V:num->term))
-                     (p':form))} =
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {((p:form) -->
-                      (formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool) (p:form) UNION
-                         (FV:form->num->bool)
-                         ((?? :num->form->form) (x:num) (p':form)))))
-                      (V:num->term))
-                      (p':form))} /\
-                    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                         (v:num->A).
-                         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                           {})
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((Prenex_right:form->form->form) (p:form)
-                             ((formsubst:(num->term)->form->form)
-                              ((valmod:num#term->(num->term)->num->term)
-                               ((x:num),
-                                (V:num->term)
-                                ((VARIANT:(num->bool)->num)
-                                ((FV:form->num->bool) (p:form) UNION
-                                 (FV:form->num->bool)
-                                 ((?? :num->form->form) (x:num)
-                                 (p':form)))))
-                              (V:num->term))
-                             (p':form))) =
-                             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((p:form) -->
-                              (formsubst:(num->term)->form->form)
-                              ((valmod:num#term->(num->term)->num->term)
-                               ((x:num),
-                                (V:num->term)
-                                ((VARIANT:(num->bool)->num)
-                                ((FV:form->num->bool) (p:form) UNION
-                                 (FV:form->num->bool)
-                                 ((?? :num->form->form) (x:num)
-                                 (p':form)))))
-                              (V:num->term))
-                              (p':form))) [40]
+                assume prenex p' [37];
+                assume q = ?? x p' [38];
+                prenex p'
+                ==> q = ?? x p'
+                ==> size q = n
+                ==> (!m q.
+                         m < n /\ prenex q /\ size q = m
+                         ==> prenex (Prenex_right p q) /\
+                             FV (Prenex_right p q) = FV (p --> q) /\
+                             language {Prenex_right p q} =
+                             language {(p --> q)} /\
+                             (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                              !v.
+                                  ~(Dom M = {})
+                                  ==> holds M v (Prenex_right p q) =
+                                      holds M v (p --> q)))
+                ==> prenex
+                    (Prenex_right p
+                    (formsubst
+                     (valmod (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                     V)
+                    p')) /\
+                    FV
+                    (Prenex_right p
+                    (formsubst
+                     (valmod (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                     V)
+                    p')) =
+                    FV
+                    (p -->
+                     formsubst
+                     (valmod (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                     V)
+                     p') /\
+                    language
+                    {Prenex_right p
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                      V)
+                     p')} =
+                    language
+                    {(p -->
+                      formsubst
+                      (valmod (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                      V)
+                      p')} /\
+                    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                     !v.
+                         ~(Dom M = {})
+                         ==> holds M v
+                             (Prenex_right p
+                             (formsubst
+                              (valmod
+                               (x,
+                                V (VARIANT (FV p UNION FV (?? x p'))))
+                              V)
+                             p')) =
+                             holds M v
+                             (p -->
+                              formsubst
+                              (valmod
+                               (x,
+                                V (VARIANT (FV p UNION FV (?? x p'))))
+                              V)
+                              p')) [39]
                 proof
-                  assume (prenex:form->bool) (p':form) [41];
-                  assume (q:form) =
-                         (?? :num->form->form) (x:num) (p':form) [42];
-                  assume (size:form->num) (q:form) = (n:num) [43];
-                  assume !(m:num) (q:form).
-                             (m:num) < (n:num) /\
-                             (prenex:form->bool) (q:form) /\
-                             (size:form->num) (q:form) = (m:num)
-                             ==> (prenex:form->bool)
-                                 ((Prenex_right:form->form->form)
-                                  (p:form)
-                                 (q:form)) /\
-                                 (FV:form->num->bool)
-                                 ((Prenex_right:form->form->form)
-                                  (p:form)
-                                 (q:form)) =
-                                 (FV:form->num->bool)
-                                 ((p:form) --> (q:form)) /\
-                                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                 {(Prenex_right:form->form->form)
-                                  (p:form)
-                                  (q:form)} =
-                                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                 {((p:form) --> (q:form))} /\
-                                 (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                      (v:num->A).
-                                      ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                        {})
-                                      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                          (v:num->A)
-                                          ((Prenex_right:form->form->form)
-                                           (p:form)
-                                          (q:form)) =
-                                          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                          (v:num->A)
-                                          ((p:form) --> (q:form))) [44];
-                  (prenex:form->bool) (p':form)
-                  ==> (q:form) =
-                      (?? :num->form->form) (x:num) (p':form)
-                  ==> (!(m:num) (q':form).
-                           (m:num) < (size:form->num) (q:form) /\
-                           (prenex:form->bool) (q':form) /\
-                           (size:form->num) (q':form) = (m:num)
-                           ==> (prenex:form->bool)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q':form)) /\
-                               (FV:form->num->bool)
-                               ((Prenex_right:form->form->form)
-                                (p:form)
-                               (q':form)) =
-                               (FV:form->num->bool)
-                               ((p:form) --> (q':form)) /\
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {(Prenex_right:form->form->form)
-                                (p:form)
-                                (q':form)} =
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {((p:form) --> (q':form))} /\
-                               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                    (v:num->A).
-                                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                      {})
-                                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((Prenex_right:form->form->form)
-                                         (p:form)
-                                        (q':form)) =
-                                        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((p:form) --> (q':form))))
-                  ==> (size:form->num) (p':form) <
-                      (size:form->num) (q:form) /\
-                      (prenex:form->bool) (p':form) [45]
+                  assume prenex p' [40];
+                  assume q = ?? x p' [41];
+                  assume size q = n [42];
+                  assume !m q.
+                             m < n /\ prenex q /\ size q = m
+                             ==> prenex (Prenex_right p q) /\
+                                 FV (Prenex_right p q) = FV (p --> q) /\
+                                 language {Prenex_right p q} =
+                                 language {(p --> q)} /\
+                                 (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                  !v.
+                                      ~(Dom M = {})
+                                      ==> holds M v (Prenex_right p q) =
+                                          holds M v (p --> q)) [43];
+                  prenex p'
+                  ==> q = ?? x p'
+                  ==> (!m q'.
+                           m < size q /\ prenex q' /\ size q' = m
+                           ==> prenex (Prenex_right p q') /\
+                               FV (Prenex_right p q') = FV (p --> q') /\
+                               language {Prenex_right p q'} =
+                               language {(p --> q')} /\
+                               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                !v.
+                                    ~(Dom M = {})
+                                    ==> holds M v (Prenex_right p q') =
+                                        holds M v (p --> q')))
+                  ==> size p' < size q /\ prenex p' [44]
                   proof
-                    assume (prenex:form->bool) (p':form) [46];
-                    assume (q:form) =
-                           (?? :num->form->form) (x:num) (p':form) [47];
-                    assume !(m:num) (q':form).
-                               (m:num) < (size:form->num) (q:form) /\
-                               (prenex:form->bool) (q':form) /\
-                               (size:form->num) (q':form) = (m:num)
-                               ==> (prenex:form->bool)
-                                   ((Prenex_right:form->form->form)
-                                    (p:form)
-                                   (q':form)) /\
-                                   (FV:form->num->bool)
-                                   ((Prenex_right:form->form->form)
-                                    (p:form)
-                                   (q':form)) =
-                                   (FV:form->num->bool)
-                                   ((p:form) --> (q':form)) /\
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {(Prenex_right:form->form->form)
-                                    (p:form)
-                                    (q':form)} =
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {((p:form) --> (q':form))} /\
-                                   (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                        (v:num->A).
-                                        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                          {})
-                                        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((Prenex_right:form->form->form)
-                                             (p:form)
-                                            (q':form)) =
-                                            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((p:form) --> (q':form))) [48];
-                    (size:form->num) (p':form) <
-                    3 + (size:form->num) (p':form) [49]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),4,48,47,46;
+                    assume prenex p' [45];
+                    assume q = ?? x p' [46];
+                    assume !m q'.
+                               m < size q /\ prenex q' /\ size q' = m
+                               ==> prenex (Prenex_right p q') /\
+                                   FV (Prenex_right p q') =
+                                   FV (p --> q') /\
+                                   language {Prenex_right p q'} =
+                                   language {(p --> q')} /\
+                                   (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                    !v.
+                                        ~(Dom M = {})
+                                        ==> holds M v
+                                            (Prenex_right p q') =
+                                            holds M v (p --> q')) [47];
+                    size p' < 3 + size p' [48]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),4,47,46,45;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SIZE]),4,48,47,46,49;
-                  (size:form->num) (q:form) = (n:num)
-                  ==> (size:form->num) (p':form) < (n:num) /\
-                      (prenex:form->bool) (p':form) [50]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),4,44,42,41,45;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool) (p':form) [51]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "size q = n")),4,44,43,42,41,50;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)))))
-                   (V:num->term))
-                  (p':form)) /\
-                  (size:form->num)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)))))
-                   (V:num->term))
-                  (p':form)) =
-                  (size:form->num) (p':form) [52]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_FORMSUBST; SIZE_FORMSUBST]),4,44,43,42,41,51;
-                  ?(m:num).
-                      (m:num) < (n:num) /\
-                      (prenex:form->bool)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool) (p:form) UNION
-                          (FV:form->num->bool)
-                          ((?? :num->form->form) (x:num) (p':form)))))
-                       (V:num->term))
-                      (p':form)) /\
-                      (size:form->num)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool) (p:form) UNION
-                          (FV:form->num->bool)
-                          ((?? :num->form->form) (x:num) (p':form)))))
-                       (V:num->term))
-                      (p':form)) =
-                      (m:num) [53]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "size p'")),4,44,43,42,41,52;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SIZE]),4,47,46,45,48;
+                  size q = n ==> size p' < n /\ prenex p' [49]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),4,43,41,40,44;
+                  size p' < n /\ prenex p' [50]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "size q = n")),4,43,42,41,40,49;
+                  size p' < n /\
+                  prenex
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                  p') /\
+                  size
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                  p') =
+                  size p' [51]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_FORMSUBST; SIZE_FORMSUBST]),4,43,42,41,40,50;
+                  ?m.
+                      m < n /\
+                      prenex
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                       V)
+                      p') /\
+                      size
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                       V)
+                      p') =
+                      m [52]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "size p'")),4,43,42,41,40,51;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,44,43,42,41,53;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) =
-                (FV:form->num->bool)
-                ((p:form) -->
-                 (formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                 (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) -->
-                  (formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                  (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) -->
-                          (formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                          (p':form))) [54]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RIGHT_IMP_FORALL_THM; IMP_IMP])),4,7,10,39,38,40;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form)))) =
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                ((p:form) -->
-                 (formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                 (p':form))) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                 ((p:form) -->
-                  (formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                  (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form))))
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form))))
-                         ((p:form) -->
-                          (formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                          (p':form)))) [55]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRENEX_LEMMA_EXISTS),4,7,10,39,38,54;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form)))) =
-                (FV:form->num->bool)
-                ((p:form) --> (?? :num->form->form) (x:num) (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (?? :num->form->form) (x:num) (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form))))
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form))))
-                         ((p:form) -->
-                          (formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                          (p':form)))) [56]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_RIGHT_EXISTS_FV; PRENEX_RIGHT_EXISTS_LANGUAGE]),4,7,10,39,38,55;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form))) /\
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                ((Prenex_right:form->form->form) (p:form)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool) (p:form) UNION
-                    (FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)))))
-                 (V:num->term))
-                (p':form)))) =
-                (FV:form->num->bool)
-                ((p:form) --> (?? :num->form->form) (x:num) (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool) (p:form) UNION
-                  (FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form))))
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool) (p:form) UNION
-                     (FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)))))
-                  (V:num->term))
-                 (p':form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (?? :num->form->form) (x:num) (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool) (p:form) UNION
-                           (FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form))))
-                         ((Prenex_right:form->form->form) (p:form)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool) (p:form) UNION
-                             (FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)))))
-                          (V:num->term))
-                         (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) -->
-                          (?? :num->form->form) (x:num) (p':form))) [57]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SIMP_TAC [PRENEX_RIGHT_FORALL; PRENEX_RIGHT_EXISTS]),4,7,10,39,38,56;
-                (prenex:form->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form))) in
-                 (?? :num->form->form) (y:num)
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (y:num))
-                  (V:num->term))
-                 (p':form)))) /\
-                (FV:form->num->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool) (p:form) UNION
-                      (FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form))) in
-                 (?? :num->form->form) (y:num)
-                 ((Prenex_right:form->form->form) (p:form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),(V:num->term) (y:num))
-                  (V:num->term))
-                 (p':form)))) =
-                (FV:form->num->bool)
-                ((p:form) --> (?? :num->form->form) (x:num) (p':form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(let (y:num) =
-                      (VARIANT:(num->bool)->num)
-                      ((FV:form->num->bool) (p:form) UNION
-                       (FV:form->num->bool)
-                       ((?? :num->form->form) (x:num) (p':form))) in
-                  (?? :num->form->form) (y:num)
-                  ((Prenex_right:form->form->form) (p:form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (p':form))))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (?? :num->form->form) (x:num) (p':form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (let (y:num) =
-                              (VARIANT:(num->bool)->num)
-                              ((FV:form->num->bool) (p:form) UNION
-                               (FV:form->num->bool)
-                               ((?? :num->form->form) (x:num)
-                               (p':form))) in
-                          (?? :num->form->form) (y:num)
-                          ((Prenex_right:form->form->form) (p:form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),(V:num->term) (y:num))
-                           (V:num->term))
-                          (p':form)))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) -->
-                          (?? :num->form->form) (x:num) (p':form))) [58]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF; PRENEX]),4,7,10,39,38,57;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_right:form->form->form) (p:form)
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) --> (q:form))) [59]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_RIGHT]),4,7,10,39,38,58;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,43,42,41,40,52;
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p')) /\
+                FV
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p')) =
+                FV
+                (p -->
+                 formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                 p') /\
+                language
+                {Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                 p')} =
+                language
+                {(p -->
+                  formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                  p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                          V)
+                         p')) =
+                         holds M v
+                         (p -->
+                          formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                          V)
+                          p')) [53]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RIGHT_IMP_FORALL_THM; IMP_IMP])),4,7,10,38,37,39;
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p')) /\
+                FV
+                (?? (VARIANT (FV p UNION FV (?? x p')))
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p'))) =
+                FV
+                (?? (VARIANT (FV p UNION FV (?? x p')))
+                (p -->
+                 formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                 p')) /\
+                language
+                {?? (VARIANT (FV p UNION FV (?? x p')))
+                 (Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                 p'))} =
+                language
+                {?? (VARIANT (FV p UNION FV (?? x p')))
+                 (p -->
+                  formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                  p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (?? (VARIANT (FV p UNION FV (?? x p')))
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                          V)
+                         p'))) =
+                         holds M v
+                         (?? (VARIANT (FV p UNION FV (?? x p')))
+                         (p -->
+                          formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                          V)
+                          p'))) [54]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRENEX_LEMMA_EXISTS),4,7,10,38,37,53;
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p')) /\
+                FV
+                (?? (VARIANT (FV p UNION FV (?? x p')))
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p'))) =
+                FV (p --> ?? x p') /\
+                language
+                {?? (VARIANT (FV p UNION FV (?? x p')))
+                 (Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                 p'))} =
+                language {(p --> ?? x p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (?? (VARIANT (FV p UNION FV (?? x p')))
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                          V)
+                         p'))) =
+                         holds M v
+                         (?? (VARIANT (FV p UNION FV (?? x p')))
+                         (p -->
+                          formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                          V)
+                          p'))) [55]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_RIGHT_EXISTS_FV; PRENEX_RIGHT_EXISTS_LANGUAGE]),4,7,10,38,37,54;
+                prenex
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p')) /\
+                FV
+                (?? (VARIANT (FV p UNION FV (?? x p')))
+                (Prenex_right p
+                (formsubst
+                 (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                p'))) =
+                FV (p --> ?? x p') /\
+                language
+                {?? (VARIANT (FV p UNION FV (?? x p')))
+                 (Prenex_right p
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV p UNION FV (?? x p')))) V)
+                 p'))} =
+                language {(p --> ?? x p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (?? (VARIANT (FV p UNION FV (?? x p')))
+                         (Prenex_right p
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV p UNION FV (?? x p'))))
+                          V)
+                         p'))) =
+                         holds M v (p --> ?? x p')) [56]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SIMP_TAC [PRENEX_RIGHT_FORALL; PRENEX_RIGHT_EXISTS]),4,7,10,38,37,55;
+                prenex
+                (let y = VARIANT (FV p UNION FV (?? x p')) in
+                 ?? y
+                 (Prenex_right p (formsubst (valmod (x,V y) V) p'))) /\
+                FV
+                (let y = VARIANT (FV p UNION FV (?? x p')) in
+                 ?? y
+                 (Prenex_right p (formsubst (valmod (x,V y) V) p'))) =
+                FV (p --> ?? x p') /\
+                language
+                {(let y = VARIANT (FV p UNION FV (?? x p')) in
+                  ?? y
+                  (Prenex_right p (formsubst (valmod (x,V y) V) p')))} =
+                language {(p --> ?? x p')} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (let y = VARIANT (FV p UNION FV (?? x p')) in
+                          ?? y
+                          (Prenex_right p
+                          (formsubst (valmod (x,V y) V) p'))) =
+                         holds M v (p --> ?? x p')) [57]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF; PRENEX]),4,7,10,38,37,56;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),4,7,10,39,38,59;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_RIGHT]),4,7,10,38,37,57;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 3 (FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [prenex_CASES]))),4,7,11,10,12,14,37;
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 3 (FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [prenex_CASES]))),4,7,11,10,12,14,36;
           qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,7,9;
         qed by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_TAC),4,7,8;
       qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),4,6;
@@ -13369,2088 +8177,895 @@ let PRENEX_LEFT_THM = Miz3_inline.prove
              (language {(Prenex_left p q)} = language {(p --> q)}) /\
              (!M v. ~(Dom M :A->bool = EMPTY)
                     ==> (holds M v (Prenex_left p q) <=> holds M v (p --> q)))`,
-  ("@binding:Logic/prenex.ml:614:4:PRENEX_LEFT_THM:0", {miz|!(p:form) (q:form).
-    (prenex:form->bool) (p:form) /\ (prenex:form->bool) (q:form)
-    ==> (prenex:form->bool)
-        ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-        (FV:form->num->bool)
-        ((Prenex_left:form->form->form) (p:form) (q:form)) =
-        (FV:form->num->bool) ((p:form) --> (q:form)) /\
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(Prenex_left:form->form->form) (p:form) (q:form)} =
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {((p:form) --> (q:form))} /\
-        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-             (v:num->A).
-             ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-               {})
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 ((p:form) --> (q:form))) [1]
+  ("@binding:Logic/prenex.ml:614:4:PRENEX_LEFT_THM:0", {miz|!p q.
+    prenex p /\ prenex q
+    ==> prenex (Prenex_left p q) /\
+        FV (Prenex_left p q) = FV (p --> q) /\
+        language {Prenex_left p q} = language {(p --> q)} /\
+        (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+         !v.
+             ~(Dom M = {})
+             ==> holds M v (Prenex_left p q) = holds M v (p --> q)) [1]
 proof
-  !(q:form).
-      (prenex:form->bool) (q:form)
-      ==> (!(n:num) (p:form).
-               (prenex:form->bool) (p:form) /\
-               (size:form->num) (p:form) = (n:num)
-               ==> (prenex:form->bool)
-                   ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                   (FV:form->num->bool)
-                   ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                   (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                   {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                   {((p:form) --> (q:form))} /\
-                   (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                        (v:num->A).
-                        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                          {})
-                        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                            (v:num->A)
-                            ((Prenex_left:form->form->form) (p:form)
-                            (q:form)) =
-                            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                            (v:num->A)
-                            ((p:form) --> (q:form)))) [2]
+  !q.
+      prenex q
+      ==> (!n p.
+               prenex p /\ size p = n
+               ==> prenex (Prenex_left p q) /\
+                   FV (Prenex_left p q) = FV (p --> q) /\
+                   language {Prenex_left p q} = language {(p --> q)} /\
+                   (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                    !v.
+                        ~(Dom M = {})
+                        ==> holds M v (Prenex_left p q) =
+                            holds M v (p --> q))) [2]
   proof
     let q be form;
-    (prenex:form->bool) (q:form)
-    ==> (!(n:num) (p:form).
-             (prenex:form->bool) (p:form) /\
-             (size:form->num) (p:form) = (n:num)
-             ==> (prenex:form->bool)
-                 ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                 (FV:form->num->bool)
-                 ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                 (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                 {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                 {((p:form) --> (q:form))} /\
-                 (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                      (v:num->A).
-                      ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                        {})
-                      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                          (v:num->A)
-                          ((Prenex_left:form->form->form) (p:form)
-                          (q:form)) =
-                          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                          (v:num->A)
-                          ((p:form) --> (q:form)))) [3]
+    prenex q
+    ==> (!n p.
+    prenex p /\ size p = n
+    ==> prenex (Prenex_left p q) /\
+       FV (Prenex_left p q) = FV (p --> q) /\
+       language {Prenex_left p q} = language {(p --> q)} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        !v.
+            ~(Dom M = {})
+            ==> holds M v (Prenex_left p q) = holds M v (p --> q))) [3]
     proof
-      assume (prenex:form->bool) (q:form) [4];
-      !(n:num).
-          (!(m:num).
-               (m:num) < (n:num)
-               ==> (!(p:form).
-                        (prenex:form->bool) (p:form) /\
-                        (size:form->num) (p:form) = (m:num)
-                        ==> (prenex:form->bool)
-                            ((Prenex_left:form->form->form) (p:form)
-                            (q:form)) /\
-                            (FV:form->num->bool)
-                            ((Prenex_left:form->form->form) (p:form)
-                            (q:form)) =
-                            (FV:form->num->bool)
-                            ((p:form) --> (q:form)) /\
-                            (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                            {(Prenex_left:form->form->form) (p:form)
-                             (q:form)} =
-                            (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                            {((p:form) --> (q:form))} /\
-                            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                 (v:num->A).
-                                 ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                   {})
-                                 ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                     (v:num->A)
-                                     ((Prenex_left:form->form->form)
-                                      (p:form)
-                                     (q:form)) =
-                                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                     (v:num->A)
-                                     ((p:form) --> (q:form)))))
-          ==> (!(p:form).
-                   (prenex:form->bool) (p:form) /\
-                   (size:form->num) (p:form) = (n:num)
-                   ==> (prenex:form->bool)
-                       ((Prenex_left:form->form->form) (p:form)
-                       (q:form)) /\
-                       (FV:form->num->bool)
-                       ((Prenex_left:form->form->form) (p:form)
-                       (q:form)) =
-                       (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                       {(Prenex_left:form->form->form) (p:form)
-                        (q:form)} =
-                       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                       {((p:form) --> (q:form))} /\
-                       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                            (v:num->A).
-                            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                              {})
-                            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                (v:num->A)
-                                ((Prenex_left:form->form->form)
-                                 (p:form)
-                                (q:form)) =
-                                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                (v:num->A)
-                                ((p:form) --> (q:form)))) [5]
+      assume prenex q [4];
+      !n.
+          (!m.
+               m < n
+               ==> (!p.
+                        prenex p /\ size p = m
+                        ==> prenex (Prenex_left p q) /\
+                            FV (Prenex_left p q) = FV (p --> q) /\
+                            language {Prenex_left p q} =
+                            language {(p --> q)} /\
+                            (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                             !v.
+                                 ~(Dom M = {})
+                                 ==> holds M v (Prenex_left p q) =
+                                     holds M v (p --> q))))
+          ==> (!p.
+                   prenex p /\ size p = n
+                   ==> prenex (Prenex_left p q) /\
+                       FV (Prenex_left p q) = FV (p --> q) /\
+                       language {Prenex_left p q} =
+                       language {(p --> q)} /\
+                       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                        !v.
+                            ~(Dom M = {})
+                            ==> holds M v (Prenex_left p q) =
+                                holds M v (p --> q))) [5]
       proof
         let n be num;
-        (!(m:num).
-             (m:num) < (n:num)
-             ==> (!(p:form).
-                      (prenex:form->bool) (p:form) /\
-                      (size:form->num) (p:form) = (m:num)
-                      ==> (prenex:form->bool)
-                          ((Prenex_left:form->form->form) (p:form)
-                          (q:form)) /\
-                          (FV:form->num->bool)
-                          ((Prenex_left:form->form->form) (p:form)
-                          (q:form)) =
-                          (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                          (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                          {(Prenex_left:form->form->form) (p:form)
-                           (q:form)} =
-                          (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                          {((p:form) --> (q:form))} /\
-                          (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                               (v:num->A).
-                               ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                 {})
-                               ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                   (v:num->A)
-                                   ((Prenex_left:form->form->form)
-                                    (p:form)
-                                   (q:form)) =
-                                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                   (v:num->A)
-                                   ((p:form) --> (q:form)))))
-        ==> (!(p:form).
-                 (prenex:form->bool) (p:form) /\
-                 (size:form->num) (p:form) = (n:num)
-                 ==> (prenex:form->bool)
-                     ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                     (FV:form->num->bool)
-                     ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                     (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                     (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                     {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                     (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                     {((p:form) --> (q:form))} /\
-                     (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                          (v:num->A).
-                          ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                            {})
-                          ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                              (v:num->A)
-                              ((Prenex_left:form->form->form) (p:form)
-                              (q:form)) =
-                              (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                              (v:num->A)
-                              ((p:form) --> (q:form)))) [6]
+        (!m.
+             m < n
+             ==> (!p.
+                      prenex p /\ size p = m
+                      ==> prenex (Prenex_left p q) /\
+                          FV (Prenex_left p q) = FV (p --> q) /\
+                          language {Prenex_left p q} =
+                          language {(p --> q)} /\
+                          (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                           !v.
+                               ~(Dom M = {})
+                               ==> holds M v (Prenex_left p q) =
+                                   holds M v (p --> q))))
+        ==> (!p.
+                 prenex p /\ size p = n
+                 ==> prenex (Prenex_left p q) /\
+                     FV (Prenex_left p q) = FV (p --> q) /\
+                     language {Prenex_left p q} = language {(p --> q)} /\
+                     (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                      !v.
+                          ~(Dom M = {})
+                          ==> holds M v (Prenex_left p q) =
+                              holds M v (p --> q))) [6]
         proof
-          assume !(m:num).
-                     (m:num) < (n:num)
-                     ==> (!(p:form).
-                              (prenex:form->bool) (p:form) /\
-                              (size:form->num) (p:form) = (m:num)
-                              ==> (prenex:form->bool)
-                                  ((Prenex_left:form->form->form)
-                                   (p:form)
-                                  (q:form)) /\
-                                  (FV:form->num->bool)
-                                  ((Prenex_left:form->form->form)
-                                   (p:form)
-                                  (q:form)) =
-                                  (FV:form->num->bool)
-                                  ((p:form) --> (q:form)) /\
-                                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                  {(Prenex_left:form->form->form)
-                                   (p:form)
-                                   (q:form)} =
-                                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                  {((p:form) --> (q:form))} /\
-                                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                       (v:num->A).
-                                       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                         {})
-                                       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                           (v:num->A)
-                                           ((Prenex_left:form->form->form)
-                                            (p:form)
-                                           (q:form)) =
-                                           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                           (v:num->A)
-                                           ((p:form) --> (q:form)))) [7];
-          !(p:form).
-              (prenex:form->bool) (p:form) /\
-              (size:form->num) (p:form) = (n:num)
-              ==> (prenex:form->bool)
-                  ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                  (FV:form->num->bool)
-                  ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                  (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {((p:form) --> (q:form))} /\
-                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                       (v:num->A).
-                       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                         {})
-                       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((Prenex_left:form->form->form) (p:form)
-                           (q:form)) =
-                           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((p:form) --> (q:form))) [8]
+          assume !m.
+                     m < n
+                     ==> (!p.
+                              prenex p /\ size p = m
+                              ==> prenex (Prenex_left p q) /\
+                                  FV (Prenex_left p q) = FV (p --> q) /\
+                                  language {Prenex_left p q} =
+                                  language {(p --> q)} /\
+                                  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                   !v.
+                                       ~(Dom M = {})
+                                       ==> holds M v (Prenex_left p q) =
+                                           holds M v (p --> q))) [7];
+          !p.
+              prenex p /\ size p = n
+              ==> prenex (Prenex_left p q) /\
+                  FV (Prenex_left p q) = FV (p --> q) /\
+                  language {Prenex_left p q} = language {(p --> q)} /\
+                  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                   !v.
+                       ~(Dom M = {})
+                       ==> holds M v (Prenex_left p q) =
+                           holds M v (p --> q)) [8]
           proof
             let p be form;
-            (size:form->num) (p:form) = (n:num)
-            ==> (prenex:form->bool) (p:form)
-            ==> (prenex:form->bool)
-                ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_left:form->form->form) (p:form)
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) --> (q:form))) [9]
+            size p = n
+            ==> prenex p
+            ==> prenex (Prenex_left p q) /\
+                FV (Prenex_left p q) = FV (p --> q) /\
+                language {Prenex_left p q} = language {(p --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v (Prenex_left p q) =
+                         holds M v (p --> q)) [9]
             proof
-              assume (size:form->num) (p:form) = (n:num) [10];
-              assume (prenex:form->bool) (p:form) [11];
-              (qfree:form->bool) (p:form)
-              ==> (prenex:form->bool)
-                  ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                  (FV:form->num->bool)
-                  ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                  (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                  (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                  {((p:form) --> (q:form))} /\
-                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                       (v:num->A).
-                       ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                         {})
-                       ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((Prenex_left:form->form->form) (p:form)
-                           (q:form)) =
-                           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                           (v:num->A)
-                           ((p:form) --> (q:form))) [12]
+              assume size p = n [10];
+              assume prenex p [11];
+              qfree p
+              ==> prenex (Prenex_left p q) /\
+                  FV (Prenex_left p q) = FV (p --> q) /\
+                  language {Prenex_left p q} = language {(p --> q)} /\
+                  (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                   !v.
+                       ~(Dom M = {})
+                       ==> holds M v (Prenex_left p q) =
+                           holds M v (p --> q)) [12]
               proof
-                assume (qfree:form->bool) (p:form) [13];
-                (qfree:form->bool) (p:form) /\
-                (prenex:form->bool) (q:form) [14]
+                assume qfree p [13];
+                qfree p /\ prenex q [14]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC []),4,7,10,13;
-                (prenex:form->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_right:form->form->form) (p:form) (q:form)) =
-                (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_right:form->form->form) (p:form) (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_right:form->form->form) (p:form)
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) --> (q:form))) [15]
+                prenex (Prenex_right p q) /\
+                FV (Prenex_right p q) = FV (p --> q) /\
+                language {Prenex_right p q} = language {(p --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v (Prenex_right p q) =
+                         holds M v (p --> q)) [15]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC PRENEX_RIGHT_THM),4,7,10,13,14;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [PRENEX_LEFT; PRENEX]),4,7,10,13,15;
-              !(x:num) (p':form).
-                  (prenex:form->bool) (p':form)
-                  ==> (p:form) =
-                      (!! :num->form->form) (x:num) (p':form)
-                  ==> (prenex:form->bool)
-                      ((Prenex_left:form->form->form) (p:form)
-                      (q:form)) /\
-                      (FV:form->num->bool)
-                      ((Prenex_left:form->form->form) (p:form)
-                      (q:form)) =
-                      (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {((p:form) --> (q:form))} /\
-                      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                           (v:num->A).
-                           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                             {})
-                           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((Prenex_left:form->form->form) (p:form)
-                               (q:form)) =
-                               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((p:form) --> (q:form))) [16]
+              !x p'.
+                  prenex p'
+                  ==> p = !! x p'
+                  ==> prenex (Prenex_left p q) /\
+                      FV (Prenex_left p q) = FV (p --> q) /\
+                      language {Prenex_left p q} = language {(p --> q)} /\
+                      (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                       !v.
+                           ~(Dom M = {})
+                           ==> holds M v (Prenex_left p q) =
+                               holds M v (p --> q)) [16]
               proof
                 let x be num;
                 let p' be form;
-                assume (prenex:form->bool) (p':form) [17];
-                assume (p:form) =
-                       (!! :num->form->form) (x:num) (p':form) [18];
-                (prenex:form->bool) (p':form)
-                ==> (p:form) = (!! :num->form->form) (x:num) (p':form)
-                ==> (size:form->num) (p:form) = (n:num)
-                ==> (!(m:num) (p:form).
-                         (m:num) < (n:num) /\
-                         (prenex:form->bool) (p:form) /\
-                         (size:form->num) (p:form) = (m:num)
-                         ==> (prenex:form->bool)
-                             ((Prenex_left:form->form->form) (p:form)
-                             (q:form)) /\
-                             (FV:form->num->bool)
-                             ((Prenex_left:form->form->form) (p:form)
-                             (q:form)) =
-                             (FV:form->num->bool)
-                             ((p:form) --> (q:form)) /\
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {(Prenex_left:form->form->form) (p:form)
-                              (q:form)} =
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {((p:form) --> (q:form))} /\
-                             (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                  (v:num->A).
-                                  ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                    {})
-                                  ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((Prenex_left:form->form->form)
-                                       (p:form)
-                                      (q:form)) =
-                                      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((p:form) --> (q:form))))
-                ==> (prenex:form->bool)
-                    ((Prenex_left:form->form->form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((!! :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                     (p':form))
-                    (q:form)) /\
-                    (FV:form->num->bool)
-                    ((Prenex_left:form->form->form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((!! :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                     (p':form))
-                    (q:form)) =
-                    (FV:form->num->bool)
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool)
-                        ((!! :num->form->form) (x:num) (p':form)) UNION
-                        (FV:form->num->bool) (q:form))))
-                     (V:num->term))
-                     (p':form) -->
-                     (q:form)) /\
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {(Prenex_left:form->form->form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((!! :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                     (p':form))
-                     (q:form)} =
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((!! :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                      (p':form) -->
-                      (q:form))} /\
-                    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                         (v:num->A).
-                         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                           {})
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((Prenex_left:form->form->form)
-                              ((formsubst:(num->term)->form->form)
-                               ((valmod:num#term->(num->term)->num->term)
-                                ((x:num),
-                                 (V:num->term)
-                                 ((VARIANT:(num->bool)->num)
-                                 ((FV:form->num->bool)
-                                  ((!! :num->form->form) (x:num)
-                                  (p':form)) UNION
-                                  (FV:form->num->bool) (q:form))))
-                               (V:num->term))
-                              (p':form))
-                             (q:form)) =
-                             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((formsubst:(num->term)->form->form)
-                              ((valmod:num#term->(num->term)->num->term)
-                               ((x:num),
-                                (V:num->term)
-                                ((VARIANT:(num->bool)->num)
-                                ((FV:form->num->bool)
-                                 ((!! :num->form->form) (x:num)
-                                 (p':form)) UNION
-                                 (FV:form->num->bool) (q:form))))
-                              (V:num->term))
-                              (p':form) -->
-                              (q:form))) [19]
+                assume prenex p' [17];
+                assume p = !! x p' [18];
+                prenex p'
+                ==> p = !! x p'
+                ==> size p = n
+                ==> (!m p.
+                         m < n /\ prenex p /\ size p = m
+                         ==> prenex (Prenex_left p q) /\
+                             FV (Prenex_left p q) = FV (p --> q) /\
+                             language {Prenex_left p q} =
+                             language {(p --> q)} /\
+                             (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                              !v.
+                                  ~(Dom M = {})
+                                  ==> holds M v (Prenex_left p q) =
+                                      holds M v (p --> q)))
+                ==> prenex
+                    (Prenex_left
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                      V)
+                     p')
+                    q) /\
+                    FV
+                    (Prenex_left
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                      V)
+                     p')
+                    q) =
+                    FV
+                    (formsubst
+                     (valmod (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                     V)
+                     p' -->
+                     q) /\
+                    language
+                    {Prenex_left
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                      V)
+                     p')
+                     q} =
+                    language
+                    {(formsubst
+                      (valmod (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                      V)
+                      p' -->
+                      q)} /\
+                    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                     !v.
+                         ~(Dom M = {})
+                         ==> holds M v
+                             (Prenex_left
+                              (formsubst
+                               (valmod
+                                (x,
+                                 V (VARIANT (FV (!! x p') UNION FV q)))
+                               V)
+                              p')
+                             q) =
+                             holds M v
+                             (formsubst
+                              (valmod
+                               (x,
+                                V (VARIANT (FV (!! x p') UNION FV q)))
+                              V)
+                              p' -->
+                              q)) [19]
                 proof
-                  assume (prenex:form->bool) (p':form) [20];
-                  assume (p:form) =
-                         (!! :num->form->form) (x:num) (p':form) [21];
-                  assume (size:form->num) (p:form) = (n:num) [22];
-                  assume !(m:num) (p:form).
-                             (m:num) < (n:num) /\
-                             (prenex:form->bool) (p:form) /\
-                             (size:form->num) (p:form) = (m:num)
-                             ==> (prenex:form->bool)
-                                 ((Prenex_left:form->form->form)
-                                  (p:form)
-                                 (q:form)) /\
-                                 (FV:form->num->bool)
-                                 ((Prenex_left:form->form->form)
-                                  (p:form)
-                                 (q:form)) =
-                                 (FV:form->num->bool)
-                                 ((p:form) --> (q:form)) /\
-                                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                 {(Prenex_left:form->form->form)
-                                  (p:form)
-                                  (q:form)} =
-                                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                 {((p:form) --> (q:form))} /\
-                                 (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                      (v:num->A).
-                                      ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                        {})
-                                      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                          (v:num->A)
-                                          ((Prenex_left:form->form->form)
-                                           (p:form)
-                                          (q:form)) =
-                                          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                          (v:num->A)
-                                          ((p:form) --> (q:form))) [23];
-                  (prenex:form->bool) (p':form)
-                  ==> (p:form) =
-                      (!! :num->form->form) (x:num) (p':form)
-                  ==> (!(m:num) (p':form).
-                           (m:num) < (size:form->num) (p:form) /\
-                           (prenex:form->bool) (p':form) /\
-                           (size:form->num) (p':form) = (m:num)
-                           ==> (prenex:form->bool)
-                               ((Prenex_left:form->form->form)
-                                (p':form)
-                               (q:form)) /\
-                               (FV:form->num->bool)
-                               ((Prenex_left:form->form->form)
-                                (p':form)
-                               (q:form)) =
-                               (FV:form->num->bool)
-                               ((p':form) --> (q:form)) /\
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {(Prenex_left:form->form->form)
-                                (p':form)
-                                (q:form)} =
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {((p':form) --> (q:form))} /\
-                               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                    (v:num->A).
-                                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                      {})
-                                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((Prenex_left:form->form->form)
-                                         (p':form)
-                                        (q:form)) =
-                                        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((p':form) --> (q:form))))
-                  ==> (size:form->num) (p':form) <
-                      (size:form->num) (p:form) /\
-                      (prenex:form->bool) (p':form) [24]
+                  assume prenex p' [20];
+                  assume p = !! x p' [21];
+                  assume size p = n [22];
+                  assume !m p.
+                             m < n /\ prenex p /\ size p = m
+                             ==> prenex (Prenex_left p q) /\
+                                 FV (Prenex_left p q) = FV (p --> q) /\
+                                 language {Prenex_left p q} =
+                                 language {(p --> q)} /\
+                                 (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                  !v.
+                                      ~(Dom M = {})
+                                      ==> holds M v (Prenex_left p q) =
+                                          holds M v (p --> q)) [23];
+                  prenex p'
+                  ==> p = !! x p'
+                  ==> (!m p'.
+                           m < size p /\ prenex p' /\ size p' = m
+                           ==> prenex (Prenex_left p' q) /\
+                               FV (Prenex_left p' q) = FV (p' --> q) /\
+                               language {Prenex_left p' q} =
+                               language {(p' --> q)} /\
+                               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                !v.
+                                    ~(Dom M = {})
+                                    ==> holds M v (Prenex_left p' q) =
+                                        holds M v (p' --> q)))
+                  ==> size p' < size p /\ prenex p' [24]
                   proof
-                    assume (prenex:form->bool) (p':form) [25];
-                    assume (p:form) =
-                           (!! :num->form->form) (x:num) (p':form) [26];
-                    assume !(m:num) (p':form).
-                               (m:num) < (size:form->num) (p:form) /\
-                               (prenex:form->bool) (p':form) /\
-                               (size:form->num) (p':form) = (m:num)
-                               ==> (prenex:form->bool)
-                                   ((Prenex_left:form->form->form)
-                                    (p':form)
-                                   (q:form)) /\
-                                   (FV:form->num->bool)
-                                   ((Prenex_left:form->form->form)
-                                    (p':form)
-                                   (q:form)) =
-                                   (FV:form->num->bool)
-                                   ((p':form) --> (q:form)) /\
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {(Prenex_left:form->form->form)
-                                    (p':form)
-                                    (q:form)} =
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {((p':form) --> (q:form))} /\
-                                   (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                        (v:num->A).
-                                        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                          {})
-                                        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((Prenex_left:form->form->form)
-                                             (p':form)
-                                            (q:form)) =
-                                            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((p':form) --> (q:form))) [27];
-                    (size:form->num) (p':form) <
-                    1 + (size:form->num) (p':form) [28]
+                    assume prenex p' [25];
+                    assume p = !! x p' [26];
+                    assume !m p'.
+                               m < size p /\ prenex p' /\ size p' = m
+                               ==> prenex (Prenex_left p' q) /\
+                                   FV (Prenex_left p' q) =
+                                   FV (p' --> q) /\
+                                   language {Prenex_left p' q} =
+                                   language {(p' --> q)} /\
+                                   (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                    !v.
+                                        ~(Dom M = {})
+                                        ==> holds M v
+                                            (Prenex_left p' q) =
+                                            holds M v (p' --> q)) [27];
+                    size p' < 1 + size p' [28]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),4,27,26,25;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SIZE]),4,27,26,25,28;
-                  (size:form->num) (p:form) = (n:num)
-                  ==> (size:form->num) (p':form) < (n:num) /\
-                      (prenex:form->bool) (p':form) [29]
+                  size p = n ==> size p' < n /\ prenex p' [29]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),4,23,21,20,24;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool) (p':form) [30]
+                  size p' < n /\ prenex p' [30]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "size p = n")),4,23,22,21,20,29;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form)) /\
-                  (size:form->num)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form)) =
-                  (size:form->num) (p':form) [31]
+                  size p' < n /\
+                  prenex
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                  p') /\
+                  size
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                  p') =
+                  size p' [31]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_FORMSUBST; SIZE_FORMSUBST]),4,23,22,21,20,30;
-                  ?(m:num).
-                      (m:num) < (n:num) /\
-                      (prenex:form->bool)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool)
-                          ((!! :num->form->form) (x:num) (p':form)) UNION
-                          (FV:form->num->bool) (q:form))))
-                       (V:num->term))
-                      (p':form)) /\
-                      (size:form->num)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool)
-                          ((!! :num->form->form) (x:num) (p':form)) UNION
-                          (FV:form->num->bool) (q:form))))
-                       (V:num->term))
-                      (p':form)) =
-                      (m:num) [32]
+                  ?m.
+                      m < n /\
+                      prenex
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                       V)
+                      p') /\
+                      size
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                       V)
+                      p') =
+                      m [32]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "size p'")),4,23,22,21,20,31;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,23,22,21,20,32;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) =
-                (FV:form->num->bool)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)) UNION
-                    (FV:form->num->bool) (q:form))))
-                 (V:num->term))
-                 (p':form) -->
-                 (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                 (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                  (p':form) -->
-                  (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((!! :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)) UNION
-                             (FV:form->num->bool) (q:form))))
-                          (V:num->term))
-                          (p':form) -->
-                          (q:form))) [33]
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q) =
+                FV
+                (formsubst
+                 (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p' -->
+                 q) /\
+                language
+                {Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                 q} =
+                language
+                {(formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                  p' -->
+                  q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                           V)
+                          p')
+                         q) =
+                         holds M v
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                          V)
+                          p' -->
+                          q)) [33]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RIGHT_IMP_FORALL_THM; IMP_IMP])),4,7,10,18,17,19;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form))) =
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool)
-                    ((!! :num->form->form) (x:num) (p':form)) UNION
-                    (FV:form->num->bool) (q:form))))
-                 (V:num->term))
-                 (p':form) -->
-                 (q:form))) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                  (p':form) -->
-                  (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((!! :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)) UNION
-                             (FV:form->num->bool) (q:form))))
-                          (V:num->term))
-                          (p':form) -->
-                          (q:form)))) [34]
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (?? (VARIANT (FV (!! x p') UNION FV q))
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q)) =
+                FV
+                (?? (VARIANT (FV (!! x p') UNION FV q))
+                (formsubst
+                 (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p' -->
+                 q)) /\
+                language
+                {?? (VARIANT (FV (!! x p') UNION FV q))
+                 (Prenex_left
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                  p')
+                 q)} =
+                language
+                {?? (VARIANT (FV (!! x p') UNION FV q))
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                  p' -->
+                  q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (?? (VARIANT (FV (!! x p') UNION FV q))
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                           V)
+                          p')
+                         q)) =
+                         holds M v
+                         (?? (VARIANT (FV (!! x p') UNION FV q))
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                          V)
+                          p' -->
+                          q))) [34]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRENEX_LEMMA_EXISTS),4,7,10,18,17,33;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form))) =
-                (FV:form->num->bool)
-                ((!! :num->form->form) (x:num) (p':form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((!! :num->form->form) (x:num) (p':form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((!! :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool)
-                             ((!! :num->form->form) (x:num) (p':form)) UNION
-                             (FV:form->num->bool) (q:form))))
-                          (V:num->term))
-                          (p':form) -->
-                          (q:form)))) [35]
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (?? (VARIANT (FV (!! x p') UNION FV q))
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q)) =
+                FV (!! x p' --> q) /\
+                language
+                {?? (VARIANT (FV (!! x p') UNION FV q))
+                 (Prenex_left
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                  p')
+                 q)} =
+                language {(!! x p' --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (?? (VARIANT (FV (!! x p') UNION FV q))
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                           V)
+                          p')
+                         q)) =
+                         holds M v
+                         (?? (VARIANT (FV (!! x p') UNION FV q))
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                          V)
+                          p' -->
+                          q))) [35]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_LEFT_FORALL_FV; PRENEX_LEFT_FORALL_LANGUAGE]),4,7,10,18,17,34;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((!! :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form))) =
-                (FV:form->num->bool)
-                ((!! :num->form->form) (x:num) (p':form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(?? :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((!! :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((!! :num->form->form) (x:num) (p':form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((!! :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((!! :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form) (x:num) (p':form) -->
-                          (q:form))) [36]
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (?? (VARIANT (FV (!! x p') UNION FV q))
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                 p')
+                q)) =
+                FV (!! x p' --> q) /\
+                language
+                {?? (VARIANT (FV (!! x p') UNION FV q))
+                 (Prenex_left
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (!! x p') UNION FV q))) V)
+                  p')
+                 q)} =
+                language {(!! x p' --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (?? (VARIANT (FV (!! x p') UNION FV q))
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (!! x p') UNION FV q)))
+                           V)
+                          p')
+                         q)) =
+                         holds M v (!! x p' --> q)) [36]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SIMP_TAC [PRENEX_LEFT_FORALL; PRENEX_LEFT_EXISTS]),4,7,10,18,17,35;
-                (prenex:form->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form)) in
-                 (?? :num->form->form) (y:num)
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))) /\
-                (FV:form->num->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((!! :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form)) in
-                 (?? :num->form->form) (y:num)
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))) =
-                (FV:form->num->bool)
-                ((!! :num->form->form) (x:num) (p':form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(let (y:num) =
-                      (VARIANT:(num->bool)->num)
-                      ((FV:form->num->bool)
-                       ((!! :num->form->form) (x:num) (p':form)) UNION
-                       (FV:form->num->bool) (q:form)) in
-                  (?? :num->form->form) (y:num)
-                  ((Prenex_left:form->form->form)
-                   ((formsubst:(num->term)->form->form)
-                    ((valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                    (V:num->term))
-                   (p':form))
-                  (q:form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((!! :num->form->form) (x:num) (p':form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (let (y:num) =
-                              (VARIANT:(num->bool)->num)
-                              ((FV:form->num->bool)
-                               ((!! :num->form->form) (x:num)
-                               (p':form)) UNION
-                               (FV:form->num->bool) (q:form)) in
-                          (?? :num->form->form) (y:num)
-                          ((Prenex_left:form->form->form)
-                           ((formsubst:(num->term)->form->form)
-                            ((valmod:num#term->(num->term)->num->term)
-                             ((x:num),(V:num->term) (y:num))
-                            (V:num->term))
-                           (p':form))
-                          (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form) (x:num) (p':form) -->
-                          (q:form))) [37]
+                prenex
+                (let y = VARIANT (FV (!! x p') UNION FV q) in
+                 ?? y (Prenex_left (formsubst (valmod (x,V y) V) p') q)) /\
+                FV
+                (let y = VARIANT (FV (!! x p') UNION FV q) in
+                 ?? y (Prenex_left (formsubst (valmod (x,V y) V) p') q)) =
+                FV (!! x p' --> q) /\
+                language
+                {(let y = VARIANT (FV (!! x p') UNION FV q) in
+                  ?? y
+                  (Prenex_left (formsubst (valmod (x,V y) V) p') q))} =
+                language {(!! x p' --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (let y = VARIANT (FV (!! x p') UNION FV q) in
+                          ?? y
+                          (Prenex_left
+                           (formsubst (valmod (x,V y) V) p')
+                          q)) =
+                         holds M v (!! x p' --> q)) [37]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF; PRENEX]),4,7,10,18,17,36;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_left:form->form->form) (p:form)
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) --> (q:form))) [38]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_LEFT]),4,7,10,18,17,37;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),4,7,10,18,17,38;
-              !(x:num) (p':form).
-                  (prenex:form->bool) (p':form)
-                  ==> (p:form) =
-                      (?? :num->form->form) (x:num) (p':form)
-                  ==> (prenex:form->bool)
-                      ((Prenex_left:form->form->form) (p:form)
-                      (q:form)) /\
-                      (FV:form->num->bool)
-                      ((Prenex_left:form->form->form) (p:form)
-                      (q:form)) =
-                      (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                      (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                      {((p:form) --> (q:form))} /\
-                      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                           (v:num->A).
-                           ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                             {})
-                           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((Prenex_left:form->form->form) (p:form)
-                               (q:form)) =
-                               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                               (v:num->A)
-                               ((p:form) --> (q:form))) [39]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_LEFT]),4,7,10,18,17,37;
+              !x p'.
+                  prenex p'
+                  ==> p = ?? x p'
+                  ==> prenex (Prenex_left p q) /\
+                      FV (Prenex_left p q) = FV (p --> q) /\
+                      language {Prenex_left p q} = language {(p --> q)} /\
+                      (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                       !v.
+                           ~(Dom M = {})
+                           ==> holds M v (Prenex_left p q) =
+                               holds M v (p --> q)) [38]
               proof
                 let x be num;
                 let p' be form;
-                assume (prenex:form->bool) (p':form) [40];
-                assume (p:form) =
-                       (?? :num->form->form) (x:num) (p':form) [41];
-                (prenex:form->bool) (p':form)
-                ==> (p:form) = (?? :num->form->form) (x:num) (p':form)
-                ==> (size:form->num) (p:form) = (n:num)
-                ==> (!(m:num) (p:form).
-                         (m:num) < (n:num) /\
-                         (prenex:form->bool) (p:form) /\
-                         (size:form->num) (p:form) = (m:num)
-                         ==> (prenex:form->bool)
-                             ((Prenex_left:form->form->form) (p:form)
-                             (q:form)) /\
-                             (FV:form->num->bool)
-                             ((Prenex_left:form->form->form) (p:form)
-                             (q:form)) =
-                             (FV:form->num->bool)
-                             ((p:form) --> (q:form)) /\
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {(Prenex_left:form->form->form) (p:form)
-                              (q:form)} =
-                             (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                             {((p:form) --> (q:form))} /\
-                             (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                  (v:num->A).
-                                  ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                    {})
-                                  ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((Prenex_left:form->form->form)
-                                       (p:form)
-                                      (q:form)) =
-                                      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                      (v:num->A)
-                                      ((p:form) --> (q:form))))
-                ==> (prenex:form->bool)
-                    ((Prenex_left:form->form->form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((?? :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                     (p':form))
-                    (q:form)) /\
-                    (FV:form->num->bool)
-                    ((Prenex_left:form->form->form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((?? :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                     (p':form))
-                    (q:form)) =
-                    (FV:form->num->bool)
-                    ((formsubst:(num->term)->form->form)
-                     ((valmod:num#term->(num->term)->num->term)
-                      ((x:num),
-                       (V:num->term)
-                       ((VARIANT:(num->bool)->num)
-                       ((FV:form->num->bool)
-                        ((?? :num->form->form) (x:num) (p':form)) UNION
-                        (FV:form->num->bool) (q:form))))
-                     (V:num->term))
-                     (p':form) -->
-                     (q:form)) /\
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {(Prenex_left:form->form->form)
-                     ((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((?? :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                     (p':form))
-                     (q:form)} =
-                    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                    {((formsubst:(num->term)->form->form)
-                      ((valmod:num#term->(num->term)->num->term)
-                       ((x:num),
-                        (V:num->term)
-                        ((VARIANT:(num->bool)->num)
-                        ((FV:form->num->bool)
-                         ((?? :num->form->form) (x:num) (p':form)) UNION
-                         (FV:form->num->bool) (q:form))))
-                      (V:num->term))
-                      (p':form) -->
-                      (q:form))} /\
-                    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                         (v:num->A).
-                         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                           {})
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((Prenex_left:form->form->form)
-                              ((formsubst:(num->term)->form->form)
-                               ((valmod:num#term->(num->term)->num->term)
-                                ((x:num),
-                                 (V:num->term)
-                                 ((VARIANT:(num->bool)->num)
-                                 ((FV:form->num->bool)
-                                  ((?? :num->form->form) (x:num)
-                                  (p':form)) UNION
-                                  (FV:form->num->bool) (q:form))))
-                               (V:num->term))
-                              (p':form))
-                             (q:form)) =
-                             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             ((formsubst:(num->term)->form->form)
-                              ((valmod:num#term->(num->term)->num->term)
-                               ((x:num),
-                                (V:num->term)
-                                ((VARIANT:(num->bool)->num)
-                                ((FV:form->num->bool)
-                                 ((?? :num->form->form) (x:num)
-                                 (p':form)) UNION
-                                 (FV:form->num->bool) (q:form))))
-                              (V:num->term))
-                              (p':form) -->
-                              (q:form))) [42]
+                assume prenex p' [39];
+                assume p = ?? x p' [40];
+                prenex p'
+                ==> p = ?? x p'
+                ==> size p = n
+                ==> (!m p.
+                         m < n /\ prenex p /\ size p = m
+                         ==> prenex (Prenex_left p q) /\
+                             FV (Prenex_left p q) = FV (p --> q) /\
+                             language {Prenex_left p q} =
+                             language {(p --> q)} /\
+                             (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                              !v.
+                                  ~(Dom M = {})
+                                  ==> holds M v (Prenex_left p q) =
+                                      holds M v (p --> q)))
+                ==> prenex
+                    (Prenex_left
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                      V)
+                     p')
+                    q) /\
+                    FV
+                    (Prenex_left
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                      V)
+                     p')
+                    q) =
+                    FV
+                    (formsubst
+                     (valmod (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                     V)
+                     p' -->
+                     q) /\
+                    language
+                    {Prenex_left
+                     (formsubst
+                      (valmod (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                      V)
+                     p')
+                     q} =
+                    language
+                    {(formsubst
+                      (valmod (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                      V)
+                      p' -->
+                      q)} /\
+                    (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                     !v.
+                         ~(Dom M = {})
+                         ==> holds M v
+                             (Prenex_left
+                              (formsubst
+                               (valmod
+                                (x,
+                                 V (VARIANT (FV (?? x p') UNION FV q)))
+                               V)
+                              p')
+                             q) =
+                             holds M v
+                             (formsubst
+                              (valmod
+                               (x,
+                                V (VARIANT (FV (?? x p') UNION FV q)))
+                              V)
+                              p' -->
+                              q)) [41]
                 proof
-                  assume (prenex:form->bool) (p':form) [43];
-                  assume (p:form) =
-                         (?? :num->form->form) (x:num) (p':form) [44];
-                  assume (size:form->num) (p:form) = (n:num) [45];
-                  assume !(m:num) (p:form).
-                             (m:num) < (n:num) /\
-                             (prenex:form->bool) (p:form) /\
-                             (size:form->num) (p:form) = (m:num)
-                             ==> (prenex:form->bool)
-                                 ((Prenex_left:form->form->form)
-                                  (p:form)
-                                 (q:form)) /\
-                                 (FV:form->num->bool)
-                                 ((Prenex_left:form->form->form)
-                                  (p:form)
-                                 (q:form)) =
-                                 (FV:form->num->bool)
-                                 ((p:form) --> (q:form)) /\
-                                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                 {(Prenex_left:form->form->form)
-                                  (p:form)
-                                  (q:form)} =
-                                 (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                 {((p:form) --> (q:form))} /\
-                                 (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                      (v:num->A).
-                                      ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                        {})
-                                      ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                          (v:num->A)
-                                          ((Prenex_left:form->form->form)
-                                           (p:form)
-                                          (q:form)) =
-                                          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                          (v:num->A)
-                                          ((p:form) --> (q:form))) [46];
-                  (prenex:form->bool) (p':form)
-                  ==> (p:form) =
-                      (?? :num->form->form) (x:num) (p':form)
-                  ==> (!(m:num) (p':form).
-                           (m:num) < (size:form->num) (p:form) /\
-                           (prenex:form->bool) (p':form) /\
-                           (size:form->num) (p':form) = (m:num)
-                           ==> (prenex:form->bool)
-                               ((Prenex_left:form->form->form)
-                                (p':form)
-                               (q:form)) /\
-                               (FV:form->num->bool)
-                               ((Prenex_left:form->form->form)
-                                (p':form)
-                               (q:form)) =
-                               (FV:form->num->bool)
-                               ((p':form) --> (q:form)) /\
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {(Prenex_left:form->form->form)
-                                (p':form)
-                                (q:form)} =
-                               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                               {((p':form) --> (q:form))} /\
-                               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                    (v:num->A).
-                                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                      {})
-                                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((Prenex_left:form->form->form)
-                                         (p':form)
-                                        (q:form)) =
-                                        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                        (v:num->A)
-                                        ((p':form) --> (q:form))))
-                  ==> (size:form->num) (p':form) <
-                      (size:form->num) (p:form) /\
-                      (prenex:form->bool) (p':form) [47]
+                  assume prenex p' [42];
+                  assume p = ?? x p' [43];
+                  assume size p = n [44];
+                  assume !m p.
+                             m < n /\ prenex p /\ size p = m
+                             ==> prenex (Prenex_left p q) /\
+                                 FV (Prenex_left p q) = FV (p --> q) /\
+                                 language {Prenex_left p q} =
+                                 language {(p --> q)} /\
+                                 (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                  !v.
+                                      ~(Dom M = {})
+                                      ==> holds M v (Prenex_left p q) =
+                                          holds M v (p --> q)) [45];
+                  prenex p'
+                  ==> p = ?? x p'
+                  ==> (!m p'.
+                           m < size p /\ prenex p' /\ size p' = m
+                           ==> prenex (Prenex_left p' q) /\
+                               FV (Prenex_left p' q) = FV (p' --> q) /\
+                               language {Prenex_left p' q} =
+                               language {(p' --> q)} /\
+                               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                !v.
+                                    ~(Dom M = {})
+                                    ==> holds M v (Prenex_left p' q) =
+                                        holds M v (p' --> q)))
+                  ==> size p' < size p /\ prenex p' [46]
                   proof
-                    assume (prenex:form->bool) (p':form) [48];
-                    assume (p:form) =
-                           (?? :num->form->form) (x:num) (p':form) [49];
-                    assume !(m:num) (p':form).
-                               (m:num) < (size:form->num) (p:form) /\
-                               (prenex:form->bool) (p':form) /\
-                               (size:form->num) (p':form) = (m:num)
-                               ==> (prenex:form->bool)
-                                   ((Prenex_left:form->form->form)
-                                    (p':form)
-                                   (q:form)) /\
-                                   (FV:form->num->bool)
-                                   ((Prenex_left:form->form->form)
-                                    (p':form)
-                                   (q:form)) =
-                                   (FV:form->num->bool)
-                                   ((p':form) --> (q:form)) /\
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {(Prenex_left:form->form->form)
-                                    (p':form)
-                                    (q:form)} =
-                                   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                                   {((p':form) --> (q:form))} /\
-                                   (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                                        (v:num->A).
-                                        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                                          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                                          {})
-                                        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((Prenex_left:form->form->form)
-                                             (p':form)
-                                            (q:form)) =
-                                            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                            (v:num->A)
-                                            ((p':form) --> (q:form))) [50];
-                    (size:form->num) (p':form) <
-                    3 + (size:form->num) (p':form) [51]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),4,50,49,48;
+                    assume prenex p' [47];
+                    assume p = ?? x p' [48];
+                    assume !m p'.
+                               m < size p /\ prenex p' /\ size p' = m
+                               ==> prenex (Prenex_left p' q) /\
+                                   FV (Prenex_left p' q) =
+                                   FV (p' --> q) /\
+                                   language {Prenex_left p' q} =
+                                   language {(p' --> q)} /\
+                                   (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                                    !v.
+                                        ~(Dom M = {})
+                                        ==> holds M v
+                                            (Prenex_left p' q) =
+                                            holds M v (p' --> q)) [49];
+                    size p' < 3 + size p' [50]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),4,49,48,47;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SIZE]),4,50,49,48,51;
-                  (size:form->num) (p:form) = (n:num)
-                  ==> (size:form->num) (p':form) < (n:num) /\
-                      (prenex:form->bool) (p':form) [52]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),4,46,44,43,47;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool) (p':form) [53]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "size p = n")),4,46,45,44,43,52;
-                  (size:form->num) (p':form) < (n:num) /\
-                  (prenex:form->bool)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form)) /\
-                  (size:form->num)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form)) =
-                  (size:form->num) (p':form) [54]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_FORMSUBST; SIZE_FORMSUBST]),4,46,45,44,43,53;
-                  ?(m:num).
-                      (m:num) < (n:num) /\
-                      (prenex:form->bool)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool)
-                          ((?? :num->form->form) (x:num) (p':form)) UNION
-                          (FV:form->num->bool) (q:form))))
-                       (V:num->term))
-                      (p':form)) /\
-                      (size:form->num)
-                      ((formsubst:(num->term)->form->form)
-                       ((valmod:num#term->(num->term)->num->term)
-                        ((x:num),
-                         (V:num->term)
-                         ((VARIANT:(num->bool)->num)
-                         ((FV:form->num->bool)
-                          ((?? :num->form->form) (x:num) (p':form)) UNION
-                          (FV:form->num->bool) (q:form))))
-                       (V:num->term))
-                      (p':form)) =
-                      (m:num) [55]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "size p'")),4,46,45,44,43,54;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SIZE]),4,49,48,47,50;
+                  size p = n ==> size p' < n /\ prenex p' [51]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),4,45,43,42,46;
+                  size p' < n /\ prenex p' [52]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "size p = n")),4,45,44,43,42,51;
+                  size p' < n /\
+                  prenex
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                  p') /\
+                  size
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                  p') =
+                  size p' [53]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_FORMSUBST; SIZE_FORMSUBST]),4,45,44,43,42,52;
+                  ?m.
+                      m < n /\
+                      prenex
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                       V)
+                      p') /\
+                      size
+                      (formsubst
+                       (valmod
+                        (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                       V)
+                      p') =
+                      m [54]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "size p'")),4,45,44,43,42,53;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,46,45,44,43,55;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) =
-                (FV:form->num->bool)
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)) UNION
-                    (FV:form->num->bool) (q:form))))
-                 (V:num->term))
-                 (p':form) -->
-                 (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                 (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                  (p':form) -->
-                  (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((?? :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)) UNION
-                             (FV:form->num->bool) (q:form))))
-                          (V:num->term))
-                          (p':form) -->
-                          (q:form))) [56]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RIGHT_IMP_FORALL_THM; IMP_IMP])),4,7,10,41,40,42;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form))) =
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((formsubst:(num->term)->form->form)
-                 ((valmod:num#term->(num->term)->num->term)
-                  ((x:num),
-                   (V:num->term)
-                   ((VARIANT:(num->bool)->num)
-                   ((FV:form->num->bool)
-                    ((?? :num->form->form) (x:num) (p':form)) UNION
-                    (FV:form->num->bool) (q:form))))
-                 (V:num->term))
-                 (p':form) -->
-                 (q:form))) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                  (p':form) -->
-                  (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((?? :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)) UNION
-                             (FV:form->num->bool) (q:form))))
-                          (V:num->term))
-                          (p':form) -->
-                          (q:form)))) [57]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRENEX_LEMMA_FORALL),4,7,10,41,40,56;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form))) =
-                (FV:form->num->bool)
-                ((?? :num->form->form) (x:num) (p':form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((?? :num->form->form) (x:num) (p':form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((?? :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((formsubst:(num->term)->form->form)
-                          ((valmod:num#term->(num->term)->num->term)
-                           ((x:num),
-                            (V:num->term)
-                            ((VARIANT:(num->bool)->num)
-                            ((FV:form->num->bool)
-                             ((?? :num->form->form) (x:num) (p':form)) UNION
-                             (FV:form->num->bool) (q:form))))
-                          (V:num->term))
-                          (p':form) -->
-                          (q:form)))) [58]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_LEFT_EXISTS_FV; PRENEX_LEFT_EXISTS_LANGUAGE]),4,7,10,41,40,57;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form)) /\
-                (FV:form->num->bool)
-                ((!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                ((Prenex_left:form->form->form)
-                 ((formsubst:(num->term)->form->form)
-                  ((valmod:num#term->(num->term)->num->term)
-                   ((x:num),
-                    (V:num->term)
-                    ((VARIANT:(num->bool)->num)
-                    ((FV:form->num->bool)
-                     ((?? :num->form->form) (x:num) (p':form)) UNION
-                     (FV:form->num->bool) (q:form))))
-                  (V:num->term))
-                 (p':form))
-                (q:form))) =
-                (FV:form->num->bool)
-                ((?? :num->form->form) (x:num) (p':form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(!! :num->form->form)
-                 ((VARIANT:(num->bool)->num)
-                 ((FV:form->num->bool)
-                  ((?? :num->form->form) (x:num) (p':form)) UNION
-                  (FV:form->num->bool) (q:form)))
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),
-                     (V:num->term)
-                     ((VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form))))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((?? :num->form->form) (x:num) (p':form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((!! :num->form->form)
-                          ((VARIANT:(num->bool)->num)
-                          ((FV:form->num->bool)
-                           ((?? :num->form->form) (x:num) (p':form)) UNION
-                           (FV:form->num->bool) (q:form)))
-                         ((Prenex_left:form->form->form)
-                          ((formsubst:(num->term)->form->form)
-                           ((valmod:num#term->(num->term)->num->term)
-                            ((x:num),
-                             (V:num->term)
-                             ((VARIANT:(num->bool)->num)
-                             ((FV:form->num->bool)
-                              ((?? :num->form->form) (x:num) (p':form)) UNION
-                              (FV:form->num->bool) (q:form))))
-                           (V:num->term))
-                          (p':form))
-                         (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form) (x:num) (p':form) -->
-                          (q:form))) [59]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SIMP_TAC [PRENEX_LEFT_FORALL; PRENEX_LEFT_EXISTS]),4,7,10,41,40,58;
-                (prenex:form->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form)) in
-                 (!! :num->form->form) (y:num)
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))) /\
-                (FV:form->num->bool)
-                (let (y:num) =
-                     (VARIANT:(num->bool)->num)
-                     ((FV:form->num->bool)
-                      ((?? :num->form->form) (x:num) (p':form)) UNION
-                      (FV:form->num->bool) (q:form)) in
-                 (!! :num->form->form) (y:num)
-                 ((Prenex_left:form->form->form)
-                  ((formsubst:(num->term)->form->form)
-                   ((valmod:num#term->(num->term)->num->term)
-                    ((x:num),(V:num->term) (y:num))
-                   (V:num->term))
-                  (p':form))
-                 (q:form))) =
-                (FV:form->num->bool)
-                ((?? :num->form->form) (x:num) (p':form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(let (y:num) =
-                      (VARIANT:(num->bool)->num)
-                      ((FV:form->num->bool)
-                       ((?? :num->form->form) (x:num) (p':form)) UNION
-                       (FV:form->num->bool) (q:form)) in
-                  (!! :num->form->form) (y:num)
-                  ((Prenex_left:form->form->form)
-                   ((formsubst:(num->term)->form->form)
-                    ((valmod:num#term->(num->term)->num->term)
-                     ((x:num),(V:num->term) (y:num))
-                    (V:num->term))
-                   (p':form))
-                  (q:form)))} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((?? :num->form->form) (x:num) (p':form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (let (y:num) =
-                              (VARIANT:(num->bool)->num)
-                              ((FV:form->num->bool)
-                               ((?? :num->form->form) (x:num)
-                               (p':form)) UNION
-                               (FV:form->num->bool) (q:form)) in
-                          (!! :num->form->form) (y:num)
-                          ((Prenex_left:form->form->form)
-                           ((formsubst:(num->term)->form->form)
-                            ((valmod:num#term->(num->term)->num->term)
-                             ((x:num),(V:num->term) (y:num))
-                            (V:num->term))
-                           (p':form))
-                          (q:form))) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((?? :num->form->form) (x:num) (p':form) -->
-                          (q:form))) [60]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF; PRENEX]),4,7,10,41,40,59;
-                (prenex:form->bool)
-                ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-                (FV:form->num->bool)
-                ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                (FV:form->num->bool) ((p:form) --> (q:form)) /\
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {(Prenex_left:form->form->form) (p:form) (q:form)} =
-                (language:(form->bool)->(num#num->bool)#(num#num->bool))
-                {((p:form) --> (q:form))} /\
-                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
-                     (v:num->A).
-                     ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                       {})
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((Prenex_left:form->form->form) (p:form)
-                         (q:form)) =
-                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         ((p:form) --> (q:form))) [61]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_LEFT]),4,7,10,41,40,60;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,45,44,43,42,54;
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q) =
+                FV
+                (formsubst
+                 (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p' -->
+                 q) /\
+                language
+                {Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                 q} =
+                language
+                {(formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                  p' -->
+                  q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                           V)
+                          p')
+                         q) =
+                         holds M v
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                          V)
+                          p' -->
+                          q)) [55]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RIGHT_IMP_FORALL_THM; IMP_IMP])),4,7,10,40,39,41;
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (!! (VARIANT (FV (?? x p') UNION FV q))
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q)) =
+                FV
+                (!! (VARIANT (FV (?? x p') UNION FV q))
+                (formsubst
+                 (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p' -->
+                 q)) /\
+                language
+                {!! (VARIANT (FV (?? x p') UNION FV q))
+                 (Prenex_left
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                  p')
+                 q)} =
+                language
+                {!! (VARIANT (FV (?? x p') UNION FV q))
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                  p' -->
+                  q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (!! (VARIANT (FV (?? x p') UNION FV q))
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                           V)
+                          p')
+                         q)) =
+                         holds M v
+                         (!! (VARIANT (FV (?? x p') UNION FV q))
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                          V)
+                          p' -->
+                          q))) [56]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRENEX_LEMMA_FORALL),4,7,10,40,39,55;
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (!! (VARIANT (FV (?? x p') UNION FV q))
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q)) =
+                FV (?? x p' --> q) /\
+                language
+                {!! (VARIANT (FV (?? x p') UNION FV q))
+                 (Prenex_left
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                  p')
+                 q)} =
+                language {(?? x p' --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (!! (VARIANT (FV (?? x p') UNION FV q))
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                           V)
+                          p')
+                         q)) =
+                         holds M v
+                         (!! (VARIANT (FV (?? x p') UNION FV q))
+                         (formsubst
+                          (valmod
+                           (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                          V)
+                          p' -->
+                          q))) [57]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [PRENEX_LEFT_EXISTS_FV; PRENEX_LEFT_EXISTS_LANGUAGE]),4,7,10,40,39,56;
+                prenex
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q) /\
+                FV
+                (!! (VARIANT (FV (?? x p') UNION FV q))
+                (Prenex_left
+                 (formsubst
+                  (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                 p')
+                q)) =
+                FV (?? x p' --> q) /\
+                language
+                {!! (VARIANT (FV (?? x p') UNION FV q))
+                 (Prenex_left
+                  (formsubst
+                   (valmod (x,V (VARIANT (FV (?? x p') UNION FV q))) V)
+                  p')
+                 q)} =
+                language {(?? x p' --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (!! (VARIANT (FV (?? x p') UNION FV q))
+                         (Prenex_left
+                          (formsubst
+                           (valmod
+                            (x,V (VARIANT (FV (?? x p') UNION FV q)))
+                           V)
+                          p')
+                         q)) =
+                         holds M v (?? x p' --> q)) [58]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SIMP_TAC [PRENEX_LEFT_FORALL; PRENEX_LEFT_EXISTS]),4,7,10,40,39,57;
+                prenex
+                (let y = VARIANT (FV (?? x p') UNION FV q) in
+                 !! y (Prenex_left (formsubst (valmod (x,V y) V) p') q)) /\
+                FV
+                (let y = VARIANT (FV (?? x p') UNION FV q) in
+                 !! y (Prenex_left (formsubst (valmod (x,V y) V) p') q)) =
+                FV (?? x p' --> q) /\
+                language
+                {(let y = VARIANT (FV (?? x p') UNION FV q) in
+                  !! y
+                  (Prenex_left (formsubst (valmod (x,V y) V) p') q))} =
+                language {(?? x p' --> q)} /\
+                (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                 !v.
+                     ~(Dom M = {})
+                     ==> holds M v
+                         (let y = VARIANT (FV (?? x p') UNION FV q) in
+                          !! y
+                          (Prenex_left
+                           (formsubst (valmod (x,V y) V) p')
+                          q)) =
+                         holds M v (?? x p' --> q)) [59]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF; PRENEX]),4,7,10,40,39,58;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),4,7,10,41,40,61;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PRENEX_LEFT]),4,7,10,40,39,59;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 3 (FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [prenex_CASES]))),4,7,11,10,12,16,39;
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 3 (FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [prenex_CASES]))),4,7,11,10,12,16,38;
           qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,7,9;
         qed by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_TAC),4,7,8;
       qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),4,6;
@@ -15468,917 +9083,254 @@ let PRENEX_THM = Miz3_inline.prove
        (language {(Prenex p)} = language {p}) /\
        !M v. ~(Dom M = EMPTY)
              ==> (holds M (v:num->A) (Prenex p) <=> holds M v p)`,
-  ("@binding:Logic/prenex.ml:651:4:PRENEX_THM:0", {miz|!(p:form).
-    (prenex:form->bool) ((Prenex:form->form) (p:form)) /\
-    (FV:form->num->bool) ((Prenex:form->form) (p:form)) =
-    (FV:form->num->bool) (p:form) /\
-    (language:(form->bool)->(num#num->bool)#(num#num->bool))
-    {(Prenex:form->form) (p:form)} =
-    (language:(form->bool)->(num#num->bool)#(num#num->bool)) {(p:form)} /\
-    (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-         ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-           {})
-         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             ((Prenex:form->form) (p:form)) =
-             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-             (v:num->A)
-             (p:form)) [1]
+  ("@binding:Logic/prenex.ml:651:4:PRENEX_THM:0", {miz|!p. (prenex (Prenex p) /\
+FV (Prenex p) = FV p /\
+language {Prenex p} = language {p} /\
+(!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+ forall v. ~(Dom M = {}) ==> (holds M v (Prenex p) <=> holds M v p)))
 proof
-  (!(p:form) (q:form).
-       (prenex:form->bool) (p:form) /\ (prenex:form->bool) (q:form)
-       ==> (prenex:form->bool)
-           ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-           (FV:form->num->bool)
-           ((Prenex_left:form->form->form) (p:form) (q:form)) =
-           (FV:form->num->bool) (p:form) UNION
-           (FV:form->num->bool) (q:form) /\
-           ((functions_form:form->num#num->bool)
-            ((Prenex_left:form->form->form) (p:form) (q:form)) =
-            (functions_form:form->num#num->bool) (p:form) UNION
-            (functions_form:form->num#num->bool) (q:form) /\
-            (predicates_form:form->num#num->bool)
-            ((Prenex_left:form->form->form) (p:form) (q:form)) =
-            (predicates_form:form->num#num->bool) (p:form) UNION
-            (predicates_form:form->num#num->bool) (q:form)) /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                    ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     (p:form)
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (q:form))))
-  ==> (!(a0:form) (a1:form).
-           ((prenex:form->bool) ((Prenex:form->form) (a0:form)) /\
-            (FV:form->num->bool) ((Prenex:form->form) (a0:form)) =
-            (FV:form->num->bool) (a0:form) /\
-            ((functions_form:form->num#num->bool)
-             ((Prenex:form->form) (a0:form)) =
-             (functions_form:form->num#num->bool) (a0:form) /\
-             (predicates_form:form->num#num->bool)
-             ((Prenex:form->form) (a0:form)) =
-             (predicates_form:form->num#num->bool) (a0:form)) /\
-            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                 ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                   {})
-                 ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     ((Prenex:form->form) (a0:form)) =
-                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     (a0:form))) /\
-           (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-           (FV:form->num->bool) (a1:form) /\
-           ((functions_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (functions_form:form->num#num->bool) (a1:form) /\
-            (predicates_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (predicates_form:form->num#num->bool) (a1:form)) /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form) (a1:form)) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    (a1:form))
-           ==> (prenex:form->bool)
-               ((Prenex_left:form->form->form)
-                ((Prenex:form->form) (a0:form))
-               ((Prenex:form->form) (a1:form))) /\
-               (FV:form->num->bool)
-               ((Prenex_left:form->form->form)
-                ((Prenex:form->form) (a0:form))
-               ((Prenex:form->form) (a1:form))) =
-               (FV:form->num->bool) (a0:form) UNION
-               (FV:form->num->bool) (a1:form) /\
-               ((functions_form:form->num#num->bool)
-                ((Prenex_left:form->form->form)
-                 ((Prenex:form->form) (a0:form))
-                ((Prenex:form->form) (a1:form))) =
-                (functions_form:form->num#num->bool) (a0:form) UNION
-                (functions_form:form->num#num->bool) (a1:form) /\
-                (predicates_form:form->num#num->bool)
-                ((Prenex_left:form->form->form)
-                 ((Prenex:form->form) (a0:form))
-                ((Prenex:form->form) (a1:form))) =
-                (predicates_form:form->num#num->bool) (a0:form) UNION
-                (predicates_form:form->num#num->bool) (a1:form)) /\
-               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                      {})
-                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                        (v:num->A)
-                        ((Prenex_left:form->form->form)
-                         ((Prenex:form->form) (a0:form))
-                        ((Prenex:form->form) (a1:form))) =
-                        ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (a0:form)
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             (a1:form)))) /\
-      (!(a0:num) (a1:form).
-           (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-           (FV:form->num->bool) (a1:form) /\
-           ((functions_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (functions_form:form->num#num->bool) (a1:form) /\
-            (predicates_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (predicates_form:form->num#num->bool) (a1:form)) /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form) (a1:form)) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    (a1:form))
-           ==> (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-               (FV:form->num->bool) ((Prenex:form->form) (a1:form)) DELETE
-               (a0:num) =
-               (FV:form->num->bool) (a1:form) DELETE (a0:num) /\
-               ((functions_form:form->num#num->bool)
-                ((Prenex:form->form) (a1:form)) =
-                (functions_form:form->num#num->bool) (a1:form) /\
-                (predicates_form:form->num#num->bool)
-                ((Prenex:form->form) (a1:form)) =
-                (predicates_form:form->num#num->bool) (a1:form)) /\
-               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                      {})
-                    ==> (!(a:A).
-                             (a:A) IN
-                             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                 ((valmod:num#A->(num->A)->num->A)
-                                  ((a0:num),(a:A))
-                                 (v:num->A))
-                                 ((Prenex:form->form) (a1:form))) =
-                        (!(a:A).
-                             (a:A) IN
-                             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                 ((valmod:num#A->(num->A)->num->A)
-                                  ((a0:num),(a:A))
-                                 (v:num->A))
-                                 (a1:form)))) [2] by MESON_TAC [];
-  (!(p:form) (q:form).
-       (prenex:form->bool) (p:form) /\ (prenex:form->bool) (q:form)
-       ==> (prenex:form->bool)
-           ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-           (FV:form->num->bool)
-           ((Prenex_left:form->form->form) (p:form) (q:form)) =
-           (FV:form->num->bool) (p:form) UNION
-           (FV:form->num->bool) (q:form) /\
-           ((functions_form:form->num#num->bool)
-            ((Prenex_left:form->form->form) (p:form) (q:form)) =
-            (functions_form:form->num#num->bool)
-            ((p:form) --> (q:form)) /\
-            (predicates_form:form->num#num->bool)
-            ((Prenex_left:form->form->form) (p:form) (q:form)) =
-            (predicates_form:form->num#num->bool)
-            ((p:form) --> (q:form))) /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                    ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     (p:form)
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (q:form))))
-  ==> (!(a0:form) (a1:form).
-           ((prenex:form->bool) ((Prenex:form->form) (a0:form)) /\
-            (FV:form->num->bool) ((Prenex:form->form) (a0:form)) =
-            (FV:form->num->bool) (a0:form) /\
-            ((functions_form:form->num#num->bool)
-             ((Prenex:form->form) (a0:form)) =
-             (functions_form:form->num#num->bool) (a0:form) /\
-             (predicates_form:form->num#num->bool)
-             ((Prenex:form->form) (a0:form)) =
-             (predicates_form:form->num#num->bool) (a0:form)) /\
-            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                 ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                   {})
-                 ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     ((Prenex:form->form) (a0:form)) =
-                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     (a0:form))) /\
-           (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-           (FV:form->num->bool) (a1:form) /\
-           ((functions_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (functions_form:form->num#num->bool) (a1:form) /\
-            (predicates_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (predicates_form:form->num#num->bool) (a1:form)) /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form) (a1:form)) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    (a1:form))
-           ==> (prenex:form->bool)
-               ((Prenex_left:form->form->form)
-                ((Prenex:form->form) (a0:form))
-               ((Prenex:form->form) (a1:form))) /\
-               (FV:form->num->bool)
-               ((Prenex_left:form->form->form)
-                ((Prenex:form->form) (a0:form))
-               ((Prenex:form->form) (a1:form))) =
-               (FV:form->num->bool) (a0:form) UNION
-               (FV:form->num->bool) (a1:form) /\
-               ((functions_form:form->num#num->bool)
-                ((Prenex_left:form->form->form)
-                 ((Prenex:form->form) (a0:form))
-                ((Prenex:form->form) (a1:form))) =
-                (functions_form:form->num#num->bool)
-                ((a0:form) --> (a1:form)) /\
-                (predicates_form:form->num#num->bool)
-                ((Prenex_left:form->form->form)
-                 ((Prenex:form->form) (a0:form))
-                ((Prenex:form->form) (a1:form))) =
-                (predicates_form:form->num#num->bool)
-                ((a0:form) --> (a1:form))) /\
-               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                      {})
-                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                        (v:num->A)
-                        ((Prenex_left:form->form->form)
-                         ((Prenex:form->form) (a0:form))
-                        ((Prenex:form->form) (a1:form))) =
-                        ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (a0:form)
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             (a1:form)))) /\
-      (!(a0:num) (a1:form).
-           (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-           (FV:form->num->bool) (a1:form) /\
-           ((functions_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (functions_form:form->num#num->bool) (a1:form) /\
-            (predicates_form:form->num#num->bool)
-            ((Prenex:form->form) (a1:form)) =
-            (predicates_form:form->num#num->bool) (a1:form)) /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form) (a1:form)) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    (a1:form))
-           ==> (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-               (FV:form->num->bool) ((Prenex:form->form) (a1:form)) DELETE
-               (a0:num) =
-               (FV:form->num->bool) (a1:form) DELETE (a0:num) /\
-               ((functions_form:form->num#num->bool)
-                ((!! :num->form->form) (a0:num)
-                ((Prenex:form->form) (a1:form))) =
-                (functions_form:form->num#num->bool)
-                ((!! :num->form->form) (a0:num) (a1:form)) /\
-                (predicates_form:form->num#num->bool)
-                ((!! :num->form->form) (a0:num)
-                ((Prenex:form->form) (a1:form))) =
-                (predicates_form:form->num#num->bool)
-                ((!! :num->form->form) (a0:num) (a1:form))) /\
-               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                      {})
-                    ==> (!(a:A).
-                             (a:A) IN
-                             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                 ((valmod:num#A->(num->A)->num->A)
-                                  ((a0:num),(a:A))
-                                 (v:num->A))
-                                 ((Prenex:form->form) (a1:form))) =
-                        (!(a:A).
-                             (a:A) IN
-                             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                 ((valmod:num#A->(num->A)->num->A)
-                                  ((a0:num),(a:A))
-                                 (v:num->A))
-                                 (a1:form)))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [functions_form; predicates_form]),2;
-  (!(p:form) (q:form).
-       (prenex:form->bool) (p:form) /\ (prenex:form->bool) (q:form)
-       ==> (prenex:form->bool)
-           ((Prenex_left:form->form->form) (p:form) (q:form)) /\
-           (FV:form->num->bool)
-           ((Prenex_left:form->form->form) (p:form) (q:form)) =
-           (FV:form->num->bool) ((p:form) --> (q:form)) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(Prenex_left:form->form->form) (p:form) (q:form)} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {((p:form) --> (q:form))} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex_left:form->form->form) (p:form) (q:form)) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((p:form) --> (q:form))))
-  ==> (!(a0:form) (a1:form).
-           ((prenex:form->bool) ((Prenex:form->form) (a0:form)) /\
-            (FV:form->num->bool) ((Prenex:form->form) (a0:form)) =
-            (FV:form->num->bool) (a0:form) /\
-            (language:(form->bool)->(num#num->bool)#(num#num->bool))
-            {(Prenex:form->form) (a0:form)} =
-            (language:(form->bool)->(num#num->bool)#(num#num->bool))
-            {(a0:form)} /\
-            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                 ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                   {})
-                 ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     ((Prenex:form->form) (a0:form)) =
-                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     (a0:form))) /\
-           (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-           (FV:form->num->bool) (a1:form) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(Prenex:form->form) (a1:form)} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(a1:form)} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form) (a1:form)) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    (a1:form))
-           ==> (prenex:form->bool)
-               ((Prenex_left:form->form->form)
-                ((Prenex:form->form) (a0:form))
-               ((Prenex:form->form) (a1:form))) /\
-               (FV:form->num->bool)
-               ((Prenex_left:form->form->form)
-                ((Prenex:form->form) (a0:form))
-               ((Prenex:form->form) (a1:form))) =
-               (FV:form->num->bool) ((a0:form) --> (a1:form)) /\
-               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-               {(Prenex_left:form->form->form)
-                ((Prenex:form->form) (a0:form))
-                ((Prenex:form->form) (a1:form))} =
-               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-               {((a0:form) --> (a1:form))} /\
-               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                      {})
-                    ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                        (v:num->A)
-                        ((Prenex_left:form->form->form)
-                         ((Prenex:form->form) (a0:form))
-                        ((Prenex:form->form) (a1:form))) =
-                        ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (a0:form)
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             (v:num->A)
-                             (a1:form)))) /\
-      (!(a0:num) (a1:form).
-           (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-           (FV:form->num->bool) (a1:form) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(Prenex:form->form) (a1:form)} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(a1:form)} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form) (a1:form)) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    (a1:form))
-           ==> (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-               (FV:form->num->bool)
-               ((!! :num->form->form) (a0:num)
-               ((Prenex:form->form) (a1:form))) =
-               (FV:form->num->bool)
-               ((!! :num->form->form) (a0:num) (a1:form)) /\
-               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-               {(!! :num->form->form) (a0:num)
-                ((Prenex:form->form) (a1:form))} =
-               (language:(form->bool)->(num#num->bool)#(num#num->bool))
-               {(!! :num->form->form) (a0:num) (a1:form)} /\
-               (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                    ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                      {})
-                    ==> (!(a:A).
-                             (a:A) IN
-                             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                 ((valmod:num#A->(num->A)->num->A)
-                                  ((a0:num),(a:A))
-                                 (v:num->A))
-                                 ((Prenex:form->form) (a1:form))) =
-                        (!(a:A).
-                             (a:A) IN
-                             (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                                 ((valmod:num#A->(num->A)->num->A)
-                                  ((a0:num),(a:A))
-                                 (v:num->A))
-                                 (a1:form)))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [HOLDS; FV; LANGUAGE_1; PAIR_EQ]),3;
-  (!(a0:form) (a1:form).
-       ((prenex:form->bool) ((Prenex:form->form) (a0:form)) /\
-        (FV:form->num->bool) ((Prenex:form->form) (a0:form)) =
-        (FV:form->num->bool) (a0:form) /\
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(Prenex:form->form) (a0:form)} =
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(a0:form)} /\
-        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-             ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-               {})
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 ((Prenex:form->form) (a0:form)) =
-                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 (a0:form))) /\
-       (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-       (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-       (FV:form->num->bool) (a1:form) /\
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Prenex:form->form) (a1:form)} =
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(a1:form)} /\
-       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-              {})
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Prenex:form->form) (a1:form)) =
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (a1:form))
-       ==> (prenex:form->bool)
-           ((Prenex_left:form->form->form)
-            ((Prenex:form->form) (a0:form))
-           ((Prenex:form->form) (a1:form))) /\
-           (FV:form->num->bool)
-           ((Prenex_left:form->form->form)
-            ((Prenex:form->form) (a0:form))
-           ((Prenex:form->form) (a1:form))) =
-           (FV:form->num->bool) ((a0:form) --> (a1:form)) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(Prenex_left:form->form->form)
-            ((Prenex:form->form) (a0:form))
-            ((Prenex:form->form) (a1:form))} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {((a0:form) --> (a1:form))} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex_left:form->form->form)
-                     ((Prenex:form->form) (a0:form))
-                    ((Prenex:form->form) (a1:form))) =
-                    ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                     (v:num->A)
-                     (a0:form)
-                     ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         (v:num->A)
-                         (a1:form)))) /\
-  (!(a0:num) (a1:form).
-       (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-       (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-       (FV:form->num->bool) (a1:form) /\
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Prenex:form->form) (a1:form)} =
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(a1:form)} /\
-       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-              {})
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Prenex:form->form) (a1:form)) =
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (a1:form))
-       ==> (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool)
-           ((!! :num->form->form) (a0:num)
-           ((Prenex:form->form) (a1:form))) =
-           (FV:form->num->bool)
-           ((!! :num->form->form) (a0:num) (a1:form)) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(!! :num->form->form) (a0:num)
-            ((Prenex:form->form) (a1:form))} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(!! :num->form->form) (a0:num) (a1:form)} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (!(a:A).
-                         (a:A) IN
-                         (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ((valmod:num#A->(num->A)->num->A)
-                              ((a0:num),(a:A))
-                             (v:num->A))
-                             ((Prenex:form->form) (a1:form))) =
-                    (!(a:A).
-                         (a:A) IN
-                         (Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                         ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                             ((valmod:num#A->(num->A)->num->A)
-                              ((a0:num),(a:A))
-                             (v:num->A))
-                             (a1:form)))) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (MP_TAC PRENEX_LEFT_THM),4;
-  (!(a0:form) (a1:form).
-       ((prenex:form->bool) ((Prenex:form->form) (a0:form)) /\
-        (FV:form->num->bool) ((Prenex:form->form) (a0:form)) =
-        (FV:form->num->bool) (a0:form) /\
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(Prenex:form->form) (a0:form)} =
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(a0:form)} /\
-        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-             ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-               {})
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 ((Prenex:form->form) (a0:form)) =
-                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 (a0:form))) /\
-       (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-       (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-       (FV:form->num->bool) (a1:form) /\
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Prenex:form->form) (a1:form)} =
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(a1:form)} /\
-       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-              {})
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Prenex:form->form) (a1:form)) =
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (a1:form))
-       ==> (prenex:form->bool)
-           ((Prenex_left:form->form->form)
-            ((Prenex:form->form) (a0:form))
-           ((Prenex:form->form) (a1:form))) /\
-           (FV:form->num->bool)
-           ((Prenex_left:form->form->form)
-            ((Prenex:form->form) (a0:form))
-           ((Prenex:form->form) (a1:form))) =
-           (FV:form->num->bool) ((a0:form) --> (a1:form)) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(Prenex_left:form->form->form)
-            ((Prenex:form->form) (a0:form))
-            ((Prenex:form->form) (a1:form))} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {((a0:form) --> (a1:form))} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex_left:form->form->form)
-                     ((Prenex:form->form) (a0:form))
-                    ((Prenex:form->form) (a1:form))) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((a0:form) --> (a1:form)))) /\
-  (!(a0:num) (a1:form).
-       (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-       (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-       (FV:form->num->bool) (a1:form) /\
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Prenex:form->form) (a1:form)} =
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(a1:form)} /\
-       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-              {})
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Prenex:form->form) (a1:form)) =
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (a1:form))
-       ==> (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-           (FV:form->num->bool)
-           ((!! :num->form->form) (a0:num)
-           ((Prenex:form->form) (a1:form))) =
-           (FV:form->num->bool)
-           ((!! :num->form->form) (a0:num) (a1:form)) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(!! :num->form->form) (a0:num)
-            ((Prenex:form->form) (a1:form))} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(!! :num->form->form) (a0:num) (a1:form)} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((!! :num->form->form) (a0:num)
-                    ((Prenex:form->form) (a1:form))) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((!! :num->form->form) (a0:num) (a1:form)))) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [HOLDS]),5;
-  ((prenex:form->bool) ((Prenex:form->form) (False:form)) /\
-   (FV:form->num->bool) ((Prenex:form->form) (False:form)) =
-   (FV:form->num->bool) (False:form) /\
-   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-   {(Prenex:form->form) (False:form)} =
-   (language:(form->bool)->(num#num->bool)#(num#num->bool))
-   {(False:form)} /\
-   (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-        ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-          {})
-        ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-            (v:num->A)
-            ((Prenex:form->form) (False:form)) =
-            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-            (v:num->A)
-            (False:form))) /\
-  (!(a0:num) (a1:(term)list).
-       (prenex:form->bool)
-       ((Prenex:form->form)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) /\
-       (FV:form->num->bool)
-       ((Prenex:form->form)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) =
-       (FV:form->num->bool)
-       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) /\
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Prenex:form->form)
-        ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))} =
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Atom:num->(term)list->form) (a0:num) (a1:(term)list)} /\
-       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-              {})
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Prenex:form->form)
-                ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) =
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)))) /\
-  (!(a0:form) (a1:form).
-       ((prenex:form->bool) ((Prenex:form->form) (a0:form)) /\
-        (FV:form->num->bool) ((Prenex:form->form) (a0:form)) =
-        (FV:form->num->bool) (a0:form) /\
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(Prenex:form->form) (a0:form)} =
-        (language:(form->bool)->(num#num->bool)#(num#num->bool))
-        {(a0:form)} /\
-        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-             ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-               {})
-             ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 ((Prenex:form->form) (a0:form)) =
-                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                 (v:num->A)
-                 (a0:form))) /\
-       (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-       (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-       (FV:form->num->bool) (a1:form) /\
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Prenex:form->form) (a1:form)} =
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(a1:form)} /\
-       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-              {})
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Prenex:form->form) (a1:form)) =
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (a1:form))
-       ==> (prenex:form->bool)
-           ((Prenex:form->form) ((a0:form) --> (a1:form))) /\
-           (FV:form->num->bool)
-           ((Prenex:form->form) ((a0:form) --> (a1:form))) =
-           (FV:form->num->bool) ((a0:form) --> (a1:form)) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(Prenex:form->form) ((a0:form) --> (a1:form))} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {((a0:form) --> (a1:form))} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form) ((a0:form) --> (a1:form))) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((a0:form) --> (a1:form)))) /\
-  (!(a0:num) (a1:form).
-       (prenex:form->bool) ((Prenex:form->form) (a1:form)) /\
-       (FV:form->num->bool) ((Prenex:form->form) (a1:form)) =
-       (FV:form->num->bool) (a1:form) /\
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(Prenex:form->form) (a1:form)} =
-       (language:(form->bool)->(num#num->bool)#(num#num->bool))
-       {(a1:form)} /\
-       (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-            ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-              (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-              {})
-            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                ((Prenex:form->form) (a1:form)) =
-                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                (v:num->A)
-                (a1:form))
-       ==> (prenex:form->bool)
-           ((Prenex:form->form)
-           ((!! :num->form->form) (a0:num) (a1:form))) /\
-           (FV:form->num->bool)
-           ((Prenex:form->form)
-           ((!! :num->form->form) (a0:num) (a1:form))) =
-           (FV:form->num->bool)
-           ((!! :num->form->form) (a0:num) (a1:form)) /\
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(Prenex:form->form)
-            ((!! :num->form->form) (a0:num) (a1:form))} =
-           (language:(form->bool)->(num#num->bool)#(num#num->bool))
-           {(!! :num->form->form) (a0:num) (a1:form)} /\
-           (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) (v:num->A).
-                ~((Dom:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->A->bool)
-                  (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) =
-                  {})
-                ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((Prenex:form->form)
-                    ((!! :num->form->form) (a0:num) (a1:form))) =
-                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
-                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
-                    (v:num->A)
-                    ((!! :num->form->form) (a0:num) (a1:form)))) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [PRENEX; Prenex_DEF]),6;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),7;
+  (forall p q.
+       prenex p /\ prenex q
+       ==> prenex (Prenex_left p q) /\
+           FV (Prenex_left p q) = FV p UNION FV q /\
+           (functions_form (Prenex_left p q) = functions_form (p --> q) /\
+            predicates_form (Prenex_left p q) = predicates_form (p --> q)) /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex_left p q) <=>
+                     holds M v p ==> holds M v q)))
+  ==> (forall a0 a1.
+           (prenex (Prenex a0) /\
+            FV (Prenex a0) = FV a0 /\
+            (functions_form (Prenex a0) = functions_form a0 /\
+             predicates_form (Prenex a0) = predicates_form a0) /\
+            (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+             forall v.
+                 ~(Dom M = {})
+                 ==> (holds M v (Prenex a0) <=> holds M v a0))) /\
+           prenex (Prenex a1) /\
+           FV (Prenex a1) = FV a1 /\
+           (functions_form (Prenex a1) = functions_form a1 /\
+            predicates_form (Prenex a1) = predicates_form a1) /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex a1) <=> holds M v a1))
+           ==> prenex (Prenex_left (Prenex a0) (Prenex a1)) /\
+               FV (Prenex_left (Prenex a0) (Prenex a1)) =
+               FV a0 UNION FV a1 /\
+               (functions_form (Prenex_left (Prenex a0) (Prenex a1)) =
+                functions_form (a0 --> a1) /\
+                predicates_form (Prenex_left (Prenex a0) (Prenex a1)) =
+                predicates_form (a0 --> a1)) /\
+               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                forall v.
+                    ~(Dom M = {})
+                    ==> (holds M v (Prenex_left (Prenex a0) (Prenex a1)) <=>
+                         holds M v a0 ==> holds M v a1))) /\
+      (forall a0 a1.
+           prenex (Prenex a1) /\
+           FV (Prenex a1) = FV a1 /\
+           (functions_form (Prenex a1) = functions_form a1 /\
+            predicates_form (Prenex a1) = predicates_form a1) /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex a1) <=> holds M v a1))
+           ==> prenex (Prenex a1) /\
+               FV (Prenex a1) DELETE a0 = FV a1 DELETE a0 /\
+               (functions_form (!! a0 (Prenex a1)) =
+                functions_form (!! a0 a1) /\
+                predicates_form (!! a0 (Prenex a1)) =
+                predicates_form (!! a0 a1)) /\
+               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                forall v.
+                    ~(Dom M = {})
+                    ==> ((forall a.
+                              a IN Dom M
+                              ==> holds M (valmod (a0,a) v) (Prenex a1)) <=>
+                         (forall a.
+                              a IN Dom M ==> holds M (valmod (a0,a) v) a1)))) [sufficient5] by (REWRITE_TAC [functions_form; predicates_form] THEN MESON_TAC []);
+  (forall p q.
+       prenex p /\ prenex q
+       ==> prenex (Prenex_left p q) /\
+           FV (Prenex_left p q) = FV (p --> q) /\
+           language {Prenex_left p q} = language {(p --> q)} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex_left p q) <=> holds M v (p --> q))))
+  ==> (forall a0 a1.
+           (prenex (Prenex a0) /\
+            FV (Prenex a0) = FV a0 /\
+            language {Prenex a0} = language {a0} /\
+            (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+             forall v.
+                 ~(Dom M = {})
+                 ==> (holds M v (Prenex a0) <=> holds M v a0))) /\
+           prenex (Prenex a1) /\
+           FV (Prenex a1) = FV a1 /\
+           language {Prenex a1} = language {a1} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex a1) <=> holds M v a1))
+           ==> prenex (Prenex_left (Prenex a0) (Prenex a1)) /\
+               FV (Prenex_left (Prenex a0) (Prenex a1)) = FV (a0 --> a1) /\
+               language {Prenex_left (Prenex a0) (Prenex a1)} =
+               language {(a0 --> a1)} /\
+               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                forall v.
+                    ~(Dom M = {})
+                    ==> (holds M v (Prenex_left (Prenex a0) (Prenex a1)) <=>
+                         holds M v a0 ==> holds M v a1))) /\
+      (forall a0 a1.
+           prenex (Prenex a1) /\
+           FV (Prenex a1) = FV a1 /\
+           language {Prenex a1} = language {a1} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex a1) <=> holds M v a1))
+           ==> prenex (Prenex a1) /\
+               FV (!! a0 (Prenex a1)) = FV (!! a0 a1) /\
+               language {!! a0 (Prenex a1)} = language {!! a0 a1} /\
+               (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+                forall v.
+                    ~(Dom M = {})
+                    ==> ((forall a.
+                              a IN Dom M
+                              ==> holds M (valmod (a0,a) v) (Prenex a1)) <=>
+                         (forall a.
+                              a IN Dom M ==> holds M (valmod (a0,a) v) a1)))) [sufficient4] by REWRITE_TAC [HOLDS; FV; LANGUAGE_1; PAIR_EQ], sufficient5;
+  (forall a0 a1.
+       (prenex (Prenex a0) /\
+        FV (Prenex a0) = FV a0 /\
+        language {Prenex a0} = language {a0} /\
+        (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+         forall v.
+             ~(Dom M = {}) ==> (holds M v (Prenex a0) <=> holds M v a0))) /\
+       prenex (Prenex a1) /\
+       FV (Prenex a1) = FV a1 /\
+       language {Prenex a1} = language {a1} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        forall v.
+            ~(Dom M = {}) ==> (holds M v (Prenex a1) <=> holds M v a1))
+       ==> prenex (Prenex_left (Prenex a0) (Prenex a1)) /\
+           FV (Prenex_left (Prenex a0) (Prenex a1)) = FV (a0 --> a1) /\
+           language {Prenex_left (Prenex a0) (Prenex a1)} =
+           language {(a0 --> a1)} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex_left (Prenex a0) (Prenex a1)) <=>
+                     holds M v a0 ==> holds M v a1))) /\
+  (forall a0 a1.
+       prenex (Prenex a1) /\
+       FV (Prenex a1) = FV a1 /\
+       language {Prenex a1} = language {a1} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        forall v.
+            ~(Dom M = {}) ==> (holds M v (Prenex a1) <=> holds M v a1))
+       ==> prenex (Prenex a1) /\
+           FV (!! a0 (Prenex a1)) = FV (!! a0 a1) /\
+           language {!! a0 (Prenex a1)} = language {!! a0 a1} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> ((forall a.
+                          a IN Dom M
+                          ==> holds M (valmod (a0,a) v) (Prenex a1)) <=>
+                     (forall a.
+                          a IN Dom M ==> holds M (valmod (a0,a) v) a1)))) [sufficient3] by MP_TAC PRENEX_LEFT_THM, sufficient4;
+  (forall a0 a1.
+       (prenex (Prenex a0) /\
+        FV (Prenex a0) = FV a0 /\
+        language {Prenex a0} = language {a0} /\
+        (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+         forall v.
+             ~(Dom M = {}) ==> (holds M v (Prenex a0) <=> holds M v a0))) /\
+       prenex (Prenex a1) /\
+       FV (Prenex a1) = FV a1 /\
+       language {Prenex a1} = language {a1} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        forall v.
+            ~(Dom M = {}) ==> (holds M v (Prenex a1) <=> holds M v a1))
+       ==> prenex (Prenex_left (Prenex a0) (Prenex a1)) /\
+           FV (Prenex_left (Prenex a0) (Prenex a1)) = FV (a0 --> a1) /\
+           language {Prenex_left (Prenex a0) (Prenex a1)} =
+           language {(a0 --> a1)} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex_left (Prenex a0) (Prenex a1)) <=>
+                     holds M v (a0 --> a1)))) /\
+  (forall a0 a1.
+       prenex (Prenex a1) /\
+       FV (Prenex a1) = FV a1 /\
+       language {Prenex a1} = language {a1} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        forall v.
+            ~(Dom M = {}) ==> (holds M v (Prenex a1) <=> holds M v a1))
+       ==> prenex (Prenex a1) /\
+           FV (!! a0 (Prenex a1)) = FV (!! a0 a1) /\
+           language {!! a0 (Prenex a1)} = language {!! a0 a1} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (!! a0 (Prenex a1)) <=>
+                     holds M v (!! a0 a1)))) [sufficient2] by REWRITE_TAC [HOLDS], sufficient3;
+  (prenex (Prenex False) /\
+   FV (Prenex False) = FV False /\
+   language {Prenex False} = language {False} /\
+   (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+    forall v.
+        ~(Dom M = {}) ==> (holds M v (Prenex False) <=> holds M v False))) /\
+  (forall a0 a1.
+       prenex (Prenex (Atom a0 a1)) /\
+       FV (Prenex (Atom a0 a1)) = FV (Atom a0 a1) /\
+       language {Prenex (Atom a0 a1)} = language {Atom a0 a1} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        forall v.
+            ~(Dom M = {})
+            ==> (holds M v (Prenex (Atom a0 a1)) <=>
+                 holds M v (Atom a0 a1)))) /\
+  (forall a0 a1.
+       (prenex (Prenex a0) /\
+        FV (Prenex a0) = FV a0 /\
+        language {Prenex a0} = language {a0} /\
+        (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+         forall v.
+             ~(Dom M = {}) ==> (holds M v (Prenex a0) <=> holds M v a0))) /\
+       prenex (Prenex a1) /\
+       FV (Prenex a1) = FV a1 /\
+       language {Prenex a1} = language {a1} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        forall v.
+            ~(Dom M = {}) ==> (holds M v (Prenex a1) <=> holds M v a1))
+       ==> prenex (Prenex (a0 --> a1)) /\
+           FV (Prenex (a0 --> a1)) = FV (a0 --> a1) /\
+           language {Prenex (a0 --> a1)} = language {(a0 --> a1)} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex (a0 --> a1)) <=>
+                     holds M v (a0 --> a1)))) /\
+  (forall a0 a1.
+       prenex (Prenex a1) /\
+       FV (Prenex a1) = FV a1 /\
+       language {Prenex a1} = language {a1} /\
+       (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+        forall v.
+            ~(Dom M = {}) ==> (holds M v (Prenex a1) <=> holds M v a1))
+       ==> prenex (Prenex (!! a0 a1)) /\
+           FV (Prenex (!! a0 a1)) = FV (!! a0 a1) /\
+           language {Prenex (!! a0 a1)} = language {!! a0 a1} /\
+           (!(M :(A->bool)#(num->(A)list->A)#(num->(A)list->bool)).
+            forall v.
+                ~(Dom M = {})
+                ==> (holds M v (Prenex (!! a0 a1)) <=>
+                     holds M v (!! a0 a1)))) [sufficient] by REWRITE_TAC [PRENEX; Prenex_DEF], sufficient2;
+qed by MATCH_MP_TAC form_INDUCTION, sufficient;
 |miz}));;

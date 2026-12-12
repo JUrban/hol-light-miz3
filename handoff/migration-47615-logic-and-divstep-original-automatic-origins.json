@@ -1,0 +1,65 @@
+{
+  "tag": "miz3-migration-47615-logic-and-divstep-original-automatic-origins",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47615,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47371,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47615,
+    "exporter_recorded": 9330,
+    "archived_automatic": 31512,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 6550,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "457cdffeb12485eb746dafd1d73b5a0789eec4df",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Logic/birkhoff.ml": 40,
+    "Logic/canon.ml": 28,
+    "Logic/fol.ml": 64,
+    "Logic/fol_prop.ml": 16,
+    "Logic/fole.ml": 49,
+    "Logic/given.ml": 73,
+    "Logic/givensem.ml": 45,
+    "Logic/herbrand.ml": 13,
+    "Logic/linear.ml": 29,
+    "Logic/lpo.ml": 45,
+    "Logic/positive.ml": 53,
+    "Logic/prenex.ml": 35,
+    "Logic/prolog.ml": 23,
+    "Logic/resolution.ml": 38,
+    "Logic/skolem.ml": 31,
+    "Logic/support.ml": 31,
+    "Logic/trs.ml": 8,
+    "Logic/unif.ml": 66,
+    "Divstep/hull_light.ml": 796
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 74382742,
+      "sha256": "b3f271d5d8fe35e923e67f6b55a0121cd0c11e41de3ff6b6ed974067ea7ba0d4"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 257534329,
+      "sha256": "d39f38e03c998a76f3743d751ea428be82d38e9f716d722f0df6e9dfb214c461"
+    },
+    "hol-light-miz3-original-file-coverage-47615.csv": {
+      "bytes": 79428,
+      "sha256": "423b6389ec8012e73dc701cf4b254607b0e01f4a9234dfee99a9e84d61dc9a35"
+    },
+    "hol-light-miz3-file-evidence-47615.jsonl.gz": {
+      "bytes": 3333578,
+      "sha256": "48f47a00dd81763eb8a9d089a41b5ff0cf46da8a752006c772a5ce4a4a4f4476"
+    }
+  }
+}

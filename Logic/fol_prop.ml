@@ -21,52 +21,24 @@ let PHOLDS = Miz3_inline.prove
 parameter l be (term)list;
 parameter q r be form;
 parameter v be form->bool;
-(pholds:(form->bool)->form->bool) (v:form->bool) (False:form) =
-(F:bool) /\
-(pholds:(form->bool)->form->bool) (v:form->bool) (True:form) = (T:bool) /\
-(pholds:(form->bool)->form->bool) (v:form->bool)
-((Atom:num->(term)list->form) (p:num) (l:(term)list)) =
-(v:form->bool) ((Atom:num->(term)list->form) (p:num) (l:(term)list)) /\
-(pholds:(form->bool)->form->bool) (v:form->bool)
-((Not:form->form) (q:form)) =
-~(pholds:(form->bool)->form->bool) (v:form->bool) (q:form) /\
-(pholds:(form->bool)->form->bool) (v:form->bool) ((q:form) || (r:form)) =
-((pholds:(form->bool)->form->bool) (v:form->bool) (q:form) \/
- (pholds:(form->bool)->form->bool) (v:form->bool) (r:form)) /\
-(pholds:(form->bool)->form->bool) (v:form->bool) ((q:form) && (r:form)) =
-((pholds:(form->bool)->form->bool) (v:form->bool) (q:form) /\
- (pholds:(form->bool)->form->bool) (v:form->bool) (r:form)) /\
-(pholds:(form->bool)->form->bool) (v:form->bool)
-((q:form) --> (r:form)) =
-((pholds:(form->bool)->form->bool) (v:form->bool) (q:form)
- ==> (pholds:(form->bool)->form->bool) (v:form->bool) (r:form)) /\
-(pholds:(form->bool)->form->bool) (v:form->bool)
-((q:form) <-> (r:form)) =
-(pholds:(form->bool)->form->bool) (v:form->bool) (q:form) =
-(pholds:(form->bool)->form->bool) (v:form->bool) (r:form) [1]
+(pholds v False <=> false) /\
+(pholds v True <=> true) /\
+(pholds v (Atom p l) <=> v (Atom p l)) /\
+(pholds v (Not q) <=> ~pholds v q) /\
+(pholds v (q || r) <=> pholds v q \/ pholds v r) /\
+(pholds v (q && r) <=> pholds v q /\ pholds v r) /\
+(pholds v (q --> r) <=> pholds v q ==> pholds v r) /\
+(pholds v (q <-> r) <=> pholds v q <=> pholds v r)
 proof
-  (((pholds:(form->bool)->form->bool) (v:form->bool) (q:form)
-    ==> (pholds:(form->bool)->form->bool) (v:form->bool) (r:form))
-   ==> (pholds:(form->bool)->form->bool) (v:form->bool) (r:form)) =
-  ((pholds:(form->bool)->form->bool) (v:form->bool) (q:form) \/
-   (pholds:(form->bool)->form->bool) (v:form->bool) (r:form)) /\
-  ~((~(pholds:(form->bool)->form->bool) (v:form->bool) (q:form)
-     ==> ~(pholds:(form->bool)->form->bool) (v:form->bool) (r:form))
-    ==> ~(pholds:(form->bool)->form->bool) (v:form->bool) (r:form)) =
-  ((pholds:(form->bool)->form->bool) (v:form->bool) (q:form) /\
-   (pholds:(form->bool)->form->bool) (v:form->bool) (r:form)) /\
-  ~((~((pholds:(form->bool)->form->bool) (v:form->bool) (q:form)
-       ==> (pholds:(form->bool)->form->bool) (v:form->bool) (r:form))
-     ==> ~((pholds:(form->bool)->form->bool) (v:form->bool) (r:form)
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               (q:form)))
-    ==> ~((pholds:(form->bool)->form->bool) (v:form->bool) (r:form)
-          ==> (pholds:(form->bool)->form->bool) (v:form->bool) (q:form))) =
-  (pholds:(form->bool)->form->bool) (v:form->bool) (q:form) =
-  (pholds:(form->bool)->form->bool) (v:form->bool) (r:form) [2]
-    by CONV_TAC TAUT;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; pholds]),2;
+  ((pholds v q ==> pholds v r) ==> pholds v r <=>
+   pholds v q \/ pholds v r) /\
+  (~((~pholds v q ==> ~pholds v r) ==> ~pholds v r) <=>
+   pholds v q /\ pholds v r) /\
+  (~((~(pholds v q ==> pholds v r) ==> ~(pholds v r ==> pholds v q))
+     ==> ~(pholds v r ==> pholds v q)) <=>
+   pholds v q <=>
+   pholds v r) [sufficient] by CONV_TAC TAUT;
+qed by REWRITE_TAC [True_DEF; Not_DEF; Or_DEF; And_DEF; Iff_DEF; Exists_DEF; pholds], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -171,1644 +143,643 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [finsat]),2;
 let FINSAT_MAX = Miz3_inline.prove
  (`!A. finsat(A) ==> ?B. A SUBSET B /\ finsat(B) /\
                          !C. B SUBSET C /\ finsat(C) ==> (C = B)`,
-  ("@binding:Logic/fol_prop.ml:60:4:FINSAT_MAX:0", {miz|!(A:form->bool).
-    (finsat:(form->bool)->bool) (A:form->bool)
-    ==> (?(B:form->bool).
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (finsat:(form->bool)->bool) (B:form->bool) /\
-             (!(C:form->bool).
-                  (B:form->bool) SUBSET (C:form->bool) /\
-                  (finsat:(form->bool)->bool) (C:form->bool)
-                  ==> (C:form->bool) = (B:form->bool))) [1]
+  ("@binding:Logic/fol_prop.ml:60:4:FINSAT_MAX:0", {miz|!A.
+    finsat A
+    ==> (?B.
+             A SUBSET B /\
+             finsat B /\
+             (!C. B SUBSET C /\ finsat C ==> C = B)) [1]
 proof
   let A be form->bool;
-  assume (finsat:(form->bool)->bool) (A:form->bool) [2];
-  (!(x:form->bool).
-       (?(y:form->bool).
-            (A:form->bool) SUBSET (x:form->bool) /\
-            (x:form->bool) SUBSET (y:form->bool) /\
-            (finsat:(form->bool)->bool) (y:form->bool) \/
-            (A:form->bool) SUBSET (y:form->bool) /\
-            (y:form->bool) SUBSET (x:form->bool) /\
-            (finsat:(form->bool)->bool) (x:form->bool))
-       ==> (A:form->bool) SUBSET (x:form->bool) /\
-           (x:form->bool) SUBSET (x:form->bool) /\
-           (finsat:(form->bool)->bool) (x:form->bool)) /\
-  (!(x:form->bool) (y:form->bool) (z:form->bool).
-       ((A:form->bool) SUBSET (x:form->bool) /\
-        (x:form->bool) SUBSET (y:form->bool) /\
-        (finsat:(form->bool)->bool) (y:form->bool)) /\
-       (A:form->bool) SUBSET (y:form->bool) /\
-       (y:form->bool) SUBSET (z:form->bool) /\
-       (finsat:(form->bool)->bool) (z:form->bool)
-       ==> (A:form->bool) SUBSET (x:form->bool) /\
-           (x:form->bool) SUBSET (z:form->bool) /\
-           (finsat:(form->bool)->bool) (z:form->bool)) /\
-  (!(x:form->bool) (y:form->bool).
-       ((A:form->bool) SUBSET (x:form->bool) /\
-        (x:form->bool) SUBSET (y:form->bool) /\
-        (finsat:(form->bool)->bool) (y:form->bool)) /\
-       (A:form->bool) SUBSET (y:form->bool) /\
-       (y:form->bool) SUBSET (x:form->bool) /\
-       (finsat:(form->bool)->bool) (x:form->bool)
-       ==> (x:form->bool) = (y:form->bool)) [3]
+  assume finsat A [2];
+  (!x.
+       (?y.
+            A SUBSET x /\ x SUBSET y /\ finsat y \/
+            A SUBSET y /\ y SUBSET x /\ finsat x)
+       ==> A SUBSET x /\ x SUBSET x /\ finsat x) /\
+  (!x y z.
+       (A SUBSET x /\ x SUBSET y /\ finsat y) /\
+       A SUBSET y /\
+       y SUBSET z /\
+       finsat z
+       ==> A SUBSET x /\ x SUBSET z /\ finsat z) /\
+  (!x y.
+       (A SUBSET x /\ x SUBSET y /\ finsat y) /\
+       A SUBSET y /\
+       y SUBSET x /\
+       finsat x
+       ==> x = y) [3]
     by MIZ3_HOL_CONTEXT [""] (MESON_TAC [SUBSET_TRANS; SUBSET_REFL; FINSAT_MONO; SUBSET_ANTISYM]),2;
-  (poset:((form->bool)->(form->bool)->bool)->bool)
-  (\(B:form->bool) (C:form->bool).
-       (A:form->bool) SUBSET (B:form->bool) /\
-       (B:form->bool) SUBSET (C:form->bool) /\
-       (finsat:(form->bool)->bool) (C:form->bool)) [4]
+  poset (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) [4]
     by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [poset; fld; IN_ELIM_THM]),2,3;
-  (poset:((form->bool)->(form->bool)->bool)->bool)
-  (\(B:form->bool) (C:form->bool).
-       (A:form->bool) SUBSET (B:form->bool) /\
-       (B:form->bool) SUBSET (C:form->bool) /\
-       (finsat:(form->bool)->bool) (C:form->bool))
-  ==> ((poset:((form->bool)->(form->bool)->bool)->bool)
-       (\(B:form->bool) (C:form->bool).
-            (A:form->bool) SUBSET (B:form->bool) /\
-            (B:form->bool) SUBSET (C:form->bool) /\
-            (finsat:(form->bool)->bool) (C:form->bool)) /\
-       (!(P:(form->bool)->bool).
-            (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-            (\(B:form->bool) (C:form->bool).
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (B:form->bool) SUBSET (C:form->bool) /\
-                 (finsat:(form->bool)->bool) (C:form->bool))
-            (P:(form->bool)->bool)
-            ==> (?(y:form->bool).
-                     (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                     (\(B:form->bool) 
-                          (C:form->bool).
-                          (A:form->bool) SUBSET (B:form->bool) /\
-                          (B:form->bool) SUBSET (C:form->bool) /\
-                          (finsat:(form->bool)->bool) (C:form->bool))
-                     (y:form->bool) /\
-                     (!(x:form->bool).
-                          (P:(form->bool)->bool) (x:form->bool)
-                          ==> (A:form->bool) SUBSET (x:form->bool) /\
-                              (x:form->bool) SUBSET (y:form->bool) /\
-                              (finsat:(form->bool)->bool)
-                              (y:form->bool))))
-       ==> (?(y:form->bool).
-                (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                (\(B:form->bool) 
-                     (C:form->bool).
-                     (A:form->bool) SUBSET (B:form->bool) /\
-                     (B:form->bool) SUBSET (C:form->bool) /\
-                     (finsat:(form->bool)->bool) (C:form->bool))
-                (y:form->bool) /\
-                (!(x:form->bool).
-                     (A:form->bool) SUBSET (y:form->bool) /\
-                     (y:form->bool) SUBSET (x:form->bool) /\
-                     (finsat:(form->bool)->bool) (x:form->bool)
-                     ==> (y:form->bool) = (x:form->bool))))
-  ==> (?(B:form->bool).
-           (A:form->bool) SUBSET (B:form->bool) /\
-           (finsat:(form->bool)->bool) (B:form->bool) /\
-           (!(C:form->bool).
-                (B:form->bool) SUBSET (C:form->bool) /\
-                (finsat:(form->bool)->bool) (C:form->bool)
-                ==> (C:form->bool) = (B:form->bool))) [5]
+  poset (\B C. A SUBSET B /\ B SUBSET C /\ finsat C)
+  ==> (poset (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) /\
+       (!P.
+            chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+            ==> (?y.
+                     fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+                     (!x. P x ==> A SUBSET x /\ x SUBSET y /\ finsat y)))
+       ==> (?y.
+                fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+                (!x. A SUBSET y /\ y SUBSET x /\ finsat x ==> y = x)))
+  ==> (?B.
+           A SUBSET B /\
+           finsat B /\
+           (!C. B SUBSET C /\ finsat C ==> C = B)) [5]
   proof
-    assume (poset:((form->bool)->(form->bool)->bool)->bool)
-           (\(B:form->bool) (C:form->bool).
-                (A:form->bool) SUBSET (B:form->bool) /\
-                (B:form->bool) SUBSET (C:form->bool) /\
-                (finsat:(form->bool)->bool) (C:form->bool)) [6];
-    !(x:form->bool).
-        (?(y:form->bool).
-             (A:form->bool) SUBSET (x:form->bool) /\
-             (x:form->bool) SUBSET (y:form->bool) /\
-             (finsat:(form->bool)->bool) (y:form->bool) \/
-             (A:form->bool) SUBSET (y:form->bool) /\
-             (y:form->bool) SUBSET (x:form->bool) /\
-             (finsat:(form->bool)->bool) (x:form->bool)) =
-        ((A:form->bool) SUBSET (x:form->bool) /\
-         (finsat:(form->bool)->bool) (x:form->bool)) [7]
+    assume poset (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) [6];
+    !x.
+    (?y.
+    A SUBSET x /\ x SUBSET y /\ finsat y \/
+    A SUBSET y /\ y SUBSET x /\ finsat x) =
+    (A SUBSET x /\ finsat x) [7]
       by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [SUBSET_TRANS; FINSAT_MONO; SUBSET_REFL]),2,6;
-    (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-    (\(B:form->bool) (C:form->bool).
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (B:form->bool) SUBSET (C:form->bool) /\
-         (finsat:(form->bool)->bool) (C:form->bool)) =
-    (\(B:form->bool).
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (finsat:(form->bool)->bool) (B:form->bool)) [8]
+    fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) =
+    (\B. A SUBSET B /\ finsat B) [8]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FUN_EQ_THM; fld; IN_ELIM_THM]),2,6,7;
-    (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-    (\(B:form->bool) (C:form->bool).
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (B:form->bool) SUBSET (C:form->bool) /\
-         (finsat:(form->bool)->bool) (C:form->bool)) =
-    (\(B:form->bool).
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (finsat:(form->bool)->bool) (B:form->bool))
-    ==> ((!(P:(form->bool)->bool).
-              (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-              (\(B:form->bool) (C:form->bool).
-                   (A:form->bool) SUBSET (B:form->bool) /\
-                   (B:form->bool) SUBSET (C:form->bool) /\
-                   (finsat:(form->bool)->bool) (C:form->bool))
-              (P:(form->bool)->bool)
-              ==> (?(y:form->bool).
-                       (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                       (\(B:form->bool) 
-                            (C:form->bool).
-                            (A:form->bool) SUBSET (B:form->bool) /\
-                            (B:form->bool) SUBSET (C:form->bool) /\
-                            (finsat:(form->bool)->bool) (C:form->bool))
-                       (y:form->bool) /\
-                       (!(x:form->bool).
-                            (P:(form->bool)->bool) (x:form->bool)
-                            ==> (A:form->bool) SUBSET (x:form->bool) /\
-                                (x:form->bool) SUBSET (y:form->bool) /\
-                                (finsat:(form->bool)->bool)
-                                (y:form->bool))))
-         ==> (?(y:form->bool).
-                  (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                  (\(B:form->bool) 
-                       (C:form->bool).
-                       (A:form->bool) SUBSET (B:form->bool) /\
-                       (B:form->bool) SUBSET (C:form->bool) /\
-                       (finsat:(form->bool)->bool) (C:form->bool))
-                  (y:form->bool) /\
-                  (!(x:form->bool).
-                       (A:form->bool) SUBSET (y:form->bool) /\
-                       (y:form->bool) SUBSET (x:form->bool) /\
-                       (finsat:(form->bool)->bool) (x:form->bool)
-                       ==> (y:form->bool) = (x:form->bool))))
-    ==> (?(B:form->bool).
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (finsat:(form->bool)->bool) (B:form->bool) /\
-             (!(C:form->bool).
-                  (B:form->bool) SUBSET (C:form->bool) /\
-                  (finsat:(form->bool)->bool) (C:form->bool)
-                  ==> (C:form->bool) = (B:form->bool))) [9]
+    fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) =
+    (\B. A SUBSET B /\ finsat B)
+    ==> ((!P.
+    chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+    ==> (?y.
+             fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+             (!x. P x ==> A SUBSET x /\ x SUBSET y /\ finsat y)))
+    ==> (?y.
+        fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+        (!x. A SUBSET y /\ y SUBSET x /\ finsat x ==> y = x)))
+    ==> (?B. A SUBSET B /\ finsat B /\ (!C. B SUBSET C /\ finsat C ==> C = B)) [9]
     proof
-      assume (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-             (\(B:form->bool) (C:form->bool).
-                  (A:form->bool) SUBSET (B:form->bool) /\
-                  (B:form->bool) SUBSET (C:form->bool) /\
-                  (finsat:(form->bool)->bool) (C:form->bool)) =
-             (\(B:form->bool).
-                  (A:form->bool) SUBSET (B:form->bool) /\
-                  (finsat:(form->bool)->bool) (B:form->bool)) [10];
-      !(C:(form->bool)->bool).
-          (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-          (\(B:form->bool) (C:form->bool).
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (B:form->bool) SUBSET (C:form->bool) /\
-               (finsat:(form->bool)->bool) (C:form->bool))
-          (C:(form->bool)->bool)
-          ==> (?(y:form->bool).
-                   ((A:form->bool) SUBSET (y:form->bool) /\
-                    (finsat:(form->bool)->bool) (y:form->bool)) /\
-                   (!(x:form->bool).
-                        (C:(form->bool)->bool) (x:form->bool)
-                        ==> (A:form->bool) SUBSET (x:form->bool) /\
-                            (x:form->bool) SUBSET (y:form->bool) /\
-                            (finsat:(form->bool)->bool) (y:form->bool))) [11]
+      assume fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) =
+             (\B. A SUBSET B /\ finsat B) [10];
+      !C.
+          chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) C
+          ==> (?y.
+                   (A SUBSET y /\ finsat y) /\
+                   (!x. C x ==> A SUBSET x /\ x SUBSET y /\ finsat y)) [11]
       proof
         let C be (form->bool)->bool;
-        (!(x:form->bool) (y:form->bool).
-             (C:(form->bool)->bool) (x:form->bool) /\
-             (C:(form->bool)->bool) (y:form->bool)
-             ==> (A:form->bool) SUBSET (x:form->bool) /\
-                 (x:form->bool) SUBSET (y:form->bool) /\
-                 (finsat:(form->bool)->bool) (y:form->bool) \/
-                 (A:form->bool) SUBSET (y:form->bool) /\
-                 (y:form->bool) SUBSET (x:form->bool) /\
-                 (finsat:(form->bool)->bool) (x:form->bool))
-        ==> (?(y:form->bool).
-                 ((A:form->bool) SUBSET (y:form->bool) /\
-                  (finsat:(form->bool)->bool) (y:form->bool)) /\
-                 (!(x:form->bool).
-                      (C:(form->bool)->bool) (x:form->bool)
-                      ==> (A:form->bool) SUBSET (x:form->bool) /\
-                          (x:form->bool) SUBSET (y:form->bool) /\
-                          (finsat:(form->bool)->bool) (y:form->bool))) [12]
+        (!x y.
+             C x /\ C y
+             ==> A SUBSET x /\ x SUBSET y /\ finsat y \/
+                 A SUBSET y /\ y SUBSET x /\ finsat x)
+        ==> (?y.
+                 (A SUBSET y /\ finsat y) /\
+                 (!x. C x ==> A SUBSET x /\ x SUBSET y /\ finsat y)) [12]
         proof
-          assume !(x:form->bool) (y:form->bool).
-                     (C:(form->bool)->bool) (x:form->bool) /\
-                     (C:(form->bool)->bool) (y:form->bool)
-                     ==> (A:form->bool) SUBSET (x:form->bool) /\
-                         (x:form->bool) SUBSET (y:form->bool) /\
-                         (finsat:(form->bool)->bool) (y:form->bool) \/
-                         (A:form->bool) SUBSET (y:form->bool) /\
-                         (y:form->bool) SUBSET (x:form->bool) /\
-                         (finsat:(form->bool)->bool) (x:form->bool) [13];
-          (C:(form->bool)->bool) = {}
-          ==> (?(y:form->bool).
-                   ((A:form->bool) SUBSET (y:form->bool) /\
-                    (finsat:(form->bool)->bool) (y:form->bool)) /\
-                   (!(x:form->bool).
-                        (C:(form->bool)->bool) (x:form->bool)
-                        ==> (A:form->bool) SUBSET (x:form->bool) /\
-                            (x:form->bool) SUBSET (y:form->bool) /\
-                            (finsat:(form->bool)->bool) (y:form->bool))) [14]
+          assume !x y.
+                     C x /\ C y
+                     ==> A SUBSET x /\ x SUBSET y /\ finsat y \/
+                         A SUBSET y /\ y SUBSET x /\ finsat x [13];
+          C = {}
+          ==> (?y.
+                   (A SUBSET y /\ finsat y) /\
+                   (!x. C x ==> A SUBSET x /\ x SUBSET y /\ finsat y)) [14]
           proof
-            assume (C:(form->bool)->bool) = {} [15];
-            ((A:form->bool) SUBSET (A:form->bool) /\
-             (finsat:(form->bool)->bool) (A:form->bool)) /\
-            (!(x:form->bool).
-                 (C:(form->bool)->bool) (x:form->bool)
-                 ==> (A:form->bool) SUBSET (x:form->bool) /\
-                     (x:form->bool) SUBSET (A:form->bool) /\
-                     (finsat:(form->bool)->bool) (A:form->bool)) [16]
+            assume C = {} [15];
+            (A SUBSET A /\ finsat A) /\
+            (!x. C x ==> A SUBSET x /\ x SUBSET A /\ finsat A) [16]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [EMPTY; SUBSET_REFL]),2,6,10,13,15;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "A:form->bool")),2,6,10,13,15,16;
-          ~((C:(form->bool)->bool) = {})
-          ==> (?(y:form->bool).
-                   ((A:form->bool) SUBSET (y:form->bool) /\
-                    (finsat:(form->bool)->bool) (y:form->bool)) /\
-                   (!(x:form->bool).
-                        (C:(form->bool)->bool) (x:form->bool)
-                        ==> (A:form->bool) SUBSET (x:form->bool) /\
-                            (x:form->bool) SUBSET (y:form->bool) /\
-                            (finsat:(form->bool)->bool) (y:form->bool))) [17]
+          ~(C = {})
+          ==> (?y.
+                   (A SUBSET y /\ finsat y) /\
+                   (!x. C x ==> A SUBSET x /\ x SUBSET y /\ finsat y)) [17]
           proof
-            assume ~((C:(form->bool)->bool) = {}) [18];
-            !(u:form->bool).
-                (u:form->bool) IN (C:(form->bool)->bool)
-                ==> ((A:form->bool) SUBSET
-                     (UNIONS:((form->bool)->bool)->form->bool)
-                     (C:(form->bool)->bool) /\
-                     (finsat:(form->bool)->bool)
-                     ((UNIONS:((form->bool)->bool)->form->bool)
-                     (C:(form->bool)->bool))) /\
-                    (!(x:form->bool).
-                         (C:(form->bool)->bool) (x:form->bool)
-                         ==> (A:form->bool) SUBSET (x:form->bool) /\
-                             (x:form->bool) SUBSET
-                             (UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool) /\
-                             (finsat:(form->bool)->bool)
-                             ((UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool))) [19]
+            assume ~(C = {}) [18];
+            !u.
+                u IN C
+                ==> (A SUBSET UNIONS C /\ finsat (UNIONS C)) /\
+                    (!x.
+                         C x
+                         ==> A SUBSET x /\
+                             x SUBSET UNIONS C /\
+                             finsat (UNIONS C)) [19]
             proof
               let u be form->bool;
-              (C:(form->bool)->bool) (u:form->bool)
-              ==> ((A:form->bool) SUBSET
-                   (UNIONS:((form->bool)->bool)->form->bool)
-                   (C:(form->bool)->bool) /\
-                   (finsat:(form->bool)->bool)
-                   ((UNIONS:((form->bool)->bool)->form->bool)
-                   (C:(form->bool)->bool))) /\
-                  (!(x:form->bool).
-                       (C:(form->bool)->bool) (x:form->bool)
-                       ==> (A:form->bool) SUBSET (x:form->bool) /\
-                           (x:form->bool) SUBSET
-                           (UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool) /\
-                           (finsat:(form->bool)->bool)
-                           ((UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool))) [20]
+              C u
+              ==> (A SUBSET UNIONS C /\ finsat (UNIONS C)) /\
+                  (!x.
+                       C x
+                       ==> A SUBSET x /\
+                           x SUBSET UNIONS C /\
+                           finsat (UNIONS C)) [20]
               proof
-                assume (C:(form->bool)->bool) (u:form->bool) [21];
-                !(x:form).
-                    (x:form) IN (A:form->bool)
-                    ==> (?(u:form->bool).
-                             (u:form->bool) IN (C:(form->bool)->bool) /\
-                             (x:form) IN (u:form->bool)) [22]
+                assume C u [21];
+                !x. x IN A ==> (?u. u IN C /\ x IN u) [22]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET; IN]),2,6,10,13,18,21;
-                (A:form->bool) SUBSET
-                (UNIONS:((form->bool)->bool)->form->bool)
-                (C:(form->bool)->bool) [23]
+                A SUBSET UNIONS C [23]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS; SUBSET; IN_ELIM_THM]),2,6,10,13,18,21,22;
-                (A:form->bool) SUBSET
-                (UNIONS:((form->bool)->bool)->form->bool)
-                (C:(form->bool)->bool)
-                ==> ((A:form->bool) SUBSET
-                     (UNIONS:((form->bool)->bool)->form->bool)
-                     (C:(form->bool)->bool) /\
-                     (finsat:(form->bool)->bool)
-                     ((UNIONS:((form->bool)->bool)->form->bool)
-                     (C:(form->bool)->bool))) /\
-                    (!(x:form->bool).
-                         (C:(form->bool)->bool) (x:form->bool)
-                         ==> (A:form->bool) SUBSET (x:form->bool) /\
-                             (x:form->bool) SUBSET
-                             (UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool) /\
-                             (finsat:(form->bool)->bool)
-                             ((UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool))) [24]
+                A SUBSET UNIONS C
+                ==> (A SUBSET UNIONS C /\ finsat (UNIONS C)) /\
+                    (!x.
+                         C x
+                         ==> A SUBSET x /\
+                             x SUBSET UNIONS C /\
+                             finsat (UNIONS C)) [24]
                 proof
-                  assume (A:form->bool) SUBSET
-                         (UNIONS:((form->bool)->bool)->form->bool)
-                         (C:(form->bool)->bool) [25];
-                  ?(U:form->bool).
-                      (U:form->bool) IN (C:(form->bool)->bool) [26]
+                  assume A SUBSET UNIONS C [25];
+                  ?U. U IN C [26]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IN]),2,6,10,13,18,21,25;
-                  {} SUBSET
-                  (UNIONS:((form->bool)->bool)->form->bool)
-                  (C:(form->bool)->bool)
-                  ==> (?(U:form->bool).
-                           (U:form->bool) IN (C:(form->bool)->bool) /\
-                           {} SUBSET (U:form->bool)) [27]
+                  {} SUBSET UNIONS C ==> (?U. U IN C /\ {} SUBSET U) [27]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EMPTY_SUBSET]),2,6,10,13,18,21,25,26;
-                  !(p:form) (s:form->bool).
-                      ((s:form->bool) SUBSET
-                       (UNIONS:((form->bool)->bool)->form->bool)
-                       (C:(form->bool)->bool)
-                       ==> (?(U:form->bool).
-                                (U:form->bool) IN
-                                (C:(form->bool)->bool) /\
-                                (s:form->bool) SUBSET (U:form->bool)))
-                      ==> (p:form) INSERT (s:form->bool) SUBSET
-                          (UNIONS:((form->bool)->bool)->form->bool)
-                          (C:(form->bool)->bool)
-                      ==> (?(U:form->bool).
-                               (U:form->bool) IN (C:(form->bool)->bool) /\
-                               (p:form) INSERT (s:form->bool) SUBSET
-                               (U:form->bool)) [28]
+                  !p s.
+                      (s SUBSET UNIONS C
+                       ==> (?U. U IN C /\ s SUBSET U))
+                      ==> p INSERT s SUBSET UNIONS C
+                      ==> (?U. U IN C /\ p INSERT s SUBSET U) [28]
                   proof
                     let p be form;
-                    !(W:form->bool).
-                        ((W:form->bool) SUBSET
-                         (UNIONS:((form->bool)->bool)->form->bool)
-                         (C:(form->bool)->bool)
-                         ==> (?(U:form->bool).
-                                  (U:form->bool) IN
-                                  (C:(form->bool)->bool) /\
-                                  (W:form->bool) SUBSET (U:form->bool)))
-                        ==> (p:form) INSERT (W:form->bool) SUBSET
-                            (UNIONS:((form->bool)->bool)->form->bool)
-                            (C:(form->bool)->bool)
-                        ==> (?(U:form->bool).
-                                 (U:form->bool) IN
-                                 (C:(form->bool)->bool) /\
-                                 (p:form) INSERT (W:form->bool) SUBSET
-                                 (U:form->bool)) [29]
+                    !W.
+                        (W SUBSET UNIONS C
+                         ==> (?U. U IN C /\ W SUBSET U))
+                        ==> p INSERT W SUBSET UNIONS C
+                        ==> (?U. U IN C /\ p INSERT W SUBSET U) [29]
                     proof
                       let W be form->bool;
-                      (p:form) INSERT (W:form->bool) SUBSET
-                      (UNIONS:((form->bool)->bool)->form->bool)
-                      (C:(form->bool)->bool)
-                      ==> ((W:form->bool) SUBSET
-                           (UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool)
-                           ==> (?(U:form->bool).
-                                    (U:form->bool) IN
-                                    (C:(form->bool)->bool) /\
-                                    (W:form->bool) SUBSET
-                                    (U:form->bool)))
-                      ==> (p:form) INSERT (W:form->bool) SUBSET
-                          (UNIONS:((form->bool)->bool)->form->bool)
-                          (C:(form->bool)->bool)
-                      ==> (?(U:form->bool).
-                               (U:form->bool) IN (C:(form->bool)->bool) /\
-                               (p:form) INSERT (W:form->bool) SUBSET
-                               (U:form->bool)) [30]
+                      p INSERT W SUBSET UNIONS C
+                      ==> (W SUBSET UNIONS C
+                           ==> (?U. U IN C /\ W SUBSET U))
+                      ==> p INSERT W SUBSET UNIONS C
+                      ==> (?U. U IN C /\ p INSERT W SUBSET U) [30]
                       proof
-                        assume (p:form) INSERT (W:form->bool) SUBSET
-                               (UNIONS:((form->bool)->bool)->form->bool)
-                               (C:(form->bool)->bool) [31];
-                        (W:form->bool) SUBSET
-                        (UNIONS:((form->bool)->bool)->form->bool)
-                        (C:(form->bool)->bool) [32]
+                        assume p INSERT W SUBSET UNIONS C [31];
+                        W SUBSET UNIONS C [32]
                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET; IN_INSERT; IN]),2,6,10,13,18,21,25,31;
-                        (W:form->bool) SUBSET
-                        (UNIONS:((form->bool)->bool)->form->bool)
-                        (C:(form->bool)->bool)
-                        ==> ((W:form->bool) SUBSET
-                             (UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool)
-                             ==> (?(U:form->bool).
-                                      (U:form->bool) IN
-                                      (C:(form->bool)->bool) /\
-                                      (W:form->bool) SUBSET
-                                      (U:form->bool)))
-                        ==> (?(U:form->bool).
-                                 (U:form->bool) IN
-                                 (C:(form->bool)->bool) /\
-                                 (p:form) INSERT (W:form->bool) SUBSET
-                                 (U:form->bool)) [33]
+                        W SUBSET UNIONS C
+                        ==> (W SUBSET UNIONS C
+                             ==> (?U. U IN C /\ W SUBSET U))
+                        ==> (?U. U IN C /\ p INSERT W SUBSET U) [33]
                         proof
-                          assume (W:form->bool) SUBSET
-                                 (UNIONS:((form->bool)->bool)->form->bool)
-                                 (C:(form->bool)->bool) [34];
-                          !(v1:form->bool).
-                              (!(x:form).
-                                   (W:form->bool) (x:form)
-                                   ==> (v1:form->bool) (x:form))
-                              ==> (C:(form->bool)->bool)
-                                  (v1:form->bool)
-                              ==> (?(U:form->bool).
-                                       (C:(form->bool)->bool)
-                                       (U:form->bool) /\
-                                       (!(x:form).
-                                            (W:form->bool) (x:form) \/
-                                            (x:form) = (p:form)
-                                            ==> (U:form->bool) (x:form))) [35]
+                          assume W SUBSET UNIONS C [34];
+                          !v1.
+                              (!x. W x ==> v1 x)
+                              ==> C v1
+                              ==> (?U.
+                                       C U /\
+                                       (!x. W x \/ x = p ==> U x)) [35]
                           proof
                             let v1 be form->bool;
-                            assume !(x:form).
-                                       (W:form->bool) (x:form)
-                                       ==> (v1:form->bool) (x:form) [36];
-                            assume (C:(form->bool)->bool)
-                                   (v1:form->bool) [37];
-                            !(v2:form->bool).
-                                (v2:form->bool) (p:form)
-                                ==> (C:(form->bool)->bool)
-                                    (v2:form->bool)
-                                ==> (?(U:form->bool).
-                                         (C:(form->bool)->bool)
-                                         (U:form->bool) /\
-                                         (!(x:form).
-                                              (W:form->bool) (x:form) \/
-                                              (x:form) = (p:form)
-                                              ==> (U:form->bool)
-                                                  (x:form))) [38]
+                            assume !x. W x ==> v1 x [36];
+                            assume C v1 [37];
+                            !v2.
+                                v2 p
+                                ==> C v2
+                                ==> (?U.
+                                         C U /\
+                                         (!x. W x \/ x = p ==> U x)) [38]
                             proof
                               let v2 be form->bool;
-                              assume (v2:form->bool) (p:form) [39];
-                              assume (C:(form->bool)->bool)
-                                     (v2:form->bool) [40];
-                              (finsat:(form->bool)->bool)
-                              (v2:form->bool)
-                              ==> (v1:form->bool) SUBSET
-                                  (v2:form->bool)
-                              ==> (A:form->bool) SUBSET (v1:form->bool)
-                              ==> (?(U:form->bool).
-                                       (C:(form->bool)->bool)
-                                       (U:form->bool) /\
-                                       (!(x:form).
-                                            (W:form->bool) (x:form) \/
-                                            (x:form) = (p:form)
-                                            ==> (U:form->bool) (x:form))) [41]
+                              assume v2 p [39];
+                              assume C v2 [40];
+                              finsat v2
+                              ==> v1 SUBSET v2
+                              ==> A SUBSET v1
+                              ==> (?U.
+                                       C U /\
+                                       (!x. W x \/ x = p ==> U x)) [41]
                               proof
-                                assume (finsat:(form->bool)->bool)
-                                       (v2:form->bool) [42];
-                                assume (v1:form->bool) SUBSET
-                                       (v2:form->bool) [43];
-                                assume (A:form->bool) SUBSET
-                                       (v1:form->bool) [44];
-                                (finsat:(form->bool)->bool)
-                                (v2:form->bool)
-                                ==> (!(x:form).
-                                         (v1:form->bool) (x:form)
-                                         ==> (v2:form->bool) (x:form))
-                                ==> (!(x:form).
-                                         (A:form->bool) (x:form)
-                                         ==> (v1:form->bool) (x:form))
-                                ==> (v2:form->bool) (p:form)
-                                ==> (C:(form->bool)->bool)
-                                    (v2:form->bool)
-                                ==> (!(x:form).
-                                         (W:form->bool) (x:form)
-                                         ==> (v1:form->bool) (x:form))
-                                ==> (C:(form->bool)->bool)
-                                    (v1:form->bool)
-                                ==> (!(x:form).
-                                         (W:form->bool) (x:form)
-                                         ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                             (C:(form->bool)->bool)
-                                             (x:form))
-                                ==> (!(x:form).
-                                         (A:form->bool) (x:form)
-                                         ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                             (C:(form->bool)->bool)
-                                             (x:form))
-                                ==> (C:(form->bool)->bool)
-                                    (u:form->bool)
-                                ==> ~((C:(form->bool)->bool) = {})
-                                ==> (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                                    (\(B:form->bool) (C:form->bool).
-                                         (!(x:form).
-                                              (A:form->bool) (x:form)
-                                              ==> (B:form->bool)
-                                                  (x:form)) /\
-                                         (!(x:form).
-                                              (B:form->bool) (x:form)
-                                              ==> (C:form->bool)
-                                                  (x:form)) /\
-                                         (finsat:(form->bool)->bool)
-                                         (C:form->bool)) =
-                                    (\(B:form->bool).
-                                         (!(x:form).
-                                              (A:form->bool) (x:form)
-                                              ==> (B:form->bool)
-                                                  (x:form)) /\
-                                         (finsat:(form->bool)->bool)
-                                         (B:form->bool))
-                                ==> (poset:((form->bool)->(form->bool)->bool)->bool)
-                                    (\(B:form->bool) (C:form->bool).
-                                         (!(x:form).
-                                              (A:form->bool) (x:form)
-                                              ==> (B:form->bool)
-                                                  (x:form)) /\
-                                         (!(x:form).
-                                              (B:form->bool) (x:form)
-                                              ==> (C:form->bool)
-                                                  (x:form)) /\
-                                         (finsat:(form->bool)->bool)
-                                         (C:form->bool))
-                                ==> (!(x:form).
-                                         (W:form->bool) (x:form) \/
-                                         (x:form) = (p:form)
-                                         ==> (v2:form->bool) (x:form)) [45]
+                                assume finsat v2 [42];
+                                assume v1 SUBSET v2 [43];
+                                assume A SUBSET v1 [44];
+                                finsat v2
+                                ==> (!x. v1 x ==> v2 x)
+                                ==> (!x. A x ==> v1 x)
+                                ==> v2 p
+                                ==> C v2
+                                ==> (!x. W x ==> v1 x)
+                                ==> C v1
+                                ==> (!x. W x ==> UNIONS C x)
+                                ==> (!x. A x ==> UNIONS C x)
+                                ==> C u
+                                ==> ~(C = {})
+                                ==> fld
+                                    (\B C.
+                                         (!x. A x ==> B x) /\
+                                         (!x. B x ==> C x) /\
+                                         finsat C) =
+                                    (\B. (!x. A x ==> B x) /\ finsat B)
+                                ==> poset
+                                    (\B C.
+                                         (!x. A x ==> B x) /\
+                                         (!x. B x ==> C x) /\
+                                         finsat C)
+                                ==> (!x. W x \/ x = p ==> v2 x) [45]
                                 proof
-                                  assume (finsat:(form->bool)->bool)
-                                         (v2:form->bool) [46];
-                                  assume !(x:form).
-                                             (v1:form->bool) (x:form)
-                                             ==> (v2:form->bool)
-                                                 (x:form) [47];
-                                  assume !(x:form).
-                                             (A:form->bool) (x:form)
-                                             ==> (v1:form->bool)
-                                                 (x:form) [48];
-                                  assume (v2:form->bool) (p:form) [49];
-                                  assume (C:(form->bool)->bool)
-                                         (v2:form->bool) [50];
-                                  assume !(x:form).
-                                             (W:form->bool) (x:form)
-                                             ==> (v1:form->bool)
-                                                 (x:form) [51];
-                                  assume (C:(form->bool)->bool)
-                                         (v1:form->bool) [52];
-                                  assume !(x:form).
-                                             (W:form->bool) (x:form)
-                                             ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                                 (C:(form->bool)->bool)
-                                                 (x:form) [53];
-                                  assume !(x:form).
-                                             (A:form->bool) (x:form)
-                                             ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                                 (C:(form->bool)->bool)
-                                                 (x:form) [54];
-                                  assume (C:(form->bool)->bool)
-                                         (u:form->bool) [55];
-                                  assume ~((C:(form->bool)->bool) = {}) [56];
-                                  assume (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                                         (\(B:form->bool) (C:form->bool).
-                                              (!(x:form).
-                                                   (A:form->bool)
-                                                   (x:form)
-                                                   ==> (B:form->bool)
-                                                       (x:form)) /\
-                                              (!(x:form).
-                                                   (B:form->bool)
-                                                   (x:form)
-                                                   ==> (C:form->bool)
-                                                       (x:form)) /\
-                                              (finsat:(form->bool)->bool)
-                                              (C:form->bool)) =
-                                         (\(B:form->bool).
-                                              (!(x:form).
-                                                   (A:form->bool)
-                                                   (x:form)
-                                                   ==> (B:form->bool)
-                                                       (x:form)) /\
-                                              (finsat:(form->bool)->bool)
-                                              (B:form->bool)) [57];
-                                  assume (poset:((form->bool)->(form->bool)->bool)->bool)
-                                         (\(B:form->bool) (C:form->bool).
-                                              (!(x:form).
-                                                   (A:form->bool)
-                                                   (x:form)
-                                                   ==> (B:form->bool)
-                                                       (x:form)) /\
-                                              (!(x:form).
-                                                   (B:form->bool)
-                                                   (x:form)
-                                                   ==> (C:form->bool)
-                                                       (x:form)) /\
-                                              (finsat:(form->bool)->bool)
-                                              (C:form->bool)) [58];
+                                  assume finsat v2 [46];
+                                  assume !x. v1 x ==> v2 x [47];
+                                  assume !x. A x ==> v1 x [48];
+                                  assume v2 p [49];
+                                  assume C v2 [50];
+                                  assume !x. W x ==> v1 x [51];
+                                  assume C v1 [52];
+                                  assume !x. W x ==> UNIONS C x [53];
+                                  assume !x. A x ==> UNIONS C x [54];
+                                  assume C u [55];
+                                  assume ~(C = {}) [56];
+                                  assume fld
+                                         (\B C.
+                                              (!x. A x ==> B x) /\
+                                              (!x. B x ==> C x) /\
+                                              finsat C) =
+                                         (\B.
+                                              (!x. A x ==> B x) /\
+                                              finsat B) [57];
+                                  assume poset
+                                         (\B C.
+                                              (!x. A x ==> B x) /\
+                                              (!x. B x ==> C x) /\
+                                              finsat C) [58];
                                 qed
                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,58,57,56,55,54,53,52,51,50,49,48,47,46;
-                                !(x:form).
-                                    (W:form->bool) (x:form) \/
-                                    (x:form) = (p:form)
-                                    ==> (v2:form->bool) (x:form) [59]
+                                !x. W x \/ x = p ==> v2 x [59]
                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET; IN])),2,6,10,18,21,25,34,37,36,40,39,44,43,42,45;
-                                (C:(form->bool)->bool) (v2:form->bool) /\
-                                (!(x:form).
-                                     (W:form->bool) (x:form) \/
-                                     (x:form) = (p:form)
-                                     ==> (v2:form->bool) (x:form)) [60]
+                                C v2 /\ (!x. W x \/ x = p ==> v2 x) [60]
                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,18,21,25,34,37,36,40,39,44,43,42,59;
                               qed
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v2:form->bool")),2,6,10,18,21,25,34,37,36,40,39,44,43,42,60;
-                              (finsat:(form->bool)->bool)
-                              (v1:form->bool)
-                              ==> (v2:form->bool) SUBSET
-                                  (v1:form->bool)
-                              ==> (A:form->bool) SUBSET (v2:form->bool)
-                              ==> (?(U:form->bool).
-                                       (C:(form->bool)->bool)
-                                       (U:form->bool) /\
-                                       (!(x:form).
-                                            (W:form->bool) (x:form) \/
-                                            (x:form) = (p:form)
-                                            ==> (U:form->bool) (x:form))) [61]
+                              finsat v1
+                              ==> v2 SUBSET v1
+                              ==> A SUBSET v2
+                              ==> (?U.
+                                       C U /\
+                                       (!x. W x \/ x = p ==> U x)) [61]
                               proof
-                                assume (finsat:(form->bool)->bool)
-                                       (v1:form->bool) [62];
-                                assume (v2:form->bool) SUBSET
-                                       (v1:form->bool) [63];
-                                assume (A:form->bool) SUBSET
-                                       (v2:form->bool) [64];
-                                (finsat:(form->bool)->bool)
-                                (v1:form->bool)
-                                ==> (!(x:form).
-                                         (v2:form->bool) (x:form)
-                                         ==> (v1:form->bool) (x:form))
-                                ==> (!(x:form).
-                                         (A:form->bool) (x:form)
-                                         ==> (v2:form->bool) (x:form))
-                                ==> (v2:form->bool) (p:form)
-                                ==> (C:(form->bool)->bool)
-                                    (v2:form->bool)
-                                ==> (!(x:form).
-                                         (W:form->bool) (x:form)
-                                         ==> (v1:form->bool) (x:form))
-                                ==> (C:(form->bool)->bool)
-                                    (v1:form->bool)
-                                ==> (!(x:form).
-                                         (W:form->bool) (x:form)
-                                         ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                             (C:(form->bool)->bool)
-                                             (x:form))
-                                ==> (!(x:form).
-                                         (A:form->bool) (x:form)
-                                         ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                             (C:(form->bool)->bool)
-                                             (x:form))
-                                ==> (C:(form->bool)->bool)
-                                    (u:form->bool)
-                                ==> ~((C:(form->bool)->bool) = {})
-                                ==> (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                                    (\(B:form->bool) (C:form->bool).
-                                         (!(x:form).
-                                              (A:form->bool) (x:form)
-                                              ==> (B:form->bool)
-                                                  (x:form)) /\
-                                         (!(x:form).
-                                              (B:form->bool) (x:form)
-                                              ==> (C:form->bool)
-                                                  (x:form)) /\
-                                         (finsat:(form->bool)->bool)
-                                         (C:form->bool)) =
-                                    (\(B:form->bool).
-                                         (!(x:form).
-                                              (A:form->bool) (x:form)
-                                              ==> (B:form->bool)
-                                                  (x:form)) /\
-                                         (finsat:(form->bool)->bool)
-                                         (B:form->bool))
-                                ==> (poset:((form->bool)->(form->bool)->bool)->bool)
-                                    (\(B:form->bool) (C:form->bool).
-                                         (!(x:form).
-                                              (A:form->bool) (x:form)
-                                              ==> (B:form->bool)
-                                                  (x:form)) /\
-                                         (!(x:form).
-                                              (B:form->bool) (x:form)
-                                              ==> (C:form->bool)
-                                                  (x:form)) /\
-                                         (finsat:(form->bool)->bool)
-                                         (C:form->bool))
-                                ==> (!(x:form).
-                                         (W:form->bool) (x:form) \/
-                                         (x:form) = (p:form)
-                                         ==> (v1:form->bool) (x:form)) [65]
+                                assume finsat v1 [62];
+                                assume v2 SUBSET v1 [63];
+                                assume A SUBSET v2 [64];
+                                finsat v1
+                                ==> (!x. v2 x ==> v1 x)
+                                ==> (!x. A x ==> v2 x)
+                                ==> v2 p
+                                ==> C v2
+                                ==> (!x. W x ==> v1 x)
+                                ==> C v1
+                                ==> (!x. W x ==> UNIONS C x)
+                                ==> (!x. A x ==> UNIONS C x)
+                                ==> C u
+                                ==> ~(C = {})
+                                ==> fld
+                                    (\B C.
+                                         (!x. A x ==> B x) /\
+                                         (!x. B x ==> C x) /\
+                                         finsat C) =
+                                    (\B. (!x. A x ==> B x) /\ finsat B)
+                                ==> poset
+                                    (\B C.
+                                         (!x. A x ==> B x) /\
+                                         (!x. B x ==> C x) /\
+                                         finsat C)
+                                ==> (!x. W x \/ x = p ==> v1 x) [65]
                                 proof
-                                  assume (finsat:(form->bool)->bool)
-                                         (v1:form->bool) [66];
-                                  assume !(x:form).
-                                             (v2:form->bool) (x:form)
-                                             ==> (v1:form->bool)
-                                                 (x:form) [67];
-                                  assume !(x:form).
-                                             (A:form->bool) (x:form)
-                                             ==> (v2:form->bool)
-                                                 (x:form) [68];
-                                  assume (v2:form->bool) (p:form) [69];
-                                  assume (C:(form->bool)->bool)
-                                         (v2:form->bool) [70];
-                                  assume !(x:form).
-                                             (W:form->bool) (x:form)
-                                             ==> (v1:form->bool)
-                                                 (x:form) [71];
-                                  assume (C:(form->bool)->bool)
-                                         (v1:form->bool) [72];
-                                  assume !(x:form).
-                                             (W:form->bool) (x:form)
-                                             ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                                 (C:(form->bool)->bool)
-                                                 (x:form) [73];
-                                  assume !(x:form).
-                                             (A:form->bool) (x:form)
-                                             ==> (UNIONS:((form->bool)->bool)->form->bool)
-                                                 (C:(form->bool)->bool)
-                                                 (x:form) [74];
-                                  assume (C:(form->bool)->bool)
-                                         (u:form->bool) [75];
-                                  assume ~((C:(form->bool)->bool) = {}) [76];
-                                  assume (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                                         (\(B:form->bool) (C:form->bool).
-                                              (!(x:form).
-                                                   (A:form->bool)
-                                                   (x:form)
-                                                   ==> (B:form->bool)
-                                                       (x:form)) /\
-                                              (!(x:form).
-                                                   (B:form->bool)
-                                                   (x:form)
-                                                   ==> (C:form->bool)
-                                                       (x:form)) /\
-                                              (finsat:(form->bool)->bool)
-                                              (C:form->bool)) =
-                                         (\(B:form->bool).
-                                              (!(x:form).
-                                                   (A:form->bool)
-                                                   (x:form)
-                                                   ==> (B:form->bool)
-                                                       (x:form)) /\
-                                              (finsat:(form->bool)->bool)
-                                              (B:form->bool)) [77];
-                                  assume (poset:((form->bool)->(form->bool)->bool)->bool)
-                                         (\(B:form->bool) (C:form->bool).
-                                              (!(x:form).
-                                                   (A:form->bool)
-                                                   (x:form)
-                                                   ==> (B:form->bool)
-                                                       (x:form)) /\
-                                              (!(x:form).
-                                                   (B:form->bool)
-                                                   (x:form)
-                                                   ==> (C:form->bool)
-                                                       (x:form)) /\
-                                              (finsat:(form->bool)->bool)
-                                              (C:form->bool)) [78];
+                                  assume finsat v1 [66];
+                                  assume !x. v2 x ==> v1 x [67];
+                                  assume !x. A x ==> v2 x [68];
+                                  assume v2 p [69];
+                                  assume C v2 [70];
+                                  assume !x. W x ==> v1 x [71];
+                                  assume C v1 [72];
+                                  assume !x. W x ==> UNIONS C x [73];
+                                  assume !x. A x ==> UNIONS C x [74];
+                                  assume C u [75];
+                                  assume ~(C = {}) [76];
+                                  assume fld
+                                         (\B C.
+                                              (!x. A x ==> B x) /\
+                                              (!x. B x ==> C x) /\
+                                              finsat C) =
+                                         (\B.
+                                              (!x. A x ==> B x) /\
+                                              finsat B) [77];
+                                  assume poset
+                                         (\B C.
+                                              (!x. A x ==> B x) /\
+                                              (!x. B x ==> C x) /\
+                                              finsat C) [78];
                                 qed
                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,78,77,76,75,74,73,72,71,70,69,68,67,66;
-                                !(x:form).
-                                    (W:form->bool) (x:form) \/
-                                    (x:form) = (p:form)
-                                    ==> (v1:form->bool) (x:form) [79]
+                                !x. W x \/ x = p ==> v1 x [79]
                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET; IN])),2,6,10,18,21,25,34,37,36,40,39,64,63,62,65;
-                                (C:(form->bool)->bool) (v1:form->bool) /\
-                                (!(x:form).
-                                     (W:form->bool) (x:form) \/
-                                     (x:form) = (p:form)
-                                     ==> (v1:form->bool) (x:form)) [80]
+                                C v1 /\ (!x. W x \/ x = p ==> v1 x) [80]
                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,18,21,25,34,37,36,40,39,64,63,62,79;
                               qed
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v1:form->bool")),2,6,10,18,21,25,34,37,36,40,39,64,63,62,80;
-                              (A:form->bool) SUBSET (v1:form->bool) /\
-                              (v1:form->bool) SUBSET (v2:form->bool) /\
-                              (finsat:(form->bool)->bool)
-                              (v2:form->bool) \/
-                              (A:form->bool) SUBSET (v2:form->bool) /\
-                              (v2:form->bool) SUBSET (v1:form->bool) /\
-                              (finsat:(form->bool)->bool)
-                              (v1:form->bool)
-                              ==> (?(U:form->bool).
-                                       (C:(form->bool)->bool)
-                                       (U:form->bool) /\
-                                       (!(x:form).
-                                            (W:form->bool) (x:form) \/
-                                            (x:form) = (p:form)
-                                            ==> (U:form->bool) (x:form))) [81]
+                              A SUBSET v1 /\ v1 SUBSET v2 /\ finsat v2 \/
+                              A SUBSET v2 /\ v2 SUBSET v1 /\ finsat v1
+                              ==> (?U.
+                                       C U /\
+                                       (!x. W x \/ x = p ==> U x)) [81]
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (STRIP_TAC),2,6,10,18,21,25,34,37,36,40,39,41,61;
-                              ((C:(form->bool)->bool) (v1:form->bool) /\
-                               (C:(form->bool)->bool) (v2:form->bool)
-                               ==> (A:form->bool) SUBSET
-                                   (v1:form->bool) /\
-                                   (v1:form->bool) SUBSET
-                                   (v2:form->bool) /\
-                                   (finsat:(form->bool)->bool)
-                                   (v2:form->bool) \/
-                                   (A:form->bool) SUBSET
-                                   (v2:form->bool) /\
-                                   (v2:form->bool) SUBSET
-                                   (v1:form->bool) /\
-                                   (finsat:(form->bool)->bool)
-                                   (v1:form->bool))
-                              ==> (?(U:form->bool).
-                                       (C:(form->bool)->bool)
-                                       (U:form->bool) /\
-                                       (!(x:form).
-                                            (W:form->bool) (x:form) \/
-                                            (x:form) = (p:form)
-                                            ==> (U:form->bool) (x:form))) [82]
+                              (C v1 /\ C v2
+                               ==> A SUBSET v1 /\
+                                   v1 SUBSET v2 /\
+                                   finsat v2 \/
+                                   A SUBSET v2 /\
+                                   v2 SUBSET v1 /\
+                                   finsat v1)
+                              ==> (?U.
+                                       C U /\
+                                       (!x. W x \/ x = p ==> U x)) [82]
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,18,21,25,34,37,36,40,39,81;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC
      (SPECL [parse_term "v1:form->bool"; parse_term "v2:form->bool"]))),2,6,10,13,18,21,25,34,37,36,40,39,82;
-                            (?(u:form->bool).
-                                 (C:(form->bool)->bool) (u:form->bool) /\
-                                 (u:form->bool) (p:form))
-                            ==> (?(U:form->bool).
-                                     (C:(form->bool)->bool)
-                                     (U:form->bool) /\
-                                     (!(x:form).
-                                          (W:form->bool) (x:form) \/
-                                          (x:form) = (p:form)
-                                          ==> (U:form->bool) (x:form))) [83]
+                            (?u. C u /\ u p)
+                            ==> (?U. C U /\ (!x. W x \/ x = p ==> U x)) [83]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "v2:form->bool") STRIP_ASSUME_TAC)),2,6,10,13,18,21,25,34,37,36,38;
-                            (?(u:form->bool).
-                                 (u:form->bool) IN
-                                 (C:(form->bool)->bool) /\
-                                 (p:form) IN (u:form->bool))
-                            ==> (?(U:form->bool).
-                                     (C:(form->bool)->bool)
-                                     (U:form->bool) /\
-                                     (!(x:form).
-                                          (W:form->bool) (x:form) \/
-                                          (x:form) = (p:form)
-                                          ==> (U:form->bool) (x:form))) [84]
+                            (?u. u IN C /\ p IN u)
+                            ==> (?U. C U /\ (!x. W x \/ x = p ==> U x)) [84]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN]),2,6,10,13,18,21,25,34,37,36,83;
-                            ((p:form) = (p:form) \/
-                             (p:form) IN (W:form->bool)
-                             ==> (?(u:form->bool).
-                                      (u:form->bool) IN
-                                      (C:(form->bool)->bool) /\
-                                      (p:form) IN (u:form->bool)))
-                            ==> (?(U:form->bool).
-                                     (C:(form->bool)->bool)
-                                     (U:form->bool) /\
-                                     (!(x:form).
-                                          (W:form->bool) (x:form) \/
-                                          (x:form) = (p:form)
-                                          ==> (U:form->bool) (x:form))) [85]
+                            (p = p \/ p IN W
+                             ==> (?u. u IN C /\ p IN u))
+                            ==> (?U. C U /\ (!x. W x \/ x = p ==> U x)) [85]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),2,6,10,13,18,21,25,34,37,36,84;
-                            (!(x:form).
-                                 (x:form) = (p:form) \/
-                                 (x:form) IN (W:form->bool)
-                                 ==> (?(u:form->bool).
-                                          (u:form->bool) IN
-                                          (C:(form->bool)->bool) /\
-                                          (x:form) IN (u:form->bool)))
-                            ==> (?(U:form->bool).
-                                     (C:(form->bool)->bool)
-                                     (U:form->bool) /\
-                                     (!(x:form).
-                                          (W:form->bool) (x:form) \/
-                                          (x:form) = (p:form)
-                                          ==> (U:form->bool) (x:form))) [86]
+                            (!x.
+                                 x = p \/ x IN W
+                                 ==> (?u. u IN C /\ x IN u))
+                            ==> (?U. C U /\ (!x. W x \/ x = p ==> U x)) [86]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "p:form")))),2,6,10,13,18,21,25,34,37,36,85;
-                            (p:form) INSERT (W:form->bool) SUBSET
-                            (UNIONS:((form->bool)->bool)->form->bool)
-                            (C:(form->bool)->bool)
-                            ==> (?(U:form->bool).
-                                     (C:(form->bool)->bool)
-                                     (U:form->bool) /\
-                                     (!(x:form).
-                                          (W:form->bool) (x:form) \/
-                                          (x:form) = (p:form)
-                                          ==> (U:form->bool) (x:form))) [87]
+                            p INSERT W SUBSET UNIONS C
+                            ==> (?U. C U /\ (!x. W x \/ x = p ==> U x)) [87]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INSERT; SUBSET; UNIONS; IN_ELIM_THM]),2,6,10,13,18,21,25,34,37,36,86;
                           qed
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "p:form INSERT W SUBSET UNIONS C")),2,6,10,13,18,21,25,31,34,37,36,87;
-                          (?(U:form->bool).
-                               (C:(form->bool)->bool) (U:form->bool) /\
-                               (!(x:form).
-                                    (W:form->bool) (x:form)
-                                    ==> (U:form->bool) (x:form)))
-                          ==> (?(U:form->bool).
-                                   (C:(form->bool)->bool)
-                                   (U:form->bool) /\
-                                   (!(x:form).
-                                        (W:form->bool) (x:form) \/
-                                        (x:form) = (p:form)
-                                        ==> (U:form->bool) (x:form))) [88]
+                          (?U. C U /\ (!x. W x ==> U x))
+                          ==> (?U. C U /\ (!x. W x \/ x = p ==> U x)) [88]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "v1:form->bool") STRIP_ASSUME_TAC)),2,6,10,13,18,21,25,31,34,35;
-                          (?(U:form->bool).
-                               (U:form->bool) IN (C:(form->bool)->bool) /\
-                               (W:form->bool) SUBSET (U:form->bool))
-                          ==> (?(U:form->bool).
-                                   (U:form->bool) IN
-                                   (C:(form->bool)->bool) /\
-                                   (p:form) INSERT (W:form->bool) SUBSET
-                                   (U:form->bool)) [89]
+                          (?U. U IN C /\ W SUBSET U)
+                          ==> (?U. U IN C /\ p INSERT W SUBSET U) [89]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN; SUBSET; INSERT; IN_ELIM_THM]),2,6,10,13,18,21,25,31,34,88;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,13,18,21,25,31,34,89;
-                        ((W:form->bool) SUBSET
-                         (UNIONS:((form->bool)->bool)->form->bool)
-                         (C:(form->bool)->bool)
-                         ==> (?(U:form->bool).
-                                  (U:form->bool) IN
-                                  (C:(form->bool)->bool) /\
-                                  (W:form->bool) SUBSET (U:form->bool)))
-                        ==> (?(U:form->bool).
-                                 (U:form->bool) IN
-                                 (C:(form->bool)->bool) /\
-                                 (p:form) INSERT (W:form->bool) SUBSET
-                                 (U:form->bool)) [90]
+                        (W SUBSET UNIONS C
+                         ==> (?U. U IN C /\ W SUBSET U))
+                        ==> (?U. U IN C /\ p INSERT W SUBSET U) [90]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "W:form->bool SUBSET (UNIONS C)") ASSUME_TAC),2,6,10,13,18,21,25,31,32,33;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,13,18,21,25,31,90;
-                      ~((p:form) INSERT (W:form->bool) SUBSET
-                        (UNIONS:((form->bool)->bool)->form->bool)
-                        (C:(form->bool)->bool))
-                      ==> ((W:form->bool) SUBSET
-                           (UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool)
-                           ==> (?(U:form->bool).
-                                    (U:form->bool) IN
-                                    (C:(form->bool)->bool) /\
-                                    (W:form->bool) SUBSET
-                                    (U:form->bool)))
-                      ==> (p:form) INSERT (W:form->bool) SUBSET
-                          (UNIONS:((form->bool)->bool)->form->bool)
-                          (C:(form->bool)->bool)
-                      ==> (?(U:form->bool).
-                               (U:form->bool) IN (C:(form->bool)->bool) /\
-                               (p:form) INSERT (W:form->bool) SUBSET
-                               (U:form->bool)) [91]
+                      ~(p INSERT W SUBSET UNIONS C)
+                      ==> (W SUBSET UNIONS C
+                           ==> (?U. U IN C /\ W SUBSET U))
+                      ==> p INSERT W SUBSET UNIONS C
+                      ==> (?U. U IN C /\ p INSERT W SUBSET U) [91]
                       proof
-                        assume ~((p:form) INSERT (W:form->bool) SUBSET
-                                 (UNIONS:((form->bool)->bool)->form->bool)
-                                 (C:(form->bool)->bool)) [92];
+                        assume ~(p INSERT W SUBSET UNIONS C) [92];
                       qed
                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,6,10,13,18,21,25,92;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(p:form INSERT W) SUBSET (UNIONS C)")),2,6,10,13,18,21,25,30,91;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "W:form->bool")),2,6,10,13,18,21,25,29;
-                  !(x:form) (s:form->bool).
-                      ((s:form->bool) SUBSET
-                       (UNIONS:((form->bool)->bool)->form->bool)
-                       (C:(form->bool)->bool)
-                       ==> (?(U:form->bool).
-                                (U:form->bool) IN
-                                (C:(form->bool)->bool) /\
-                                (s:form->bool) SUBSET (U:form->bool)))
-                      ==> (x:form) INSERT (s:form->bool) SUBSET
-                          (UNIONS:((form->bool)->bool)->form->bool)
-                          (C:(form->bool)->bool)
-                      ==> (?(U:form->bool).
-                               (U:form->bool) IN (C:(form->bool)->bool) /\
-                               (x:form) INSERT (s:form->bool) SUBSET
-                               (U:form->bool)) [93]
+                  !x s.
+                      (s SUBSET UNIONS C
+                       ==> (?U. U IN C /\ s SUBSET U))
+                      ==> x INSERT s SUBSET UNIONS C
+                      ==> (?U. U IN C /\ x INSERT s SUBSET U) [93]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "p:form")),2,6,10,13,18,21,25,28;
-                  ({} SUBSET
-                   (UNIONS:((form->bool)->bool)->form->bool)
-                   (C:(form->bool)->bool)
-                   ==> (?(U:form->bool).
-                            (U:form->bool) IN (C:(form->bool)->bool) /\
-                            {} SUBSET (U:form->bool))) /\
-                  (!(x:form) (s:form->bool).
-                       ((s:form->bool) SUBSET
-                        (UNIONS:((form->bool)->bool)->form->bool)
-                        (C:(form->bool)->bool)
-                        ==> (?(U:form->bool).
-                                 (U:form->bool) IN
-                                 (C:(form->bool)->bool) /\
-                                 (s:form->bool) SUBSET (U:form->bool)))
-                       ==> (x:form) INSERT (s:form->bool) SUBSET
-                           (UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool)
-                       ==> (?(U:form->bool).
-                                (U:form->bool) IN
-                                (C:(form->bool)->bool) /\
-                                (x:form) INSERT (s:form->bool) SUBSET
-                                (U:form->bool))) [94]
+                  ({} SUBSET UNIONS C ==> (?U. U IN C /\ {} SUBSET U)) /\
+                  (!x s.
+                       (s SUBSET UNIONS C
+                        ==> (?U. U IN C /\ s SUBSET U))
+                       ==> x INSERT s SUBSET UNIONS C
+                       ==> (?U. U IN C /\ x INSERT s SUBSET U)) [94]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),2,6,10,13,18,21,25,27,93;
-                  !(B:form->bool).
-                      (FINITE:(form->bool)->bool) (B:form->bool)
-                      ==> (B:form->bool) SUBSET
-                          (UNIONS:((form->bool)->bool)->form->bool)
-                          (C:(form->bool)->bool)
-                      ==> (?(U:form->bool).
-                               (U:form->bool) IN (C:(form->bool)->bool) /\
-                               (B:form->bool) SUBSET (U:form->bool)) [95]
+                  !B.
+                      FINITE B
+                      ==> B SUBSET UNIONS C
+                      ==> (?U. U IN C /\ B SUBSET U) [95]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_INDUCT),2,6,10,13,18,21,25,94;
-                  (!(B:form->bool).
-                       (FINITE:(form->bool)->bool) (B:form->bool)
-                       ==> (B:form->bool) SUBSET
-                           (UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool)
-                       ==> (?(U:form->bool).
-                                (U:form->bool) IN
-                                (C:(form->bool)->bool) /\
-                                (B:form->bool) SUBSET (U:form->bool)))
-                  ==> (finsat:(form->bool)->bool)
-                      ((UNIONS:((form->bool)->bool)->form->bool)
-                      (C:(form->bool)->bool)) /\
-                      (!(x:form->bool).
-                           (C:(form->bool)->bool) (x:form->bool)
-                           ==> (A:form->bool) SUBSET (x:form->bool) /\
-                               (x:form->bool) SUBSET
-                               (UNIONS:((form->bool)->bool)->form->bool)
-                               (C:(form->bool)->bool) /\
-                               (finsat:(form->bool)->bool)
-                               ((UNIONS:((form->bool)->bool)->form->bool)
-                               (C:(form->bool)->bool))) [96]
+                  (!B.
+                       FINITE B
+                       ==> B SUBSET UNIONS C
+                       ==> (?U. U IN C /\ B SUBSET U))
+                  ==> finsat (UNIONS C) /\
+                      (!x.
+                           C x
+                           ==> A SUBSET x /\
+                               x SUBSET UNIONS C /\
+                               finsat (UNIONS C)) [96]
                   proof
-                    assume !(B:form->bool).
-                               (FINITE:(form->bool)->bool)
-                               (B:form->bool)
-                               ==> (B:form->bool) SUBSET
-                                   (UNIONS:((form->bool)->bool)->form->bool)
-                                   (C:(form->bool)->bool)
-                               ==> (?(U:form->bool).
-                                        (U:form->bool) IN
-                                        (C:(form->bool)->bool) /\
-                                        (B:form->bool) SUBSET
-                                        (U:form->bool)) [97];
-                    !(B:form->bool).
-                        (B:form->bool) SUBSET
-                        (UNIONS:((form->bool)->bool)->form->bool)
-                        (C:(form->bool)->bool) /\
-                        (FINITE:(form->bool)->bool) (B:form->bool)
-                        ==> (psatisfiable:(form->bool)->bool)
-                            (B:form->bool) [98]
+                    assume !B.
+                               FINITE B
+                               ==> B SUBSET UNIONS C
+                               ==> (?U. U IN C /\ B SUBSET U) [97];
+                    !B.
+                        B SUBSET UNIONS C /\ FINITE B
+                        ==> psatisfiable B [98]
                     proof
                       let B be form->bool;
-                      (FINITE:(form->bool)->bool) (B:form->bool)
-                      ==> (B:form->bool) SUBSET
-                          (UNIONS:((form->bool)->bool)->form->bool)
-                          (C:(form->bool)->bool)
-                      ==> (psatisfiable:(form->bool)->bool)
-                          (B:form->bool) [99]
+                      FINITE B ==> B SUBSET UNIONS C ==> psatisfiable B [99]
                       proof
-                        assume (FINITE:(form->bool)->bool)
-                               (B:form->bool) [100];
-                        assume (B:form->bool) SUBSET
-                               (UNIONS:((form->bool)->bool)->form->bool)
-                               (C:(form->bool)->bool) [101];
-                        !(v:form->bool).
-                            (B:form->bool) SUBSET (v:form->bool)
-                            ==> (v:form->bool) IN
-                                (C:(form->bool)->bool)
-                            ==> (psatisfiable:(form->bool)->bool)
-                                (B:form->bool) [102]
+                        assume FINITE B [100];
+                        assume B SUBSET UNIONS C [101];
+                        !v. B SUBSET v ==> v IN C ==> psatisfiable B [102]
                         proof
                           let v be form->bool;
-                          assume (B:form->bool) SUBSET (v:form->bool) [103];
-                          assume (v:form->bool) IN
-                                 (C:(form->bool)->bool) [104];
-                          (B:form->bool) SUBSET (v:form->bool)
-                          ==> (C:(form->bool)->bool) (v:form->bool)
-                          ==> ((C:(form->bool)->bool) (v:form->bool) /\
-                               (C:(form->bool)->bool) (v:form->bool)
-                               ==> (A:form->bool) SUBSET (v:form->bool) /\
-                                   (v:form->bool) SUBSET (v:form->bool) /\
-                                   (finsat:(form->bool)->bool)
-                                   (v:form->bool) \/
-                                   (A:form->bool) SUBSET (v:form->bool) /\
-                                   (v:form->bool) SUBSET (v:form->bool) /\
-                                   (finsat:(form->bool)->bool)
-                                   (v:form->bool))
-                          ==> (psatisfiable:(form->bool)->bool)
-                              (B:form->bool) [105]
+                          assume B SUBSET v [103];
+                          assume v IN C [104];
+                          B SUBSET v
+                          ==> C v
+                          ==> (C v /\ C v
+                               ==> A SUBSET v /\ v SUBSET v /\ finsat v \/
+                                   A SUBSET v /\ v SUBSET v /\ finsat v)
+                          ==> psatisfiable B [105]
                           proof
-                            assume (B:form->bool) SUBSET (v:form->bool) [106];
-                            assume (C:(form->bool)->bool)
-                                   (v:form->bool) [107];
-                            (A:form->bool) SUBSET (v:form->bool) /\
-                            (v:form->bool) SUBSET (v:form->bool) /\
-                            (finsat:(form->bool)->bool) (v:form->bool)
-                            ==> (psatisfiable:(form->bool)->bool)
-                                (B:form->bool) [108]
+                            assume B SUBSET v [106];
+                            assume C v [107];
+                            A SUBSET v /\ v SUBSET v /\ finsat v
+                            ==> psatisfiable B [108]
                               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [finsat]),2,6,10,18,21,25,101,100,107,106;
                           qed
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,18,21,25,101,100,107,106,108;
-                          ((C:(form->bool)->bool) (v:form->bool) /\
-                           (C:(form->bool)->bool) (v:form->bool)
-                           ==> (A:form->bool) SUBSET (v:form->bool) /\
-                               (v:form->bool) SUBSET (v:form->bool) /\
-                               (finsat:(form->bool)->bool)
-                               (v:form->bool) \/
-                               (A:form->bool) SUBSET (v:form->bool) /\
-                               (v:form->bool) SUBSET (v:form->bool) /\
-                               (finsat:(form->bool)->bool)
-                               (v:form->bool))
-                          ==> (psatisfiable:(form->bool)->bool)
-                              (B:form->bool) [109]
+                          (C v /\ C v
+                           ==> A SUBSET v /\ v SUBSET v /\ finsat v \/
+                               A SUBSET v /\ v SUBSET v /\ finsat v)
+                          ==> psatisfiable B [109]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN])),2,6,10,18,21,25,101,100,104,103,105;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC (SPECL [parse_term "v:form->bool"; parse_term "v:form->bool"]))),2,6,10,13,18,21,25,101,100,104,103,109;
-                        (?(U:form->bool).
-                             (U:form->bool) IN (C:(form->bool)->bool) /\
-                             (B:form->bool) SUBSET (U:form->bool))
-                        ==> (psatisfiable:(form->bool)->bool)
-                            (B:form->bool) [110]
+                        (?U. U IN C /\ B SUBSET U) ==> psatisfiable B [110]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "v:form->bool") STRIP_ASSUME_TAC)),2,6,10,13,18,21,25,101,100,102;
-                        ((FINITE:(form->bool)->bool) (B:form->bool)
-                         ==> (B:form->bool) SUBSET
-                             (UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool)
-                         ==> (?(U:form->bool).
-                                  (U:form->bool) IN
-                                  (C:(form->bool)->bool) /\
-                                  (B:form->bool) SUBSET (U:form->bool)))
-                        ==> (psatisfiable:(form->bool)->bool)
-                            (B:form->bool) [111]
+                        (FINITE B
+                         ==> B SUBSET UNIONS C
+                         ==> (?U. U IN C /\ B SUBSET U))
+                        ==> psatisfiable B [111]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,13,18,21,25,101,100,110;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "B:form->bool")))),2,6,10,13,18,21,25,97,101,100,111;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),2,6,10,13,18,21,25,97,99;
-                    (finsat:(form->bool)->bool)
-                    ((UNIONS:((form->bool)->bool)->form->bool)
-                    (C:(form->bool)->bool)) [112]
+                    finsat (UNIONS C) [112]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [finsat]),2,6,10,13,18,21,25,97,98;
-                    (finsat:(form->bool)->bool)
-                    ((UNIONS:((form->bool)->bool)->form->bool)
-                    (C:(form->bool)->bool))
-                    ==> (finsat:(form->bool)->bool)
-                        ((UNIONS:((form->bool)->bool)->form->bool)
-                        (C:(form->bool)->bool)) /\
-                        (!(x:form->bool).
-                             (C:(form->bool)->bool) (x:form->bool)
-                             ==> (A:form->bool) SUBSET (x:form->bool) /\
-                                 (x:form->bool) SUBSET
-                                 (UNIONS:((form->bool)->bool)->form->bool)
-                                 (C:(form->bool)->bool) /\
-                                 (finsat:(form->bool)->bool)
-                                 ((UNIONS:((form->bool)->bool)->form->bool)
-                                 (C:(form->bool)->bool))) [113]
+                    finsat (UNIONS C)
+                    ==> finsat (UNIONS C) /\
+                        (!x.
+                             C x
+                             ==> A SUBSET x /\
+                                 x SUBSET UNIONS C /\
+                                 finsat (UNIONS C)) [113]
                     proof
-                      assume (finsat:(form->bool)->bool)
-                             ((UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool)) [114];
-                      !(v:form->bool).
-                          (C:(form->bool)->bool) (v:form->bool)
-                          ==> (A:form->bool) SUBSET (v:form->bool) /\
-                              (v:form->bool) SUBSET
-                              (UNIONS:((form->bool)->bool)->form->bool)
-                              (C:(form->bool)->bool) [115]
+                      assume finsat (UNIONS C) [114];
+                      !v. C v ==> A SUBSET v /\ v SUBSET UNIONS C [115]
                       proof
                         let v be form->bool;
-                        (C:(form->bool)->bool) (v:form->bool)
-                        ==> (A:form->bool) SUBSET (v:form->bool) /\
-                            (v:form->bool) SUBSET
-                            (UNIONS:((form->bool)->bool)->form->bool)
-                            (C:(form->bool)->bool) [116]
+                        C v ==> A SUBSET v /\ v SUBSET UNIONS C [116]
                         proof
-                          assume (C:(form->bool)->bool) (v:form->bool) [117];
-                          (A:form->bool) SUBSET (v:form->bool) [118]
+                          assume C v [117];
+                          A SUBSET v [118]
                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,6,10,13,18,21,25,97,114,117;
-                          !(x:form).
-                              (v:form->bool) (x:form)
-                              ==> (?(u:form->bool).
-                                       (C:(form->bool)->bool)
-                                       (u:form->bool) /\
-                                       (u:form->bool) (x:form)) [119]
+                          !x. v x ==> (?u. C u /\ u x) [119]
                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,6,10,13,18,21,25,97,114,117;
-                          (v:form->bool) SUBSET
-                          (UNIONS:((form->bool)->bool)->form->bool)
-                          (C:(form->bool)->bool) [120]
+                          v SUBSET UNIONS C [120]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; UNIONS; IN_ELIM_THM; IN]),2,6,10,13,18,21,25,97,114,117,119;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),2,6,10,13,18,21,25,97,114,117,118,120;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),2,6,10,13,18,21,25,97,114,116;
-                      !(x:form->bool).
-                          (C:(form->bool)->bool) (x:form->bool)
-                          ==> (A:form->bool) SUBSET (x:form->bool) /\
-                              (x:form->bool) SUBSET
-                              (UNIONS:((form->bool)->bool)->form->bool)
-                              (C:(form->bool)->bool) [121]
+                      !x. C x ==> A SUBSET x /\ x SUBSET UNIONS C [121]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "v:form->bool")),2,6,10,13,18,21,25,97,114,115;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,13,18,21,25,97,114,121;
-                    (finsat:(form->bool)->bool)
-                    ((UNIONS:((form->bool)->bool)->form->bool)
-                    (C:(form->bool)->bool)) /\
-                    (!(x:form->bool).
-                         (C:(form->bool)->bool) (x:form->bool)
-                         ==> (A:form->bool) SUBSET (x:form->bool) /\
-                             (x:form->bool) SUBSET
-                             (UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool) /\
-                             (finsat:(form->bool)->bool)
-                             ((UNIONS:((form->bool)->bool)->form->bool)
-                             (C:(form->bool)->bool))) [122]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "finsat (UNIONS C :form->bool)") ASSUME_TAC),2,6,10,13,18,21,25,97,112,113;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),2,6,10,13,18,21,25,97,122;
-                  (finsat:(form->bool)->bool)
-                  ((UNIONS:((form->bool)->bool)->form->bool)
-                  (C:(form->bool)->bool)) /\
-                  (!(x:form->bool).
-                       (C:(form->bool)->bool) (x:form->bool)
-                       ==> (A:form->bool) SUBSET (x:form->bool) /\
-                           (x:form->bool) SUBSET
-                           (UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool) /\
-                           (finsat:(form->bool)->bool)
-                           ((UNIONS:((form->bool)->bool)->form->bool)
-                           (C:(form->bool)->bool))) [123] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "finsat (UNIONS C :form->bool)") ASSUME_TAC),2,6,10,13,18,21,25,97,112,113;
+                  finsat (UNIONS C) /\
+                  (!x.
+                       C x
+                       ==> A SUBSET x /\
+                           x SUBSET UNIONS C /\
+                           finsat (UNIONS C)) [122] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term
      "!B:form->bool. FINITE B ==> B SUBSET (UNIONS C)\n                               ==> ?U. U IN C /\\ B SUBSET U")
   ASSUME_TAC),2,6,10,13,18,21,25,95,96;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,13,18,21,25,123;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,13,18,21,25,122;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "A:form->bool SUBSET (UNIONS C)") ASSUME_TAC),2,6,10,13,18,21,23,24;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN]),2,6,10,13,18,20;
-            ((A:form->bool) SUBSET
-             (UNIONS:((form->bool)->bool)->form->bool)
-             (C:(form->bool)->bool) /\
-             (finsat:(form->bool)->bool)
-             ((UNIONS:((form->bool)->bool)->form->bool)
-             (C:(form->bool)->bool))) /\
-            (!(x:form->bool).
-                 (C:(form->bool)->bool) (x:form->bool)
-                 ==> (A:form->bool) SUBSET (x:form->bool) /\
-                     (x:form->bool) SUBSET
-                     (UNIONS:((form->bool)->bool)->form->bool)
-                     (C:(form->bool)->bool) /\
-                     (finsat:(form->bool)->bool)
-                     ((UNIONS:((form->bool)->bool)->form->bool)
-                     (C:(form->bool)->bool))) [124] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+            (A SUBSET UNIONS C /\ finsat (UNIONS C)) /\
+            (!x.
+                 C x
+                 ==> A SUBSET x /\
+                     x SUBSET UNIONS C /\
+                     finsat (UNIONS C)) [123] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM
   ((o) (X_CHOOSE_THEN (parse_term "u:form->bool") MP_TAC)
      (REWRITE_RULE [GSYM MEMBER_NOT_EMPTY]))),2,6,10,13,18,19;
-            ?(y:form->bool).
-                ((A:form->bool) SUBSET (y:form->bool) /\
-                 (finsat:(form->bool)->bool) (y:form->bool)) /\
-                (!(x:form->bool).
-                     (C:(form->bool)->bool) (x:form->bool)
-                     ==> (A:form->bool) SUBSET (x:form->bool) /\
-                         (x:form->bool) SUBSET (y:form->bool) /\
-                         (finsat:(form->bool)->bool) (y:form->bool)) [125]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "UNIONS (C:(form->bool)->bool)")),2,6,10,13,18,124;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),2,6,10,13,18,125;
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "UNIONS (C:(form->bool)->bool)")),2,6,10,13,18,123;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "C:(form->bool)->bool = EMPTY")),2,6,10,13,14,17;
-        (!(x:form->bool) (y:form->bool).
-             (x:form->bool) IN (C:(form->bool)->bool) /\
-             (y:form->bool) IN (C:(form->bool)->bool)
-             ==> (A:form->bool) SUBSET (x:form->bool) /\
-                 (x:form->bool) SUBSET (y:form->bool) /\
-                 (finsat:(form->bool)->bool) (y:form->bool) \/
-                 (A:form->bool) SUBSET (y:form->bool) /\
-                 (y:form->bool) SUBSET (x:form->bool) /\
-                 (finsat:(form->bool)->bool) (x:form->bool))
-        ==> (?(y:form->bool).
-                 ((A:form->bool) SUBSET (y:form->bool) /\
-                  (finsat:(form->bool)->bool) (y:form->bool)) /\
-                 (!(x:form->bool).
-                      (C:(form->bool)->bool) (x:form->bool)
-                      ==> (A:form->bool) SUBSET (x:form->bool) /\
-                          (x:form->bool) SUBSET (y:form->bool) /\
-                          (finsat:(form->bool)->bool) (y:form->bool))) [126]
+        (!x y.
+             x IN C /\ y IN C
+             ==> A SUBSET x /\ x SUBSET y /\ finsat y \/
+                 A SUBSET y /\ y SUBSET x /\ finsat x)
+        ==> (?y.
+                 (A SUBSET y /\ finsat y) /\
+                 (!x. C x ==> A SUBSET x /\ x SUBSET y /\ finsat y)) [124]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN]),2,6,10,12;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [chain]),2,6,10,126;
-      !(P:(form->bool)->bool).
-          (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-          (\(B:form->bool) (C:form->bool).
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (B:form->bool) SUBSET (C:form->bool) /\
-               (finsat:(form->bool)->bool) (C:form->bool))
-          (P:(form->bool)->bool)
-          ==> (?(y:form->bool).
-                   ((A:form->bool) SUBSET (y:form->bool) /\
-                    (finsat:(form->bool)->bool) (y:form->bool)) /\
-                   (!(x:form->bool).
-                        (P:(form->bool)->bool) (x:form->bool)
-                        ==> (A:form->bool) SUBSET (x:form->bool) /\
-                            (x:form->bool) SUBSET (y:form->bool) /\
-                            (finsat:(form->bool)->bool) (y:form->bool))) [127]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [chain]),2,6,10,124;
+      !P.
+          chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+          ==> (?y.
+                   (A SUBSET y /\ finsat y) /\
+                   (!x. P x ==> A SUBSET x /\ x SUBSET y /\ finsat y)) [125]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "C:(form->bool)->bool")),2,6,10,11;
-      (?(y:form->bool).
-           ((A:form->bool) SUBSET (y:form->bool) /\
-            (finsat:(form->bool)->bool) (y:form->bool)) /\
-           (!(x:form->bool).
-                (A:form->bool) SUBSET (y:form->bool) /\
-                (y:form->bool) SUBSET (x:form->bool) /\
-                (finsat:(form->bool)->bool) (x:form->bool)
-                ==> (y:form->bool) = (x:form->bool)))
-      ==> (?(B:form->bool).
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (finsat:(form->bool)->bool) (B:form->bool) /\
-               (!(C:form->bool).
-                    (B:form->bool) SUBSET (C:form->bool) /\
-                    (finsat:(form->bool)->bool) (C:form->bool)
-                    ==> (C:form->bool) = (B:form->bool))) [128]
+      (?y.
+           (A SUBSET y /\ finsat y) /\
+           (!x. A SUBSET y /\ y SUBSET x /\ finsat x ==> y = x))
+      ==> (?B.
+               A SUBSET B /\
+               finsat B /\
+               (!C. B SUBSET C /\ finsat C ==> C = B)) [126]
         by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC [SUBSET_TRANS]),2,6,10;
-      ((!(P:(form->bool)->bool).
-            (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-            (\(B:form->bool) (C:form->bool).
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (B:form->bool) SUBSET (C:form->bool) /\
-                 (finsat:(form->bool)->bool) (C:form->bool))
-            (P:(form->bool)->bool)
-            ==> (?(y:form->bool).
-                     ((A:form->bool) SUBSET (y:form->bool) /\
-                      (finsat:(form->bool)->bool) (y:form->bool)) /\
-                     (!(x:form->bool).
-                          (P:(form->bool)->bool) (x:form->bool)
-                          ==> (A:form->bool) SUBSET (x:form->bool) /\
-                              (x:form->bool) SUBSET (y:form->bool) /\
-                              (finsat:(form->bool)->bool)
-                              (y:form->bool))))
-       ==> (?(y:form->bool).
-                ((A:form->bool) SUBSET (y:form->bool) /\
-                 (finsat:(form->bool)->bool) (y:form->bool)) /\
-                (!(x:form->bool).
-                     (A:form->bool) SUBSET (y:form->bool) /\
-                     (y:form->bool) SUBSET (x:form->bool) /\
-                     (finsat:(form->bool)->bool) (x:form->bool)
-                     ==> (y:form->bool) = (x:form->bool))))
-      ==> (?(B:form->bool).
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (finsat:(form->bool)->bool) (B:form->bool) /\
-               (!(C:form->bool).
-                    (B:form->bool) SUBSET (C:form->bool) /\
-                    (finsat:(form->bool)->bool) (C:form->bool)
-                    ==> (C:form->bool) = (B:form->bool))) [129] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (W
+      ((!P.
+            chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+            ==> (?y.
+                     (A SUBSET y /\ finsat y) /\
+                     (!x. P x ==> A SUBSET x /\ x SUBSET y /\ finsat y)))
+       ==> (?y.
+                (A SUBSET y /\ finsat y) /\
+                (!x. A SUBSET y /\ y SUBSET x /\ finsat x ==> y = x)))
+      ==> (?B.
+               A SUBSET B /\
+               finsat B /\
+               (!C. B SUBSET C /\ finsat C ==> C = B)) [127] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (W
   ((o) ((o) (C SUBGOAL_THEN (fun th -> REWRITE_TAC [th])) (funpow 2 lhand))
-     snd)),2,6,10,127,128;
-      ((!(P:(form->bool)->bool).
-            (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-            (\(B:form->bool) (C:form->bool).
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (B:form->bool) SUBSET (C:form->bool) /\
-                 (finsat:(form->bool)->bool) (C:form->bool))
-            (P:(form->bool)->bool)
-            ==> (?(y:form->bool).
-                     (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                     (\(B:form->bool) 
-                          (C:form->bool).
-                          (A:form->bool) SUBSET (B:form->bool) /\
-                          (B:form->bool) SUBSET (C:form->bool) /\
-                          (finsat:(form->bool)->bool) (C:form->bool))
-                     (y:form->bool) /\
-                     (!(x:form->bool).
-                          (P:(form->bool)->bool) (x:form->bool)
-                          ==> (A:form->bool) SUBSET (x:form->bool) /\
-                              (x:form->bool) SUBSET (y:form->bool) /\
-                              (finsat:(form->bool)->bool)
-                              (y:form->bool))))
-       ==> (?(y:form->bool).
-                (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                (\(B:form->bool) (C:form->bool).
-                     (A:form->bool) SUBSET (B:form->bool) /\
-                     (B:form->bool) SUBSET (C:form->bool) /\
-                     (finsat:(form->bool)->bool) (C:form->bool))
-                (y:form->bool) /\
-                (!(x:form->bool).
-                     (A:form->bool) SUBSET (y:form->bool) /\
-                     (y:form->bool) SUBSET (x:form->bool) /\
-                     (finsat:(form->bool)->bool) (x:form->bool)
-                     ==> (y:form->bool) = (x:form->bool))))
-      ==> (?(B:form->bool).
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (finsat:(form->bool)->bool) (B:form->bool) /\
-               (!(C:form->bool).
-                    (B:form->bool) SUBSET (C:form->bool) /\
-                    (finsat:(form->bool)->bool) (C:form->bool)
-                    ==> (C:form->bool) = (B:form->bool))) [130]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,129;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),2,6,10,130;
-    ((!(P:(form->bool)->bool).
-          (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-          (\(B:form->bool) (C:form->bool).
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (B:form->bool) SUBSET (C:form->bool) /\
-               (finsat:(form->bool)->bool) (C:form->bool))
-          (P:(form->bool)->bool)
-          ==> (?(y:form->bool).
-                   (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                   (\(B:form->bool) 
-                        (C:form->bool).
-                        (A:form->bool) SUBSET (B:form->bool) /\
-                        (B:form->bool) SUBSET (C:form->bool) /\
-                        (finsat:(form->bool)->bool) (C:form->bool))
-                   (y:form->bool) /\
-                   (!(x:form->bool).
-                        (P:(form->bool)->bool) (x:form->bool)
-                        ==> (A:form->bool) SUBSET (x:form->bool) /\
-                            (x:form->bool) SUBSET (y:form->bool) /\
-                            (finsat:(form->bool)->bool) (y:form->bool))))
-     ==> (?(y:form->bool).
-              (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-              (\(B:form->bool) (C:form->bool).
-                   (A:form->bool) SUBSET (B:form->bool) /\
-                   (B:form->bool) SUBSET (C:form->bool) /\
-                   (finsat:(form->bool)->bool) (C:form->bool))
-              (y:form->bool) /\
-              (!(x:form->bool).
-                   (A:form->bool) SUBSET (y:form->bool) /\
-                   (y:form->bool) SUBSET (x:form->bool) /\
-                   (finsat:(form->bool)->bool) (x:form->bool)
-                   ==> (y:form->bool) = (x:form->bool))))
-    ==> (?(B:form->bool).
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (finsat:(form->bool)->bool) (B:form->bool) /\
-             (!(C:form->bool).
-                  (B:form->bool) SUBSET (C:form->bool) /\
-                  (finsat:(form->bool)->bool) (C:form->bool)
-                  ==> (C:form->bool) = (B:form->bool))) [131] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+     snd)),2,6,10,125,126;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),2,6,10,127;
+    ((!P.
+    chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+    ==> (?y.
+         fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+         (!x. P x ==> A SUBSET x /\ x SUBSET y /\ finsat y)))
+    ==> (?y.
+    fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+    (!x. A SUBSET y /\ y SUBSET x /\ finsat x ==> y = x)))
+    ==> (?B. A SUBSET B /\ finsat B /\ (!C. B SUBSET C /\ finsat C ==> C = B)) [128] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
   (parse_term
      "fld(\\B C. A SUBSET B /\\ B SUBSET C /\\ finsat(C)) =\n                 \\B. A SUBSET B /\\ finsat(B)")
   ASSUME_TAC),2,6,8,9;
-    ((poset:((form->bool)->(form->bool)->bool)->bool)
-     (\(B:form->bool) (C:form->bool).
-          (A:form->bool) SUBSET (B:form->bool) /\
-          (B:form->bool) SUBSET (C:form->bool) /\
-          (finsat:(form->bool)->bool) (C:form->bool)) /\
-     (!(P:(form->bool)->bool).
-          (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-          (\(B:form->bool) (C:form->bool).
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (B:form->bool) SUBSET (C:form->bool) /\
-               (finsat:(form->bool)->bool) (C:form->bool))
-          (P:(form->bool)->bool)
-          ==> (?(y:form->bool).
-                   (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                   (\(B:form->bool) 
-                        (C:form->bool).
-                        (A:form->bool) SUBSET (B:form->bool) /\
-                        (B:form->bool) SUBSET (C:form->bool) /\
-                        (finsat:(form->bool)->bool) (C:form->bool))
-                   (y:form->bool) /\
-                   (!(x:form->bool).
-                        (P:(form->bool)->bool) (x:form->bool)
-                        ==> (A:form->bool) SUBSET (x:form->bool) /\
-                            (x:form->bool) SUBSET (y:form->bool) /\
-                            (finsat:(form->bool)->bool) (y:form->bool))))
-     ==> (?(y:form->bool).
-              (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-              (\(B:form->bool) (C:form->bool).
-                   (A:form->bool) SUBSET (B:form->bool) /\
-                   (B:form->bool) SUBSET (C:form->bool) /\
-                   (finsat:(form->bool)->bool) (C:form->bool))
-              (y:form->bool) /\
-              (!(x:form->bool).
-                   (A:form->bool) SUBSET (y:form->bool) /\
-                   (y:form->bool) SUBSET (x:form->bool) /\
-                   (finsat:(form->bool)->bool) (x:form->bool)
-                   ==> (y:form->bool) = (x:form->bool))))
-    ==> (?(B:form->bool).
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (finsat:(form->bool)->bool) (B:form->bool) /\
-             (!(C:form->bool).
-                  (B:form->bool) SUBSET (C:form->bool) /\
-                  (finsat:(form->bool)->bool) (C:form->bool)
-                  ==> (C:form->bool) = (B:form->bool))) [132]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),2,6,131;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ALL_TAC),2,6,132;
-  ((poset:((form->bool)->(form->bool)->bool)->bool)
-   (\(B:form->bool) (C:form->bool).
-        (A:form->bool) SUBSET (B:form->bool) /\
-        (B:form->bool) SUBSET (C:form->bool) /\
-        (finsat:(form->bool)->bool) (C:form->bool)) /\
-   (!(P:(form->bool)->bool).
-        (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-        (\(B:form->bool) (C:form->bool).
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (B:form->bool) SUBSET (C:form->bool) /\
-             (finsat:(form->bool)->bool) (C:form->bool))
-        (P:(form->bool)->bool)
-        ==> (?(y:form->bool).
-                 (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                 (\(B:form->bool) 
-                      (C:form->bool).
-                      (A:form->bool) SUBSET (B:form->bool) /\
-                      (B:form->bool) SUBSET (C:form->bool) /\
-                      (finsat:(form->bool)->bool) (C:form->bool))
-                 (y:form->bool) /\
-                 (!(x:form->bool).
-                      (P:(form->bool)->bool) (x:form->bool)
-                      ==> (A:form->bool) SUBSET (x:form->bool) /\
-                          (x:form->bool) SUBSET (y:form->bool) /\
-                          (finsat:(form->bool)->bool) (y:form->bool))))
-   ==> (?(y:form->bool).
-            (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-            (\(B:form->bool) (C:form->bool).
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (B:form->bool) SUBSET (C:form->bool) /\
-                 (finsat:(form->bool)->bool) (C:form->bool))
-            (y:form->bool) /\
-            (!(x:form->bool).
-                 (A:form->bool) SUBSET (y:form->bool) /\
-                 (y:form->bool) SUBSET (x:form->bool) /\
-                 (finsat:(form->bool)->bool) (x:form->bool)
-                 ==> (y:form->bool) = (x:form->bool))))
-  ==> (?(B:form->bool).
-           (A:form->bool) SUBSET (B:form->bool) /\
-           (finsat:(form->bool)->bool) (B:form->bool) /\
-           (!(C:form->bool).
-                (B:form->bool) SUBSET (C:form->bool) /\
-                (finsat:(form->bool)->bool) (C:form->bool)
-                ==> (C:form->bool) = (B:form->bool))) [133] by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),2,6,128;
+  (poset (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) /\
+   (!P.
+        chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+        ==> (?y.
+                 fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+                 (!x. P x ==> A SUBSET x /\ x SUBSET y /\ finsat y)))
+   ==> (?y.
+            fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+            (!x. A SUBSET y /\ y SUBSET x /\ finsat x ==> y = x)))
+  ==> (?B.
+           A SUBSET B /\
+           finsat B /\
+           (!C. B SUBSET C /\ finsat C ==> C = B)) [129] by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
   (parse_term "poset (\\B C. A SUBSET B /\\ B SUBSET C /\\ finsat(C))")
   ASSUME_TAC),2,4,5;
-  ((poset:((form->bool)->(form->bool)->bool)->bool)
-   (\(B:form->bool) (C:form->bool).
-        (A:form->bool) SUBSET (B:form->bool) /\
-        (B:form->bool) SUBSET (C:form->bool) /\
-        (finsat:(form->bool)->bool) (C:form->bool)) /\
-   (!(P:(form->bool)->bool).
-        (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-        (\(B:form->bool) (C:form->bool).
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (B:form->bool) SUBSET (C:form->bool) /\
-             (finsat:(form->bool)->bool) (C:form->bool))
-        (P:(form->bool)->bool)
-        ==> (?(y:form->bool).
-                 (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                 (\(B:form->bool) 
-                      (C:form->bool).
-                      (A:form->bool) SUBSET (B:form->bool) /\
-                      (B:form->bool) SUBSET (C:form->bool) /\
-                      (finsat:(form->bool)->bool) (C:form->bool))
-                 (y:form->bool) /\
-                 (!(x:form->bool).
-                      (P:(form->bool)->bool) (x:form->bool)
-                      ==> (\(C:form->bool).
-                               (A:form->bool) SUBSET (x:form->bool) /\
-                               (x:form->bool) SUBSET (C:form->bool) /\
-                               (finsat:(form->bool)->bool)
-                               (C:form->bool))
-                          (y:form->bool))))
-   ==> (?(y:form->bool).
-            (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-            (\(B:form->bool) (C:form->bool).
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (B:form->bool) SUBSET (C:form->bool) /\
-                 (finsat:(form->bool)->bool) (C:form->bool))
-            (y:form->bool) /\
-            (!(x:form->bool).
-                 (\(C:form->bool).
-                      (A:form->bool) SUBSET (y:form->bool) /\
-                      (y:form->bool) SUBSET (C:form->bool) /\
-                      (finsat:(form->bool)->bool) (C:form->bool))
-                 (x:form->bool)
-                 ==> (y:form->bool) = (x:form->bool))))
-  ==> (?(B:form->bool).
-           (A:form->bool) SUBSET (B:form->bool) /\
-           (finsat:(form->bool)->bool) (B:form->bool) /\
-           (!(C:form->bool).
-                (B:form->bool) SUBSET (C:form->bool) /\
-                (finsat:(form->bool)->bool) (C:form->bool)
-                ==> (C:form->bool) = (B:form->bool))) [134]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [])),2,133;
-  ((poset:((form->bool)->(form->bool)->bool)->bool)
-   (\(B:form->bool) (C:form->bool).
-        (A:form->bool) SUBSET (B:form->bool) /\
-        (B:form->bool) SUBSET (C:form->bool) /\
-        (finsat:(form->bool)->bool) (C:form->bool)) /\
-   (!(P:(form->bool)->bool).
-        (chain:((form->bool)->(form->bool)->bool)->((form->bool)->bool)->bool)
-        (\(B:form->bool) (C:form->bool).
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (B:form->bool) SUBSET (C:form->bool) /\
-             (finsat:(form->bool)->bool) (C:form->bool))
-        (P:(form->bool)->bool)
-        ==> (?(y:form->bool).
-                 (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-                 (\(B:form->bool) 
-                      (C:form->bool).
-                      (A:form->bool) SUBSET (B:form->bool) /\
-                      (B:form->bool) SUBSET (C:form->bool) /\
-                      (finsat:(form->bool)->bool) (C:form->bool))
-                 (y:form->bool) /\
-                 (!(x:form->bool).
-                      (P:(form->bool)->bool) (x:form->bool)
-                      ==> (\(B:form->bool) 
-                               (C:form->bool).
-                               (A:form->bool) SUBSET (B:form->bool) /\
-                               (B:form->bool) SUBSET (C:form->bool) /\
-                               (finsat:(form->bool)->bool)
-                               (C:form->bool))
-                          (x:form->bool)
-                          (y:form->bool))))
-   ==> (?(y:form->bool).
-            (fld:((form->bool)->(form->bool)->bool)->(form->bool)->bool)
-            (\(B:form->bool) (C:form->bool).
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (B:form->bool) SUBSET (C:form->bool) /\
-                 (finsat:(form->bool)->bool) (C:form->bool))
-            (y:form->bool) /\
-            (!(x:form->bool).
-                 (\(B:form->bool) 
-                      (C:form->bool).
-                      (A:form->bool) SUBSET (B:form->bool) /\
-                      (B:form->bool) SUBSET (C:form->bool) /\
-                      (finsat:(form->bool)->bool) (C:form->bool))
-                 (y:form->bool)
-                 (x:form->bool)
-                 ==> (y:form->bool) = (x:form->bool))))
-  ==> (?(B:form->bool).
-           (A:form->bool) SUBSET (B:form->bool) /\
-           (finsat:(form->bool)->bool) (B:form->bool) /\
-           (!(C:form->bool).
-                (B:form->bool) SUBSET (C:form->bool) /\
-                (finsat:(form->bool)->bool) (C:form->bool)
-                ==> (C:form->bool) = (B:form->bool))) [135]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (PBETA_TAC)),2,134;
+  (poset (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) /\
+   (!P.
+        chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+        ==> (?y.
+                 fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+                 (!x.
+                      P x
+                      ==> (\C. A SUBSET x /\ x SUBSET C /\ finsat C) y)))
+   ==> (?y.
+            fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+            (!x.
+                 (\C. A SUBSET y /\ y SUBSET C /\ finsat C) x ==> y = x)))
+  ==> (?B.
+           A SUBSET B /\
+           finsat B /\
+           (!C. B SUBSET C /\ finsat C ==> C = B)) [130]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [])),2,129;
+  (poset (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) /\
+   (!P.
+        chain (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) P
+        ==> (?y.
+                 fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+                 (!x.
+                      P x
+                      ==> (\B C. A SUBSET B /\ B SUBSET C /\ finsat C)
+                          x
+                          y)))
+   ==> (?y.
+            fld (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y /\
+            (!x.
+                 (\B C. A SUBSET B /\ B SUBSET C /\ finsat C) y x
+                 ==> y = x)))
+  ==> (?B.
+           A SUBSET B /\
+           finsat B /\
+           (!C. B SUBSET C /\ finsat C ==> C = B)) [131]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (PBETA_TAC)),2,130;
 qed
   by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
-  (ISPEC (parse_term "\\B C. A SUBSET B /\\ B SUBSET C /\\ finsat(C)") ZL)),2,135;
+  (ISPEC (parse_term "\\B C. A SUBSET B /\\ B SUBSET C /\\ finsat(C)") ZL)),2,131;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -1819,332 +790,169 @@ let FINSAT_EXTEND = Miz3_inline.prove
  (`finsat(B) ==> finsat(p INSERT B) \/ finsat(Not p INSERT B)`,
   ("@binding:Logic/fol_prop.ml:134:4:FINSAT_EXTEND:0", {miz|parameter p be form;
 parameter B be form->bool;
-(finsat:(form->bool)->bool) (B:form->bool)
-==> (finsat:(form->bool)->bool) ((p:form) INSERT (B:form->bool)) \/
-    (finsat:(form->bool)->bool)
-    ((Not:form->form) (p:form) INSERT (B:form->bool)) [1]
+finsat B ==> finsat (p INSERT B) \/ finsat (Not p INSERT B) [1]
 proof
-  (!(B':form->bool).
-       (B':form->bool) SUBSET (B:form->bool) /\
-       (FINITE:(form->bool)->bool) (B':form->bool)
-       ==> (psatisfiable:(form->bool)->bool) (B':form->bool))
-  ==> (!(B':form->bool).
-           (B':form->bool) SUBSET (p:form) INSERT (B:form->bool) /\
-           (FINITE:(form->bool)->bool) (B':form->bool)
-           ==> (psatisfiable:(form->bool)->bool) (B':form->bool)) \/
-      (!(B':form->bool).
-           (B':form->bool) SUBSET
-           (Not:form->form) (p:form) INSERT (B:form->bool) /\
-           (FINITE:(form->bool)->bool) (B':form->bool)
-           ==> (psatisfiable:(form->bool)->bool) (B':form->bool)) [2]
+  (!B'. B' SUBSET B /\ FINITE B' ==> psatisfiable B')
+  ==> (!B'. B' SUBSET p INSERT B /\ FINITE B' ==> psatisfiable B') \/
+      (!B'. B' SUBSET Not p INSERT B /\ FINITE B' ==> psatisfiable B') [2]
   proof
-    assume !(B':form->bool).
-               (B':form->bool) SUBSET (B:form->bool) /\
-               (FINITE:(form->bool)->bool) (B':form->bool)
-               ==> (psatisfiable:(form->bool)->bool) (B':form->bool) [3];
-    !(D:form->bool) (C:form->bool).
-        ~(psatisfiable:(form->bool)->bool) (D:form->bool)
-        ==> (FINITE:(form->bool)->bool) (D:form->bool)
-        ==> (D:form->bool) SUBSET
-            (Not:form->form) (p:form) INSERT (B:form->bool)
-        ==> ~(psatisfiable:(form->bool)->bool) (C:form->bool)
-        ==> (FINITE:(form->bool)->bool) (C:form->bool)
-        ==> (C:form->bool) SUBSET (p:form) INSERT (B:form->bool)
-        ==> (F:bool) [4]
+    assume !B'. B' SUBSET B /\ FINITE B' ==> psatisfiable B' [3];
+    !D C.
+    ~psatisfiable D
+    ==> FINITE D
+    ==> D SUBSET Not p INSERT B
+    ==> ~psatisfiable C
+    ==> FINITE C
+    ==> C SUBSET p INSERT B
+    ==> F [4]
     proof
       let D C be form->bool;
-      assume ~(psatisfiable:(form->bool)->bool) (D:form->bool) [5];
-      assume (FINITE:(form->bool)->bool) (D:form->bool) [6];
-      assume (D:form->bool) SUBSET
-             (Not:form->form) (p:form) INSERT (B:form->bool) [7];
-      assume ~(psatisfiable:(form->bool)->bool) (C:form->bool) [8];
-      assume (FINITE:(form->bool)->bool) (C:form->bool) [9];
-      assume (C:form->bool) SUBSET (p:form) INSERT (B:form->bool) [10];
-      (C:form->bool) DELETE (p:form) UNION
-      (D:form->bool) DELETE (Not:form->form) (p:form) SUBSET
-      (B:form->bool) [11]
+      assume ~psatisfiable D [5];
+      assume FINITE D [6];
+      assume D SUBSET Not p INSERT B [7];
+      assume ~psatisfiable C [8];
+      assume FINITE C [9];
+      assume C SUBSET p INSERT B [10];
+      C DELETE p UNION D DELETE Not p SUBSET B [11]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASSUM_LIST SET_TAC),10,9,8,7,6,5;
-      (!(v:form->bool).
-           ?(p:form).
-               (p:form) IN (C:form->bool) /\
-               ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                (p:form))
-      ==> (!(v:form->bool).
-               ?(p:form).
-                   (p:form) IN (D:form->bool) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p:form))
-      ==> (!(v:form->bool).
-               ?(p':form).
-                   ((p':form) IN (C:form->bool) /\
-                    ~((p':form) = (p:form)) \/
-                    (p':form) IN (D:form->bool) /\
-                    ~((p':form) = (Not:form->form) (p:form))) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p':form)) [12]
+      (!v. ?p. p IN C /\ ~pholds v p)
+      ==> (!v. ?p. p IN D /\ ~pholds v p)
+      ==> (!v.
+               ?p'.
+                   (p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)) /\
+                   ~pholds v p') [12]
       proof
-        assume !(v:form->bool).
-                   ?(p:form).
-                       (p:form) IN (C:form->bool) /\
-                       ~(pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (p:form) [13];
-        assume !(v:form->bool).
-                   ?(p:form).
-                       (p:form) IN (D:form->bool) /\
-                       ~(pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (p:form) [14];
-        !(v:form->bool).
-            ?(p':form).
-                ((p':form) IN (C:form->bool) /\ ~((p':form) = (p:form)) \/
-                 (p':form) IN (D:form->bool) /\
-                 ~((p':form) = (Not:form->form) (p:form))) /\
-                ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                 (p':form) [15]
+        assume !v. ?p. p IN C /\ ~pholds v p [13];
+        assume !v. ?p. p IN D /\ ~pholds v p [14];
+        !v.
+            ?p'.
+                (p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)) /\
+                ~pholds v p' [15]
         proof
           let v be form->bool;
-          !(q:form).
-              ~(pholds:(form->bool)->form->bool) (v:form->bool)
-               (q:form)
-              ==> (q:form) IN (C:form->bool)
-              ==> (?(p':form).
-                       ((p':form) IN (C:form->bool) /\
-                        ~((p':form) = (p:form)) \/
-                        (p':form) IN (D:form->bool) /\
-                        ~((p':form) = (Not:form->form) (p:form))) /\
-                       ~(pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (p':form)) [16]
+          !q.
+              ~pholds v q
+              ==> q IN C
+              ==> (?p'.
+                       (p' IN C /\ ~(p' = p) \/
+                        p' IN D /\ ~(p' = Not p)) /\
+                       ~pholds v p') [16]
           proof
             let q be form;
-            assume ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form) [17];
-            assume (q:form) IN (C:form->bool) [18];
-            (p:form) = (q:form)
-            ==> (?(p':form).
-                     ((p':form) IN (C:form->bool) /\
-                      ~((p':form) = (p:form)) \/
-                      (p':form) IN (D:form->bool) /\
-                      ~((p':form) = (Not:form->form) (p:form))) /\
-                     ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                      (p':form)) [19]
+            assume ~pholds v q [17];
+            assume q IN C [18];
+            p = q
+            ==> (?p'.
+                     (p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)) /\
+                     ~pholds v p') [19]
             proof
-              assume (p:form) = (q:form) [20];
-              !(r:form).
-                  ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                   (r:form)
-                  ==> (r:form) IN (D:form->bool)
-                  ==> (?(p':form).
-                           ((p':form) IN (C:form->bool) /\
-                            ~((p':form) = (p:form)) \/
-                            (p':form) IN (D:form->bool) /\
-                            ~((p':form) = (Not:form->form) (p:form))) /\
-                           ~(pholds:(form->bool)->form->bool)
-                            (v:form->bool)
-                            (p':form)) [21]
+              assume p = q [20];
+              !r.
+                  ~pholds v r
+                  ==> r IN D
+                  ==> (?p'.
+                           (p' IN C /\ ~(p' = p) \/
+                            p' IN D /\ ~(p' = Not p)) /\
+                           ~pholds v p') [21]
               proof
                 let r be form;
-                assume ~(pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (r:form) [22];
-                assume (r:form) IN (D:form->bool) [23];
-                ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                 ((Not:form->form) (q:form))
-                ==> (Not:form->form) (q:form) IN (D:form->bool)
-                ==> (F:bool) [24]
+                assume ~pholds v r [22];
+                assume r IN D [23];
+                ~pholds v (Not q) ==> Not q IN D ==> F [24]
                 proof
-                  assume ~(pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          ((Not:form->form) (q:form)) [25];
-                  assume (Not:form->form) (q:form) IN (D:form->bool) [26];
-                  ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                   ((Not:form->form) (q:form))
-                  ==> (F:bool) [27]
+                  assume ~pholds v (Not q) [25];
+                  assume Not q IN D [26];
+                  ~pholds v (Not q) ==> F [27]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [PHOLDS]),10,9,7,6,18,17,20,26;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~pholds v (Not q)")),10,9,7,6,18,17,20,26,25,27;
-                ~((r:form) = (Not:form->form) (q:form)) [28]
+                ~(r = Not q) [28]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),10,9,7,6,18,17,20,23,22,24;
-                (r:form) IN (C:form->bool) /\ ~((r:form) = (q:form)) \/
-                ~((r:form) = (Not:form->form) (q:form)) [29]
+                r IN C /\ ~(r = q) \/ ~(r = Not q) [29]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ2_TAC),10,9,7,6,18,17,20,23,22,28;
-                ((r:form) IN (C:form->bool) /\ ~((r:form) = (p:form)) \/
-                 (r:form) IN (D:form->bool) /\
-                 ~((r:form) = (Not:form->form) (p:form))) /\
-                ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                 (r:form) [30]
+                (r IN C /\ ~(r = p) \/ r IN D /\ ~(r = Not p)) /\
+                ~pholds v r [30]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,9,7,6,18,17,20,23,22,29;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "r:form")),10,9,7,6,18,17,20,23,22,30;
-              (?(p:form).
-                   (p:form) IN (D:form->bool) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p:form))
-              ==> (?(p':form).
-                       ((p':form) IN (C:form->bool) /\
-                        ~((p':form) = (p:form)) \/
-                        (p':form) IN (D:form->bool) /\
-                        ~((p':form) = (Not:form->form) (p:form))) /\
-                       ~(pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (p':form)) [31]
+              (?p. p IN D /\ ~pholds v p)
+              ==> (?p'.
+                       (p' IN C /\ ~(p' = p) \/
+                        p' IN D /\ ~(p' = Not p)) /\
+                       ~pholds v p') [31]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "r:form") STRIP_ASSUME_TAC)),10,9,7,6,18,17,20,21;
-              ?(p':form).
-                  ((p':form) IN (C:form->bool) /\
-                   ~((p':form) = (p:form)) \/
-                   (p':form) IN (D:form->bool) /\
-                   ~((p':form) = (Not:form->form) (p:form))) /\
-                  ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                   (p':form) [32]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "v:form->bool")))),10,9,7,6,14,18,17,20,31;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),10,9,7,6,14,18,17,20,32;
-            ~((p:form) = (q:form))
-            ==> (?(p':form).
-                     ((p':form) IN (C:form->bool) /\
-                      ~((p':form) = (p:form)) \/
-                      (p':form) IN (D:form->bool) /\
-                      ~((p':form) = (Not:form->form) (p:form))) /\
-                     ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                      (p':form)) [33]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "v:form->bool")))),10,9,7,6,14,18,17,20,31;
+            ~(p = q)
+            ==> (?p'.
+                     (p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)) /\
+                     ~pholds v p') [32]
             proof
-              assume ~((p:form) = (q:form)) [34];
+              assume ~(p = q) [33];
             qed
-              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),10,9,7,6,14,18,17,34;
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),10,9,7,6,14,18,17,33;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "p:form = q")),10,9,7,6,14,18,17,19,33;
-          (?(p:form).
-               (p:form) IN (C:form->bool) /\
-               ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                (p:form))
-          ==> (?(p':form).
-                   ((p':form) IN (C:form->bool) /\
-                    ~((p':form) = (p:form)) \/
-                    (p':form) IN (D:form->bool) /\
-                    ~((p':form) = (Not:form->form) (p:form))) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p':form)) [35]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "p:form = q")),10,9,7,6,14,18,17,19,32;
+          (?p. p IN C /\ ~pholds v p)
+          ==> (?p'.
+                   (p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)) /\
+                   ~pholds v p') [34]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "q:form") STRIP_ASSUME_TAC)),10,9,7,6,14,16;
-          (!(v:form->bool).
-               ?(p:form).
-                   (p:form) IN (C:form->bool) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p:form))
-          ==> (?(p':form).
-                   ((p':form) IN (C:form->bool) /\
-                    ~((p':form) = (p:form)) \/
-                    (p':form) IN (D:form->bool) /\
-                    ~((p':form) = (Not:form->form) (p:form))) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p':form)) [36]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "v:form->bool")))),10,9,7,6,14,35;
+          (!v. ?p. p IN C /\ ~pholds v p)
+          ==> (?p'.
+                   (p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)) /\
+                   ~pholds v p') [35]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "v:form->bool")))),10,9,7,6,14,34;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!v. ?p. p IN C /\\ ~pholds v p")),10,9,7,6,14,13,36;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!v. ?p. p IN C /\\ ~pholds v p")),10,9,7,6,14,13,35;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "v:form->bool")),10,9,7,6,14,13,15;
-      (!(v:form->bool).
-           ?(p:form).
-               (p:form) IN (D:form->bool) /\
-               ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                (p:form))
-      ==> (!(v:form->bool).
-               ?(p:form).
-                   (p:form) IN (C:form->bool) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p:form))
-      ==> (!(v:form->bool).
-               ?(p':form).
-                   ((p':form) IN (C:form->bool) /\
-                    ~((p':form) = (p:form)) \/
-                    (p':form) IN (D:form->bool) /\
-                    ~((p':form) = (Not:form->form) (p:form))) /\
-                   ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p':form)) [37]
+      (!v. ?p. p IN D /\ ~pholds v p)
+      ==> (!v. ?p. p IN C /\ ~pholds v p)
+      ==> (!v.
+               ?p'.
+                   (p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)) /\
+                   ~pholds v p') [36]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT DISCH_TAC),10,9,7,6,12;
-      ~(?(v:form->bool).
-            !(p:form).
-                (p:form) IN (D:form->bool)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p:form))
-      ==> ~(?(v:form->bool).
-                !(p:form).
-                    (p:form) IN (C:form->bool)
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (p:form))
-      ==> ~(?(v:form->bool).
-                !(p':form).
-                    (p':form) IN (C:form->bool) /\
-                    ~((p':form) = (p:form)) \/
-                    (p':form) IN (D:form->bool) /\
-                    ~((p':form) = (Not:form->form) (p:form))
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (p':form)) [38]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [NOT_EXISTS_THM; NOT_FORALL_THM; NOT_IMP]),10,9,7,6,37;
-      ~(psatisfiable:(form->bool)->bool) (D:form->bool)
-      ==> ~(psatisfiable:(form->bool)->bool) (C:form->bool)
-      ==> ~(psatisfiable:(form->bool)->bool)
-           ((C:form->bool) DELETE (p:form) UNION
-            (D:form->bool) DELETE (Not:form->form) (p:form)) [39]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [psatisfiable; IN_DELETE; IN_UNION]),10,9,7,6,38;
-      ~(psatisfiable:(form->bool)->bool) (C:form->bool)
-      ==> ~(psatisfiable:(form->bool)->bool)
-           ((C:form->bool) DELETE (p:form) UNION
-            (D:form->bool) DELETE (Not:form->form) (p:form)) [40]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(psatisfiable D)")),10,9,7,6,5,39;
-      ~(psatisfiable:(form->bool)->bool)
-       ((C:form->bool) DELETE (p:form) UNION
-        (D:form->bool) DELETE (Not:form->form) (p:form)) [41]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(psatisfiable C)")),10,9,8,7,6,5,40;
-      (C:form->bool) DELETE (p:form) UNION
-      (D:form->bool) DELETE (Not:form->form) (p:form) SUBSET
-      (B:form->bool) /\
-      ~(psatisfiable:(form->bool)->bool)
-       ((C:form->bool) DELETE (p:form) UNION
-        (D:form->bool) DELETE (Not:form->form) (p:form)) [42]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,8,7,6,5,11,41;
-      ((C:form->bool) DELETE (p:form) UNION
-       (D:form->bool) DELETE (Not:form->form) (p:form) SUBSET
-       (B:form->bool) /\
-       (FINITE:(form->bool)->bool)
-       ((C:form->bool) DELETE (p:form) UNION
-        (D:form->bool) DELETE (Not:form->form) (p:form))
-       ==> (psatisfiable:(form->bool)->bool)
-           ((C:form->bool) DELETE (p:form) UNION
-            (D:form->bool) DELETE (Not:form->form) (p:form)))
-      ==> (F:bool) [43]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_IMP; FINITE_UNION; FINITE_DELETE]),10,9,8,7,6,5,42;
+      ~(?v. !p. p IN D ==> pholds v p)
+      ==> ~(?v. !p. p IN C ==> pholds v p)
+      ==> ~(?v.
+                !p'.
+                    p' IN C /\ ~(p' = p) \/ p' IN D /\ ~(p' = Not p)
+                    ==> pholds v p') [37]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [NOT_EXISTS_THM; NOT_FORALL_THM; NOT_IMP]),10,9,7,6,36;
+      ~psatisfiable D
+      ==> ~psatisfiable C
+      ==> ~psatisfiable (C DELETE p UNION D DELETE Not p) [38]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [psatisfiable; IN_DELETE; IN_UNION]),10,9,7,6,37;
+      ~psatisfiable C
+      ==> ~psatisfiable (C DELETE p UNION D DELETE Not p) [39]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(psatisfiable D)")),10,9,7,6,5,38;
+      ~psatisfiable (C DELETE p UNION D DELETE Not p) [40]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(psatisfiable C)")),10,9,8,7,6,5,39;
+      C DELETE p UNION D DELETE Not p SUBSET B /\
+      ~psatisfiable (C DELETE p UNION D DELETE Not p) [41]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),10,9,8,7,6,5,11,40;
+      (C DELETE p UNION D DELETE Not p SUBSET B /\
+       FINITE (C DELETE p UNION D DELETE Not p)
+       ==> psatisfiable (C DELETE p UNION D DELETE Not p))
+      ==> F [42]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_IMP; FINITE_UNION; FINITE_DELETE]),10,9,8,7,6,5,41;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
-  ((o) MP_TAC (SPEC (parse_term "(C DELETE p) UNION (D DELETE Not p)")))),3,10,9,8,7,6,5,43;
-    (?(B':form->bool).
-         ((B':form->bool) SUBSET (p:form) INSERT (B:form->bool) /\
-          (FINITE:(form->bool)->bool) (B':form->bool)) /\
-         ~(psatisfiable:(form->bool)->bool) (B':form->bool)) /\
-    (?(B':form->bool).
-         ((B':form->bool) SUBSET
-          (Not:form->form) (p:form) INSERT (B:form->bool) /\
-          (FINITE:(form->bool)->bool) (B':form->bool)) /\
-         ~(psatisfiable:(form->bool)->bool) (B':form->bool))
-    ==> (F:bool) [44] by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  ((o) MP_TAC (SPEC (parse_term "(C DELETE p) UNION (D DELETE Not p)")))),3,10,9,8,7,6,5,42;
+    (?B'. (B' SUBSET p INSERT B /\ FINITE B') /\ ~psatisfiable B') /\
+    (?B'. (B' SUBSET Not p INSERT B /\ FINITE B') /\ ~psatisfiable B')
+    ==> F [43] by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
   (CONJUNCTS_THEN2
      (X_CHOOSE_THEN (parse_term "C:form->bool") STRIP_ASSUME_TAC)
      (X_CHOOSE_THEN (parse_term "D:form->bool") STRIP_ASSUME_TAC))),3,4;
-    ~ ~((!(B':form->bool).
-             (B':form->bool) SUBSET (p:form) INSERT (B:form->bool) /\
-             (FINITE:(form->bool)->bool) (B':form->bool)
-             ==> (psatisfiable:(form->bool)->bool) (B':form->bool)) \/
-        (!(B':form->bool).
-             (B':form->bool) SUBSET
-             (Not:form->form) (p:form) INSERT (B:form->bool) /\
-             (FINITE:(form->bool)->bool) (B':form->bool)
-             ==> (psatisfiable:(form->bool)->bool) (B':form->bool))) [45]
+    ~ ~((!B'. B' SUBSET p INSERT B /\ FINITE B' ==> psatisfiable B') \/
+    (!B'. B' SUBSET Not p INSERT B /\ FINITE B' ==> psatisfiable B')) [44]
       by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
-  ((o) MP_TAC (REWRITE_RULE [DE_MORGAN_THM; NOT_FORALL_THM; NOT_IMP]))),3,44;
+  ((o) MP_TAC (REWRITE_RULE [DE_MORGAN_THM; NOT_FORALL_THM; NOT_IMP]))),3,43;
   qed
-    by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [TAUT (parse_term "p <=> ~ ~ p")]),3,45;
+    by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC I [TAUT (parse_term "p <=> ~ ~ p")]),3,44;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [finsat]),2;
 |miz}));;
 
@@ -2152,197 +960,80 @@ let FINSAT_MAX_COMPLETE = Miz3_inline.prove
  (`finsat(B) /\ (!C. B SUBSET C /\ finsat(C) ==> (C = B))
    ==> !p. p IN B \/ Not(p) IN B`,
   ("@binding:Logic/fol_prop.ml:159:4:FINSAT_MAX_COMPLETE:0", {miz|parameter B be form->bool;
-(finsat:(form->bool)->bool) (B:form->bool) /\
-(!(C:form->bool).
-     (B:form->bool) SUBSET (C:form->bool) /\
-     (finsat:(form->bool)->bool) (C:form->bool)
-     ==> (C:form->bool) = (B:form->bool))
-==> (!(p:form).
-         (p:form) IN (B:form->bool) \/
-         (Not:form->form) (p:form) IN (B:form->bool)) [1]
+finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B)
+==> (forall p. p IN B \/ Not p IN B)
 proof
-  !(p:form).
-      (!(C:form->bool).
-           (B:form->bool) SUBSET (C:form->bool) /\
-           (finsat:(form->bool)->bool) (C:form->bool)
-           ==> (C:form->bool) = (B:form->bool))
-      ==> (finsat:(form->bool)->bool) (B:form->bool)
-      ==> (p:form) IN (B:form->bool) \/
-          (Not:form->form) (p:form) IN (B:form->bool) [2]
-  proof
-    let p be form;
-    assume !(C:form->bool).
-               (B:form->bool) SUBSET (C:form->bool) /\
-               (finsat:(form->bool)->bool) (C:form->bool)
-               ==> (C:form->bool) = (B:form->bool) [3];
-    assume (finsat:(form->bool)->bool) (B:form->bool) [4];
-    (finsat:(form->bool)->bool) ((p:form) INSERT (B:form->bool))
-    ==> (p:form) IN (B:form->bool) \/
-        (Not:form->form) (p:form) IN (B:form->bool) [5]
+  assume finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B) [hyp];
+  finsat B [part] by MESON_TAC, hyp;
+  forall C. B SUBSET C /\ finsat C ==> C = B [part2] by MESON_TAC, hyp;
+  let p be form;
+  now [first]
+    assume finsat (p INSERT B) [hyp2];
+    thus p IN B \/ Not p IN B
     proof
-      assume (finsat:(form->bool)->bool)
-             ((p:form) INSERT (B:form->bool)) [6];
-      (B:form->bool) SUBSET (p:form) INSERT (B:form->bool) [7]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (SET_TAC []),4,3,6;
-      (B:form->bool) SUBSET (p:form) INSERT (B:form->bool) /\
-      (finsat:(form->bool)->bool) ((p:form) INSERT (B:form->bool)) [8]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,6,7;
-      (p:form) INSERT (B:form->bool) = (B:form->bool) [9]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,6,8;
-      (p:form) IN (B:form->bool) [10]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ABSORPTION]),4,3,6,9;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISJ1_TAC),4,3,6,10;
-    (finsat:(form->bool)->bool)
-    ((Not:form->form) (p:form) INSERT (B:form->bool))
-    ==> (p:form) IN (B:form->bool) \/
-        (Not:form->form) (p:form) IN (B:form->bool) [11]
+      B SUBSET p INSERT B /\ finsat (p INSERT B) [sufficient3] by (ASM_REWRITE_TAC [] THEN SET_TAC []), part, part2, hyp2;
+      p INSERT B = B [sufficient2] by FIRST_ASSUM MATCH_MP_TAC, part, part2, hyp2, sufficient3;
+      p IN B [sufficient] by REWRITE_TAC [ABSORPTION], sufficient2;
+    qed by DISJ1_TAC, part, part2, hyp2, sufficient;
+  end;
+  now [second]
+    assume finsat (Not p INSERT B) [hyp3];
+    thus p IN B \/ Not p IN B
     proof
-      assume (finsat:(form->bool)->bool)
-             ((Not:form->form) (p:form) INSERT (B:form->bool)) [12];
-      (B:form->bool) SUBSET
-      (Not:form->form) (p:form) INSERT (B:form->bool) [13]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (SET_TAC []),4,3,12;
-      (B:form->bool) SUBSET
-      (Not:form->form) (p:form) INSERT (B:form->bool) /\
-      (finsat:(form->bool)->bool)
-      ((Not:form->form) (p:form) INSERT (B:form->bool)) [14]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,12,13;
-      (Not:form->form) (p:form) INSERT (B:form->bool) = (B:form->bool) [15]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,12,14;
-      (Not:form->form) (p:form) IN (B:form->bool) [16]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ABSORPTION]),4,3,12,15;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISJ2_TAC),4,3,12,16;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 2 (FIRST_ASSUM ((o) DISJ_CASES_TAC (MATCH_MP FINSAT_EXTEND))),4,3,5,11;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+      B SUBSET Not p INSERT B /\ finsat (Not p INSERT B) [sufficient6] by (ASM_REWRITE_TAC [] THEN SET_TAC []), part, part2, hyp3;
+      Not p INSERT B = B [sufficient5] by FIRST_ASSUM MATCH_MP_TAC, part, part2, hyp3, sufficient6;
+      Not p IN B [sufficient4] by REWRITE_TAC [ABSORPTION], sufficient5;
+    qed by DISJ2_TAC, part, part2, hyp3, sufficient4;
+  end;
+qed by FIRST_ASSUM ((o) DISJ_CASES_TAC (MATCH_MP FINSAT_EXTEND)), part, part2, first, second;
 |miz}));;
 
 let FINSAT_MAX_COMPLETE_STRONG = Miz3_inline.prove
  (`finsat(B) /\ (!C. B SUBSET C /\ finsat(C) ==> (C = B))
    ==> !p. Not(p) IN B <=> ~(p IN B)`,
   ("@binding:Logic/fol_prop.ml:168:4:FINSAT_MAX_COMPLETE_STRONG:0", {miz|parameter B be form->bool;
-(finsat:(form->bool)->bool) (B:form->bool) /\
-(!(C:form->bool).
-     (B:form->bool) SUBSET (C:form->bool) /\
-     (finsat:(form->bool)->bool) (C:form->bool)
-     ==> (C:form->bool) = (B:form->bool))
-==> (!(p:form).
-         ((Not:form->form) (p:form) IN (B:form->bool)) =
-         ~((p:form) IN (B:form->bool))) [1]
+finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B)
+==> (forall p. Not p IN B <=> ~(p IN B))
 proof
-  !(p:form).
-      (!(C:form->bool).
-           (B:form->bool) SUBSET (C:form->bool) /\
-           (finsat:(form->bool)->bool) (C:form->bool)
-           ==> (C:form->bool) = (B:form->bool))
-      ==> (finsat:(form->bool)->bool) (B:form->bool)
-      ==> ((Not:form->form) (p:form) IN (B:form->bool)) =
-          ~((p:form) IN (B:form->bool)) [2]
+  assume finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B) [hyp];
+  let p be form;
+  (p IN B \/ Not p IN B) /\ ~(p IN B /\ Not p IN B) [sufficient]
   proof
-    let p be form;
-    assume !(C:form->bool).
-               (B:form->bool) SUBSET (C:form->bool) /\
-               (finsat:(form->bool)->bool) (C:form->bool)
-               ==> (C:form->bool) = (B:form->bool) [3];
-    assume (finsat:(form->bool)->bool) (B:form->bool) [4];
-    (p:form) IN (B:form->bool) \/
-    (Not:form->form) (p:form) IN (B:form->bool) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [FINSAT_MAX_COMPLETE]),4,3;
-    (p:form) IN (B:form->bool) /\
-    (Not:form->form) (p:form) IN (B:form->bool)
-    ==> (F:bool) [6]
+    thus p IN B \/ Not p IN B by ASM_MESON_TAC [FINSAT_MAX_COMPLETE], hyp;
+    thus ~(p IN B /\ Not p IN B)
     proof
-      assume (p:form) IN (B:form->bool) /\
-             (Not:form->form) (p:form) IN (B:form->bool) [7];
-      !(x:form).
-          (x:form) = (p:form) \/ (x:form) = (Not:form->form) (p:form)
-          ==> (x:form) IN (B:form->bool) [8]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),3,7;
-      !(v:form->bool).
-          (!(p':form).
-               (p':form) = (p:form) \/
-               (p':form) = (Not:form->form) (p:form)
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (p':form))
-          ==> (F:bool) [9]
-      proof
-        let v be form->bool;
-        ~(pholds:(form->bool)->form->bool) (v:form->bool) (p:form) \/
-        (pholds:(form->bool)->form->bool) (v:form->bool) (p:form) [10]
-          by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC TAUT),3,7;
-        ?(p':form).
-            (p':form) = (p:form) /\
-            ~(pholds:(form->bool)->form->bool) (v:form->bool) (p':form) \/
-            (p':form) = (Not:form->form) (p:form) /\
-            ~(pholds:(form->bool)->form->bool) (v:form->bool) (p':form) [11]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXISTS_OR_THM; UNWIND_THM2; PHOLDS]),3,7,10;
-        ?(p':form).
-            ((p':form) = (p:form) \/
-             (p':form) = (Not:form->form) (p:form)) /\
-            ~(pholds:(form->bool)->form->bool) (v:form->bool) (p':form) [12]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [TAUT (parse_term "(a \\/ b) /\\ c <=> a /\\ c \\/ b /\\ c")]),3,7,11;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NOT_FORALL_THM; NOT_IMP; DE_MORGAN_THM]),3,7,12;
-      ~(?(v:form->bool).
-            !(p':form).
-                (p':form) = (p:form) \/
-                (p':form) = (Not:form->form) (p:form)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p':form)) [13]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (CHOOSE_THEN MP_TAC)),3,7,9;
-      (!(x:form).
-           (x:form) = (p:form) \/ (x:form) = (Not:form->form) (p:form)
-           ==> (x:form) IN (B:form->bool)) /\
-      ~(?(v:form->bool).
-            !(p':form).
-                (p':form) = (p:form) \/
-                (p':form) = (Not:form->form) (p:form)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (p':form)) [14]
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),3,7,8,13;
-      ~((!(x:form).
-             (x:form) = (p:form) \/
-             (x:form) = (Not:form->form) (p:form)
-             ==> (x:form) IN (B:form->bool))
-        ==> (?(v:form->bool).
-                 !(p':form).
-                     (p':form) = (p:form) \/
-                     (p':form) = (Not:form->form) (p:form)
-                     ==> (pholds:(form->bool)->form->bool)
-                         (v:form->bool)
-                         (p':form))) [15]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NOT_IMP]),3,7,14;
-      ~({(p:form), (Not:form->form) (p:form)} SUBSET (B:form->bool)
-        ==> (psatisfiable:(form->bool)->bool)
-            {(p:form), (Not:form->form) (p:form)}) [16]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [psatisfiable; IN_INSERT; SUBSET; NOT_IN_EMPTY]),3,7,15;
-      ({(p:form), (Not:form->form) (p:form)} SUBSET (B:form->bool) /\
-       (FINITE:(form->bool)->bool)
-       {(p:form), (Not:form->form) (p:form)}
-       ==> (psatisfiable:(form->bool)->bool)
-           {(p:form), (Not:form->form) (p:form)})
-      ==> (F:bool) [17]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FINITE_INSERT; FINITE_RULES]),3,7,16;
-      ~(!(B':form->bool).
-            (B':form->bool) SUBSET (B:form->bool) /\
-            (FINITE:(form->bool)->bool) (B':form->bool)
-            ==> (psatisfiable:(form->bool)->bool) (B':form->bool)) [18]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "{ p, (Not p) }")))),3,7,17;
-      (finsat:(form->bool)->bool) (B:form->bool) ==> (F:bool) [19]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [finsat]),3,7,18;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "finsat B")),4,3,7,19;
-    ~((p:form) IN (B:form->bool) /\
-      (Not:form->form) (p:form) IN (B:form->bool)) [20]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),4,3,6;
-    ((p:form) IN (B:form->bool) \/
-     (Not:form->form) (p:form) IN (B:form->bool)) /\
-    ~((p:form) IN (B:form->bool) /\
-      (Not:form->form) (p:form) IN (B:form->bool)) [21]
-      by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,3,5,20;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "(a \\/ b) /\\ ~(a /\\ b) ==> (b <=> ~a)"))),4,3,21;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+      now [sufficient2]
+        assume p IN B /\ Not p IN B [hyp2];
+        thus false
+        proof
+          (forall x. x = p \/ x = Not p ==> x IN B) /\
+          ~(exists v. forall p'. p' = p \/ p' = Not p ==> pholds v p') [sufficient8]
+          proof
+            thus forall x. x = p \/ x = Not p ==> x IN B by ASM_MESON_TAC [], hyp, hyp2;
+            thus ~(exists v. forall p'. p' = p \/ p' = Not p ==> pholds v p')
+            proof
+              now [sufficient9]
+                let v be form->bool;
+                thus (forall p'. p' = p \/ p' = Not p ==> pholds v p') ==> false
+                proof
+                  exists p'. p' = p /\ ~pholds v p' \/ p' = Not p /\ ~pholds v p' [sufficient11] by (REWRITE_TAC [EXISTS_OR_THM; UNWIND_THM2; PHOLDS] THEN CONV_TAC TAUT), hyp, hyp2;
+                  exists p'. (p' = p \/ p' = Not p) /\ ~pholds v p' [sufficient10] by REWRITE_TAC [TAUT `(a \/ b) /\ c <=> a /\ c \/ b /\ c`], sufficient11;
+                qed by REWRITE_TAC [NOT_FORALL_THM; NOT_IMP; DE_MORGAN_THM], sufficient10;
+              end;
+            qed by DISCH_THEN (CHOOSE_THEN MP_TAC), hyp, hyp2, sufficient9;
+          end;
+          ~((forall x. x = p \/ x = Not p ==> x IN B)
+            ==> (exists v. forall p'. p' = p \/ p' = Not p ==> pholds v p')) [sufficient7] by REWRITE_TAC [NOT_IMP], sufficient8;
+          ~({p, Not p} SUBSET B ==> psatisfiable {p, Not p}) [sufficient6] by REWRITE_TAC [psatisfiable; IN_INSERT; SUBSET; NOT_IN_EMPTY], sufficient7;
+          ({p, Not p} SUBSET B /\ FINITE {p, Not p} ==> psatisfiable {p, Not p})
+          ==> false [sufficient5] by REWRITE_TAC [FINITE_INSERT; FINITE_RULES], sufficient6;
+          ~(forall B'. B' SUBSET B /\ FINITE B' ==> psatisfiable B') [sufficient4] by DISCH_THEN ((o) MP_TAC (SPEC `{ p, (Not p) }`)), hyp, hyp2, sufficient5;
+          finsat B ==> false [sufficient3] by REWRITE_TAC [finsat], sufficient4;
+        qed by MATCH_MP_TAC, sufficient3, hyp;
+      end;
+    qed by DISCH_TAC, hyp, sufficient2;
+  end;
+qed by MATCH_MP_TAC (TAUT `(a \/ b) /\ ~(a /\ b) ==> (b <=> ~a)`), sufficient;
 |miz}));;
 
 let FINSAT_DEDUCTION = Miz3_inline.prove
@@ -2350,773 +1041,246 @@ let FINSAT_DEDUCTION = Miz3_inline.prove
    ==> !p. p IN B <=> ?A. FINITE(A) /\ A SUBSET B /\
                         !v. (!q. q IN A ==> pholds v q) ==> pholds v p`,
   ("@binding:Logic/fol_prop.ml:187:4:FINSAT_DEDUCTION:0", {miz|parameter B be form->bool;
-(finsat:(form->bool)->bool) (B:form->bool) /\
-(!(C:form->bool).
-     (B:form->bool) SUBSET (C:form->bool) /\
-     (finsat:(form->bool)->bool) (C:form->bool)
-     ==> (C:form->bool) = (B:form->bool))
-==> (!(p:form).
-         ((p:form) IN (B:form->bool)) =
-         (?(A:form->bool).
-              (FINITE:(form->bool)->bool) (A:form->bool) /\
-              (A:form->bool) SUBSET (B:form->bool) /\
-              (!(v:form->bool).
-                   (!(q:form).
-                        (q:form) IN (A:form->bool)
-                        ==> (pholds:(form->bool)->form->bool)
-                            (v:form->bool)
-                            (q:form))
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (p:form)))) [1]
+finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B)
+==> (forall p.
+         p IN B <=>
+         (exists A.
+              FINITE A /\
+              A SUBSET B /\
+              (forall v.
+                   (forall q. q IN A ==> pholds v q) ==> pholds v p)))
 proof
-  !(p:form).
-      (!(C:form->bool).
-           (B:form->bool) SUBSET (C:form->bool) /\
-           (finsat:(form->bool)->bool) (C:form->bool)
-           ==> (C:form->bool) = (B:form->bool))
-      ==> (finsat:(form->bool)->bool) (B:form->bool)
-      ==> ((p:form) IN (B:form->bool)) =
-          (?(A:form->bool).
-               (FINITE:(form->bool)->bool) (A:form->bool) /\
-               (A:form->bool) SUBSET (B:form->bool) /\
-               (!(v:form->bool).
-                    (!(q:form).
-                         (q:form) IN (A:form->bool)
-                         ==> (pholds:(form->bool)->form->bool)
-                             (v:form->bool)
-                             (q:form))
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (p:form))) [2]
+  assume finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B) [hyp];
+  finsat B [part] by MESON_TAC, hyp;
+  forall C. B SUBSET C /\ finsat C ==> C = B [part2] by MESON_TAC, hyp;
+  let p be form;
+  now [forward]
+    assume p IN B [hyp2];
+    thus exists A.
+        FINITE A /\
+        A SUBSET B /\
+        (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v p)
+    proof
+      take {p};
+      {p} SUBSET B /\
+      (forall v. (forall q. q IN {p} ==> pholds v q) ==> pholds v p) [sufficient] by (REWRITE_TAC [SUBSET; IN_INSERT; NOT_IN_EMPTY] THEN ASM_MESON_TAC []), part, part2, hyp2;
+    qed by REWRITE_TAC [FINITE_INSERT; FINITE_RULES], sufficient;
+  end;
+  (exists A.
+       FINITE A /\
+       A SUBSET B /\
+       (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v p))
+  ==> p IN B [backward]
   proof
-    let p be form;
-    assume !(C:form->bool).
-               (B:form->bool) SUBSET (C:form->bool) /\
-               (finsat:(form->bool)->bool) (C:form->bool)
-               ==> (C:form->bool) = (B:form->bool) [3];
-    assume (finsat:(form->bool)->bool) (B:form->bool) [4];
-    (p:form) IN (B:form->bool)
-    ==> (?(A:form->bool).
-             (FINITE:(form->bool)->bool) (A:form->bool) /\
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (!(v:form->bool).
-                  (!(q:form).
-                       (q:form) IN (A:form->bool)
-                       ==> (pholds:(form->bool)->form->bool)
-                           (v:form->bool)
-                           (q:form))
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (p:form))) [5]
-    proof
-      assume (p:form) IN (B:form->bool) [6];
-      (!(x:form). (x:form) = (p:form) ==> (x:form) IN (B:form->bool)) /\
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) = (p:form)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               (p:form)) [7]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),4,3,6;
-      {(p:form)} SUBSET (B:form->bool) /\
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN {(p:form)}
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               (p:form)) [8]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_INSERT; NOT_IN_EMPTY]),4,3,6,7;
-      (FINITE:(form->bool)->bool) {(p:form)} /\
-      {(p:form)} SUBSET (B:form->bool) /\
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN {(p:form)}
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               (p:form)) [9]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FINITE_INSERT; FINITE_RULES]),4,3,6,8;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "{p:form}")),4,3,6,9;
-    !(A:form->bool).
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (p:form))
-        ==> (A:form->bool) SUBSET (B:form->bool)
-        ==> (FINITE:(form->bool)->bool) (A:form->bool)
-        ==> (p:form) IN (B:form->bool) [10]
-    proof
+    now [sufficient2]
       let A be form->bool;
-      assume !(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (p:form) [11];
-      assume (A:form->bool) SUBSET (B:form->bool) [12];
-      assume (FINITE:(form->bool)->bool) (A:form->bool) [13];
-      (B:form->bool) SUBSET (p:form) INSERT (B:form->bool) [14]
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SET_TAC []),4,3,13,12,11;
-      !(A1:form->bool).
-          ~(psatisfiable:(form->bool)->bool) (A1:form->bool)
-          ==> (FINITE:(form->bool)->bool) (A1:form->bool)
-          ==> (A1:form->bool) SUBSET (p:form) INSERT (B:form->bool)
-          ==> (?(B':form->bool).
-                   ((B':form->bool) SUBSET (B:form->bool) /\
-                    (FINITE:(form->bool)->bool) (B':form->bool)) /\
-                   ~(psatisfiable:(form->bool)->bool) (B':form->bool)) [15]
+      assume FINITE A [hyp3];
+      assume A SUBSET B [hyp4];
+      assume forall v. (forall q. q IN A ==> pholds v q) ==> pholds v p [hyp5];
+      thus p IN B
       proof
-        let A1 be form->bool;
-        assume ~(psatisfiable:(form->bool)->bool) (A1:form->bool) [16];
-        assume (FINITE:(form->bool)->bool) (A1:form->bool) [17];
-        assume (A1:form->bool) SUBSET (p:form) INSERT (B:form->bool) [18];
-        (A:form->bool) UNION (A1:form->bool) DELETE (p:form) SUBSET
-        (B:form->bool) [19]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASSUM_LIST SET_TAC),3,13,12,11,18,17,16;
-        ~(?(v:form->bool).
-              !(p:form).
-                  (p:form) IN (A1:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (p:form))
-        ==> (!(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (p:form))
-        ==> ~(?(v:form->bool).
-                  !(p':form).
-                      (p':form) IN (A:form->bool) \/
-                      (p':form) IN (A1:form->bool) /\
-                      ~((p':form) = (p:form))
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (p':form)) [20]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (MESON_TAC []),3,13,12,18,17;
-        ~(psatisfiable:(form->bool)->bool) (A1:form->bool)
-        ==> (!(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (p:form))
-        ==> ~(psatisfiable:(form->bool)->bool)
-             ((A:form->bool) UNION (A1:form->bool) DELETE (p:form)) [21]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [psatisfiable; IN_UNION; IN_DELETE]),3,13,12,18,17,20;
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (p:form))
-        ==> ~(psatisfiable:(form->bool)->bool)
-             ((A:form->bool) UNION (A1:form->bool) DELETE (p:form)) [22]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(psatisfiable A1)")),3,13,12,18,17,16,21;
-        ~(psatisfiable:(form->bool)->bool)
-         ((A:form->bool) UNION (A1:form->bool) DELETE (p:form)) [23]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!v. (!q. q IN A ==> pholds v q) ==> pholds v p")),3,13,12,11,18,17,16,22;
-        (A:form->bool) UNION (A1:form->bool) DELETE (p:form) SUBSET
-        (B:form->bool) /\
-        ~(psatisfiable:(form->bool)->bool)
-         ((A:form->bool) UNION (A1:form->bool) DELETE (p:form)) [24]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,13,12,11,18,17,16,19,23;
-        ((A:form->bool) UNION (A1:form->bool) DELETE (p:form) SUBSET
-         (B:form->bool) /\
-         (FINITE:(form->bool)->bool)
-         ((A:form->bool) UNION (A1:form->bool) DELETE (p:form))) /\
-        ~(psatisfiable:(form->bool)->bool)
-         ((A:form->bool) UNION (A1:form->bool) DELETE (p:form)) [25]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_UNION; FINITE_DELETE]),3,13,12,11,18,17,16,24;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(A:form->bool) UNION (A1 DELETE p)")),3,13,12,11,18,17,16,25;
-      (?(B':form->bool).
-           ((B':form->bool) SUBSET (p:form) INSERT (B:form->bool) /\
-            (FINITE:(form->bool)->bool) (B':form->bool)) /\
-           ~(psatisfiable:(form->bool)->bool) (B':form->bool))
-      ==> (?(B':form->bool).
-               ((B':form->bool) SUBSET (B:form->bool) /\
-                (FINITE:(form->bool)->bool) (B':form->bool)) /\
-               ~(psatisfiable:(form->bool)->bool) (B':form->bool)) [26]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "A1:form->bool") STRIP_ASSUME_TAC)),3,13,12,11,15;
-      ~(finsat:(form->bool)->bool) ((p:form) INSERT (B:form->bool))
-      ==> ~(finsat:(form->bool)->bool) (B:form->bool) [27]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [finsat; NOT_FORALL_THM; NOT_IMP]),3,13,12,11,26;
-      (finsat:(form->bool)->bool) (B:form->bool)
-      ==> (finsat:(form->bool)->bool) ((p:form) INSERT (B:form->bool)) [28]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC CONTRAPOS_CONV),3,13,12,11,27;
-      (finsat:(form->bool)->bool) ((p:form) INSERT (B:form->bool)) [29]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "finsat B")),4,3,13,12,11,28;
-      (B:form->bool) SUBSET (p:form) INSERT (B:form->bool) /\
-      (finsat:(form->bool)->bool) ((p:form) INSERT (B:form->bool)) [30]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,13,12,11,14,29;
-      (p:form) INSERT (B:form->bool) = (B:form->bool) [31]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,13,12,11,30;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [ABSORPTION]),4,3,13,12,11,31;
-    (?(A:form->bool).
-         (FINITE:(form->bool)->bool) (A:form->bool) /\
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (!(v:form->bool).
-              (!(q:form).
-                   (q:form) IN (A:form->bool)
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (q:form))
-              ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                  (p:form)))
-    ==> (p:form) IN (B:form->bool) [32]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,10;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,5,32;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+        B SUBSET p INSERT B /\ finsat (p INSERT B) [sufficient4]
+        proof
+          thus B SUBSET p INSERT B by SET_TAC [], part, part2, hyp3, hyp4, hyp5;
+          thus finsat (p INSERT B)
+          proof
+            now [sufficient8]
+              let A1 be form->bool;
+              assume A1 SUBSET p INSERT B [hyp6];
+              assume FINITE A1 [hyp7];
+              assume ~psatisfiable A1 [hyp8];
+              thus exists B'. (B' SUBSET B /\ FINITE B') /\ ~psatisfiable B'
+              proof
+                take A UNION A1 DELETE p;
+                A UNION A1 DELETE p SUBSET B /\ ~psatisfiable (A UNION A1 DELETE p) [sufficient9]
+                proof
+                  thus A UNION A1 DELETE p SUBSET B by ASSUM_LIST SET_TAC, part2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+                  thus ~psatisfiable (A UNION A1 DELETE p)
+                  proof
+                    ~psatisfiable A1
+                    ==> (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v p)
+                    ==> ~psatisfiable (A UNION A1 DELETE p) [sufficient11] by (REWRITE_TAC [psatisfiable; IN_UNION; IN_DELETE] THEN MESON_TAC []), part2, hyp3, hyp4, hyp6, hyp7;
+                    (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v p)
+                    ==> ~psatisfiable (A UNION A1 DELETE p) [sufficient10] by MATCH_MP_TAC, sufficient11, hyp8;
+                  qed by MATCH_MP_TAC, sufficient10, hyp5;
+                end;
+              qed by ASM_REWRITE_TAC [FINITE_UNION; FINITE_DELETE], part2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient9;
+            end;
+            (exists B'. (B' SUBSET p INSERT B /\ FINITE B') /\ ~psatisfiable B')
+            ==> (exists B'. (B' SUBSET B /\ FINITE B') /\ ~psatisfiable B') [sufficient7] by DISCH_THEN (X_CHOOSE_THEN `A1:form->bool` STRIP_ASSUME_TAC), part2, hyp3, hyp4, hyp5, sufficient8;
+            ~finsat (p INSERT B) ==> ~finsat B [sufficient6] by REWRITE_TAC [finsat; NOT_FORALL_THM; NOT_IMP], sufficient7;
+            finsat B ==> finsat (p INSERT B) [sufficient5] by CONV_TAC CONTRAPOS_CONV, part2, hyp3, hyp4, hyp5, sufficient6;
+          qed by MATCH_MP_TAC, sufficient5, part;
+        end;
+        p INSERT B = B [sufficient3] by FIRST_ASSUM MATCH_MP_TAC, part, part2, hyp3, hyp4, hyp5, sufficient4;
+      qed by REWRITE_TAC [ABSORPTION], sufficient3;
+    end;
+  qed by STRIP_TAC, part, part2, sufficient2;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let FINSAT_MAX_CONSISTENT = Miz3_inline.prove
  (`finsat(B) /\ (!C. B SUBSET C /\ finsat(C) ==> (C = B))
    ==> ~(False IN B)`,
   ("@binding:Logic/fol_prop.ml:210:4:FINSAT_MAX_CONSISTENT:0", {miz|parameter B be form->bool;
-(finsat:(form->bool)->bool) (B:form->bool) /\
-(!(C:form->bool).
-     (B:form->bool) SUBSET (C:form->bool) /\
-     (finsat:(form->bool)->bool) (C:form->bool)
-     ==> (C:form->bool) = (B:form->bool))
-==> ~((False:form) IN (B:form->bool)) [1]
+finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B)
+==> ~(False IN B)
 proof
-  (False:form) IN (B:form->bool)
-  ==> ~(finsat:(form->bool)->bool) (B:form->bool) [2]
+  False IN B ==> ~finsat B [sufficient3]
   proof
-    assume (False:form) IN (B:form->bool) [3];
-    !(x:form). (x:form) = (False:form) ==> (x:form) IN (B:form->bool) [4]
-    proof
+    assume False IN B [hyp];
+    now [first]
       let x be form;
-      assume (x:form) = (False:form) [5];
-    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),3,5;
-    !(v:form->bool).
-        ?(p:form).
-            (p:form) = (False:form) /\
-            ~(pholds:(form->bool)->form->bool) (v:form->bool) (p:form) [6]
-    proof
+      assume x = False [hyp2];
+      thus x IN B by ASM_REWRITE_TAC [], hyp, hyp2;
+    end;
+    now [second]
       let v be form->bool;
-      ?(p:form).
-          (p:form) = (False:form) /\
-          ~(pholds:(form->bool)->form->bool) (v:form->bool) (p:form) [7]
-        by MIZ3_HOL_CONTEXT [""] (MESON_TAC [PHOLDS]),3;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,7;
-    (!(x:form). (x:form) = (False:form) ==> (x:form) IN (B:form->bool)) /\
-    (!(v:form->bool).
-         ?(p:form).
-             (p:form) = (False:form) /\
-             ~(pholds:(form->bool)->form->bool) (v:form->bool) (p:form)) [8]
-      by MIZ3_HOL_BRANCHES [""] 2 (REPEAT STRIP_TAC),3,4,6;
-    ~((!(x:form).
-           (x:form) = (False:form) ==> (x:form) IN (B:form->bool))
-      ==> (?(v:form->bool).
-               !(p:form).
-                   (p:form) = (False:form)
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (p:form))) [9]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [NOT_IMP; NOT_FORALL_THM; NOT_EXISTS_THM]),3,8;
-    ~({(False:form)} SUBSET (B:form->bool)
-      ==> (?(v:form->bool).
-               !(p:form).
-                   (p:form) IN {(False:form)}
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (p:form))) [10]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SUBSET; IN_INSERT; NOT_IN_EMPTY]),3,9;
-    ({(False:form)} SUBSET (B:form->bool) /\
-     (FINITE:(form->bool)->bool) {(False:form)}
-     ==> (psatisfiable:(form->bool)->bool) {(False:form)})
-    ==> (F:bool) [11]
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [FINITE_INSERT; FINITE_RULES; psatisfiable]),3,10;
-    ~(!(B':form->bool).
-          (B':form->bool) SUBSET (B:form->bool) /\
-          (FINITE:(form->bool)->bool) (B':form->bool)
-          ==> (psatisfiable:(form->bool)->bool) (B':form->bool)) [12]
-      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "{False}")))),3,11;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [finsat]),3,12;
-  ~ ~((False:form) IN (B:form->bool))
-  ==> ~(finsat:(form->bool)->bool) (B:form->bool) [13]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC []),2;
-  (finsat:(form->bool)->bool) (B:form->bool)
-  ==> ~((False:form) IN (B:form->bool)) [14]
-    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CONTRAPOS_CONV),13;
-qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT1)),14;
+      thus exists p. p = False /\ ~pholds v p by MESON_TAC [PHOLDS], hyp;
+    end;
+    (forall x. x = False ==> x IN B) /\
+    (forall v. exists p. p = False /\ ~pholds v p) [sufficient8] by REPEAT STRIP_TAC, hyp, first, second;
+    ~((forall x. x = False ==> x IN B)
+      ==> (exists v. forall p. p = False ==> pholds v p)) [sufficient7] by REWRITE_TAC [NOT_IMP; NOT_FORALL_THM; NOT_EXISTS_THM], sufficient8;
+    ~({False} SUBSET B
+      ==> (exists v. forall p. p IN {False} ==> pholds v p)) [sufficient6] by REWRITE_TAC [SUBSET; IN_INSERT; NOT_IN_EMPTY], sufficient7;
+    ({False} SUBSET B /\ FINITE {False} ==> psatisfiable {False}) ==> false [sufficient5] by ASM_REWRITE_TAC [FINITE_INSERT; FINITE_RULES; psatisfiable], hyp, sufficient6;
+    ~(forall B'. B' SUBSET B /\ FINITE B' ==> psatisfiable B') [sufficient4] by DISCH_THEN ((o) MP_TAC (SPEC `{False}`)), hyp, sufficient5;
+  qed by REWRITE_TAC [finsat], sufficient4;
+  ~ ~(False IN B) ==> ~finsat B [sufficient2] by REWRITE_TAC [], sufficient3;
+  finsat B ==> ~(False IN B) [sufficient] by CONV_TAC CONTRAPOS_CONV, sufficient2;
+qed by DISCH_THEN ((o) MP_TAC CONJUNCT1), sufficient;
 |miz}));;
 
 let FINSAT_MAX_HOMO = Miz3_inline.prove
  (`finsat(B) /\ (!C. B SUBSET C /\ finsat(C) ==> (C = B))
    ==> !p q. (p --> q) IN B <=> p IN B ==> q IN B`,
   ("@binding:Logic/fol_prop.ml:222:4:FINSAT_MAX_HOMO:0", {miz|parameter B be form->bool;
-(finsat:(form->bool)->bool) (B:form->bool) /\
-(!(C:form->bool).
-     (B:form->bool) SUBSET (C:form->bool) /\
-     (finsat:(form->bool)->bool) (C:form->bool)
-     ==> (C:form->bool) = (B:form->bool))
-==> (!(p:form) (q:form).
-         ((p:form) --> (q:form) IN (B:form->bool)) =
-         ((p:form) IN (B:form->bool) ==> (q:form) IN (B:form->bool))) [1]
+finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B)
+==> (forall p q. p --> q IN B <=> p IN B ==> q IN B)
 proof
-  assume (finsat:(form->bool)->bool) (B:form->bool) /\
-         (!(C:form->bool).
-              (B:form->bool) SUBSET (C:form->bool) /\
-              (finsat:(form->bool)->bool) (C:form->bool)
-              ==> (C:form->bool) = (B:form->bool)) [2];
-  !(p:form) (q:form).
-      ((p:form) --> (q:form) IN (B:form->bool)) =
-      ((p:form) IN (B:form->bool) ==> (q:form) IN (B:form->bool)) [3]
+  assume finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B) [hyp];
+  let p q be form;
+  p --> q IN B ==> p IN B ==> q IN B [forward]
   proof
-    let p q be form;
-    !(A1:form->bool).
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A1:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 ((p:form) --> (q:form)))
-        ==> (A1:form->bool) SUBSET (B:form->bool)
-        ==> (FINITE:(form->bool)->bool) (A1:form->bool)
-        ==> (?(A:form->bool).
-                 (FINITE:(form->bool)->bool) (A:form->bool) /\
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (!(v:form->bool).
-                      (!(q:form).
-                           (q:form) IN (A:form->bool)
-                           ==> (pholds:(form->bool)->form->bool)
-                               (v:form->bool)
-                               (q:form))
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (p:form)))
-        ==> (?(A:form->bool).
-                 (FINITE:(form->bool)->bool) (A:form->bool) /\
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (!(v:form->bool).
-                      (!(q:form).
-                           (q:form) IN (A:form->bool)
-                           ==> (pholds:(form->bool)->form->bool)
-                               (v:form->bool)
-                               (q:form))
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))) [4]
-    proof
+    now [sufficient2]
       let A1 be form->bool;
-      assume !(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A1:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     ((p:form) --> (q:form)) [5];
-      assume (A1:form->bool) SUBSET (B:form->bool) [6];
-      assume (FINITE:(form->bool)->bool) (A1:form->bool) [7];
-      !(A2:form->bool).
-          (!(v:form->bool).
-               (!(q:form).
-                    (q:form) IN (A2:form->bool)
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (q:form))
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (p:form))
-          ==> (A2:form->bool) SUBSET (B:form->bool)
-          ==> (FINITE:(form->bool)->bool) (A2:form->bool)
-          ==> (?(A:form->bool).
-                   (FINITE:(form->bool)->bool) (A:form->bool) /\
-                   (A:form->bool) SUBSET (B:form->bool) /\
-                   (!(v:form->bool).
-                        (!(q:form).
-                             (q:form) IN (A:form->bool)
-                             ==> (pholds:(form->bool)->form->bool)
-                                 (v:form->bool)
-                                 (q:form))
-                        ==> (pholds:(form->bool)->form->bool)
-                            (v:form->bool)
-                            (q:form))) [8]
+      assume FINITE A1 [hyp2];
+      assume A1 SUBSET B [hyp3];
+      assume forall v. (forall q. q IN A1 ==> pholds v q) ==> pholds v (p --> q) [hyp4];
+      thus (exists A.
+           FINITE A /\
+           A SUBSET B /\
+           (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v p))
+      ==> (exists A.
+               FINITE A /\
+               A SUBSET B /\
+               (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v q))
       proof
-        let A2 be form->bool;
-        assume !(v:form->bool).
-                   (!(q:form).
-                        (q:form) IN (A2:form->bool)
-                        ==> (pholds:(form->bool)->form->bool)
-                            (v:form->bool)
-                            (q:form))
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (p:form) [9];
-        assume (A2:form->bool) SUBSET (B:form->bool) [10];
-        assume (FINITE:(form->bool)->bool) (A2:form->bool) [11];
-        (A1:form->bool) UNION (A2:form->bool) SUBSET (B:form->bool) [12]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASSUM_LIST SET_TAC),2,7,6,5,11,10,9;
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A1:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (p:form)
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (q:form))
-        ==> (!(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A2:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (p:form))
-        ==> (!(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A1:form->bool) \/
-                      (q:form) IN (A2:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (q:form)) [13]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (MESON_TAC []),2,7,6,11,10;
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A1:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 ((p:form) --> (q:form)))
-        ==> (!(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A2:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (p:form))
-        ==> (!(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A1:form->bool) UNION (A2:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (q:form)) [14]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [entails; IN_UNION; PHOLDS]),2,7,6,11,10,13;
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A2:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (p:form))
-        ==> (!(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A1:form->bool) UNION (A2:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (q:form)) [15]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
-  (parse_term "!v. (!q. q IN A1 ==> pholds v q) ==> pholds v (p --> q)")),2,7,6,5,11,10,14;
-        !(v:form->bool).
-            (!(q:form).
-                 (q:form) IN (A1:form->bool) UNION (A2:form->bool)
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (q:form))
-            ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                (q:form) [16]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!v. (!q. q IN A2 ==> pholds v q) ==> pholds v p")),2,7,6,5,11,10,9,15;
-        (A1:form->bool) UNION (A2:form->bool) SUBSET (B:form->bool) /\
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A1:form->bool) UNION (A2:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (q:form)) [17]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),2,7,6,5,11,10,9,12,16;
-        (FINITE:(form->bool)->bool)
-        ((A1:form->bool) UNION (A2:form->bool)) /\
-        (A1:form->bool) UNION (A2:form->bool) SUBSET (B:form->bool) /\
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A1:form->bool) UNION (A2:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (q:form)) [18]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_UNION]),2,7,6,5,11,10,9,17;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(A1:form->bool) UNION A2")),2,7,6,5,11,10,9,18;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "A2:form->bool") STRIP_ASSUME_TAC)),2,7,6,5,8;
-    (?(A:form->bool).
-         (FINITE:(form->bool)->bool) (A:form->bool) /\
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (!(v:form->bool).
-              (!(q:form).
-                   (q:form) IN (A:form->bool)
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (q:form))
-              ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                  ((p:form) --> (q:form))))
-    ==> (?(A:form->bool).
-             (FINITE:(form->bool)->bool) (A:form->bool) /\
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (!(v:form->bool).
-                  (!(q:form).
-                       (q:form) IN (A:form->bool)
-                       ==> (pholds:(form->bool)->form->bool)
-                           (v:form->bool)
-                           (q:form))
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (p:form)))
-    ==> (?(A:form->bool).
-             (FINITE:(form->bool)->bool) (A:form->bool) /\
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (!(v:form->bool).
-                  (!(q:form).
-                       (q:form) IN (A:form->bool)
-                       ==> (pholds:(form->bool)->form->bool)
-                           (v:form->bool)
-                           (q:form))
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))) [19]
-      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "A1:form->bool") STRIP_ASSUME_TAC)),2,4;
-    (p:form) --> (q:form) IN (B:form->bool)
-    ==> (p:form) IN (B:form->bool)
-    ==> (q:form) IN (B:form->bool) [20]
-      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_DEDUCTION th])),2,19;
-    !(A:form->bool).
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 ((Not:form->form) (p:form)))
-        ==> (A:form->bool) SUBSET (B:form->bool)
-        ==> (FINITE:(form->bool)->bool) (A:form->bool)
-        ==> (?(A:form->bool).
-                 (FINITE:(form->bool)->bool) (A:form->bool) /\
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (!(v:form->bool).
-                      (!(q:form).
-                           (q:form) IN (A:form->bool)
-                           ==> (pholds:(form->bool)->form->bool)
-                               (v:form->bool)
-                               (q:form))
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          ((p:form) --> (q:form)))) [21]
-    proof
+        now [sufficient3]
+          let A2 be form->bool;
+          assume FINITE A2 [hyp5];
+          assume A2 SUBSET B [hyp6];
+          assume forall v. (forall q. q IN A2 ==> pholds v q) ==> pholds v p [hyp7];
+          thus exists A.
+              FINITE A /\
+              A SUBSET B /\
+              (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v q)
+          proof
+            take A1 UNION A2;
+            A1 UNION A2 SUBSET B /\
+            (forall v. (forall q. q IN A1 UNION A2 ==> pholds v q) ==> pholds v q) [sufficient4]
+            proof
+              thus A1 UNION A2 SUBSET B by ASSUM_LIST SET_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7;
+              thus forall v. (forall q. q IN A1 UNION A2 ==> pholds v q) ==> pholds v q
+              proof
+                (forall v. (forall q. q IN A1 ==> pholds v q) ==> pholds v (p --> q))
+                ==> (forall v. (forall q. q IN A2 ==> pholds v q) ==> pholds v p)
+                ==> (forall v.
+                         (forall q. q IN A1 UNION A2 ==> pholds v q) ==> pholds v q) [sufficient6] by (REWRITE_TAC [entails; IN_UNION; PHOLDS] THEN MESON_TAC []), hyp, hyp2, hyp3, hyp5, hyp6;
+                (forall v. (forall q. q IN A2 ==> pholds v q) ==> pholds v p)
+                ==> (forall v.
+                         (forall q. q IN A1 UNION A2 ==> pholds v q) ==> pholds v q) [sufficient5] by MATCH_MP_TAC, sufficient6, hyp4;
+              qed by MATCH_MP_TAC, sufficient5, hyp7;
+            end;
+          qed by ASM_REWRITE_TAC [FINITE_UNION], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+        end;
+      qed by DISCH_THEN (X_CHOOSE_THEN `A2:form->bool` STRIP_ASSUME_TAC), hyp, hyp2, hyp3, hyp4, sufficient3;
+    end;
+    (exists A.
+         FINITE A /\
+         A SUBSET B /\
+         (forall v.
+              (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q)))
+    ==> (exists A.
+             FINITE A /\
+             A SUBSET B /\
+             (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v p))
+    ==> (exists A.
+             FINITE A /\
+             A SUBSET B /\
+             (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v q)) [sufficient] by DISCH_THEN (X_CHOOSE_THEN `A1:form->bool` STRIP_ASSUME_TAC), hyp, sufficient2;
+  qed by FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_DEDUCTION th]), hyp, sufficient;
+  (p IN B ==> q IN B) ==> p --> q IN B [backward]
+  proof
+    now [first]
       let A be form->bool;
-      assume !(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     ((Not:form->form) (p:form)) [22];
-      assume (A:form->bool) SUBSET (B:form->bool) [23];
-      assume (FINITE:(form->bool)->bool) (A:form->bool) [24];
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN (A:form->bool)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> ~(pholds:(form->bool)->form->bool) (v:form->bool)
-                (p:form))
-      ==> (!(v:form->bool).
-               (!(q:form).
-                    (q:form) IN (A:form->bool)
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (q:form))
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (p:form)
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (q:form)) [25]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC []),2,24,23;
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN (A:form->bool)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               ((Not:form->form) (p:form)))
-      ==> (!(v:form->bool).
-               (!(q:form).
-                    (q:form) IN (A:form->bool)
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (q:form))
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   ((p:form) --> (q:form))) [26]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [PHOLDS]),2,24,23,25;
-      !(v:form->bool).
-          (!(q:form).
-               (q:form) IN (A:form->bool)
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (q:form))
-          ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-              ((p:form) --> (q:form)) [27]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_forall)) concl)),2,24,23,22,26;
-      (FINITE:(form->bool)->bool) (A:form->bool) /\
-      (A:form->bool) SUBSET (B:form->bool) /\
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN (A:form->bool)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               ((p:form) --> (q:form))) [28]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,24,23,22,27;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "A:form->bool")),2,24,23,22,28;
-    !(A:form->bool).
-        (!(v:form->bool).
-             (!(q:form).
-                  (q:form) IN (A:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      (q:form))
-             ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                 (q:form))
-        ==> (A:form->bool) SUBSET (B:form->bool)
-        ==> (FINITE:(form->bool)->bool) (A:form->bool)
-        ==> (?(A:form->bool).
-                 (FINITE:(form->bool)->bool) (A:form->bool) /\
-                 (A:form->bool) SUBSET (B:form->bool) /\
-                 (!(v:form->bool).
-                      (!(q:form).
-                           (q:form) IN (A:form->bool)
-                           ==> (pholds:(form->bool)->form->bool)
-                               (v:form->bool)
-                               (q:form))
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          ((p:form) --> (q:form)))) [29]
-    proof
+      assume FINITE A [hyp8];
+      assume A SUBSET B [hyp9];
+      assume forall v. (forall q. q IN A ==> pholds v q) ==> pholds v (Not p) [hyp10];
+      thus exists A.
+          FINITE A /\
+          A SUBSET B /\
+          (forall v.
+               (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q))
+      proof
+        (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v (Not p))
+        ==> (forall v.
+                 (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q)) [sufficient12] by (REWRITE_TAC [PHOLDS] THEN MESON_TAC []), hyp, hyp8, hyp9;
+        forall v. (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q) [sufficient11] by MATCH_MP_TAC, sufficient12, hyp10;
+        FINITE A /\
+        A SUBSET B /\
+        (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q)) [sufficient10] by ASM_REWRITE_TAC [], hyp, hyp8, hyp9, hyp10, sufficient11;
+      qed by EXISTS_TAC `A:form->bool`, hyp, hyp8, hyp9, hyp10, sufficient10;
+    end;
+    now [second]
       let A be form->bool;
-      assume !(v:form->bool).
-                 (!(q:form).
-                      (q:form) IN (A:form->bool)
-                      ==> (pholds:(form->bool)->form->bool)
-                          (v:form->bool)
-                          (q:form))
-                 ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                     (q:form) [30];
-      assume (A:form->bool) SUBSET (B:form->bool) [31];
-      assume (FINITE:(form->bool)->bool) (A:form->bool) [32];
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN (A:form->bool)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               (q:form))
-      ==> (!(v:form->bool).
-               (!(q:form).
-                    (q:form) IN (A:form->bool)
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (q:form))
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (p:form)
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (q:form)) [33]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC []),2,32,31;
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN (A:form->bool)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               (q:form))
-      ==> (!(v:form->bool).
-               (!(q:form).
-                    (q:form) IN (A:form->bool)
-                    ==> (pholds:(form->bool)->form->bool)
-                        (v:form->bool)
-                        (q:form))
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   ((p:form) --> (q:form))) [34]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [PHOLDS]),2,32,31,33;
-      !(v:form->bool).
-          (!(q:form).
-               (q:form) IN (A:form->bool)
-               ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                   (q:form))
-          ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-              ((p:form) --> (q:form)) [35]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_forall)) concl)),2,32,31,30,34;
-      (FINITE:(form->bool)->bool) (A:form->bool) /\
-      (A:form->bool) SUBSET (B:form->bool) /\
-      (!(v:form->bool).
-           (!(q:form).
-                (q:form) IN (A:form->bool)
-                ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                    (q:form))
-           ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-               ((p:form) --> (q:form))) [36]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,32,31,30,35;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "A:form->bool")),2,32,31,30,36;
-    (?(A:form->bool).
-         (FINITE:(form->bool)->bool) (A:form->bool) /\
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (!(v:form->bool).
-              (!(q:form).
-                   (q:form) IN (A:form->bool)
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (q:form))
-              ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                  ((Not:form->form) (p:form)))) \/
-    (?(A:form->bool).
-         (FINITE:(form->bool)->bool) (A:form->bool) /\
-         (A:form->bool) SUBSET (B:form->bool) /\
-         (!(v:form->bool).
-              (!(q:form).
-                   (q:form) IN (A:form->bool)
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (q:form))
-              ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                  (q:form)))
-    ==> (?(A:form->bool).
-             (FINITE:(form->bool)->bool) (A:form->bool) /\
-             (A:form->bool) SUBSET (B:form->bool) /\
-             (!(v:form->bool).
-                  (!(q:form).
-                       (q:form) IN (A:form->bool)
-                       ==> (pholds:(form->bool)->form->bool)
-                           (v:form->bool)
-                           (q:form))
-                  ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                      ((p:form) --> (q:form)))) [37]
-      by MIZ3_HOL_BRANCHES [""] 2 (STRIP_TAC),2,21,29;
-    (Not:form->form) (p:form) IN (B:form->bool) \/
-    (q:form) IN (B:form->bool)
-    ==> (p:form) --> (q:form) IN (B:form->bool) [38]
-      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_DEDUCTION th])),2,37;
-    ~((p:form) IN (B:form->bool)) \/ (q:form) IN (B:form->bool)
-    ==> (p:form) --> (q:form) IN (B:form->bool) [39]
-      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM
-  (fun th -> REWRITE_TAC [GSYM (MATCH_MP FINSAT_MAX_COMPLETE_STRONG th)])),2,38;
-    ((p:form) IN (B:form->bool) ==> (q:form) IN (B:form->bool))
-    ==> (p:form) --> (q:form) IN (B:form->bool) [40]
-      by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC LAND_CONV [TAUT (parse_term "p ==> q <=> ~p \\/ q")]),2,39;
-  qed by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),2,20,40;
-qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT GEN_TAC),2,3;
+      assume FINITE A [hyp11];
+      assume A SUBSET B [hyp12];
+      assume forall v. (forall q. q IN A ==> pholds v q) ==> pholds v q [hyp13];
+      thus exists A.
+          FINITE A /\
+          A SUBSET B /\
+          (forall v.
+               (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q))
+      proof
+        (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v q)
+        ==> (forall v.
+                 (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q)) [sufficient15] by (REWRITE_TAC [PHOLDS] THEN MESON_TAC []), hyp, hyp11, hyp12;
+        forall v. (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q) [sufficient14] by MATCH_MP_TAC, sufficient15, hyp13;
+        FINITE A /\
+        A SUBSET B /\
+        (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q)) [sufficient13] by ASM_REWRITE_TAC [], hyp, hyp11, hyp12, hyp13, sufficient14;
+      qed by EXISTS_TAC `A:form->bool`, hyp, hyp11, hyp12, hyp13, sufficient13;
+    end;
+    (exists A.
+         FINITE A /\
+         A SUBSET B /\
+         (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v (Not p))) \/
+    (exists A.
+         FINITE A /\
+         A SUBSET B /\
+         (forall v. (forall q. q IN A ==> pholds v q) ==> pholds v q))
+    ==> (exists A.
+             FINITE A /\
+             A SUBSET B /\
+             (forall v.
+                  (forall q. q IN A ==> pholds v q) ==> pholds v (p --> q))) [sufficient9] by STRIP_TAC, hyp, first, second;
+    Not p IN B \/ q IN B ==> p --> q IN B [sufficient8] by FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_DEDUCTION th]), hyp, sufficient9;
+    ~(p IN B) \/ q IN B ==> p --> q IN B [sufficient7] by FIRST_ASSUM
+      (fun th -> REWRITE_TAC [GSYM (MATCH_MP FINSAT_MAX_COMPLETE_STRONG th)]), hyp, sufficient8;
+  qed by GEN_REWRITE_TAC LAND_CONV [TAUT `p ==> q <=> ~p \/ q`], hyp, sufficient7;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let COMPACT_PROP = Miz3_inline.prove
@@ -3124,190 +1288,60 @@ let COMPACT_PROP = Miz3_inline.prove
         ==> ?d. !r. r IN B ==> pholds(d) r)
    ==> ?d. !r. r IN A ==> pholds(d) r`,
   ("@binding:Logic/fol_prop.ml:243:4:COMPACT_PROP:0", {miz|parameter A be form->bool;
-(!(B:form->bool).
-     (FINITE:(form->bool)->bool) (B:form->bool) /\
-     (B:form->bool) SUBSET (A:form->bool)
-     ==> (?(d:form->bool).
-              !(r:form).
-                  (r:form) IN (B:form->bool)
-                  ==> (pholds:(form->bool)->form->bool) (d:form->bool)
-                      (r:form)))
-==> (?(d:form->bool).
-         !(r:form).
-             (r:form) IN (A:form->bool)
-             ==> (pholds:(form->bool)->form->bool) (d:form->bool)
-                 (r:form)) [1]
+(forall B.
+     FINITE B /\ B SUBSET A
+     ==> (exists d. forall r. r IN B ==> pholds d r))
+==> (exists d. forall r. r IN A ==> pholds d r)
 proof
-  assume !(B:form->bool).
-             (FINITE:(form->bool)->bool) (B:form->bool) /\
-             (B:form->bool) SUBSET (A:form->bool)
-             ==> (?(d:form->bool).
-                      !(r:form).
-                          (r:form) IN (B:form->bool)
-                          ==> (pholds:(form->bool)->form->bool)
-                              (d:form->bool)
-                              (r:form)) [2];
-  !(B:form->bool).
-      (B:form->bool) SUBSET (A:form->bool) /\
-      (FINITE:(form->bool)->bool) (B:form->bool)
-      ==> (?(v:form->bool).
-               !(p:form).
-                   (p:form) IN (B:form->bool)
-                   ==> (pholds:(form->bool)->form->bool) (v:form->bool)
-                       (p:form)) [3]
-    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),2;
-  (finsat:(form->bool)->bool) (A:form->bool) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [finsat; psatisfiable]),2,3;
-  !(B:form->bool).
-      (A:form->bool) SUBSET (B:form->bool) /\
-      (finsat:(form->bool)->bool) (B:form->bool) /\
-      (!(C:form->bool).
-           (B:form->bool) SUBSET (C:form->bool) /\
-           (finsat:(form->bool)->bool) (C:form->bool)
-           ==> (C:form->bool) = (B:form->bool))
-      ==> (?(d:form->bool).
-               !(r:form).
-                   (r:form) IN (A:form->bool)
-                   ==> (pholds:(form->bool)->form->bool) (d:form->bool)
-                       (r:form)) [5]
+  assume forall B.
+      FINITE B /\ B SUBSET A
+      ==> (exists d. forall r. r IN B ==> pholds d r) [hyp];
+  finsat A [first] by (REWRITE_TAC [finsat; psatisfiable] THEN ASM_MESON_TAC []), hyp;
+  (exists B.
+       A SUBSET B /\
+       finsat B /\
+       (forall C. B SUBSET C /\ finsat C ==> C = B))
+  ==> (exists d. forall r. r IN A ==> pholds d r) [second]
   proof
-    let B be form->bool;
-    (finsat:(form->bool)->bool) (B:form->bool) /\
-    (!(C:form->bool).
-         (B:form->bool) SUBSET (C:form->bool) /\
-         (finsat:(form->bool)->bool) (C:form->bool)
-         ==> (C:form->bool) = (B:form->bool))
-    ==> (A:form->bool) SUBSET (B:form->bool)
-    ==> (?(d:form->bool).
-             !(r:form).
-                 (r:form) IN (A:form->bool)
-                 ==> (pholds:(form->bool)->form->bool) (d:form->bool)
-                     (r:form)) [6]
-    proof
-      assume (finsat:(form->bool)->bool) (B:form->bool) /\
-             (!(C:form->bool).
-                  (B:form->bool) SUBSET (C:form->bool) /\
-                  (finsat:(form->bool)->bool) (C:form->bool)
-                  ==> (C:form->bool) = (B:form->bool)) [7];
-      assume (A:form->bool) SUBSET (B:form->bool) [8];
-      !(a0:form) (a1:form).
-          (pholds:(form->bool)->form->bool)
-          (\(p:form). (p:form) IN (B:form->bool))
-          (a0:form) =
-          ((a0:form) IN (B:form->bool)) /\
-          (pholds:(form->bool)->form->bool)
-          (\(p:form). (p:form) IN (B:form->bool))
-          (a1:form) =
-          ((a1:form) IN (B:form->bool))
-          ==> ((pholds:(form->bool)->form->bool)
-               (\(p:form). (p:form) IN (B:form->bool))
-               (a0:form)
-               ==> (pholds:(form->bool)->form->bool)
-                   (\(p:form). (p:form) IN (B:form->bool))
-                   (a1:form)) =
-              ((a0:form) IN (B:form->bool)
-               ==> (a1:form) IN (B:form->bool)) [9]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (SIMP_TAC []),2,8,7;
-      !(a0:form) (a1:form).
-          (pholds:(form->bool)->form->bool)
-          (\(p:form). (p:form) IN (B:form->bool))
-          (a0:form) =
-          ((a0:form) IN (B:form->bool)) /\
-          (pholds:(form->bool)->form->bool)
-          (\(p:form). (p:form) IN (B:form->bool))
-          (a1:form) =
-          ((a1:form) IN (B:form->bool))
-          ==> ((pholds:(form->bool)->form->bool)
-               (\(p:form). (p:form) IN (B:form->bool))
-               (a0:form)
-               ==> (pholds:(form->bool)->form->bool)
-                   (\(p:form). (p:form) IN (B:form->bool))
-                   (a1:form)) =
-              ((a0:form) --> (a1:form) IN (B:form->bool)) [10]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_MAX_HOMO th])),2,8,7,9;
-      ~((False:form) IN (B:form->bool)) /\
-      (!(a0:form) (a1:form).
-           (pholds:(form->bool)->form->bool)
-           (\(p:form). (p:form) IN (B:form->bool))
-           (a0:form) =
-           ((a0:form) IN (B:form->bool)) /\
-           (pholds:(form->bool)->form->bool)
-           (\(p:form). (p:form) IN (B:form->bool))
-           (a1:form) =
-           ((a1:form) IN (B:form->bool))
-           ==> ((pholds:(form->bool)->form->bool)
-                (\(p:form). (p:form) IN (B:form->bool))
-                (a0:form)
-                ==> (pholds:(form->bool)->form->bool)
-                    (\(p:form). (p:form) IN (B:form->bool))
-                    (a1:form)) =
-               ((a0:form) --> (a1:form) IN (B:form->bool))) [11]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_MAX_CONSISTENT th])),2,8,7,10;
-      (pholds:(form->bool)->form->bool)
-      (\(p:form). (p:form) IN (B:form->bool))
-      (False:form) =
-      ((False:form) IN (B:form->bool)) /\
-      (!(a0:num) (a1:(term)list).
-           (pholds:(form->bool)->form->bool)
-           (\(p:form). (p:form) IN (B:form->bool))
-           ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
-           ((Atom:num->(term)list->form) (a0:num) (a1:(term)list) IN
-            (B:form->bool))) /\
-      (!(a0:form) (a1:form).
-           (pholds:(form->bool)->form->bool)
-           (\(p:form). (p:form) IN (B:form->bool))
-           (a0:form) =
-           ((a0:form) IN (B:form->bool)) /\
-           (pholds:(form->bool)->form->bool)
-           (\(p:form). (p:form) IN (B:form->bool))
-           (a1:form) =
-           ((a1:form) IN (B:form->bool))
-           ==> (pholds:(form->bool)->form->bool)
-               (\(p:form). (p:form) IN (B:form->bool))
-               ((a0:form) --> (a1:form)) =
-               ((a0:form) --> (a1:form) IN (B:form->bool))) /\
-      (!(a0:num) (a1:form).
-           (pholds:(form->bool)->form->bool)
-           (\(p:form). (p:form) IN (B:form->bool))
-           (a1:form) =
-           ((a1:form) IN (B:form->bool))
-           ==> (pholds:(form->bool)->form->bool)
-               (\(p:form). (p:form) IN (B:form->bool))
-               ((!! :num->form->form) (a0:num) (a1:form)) =
-               ((!! :num->form->form) (a0:num) (a1:form) IN
-                (B:form->bool))) [12]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [pholds]),2,8,7,11;
-      !(r:form).
-          (pholds:(form->bool)->form->bool)
-          (\(p:form). (p:form) IN (B:form->bool))
-          (r:form) =
-          ((r:form) IN (B:form->bool)) [13]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC form_INDUCTION),2,8,7,12;
-      !(r:form).
-          (r:form) IN (A:form->bool)
-          ==> (pholds:(form->bool)->form->bool)
-              (\(p:form). (p:form) IN (B:form->bool))
-              (r:form) [14] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SUBGOAL_THEN (parse_term "!r. pholds (\\p. p IN B) r <=> r IN B")
-  (fun th -> ASM_MESON_TAC [th; SUBSET])),2,8,7,13;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "\\p:form. p IN B")),2,8,7,14;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (CONJUNCTS_THEN ASSUME_TAC)),2,6;
-  (?(B:form->bool).
-       (A:form->bool) SUBSET (B:form->bool) /\
-       (finsat:(form->bool)->bool) (B:form->bool) /\
-       (!(C:form->bool).
-            (B:form->bool) SUBSET (C:form->bool) /\
-            (finsat:(form->bool)->bool) (C:form->bool)
-            ==> (C:form->bool) = (B:form->bool)))
-  ==> (?(d:form->bool).
-           !(r:form).
-               (r:form) IN (A:form->bool)
-               ==> (pholds:(form->bool)->form->bool) (d:form->bool)
-                   (r:form)) [15]
-    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "B:form->bool") MP_TAC)),2,5;
-qed
-  by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "finsat(A)") ((o) MP_TAC (MATCH_MP FINSAT_MAX))),2,4,15;
+    now [sufficient]
+      let B be form->bool;
+      thus A SUBSET B /\ finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B)
+      ==> (exists d. forall r. r IN A ==> pholds d r)
+      proof
+        now [sufficient2]
+          assume A SUBSET B [hyp2];
+          assume finsat B /\ (forall C. B SUBSET C /\ finsat C ==> C = B) [hyp3];
+          thus exists d. forall r. r IN A ==> pholds d r
+          proof
+            take \p. p IN B;
+            forall a0 a1.
+                (pholds (\p. p IN B) a0 <=> a0 IN B) /\
+                (pholds (\p. p IN B) a1 <=> a1 IN B)
+                ==> (pholds (\p. p IN B) a0 ==> pholds (\p. p IN B) a1 <=>
+                     a0 --> a1 IN B) [sufficient6] by (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_MAX_HOMO th]) THEN SIMP_TAC []), hyp, hyp2, hyp3;
+            ~(False IN B) /\
+            (forall a0 a1.
+                 (pholds (\p. p IN B) a0 <=> a0 IN B) /\
+                 (pholds (\p. p IN B) a1 <=> a1 IN B)
+                 ==> (pholds (\p. p IN B) a0 ==> pholds (\p. p IN B) a1 <=>
+                      a0 --> a1 IN B)) [sufficient5] by FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP FINSAT_MAX_CONSISTENT th]), hyp, hyp2, hyp3, sufficient6;
+            (pholds (\p. p IN B) False <=> False IN B) /\
+            (forall a0 a1. pholds (\p. p IN B) (Atom a0 a1) <=> Atom a0 a1 IN B) /\
+            (forall a0 a1.
+                 (pholds (\p. p IN B) a0 <=> a0 IN B) /\
+                 (pholds (\p. p IN B) a1 <=> a1 IN B)
+                 ==> (pholds (\p. p IN B) (a0 --> a1) <=> a0 --> a1 IN B)) /\
+            (forall a0 a1.
+                 (pholds (\p. p IN B) a1 <=> a1 IN B)
+                 ==> (pholds (\p. p IN B) (!! a0 a1) <=> !! a0 a1 IN B)) [sufficient4] by REWRITE_TAC [pholds], sufficient5;
+            forall r. pholds (\p. p IN B) r <=> r IN B [sufficient3] by MATCH_MP_TAC form_INDUCTION, sufficient4;
+          qed by SUBGOAL_THEN `!r. pholds (\p. p IN B) r <=> r IN B`
+            (fun th -> ASM_MESON_TAC [th; SUBSET]), hyp, hyp2, hyp3, sufficient3;
+        end;
+      qed by DISCH_THEN (CONJUNCTS_THEN ASSUME_TAC), hyp, sufficient2;
+    end;
+  qed by DISCH_THEN (X_CHOOSE_THEN `B:form->bool` MP_TAC), hyp, sufficient;
+qed by SUBGOAL_THEN `finsat(A)` ((o) MP_TAC (MATCH_MP FINSAT_MAX)), hyp, first, second;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3317,804 +1351,241 @@ qed
 let COMPACT_PROP_ALT = Miz3_inline.prove
  (`!A. (!d. ?p. p IN A /\ pholds d p)
        ==> ?B. FINITE(B) /\ B SUBSET A /\ (!d. ?p. p IN B /\ pholds d p)`,
-  ("@binding:Logic/fol_prop.ml:264:4:COMPACT_PROP_ALT:0", {miz|!(A:form->bool).
-    (!(d:form->bool).
-         ?(p:form).
-             (p:form) IN (A:form->bool) /\
-             (pholds:(form->bool)->form->bool) (d:form->bool) (p:form))
-    ==> (?(B:form->bool).
-             (FINITE:(form->bool)->bool) (B:form->bool) /\
-             (B:form->bool) SUBSET (A:form->bool) /\
-             (!(d:form->bool).
-                  ?(p:form).
-                      (p:form) IN (B:form->bool) /\
-                      (pholds:(form->bool)->form->bool) (d:form->bool)
-                      (p:form))) [1]
+  ("@binding:Logic/fol_prop.ml:264:4:COMPACT_PROP_ALT:0", {miz|!A. ((forall d. exists p. p IN A /\ pholds d p)
+==> (exists B.
+         FINITE B /\
+         B SUBSET A /\
+         (forall d. exists p. p IN B /\ pholds d p)))
 proof
   let A be form->bool;
-  (!(d:form->bool).
-       ?(p:form).
-           (p:form) IN (A:form->bool) /\
-           (pholds:(form->bool)->form->bool) (d:form->bool) (p:form))
-  ==> (?(B:form->bool).
-           (FINITE:(form->bool)->bool) (B:form->bool) /\
-           (B:form->bool) SUBSET (A:form->bool) /\
-           (!(d:form->bool).
-                ?(p:form).
-                    (p:form) IN (B:form->bool) /\
-                    (pholds:(form->bool)->form->bool) (d:form->bool)
-                    (p:form))) [2]
+  assume forall d. exists p. p IN A /\ pholds d p [hyp];
+  ~(exists d. forall r. r IN {Not q | q IN A} ==> pholds d r) [first]
   proof
-    assume !(d:form->bool).
-               ?(p:form).
-                   (p:form) IN (A:form->bool) /\
-                   (pholds:(form->bool)->form->bool) (d:form->bool)
-                   (p:form) [3];
-    !(d:form->bool).
-        ?(r:form).
-            (?(q:form).
-                 (q:form) IN (A:form->bool) /\
-                 (r:form) = (q:form) --> (False:form)) /\
-            ~(pholds:(form->bool)->form->bool) (d:form->bool) (r:form) [4]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [pholds]),3;
-    !(d:form->bool).
-        ?(r:form).
-            (r:form) IN
-            {(Not:form->form) (q:form) | (q:form) IN (A:form->bool)} /\
-            ~(pholds:(form->bool)->form->bool) (d:form->bool) (r:form) [5]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IN_ELIM_THM; Not_DEF]),3,4;
-    ~(?(d:form->bool).
-          !(r:form).
-              (r:form) IN
-              {(Not:form->form) (q:form) | (q:form) IN (A:form->bool)}
-              ==> (pholds:(form->bool)->form->bool) (d:form->bool)
-                  (r:form)) [6]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [NOT_FORALL_THM; NOT_EXISTS_THM; NOT_IMP]),3,5;
-    !(B:form->bool).
-        (!(d:form->bool).
-             ?(r:form).
-                 (r:form) IN (B:form->bool) /\
-                 ~(pholds:(form->bool)->form->bool) (d:form->bool)
-                  (r:form))
-        ==> (B:form->bool) SUBSET
-            {(Not:form->form) (q:form) | (q:form) IN (A:form->bool)}
-        ==> (FINITE:(form->bool)->bool) (B:form->bool)
-        ==> (?(B:form->bool).
-                 (FINITE:(form->bool)->bool) (B:form->bool) /\
-                 (B:form->bool) SUBSET (A:form->bool) /\
-                 (!(d:form->bool).
-                      ?(p:form).
-                          (p:form) IN (B:form->bool) /\
-                          (pholds:(form->bool)->form->bool)
-                          (d:form->bool)
-                          (p:form))) [7]
-    proof
+    forall d. exists r. r IN {Not q | q IN A} /\ ~pholds d r [sufficient] by (REWRITE_TAC [IN_ELIM_THM; Not_DEF] THEN ASM_MESON_TAC [pholds]), hyp;
+  qed by REWRITE_TAC [NOT_FORALL_THM; NOT_EXISTS_THM; NOT_IMP], sufficient;
+  ~(exists d. forall r. r IN {Not q | q IN A} ==> pholds d r)
+  ==> (exists B.
+           FINITE B /\
+           B SUBSET A /\
+           (forall d. exists p. p IN B /\ pholds d p)) [second]
+  proof
+    now [sufficient4]
       let B be form->bool;
-      assume !(d:form->bool).
-                 ?(r:form).
-                     (r:form) IN (B:form->bool) /\
-                     ~(pholds:(form->bool)->form->bool) (d:form->bool)
-                      (r:form) [8];
-      assume (B:form->bool) SUBSET
-             {(Not:form->form) (q:form) | (q:form) IN (A:form->bool)} [9];
-      assume (FINITE:(form->bool)->bool) (B:form->bool) [10];
-      !(r:form) (y:form).
-          (Not:form->form) (r:form) = (Not:form->form) (y:form)
-          ==> (r:form) = (y:form) [11]
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REWRITE_TAC [Not_DEF; form_INJ]),3,10,9,8;
-      (!(r:form) (y:form).
-           (Not:form->form) (r:form) = (Not:form->form) (y:form)
-           ==> (r:form) = (y:form)) /\
-      (FINITE:(form->bool)->bool) (B:form->bool) [12]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM]),3,10,9,8,11;
-      (FINITE:(form->bool)->bool)
-      {(r:form) | (Not:form->form) (r:form) IN (B:form->bool)} [13]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_IMAGE_INJ),3,10,9,8,12;
-      (!(x:form).
-           (x:form) IN (B:form->bool)
-           ==> (?(q:form).
-                    (q:form) IN (A:form->bool) /\
-                    (x:form) = (Not:form->form) (q:form)))
-      ==> (!(x:form).
-               (Not:form->form) (x:form) IN (B:form->bool)
-               ==> (x:form) IN (A:form->bool)) /\
-          (!(d:form->bool).
-               ?(p:form).
-                   (Not:form->form) (p:form) IN (B:form->bool) /\
-                   (pholds:(form->bool)->form->bool) (d:form->bool)
-                   (p:form)) [14]
+      assume FINITE B [hyp2];
+      assume B SUBSET {Not q | q IN A} [hyp3];
+      assume forall d. exists r. r IN B /\ ~pholds d r [hyp4];
+      thus exists B.
+          FINITE B /\
+          B SUBSET A /\
+          (forall d. exists p. p IN B /\ pholds d p)
       proof
-        assume !(x:form).
-                   (x:form) IN (B:form->bool)
-                   ==> (?(q:form).
-                            (q:form) IN (A:form->bool) /\
-                            (x:form) = (Not:form->form) (q:form)) [15];
-        !(x:form).
-            (Not:form->form) (x:form) IN (B:form->bool)
-            ==> (x:form) IN (A:form->bool) [16]
+        take {r | Not r IN B};
+        thus FINITE {r | Not r IN B}
         proof
-          let x be form;
-          (?(q:form).
-               (q:form) IN (A:form->bool) /\ (x:form) = (q:form))
-          ==> (x:form) IN (A:form->bool) [17]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (MESON_TAC []),3,10,8,15;
-          (?(q:form).
-               (q:form) IN (A:form->bool) /\
-               (Not:form->form) (x:form) = (Not:form->form) (q:form))
-          ==> (x:form) IN (A:form->bool) [18]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [Not_DEF; form_INJ]),3,10,8,15,17;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (ANTE_RES_THEN MP_TAC)),3,10,8,15,18;
-        !(d:form->bool).
-            ?(p:form).
-                (Not:form->form) (p:form) IN (B:form->bool) /\
-                (pholds:(form->bool)->form->bool) (d:form->bool)
-                (p:form) [19]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [el 3 (CONJUNCTS PHOLDS)]),3,10,8,15;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),3,10,8,15,16,19;
-      ((((==>) :bool->bool->bool)
-        ((((SUBSET) :(form->bool)->(form->bool)->bool) (B :form->bool))
-         ((GSPEC :(form->bool)->form->bool)
-          (\(v :form).
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             ((((SETSPEC :form->bool->form->bool) (v :form))
-               ((((IN) :form->(form->bool)->bool) (q :form))
-                (A :form->bool))) ((Not :form->form) (q :form)))))))))
-       ((((/\) :bool->bool->bool)
-         ((((SUBSET) :(form->bool)->(form->bool)->bool)
-           ((GSPEC :(form->bool)->form->bool)
-            (\(v :form).
-             (((?) :(form->bool)->bool)
-              (\(r :form).
-               ((((SETSPEC :form->bool->form->bool) (v :form))
-                 ((((IN) :form->(form->bool)->bool)
-                   ((Not :form->form) (r :form))) (B :form->bool)))
-                (r :form))))))) (A :form->bool)))
-        (((!) :((form->bool)->bool)->bool)
-         (\(d :form->bool).
-          (((?) :(form->bool)->bool)
-           (\(p :form).
-            ((((/\) :bool->bool->bool)
-              ((((IN) :form->(form->bool)->bool) (p :form))
-               ((GSPEC :(form->bool)->form->bool)
-                (\(v :form).
-                 (((?) :(form->bool)->bool)
-                  (\(r :form).
-                   ((((SETSPEC :form->bool->form->bool) (v :form))
-                     ((((IN) :form->(form->bool)->bool)
-                       ((Not :form->form) (r :form))) (B :form->bool)))
-                    (r :form))))))))
-             (((pholds :(form->bool)->form->bool) (d :form->bool))
-              (p :form))))))))) [20]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_ELIM_THM]),3,10,8,14;
-      ((((/\) :bool->bool->bool)
-        ((((SUBSET) :(form->bool)->(form->bool)->bool)
-          ((GSPEC :(form->bool)->form->bool)
-           (\(v :form).
-            (((?) :(form->bool)->bool)
-             (\(r :form).
-              ((((SETSPEC :form->bool->form->bool) (v :form))
-                ((((IN) :form->(form->bool)->bool)
-                  ((Not :form->form) (r :form))) (B :form->bool)))
-               (r :form))))))) (A :form->bool)))
-       (((!) :((form->bool)->bool)->bool)
-        (\(d :form->bool).
-         (((?) :(form->bool)->bool)
-          (\(p :form).
-           ((((/\) :bool->bool->bool)
-             ((((IN) :form->(form->bool)->bool) (p :form))
-              ((GSPEC :(form->bool)->form->bool)
-               (\(v :form).
-                (((?) :(form->bool)->bool)
-                 (\(r :form).
-                  ((((SETSPEC :form->bool->form->bool) (v :form))
-                    ((((IN) :form->(form->bool)->bool)
-                      ((Not :form->form) (r :form))) (B :form->bool)))
-                   (r :form))))))))
-            (((pholds :(form->bool)->form->bool) (d :form->bool))
-             (p :form)))))))) [21]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "B SUBSET {Not q | q IN A}")),3,10,9,8,20;
-      ((((/\) :bool->bool->bool)
-        ((FINITE :(form->bool)->bool)
-         ((GSPEC :(form->bool)->form->bool)
-          (\(v :form).
-           (((?) :(form->bool)->bool)
-            (\(r :form).
-             ((((SETSPEC :form->bool->form->bool) (v :form))
-               ((((IN) :form->(form->bool)->bool)
-                 ((Not :form->form) (r :form))) (B :form->bool)))
-              (r :form))))))))
-       ((((/\) :bool->bool->bool)
-         ((((SUBSET) :(form->bool)->(form->bool)->bool)
-           ((GSPEC :(form->bool)->form->bool)
-            (\(v :form).
-             (((?) :(form->bool)->bool)
-              (\(r :form).
-               ((((SETSPEC :form->bool->form->bool) (v :form))
-                 ((((IN) :form->(form->bool)->bool)
-                   ((Not :form->form) (r :form))) (B :form->bool)))
-                (r :form))))))) (A :form->bool)))
-        (((!) :((form->bool)->bool)->bool)
-         (\(d :form->bool).
-          (((?) :(form->bool)->bool)
-           (\(p :form).
-            ((((/\) :bool->bool->bool)
-              ((((IN) :form->(form->bool)->bool) (p :form))
-               ((GSPEC :(form->bool)->form->bool)
-                (\(v :form).
-                 (((?) :(form->bool)->bool)
-                  (\(r :form).
-                   ((((SETSPEC :form->bool->form->bool) (v :form))
-                     ((((IN) :form->(form->bool)->bool)
-                       ((Not :form->form) (r :form))) (B :form->bool)))
-                    (r :form))))))))
-             (((pholds :(form->bool)->form->bool) (d :form->bool))
-              (p :form))))))))) [22]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),3,10,9,8,13,21;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{ r | Not r IN B }")),3,10,9,8,22;
-    (?(B:form->bool).
-         ((FINITE:(form->bool)->bool) (B:form->bool) /\
-          (B:form->bool) SUBSET
-          {(Not:form->form) (q:form) | (q:form) IN (A:form->bool)}) /\
-         (!(d:form->bool).
-              ?(r:form).
-                  (r:form) IN (B:form->bool) /\
-                  ~(pholds:(form->bool)->form->bool) (d:form->bool)
-                   (r:form)))
-    ==> (?(B:form->bool).
-             (FINITE:(form->bool)->bool) (B:form->bool) /\
-             (B:form->bool) SUBSET (A:form->bool) /\
-             (!(d:form->bool).
-                  ?(p:form).
-                      (p:form) IN (B:form->bool) /\
-                      (pholds:(form->bool)->form->bool) (d:form->bool)
-                      (p:form))) [23]
-      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "B:form->bool") STRIP_ASSUME_TAC)),3,7;
-    ~(!(B:form->bool).
-          (FINITE:(form->bool)->bool) (B:form->bool) /\
-          (B:form->bool) SUBSET
-          {(Not:form->form) (q:form) | (q:form) IN (A:form->bool)}
-          ==> (?(d:form->bool).
-                   !(r:form).
-                       (r:form) IN (B:form->bool)
-                       ==> (pholds:(form->bool)->form->bool)
-                           (d:form->bool)
-                           (r:form)))
-    ==> (?(B:form->bool).
-             (FINITE:(form->bool)->bool) (B:form->bool) /\
-             (B:form->bool) SUBSET (A:form->bool) /\
-             (!(d:form->bool).
-                  ?(p:form).
-                      (p:form) IN (B:form->bool) /\
-                      (pholds:(form->bool)->form->bool) (d:form->bool)
-                      (p:form))) [24]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [NOT_FORALL_THM; NOT_EXISTS_THM; NOT_IMP]),3,23;
-    ~(?(d:form->bool).
-          !(r:form).
-              (r:form) IN
-              {(Not:form->form) (q:form) | (q:form) IN (A:form->bool)}
-              ==> (pholds:(form->bool)->form->bool) (d:form->bool)
-                  (r:form))
-    ==> (?(B:form->bool).
-             (FINITE:(form->bool)->bool) (B:form->bool) /\
-             (B:form->bool) SUBSET (A:form->bool) /\
-             (!(d:form->bool).
-                  ?(p:form).
-                      (p:form) IN (B:form->bool) /\
-                      (pholds:(form->bool)->form->bool) (d:form->bool)
-                      (p:form))) [25]
-      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
-  ((o) MP_TAC
-     (MATCH_MP (GEN_REWRITE_RULE I [GSYM CONTRAPOS_THM] COMPACT_PROP)))),3,24;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
-  (parse_term "~(?d. !r. r IN { Not q | q IN A } ==> pholds(d) r)") MP_TAC),3,6,25;
-qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+          (forall r y. Not r = Not y ==> r = y) /\ FINITE B [sufficient8] by (ASM_REWRITE_TAC [IN_ELIM_THM] THEN REWRITE_TAC [Not_DEF; form_INJ]), hyp, hyp2, hyp3, hyp4;
+        qed by MATCH_MP_TAC FINITE_IMAGE_INJ, sufficient8;
+        thus {r | Not r IN B} SUBSET A /\
+        (forall d. exists p. p IN {r | Not r IN B} /\ pholds d p)
+        proof
+          (forall x. x IN B ==> (exists q. q IN A /\ x = Not q))
+          ==> (forall x. Not x IN B ==> x IN A) /\
+              (forall d. exists p. Not p IN B /\ pholds d p) [sufficient6]
+          proof
+            assume forall x. x IN B ==> (exists q. q IN A /\ x = Not q) [hyp5];
+            thus forall x. Not x IN B ==> x IN A
+            proof
+              let x be form;
+              (exists q. q IN A /\ Not x = Not q) ==> x IN A [sufficient7] by (REWRITE_TAC [Not_DEF; form_INJ] THEN MESON_TAC []), hyp, hyp2, hyp4, hyp5;
+            qed by DISCH_THEN (ANTE_RES_THEN MP_TAC), hyp, hyp2, hyp4, hyp5, sufficient7;
+            thus forall d. exists p. Not p IN B /\ pholds d p by ASM_MESON_TAC [el 3 (CONJUNCTS PHOLDS)], hyp, hyp2, hyp4, hyp5;
+          end;
+          B SUBSET {Not q | q IN A}
+          ==> {r | Not r IN B} SUBSET A /\
+              (forall d. exists p. p IN {r | Not r IN B} /\ pholds d p) [sufficient5] by REWRITE_TAC [SUBSET; IN_ELIM_THM], sufficient6;
+        qed by MATCH_MP_TAC, sufficient5, hyp3;
+      end;
+    end;
+    (exists B.
+         (FINITE B /\ B SUBSET {Not q | q IN A}) /\
+         (forall d. exists r. r IN B /\ ~pholds d r))
+    ==> (exists B.
+             FINITE B /\
+             B SUBSET A /\
+             (forall d. exists p. p IN B /\ pholds d p)) [sufficient3] by DISCH_THEN (X_CHOOSE_THEN `B:form->bool` STRIP_ASSUME_TAC), hyp, sufficient4;
+    ~(forall B.
+          FINITE B /\ B SUBSET {Not q | q IN A}
+          ==> (exists d. forall r. r IN B ==> pholds d r))
+    ==> (exists B.
+             FINITE B /\
+             B SUBSET A /\
+             (forall d. exists p. p IN B /\ pholds d p)) [sufficient2] by REWRITE_TAC [NOT_FORALL_THM; NOT_EXISTS_THM; NOT_IMP], sufficient3;
+  qed by DISCH_THEN
+    ((o) MP_TAC
+       (MATCH_MP (GEN_REWRITE_RULE I [GSYM CONTRAPOS_THM] COMPACT_PROP))), hyp, sufficient2;
+qed by SUBGOAL_THEN
+  `~(?d. !r. r IN { Not q | q IN A } ==> pholds(d) r)` MP_TAC, hyp, first, second;
 |miz}));;
 
 let FINITE_DISJ_LEMMA = Miz3_inline.prove
  (`!A. FINITE(A) ==> ?ps. ALL (\p. p IN A) ps /\
                           !d. pholds(d) (ITLIST (||) ps False) <=>
                               ?p. p IN A /\ pholds d p`,
-  ("@binding:Logic/fol_prop.ml:288:4:FINITE_DISJ_LEMMA:0", {miz|!(A:form->bool).
-    (FINITE:(form->bool)->bool) (A:form->bool)
-    ==> (?(ps:(form)list).
-             (ALL:(form->bool)->(form)list->bool)
-             (\(p:form). (p:form) IN (A:form->bool))
-             (ps:(form)list) /\
-             (!(d:form->bool).
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  ((ITLIST:(form->form->form)->(form)list->form->form)
-                   ((||):form->form->form)
-                   (ps:(form)list)
-                  (False:form)) =
-                  (?(p:form).
-                       (p:form) IN (A:form->bool) /\
-                       (pholds:(form->bool)->form->bool) (d:form->bool)
-                       (p:form)))) [1]
+  ("@binding:Logic/fol_prop.ml:288:4:FINITE_DISJ_LEMMA:0", {miz|!A. (FINITE A
+==> (exists ps.
+         ALL (\p. p IN A) ps /\
+         (forall d.
+              pholds d (ITLIST (||) ps False) <=>
+              (exists p. p IN A /\ pholds d p))))
 proof
-  !(d:form->bool).
-      (pholds:(form->bool)->form->bool) (d:form->bool) (False:form) =
-      (?(p:form).
-           (p:form) IN {} /\
-           (pholds:(form->bool)->form->bool) (d:form->bool) (p:form)) [2]
-    by REWRITE_TAC [pholds; NOT_IN_EMPTY];
-  (ALL:(form->bool)->(form)list->bool) (\(p:form). (p:form) IN {}) [] /\
-  (!(d:form->bool).
-       (pholds:(form->bool)->form->bool) (d:form->bool)
-       ((ITLIST:(form->form->form)->(form)list->form->form)
-        ((||):form->form->form)
-        []
-       (False:form)) =
-       (?(p:form).
-            (p:form) IN {} /\
-            (pholds:(form->bool)->form->bool) (d:form->bool) (p:form))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ALL; ITLIST]),2;
-  ?(ps:(form)list).
-      (ALL:(form->bool)->(form)list->bool) (\(p:form). (p:form) IN {})
-      (ps:(form)list) /\
-      (!(d:form->bool).
-           (pholds:(form->bool)->form->bool) (d:form->bool)
-           ((ITLIST:(form->form->form)->(form)list->form->form)
-            ((||):form->form->form)
-            (ps:(form)list)
-           (False:form)) =
-           (?(p:form).
-                (p:form) IN {} /\
-                (pholds:(form->bool)->form->bool) (d:form->bool)
-                (p:form))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "[] :form list")),3;
-  !(q:form) (s:form->bool).
-      (?(ps:(form)list).
-           (ALL:(form->bool)->(form)list->bool)
-           (\(p:form). (p:form) IN (s:form->bool))
-           (ps:(form)list) /\
-           (!(d:form->bool).
-                (pholds:(form->bool)->form->bool) (d:form->bool)
-                ((ITLIST:(form->form->form)->(form)list->form->form)
-                 ((||):form->form->form)
-                 (ps:(form)list)
-                (False:form)) =
-                (?(p:form).
-                     (p:form) IN (s:form->bool) /\
-                     (pholds:(form->bool)->form->bool) (d:form->bool)
-                     (p:form))))
-      ==> (?(ps:(form)list).
-               (ALL:(form->bool)->(form)list->bool)
-               (\(p:form). (p:form) IN (q:form) INSERT (s:form->bool))
-               (ps:(form)list) /\
-               (!(d:form->bool).
-                    (pholds:(form->bool)->form->bool) (d:form->bool)
-                    ((ITLIST:(form->form->form)->(form)list->form->form)
-                     ((||):form->form->form)
-                     (ps:(form)list)
-                    (False:form)) =
-                    (?(p:form).
-                         (p:form) IN (q:form) INSERT (s:form->bool) /\
-                         (pholds:(form->bool)->form->bool)
-                         (d:form->bool)
-                         (p:form)))) [5]
+  (exists ps.
+       ALL (\p. p IN {}) ps /\
+       (forall d.
+            pholds d (ITLIST (||) ps False) <=>
+            (exists p. p IN {} /\ pholds d p))) /\
+  (forall x s.
+       (exists ps.
+            ALL (\p. p IN s) ps /\
+            (forall d.
+                 pholds d (ITLIST (||) ps False) <=>
+                 (exists p. p IN s /\ pholds d p)))
+       ==> (exists ps.
+                ALL (\p. p IN x INSERT s) ps /\
+                (forall d.
+                     pholds d (ITLIST (||) ps False) <=>
+                     (exists p. p IN x INSERT s /\ pholds d p)))) [sufficient]
   proof
-    let q be form;
-    !(s:form->bool).
-        (?(ps:(form)list).
-             (ALL:(form->bool)->(form)list->bool)
-             (\(p:form). (p:form) IN (s:form->bool))
-             (ps:(form)list) /\
-             (!(d:form->bool).
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  ((ITLIST:(form->form->form)->(form)list->form->form)
-                   ((||):form->form->form)
-                   (ps:(form)list)
-                  (False:form)) =
-                  (?(p:form).
-                       (p:form) IN (s:form->bool) /\
-                       (pholds:(form->bool)->form->bool) (d:form->bool)
-                       (p:form))))
-        ==> (?(ps:(form)list).
-                 (ALL:(form->bool)->(form)list->bool)
-                 (\(p:form).
-                      (p:form) IN (q:form) INSERT (s:form->bool))
-                 (ps:(form)list) /\
-                 (!(d:form->bool).
-                      (pholds:(form->bool)->form->bool) (d:form->bool)
-                      ((ITLIST:(form->form->form)->(form)list->form->form)
-                       ((||):form->form->form)
-                       (ps:(form)list)
-                      (False:form)) =
-                      (?(p:form).
-                           (p:form) IN (q:form) INSERT (s:form->bool) /\
-                           (pholds:(form->bool)->form->bool)
-                           (d:form->bool)
-                           (p:form)))) [6]
+    thus exists ps.
+        ALL (\p. p IN {}) ps /\
+        (forall d.
+             pholds d (ITLIST (||) ps False) <=>
+             (exists p. p IN {} /\ pholds d p))
     proof
-      let s be form->bool;
-      !(ps:(form)list).
-          (!(d:form->bool).
-               (pholds:(form->bool)->form->bool) (d:form->bool)
-               ((ITLIST:(form->form->form)->(form)list->form->form)
-                ((||):form->form->form)
-                (ps:(form)list)
-               (False:form)) =
-               (?(p:form).
-                    (p:form) IN (s:form->bool) /\
-                    (pholds:(form->bool)->form->bool) (d:form->bool)
-                    (p:form)))
-          ==> (ALL:(form->bool)->(form)list->bool)
-              (\(p:form). (p:form) IN (s:form->bool))
-              (ps:(form)list)
-          ==> (?(ps:(form)list).
-                   (ALL:(form->bool)->(form)list->bool)
-                   (\(p:form).
-                        (p:form) IN (q:form) INSERT (s:form->bool))
-                   (ps:(form)list) /\
-                   (!(d:form->bool).
-                        (pholds:(form->bool)->form->bool)
-                        (d:form->bool)
-                        ((ITLIST:(form->form->form)->(form)list->form->form)
-                         ((||):form->form->form)
-                         (ps:(form)list)
-                        (False:form)) =
-                        (?(p:form).
-                             (p:form) IN (q:form) INSERT (s:form->bool) /\
-                             (pholds:(form->bool)->form->bool)
-                             (d:form->bool)
-                             (p:form)))) [7]
-      proof
-        let ps be (form)list;
-        assume !(d:form->bool).
-                   (pholds:(form->bool)->form->bool) (d:form->bool)
-                   ((ITLIST:(form->form->form)->(form)list->form->form)
-                    ((||):form->form->form)
-                    (ps:(form)list)
-                   (False:form)) =
-                   (?(p:form).
-                        (p:form) IN (s:form->bool) /\
-                        (pholds:(form->bool)->form->bool)
-                        (d:form->bool)
-                        (p:form)) [8];
-        assume (ALL:(form->bool)->(form)list->bool)
-               (\(p:form). (p:form) IN (s:form->bool))
-               (ps:(form)list) [9];
-        !(x:form).
-            (MEM:form->(form)list->bool) (x:form) (ps:(form)list) /\
-            (x:form) IN (s:form->bool)
-            ==> (x:form) = (q:form) \/ (x:form) IN (s:form->bool) [10]
-          by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),9,8;
-        (!(x:form).
-             (MEM:form->(form)list->bool) (x:form) (ps:(form)list) /\
-             (\(p:form). (p:form) IN (s:form->bool)) (x:form)
-             ==> (\(p:form).
-                      (p:form) = (q:form) \/ (p:form) IN (s:form->bool))
-                 (x:form)) /\
-        (ALL:(form->bool)->(form)list->bool)
-        (\(p:form). (p:form) IN (s:form->bool))
-        (ps:(form)list) [11]
-          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [])),9,8,10;
-        ?(P:form->bool).
-            (!(x:form).
-                 (MEM:form->(form)list->bool) (x:form) (ps:(form)list) /\
-                 (P:form->bool) (x:form)
-                 ==> (\(p:form).
-                          (p:form) = (q:form) \/
-                          (p:form) IN (s:form->bool))
-                     (x:form)) /\
-            (ALL:(form->bool)->(form)list->bool) (P:form->bool)
-            (ps:(form)list) [12]
-          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "\\p:form. p IN s"))),9,8,11;
-        (ALL:(form->bool)->(form)list->bool)
-        (\(p:form). (p:form) = (q:form) \/ (p:form) IN (s:form->bool))
-        (ps:(form)list) [13]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC ALL_IMP),9,8,12;
-        !(d:form->bool).
-            ((pholds:(form->bool)->form->bool) (d:form->bool) (q:form) \/
-             (?(p:form).
-                  (p:form) IN (s:form->bool) /\
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  (p:form))) =
-            (?(p:form).
-                 ((p:form) = (q:form) \/ (p:form) IN (s:form->bool)) /\
-                 (pholds:(form->bool)->form->bool) (d:form->bool)
-                 (p:form)) [14]
-          by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),9,8;
-        (ALL:(form->bool)->(form)list->bool)
-        (\(p:form). (p:form) = (q:form) \/ (p:form) IN (s:form->bool))
-        (ps:(form)list) /\
-        (!(d:form->bool).
-             ((pholds:(form->bool)->form->bool) (d:form->bool) (q:form) \/
-              (?(p:form).
-                   (p:form) IN (s:form->bool) /\
-                   (pholds:(form->bool)->form->bool) (d:form->bool)
-                   (p:form))) =
-             (?(p:form).
-                  ((p:form) = (q:form) \/ (p:form) IN (s:form->bool)) /\
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  (p:form))) [15]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),9,8,13,14;
-        ((q:form) IN (q:form) INSERT (s:form->bool) /\
-         (ALL:(form->bool)->(form)list->bool)
-         (\(p:form). (p:form) IN (q:form) INSERT (s:form->bool))
-         (ps:(form)list)) /\
-        (!(d:form->bool).
-             (pholds:(form->bool)->form->bool) (d:form->bool)
-             ((q:form) ||
-              (ITLIST:(form->form->form)->(form)list->form->form)
-              ((||):form->form->form)
-              (ps:(form)list)
-              (False:form)) =
-             (?(p:form).
-                  (p:form) IN (q:form) INSERT (s:form->bool) /\
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  (p:form))) [16]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [PHOLDS; IN_INSERT]),9,8,15;
-        (ALL:(form->bool)->(form)list->bool)
-        (\(p:form). (p:form) IN (q:form) INSERT (s:form->bool))
-        ((CONS:form->(form)list->(form)list) (q:form) (ps:(form)list)) /\
-        (!(d:form->bool).
-             (pholds:(form->bool)->form->bool) (d:form->bool)
-             ((ITLIST:(form->form->form)->(form)list->form->form)
-              ((||):form->form->form)
-              ((CONS:form->(form)list->(form)list) (q:form)
-              (ps:(form)list))
-             (False:form)) =
-             (?(p:form).
-                  (p:form) IN (q:form) INSERT (s:form->bool) /\
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  (p:form))) [17]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ALL; ITLIST]),9,8,16;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "CONS (q:form) ps")),9,8,17;
-    qed
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "ps:form list") STRIP_ASSUME_TAC)),7;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "s:form->bool")),6;
-  !(x:form) (s:form->bool).
-      (?(ps:(form)list).
-           (ALL:(form->bool)->(form)list->bool)
-           (\(p:form). (p:form) IN (s:form->bool))
-           (ps:(form)list) /\
-           (!(d:form->bool).
-                (pholds:(form->bool)->form->bool) (d:form->bool)
-                ((ITLIST:(form->form->form)->(form)list->form->form)
-                 ((||):form->form->form)
-                 (ps:(form)list)
-                (False:form)) =
-                (?(p:form).
-                     (p:form) IN (s:form->bool) /\
-                     (pholds:(form->bool)->form->bool) (d:form->bool)
-                     (p:form))))
-      ==> (?(ps:(form)list).
-               (ALL:(form->bool)->(form)list->bool)
-               (\(p:form). (p:form) IN (x:form) INSERT (s:form->bool))
-               (ps:(form)list) /\
-               (!(d:form->bool).
-                    (pholds:(form->bool)->form->bool) (d:form->bool)
-                    ((ITLIST:(form->form->form)->(form)list->form->form)
-                     ((||):form->form->form)
-                     (ps:(form)list)
-                    (False:form)) =
-                    (?(p:form).
-                         (p:form) IN (x:form) INSERT (s:form->bool) /\
-                         (pholds:(form->bool)->form->bool)
-                         (d:form->bool)
-                         (p:form)))) [18]
-    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "q:form")),5;
-  (?(ps:(form)list).
-       (ALL:(form->bool)->(form)list->bool) (\(p:form). (p:form) IN {})
-       (ps:(form)list) /\
-       (!(d:form->bool).
-            (pholds:(form->bool)->form->bool) (d:form->bool)
-            ((ITLIST:(form->form->form)->(form)list->form->form)
-             ((||):form->form->form)
-             (ps:(form)list)
-            (False:form)) =
-            (?(p:form).
-                 (p:form) IN {} /\
-                 (pholds:(form->bool)->form->bool) (d:form->bool)
-                 (p:form)))) /\
-  (!(x:form) (s:form->bool).
-       (?(ps:(form)list).
-            (ALL:(form->bool)->(form)list->bool)
-            (\(p:form). (p:form) IN (s:form->bool))
-            (ps:(form)list) /\
-            (!(d:form->bool).
-                 (pholds:(form->bool)->form->bool) (d:form->bool)
-                 ((ITLIST:(form->form->form)->(form)list->form->form)
-                  ((||):form->form->form)
-                  (ps:(form)list)
-                 (False:form)) =
-                 (?(p:form).
-                      (p:form) IN (s:form->bool) /\
-                      (pholds:(form->bool)->form->bool) (d:form->bool)
-                      (p:form))))
-       ==> (?(ps:(form)list).
-                (ALL:(form->bool)->(form)list->bool)
-                (\(p:form). (p:form) IN (x:form) INSERT (s:form->bool))
-                (ps:(form)list) /\
-                (!(d:form->bool).
-                     (pholds:(form->bool)->form->bool) (d:form->bool)
-                     ((ITLIST:(form->form->form)->(form)list->form->form)
-                      ((||):form->form->form)
-                      (ps:(form)list)
-                     (False:form)) =
-                     (?(p:form).
-                          (p:form) IN (x:form) INSERT (s:form->bool) /\
-                          (pholds:(form->bool)->form->bool)
-                          (d:form->bool)
-                          (p:form))))) [19]
-    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),4,18;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT),19;
+      take ([] :(form)list);
+    qed by REWRITE_TAC [ALL; ITLIST; pholds; NOT_IN_EMPTY];
+    thus forall x s.
+        (exists ps.
+             ALL (\p. p IN s) ps /\
+             (forall d.
+                  pholds d (ITLIST (||) ps False) <=>
+                  (exists p. p IN s /\ pholds d p)))
+        ==> (exists ps.
+                 ALL (\p. p IN x INSERT s) ps /\
+                 (forall d.
+                      pholds d (ITLIST (||) ps False) <=>
+                      (exists p. p IN x INSERT s /\ pholds d p)))
+    proof
+      now [sufficient2]
+        let q be form;
+        thus forall s.
+            (exists ps.
+                 ALL (\p. p IN s) ps /\
+                 (forall d.
+                      pholds d (ITLIST (||) ps False) <=>
+                      (exists p. p IN s /\ pholds d p)))
+            ==> (exists ps.
+                     ALL (\p. p IN q INSERT s) ps /\
+                     (forall d.
+                          pholds d (ITLIST (||) ps False) <=>
+                          (exists p. p IN q INSERT s /\ pholds d p)))
+        proof
+          let s be form->bool;
+          now [sufficient3]
+            let ps be (form)list;
+            assume ALL (\p. p IN s) ps [hyp];
+            assume forall d.
+                pholds d (ITLIST (||) ps False) <=>
+                (exists p. p IN s /\ pholds d p) [hyp2];
+            thus exists ps.
+                ALL (\p. p IN q INSERT s) ps /\
+                (forall d.
+                     pholds d (ITLIST (||) ps False) <=>
+                     (exists p. p IN q INSERT s /\ pholds d p))
+            proof
+              take CONS q ps;
+              ALL (\p. p = q \/ p IN s) ps /\
+              (forall d.
+                   pholds d q \/ (exists p. p IN s /\ pholds d p) <=>
+                   (exists p. (p = q \/ p IN s) /\ pholds d p)) [sufficient5]
+              proof
+                thus ALL (\p. p = q \/ p IN s) ps
+                proof
+                  exists P.
+                      (forall x. MEM x ps /\ P x ==> (\p. p = q \/ p IN s) x) /\ ALL P ps [sufficient6]
+                  proof
+                    take \p. p IN s;
+                  qed by (ASM_REWRITE_TAC [] THEN MESON_TAC []), hyp, hyp2;
+                qed by MATCH_MP_TAC ALL_IMP, sufficient6;
+                thus forall d.
+                    pholds d q \/ (exists p. p IN s /\ pholds d p) <=>
+                    (exists p. (p = q \/ p IN s) /\ pholds d p) by MESON_TAC [], hyp, hyp2;
+              end;
+              (q IN q INSERT s /\ ALL (\p. p IN q INSERT s) ps) /\
+              (forall d.
+                   pholds d (q || ITLIST (||) ps False) <=>
+                   (exists p. p IN q INSERT s /\ pholds d p)) [sufficient4] by ASM_REWRITE_TAC [PHOLDS; IN_INSERT], hyp, hyp2, sufficient5;
+            qed by REWRITE_TAC [ALL; ITLIST], sufficient4;
+          end;
+        qed by DISCH_THEN (X_CHOOSE_THEN `ps:form list` STRIP_ASSUME_TAC), sufficient3;
+      end;
+    qed by X_GEN_TAC `q:form`, sufficient2;
+  end;
+qed by MATCH_MP_TAC FINITE_INDUCT, sufficient;
 |miz}));;
 
 let COMPACT_DISJ = Miz3_inline.prove
  (`!A. (!d. ?p. p IN A /\ pholds d p)
        ==> ?ps. ALL (\p. p IN A) ps /\
                 !d. pholds(d) (ITLIST (||) ps False)`,
-  ("@binding:Logic/fol_prop.ml:303:4:COMPACT_DISJ:0", {miz|!(A:form->bool).
-    (!(d:form->bool).
-         ?(p:form).
-             (p:form) IN (A:form->bool) /\
-             (pholds:(form->bool)->form->bool) (d:form->bool) (p:form))
-    ==> (?(ps:(form)list).
-             (ALL:(form->bool)->(form)list->bool)
-             (\(p:form). (p:form) IN (A:form->bool))
-             (ps:(form)list) /\
-             (!(d:form->bool).
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  ((ITLIST:(form->form->form)->(form)list->form->form)
-                   ((||):form->form->form)
-                   (ps:(form)list)
-                  (False:form)))) [1]
+  ("@binding:Logic/fol_prop.ml:303:4:COMPACT_DISJ:0", {miz|!A. ((forall d. exists p. p IN A /\ pholds d p)
+==> (exists ps.
+         ALL (\p. p IN A) ps /\
+         (forall d. pholds d (ITLIST (||) ps False))))
 proof
   let A be form->bool;
-  !(B:form->bool).
-      (FINITE:(form->bool)->bool) (B:form->bool) /\
-      (B:form->bool) SUBSET (A:form->bool) /\
-      (!(d:form->bool).
-           ?(p:form).
-               (p:form) IN (B:form->bool) /\
-               (pholds:(form->bool)->form->bool) (d:form->bool)
-               (p:form))
-      ==> (?(ps:(form)list).
-               (ALL:(form->bool)->(form)list->bool)
-               (\(p:form). (p:form) IN (A:form->bool))
-               (ps:(form)list) /\
-               (!(d:form->bool).
-                    (pholds:(form->bool)->form->bool) (d:form->bool)
-                    ((ITLIST:(form->form->form)->(form)list->form->form)
-                     ((||):form->form->form)
-                     (ps:(form)list)
-                    (False:form)))) [2]
-  proof
+  now [sufficient2]
     let B be form->bool;
-    (!(d:form->bool).
-         ?(p:form).
-             (p:form) IN (B:form->bool) /\
-             (pholds:(form->bool)->form->bool) (d:form->bool) (p:form))
-    ==> (B:form->bool) SUBSET (A:form->bool)
-    ==> (FINITE:(form->bool)->bool) (B:form->bool)
-    ==> (?(ps:(form)list).
-             (ALL:(form->bool)->(form)list->bool)
-             (\(p:form). (p:form) IN (A:form->bool))
-             (ps:(form)list) /\
-             (!(d:form->bool).
-                  (pholds:(form->bool)->form->bool) (d:form->bool)
-                  ((ITLIST:(form->form->form)->(form)list->form->form)
-                   ((||):form->form->form)
-                   (ps:(form)list)
-                  (False:form)))) [3]
+    thus FINITE B /\ B SUBSET A /\ (forall d. exists p. p IN B /\ pholds d p)
+    ==> (exists ps.
+             ALL (\p. p IN A) ps /\
+             (forall d. pholds d (ITLIST (||) ps False)))
     proof
-      assume !(d:form->bool).
-                 ?(p:form).
-                     (p:form) IN (B:form->bool) /\
-                     (pholds:(form->bool)->form->bool) (d:form->bool)
-                     (p:form) [4];
-      assume (B:form->bool) SUBSET (A:form->bool) [5];
-      !(ps:(form)list).
-          (!(d:form->bool).
-               (pholds:(form->bool)->form->bool) (d:form->bool)
-               ((ITLIST:(form->form->form)->(form)list->form->form)
-                ((||):form->form->form)
-                (ps:(form)list)
-               (False:form)) =
-               (?(p:form).
-                    (p:form) IN (B:form->bool) /\
-                    (pholds:(form->bool)->form->bool) (d:form->bool)
-                    (p:form)))
-          ==> (ALL:(form->bool)->(form)list->bool)
-              (\(p:form). (p:form) IN (B:form->bool))
-              (ps:(form)list)
-          ==> (?(ps:(form)list).
-                   (ALL:(form->bool)->(form)list->bool)
-                   (\(p:form). (p:form) IN (A:form->bool))
-                   (ps:(form)list) /\
-                   (!(d:form->bool).
-                        (pholds:(form->bool)->form->bool)
-                        (d:form->bool)
-                        ((ITLIST:(form->form->form)->(form)list->form->form)
-                         ((||):form->form->form)
-                         (ps:(form)list)
-                        (False:form)))) [6]
-      proof
-        let ps be (form)list;
-        assume !(d:form->bool).
-                   (pholds:(form->bool)->form->bool) (d:form->bool)
-                   ((ITLIST:(form->form->form)->(form)list->form->form)
-                    ((||):form->form->form)
-                    (ps:(form)list)
-                   (False:form)) =
-                   (?(p:form).
-                        (p:form) IN (B:form->bool) /\
-                        (pholds:(form->bool)->form->bool)
-                        (d:form->bool)
-                        (p:form)) [7];
-        assume (ALL:(form->bool)->(form)list->bool)
-               (\(p:form). (p:form) IN (B:form->bool))
-               (ps:(form)list) [8];
-        !(x:form).
-            (MEM:form->(form)list->bool) (x:form) (ps:(form)list) /\
-            (x:form) IN (B:form->bool)
-            ==> (x:form) IN (A:form->bool) [9]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [SUBSET]),5,4,8,7;
-        (!(x:form).
-             (MEM:form->(form)list->bool) (x:form) (ps:(form)list) /\
-             (\(p:form). (p:form) IN (B:form->bool)) (x:form)
-             ==> (\(p:form). (p:form) IN (A:form->bool)) (x:form)) /\
-        (ALL:(form->bool)->(form)list->bool)
-        (\(p:form). (p:form) IN (B:form->bool))
-        (ps:(form)list) [10]
-          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),5,4,8,7,9;
-        ?(P:form->bool).
-            (!(x:form).
-                 (MEM:form->(form)list->bool) (x:form) (ps:(form)list) /\
-                 (P:form->bool) (x:form)
-                 ==> (\(p:form). (p:form) IN (A:form->bool)) (x:form)) /\
-            (ALL:(form->bool)->(form)list->bool) (P:form->bool)
-            (ps:(form)list) [11]
-          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\p:form. p IN B"))),5,4,8,7,10;
-        (ALL:(form->bool)->(form)list->bool)
-        (\(p:form). (p:form) IN (A:form->bool))
-        (ps:(form)list) [12]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC ALL_IMP),5,4,8,7,11;
-        (ALL:(form->bool)->(form)list->bool)
-        (\(p:form). (p:form) IN (A:form->bool))
-        (ps:(form)list) /\
-        (!(d:form->bool).
-             (pholds:(form->bool)->form->bool) (d:form->bool)
-             ((ITLIST:(form->form->form)->(form)list->form->form)
-              ((||):form->form->form)
-              (ps:(form)list)
-             (False:form))) [13]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,8,7,12;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "ps:form list")),5,4,8,7,13;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
-  ((o) (X_CHOOSE_THEN (parse_term "ps:form list") STRIP_ASSUME_TAC)
-     (MATCH_MP FINITE_DISJ_LEMMA))),5,4,6;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),3;
-  (?(B:form->bool).
-       (FINITE:(form->bool)->bool) (B:form->bool) /\
-       (B:form->bool) SUBSET (A:form->bool) /\
-       (!(d:form->bool).
-            ?(p:form).
-                (p:form) IN (B:form->bool) /\
-                (pholds:(form->bool)->form->bool) (d:form->bool)
-                (p:form)))
-  ==> (?(ps:(form)list).
-           (ALL:(form->bool)->(form)list->bool)
-           (\(p:form). (p:form) IN (A:form->bool))
-           (ps:(form)list) /\
-           (!(d:form->bool).
-                (pholds:(form->bool)->form->bool) (d:form->bool)
-                ((ITLIST:(form->form->form)->(form)list->form->form)
-                 ((||):form->form->form)
-                 (ps:(form)list)
-                (False:form)))) [14]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "B:form->bool") MP_TAC)),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP COMPACT_PROP_ALT))),14;
+      now [sufficient3]
+        assume B SUBSET A [hyp];
+        assume forall d. exists p. p IN B /\ pholds d p [hyp2];
+        thus FINITE B
+        ==> (exists ps.
+                 ALL (\p. p IN A) ps /\
+                 (forall d. pholds d (ITLIST (||) ps False)))
+        proof
+          now [sufficient4]
+            let ps be (form)list;
+            assume ALL (\p. p IN B) ps [hyp3];
+            assume forall d.
+                pholds d (ITLIST (||) ps False) <=>
+                (exists p. p IN B /\ pholds d p) [hyp4];
+            thus exists ps.
+                ALL (\p. p IN A) ps /\ (forall d. pholds d (ITLIST (||) ps False))
+            proof
+              exists P. (forall x. MEM x ps /\ P x ==> (\p. p IN A) x) /\ ALL P ps [sufficient7]
+              proof
+                take \p. p IN B;
+              qed by (ASM_REWRITE_TAC [] THEN ASM_MESON_TAC [SUBSET]), hyp, hyp2, hyp3, hyp4;
+              ALL (\p. p IN A) ps [sufficient6] by MATCH_MP_TAC ALL_IMP, sufficient7;
+              ALL (\p. p IN A) ps /\ (forall d. pholds d (ITLIST (||) ps False)) [sufficient5] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, sufficient6;
+            qed by EXISTS_TAC `ps:form list`, hyp, hyp2, hyp3, hyp4, sufficient5;
+          end;
+        qed by DISCH_THEN
+          ((o) (X_CHOOSE_THEN `ps:form list` STRIP_ASSUME_TAC)
+             (MATCH_MP FINITE_DISJ_LEMMA)), hyp, hyp2, sufficient4;
+      end;
+    qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC), sufficient3;
+  end;
+  (exists B.
+       FINITE B /\
+       B SUBSET A /\
+       (forall d. exists p. p IN B /\ pholds d p))
+  ==> (exists ps.
+           ALL (\p. p IN A) ps /\
+           (forall d. pholds d (ITLIST (||) ps False))) [sufficient] by DISCH_THEN (X_CHOOSE_THEN `B:form->bool` MP_TAC), sufficient2;
+qed by DISCH_THEN ((o) MP_TAC (MATCH_MP COMPACT_PROP_ALT)), sufficient;
 |miz}));;
