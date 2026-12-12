@@ -1,0 +1,114 @@
+{
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47658-topology-ranked-archived-compaction",
+  "file": "Multivariate/topology.ml",
+  "independently_checked": 8,
+  "whole_original_sequents": 2448,
+  "original_replay": {
+    "files": {
+      "Multivariate/topology.ml": "91aa21e483a405ce3349a3085a95f0e1fcbaf7f302d829f8f2a2b3fed6265ab3"
+    },
+    "loads": [
+      "Multivariate/topology.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "shared_needs_in_order": [
+      "Library/card.ml",
+      "Library/iter.ml",
+      "Multivariate/metric.ml",
+      "Multivariate/determinants.ml"
+    ],
+    "original_source_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204"
+  },
+  "comparison": [
+    {
+      "selector": "@binding:Multivariate/topology.ml:34558:4:BOREL_MEASURABLE_COMPONENTWISE:0",
+      "status": "checked",
+      "before": 1283,
+      "after": 6,
+      "old_bytes": 47245,
+      "new_bytes": 15338,
+      "previous_sha256": "78cb0c6e9a0dd21ba740a75dd8a9ce434b5b4fe871507a5aa48fed4ed00161cf",
+      "proof_sha256": "ee167934da4ef502fab42f4445453d9fc4eac8ef501be57e444752ac584b7858",
+      "original_sequent_sha256": "954055d81a5aac5c89f60e5a8470ca6f4a9b7e99a14e5d142e4bffca876bae62"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:14129:4:CLOSED_INTERVAL_DROPOUT:0",
+      "status": "checked",
+      "before": 1276,
+      "after": 1,
+      "old_bytes": 41255,
+      "new_bytes": 16953,
+      "previous_sha256": "990c07f07109bd1af9a052580debb5606b19ff3e8e2313fb747699ebcd951704",
+      "proof_sha256": "440482344230e53c183ce84138a73a2c5fabab14ca4272664ba53fc2a60cd7c6",
+      "original_sequent_sha256": "8b99ddf75324cb43cbe0d6315c4bdb1616b343e2dd5f47db1848052879ebc114"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:28524:46:LOCALLY_ON_NBDS:0",
+      "status": "checked",
+      "before": 1249,
+      "after": 12,
+      "old_bytes": 56586,
+      "new_bytes": 19304,
+      "previous_sha256": "ee369da13812d0a0ddb3a83b150ec743f2bbc5ccf3ff55bef72188ae97e3e15d",
+      "proof_sha256": "7e5275ae7fc190dd60fb5d793c30c3594ba21edf39ef75d0c81393e898ab91e2",
+      "original_sequent_sha256": "03023a1394c25d626da2c424c0c3a37b9e2dc4e9342d496ed30be3410440f37e"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:28524:21:LOCALLY_ON_OPEN_SUBSETS:0",
+      "status": "checked",
+      "before": 1244,
+      "after": 12,
+      "old_bytes": 56445,
+      "new_bytes": 19236,
+      "previous_sha256": "54aa7a6cfff40cafd653cebd29610f39bdb56c95a732e1bf58bf2944723eec9a",
+      "proof_sha256": "99854a07cb20ae83f2f69bf628bb35e53d8efc12681a0970dc2aa352a044b303",
+      "original_sequent_sha256": "5fc98ca0f45f329552b4dbec2534dd3f08169d6ae9680b8d9604a74d858d501e"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:28524:5:LOCALLY_LOCALLY:0",
+      "status": "checked",
+      "before": 1231,
+      "after": 12,
+      "old_bytes": 55987,
+      "new_bytes": 19058,
+      "previous_sha256": "f1419c03d29d2c61ffd56757a4434a323f6090b7605b95b206dc8198b40e8fe5",
+      "proof_sha256": "5918b97df38d3596dd0084c0ae937efb123f981893de2d2bbd342ec2dce35fdb",
+      "original_sequent_sha256": "56323eefb4d6c9d46634a4edde8aed392916986938ece1d91e1db7371533d8d5"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:21086:4:REAL_LE_NORM_MATRIX_MUL_DET:0",
+      "status": "checked",
+      "before": 1211,
+      "after": 7,
+      "old_bytes": 52348,
+      "new_bytes": 16494,
+      "previous_sha256": "a25f28f3103770f434d809d0981318c171d182a59e97d1c2860107dd8df40537",
+      "proof_sha256": "f31419f8792183f8ac53467fa7f580ae101cbb88fd3248708a069725fe42b1dc",
+      "original_sequent_sha256": "f5ebd781587ea9af5ee3d52fe946bd0117831bca85893b6344e6b0e7740466a3"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:21177:4:ONORM_INVERSE_DET_LE_ONORM_POW:0",
+      "status": "checked",
+      "before": 1157,
+      "after": 17,
+      "old_bytes": 95287,
+      "new_bytes": 39748,
+      "previous_sha256": "70c38a5af17b86a426b4400fcedd4cb0b18f3042730a367b0f7db8d2f8cc9978",
+      "proof_sha256": "7ac8e791d29e6b561927cc84e103a5cbad1e59d801ff96ebbb045a8768ec32a5",
+      "original_sequent_sha256": "68c9f261e967cf165591098998d4051239b2dae5f8f7e432f85bc3447c3d9bf6"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:1604:4:CONNECTED_INDUCTION:0",
+      "status": "checked",
+      "before": 1117,
+      "after": 12,
+      "old_bytes": 47327,
+      "new_bytes": 15342,
+      "previous_sha256": "7aa9b19c9a14158cc14345e00024eff7799c5c0ac2cb63c4b04e438248e98fe3",
+      "proof_sha256": "5a4eac2c0a97e1d3cdd94a71ba98a6508b308054c4a3b11a7a698cdbdb173128",
+      "original_sequent_sha256": "660f2e6cbe664109ba1eaf079fdda9855dd08e33cf1479a3757befd7ecf2288e"
+    }
+  ],
+  "checkpoint": "native-192.zip",
+  "archive": "topology-ranked-archived-compaction/archives/independently-checked-archived-reprints.zip"
+}
