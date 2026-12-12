@@ -1064,6 +1064,15 @@ let string_of_term1,miz3_compact_term1,miz3_compact_term_in_scope =
       if is_var u || is_const u || is_numeral u then pp_print_term fmt u
       else Format.fprintf fmt "(%a)" pp_print_term u in
     Format.fprintf fmt "(%a %a)" pp_print_term operator argument_text argument in
+  let reserved_atom fmt tm =
+    let name =
+      if is_var tm then fst(dest_var tm)
+      else if is_const tm then fst(dest_const tm)
+      else failwith "not an atom" in
+    if not(mem name mizar_words) then failwith "unreserved HOL atom";
+    (* Parentheses keep this name in the HOL term instead of ending the
+       Miz3 claim. The ordinary HOL parser can still infer its type. *)
+    Format.fprintf fmt "(%s)" name in
   (* HOL's comprehension syntax invents a new binder on every parse.
      An ordered rewrite can compare lambda terms structurally. When the
      source repeats the same abstraction, its two printed occurrences
@@ -1250,6 +1259,7 @@ let string_of_term1,miz3_compact_term1,miz3_compact_term_in_scope =
   let format compact scope prefix width tm =
     let original=miz3_printable_term tm in
     let key="miz3 named numeral coercions" in
+    let reserved_key="miz3 parenthesized HOL keywords" in
     let render () = match render_term compact scope prefix width original with
       | Result.Ok text -> text
       | Result.Error raw ->
@@ -1260,7 +1270,8 @@ let string_of_term1,miz3_compact_term1,miz3_compact_term_in_scope =
           if original=renamed then raw else match render_term compact scope prefix width renamed with
           | Result.Ok text -> text | Result.Error _ -> raw in
     install_user_printer(key,word_coercion);
-    Fun.protect ~finally:(fun () -> delete_user_printer key) (fun () ->
+    install_user_printer(reserved_key,reserved_atom);
+    Fun.protect ~finally:(fun () -> delete_user_printer reserved_key; delete_user_printer key) (fun () ->
       let ambiguous = List.filter (fun v ->
         List.exists (fun u -> u<>v && fst(dest_var u)=fst(dest_var v)) scope) (frees original) in
       if ambiguous=[] then render () else

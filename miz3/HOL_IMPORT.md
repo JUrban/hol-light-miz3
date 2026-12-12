@@ -16,6 +16,8 @@ For a list of tactics passed to `prove_by_refinement`, replay each entry on the 
 
 The structured renderer tries ordinary HOL notation with the types of variables already in scope. Where a closed expression needs an explicit type, it tests annotations on the relevant subterms and removes redundant ones. Each candidate must parse to the original typed term. When only the later reader rejects a presentation, retry the spelling against both sets of HOL parsing rules. Both interpretations must recover the same typed term. A kernel-generated type name can still appear in a polymorphic clause. Inspect actual written proofs in multiple developments when changing this printer, including closed polymorphic expressions and numerals in a different overload context.
 
+When a HOL constant shares a name with a Miz3 keyword, the renderer parenthesizes the mathematical name. For example, `n IN (from) 0` keeps `from` inside the formula and lets HOL infer its type.
+
 A worked example is the generated proof of `LT_ADD2`. The two inequalities first yield the hypothesis needed by `LTE_ADD2`.
 
 ```text

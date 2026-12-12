@@ -683,6 +683,13 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
   let err,again=term_of_hol true (frees cart) (lex2 compact) in
   if err<>0 || not(aconv again cart) || not(String.contains compact '{') ||
      contains compact "((==>) :" then failwith "lost cartesian product notation";
+  if not(can get_const_type "from") then new_constant("from",`:num->num->bool`);
+  let keyword_goal = `!n. n IN from 0 ==> n IN from 0` in
+  let keyword_text = String.trim(miz3_compact_term1 "" 0 keyword_goal) in
+  if not(contains keyword_text "(from) 0") || String.contains keyword_text ':' then
+    failwith ("over-annotated HOL keyword: " ^ keyword_text);
+  exact "parenthesized HOL keyword in a Miz3 claim" (prove(keyword_goal,MESON_TAC[]))
+    (thm_of_string (keyword_text ^ " by MESON_TAC;"));
   let vector_claim =
     `!(x:num->real).
        x IN {x | !i. ~(i IN 1..n) ==> x i = &0}
