@@ -203,6 +203,34 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
             raise ValueError(f'Original generator signature differs in {file}')
 
     check_transcript(corpus.read(record['corpus_transcript']))
+    slice_profile = None
+    if source_slice := record.get('original_source_slice'):
+        run = record['corpus_transcript'].rsplit('/', 1)[0] + '/'
+        if source_slice['profile_member'] != run + 'profile.json' or run + 'original-loaded.ok' not in corpus.NameToInfo:
+            raise ValueError(f'The original source slice has no completed load in {file}')
+        slice_profile = corpus.read(source_slice['profile_member'])
+        profile = json.loads(slice_profile)
+        ordinary = profile['ordinary_source_prefixes'][file]
+        first, last = source_slice['original_range']
+        if (profile['roots'] != [file] or not 0 <= first <= start < end <= last <= int(coverage[file]['original_bytes'])
+                or ordinary.get('original_window', [0, ordinary['bytes']]) != [first, last]
+                or ordinary['bytes'] != last or ordinary['prefix_sha256'] != source_slice['sha256']
+                or ordinary['original_sha256'] != record['original_sha256']):
+            raise ValueError(f'The archived original source slice differs in {file}')
+        if load_context := profile.get('source_window_context'):
+            if load_context['sha256'] != coverage[load_context['file']]['original_sha256']:
+                raise ValueError(f'The source slice has a different original loader context in {file}')
+    if binding := record.get('typed_binding_range'):
+        first, last = binding
+        signature = record['ordinary_signature'].split('\t')
+        if (not 0 <= first <= start < end <= last <= int(coverage[file]['original_bytes'])
+                or len(signature) != 6 or signature[:2] != ['MIZ3_GENERATOR_TYPE', file]
+                or signature[3:5] != [str(first), str(last)]
+                or not signature[5].endswith(' -> thm')):
+            raise ValueError(f'Compiler evidence does not describe the retained generator in {file}')
+        probe = corpus.read(record['reproduction_source'])
+        if sha256(probe).hexdigest() != record['reproduction_source_sha256']:
+            raise ValueError(f'Compiler source probe differs in {file}')
     context = record.get('original_driver_prefix')
     prefix = None
     if context:
@@ -222,6 +250,9 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
                 raise ValueError(f'Original generator archive digest differs in {file}')
             with ZipFile(archive) as original:
                 check_transcript(original.read(record['transcript_member']))
+                if slice_profile is not None and (original.read('profile.json') != slice_profile
+                                                  or original.read('original-loaded.ok') != b''):
+                    raise ValueError(f'The restored archive has a different source slice in {file}')
                 if context and original.read(context['archive_member']) != prefix:
                     raise ValueError(f'Original generator archive has a different loader prefix in {file}')
             record['checkpoint_evidence'] = 'verified'

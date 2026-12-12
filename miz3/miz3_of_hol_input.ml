@@ -734,12 +734,13 @@ module Miz3_hol_input = struct
     | _ ->
         let ordinary=tactic_sketch (tree tm steps) in
         match ordinary with
-        | Sketch(_,step) ->
+        | Sketch(kind,step) ->
             let size=String.length(string_of_miz3_theorem step) in
-            if size < 131_072 then ordinary else
+            if size < 131_072 && kind <> "tactic" then ordinary else
             (* A short source tactic can produce many large intermediate
-               goals. Keep their verified proof as a single justification
-               when both readers accept it and it saves substantial space. *)
+               goals. The plain trace may also lose assumptions used in a
+               tactic's original order. Check the original tactic as one
+               justification and keep it when it is substantially shorter. *)
             (try
               let code=protected_tactic (quoted_tactic (text (printed tactic))) in
               if String.length code > 4096 then ordinary else
