@@ -6,6 +6,7 @@ import gzip
 from hashlib import md5, sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -52,26 +53,32 @@ def store_file(tree, file, data):
     destination.write_bytes(data)
 
 
-def verified_importer(state, stock, reference, pin):
+def verified_importer(state, stock, reference, pin, previous_commit=None):
     if state is None:
         return None
-    snapshot = state / 'verified-release-importer'
+    requested = os.environ.get('MIZ3_PUBLICATION_RUNTIME')
     pointer = state / 'verified-release-importer.json'
-    has_pointer = pointer.is_file()
-    if has_pointer:
-        commit = json.loads(pointer.read_text())['importer_commit']
+    latest_commit = json.loads(pointer.read_text())['importer_commit'] if pointer.is_file() else None
+    commits = [requested] if requested else list(dict.fromkeys(filter(None, (previous_commit, latest_commit))))
+    snapshots = []
+    for commit in commits:
         if not re.fullmatch('[a-f0-9]{40}', commit):
             raise ValueError('Invalid verified importer revision')
-        snapshot = state / 'release-importer-attestations' / commit
-    metadata = snapshot / 'receipt.json'
-    if not metadata.is_file():
-        if has_pointer:
-            raise ValueError('The selected verified importer has no regression receipt')
+        snapshots.append(state / 'release-importer-attestations' / commit)
+    if not requested:
+        snapshots.append(state / 'verified-release-importer')
+    for snapshot in snapshots:
+        metadata = snapshot / 'receipt.json'
+        if not metadata.is_file():
+            continue
+        runtime = snapshot / 'miz3'
+        if all((runtime / module).read_bytes() == (stock / 'miz3' / module).read_bytes() for module in CHECKER_RUNTIME):
+            break
+    else:
+        if requested or previous_commit or latest_commit:
+            raise ValueError('No verified importer matches the packaged runtime sources')
         return None
     data = json.loads(metadata.read_text())
-    runtime = snapshot / 'miz3'
-    if any((runtime / module).read_bytes() != (stock / 'miz3' / module).read_bytes() for module in CHECKER_RUNTIME):
-        return None
     transcript = (snapshot / 'full.log').read_bytes()
     if (data['source_commit'] != pin or data['native_import_regression'] != 'passed' or
             data['transcript_sha256'] != sha256(transcript).hexdigest() or
@@ -187,6 +194,9 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
                 shutil.copyfile(receipt / name, destination / name)
 
     with ZipFile(previous / SOURCE) as published:
+        runtime_receipt = REFERENCE + 'importer-runtime.json'
+        previous_importer = (json.loads(published.read(runtime_receipt))['importer_commit']
+                             if runtime_receipt in published.NameToInfo else None)
         restore(published, receipts)
         for spec in receipts.glob('*/verification.json'):
             window = json.loads(spec.read_text()).get('source_window')
@@ -307,7 +317,7 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         index_additional_checked_proofs(output / CORPUS, reference, selected)
     else:
         shutil.copyfile(previous / CORPUS, output / CORPUS)
-    runtime = verified_importer(state, stock, reference, pin.decode().strip())
+    runtime = verified_importer(state, stock, reference, pin.decode().strip(), previous_importer)
     release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls, history,
             provenance_history=provenance_history, importer_snapshot=runtime)
     with ZipFile(output / SOURCE) as source, ZipFile(output / CORPUS) as corpus:
