@@ -34,7 +34,7 @@ Library/analysis.ml	483	43918	113
 Multivariate/determinants.ml	319	42543	165
 Library/primitive.ml	57	40733	114
 Library/permutations.ml	140	37135	100
-Geometric_Algebra/geometricalgebra.ml	160	34259	125
+Geometric_Algebra/geometricalgebra.ml	216	34315	125
 Library/pocklington.ml	200	33656	127
 Arithmetic/godel.ml	44	33024	121
 100/bertrand.ml	87	32697	68

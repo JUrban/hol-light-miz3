@@ -4261,14 +4261,30 @@ proof
 qed by REWRITE_TAC [bilinear; linear; Productga_DEF], sufficient;
 |miz}));;
 
-let PRODUCTGA_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_PRODUCTGA;;
-let PRODUCTGA_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_PRODUCTGA;;
-let PRODUCTGA_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_PRODUCTGA;;
-let PRODUCTGA_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_PRODUCTGA;;
-let PRODUCTGA_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_PRODUCTGA;;
-let PRODUCTGA_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_PRODUCTGA;;
-let PRODUCTGA_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_PRODUCTGA;;
-let PRODUCTGA_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_PRODUCTGA;;
+let PRODUCTGA_LADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:700:4:PRODUCTGA_LADD:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!(x:real^(?295810,?295811,?295812)geomalg) y z. (Productga sgn (x + y) z = Productga sgn x z + Productga sgn y z) by (MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
+let PRODUCTGA_RADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:701:4:PRODUCTGA_RADD:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!(x:real^(?295810,?295811,?295812)geomalg) y z. (Productga sgn x (y + z) = Productga sgn x y + Productga sgn x z) by (MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
+let PRODUCTGA_LMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:702:4:PRODUCTGA_LMUL:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!c (x:real^(?295810,?295811,?295812)geomalg) y. (Productga sgn (c % x) y = c % Productga sgn x y) by (MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
+let PRODUCTGA_RMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:703:4:PRODUCTGA_RMUL:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!c (x:real^(?295810,?295811,?295812)geomalg) y. (Productga sgn x (c % y) = c % Productga sgn x y) by (MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
+let PRODUCTGA_LNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:704:4:PRODUCTGA_LNEG:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!(x:real^(?295810,?295811,?295812)geomalg) y. (Productga sgn (--x) y = --Productga sgn x y) by (MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
+let PRODUCTGA_RNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:705:4:PRODUCTGA_RNEG:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!(x:real^(?295810,?295811,?295812)geomalg) y. (Productga sgn x (--y) = --Productga sgn x y) by (MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
+let PRODUCTGA_LZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:706:4:PRODUCTGA_LZERO:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!(x:real^(?295810,?295811,?295812)geomalg). (Productga sgn (vec 0) x = vec 0) by (MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
+let PRODUCTGA_RZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:707:4:PRODUCTGA_RZERO:0" {miz|parameter sgn be (num->bool)->(num->bool)->real;
+!(x:real^(?295810,?295811,?295812)geomalg). (Productga sgn x (vec 0) = vec 0) by (MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_PRODUCTGA);
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Under suitable conditions, it's also associative.                         *)
@@ -4961,14 +4977,22 @@ let BILINEAR_GEOMGA = Miz3_inline.prove
 (*) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] geomga_mul] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCTGA);
 |miz}));;
 
-let GEOMGA_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_GEOMGA;;
-let GEOMGA_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_GEOMGA;;
-let GEOMGA_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_GEOMGA;;
-let GEOMGA_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_GEOMGA;;
-let GEOMGA_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_GEOMGA;;
-let GEOMGA_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_GEOMGA;;
-let GEOMGA_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_GEOMGA;;
-let GEOMGA_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_GEOMGA;;
+let GEOMGA_LADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:766:4:GEOMGA_LADD:0" {miz|!(x:real^(?296259,?296260,?296261)geomalg) y z. ((x + y) * z = x * z + y * z) by (MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
+let GEOMGA_RADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:767:4:GEOMGA_RADD:0" {miz|!(x:real^(?296259,?296260,?296261)geomalg) y z. (x * (y + z) = x * y + x * z) by (MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
+let GEOMGA_LMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:768:4:GEOMGA_LMUL:0" {miz|!c (x:real^(?296259,?296260,?296261)geomalg) y. (c % x * y = c % (x * y)) by (MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
+let GEOMGA_RMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:769:4:GEOMGA_RMUL:0" {miz|!c (x:real^(?296259,?296260,?296261)geomalg) y. (x * c % y = c % (x * y)) by (MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
+let GEOMGA_LNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:770:4:GEOMGA_LNEG:0" {miz|!(x:real^(?296259,?296260,?296261)geomalg) y. (--x * y = --(x * y)) by (MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
+let GEOMGA_RNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:771:4:GEOMGA_RNEG:0" {miz|!(x:real^(?296259,?296260,?296261)geomalg) y. (x * --y = --(x * y)) by (MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
+let GEOMGA_LZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:772:4:GEOMGA_LZERO:0" {miz|!(x:real^(?296259,?296260,?296261)geomalg). (vec 0 * x = vec 0) by (MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
+let GEOMGA_RZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:773:4:GEOMGA_RZERO:0" {miz|!(x:real^(?296259,?296260,?296261)geomalg). (x * vec 0 = vec 0) by (MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_GEOMGA);
+|miz});;
 
 let GEOMGA_ASSOC = Miz3_inline.prove
  (`!x y z:real^(P,Q,R)geomalg. x * (y * z) = (x * y) * z`,
@@ -6550,14 +6574,22 @@ let BILINEAR_OUTERGA = Miz3_inline.prove
 (outer) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] outerga] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCTGA);
 |miz}));;
 
-let OUTERGA_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_OUTERGA;;
-let OUTERGA_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_OUTERGA;;
-let OUTERGA_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_OUTERGA;;
-let OUTERGA_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_OUTERGA;;
-let OUTERGA_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_OUTERGA;;
-let OUTERGA_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_OUTERGA;;
-let OUTERGA_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_OUTERGA;;
-let OUTERGA_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_OUTERGA;;
+let OUTERGA_LADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:825:4:OUTERGA_LADD:0" {miz|!(x:real^(?296601,?296602,?296603)geomalg) y z. ((x + y) outer z = x outer z + y outer z) by (MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
+let OUTERGA_RADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:826:4:OUTERGA_RADD:0" {miz|!(x:real^(?296601,?296602,?296603)geomalg) y z. (x outer (y + z) = x outer y + x outer z) by (MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
+let OUTERGA_LMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:827:4:OUTERGA_LMUL:0" {miz|!c (x:real^(?296601,?296602,?296603)geomalg) y. (c % x outer y = c % (x outer y)) by (MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
+let OUTERGA_RMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:828:4:OUTERGA_RMUL:0" {miz|!c (x:real^(?296601,?296602,?296603)geomalg) y. (x outer c % y = c % (x outer y)) by (MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
+let OUTERGA_LNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:829:4:OUTERGA_LNEG:0" {miz|!(x:real^(?296601,?296602,?296603)geomalg) y. (--x outer y = --(x outer y)) by (MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
+let OUTERGA_RNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:830:4:OUTERGA_RNEG:0" {miz|!(x:real^(?296601,?296602,?296603)geomalg) y. (x outer --y = --(x outer y)) by (MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
+let OUTERGA_LZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:831:4:OUTERGA_LZERO:0" {miz|!(x:real^(?296601,?296602,?296603)geomalg). (vec 0 outer x = vec 0) by (MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
+let OUTERGA_RZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:832:4:OUTERGA_RZERO:0" {miz|!(x:real^(?296601,?296602,?296603)geomalg). (x outer vec 0 = vec 0) by (MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_OUTERGA);
+|miz});;
 
 let OUTERGA_ASSOC = Miz3_inline.prove
  (`!x y z:real^(P,Q,R)geomalg. x outer (y outer z) = (x outer y) outer z`,
@@ -7421,14 +7453,22 @@ let BILINEAR_INNERGA = Miz3_inline.prove
 (inner) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] innerga] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCTGA);
 |miz}));;
 
-let INNERGA_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_INNERGA;;
-let INNERGA_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_INNERGA;;
-let INNERGA_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_INNERGA;;
-let INNERGA_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_INNERGA;;
-let INNERGA_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_INNERGA;;
-let INNERGA_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_INNERGA;;
-let INNERGA_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_INNERGA;;
-let INNERGA_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_INNERGA;;
+let INNERGA_LADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:915:4:INNERGA_LADD:0" {miz|!(x:real^(?297787,?297788,?297789)geomalg) y z. ((x + y) inner z = x inner z + y inner z) by (MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
+let INNERGA_RADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:916:4:INNERGA_RADD:0" {miz|!(x:real^(?297787,?297788,?297789)geomalg) y z. (x inner (y + z) = x inner y + x inner z) by (MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
+let INNERGA_LMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:917:4:INNERGA_LMUL:0" {miz|!c (x:real^(?297787,?297788,?297789)geomalg) y. (c % x inner y = c % (x inner y)) by (MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
+let INNERGA_RMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:918:4:INNERGA_RMUL:0" {miz|!c (x:real^(?297787,?297788,?297789)geomalg) y. (x inner c % y = c % (x inner y)) by (MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
+let INNERGA_LNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:919:4:INNERGA_LNEG:0" {miz|!(x:real^(?297787,?297788,?297789)geomalg) y. (--x inner y = --(x inner y)) by (MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
+let INNERGA_RNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:920:4:INNERGA_RNEG:0" {miz|!(x:real^(?297787,?297788,?297789)geomalg) y. (x inner --y = --(x inner y)) by (MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
+let INNERGA_LZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:921:4:INNERGA_LZERO:0" {miz|!(x:real^(?297787,?297788,?297789)geomalg). (vec 0 inner x = vec 0) by (MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
+let INNERGA_RZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:922:4:INNERGA_RZERO:0" {miz|!(x:real^(?297787,?297788,?297789)geomalg). (x inner vec 0 = vec 0) by (MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_INNERGA);
+|miz});;
 
 let BILINEAR_LCINNER = Miz3_inline.prove
  (`bilinear(lcinner)`,
@@ -7436,14 +7476,22 @@ let BILINEAR_LCINNER = Miz3_inline.prove
 (lcinner) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] lcinner] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCTGA);
 |miz}));;
 
-let LCINNER_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_LCINNER;;
-let LCINNER_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_LCINNER;;
-let LCINNER_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_LCINNER;;
-let LCINNER_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_LCINNER;;
-let LCINNER_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_LCINNER;;
-let LCINNER_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_LCINNER;;
-let LCINNER_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_LCINNER;;
-let LCINNER_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_LCINNER;;
+let LCINNER_LADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:929:4:LCINNER_LADD:0" {miz|!(x:real^(?297801,?297802,?297803)geomalg) y z. ((x + y) lcinner z = x lcinner z + y lcinner z) by (MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
+let LCINNER_RADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:930:4:LCINNER_RADD:0" {miz|!(x:real^(?297801,?297802,?297803)geomalg) y z. (x lcinner (y + z) = x lcinner y + x lcinner z) by (MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
+let LCINNER_LMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:931:4:LCINNER_LMUL:0" {miz|!c (x:real^(?297801,?297802,?297803)geomalg) y. (c % x lcinner y = c % (x lcinner y)) by (MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
+let LCINNER_RMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:932:4:LCINNER_RMUL:0" {miz|!c (x:real^(?297801,?297802,?297803)geomalg) y. (x lcinner c % y = c % (x lcinner y)) by (MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
+let LCINNER_LNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:933:4:LCINNER_LNEG:0" {miz|!(x:real^(?297801,?297802,?297803)geomalg) y. (--x lcinner y = --(x lcinner y)) by (MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
+let LCINNER_RNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:934:4:LCINNER_RNEG:0" {miz|!(x:real^(?297801,?297802,?297803)geomalg) y. (x lcinner --y = --(x lcinner y)) by (MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
+let LCINNER_LZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:935:4:LCINNER_LZERO:0" {miz|!(x:real^(?297801,?297802,?297803)geomalg). (vec 0 lcinner x = vec 0) by (MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
+let LCINNER_RZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:936:4:LCINNER_RZERO:0" {miz|!(x:real^(?297801,?297802,?297803)geomalg). (x lcinner vec 0 = vec 0) by (MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_LCINNER);
+|miz});;
 
 let BILINEAR_RCINNER = Miz3_inline.prove
  (`bilinear(rcinner)`,
@@ -7451,14 +7499,22 @@ let BILINEAR_RCINNER = Miz3_inline.prove
 (rcinner) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] rcinner] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCTGA);
 |miz}));;
 
-let RCINNER_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_RCINNER;;
-let RCINNER_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_RCINNER;;
-let RCINNER_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_RCINNER;;
-let RCINNER_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_RCINNER;;
-let RCINNER_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_RCINNER;;
-let RCINNER_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_RCINNER;;
-let RCINNER_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_RCINNER;;
-let RCINNER_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_RCINNER;;
+let RCINNER_LADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:943:4:RCINNER_LADD:0" {miz|!(x:real^(?297809,?297810,?297811)geomalg) y z. ((x + y) rcinner z = x rcinner z + y rcinner z) by (MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
+let RCINNER_RADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:944:4:RCINNER_RADD:0" {miz|!(x:real^(?297809,?297810,?297811)geomalg) y z. (x rcinner (y + z) = x rcinner y + x rcinner z) by (MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
+let RCINNER_LMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:945:4:RCINNER_LMUL:0" {miz|!c (x:real^(?297809,?297810,?297811)geomalg) y. (c % x rcinner y = c % (x rcinner y)) by (MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
+let RCINNER_RMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:946:4:RCINNER_RMUL:0" {miz|!c (x:real^(?297809,?297810,?297811)geomalg) y. (x rcinner c % y = c % (x rcinner y)) by (MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
+let RCINNER_LNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:947:4:RCINNER_LNEG:0" {miz|!(x:real^(?297809,?297810,?297811)geomalg) y. (--x rcinner y = --(x rcinner y)) by (MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
+let RCINNER_RNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:948:4:RCINNER_RNEG:0" {miz|!(x:real^(?297809,?297810,?297811)geomalg) y. (x rcinner --y = --(x rcinner y)) by (MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
+let RCINNER_LZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:949:4:RCINNER_LZERO:0" {miz|!(x:real^(?297809,?297810,?297811)geomalg). (vec 0 rcinner x = vec 0) by (MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
+let RCINNER_RZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:950:4:RCINNER_RZERO:0" {miz|!(x:real^(?297809,?297810,?297811)geomalg). (x rcinner vec 0 = vec 0) by (MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_RCINNER);
+|miz});;
 
 let BILINEAR_SCALARINNER = Miz3_inline.prove
  (`bilinear(scalarinner)`,
@@ -7466,14 +7522,22 @@ let BILINEAR_SCALARINNER = Miz3_inline.prove
 (scalarinner) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] scalarinner] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCTGA);
 |miz}));;
 
-let SCALARINNER_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_SCALARINNER;;
-let SCALARINNER_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_SCALARINNER;;
-let SCALARINNER_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_SCALARINNER;;
-let SCALARINNER_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_SCALARINNER;;
-let SCALARINNER_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_SCALARINNER;;
-let SCALARINNER_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_SCALARINNER;;
-let SCALARINNER_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_SCALARINNER;;
-let SCALARINNER_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_SCALARINNER;;
+let SCALARINNER_LADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:957:4:SCALARINNER_LADD:0" {miz|!(x:real^(?297817,?297818,?297819)geomalg) y z. ((x + y) scalarinner z = x scalarinner z + y scalarinner z) by (MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
+let SCALARINNER_RADD = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:958:4:SCALARINNER_RADD:0" {miz|!(x:real^(?297817,?297818,?297819)geomalg) y z. (x scalarinner (y + z) = x scalarinner y + x scalarinner z) by (MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
+let SCALARINNER_LMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:959:4:SCALARINNER_LMUL:0" {miz|!c (x:real^(?297817,?297818,?297819)geomalg) y. (c % x scalarinner y = c % (x scalarinner y)) by (MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
+let SCALARINNER_RMUL = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:960:4:SCALARINNER_RMUL:0" {miz|!c (x:real^(?297817,?297818,?297819)geomalg) y. (x scalarinner c % y = c % (x scalarinner y)) by (MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
+let SCALARINNER_LNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:961:4:SCALARINNER_LNEG:0" {miz|!(x:real^(?297817,?297818,?297819)geomalg) y. (--x scalarinner y = --(x scalarinner y)) by (MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
+let SCALARINNER_RNEG = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:962:4:SCALARINNER_RNEG:0" {miz|!(x:real^(?297817,?297818,?297819)geomalg) y. (x scalarinner --y = --(x scalarinner y)) by (MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
+let SCALARINNER_LZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:963:4:SCALARINNER_LZERO:0" {miz|!(x:real^(?297817,?297818,?297819)geomalg). (vec 0 scalarinner x = vec 0) by (MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
+let SCALARINNER_RZERO = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalgebra.ml:964:4:SCALARINNER_RZERO:0" {miz|!(x:real^(?297817,?297818,?297819)geomalg). (x scalarinner vec 0 = vec 0) by (MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_SCALARINNER);
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Actions of products on basis and singleton basis.                         *)

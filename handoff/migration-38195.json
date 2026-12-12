@@ -1,0 +1,36 @@
+{
+  "tag": "miz3-migration-38195",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 38195,
+  "files_with_proofs": 390,
+  "complete_file_receipts": 349,
+  "positions_with_original_inventory": 37126,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Geometric_Algebra/geometricalgebra.ml": 216
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 54872573,
+      "sha256": "4e3757089334e8fbf6d1e7dc59d820a7323a9088c7eab2a0a3a96fa1bb5c1e33"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 166694330,
+      "sha256": "dc9ddf65fc1a1a97e39e9a72eb6eba843f104ebf19c93799a9ecd2752f548ef4"
+    },
+    "hol-light-miz3-original-file-coverage-38195.csv": {
+      "bytes": 78966,
+      "sha256": "ba2f39b31e2fe712142d10514747b91b696c711b738abaa7c575dfc63935930a"
+    },
+    "hol-light-miz3-file-evidence-38195.jsonl.gz": {
+      "bytes": 1049457,
+      "sha256": "28b7d2cca32d6ac20e8e502d0b3f83ddfbf4ff9cb533eb6013d4c45bba00916a"
+    }
+  }
+}
