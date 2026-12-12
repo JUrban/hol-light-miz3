@@ -34,12 +34,13 @@ def setup(args, record, runtime):
     reader, _ = runtime
     source = record["entry"]
     inputs = args.input / "inputs"
-    rows = [r for r in read_lines(args.input / "inputs.jsonl") if r["file"] == source]
+    source_files = set(args.source_file or [source])
+    rows = [r for r in read_lines(args.input / "inputs.jsonl") if r["file"] in source_files]
     if args.selectors:
         selected = set(args.selectors.read_text().splitlines())
         rows = [r for r in rows if r["selector"] in selected]
         if selected != {r["selector"] for r in rows}:
-            raise ValueError(f"requested selector is outside the checkpoint's original entry {source}")
+            raise ValueError(f"requested selector is outside the selected source files for {source}")
     if not rows:
         raise ValueError(f"no checked source positions at {source}")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -49,7 +50,7 @@ def setup(args, record, runtime):
     jsonl(args.out / "inputs.jsonl", rows)
     selectors = args.out / "selectors.txt"
     write(selectors, "".join(r["selector"] + "\n" for r in rows).encode())
-    sites = ";".join(f"({ml_string(source)},{r['original'][0]})" for r in rows if r["kind"] == "local proof")
+    sites = ";".join(f"({ml_string(r['file'])},{r['original'][0]})" for r in rows if r["kind"] == "local proof")
     scratch = args.out / "scratch"
     scratch.mkdir(exist_ok=True)
     statements = [
@@ -119,7 +120,9 @@ def run(args):
         raise ValueError("checkpoint does not have the requested ordered dependency loads")
     original = (root / source).read_bytes()
     driver_hash = sha256(original).hexdigest()
-    for path in [source, *record["needs"]]:
+    for path in dict.fromkeys([source, *record["needs"], *args.source_file]):
+        if Path(path).is_absolute() or ".." in Path(path).parts:
+            raise ValueError(f"invalid pinned source path {path}")
         pinned = subprocess.check_output(["git", "-C", root, "show", f"{pin}:{path}"])
         if pinned != (root / path).read_bytes():
             raise ValueError(f"different source bytes at {path}")
@@ -152,7 +155,8 @@ def run(args):
         script = setup(args, record, runtime)
     write(args.out / "borrowed-checkpoint.json", (json.dumps(dict(
         path=str(args.checkpoint), receipt_sha256=digest(receipt), driver_sha256=driver_hash,
-        needs=record["needs"], image_bytes=record["bytes"], reader=reader), indent=2) + "\n").encode())
+        needs=record["needs"], source_files=args.source_file or [source],
+        image_bytes=record["bytes"], reader=reader), indent=2) + "\n").encode())
 
     binary_dir = origin.parent.parent / "tool/bin"
     if os.environ.get("HOME") != identity["environment"].get("HOME"):
@@ -205,7 +209,14 @@ def run(args):
             while not ready.exists() and not failed.exists() and process.poll() is None and time.monotonic() < limit:
                 time.sleep(0.25)
             if not ready.exists():
-                raise RuntimeError(f"restored reader did not complete. See {log.name}")
+                result = process.poll()
+                if failed.exists():
+                    reason = "HOL reported a source error"
+                elif result is not None:
+                    reason = f"restored HOL exited with code {result} before returning"
+                else:
+                    reason = f"restored HOL exceeded {args.seconds} seconds"
+                raise RuntimeError(f"{reason} for {source}. See {log.name}")
         finally:
             stopped.set()
             if sampler is not None:
@@ -228,6 +239,7 @@ def main():
     p.add_argument("--startup", type=Path, required=True)
     p.add_argument("--edition", type=Path, required=True)
     p.add_argument("--input", type=Path)
+    p.add_argument("--source-file", action="append", default=[], help="select a source file loaded by the original entry driver")
     p.add_argument("--selectors", type=Path, help="restrict reader replay to the given original selectors")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--hol2mg", type=Path)
