@@ -1,0 +1,50 @@
+{
+  "archives": [
+    "gl-original-driver-unclassified-automation/archives/698732ad930135d9c9ea.zip",
+    "matroids-original-multivariate-driver-unclassified-automation/archives/47955cb843378f00259a.zip"
+  ],
+  "checkpoint": "native-147.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47491-gl-and-matroids-original-automation",
+  "original_replays": [
+    {
+      "automatic_exports": 140,
+      "file": "GL/gl.ml",
+      "matched_sequents": 140,
+      "receipt": {
+        "files": {
+          "GL/gl.ml": "92bae4b0c50111eeb30a972a76f4bdcce1351e832a612d5c38dfea65571f5c51"
+        },
+        "loads": [
+          "GL/gl.ml"
+        ],
+        "original_driver_prefix_bytes": 612,
+        "original_driver_prefix_sha256": "e7c1be42ddec6c278367efd5db40378ab6fa014526db5be7b7658d78ee28ed19",
+        "original_loading_driver": "GL/make.ml",
+        "original_source_sha256": "18838e8c54c995ed4780236166c4088705f5f202bd2abeef3b62a4d04178c27a",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "typed_occurrences_after": 215,
+      "typed_occurrences_before": 8510
+    },
+    {
+      "automatic_exports": 155,
+      "file": "Library/matroids.ml",
+      "matched_sequents": 156,
+      "receipt": {
+        "files": {
+          "Library/matroids.ml": "92ccb1337392a2555cc819708aa776ff97ebe48a60a064fd3de5d95dca818e7c"
+        },
+        "loads": [
+          "Library/matroids.ml"
+        ],
+        "original_driver_prefix_bytes": 794,
+        "original_driver_prefix_sha256": "87878b2fd9575d89ca91bea51644fb53b8a457c56a22d9caf45706082c87c5eb",
+        "original_loading_driver": "Multivariate/make.ml",
+        "original_source_sha256": "c89b26ee05910f50c0d150c22af1062686656f66572f9e72216677a6b83a34b0",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "typed_occurrences_after": 481,
+      "typed_occurrences_before": 18827
+    }
+  ]
+}
