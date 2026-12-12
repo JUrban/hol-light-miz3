@@ -230,7 +230,7 @@ Examples/bitblast.ml	58	1165	61
 Permutation/qsort.ml	9	1149	27
 theorems.ml	67	1138	24
 Boyer_Moore/rewrite_rules.ml	10	1114	7
-Multivariate/canal.ml	334	1110	67
+Multivariate/canal.ml	336	1110	67
 100/divharmonic.ml	4	1098	23
 Examples/forster.ml	5	1070	4
 lists.ml	108	1043	40

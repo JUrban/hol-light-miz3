@@ -39943,6 +39943,7 @@ Multivariate/canal.ml	@binding:Multivariate/canal.ml:2228:4:CAUCHY_RIEMANN:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2245:4:COMPLEX_DERIVATIVE_JACOBIAN:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2262:4:JACOBIAN_COMPLEX_DERIVATIVE:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2279:4:COMPLEX_DIFFERENTIABLE_EQ_CONFORMAL:0	0	0
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:2397:16:__miz3_local_105688:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2566:4:COMPLEX_MVT:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2707:4:SUMS_CNJ:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2711:4:CONTINUOUS_WITHIN_CNJ:0	0	0
@@ -39992,6 +39993,7 @@ Multivariate/canal.ml	@binding:Multivariate/canal.ml:66:4:CLOSED_HALFSPACE_IM_EQ
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:72:4:OPEN_HALFSPACE_IM_GT:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:750:4:CONTINUOUS_ON_COMPLEX_INV:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:78:4:OPEN_HALFSPACE_IM_LT:0	0	0
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:811:16:__miz3_local_35102:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:84:4:CONVEX_HALFSPACE_RE_GE:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:894:4:CONTINUOUS_CX_LIFT:0	0	0
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:907:4:LINEAR_CX_RE:0	0	0

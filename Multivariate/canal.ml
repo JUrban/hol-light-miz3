@@ -2848,9 +2848,12 @@ let UNIFORMLY_CONTINUOUS_ON_COMPLEX_RMUL = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let CONTINUOUS_TAC =
-  let ETA_THM = prove
+  let ETA_THM = Miz3_inline.prove
    (`f continuous net <=> (\x. f x) continuous net`,
-    REWRITE_TAC[ETA_AX]) in
+    ("@binding:Multivariate/canal.ml:811:16:__miz3_local_35102:0", {miz|parameter f be ?1669683->real^?1669675;
+parameter net be (?1669683)net;
+f continuous net <=> (\x. f x) continuous net by REWRITE_TAC [ETA_AX];
+|miz})) in
   let ETA_TWEAK =
     GEN_REWRITE_RULE (LAND_CONV o ONCE_DEPTH_CONV) [ETA_THM] o SPEC_ALL in
   let tac_base =
@@ -7459,10 +7462,15 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let complex_differentiation_theorems = ref [];;
 
 let add_complex_differentiation_theorems =
-  let ETA_THM = prove
+  let ETA_THM = Miz3_inline.prove
    (`(f has_complex_derivative f') net <=>
      ((\x. f x) has_complex_derivative f') net`,
-    REWRITE_TAC[ETA_AX]) in
+    ("@binding:Multivariate/canal.ml:2397:16:__miz3_local_105688:0", {miz|parameter f be real^2->real^2;
+parameter f' be real^2;
+parameter net be (real^2)net;
+(f has_complex_derivative f') net <=>
+((\x. f x) has_complex_derivative f') net by REWRITE_TAC [ETA_AX];
+|miz})) in
   let ETA_TWEAK =
     PURE_REWRITE_RULE [IMP_CONJ] o
     GEN_REWRITE_RULE (LAND_CONV o ONCE_DEPTH_CONV) [ETA_THM] o

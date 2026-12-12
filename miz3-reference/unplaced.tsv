@@ -504,8 +504,6 @@
 @binding:Jordan/jordan_curve_theorem.ml:30099:4:p_conn_hv_finite:0	original proof retained after in-context checker error
 @binding:Jordan/jordan_curve_theorem.ml:53940:4:infinite_image:0	original proof retained after in-context checker error
 @binding:Jordan/jordan_curve_theorem.ml:5687:4:terminal_unique:0	original proof retained after in-context checker error
-@binding:Multivariate/canal.ml:2397:16:__miz3_local_105688:0	shared or unsupported source pattern
-@binding:Multivariate/canal.ml:811:16:__miz3_local_35102:0	shared or unsupported source pattern
 @binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
 @binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0	independently checked proof outside this source update
 @binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	independently checked proof outside this source update
