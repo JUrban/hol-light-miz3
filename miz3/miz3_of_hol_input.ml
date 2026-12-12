@@ -9,6 +9,8 @@ needs "miz3/miz3_source_expression.ml";;
 module Miz3_input_values = struct
   let result : (term * script_step list) option ref = ref None
   let refinements : (term * script_step list list) option ref = ref None
+  let recurrence_certificate : (term * term list) option ref = ref None
+  let store_recurrence_certificate value = recurrence_certificate := Some value
   (* Section variables can fix types and stay free in the original theorem. *)
   let section_statement names goal =
     let vars=frees goal in
@@ -1442,6 +1444,17 @@ module Miz3_hol_input = struct
                    [Tac("CONJ_TAC",CONJ_TAC);Par[[leaf fact];rest]] in
                  tactic_sketch (tree (concl stock) (List.fold_right branch xs [leaf base]))
              | _ -> rule "conjunction fold" rhs)
+    | "WZ_MAXIMA_PROVE",[index;summand;assumptions]
+      when b.layout=Single && Filename.basename(Filename.dirname file)="WZ" ->
+        (* Save the computed recurrence. HOL reconstructs the proof by
+           checking that certificate with the original WZ rule. *)
+        let generated=call (ident "WZ_MAXIMA_CERTIFICATE") [index;summand] in
+        let ratio,coefficients=execute_into Miz3_input_values.recurrence_certificate
+          (scope(call (helper "store_recurrence_certificate") [generated])) in
+        let quotation term = call (ident "parse_term") [str (string_of_term term)] in
+        let proof=call (ident "WZ_PROVE")
+          [index;summand;quotation ratio;list(List.map quotation coefficients);assumptions] in
+        rule "Wilf-Zeilberger certificate" (scope proof)
     | "mk_harmonic",[{pexp_desc=Pexp_constant(Pconst_integer(_,None));_}]
       when Filename.check_suffix file "100/piseries.ml" ->
         rule "harmonic sum conversion" rhs
