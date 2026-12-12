@@ -48,7 +48,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/pick.ml	40	0	40	0	0	0	0	0
 100/piseries.ml	85	0	0	1	0	0	84	0
 100/platonic.ml	59	0	59	0	0	0	0	0
-100/pnt.ml	71	0	71	0	0	0	0	0
+100/pnt.ml	74	0	71	0	0	0	3	0
 100/polyhedron.ml	53	0	53	0	0	0	0	0
 100/primerecip.ml	7	0	0	0	0	0	7	0
 100/ptolemy.ml	3	0	3	0	0	0	0	0
@@ -411,7 +411,7 @@ Multivariate/degree.ml	375	0	375	0	0	0	0	0
 Multivariate/derivatives.ml	201	0	201	0	0	0	0	0
 Multivariate/determinants.ml	319	0	319	0	0	0	0	0
 Multivariate/flyspeck.ml	283	0	283	0	0	0	0	0
-Multivariate/gamma.ml	74	0	74	0	0	0	0	0
+Multivariate/gamma.ml	78	0	74	0	0	0	4	0
 Multivariate/geom.ml	97	0	0	0	0	0	97	0
 Multivariate/homology.ml	322	0	321	1	0	0	0	0
 Multivariate/integration.ml	863	0	863	0	0	0	0	0
@@ -474,7 +474,7 @@ QBF/qbfr.ml	0	0	0	0	0	0	0	0
 Quaternions/make.ml	0	0	0	0	0	0	0	0
 Quaternions/misc.hl	7	0	7	0	0	0	0	0
 Quaternions/qanal.hl	58	0	58	0	0	0	0	0
-Quaternions/qcalc.hl	1	0	1	0	0	0	0	0
+Quaternions/qcalc.hl	9	8	1	0	0	0	0	0
 Quaternions/qderivative.hl	6	0	6	0	0	0	0	0
 Quaternions/qisom.hl	37	0	37	0	0	0	0	0
 Quaternions/qnormalizer.hl	15	14	1	0	0	0	0	0

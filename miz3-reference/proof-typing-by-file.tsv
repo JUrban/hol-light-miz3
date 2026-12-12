@@ -128,6 +128,7 @@ Model/modelset.ml	63	6510	101
 100/platonic.ml	59	5976	45
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
+100/pnt.ml	74	5802	109
 Jordan/misc_defs_and_lemmas.ml	83	5728	88
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
@@ -140,7 +141,6 @@ Multivariate/clifford.ml	64	5343	80
 Unity/mk_state_logic.ml	114	5230	29
 Examples/lucas_lehmer.ml	18	5080	45
 wf.ml	29	5006	47
-100/pnt.ml	71	4709	92
 IEEE/common.hl	23	4696	47
 Library/floor.ml	100	4630	62
 GL/modal.ml	19	4616	84
@@ -196,6 +196,7 @@ Probability/martingale_convergence.ml	339	2427	74
 GL/misc.ml	24	2413	68
 Rqe/signs_thms.ml	22	2337	16
 Library/agm.ml	7	2329	25
+Multivariate/gamma.ml	78	2313	83
 100/bernoulli.ml	34	2309	26
 Library/binary.ml	18	2307	48
 Formal_ineqs/lib/ssrbool.hl	113	2278	19
@@ -240,7 +241,6 @@ lists.ml	108	1043	40
 Examples/combin.ml	18	1013	26
 100/cosine.ml	16	1001	24
 Library/bitsize.ml	23	1001	10
-Multivariate/gamma.ml	74	993	69
 Multivariate/derivatives.ml	201	990	30
 Divstep/divstep.ml	10	984	20
 Formal_ineqs/lib/ssrfun.hl	56	961	18
@@ -562,7 +562,7 @@ QBF/make.ml	0	0	0
 QBF/mygraph.ml	0	0	0
 QBF/qbfr.ml	0	0	0
 Quaternions/make.ml	0	0	0
-Quaternions/qcalc.hl	1	0	0
+Quaternions/qcalc.hl	9	0	0
 Quaternions/qnormalizer.hl	15	0	0
 RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	0	0	0
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	150	0	0

@@ -1302,7 +1302,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pnt.ml	71690	74634	BOUND_LEMMA_3/lemma1'	within a checked replacement	@binding:100/pnt.ml:1381:4:BOUND_LEMMA_3:0	1e864f0fdc1a248ab28880298e74426e87ffb79543f82eedb744a71daef040f8
 100/pnt.ml	76564	80842	BOUND_LEMMA_4	checked call	@binding:100/pnt.ml:1542:4:BOUND_LEMMA_4:0	ba5b11d0c106f24b70a124eb248b484a2e3996761f518c3f5e498f03b0f26546
 100/pnt.ml	81113	82291	OVERALL_BOUND_LEMMA	checked call	@binding:100/pnt.ml:1636:4:OVERALL_BOUND_LEMMA:0	299c11dc96dd16e822b50012533c6ab8da0ea7c847cdc031e4d7bcd6f1bf08f0
-100/pnt.ml	82564	130692	NEWMAN_INGHAM_THEOREM	original call retained		630d1ca76080b8c130414b4e7898010412a99a31125e0cb97089983d648bd0b9
+100/pnt.ml	82564	130692	NEWMAN_INGHAM_THEOREM	checked call	@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0	630d1ca76080b8c130414b4e7898010412a99a31125e0cb97089983d648bd0b9
 100/pnt.ml	130971	132208	NEWMAN_INGHAM_THEOREM_BOUND	original call retained		b996ec06571eb8ff55267766a327505b1682d3ca2c6eb3999eefbd0a261e626d
 100/pnt.ml	132247	132776	NEWMAN_INGHAM_THEOREM_STRONG	checked call	@binding:100/pnt.ml:2659:4:NEWMAN_INGHAM_THEOREM_STRONG:0	d197e2f5d82709fc23e1b6838e30914697df7d543f40681aa624b73cd904de86
 100/pnt.ml	133047	136993	GENZETA_BOUND_LEMMA	checked call	@binding:100/pnt.ml:2675:4:GENZETA_BOUND_LEMMA:0	0b3c809e465bcbae4ef395dbd455d633e9cff042727823b13c524a0038c84254
@@ -1315,8 +1315,8 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pnt.ml	154663	156800	ANALYTIC_NEWMAN_VARIANT	checked call	@binding:100/pnt.ml:3104:4:ANALYTIC_NEWMAN_VARIANT:0	e4d30f26af649264ac795bbc7a84f26848e4d4fc8897e31bea5656b79c31014c
 100/pnt.ml	157074	158599	CONVERGES_NEWMAN_PRIME	checked call	@binding:100/pnt.ml:3153:4:CONVERGES_NEWMAN_PRIME:0	9d5d59a87efdd9f2e0856d4ac58da74dca4db487523d91639946228359a5c496
 100/pnt.ml	158865	159366	GENZETA_OFFSET	checked call	@binding:100/pnt.ml:3186:4:GENZETA_OFFSET:0	3b78e4555cd0588636cffeb0d012c51ec98aafd4cbef06a2af5d7f1b17295fb4
-100/pnt.ml	159393	165259	NEWMAN_CONVERGES	original call retained		c201cff5e63694d1de2a396a656f3202ec48f3241ea6272222bf3b14b44628d3
-100/pnt.ml	159578	160116	NEWMAN_CONVERGES/lemma	original call retained		247f9939bf262006bb527edd5e5ab125b34b27dcff239806e59dae8f28e4390b
+100/pnt.ml	159393	165259	NEWMAN_CONVERGES	checked call	@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	c201cff5e63694d1de2a396a656f3202ec48f3241ea6272222bf3b14b44628d3
+100/pnt.ml	159578	160116	NEWMAN_CONVERGES/lemma	within a checked replacement	@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	247f9939bf262006bb527edd5e5ab125b34b27dcff239806e59dae8f28e4390b
 100/pnt.ml	165522	167923	MAIN_RESULT	original call retained		fbc7568e7009bbc625a96e82123b722e1c41fb5af97bfdda28b6060972063104
 100/pnt.ml	168195	172403	SUM_GOESTOZERO_LEMMA	checked call	@binding:100/pnt.ml:3373:4:SUM_GOESTOZERO_LEMMA:0	28f0a7fc61d4d9e016397ba8081753575b1570a9182b6c3f7f10ee9e3d4b7687
 100/pnt.ml	172436	177043	SUM_GOESTOZERO_THEOREM	original call retained		eb237ab3bb0bef9a3bf22cc4d9ae1a42a50f313ea95e1426a96f9e7cbf9fb707
@@ -1332,7 +1332,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pnt.ml	188572	191659	ADHOC_BOUND_LEMMA	checked call	@binding:100/pnt.ml:3771:4:ADHOC_BOUND_LEMMA:0	f976487b85c16d51d3832881ed80d5377426bd6909c55d1ee130608bb8b4bad8
 100/pnt.ml	191688	195555	REALLIM_MUL_SERIES	checked call	@binding:100/pnt.ml:3834:4:REALLIM_MUL_SERIES:0	1b3002e2332cfc793fc14dead240ff99cc07eb1ffd9070b8f4e2032f3f550a31
 100/pnt.ml	195588	196306	REALLIM_MUL_SERIES_LIM	checked call	@binding:100/pnt.ml:3912:4:REALLIM_MUL_SERIES_LIM:0	bdda4a7a137b3a5073689a8f4866318ad8abe3114bafd3730d3fcfc5f35ce678
-100/pnt.ml	196561	216440	PNT	original call retained		4e5538c84cd7c5b52dafaecb124e55254af164de8088c54d5e8df91dbee6a043
+100/pnt.ml	196561	216440	PNT	checked call	@binding:100/pnt.ml:3932:4:PNT:0	4e5538c84cd7c5b52dafaecb124e55254af164de8088c54d5e8df91dbee6a043
 100/polyhedron.ml	1142	1214	HYPERPLANE_EQUIV_REFL	checked call	@binding:100/polyhedron.ml:27:4:HYPERPLANE_EQUIV_REFL:0	8c96de7f60597a23ad99602e2520fb7d1cfbb4144e06f830515a6762bdd353a4
 100/polyhedron.ml	1245	1357	HYPERPLANE_EQUIV_SYM	checked call	@binding:100/polyhedron.ml:31:4:HYPERPLANE_EQUIV_SYM:0	af1eab238f4f315bd6a0c4345041e68b05c2e05a6e7ef50a063a7e1de66a6ce9
 100/polyhedron.ml	1390	1552	HYPERPLANE_EQUIV_TRANS	checked call	@binding:100/polyhedron.ml:35:4:HYPERPLANE_EQUIV_TRANS:0	accc3cd7a7b2c627190fb88c83ee9bd972692b7d2d185df41a494ae40ea5b6b1
@@ -22578,8 +22578,8 @@ Multivariate/gamma.ml	51444	52269	CNJ_CGAMMA	checked call	@binding:Multivariate/
 Multivariate/gamma.ml	52290	52364	REAL_GAMMA	checked call	@binding:Multivariate/gamma.ml:1015:4:REAL_GAMMA:0	07231d9e19768da3471e1a5a419a1ab1f52a1d2334cb2c2bfc32c2db94f44654
 Multivariate/gamma.ml	52393	53286	RE_POS_CGAMMA_REAL	checked call	@binding:Multivariate/gamma.ml:1019:4:RE_POS_CGAMMA_REAL:0	7e70d62aecaecd2915944dd4f20ea02d935498373c19d37e230db1d520d9f546
 Multivariate/gamma.ml	53316	59117	CGAMMA_LEGENDRE_ALT	original call retained		52eae4b5f9c543e589d8a793d51638e72adaa72f55f235ea5f266ba4f751f556
-Multivariate/gamma.ml	59145	79411	CGAMMA_REFLECTION	original call retained		85fca2fb4e9c96712d2ffbf208fe05db1e8760bc34a545bc6ed88ab2fc1bf73b
-Multivariate/gamma.ml	59231	59522	CGAMMA_REFLECTION/lemma	original call retained		ff36c5f1bbee9164f66b0cf12e413eb0f173fc0a1917a2006ab66fe41c90172f
+Multivariate/gamma.ml	59145	79411	CGAMMA_REFLECTION	checked call	@binding:Multivariate/gamma.ml:1145:4:CGAMMA_REFLECTION:0	85fca2fb4e9c96712d2ffbf208fe05db1e8760bc34a545bc6ed88ab2fc1bf73b
+Multivariate/gamma.ml	59231	59522	CGAMMA_REFLECTION/lemma	within a checked replacement	@binding:Multivariate/gamma.ml:1145:4:CGAMMA_REFLECTION:0	ff36c5f1bbee9164f66b0cf12e413eb0f173fc0a1917a2006ab66fe41c90172f
 Multivariate/gamma.ml	79433	80349	CGAMMA_HALF	checked call	@binding:Multivariate/gamma.ml:1527:4:CGAMMA_HALF:0	a867f746a91c7747001296a3b4a666205d8f46cbe5cbadd45c7ffdc5e4c19ff4
 Multivariate/gamma.ml	80375	80556	CGAMMA_LEGENDRE	checked call	@binding:Multivariate/gamma.ml:1545:4:CGAMMA_LEGENDRE:0	88fd0f4af8c9de13dda933657e7d653c5b147226f5482af9628730bf558c57a3
 Multivariate/gamma.ml	80826	83926	CGAMMA_WEIERSTRASS	checked call	@binding:Multivariate/gamma.ml:1554:4:CGAMMA_WEIERSTRASS:0	3fabac4ac5d4d594ed7371cb28306d14e911da1655fb57ee3dc9eb9c1354bb21
@@ -22631,7 +22631,7 @@ Multivariate/gamma.ml	122746	122935	EULER_INTEGRABLE	checked call	@binding:Multi
 Multivariate/gamma.ml	122975	124115	EULER_HAS_REAL_INTEGRAL_GAMMA	checked call	@binding:Multivariate/gamma.ml:2398:4:EULER_HAS_REAL_INTEGRAL_GAMMA:0	0e12d07dea18435a58127caf36917d633597d940e66a87dcc66bf6665af06142
 Multivariate/gamma.ml	124145	124323	EULER_REAL_INTEGRAL	checked call	@binding:Multivariate/gamma.ml:2424:4:EULER_REAL_INTEGRAL:0	9efde79132b248dc07c0592f1aa1c57b8b1d3b6abdc7ccab883ca6cebac3b8b4
 Multivariate/gamma.ml	124355	124514	EULER_REAL_INTEGRABLE	checked call	@binding:Multivariate/gamma.ml:2430:4:EULER_REAL_INTEGRABLE:0	650207b21466e8b719f2efc231545cb797a95cb4149235c2206e9eb59dc0ebcf
-Multivariate/gamma.ml	124555	132283	EULER_ORIGINAL_REAL_INTEGRABLE	original call retained		a269d7eb1e77c93040686f6c61b125cc2f3c0d0924348dc75b5b72bfd487f131
+Multivariate/gamma.ml	124555	132283	EULER_ORIGINAL_REAL_INTEGRABLE	checked call	@binding:Multivariate/gamma.ml:2435:4:EULER_ORIGINAL_REAL_INTEGRABLE:0	a269d7eb1e77c93040686f6c61b125cc2f3c0d0924348dc75b5b72bfd487f131
 Multivariate/gamma.ml	132319	134579	EULER_ORIGINAL_INTEGRABLE	checked call	@binding:Multivariate/gamma.ml:2586:4:EULER_ORIGINAL_INTEGRABLE:0	b8899ebb245c7c8a07a5e702bdb736f253edf64a8ac8714d5554497b2b7de52d
 Multivariate/gamma.ml	134624	141298	EULER_ORIGINAL_HAS_INTEGRAL_CGAMMA	original call retained		15f1cdbd64ad1e9f5f2268230966225d4fca60b82c52c070c41bfbf069130c74
 Multivariate/gamma.ml	141332	141622	EULER_ORIGINAL_INTEGRAL	checked call	@binding:Multivariate/gamma.ml:2751:4:EULER_ORIGINAL_INTEGRAL:0	a155c731668557ba372a61a26e0d4b7ae5fc1790620d60869687b990532975d1
@@ -37096,14 +37096,14 @@ Quaternions/qanal.hl	19761	19971	LINEAR_QUAT_COMPONENTS	checked call	@binding:Qu
 Quaternions/qanal.hl	20011	20273	CONTINUOUS_AT_QUAT_COMPONENTS	checked call	@binding:Quaternions/qanal.hl:478:4:CONTINUOUS_AT_QUAT_COMPONENTS:0	50ca72d673f70c61398d83c7496fd06f982d12fd77077678749c6d2c96c12902
 Quaternions/qanal.hl	20313	20575	CONTINUOUS_ON_QUAT_COMPONENTS	checked call	@binding:Quaternions/qanal.hl:486:4:CONTINUOUS_ON_QUAT_COMPONENTS:0	6a07b6531b7d61415e6a0d63c024ea594d05013ab324e3591cde9317aa9a2b25
 Quaternions/qcalc.hl	1535	1661	CNJ_QUAT	checked call	@binding:Quaternions/qcalc.hl:28:4:CNJ_QUAT:0	6bf200bfe15dfb5a82b1546a9200a7f1fd7c74cad34aa591df588a246135c314
-Quaternions/qcalc.hl	1878	2056	qth_eq	original call retained		4f90b7b8b457f4cb3f9e10817cd73befba948e323e12ee144f600b2c06a877e0
-Quaternions/qcalc.hl	2475	2643	qth_add	original call retained		6954bd4a4ff653911f58984b1b71b77e85664c301fe0a5d97eac2629a2c36be1
-Quaternions/qcalc.hl	2762	2893	qth_neg	original call retained		7e39910b4df958fef727054a82bf6c4061cc579dd6ec978cc869359af2e705fb
-Quaternions/qcalc.hl	3012	3226	qth_sub	original call retained		ad0d303660964b163647ff99ceb01882cfd3d15e1d31ba4e87429d7c0ac3e50d
-Quaternions/qcalc.hl	3345	3687	qth_mul	original call retained		751b0ef27206c00dcc254be35c02bed02789e9e4f2002a0692988815d5614880
-Quaternions/qcalc.hl	3809	4177	qth_inv	original call retained		a72a78ce38538126c4747c8c7220342b44347e87bdf8eb778c646f8b7217eee4
-Quaternions/qcalc.hl	4445	4831	th_pow	original call retained		bdf141750807f64d86abfbed31b65757f9179206e77b8c6c91307ad364691273
-Quaternions/qcalc.hl	6017	6132	cnj_th	original call retained		adf1557db85653953bd97b0ea9540ec5aa37f9129d12591f15099d88d863f1bd
+Quaternions/qcalc.hl	1878	2056	qth_eq	checked call	@binding:Quaternions/qcalc.hl:38:15:__miz3_local_1878:0	4f90b7b8b457f4cb3f9e10817cd73befba948e323e12ee144f600b2c06a877e0
+Quaternions/qcalc.hl	2475	2643	qth_add	checked call	@binding:Quaternions/qcalc.hl:55:16:__miz3_local_2475:0	6954bd4a4ff653911f58984b1b71b77e85664c301fe0a5d97eac2629a2c36be1
+Quaternions/qcalc.hl	2762	2893	qth_neg	checked call	@binding:Quaternions/qcalc.hl:62:16:__miz3_local_2762:0	7e39910b4df958fef727054a82bf6c4061cc579dd6ec978cc869359af2e705fb
+Quaternions/qcalc.hl	3012	3226	qth_sub	checked call	@binding:Quaternions/qcalc.hl:68:16:__miz3_local_3012:0	ad0d303660964b163647ff99ceb01882cfd3d15e1d31ba4e87429d7c0ac3e50d
+Quaternions/qcalc.hl	3345	3687	qth_mul	checked call	@binding:Quaternions/qcalc.hl:76:16:__miz3_local_3345:0	751b0ef27206c00dcc254be35c02bed02789e9e4f2002a0692988815d5614880
+Quaternions/qcalc.hl	3809	4177	qth_inv	checked call	@binding:Quaternions/qcalc.hl:87:16:__miz3_local_3809:0	a72a78ce38538126c4747c8c7220342b44347e87bdf8eb778c646f8b7217eee4
+Quaternions/qcalc.hl	4445	4831	th_pow	checked call	@binding:Quaternions/qcalc.hl:102:15:__miz3_local_4445:0	bdf141750807f64d86abfbed31b65757f9179206e77b8c6c91307ad364691273
+Quaternions/qcalc.hl	6017	6132	cnj_th	checked call	@binding:Quaternions/qcalc.hl:141:15:__miz3_local_6017:0	adf1557db85653953bd97b0ea9540ec5aa37f9129d12591f15099d88d863f1bd
 Quaternions/qderivative.hl	433	556	QUAT_HAS_DERIVATIVE_CONST	checked call	@binding:Quaternions/qderivative.hl:7:4:QUAT_HAS_DERIVATIVE_CONST:0	cf23f4e09a6d388b1b941d10a3b05330d1aab77197b880267559874786ceb97d
 Quaternions/qderivative.hl	591	707	QUAT_HAS_DERIVATIVE_RMUL	checked call	@binding:Quaternions/qderivative.hl:11:4:QUAT_HAS_DERIVATIVE_RMUL:0	3557456923eeec376bdff12cffbb78c976e11f10f5f6954d4c9a6dba8df223ad
 Quaternions/qderivative.hl	744	1064	QUAT_HAS_DERIVATIVE_MUL_AT	checked call	@binding:Quaternions/qderivative.hl:15:4:QUAT_HAS_DERIVATIVE_MUL_AT:0	607bd8636e7cbeb30efd177d4237654e03df1f72efe2dfcdbe419f8f0e09dae0

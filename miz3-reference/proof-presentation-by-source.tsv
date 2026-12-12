@@ -46,7 +46,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/pick.ml	40	5	5	455	4652	896930
 100/piseries.ml	85	75	65	2482	14179	608627
 100/platonic.ml	59	5	4	639	504	242052
-100/pnt.ml	71	6	5	203	3759	57150
+100/pnt.ml	74	9	8	1352	4204	1503036
 100/polyhedron.ml	53	8	8	1223	832	1420440
 100/primerecip.ml	7	0	0	0	2488	25171
 100/ptolemy.ml	3	0	0	0	3184	6880
@@ -303,7 +303,7 @@ Multivariate/degree.ml	375	27	27	3144	920	1116901
 Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/flyspeck.ml	283	26	25	1288	909	336039
-Multivariate/gamma.ml	74	3	3	171	249	34140
+Multivariate/gamma.ml	78	7	7	1172	388	380654
 Multivariate/geom.ml	97	6	6	117	432	24404
 Multivariate/homology.ml	322	22	22	3464	1625	1188665
 Multivariate/integration.ml	863	116	101	5239	1514	740481
@@ -343,7 +343,7 @@ Probability/random_variables.ml	35	11	11	163	2334	59490
 QBF/qbf.ml	8	7	0	7	706	823
 Quaternions/misc.hl	7	0	0	0	111	1947
 Quaternions/qanal.hl	58	2	2	48	245	54897
-Quaternions/qcalc.hl	1	0	0	0	124	124
+Quaternions/qcalc.hl	9	0	0	0	174	950
 Quaternions/qderivative.hl	6	2	1	12	538	14951
 Quaternions/qisom.hl	37	3	3	77	145	137999
 Quaternions/qnormalizer.hl	15	0	0	0	101	700

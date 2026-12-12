@@ -1283,6 +1283,7 @@ Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:174:4:SQ_INTEGRABLE_SUBSPACE:
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23715:4:LARGE_INDUCTIVE_DIMENSION:0	1069	18
 Library/primitive.ml	@binding:Library/primitive.ml:547:4:POWER_RESIDUE_MODULO_EQ_ALT:0	1068	25
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:7607:4:TILE_SUBCELL_EDGE_DIST:0	1067	20
+100/pnt.ml	@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0	1064	38
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1561:4:CONTINUOUS_ON_COMPACT_SURFACE_PROJECTION:0	1064	20
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13532:4:PATH_CONNECTED_CONVEX_DIFF_LOWDIM:0	1064	32
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10389:4:UNIT_INTERVAL_CONVEX_HULL:0	1062	39
@@ -1996,6 +1997,8 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6025:4:HAS_INTEGRAL_AFFINITY:0	660	33
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:221:4:SCHUR:0	659	10
 Library/permutations.ml	@binding:Library/permutations.ml:1533:4:SUM_OVER_PERMUTATIONS_INSERT:0	659	33
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:11:COMPLEX_DIFFERENTIABLE_AT_LGAMMA:0	658	27
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:4:LGAMMA:0	658	27
 Probability/measure.ml	@binding:Probability/measure.ml:888:4:SIGNED_MEASURE_FINITELY_ADDITIVE:0	658	32
 sets.ml	@binding:sets.ml:3700:4:HAS_SIZE_INDEX:0	657	9
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5893:32:GROUP_SETINV_RIGHT_COSET_GEN:0	656	12
@@ -8860,6 +8863,7 @@ grobner.ml	@binding:grobner.ml:644:20:__miz3_local_29425:0	30	5
 int.ml	@binding:int.ml:331:4:INT_ABS_BETWEEN2:0	30	9
 100/bernoulli.ml	@binding:100/bernoulli.ml:256:0:__miz3_expression_256_0:0	29	8
 100/liouville.ml	@binding:100/liouville.ml:26:4:FACT_LE_REFL:0	29	3
+100/pnt.ml	@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	29	13
 100/transcendence.ml	@binding:100/transcendence.ml:4163:4:poly_series_from_coeffs:0	29	8
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:205:4:imp_true_rule:0	29	10
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:20:65:lt_def:0	29	13
@@ -17179,6 +17183,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2867:4:COLLINEAR_WITH
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:41:4:NOT_COPLANAR_0_4_IMP_INDEPENDENT:0	4	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4330:4:ARG_EQ_SUBSET_HALFLINE:0	4	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6903:4:EDGES_LINEAR_IMAGE:0	4	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1145:4:CGAMMA_REFLECTION:0	4	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:761:4:TRIANGLE_ANGLE_SUM_LEMMA:0	4	2
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1109:4:SINGULAR_RELBOUNDARY_CHAIN_MAP:0	4	3
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1330:4:SIMPLICIAL_CHAIN_SUM:0	4	2
@@ -34139,6 +34144,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:3771:4:ADHOC_BOUND_LEMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:37:4:PRIME_ATMOST_ALT:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3912:4:REALLIM_MUL_SERIES_LIM:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:3932:4:PNT:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:507:4:HOLOMORPHIC_NEARZETA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:512:4:COMPLEX_DIFFERENTIABLE_NEARZETA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:531:4:HOLOMORPHIC_ZETA:0	0	0
@@ -42264,6 +42270,7 @@ Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2385:4:EULER_INTEGRAL:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2392:4:EULER_INTEGRABLE:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2424:4:EULER_REAL_INTEGRAL:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2430:4:EULER_REAL_INTEGRABLE:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2435:4:EULER_ORIGINAL_REAL_INTEGRABLE:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2751:4:EULER_ORIGINAL_INTEGRAL:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2789:4:EULER_ORIGINAL_REAL_INTEGRAL:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3493:4:LOG_GAMMA_STIRLING:0	0	0
@@ -45041,7 +45048,15 @@ Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:456:4:CONTINUOUS_HX_LIFT:0	0	
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:470:4:LINEAR_QUAT_COMPONENTS:0	0	0
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:478:4:CONTINUOUS_AT_QUAT_COMPONENTS:0	0	0
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:486:4:CONTINUOUS_ON_QUAT_COMPONENTS:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:102:15:__miz3_local_4445:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:141:15:__miz3_local_6017:0	0	0
 Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:28:4:CNJ_QUAT:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:38:15:__miz3_local_1878:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:55:16:__miz3_local_2475:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:62:16:__miz3_local_2762:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:68:16:__miz3_local_3012:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:76:16:__miz3_local_3345:0	0	0
+Quaternions/qcalc.hl	@binding:Quaternions/qcalc.hl:87:16:__miz3_local_3809:0	0	0
 Quaternions/qderivative.hl	@binding:Quaternions/qderivative.hl:11:4:QUAT_HAS_DERIVATIVE_RMUL:0	0	0
 Quaternions/qisom.hl	@binding:Quaternions/qisom.hl:100:4:HV_EQ_ZERO:0	0	0
 Quaternions/qisom.hl	@binding:Quaternions/qisom.hl:105:4:HV_ZERO:0	0	0

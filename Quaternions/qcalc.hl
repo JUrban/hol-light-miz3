@@ -36,11 +36,14 @@ let QUAT_COMPONENTS_CONV conv =
                         RAND_CONV (BINOP_CONV conv)));;
 
 let RAT_QUAT_EQ_CONV : conv =
-  let qth_eq = prove
+  let qth_eq = Miz3_inline.prove
    (`!x1 x2 x3 x4 y1 y2 y3 y4.
        quat(x1,x2,x3,x4) = quat(y1,y2,y3,y4) <=>
        x1 = y1 /\ x2 = y2 /\ x3 = y3 /\ x4 = y4`,
-    REWRITE_TAC[QUAT_EQ; QUAT_COMPONENTS]) in
+    ("@binding:Quaternions/qcalc.hl:38:15:__miz3_local_1878:0", {miz|forall x1 x2 x3 x4 y1 y2 y3 y4.
+    quat (x1,x2,x3,x4) = quat (y1,y2,y3,y4) <=>
+    x1 = y1 /\ x2 = y2 /\ x3 = y3 /\ x4 = y4 by REWRITE_TAC [QUAT_EQ; QUAT_COMPONENTS];
+|miz})) in
   let th1,th2 = CONJ_PAIR (TAUT `(F /\ p <=> F) /\ (T /\ p <=> p)`) in
   let c1,c2 = REWR_CONV th1, REWR_CONV th2 in
   REWR_CONV qth_eq THENC LAND_CONV REAL_RAT_EQ_CONV THENC
@@ -53,46 +56,66 @@ let RAT_QUAT_EQ_CONV : conv =
         REAL_RAT_EQ_CONV))))));;
 
 let RAT_QUAT_ADD_CONV : conv =
-  let qth_add = prove
+  let qth_add = Miz3_inline.prove
    (`!x1 x2 x3 x4 y1 y2 y3 y4.
        quat(x1,x2,x3,x4) + quat(y1,y2,y3,y4) = quat(x1+y1,x2+y2,x3+y3,x4+y4)`,
-    REWRITE_TAC[quat_add; QUAT_EQ; QUAT_COMPONENTS]) in
+    ("@binding:Quaternions/qcalc.hl:55:16:__miz3_local_2475:0", {miz|forall x1 x2 x3 x4 y1 y2 y3 y4.
+    quat (x1,x2,x3,x4) + quat (y1,y2,y3,y4) =
+    quat (x1 + y1,x2 + y2,x3 + y3,x4 + y4) by REWRITE_TAC [quat_add; QUAT_EQ; QUAT_COMPONENTS];
+|miz})) in
   REWR_CONV qth_add THENC QUAT_COMPONENTS_CONV REAL_RAT_ADD_CONV;;
 
 let RAT_QUAT_NEG_CONV : conv =
-  let qth_neg = prove
+  let qth_neg = Miz3_inline.prove
    (`!x1 x2 x3 x4. -- quat(x1,x2,x3,x4) = quat(--x1, --x2, --x3, --x4)`,
-    REWRITE_TAC[quat_neg; QUAT_EQ; QUAT_COMPONENTS]) in
+    ("@binding:Quaternions/qcalc.hl:62:16:__miz3_local_2762:0", {miz|forall x1 x2 x3 x4. --quat (x1,x2,x3,x4) = quat (--x1,--x2,--x3,--x4) by REWRITE_TAC [quat_neg; QUAT_EQ; QUAT_COMPONENTS];
+|miz})) in
   REWR_CONV qth_neg THENC QUAT_COMPONENTS_CONV REAL_RAT_NEG_CONV;;
 
 let RAT_QUAT_SUB_CONV : conv =
-  let qth_sub = prove
+  let qth_sub = Miz3_inline.prove
    (`!x1 x2 x3 x4 y1 y2 y3 y4.
        quat(x1,x2,x3,x4) - quat(y1,y2,y3,y4) = quat(x1-y1,x2-y2,x3-y3,x4-y4)`,
-    REWRITE_TAC[quat_sub; quat_neg; quat_add; real_sub;
-                QUAT_EQ; QUAT_COMPONENTS]) in
+    ("@binding:Quaternions/qcalc.hl:68:16:__miz3_local_3012:0", {miz|forall x1 x2 x3 x4 y1 y2 y3 y4.
+    quat (x1,x2,x3,x4) - quat (y1,y2,y3,y4) =
+    quat (x1 - y1,x2 - y2,x3 - y3,x4 - y4) by REWRITE_TAC
+  [quat_sub; quat_neg; quat_add; real_sub; QUAT_EQ; QUAT_COMPONENTS];
+|miz})) in
   REWR_CONV qth_sub THENC QUAT_COMPONENTS_CONV REAL_RAT_SUB_CONV;;
 
 let RAT_QUAT_MUL_CONV : conv =
-  let qth_mul = prove
+  let qth_mul = Miz3_inline.prove
    (`!x1 x2 x3 x4 y1 y2 y3 y4.
        quat(x1,x2,x3,x4) * quat(y1,y2,y3,y4) =
        quat(x1 * y1 - x2 * y2 - x3 * y3 - x4 * y4,
             x1 * y2 + x2 * y1 + x3 * y4 - x4 * y3,
             x1 * y3 - x2 * y4 + x3 * y1 + x4 * y2,
             x1 * y4 + x2 * y3 - x3 * y2 + x4 * y1)`,
-    REWRITE_TAC[quat_mul; QUAT_EQ; QUAT_COMPONENTS]) in
+    ("@binding:Quaternions/qcalc.hl:76:16:__miz3_local_3345:0", {miz|forall x1 x2 x3 x4 y1 y2 y3 y4.
+    quat (x1,x2,x3,x4) * quat (y1,y2,y3,y4) =
+    quat
+    (x1 * y1 - x2 * y2 - x3 * y3 - x4 * y4,
+     x1 * y2 + x2 * y1 + x3 * y4 - x4 * y3,
+     x1 * y3 - x2 * y4 + x3 * y1 + x4 * y2,
+     x1 * y4 + x2 * y3 - x3 * y2 + x4 * y1) by REWRITE_TAC [quat_mul; QUAT_EQ; QUAT_COMPONENTS];
+|miz})) in
   REWR_CONV qth_mul THENC QUAT_COMPONENTS_CONV REAL_RAT_REDUCE_CONV;;
 
 let RAT_QUAT_INV_CONV : conv =
-  let qth_inv = prove
+  let qth_inv = Miz3_inline.prove
    (`!x1 x2 x3 x4.
        inv (quat(x1,x2,x3,x4)) =
        quat(  x1 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2),
             --x2 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2),
             --x3 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2),
             --x4 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2))`,
-    REWRITE_TAC[quat_inv; QUAT_EQ; QUAT_COMPONENTS]) in
+    ("@binding:Quaternions/qcalc.hl:87:16:__miz3_local_3809:0", {miz|!x1 x2 x3 x4. (inv (quat (x1,x2,x3,x4)) =
+quat
+(x1 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2),
+ --x2 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2),
+ --x3 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2),
+ --x4 / (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2))) by REWRITE_TAC [quat_inv; QUAT_EQ; QUAT_COMPONENTS];
+|miz})) in
   REWR_CONV qth_inv THENC QUAT_COMPONENTS_CONV REAL_RAT_REDUCE_CONV;;
 
 let RAT_QUAT_POW_CONV : conv =
@@ -100,14 +123,32 @@ let RAT_QUAT_POW_CONV : conv =
   and x = `x:quat` and y = `y:quat` and z = `z:quat` and t = `t:quat`
   and bit0 = `BIT0`
   and mul = `quat_mul` in
-  let th_pow = prove
+  let th_pow = Miz3_inline.prove
    (`(x pow NUMERAL n = x pow n )/\
      (x pow _0 = quat(&1,&0,&0,&0)) /\
      (x pow n = y ==> y * y = z ==> x pow BIT0 n = z) /\
      (x pow n = y ==> y * y = z ==> x * z = t ==> x pow BIT1 n = t)`,
-    REWRITE_TAC[NUMERAL; DENUMERAL quat_pow; GSYM HX_DEF] THEN CONJ_TAC THEN
-    REPEAT (DISCH_THEN (SUBST1_TAC o GSYM)) THEN
-    REWRITE_TAC[BIT0; BIT1; quat_pow; QUAT_POW_ADD]) in
+    ("@binding:Quaternions/qcalc.hl:102:15:__miz3_local_4445:0", {miz|parameter y z x t be real^4;
+parameter n be num;
+x pow NUMERAL n = x pow n /\
+x pow _0 = quat (&1,&0,&0,&0) /\
+(x pow n = y ==> y * y = z ==> x pow BIT0 n = z) /\
+(x pow n = y ==> y * y = z ==> x * z = t ==> x pow BIT1 n = t)
+proof
+  (x pow n = y ==> y * y = z ==> x pow BIT0 n = z) /\
+  (x pow n = y ==> y * y = z ==> x * z = t ==> x pow BIT1 n = t) [sufficient]
+  proof
+    thus x pow n = y ==> y * y = z ==> x pow BIT0 n = z
+    proof
+      x pow BIT0 n = x pow n * x pow n [sufficient3] by REWRITE_TAC [BIT0; BIT1; quat_pow; QUAT_POW_ADD];
+    qed by REPEAT (DISCH_THEN ((o) SUBST1_TAC GSYM)), sufficient3;
+    thus x pow n = y ==> y * y = z ==> x * z = t ==> x pow BIT1 n = t
+    proof
+      x pow BIT1 n = x * x pow n * x pow n [sufficient2] by REWRITE_TAC [BIT0; BIT1; quat_pow; QUAT_POW_ADD];
+    qed by REPEAT (DISCH_THEN ((o) SUBST1_TAC GSYM)), sufficient2;
+  end;
+qed by REWRITE_TAC [NUMERAL; DENUMERAL quat_pow; GSYM HX_DEF], sufficient;
+|miz})) in
   let [pth0; pth1; pth2; pth3] = CONJUNCTS th_pow in
   let pow = `quat_pow` in
   let dest_pow = dest_binop pow in
@@ -139,10 +180,15 @@ let RAT_QUAT_CNJ_CONV : conv =
   and y_tm = `y:real` and y'_tm = `y':real`
   and z_tm = `z:real` and z'_tm = `z':real`
   and w_tm = `w:real` and w'_tm = `w':real`
-  and cnj_th = prove
+  and cnj_th = Miz3_inline.prove
    (`--y=y' ==> --z=z' ==> --w=w'
      ==> cnj(quat(x,y,z,w)) = quat(x, y', z', w')`,
-    SIMP_TAC[CNJ_QUAT]) in
+    ("@binding:Quaternions/qcalc.hl:141:15:__miz3_local_6017:0", {miz|parameter y z w x y' z' w' be real;
+--y = y'
+==> --z = z'
+==> --w = w'
+==> cnj (quat (x,y,z,w)) = quat (x,y',z',w') by SIMP_TAC [CNJ_QUAT];
+|miz})) in
   fun tm ->
     let op,q = dest_comb tm in
     if op <> cnj_tm then failwith "RAT_QUAT_CNJ_CONV" else

@@ -27,17 +27,14 @@ selector	producer	independent_checker	run	detail
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:2635:4:NEWMAN_INGHAM_THEOREM_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:269:4:GENZETA_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:301:4:COMPLEX_DERIVATIVE_ZETA_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:3317:4:MAIN_RESULT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:3452:4:SUM_GOESTOZERO_THEOREM:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:3548:4:MERTENS_LIMIT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:364:4:HOLOMORPHIC_NEARZETA_LEMMA:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:3932:4:PNT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:434:4:HOLOMORPHIC_NEARZETA_STRONG:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:654:4:EULER_PRODUCT_MULTIPLY:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:808:4:ZETA_MULTIPLE_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
@@ -1221,15 +1218,11 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	check_failed		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	header=true errors=6,0,0
 @binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
 @binding:Multivariate/gamma.ml:1035:4:CGAMMA_LEGENDRE_ALT:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:1145:4:CGAMMA_REFLECTION:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:1930:4:GAMMA_REAL_LOG_CONVEX_UNIQUE:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2102:4:EULER_HAS_INTEGRAL_CGAMMA:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:2435:4:EULER_ORIGINAL_REAL_INTEGRABLE:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2631:4:EULER_ORIGINAL_HAS_INTEGRAL_CGAMMA:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2800:36:LGAMMA_STIRLING:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2800:4:LGAMMA_STIRLING_INTEGRALS_EXIST:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:290:11:COMPLEX_DIFFERENTIABLE_AT_LGAMMA:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
-@binding:Multivariate/gamma.ml:290:4:LGAMMA:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:3546:4:CSIN_PRODUCT:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:3665:4:GAUSSIAN_INTEGRAL:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:712:4:CGAMMA_RECURRENCE_ALT:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10

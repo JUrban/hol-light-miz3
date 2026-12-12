@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Quaternions/qcalc.hl": "1669b37eb37970f712db1aaddfa387b9a3bbc32121dd85e5cb3c8103db5ecdbe"
+  },
+  "loads": [
+    "Quaternions/qcalc.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Quaternions/make.ml",
+  "shared_needs_in_order": [
+    "Multivariate/derivatives.ml",
+    "Multivariate/complexes.ml"
+  ],
+  "original_driver_prefix_sha256": "5379775d23775dbf0ca4805151aa0331a13f9e9762525bd126bece42b4f7cf1f",
+  "original_driver_prefix_bytes": 612
+}
