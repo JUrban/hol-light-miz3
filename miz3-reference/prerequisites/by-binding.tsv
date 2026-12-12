@@ -6,5 +6,3 @@
 @binding:Library/analysis.ml:277:4:real_le:0	@binding:realarith.ml:66:4:REAL_NOT_LT:0
 @binding:Tutorial/all.ml:120:4:trivial:0	@binding:realax.ml:1743:23:REAL_LE_MUL:0
 @binding:Tutorial/all.ml:125:4:trivial:0	@binding:realax.ml:1743:23:REAL_LE_MUL:0
-@binding:Boyer_Moore/make.ml:69:18:__miz3_local_2904:0
-@binding:Boyer_Moore/make.ml:70:18:__miz3_local_3001:0

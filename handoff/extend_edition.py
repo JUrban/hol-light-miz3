@@ -50,16 +50,34 @@ def store_file(tree, file, data):
     destination.write_bytes(data)
 
 
+def prerequisite_bindings(path):
+    bindings = {}
+    for line in path.read_text().splitlines():
+        if not line:
+            continue
+        selector, *dependencies = line.split('\t')
+        if not selector or any(not dependency for dependency in dependencies) or selector in bindings:
+            raise ValueError(f'Invalid prerequisite binding in {path}: {selector}')
+        if dependencies:
+            bindings[selector] = dependencies
+    return bindings
+
+
+def write_prerequisite_bindings(path, bindings):
+    path.write_text(''.join('\t'.join([selector, *dependencies]) + '\n'
+                            for selector, dependencies in bindings.items()))
+
+
 def update_prerequisites(reference, generated, selectors):
     old = reference / 'prerequisites'
     new = generated / 'miz3-reference' / 'prerequisites'
     by_binding = old / 'by-binding.tsv'
-    table = [line for line in by_binding.read_text().splitlines() if line.split('\t', 1)[0] not in selectors]
+    table = {selector: dependencies for selector, dependencies in prerequisite_bindings(by_binding).items()
+             if selector not in selectors}
     needed = set()
-    for line in (new / 'by-binding.tsv').read_text().splitlines():
-        selector, *dependencies = line.split('\t')
+    for selector, dependencies in prerequisite_bindings(new / 'by-binding.tsv').items():
         if selector in selectors:
-            table.append(line)
+            table[selector] = dependencies
             needed.update(dependencies)
     order_file = old / 'order.txt'
     order = dict.fromkeys(order_file.read_text().splitlines())
@@ -76,7 +94,7 @@ def update_prerequisites(reference, generated, selectors):
         order[selector] = None
     if not needed <= order.keys():
         raise ValueError('Update omits an archived core prerequisite')
-    by_binding.write_text(''.join(line + '\n' for line in table))
+    write_prerequisite_bindings(by_binding, table)
     order_file.write_text(''.join(selector + '\n' for selector in order))
 
 
@@ -150,6 +168,9 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         for member in published.namelist():
             if member.startswith((REFERENCE + 'prerequisites/', REFERENCE + 'migration-evidence/')):
                 store_file(tree, member.removeprefix('hol-light/'), published.read(member))
+        by_binding = reference / 'prerequisites' / 'by-binding.tsv'
+        if by_binding.is_file():
+            write_prerequisite_bindings(by_binding, prerequisite_bindings(by_binding))
         if state is not None:
             for path in sorted((state / 'migration-evidence').glob('*-runtime-generator.json')):
                 relative = 'miz3-reference/migration-evidence/' + path.name

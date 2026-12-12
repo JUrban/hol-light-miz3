@@ -178,7 +178,7 @@ Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fi
 100/buffon	pending	100/buffon.ml	
 100/independence	selected bindings partial	100/independence.ml	runs/cauchy-descendants-original-context/a6218768371f04c7beca/
 Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/
-Multivariate/gamma	pending	Multivariate/gamma.ml	
+Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/
 WZ/make	pending	WZ/make.ml	
 100/green	pending	100/green.ml	
 100/pnt	pending	100/pnt.ml	
@@ -587,7 +587,7 @@ source/Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	source load observ
 source/Probability/expectation.ml	pending	Probability/expectation.ml	
 source/Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	
 source/Probability/martingales.ml	pending	Probability/martingales.ml	
-source/Multivariate/cauchy.ml	partial	Multivariate/cauchy.ml	runs/cauchy-progressive/02f83fcf8c2832d22dd7/|runs/cauchy-progressive/0852dadac99949f95fb5/|runs/cauchy-progressive/0b4effc0fb5cd748263d/|runs/cauchy-progressive/1caf3e84be162a4c0a55/|runs/cauchy-progressive/1f3ba872774b38772d97/|runs/cauchy-progressive/3908f25a81edb9833e7d/|runs/cauchy-progressive/5fb2a4cb48979e6a273d/|runs/cauchy-progressive/81898f6a69995bc86f43/|runs/cauchy-progressive/92815196a42fe5bc0bb6/|runs/cauchy-progressive/9cc396daf75700f54689/|runs/cauchy-progressive/fc668b5da4923c0b2134/|runs/cauchy-prefix-retries/1a04c271676ddcdf28802c352a874e7b/|runs/cauchy-prefix-retries/957b8bd48d1e71ee171b7fe5a27338f2/
+source/Multivariate/cauchy.ml	partial	Multivariate/cauchy.ml	runs/cauchy-prefix-retries/1a04c271676ddcdf28802c352a874e7b/|runs/cauchy-prefix-retries/957b8bd48d1e71ee171b7fe5a27338f2/|runs/cauchy-progressive/02f83fcf8c2832d22dd7/|runs/cauchy-progressive/0852dadac99949f95fb5/|runs/cauchy-progressive/0b4effc0fb5cd748263d/|runs/cauchy-progressive/1caf3e84be162a4c0a55/|runs/cauchy-progressive/1f3ba872774b38772d97/|runs/cauchy-progressive/3908f25a81edb9833e7d/|runs/cauchy-progressive/5fb2a4cb48979e6a273d/|runs/cauchy-progressive/81898f6a69995bc86f43/|runs/cauchy-progressive/92815196a42fe5bc0bb6/|runs/cauchy-progressive/9cc396daf75700f54689/|runs/cauchy-progressive/fc668b5da4923c0b2134/
 source/Formal_ineqs/taylor/m_taylor.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/m_taylor.hl	
 source/WZ/wz.ml	pending	WZ/wz.ml	
 source/WZ/maxima.ml	pending	WZ/maxima.ml	
