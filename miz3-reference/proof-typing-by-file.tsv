@@ -15,7 +15,6 @@ Library/grouptheory.ml	1207	79794	205
 Library/fieldtheory.ml	344	76390	187
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	64668	149
-100/piseries.ml	85	53925	74
 Multivariate/paracompact.ml	35	50476	178
 Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
@@ -175,6 +174,7 @@ Multivariate/lpspaces.ml	59	2017	65
 Quaternions/qanal.hl	58	1880	32
 Multivariate/moretop.ml	144	1848	45
 Permutation/permuted.ml	24	1846	45
+100/piseries.ml	85	1778	30
 Library/symmetric_group.ml	25	1702	35
 100/pick.ml	43	1695	77
 Examples/bondy.ml	1	1605	39

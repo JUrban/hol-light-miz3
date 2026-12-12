@@ -149,6 +149,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:26787:4:URYSOHN_LOCAL
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16845:4:URYSOHN_LOCAL_STRONG:0	153	332	103
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1162:4:HAS_MEASURE_STRETCH:0	152	1408	159
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:201:4:INCLUSION_EXCLUSION_USUAL:0	152	472	394
+100/piseries.ml	@binding:100/piseries.ml:3143:4:TAYLOR_COTX_BOUND:0	151	1056	34
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34558:4:BOREL_MEASURABLE_COMPONENTWISE:0	151	668	63
 GL/completeness.ml	@binding:GL/completeness.ml:994:4:BISIMIMULATION_SET_OF_LIST:0	151	337	33
 Probability/expectation.ml	@binding:Probability/expectation.ml:19163:4:SLLN_SUBSEQ_GSEQ:0	149	640	1
@@ -287,6 +288,7 @@ Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:612:4:GEOM_MBASIS:0	8
 Library/frag.ml	@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0	82	211	63
 100/konigsberg.ml	@binding:100/konigsberg.ml:187:4:KOENIGSBERG:0	82	208	1085
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4172:4:ROTOINVERSION_MATRIX_REFLECT_ALONG:0	82	202	118
+100/piseries.ml	@binding:100/piseries.ml:2860:4:TAYLOR_TANX_BOUND:0	81	607	19
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:38647:4:AMD_JOINT_LSC:0	81	318	47
 realarith.ml	@binding:realarith.ml:125:4:REAL_POLY_CLAUSES:0	81	175	1
 Probability/clt.ml	@binding:Probability/clt.ml:7368:4:THREE_SERIES_REDUCTION:0	80	267	1

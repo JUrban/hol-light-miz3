@@ -1,0 +1,18 @@
+{
+  "files": {
+    "100/piseries.ml": "bcf94662f0bc7cc9a3898abfe06a7e92d4b84f609f3e8312d2f2fff930efc2d1"
+  },
+  "loads": [
+    "100/piseries.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Library/floor.ml",
+    "Library/poly.ml",
+    "Examples/machin.ml",
+    "Library/iter.ml"
+  ],
+  "original_source_sha256": "0518534342e1d53501ad9a7f21ad8dfc8d64e369b90e5c593750bb0a78d5c4a7"
+}
