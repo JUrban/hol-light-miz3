@@ -96,6 +96,11 @@ def upstream_plan(root, *, closures=None):
     for f in tracked:
         if '/' in f and f not in {x for xs in plan.values() for x in xs}:
             plan['source/'+f] = [f]
+    # The Cadical integration test calls an external solver. Its original
+    # support loader can also be inventoried in an ordinary HOL session.
+    cadical_loader = 'Cadical/make.ml'
+    if plan.get('Cadical/make-test', [])[:1] == [cadical_loader]:
+        plan['source/'+cadical_loader] = [cadical_loader]
     # These optional articles use theorem names, syntax or tactics created by
     # their development's load script. The driver does not load the article.
     # GL/tests starts with Rule_gl from GL/decid. Arithmetic/pa uses the

@@ -36,6 +36,18 @@ def send_file(request, source):
     temporary.replace(request)
 
 
+def request_loop(directory, resumed):
+    """Move a restored HOL dispatcher to a different request directory."""
+    request = ml_string(directory / 'request.ml')
+    active = ml_string(directory / 'active.ml')
+    return (f'let () = Stdlib.close_out (Stdlib.open_out {ml_string(resumed)}); '
+            'try while true do '
+            f'if Sys.file_exists {request} then (Sys.rename {request} {active}; '
+            f'try loadt {active} with ex -> Stdlib.prerr_endline (Printexc.to_string ex)) '
+            'else Unix.sleepf 0.1 done with ex -> '
+            'Stdlib.prerr_endline (Printexc.to_string ex); Stdlib.exit 1;;')
+
+
 def original_identity(root, needs, environment, launch, preparation, startup_snapshot=None):
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root).decode().strip()
     status = subprocess.check_output(['git', 'diff', '--name-only', '-z', 'HEAD'], cwd=root)
@@ -124,7 +136,6 @@ class DmtcpHOL:
             run = Path(tempfile.mkdtemp(prefix='restart-', dir=self.context))
             resumed = run / 'resumed'
             request = run / 'request.ml'
-            active = run / 'active.ml'
             (run / 'tmp').mkdir()
             self.log = (run / 'restart.log').open('wb')
             started = time.monotonic()
@@ -133,13 +144,7 @@ class DmtcpHOL:
                 cwd=root, env=dict(self.env, DMTCP_TMPDIR=str(run / 'tmp')), stdin=subprocess.DEVNULL, stdout=self.log,
                 stderr=subprocess.STDOUT)
             try:
-                self.send(
-                    f'let () = Stdlib.close_out (Stdlib.open_out {ml_string(resumed)}); '
-                    'try while true do '
-                    f'if Sys.file_exists {ml_string(request)} then (Sys.rename {ml_string(request)} {ml_string(active)}; '
-                    f'try loadt {ml_string(active)} with ex -> Stdlib.prerr_endline (Printexc.to_string ex)) '
-                    'else Unix.sleepf 0.1 done with ex -> '
-                    'Stdlib.prerr_endline (Printexc.to_string ex); Stdlib.exit 1;;')
+                self.send(request_loop(run, resumed))
                 await_file(resumed, self.process, timeout=180)
             except (OSError, RuntimeError):
                 self.retire(record)

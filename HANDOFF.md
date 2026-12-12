@@ -448,6 +448,15 @@ python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
   --seconds 240 --load-seconds 28800
 ```
 
+The standalone Cadical support loader reproduces the binding inventory in `native-085.zip`. Use `Cadical/make-test` for the upstream solver integration test.
+
+```bash
+python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
+  --out "$STATE/cadical-original-loader" --profile source/Cadical/make.ml \
+  --entry-bindings-only --include-binding-directory Cadical \
+  --ordinary-shared-parent --profiles-at-once 1 --jobs 1
+```
+
 To check the published Divstep source in place:
 
 ```bash
