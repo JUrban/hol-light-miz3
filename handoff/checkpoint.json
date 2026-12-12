@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1201,
-  "member_count": 12019,
+  "raw_archives": 1206,
+  "member_count": 12039,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -536,6 +536,11 @@
       "file": "native-099.zip",
       "bytes": 403649,
       "sha256": "77d7779a13bbf6cea00ef8dd4c6292c0eb334ffecfa7bbbd5ab9b1ee91af237d"
+    },
+    {
+      "file": "native-100.zip",
+      "bytes": 340525,
+      "sha256": "7a2f6fc8d290b24420c02c820f90decc6186a5088275ca47913f7b0b2cf7bf67"
     }
   ],
   "migration_checkpoint": {
@@ -2076,6 +2081,27 @@
         "source/Multivariate/polytope.ml": {
           "archives": 1,
           "independently_checked_positions": 1
+        }
+      }
+    },
+    {
+      "part": "native-100.zip",
+      "native_runs": {
+        "Autoformalization/fifteen_theorem": {
+          "archives": 2,
+          "independently_checked_positions": 94
+        },
+        "Boyer_Moore/make": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "Examples/misiurewicz": {
+          "archives": 1,
+          "independently_checked_positions": 12
+        },
+        "100/independence": {
+          "archives": 1,
+          "independently_checked_positions": 39
         }
       }
     }
