@@ -7482,6 +7482,10 @@ Geometric_Algebra/geometricalgebra.ml	f'	1
 Geometric_Algebra/geometricalgebra.ml	is_versor	1
 Geometric_Algebra/geometricalgebra.ml	lambdas	1
 Geometric_Algebra/geometricalgebra.ml	linear	1
+Geometric_Algebra/quaternions.ml	mbasis	180
+Geometric_Algebra/quaternions.ml	CARD	27
+Geometric_Algebra/quaternions.ml	vsum	4
+Geometric_Algebra/quaternions.ml	x	2
 IEEE/common.hl	x	695
 IEEE/common.hl	real_of_num	334
 IEEE/common.hl	int_of_num	316

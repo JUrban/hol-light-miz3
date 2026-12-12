@@ -1,0 +1,36 @@
+{
+  "tag": "miz3-migration-38081",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 38081,
+  "files_with_proofs": 390,
+  "complete_file_receipts": 349,
+  "positions_with_original_inventory": 37012,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 143,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Geometric_Algebra/quaternions.ml": 41
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 54790554,
+      "sha256": "b26b67526cd37fa107daa202d9f17e4c87c4e9b1daed293c36f3f26df974fa6f"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 165359766,
+      "sha256": "f78c8ab9cf197643b5922728cdd08da25a818ff8409a1401a4b70a126a212185"
+    },
+    "hol-light-miz3-original-file-coverage-38081.csv": {
+      "bytes": 78965,
+      "sha256": "e5fef51d5230631b51949759850658e9d305ef9de9c3c5f7d2a1cc8d94360d5f"
+    },
+    "hol-light-miz3-file-evidence-38081.jsonl.gz": {
+      "bytes": 1070005,
+      "sha256": "9584400084226f3a2a32a7fe40f77af7eb0a0bfcd7c9dc3121265e054cca049f"
+    }
+  }
+}

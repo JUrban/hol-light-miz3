@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Geometric_Algebra/quaternions.ml": "6c45764399991da21a9e9a0267fcca689522a624921a27a14be306f6e7b6aaae"
+  },
+  "loads": [
+    "Geometric_Algebra/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

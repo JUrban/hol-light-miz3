@@ -1899,6 +1899,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2720:4:PASTING_LEMMA_EXISTS_CLOSED:0	0	55	
 Tutorial/HOL_as_a_functional_programming_language.ml	@binding:Tutorial/HOL_as_a_functional_programming_language.ml:113:4:NORMALIZED_TAUT:0	0	54	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5461:4:RING_ISOMORPHISMS:0	0	53	
+Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:42:4:QUAT_PRODUCT_GA020:0	0	52	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13641:4:GROUP_EPIMORPHISM_GROUP_SUM_GEN:0	0	52	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3868:4:GROUP_ISOMORPHISM_PAIRED2:0	0	52	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7361:4:RING_ISOMORPHISM_PAIRED2:0	0	52	
@@ -2050,6 +2051,7 @@ Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:203:4:TARSKI_AXIOM_11_EUC
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14071:4:EQ_INTERVAL:0	0	27	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28436:4:ARZELA_ASCOLI_LIPSCHITZ:0	0	27	
 sets.ml	@binding:sets.ml:1413:4:FINITE_UNION_IMP:0	0	27	
+Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:86:4:CNJ_QUAT:0	0	26	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:14986:4:FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_CYCLIC_GROUPS:0	0	26	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7386:4:RING_HOMOMORPHISM_OF_SND:0	0	26	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15622:4:INDEFINITE_INTEGRAL_CONTINUOUS:0	0	26	

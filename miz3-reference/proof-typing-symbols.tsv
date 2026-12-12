@@ -1,5 +1,5 @@
 symbol	count
-x	515687
+x	515689
 real_of_num	191707
 n	181190
 y	170643
@@ -87,7 +87,7 @@ R	9262
 Pr	9082
 formsubst	8979
 lift	8926
-CARD	8676
+CARD	8703
 distance	8650
 $	8568
 subtopology	8340
@@ -149,7 +149,7 @@ m'	4594
 BIT0	4581
 int_sub	4549
 int_mul	4546
-vsum	4537
+vsum	4541
 U	4421
 int_neg	4419
 num_mod	4385
@@ -558,6 +558,7 @@ env1	757
 r0	756
 x0	756
 divstep_f	752
+mbasis	750
 Skolems	749
 quotient_ring	741
 ring_associates	738
@@ -635,7 +636,6 @@ field	578
 u''	577
 m2'	576
 ring_homomorphism	574
-mbasis	570
 y0	570
 subfield_generated	566
 Comb	560
