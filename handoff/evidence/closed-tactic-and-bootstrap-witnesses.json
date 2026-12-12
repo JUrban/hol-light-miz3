@@ -1,0 +1,197 @@
+{
+  "archives": [
+    "bootstrap-tactics-and-float-generator-evidence/archives/arith_float.zip",
+    "bootstrap-tactics-and-float-generator-evidence/archives/define.zip",
+    "bootstrap-tactics-and-float-generator-evidence/archives/formal-trig-missing-float-atn.zip",
+    "bootstrap-tactics-and-float-generator-evidence/archives/itab.zip",
+    "misc-original-multivariate-driver-unclassified-automation/archives/2558ef4edc9d2df7011e.zip",
+    "pair-original-bootstrap-depairing-witness/archives/34f25a7adaed3498facf.zip",
+    "qsort-original-closed-tactic-annotated-witness/archives/4501b155aa1d1fc4e2ed.zip",
+    "qsort-original-closed-tactic-witness/archives/4501b155aa1d1fc4e2ed.zip",
+    "unity-leadsto-original-driver-unclassified-automation/archives/146f906cf0bab5eadcfe.zip"
+  ],
+  "checkpoint": "native-144.zip",
+  "compiler_evidence": [
+    {
+      "archive": "bootstrap-tactics-and-float-generator-evidence/archives/arith_float.zip",
+      "archive_sha256": "d8ac3a778a2f087012a603a3a9091c6a8c08b77a46664e65643a8e7b1078b605",
+      "corpus_transcript": "runs/bootstrap-tactics-and-float-generator-evidence/arith_float/original.log",
+      "enclosing_binding": "make_lo_thm",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "literal_call": "prove(th_concl,\n          REWRITE_TAC[Arith_num.def_array.(i); Arith_num.def_array.(0)] THEN\n            REWRITE_TAC[ARITH_LE; LE_REFL] THEN\n            ARITH_TAC)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tFormal_ineqs/arith/arith_float.hl\tArith_float.make_lo_thm\t9535\t9863\tint -> thm",
+      "original_loading_driver": "Formal_ineqs/make.ml",
+      "original_range": [
+        9700,
+        9863
+      ],
+      "original_sha256": "155d68cb40219176f7c8dbec86e4665ea21f271b600cb5a6cb9c2404d61644ca",
+      "reason": "The rule builds its arithmetic goal and rewrite premises from the supplied digit index.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"Formal_ineqs/arith/arith_float.hl\" [\"Arith_float.make_lo_thm\"];;",
+        "loadt \"Formal_ineqs/make.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/bootstrap-tactics-and-float-generator-evidence/arith_float/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 474,
+      "transcript_member": "original.log",
+      "transcript_sha256": "6f38355e94274e72b659f74c683d5c9f36ae6880cd1a4cf69fa4600e952aec0b",
+      "typed_binding_range": [
+        9535,
+        9863
+      ]
+    },
+    {
+      "archive": "bootstrap-tactics-and-float-generator-evidence/archives/define.zip",
+      "archive_sha256": "e0a02b8076c14674542f3daef696249380f73adcc56e59d76726fb3dd958109c",
+      "corpus_transcript": "runs/bootstrap-tactics-and-float-generator-evidence/define/original.log",
+      "enclosing_binding": "prove_general_recursive_function_exists/wth",
+      "file": "define.ml",
+      "literal_call": "prove(wtm,PRE_GUESS_TAC THEN GUESS_ORDERING_TAC)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tdefine.ml\tprove_general_recursive_function_exists\t39590\t43689\tterm -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 6603,
+        "corpus_member": "runs/bootstrap-tactics-and-float-generator-evidence/define/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "277b6a7f8b0400e876760448aa17b9e7fc4a31bb0593fd021723baab3a5ac092"
+      },
+      "original_range": [
+        43584,
+        43632
+      ],
+      "original_sha256": "5407417bee6a3505b4d75449ad52078c743b203421fd7cf15e658c1b059e0230",
+      "reason": "The rule derives its well-foundedness obligation from the recursive equation supplied at runtime.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"define.ml\" [\"prove_general_recursive_function_exists\"];;",
+        "loads \"define.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/bootstrap-tactics-and-float-generator-evidence/define/stock-position-observer.ml",
+      "reproduction_source_sha256": "c26f05d186ad6622802bb5fe16e4f4dd0dd16382cf4204f317ea59e64325efde",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 241,
+      "transcript_member": "original.log",
+      "transcript_sha256": "1b4d820629714b018532942c77e74edf90cdd534cb1f55733c841bbc269afe03",
+      "typed_binding_range": [
+        39590,
+        43689
+      ]
+    },
+    {
+      "archive": "bootstrap-tactics-and-float-generator-evidence/archives/itab.zip",
+      "archive_sha256": "96f250087e2c4e8640a24a0d8fe8d33cdbdd312b066e72d1680af3761f36470c",
+      "compiler_role": "tactic",
+      "corpus_transcript": "runs/bootstrap-tactics-and-float-generator-evidence/itab/original.log",
+      "enclosing_binding": "th",
+      "file": "itab.ml",
+      "literal_call": "prove(the_goal,\n          CONV_TAC (RAND_CONV (DEPTH_CONV BETA_CONV)) THEN\n          REFL_TAC)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\titab.ml\tUNIFY_REFL_TAC\t1318\t2435\ttactic",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 3721,
+        "corpus_member": "runs/bootstrap-tactics-and-float-generator-evidence/itab/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205"
+      },
+      "original_range": [
+        2293,
+        2387
+      ],
+      "original_sha256": "61fc4ba736d467b103200ecf067df8088152b1221b9791c312b1b3cbef643ddf",
+      "reason": "The tactic takes the current goal and proves the equality constructed from its unification arguments.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"itab.ml\" [\"UNIFY_REFL_TAC\"];;",
+        "loads \"itab.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/bootstrap-tactics-and-float-generator-evidence/itab/stock-position-observer.ml",
+      "reproduction_source_sha256": "c26f05d186ad6622802bb5fe16e4f4dd0dd16382cf4204f317ea59e64325efde",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 21,
+      "transcript_member": "original.log",
+      "transcript_sha256": "85ca83d294e1cf87e2fe6e1a522660489ff1c199120deddf9a584dee7058c6b8",
+      "typed_binding_range": [
+        1318,
+        2435
+      ]
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47488",
+  "importer_commit": "57bc8eeae91896d38e39326e56c5d994f2c9d43b",
+  "original_replays": [
+    {
+      "file": "Permutation/qsort.ml",
+      "matched_sequents": 10,
+      "receipt": {
+        "files": {
+          "Permutation/qsort.ml": "d80157e7abc36d10b0c92d6eca79bd368e58012aa720ec6bedd2964f06f17c5e"
+        },
+        "loads": [
+          "Permutation/qsort.ml"
+        ],
+        "original_driver_prefix_bytes": 826,
+        "original_driver_prefix_sha256": "4c6d755f78e85b1d30a71507040e90783b7d7ef3390e2531fe6897475d66d1e5",
+        "original_loading_driver": "Permutation/make.ml",
+        "original_source_sha256": "8e8a560fa115158b5830762b6e1db010e235e18852c0c86fa4dff5777b33f27f",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "Multivariate/misc.ml",
+      "matched_sequents": 180,
+      "receipt": {
+        "files": {
+          "Multivariate/misc.ml": "f47f905f5f7b5e6915ba752df2228c49f5a4fba48bafc63a9fa14f5cba4cf706"
+        },
+        "loads": [
+          "Multivariate/misc.ml"
+        ],
+        "original_driver_prefix_bytes": 557,
+        "original_driver_prefix_sha256": "fd96b41d84b79149e7e7cdfd69a600b09e60df45e67ea1a3253700def7eeffa2",
+        "original_loading_driver": "Multivariate/make.ml",
+        "original_source_sha256": "53bdac5b7dec8d9aef0068e700f12760973429084152022a23f7859ac15ed387",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "Unity/mk_leadsto.ml",
+      "matched_sequents": 183,
+      "receipt": {
+        "files": {
+          "Unity/mk_leadsto.ml": "ab333e518f496350539e4a824b9417642a0a5ef254dd88ff553ae2ef78f6e422"
+        },
+        "loads": [
+          "Unity/mk_leadsto.ml"
+        ],
+        "original_driver_prefix_bytes": 538,
+        "original_driver_prefix_sha256": "a533d280b586b0e95a7dac68a63102dbee1447a2d2f33cd63f46248ee94020bc",
+        "original_loading_driver": "Unity/make.ml",
+        "original_source_sha256": "a2b3428aefc3a8b0534c1199734dcb1d8b2ba41f85e9ae7caf8ab91d3d90536b",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "pair.ml",
+      "matched_sequents": 35,
+      "receipt": {
+        "files": {
+          "pair.ml": "8c4164d62a7baf1d7280f19d5b644715bb18f2d6a96f79148139e7c530a411fb"
+        },
+        "loads": [
+          "pair.ml"
+        ],
+        "original_bootstrap": {
+          "original_hol_lib_prefix_sha256": "3968d49dedaaaeca5cdf2868f5acbea0d1f697bb813319ba93f37329edeeebf1",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    }
+  ]
+}
