@@ -1,0 +1,1684 @@
+{
+  "annotations": 644,
+  "archives": [
+    "arithmetic-original-godel-and-derived-ranked-typing/archives/27c9ceb8bc154aa60f13.zip",
+    "brunn-minkowski-original-ranked-typing/archives/53a1bdfdf6ba01c2fc08.zip",
+    "classical-analysis-original-proof-block-restoration/archives/e7094c7bb2ab7f13995b.zip",
+    "complex-complexnumbers-original-prerequisites-automatic-origin-backfill-early-checker/archives/feb67d6f60c01a17639f.zip",
+    "multivariate-topology-original-prerequisites-largest-remaining-typing/archives/fef7383be94ffb01df4f.zip",
+    "multivariate-topology-original-prerequisites-structured-renderer-probe/archives/5cf051b8c161ce919beb.zip",
+    "multivariate-topology-original-prerequisites-verified-batch-trace-preference/archives/5cf051b8c161ce919beb.zip",
+    "rqe-work-thms-original-driver-largest-remaining-typing/archives/99c03202a3e131c0da85.zip"
+  ],
+  "before_annotations": 154545,
+  "checked_batch_trace": "multivariate-topology-original-prerequisites-verified-batch-trace-preference/archives/5cf051b8c161ce919beb.zip",
+  "checkpoint": "native-173.zip",
+  "exact_original_contexts": [
+    {
+      "exact_whole_file_sequents": 2448,
+      "files": [
+        "Multivariate/topology.ml"
+      ],
+      "original_replay": {
+        "files": {
+          "Multivariate/topology.ml": "3a9e3e6e1a9fceff1b12f0ff91e2a6ef89d27a07ae6fd98df3f42d178891467b"
+        },
+        "loads": [
+          "Multivariate/topology.ml"
+        ],
+        "original_source_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204",
+        "shared_needs_in_order": [
+          "Library/card.ml",
+          "Library/iter.ml",
+          "Multivariate/metric.ml",
+          "Multivariate/determinants.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "retained_candidates": [
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0"
+        }
+      ],
+      "scope": "topology",
+      "selected": [
+        {
+          "annotations": 19,
+          "before_annotations": 1445,
+          "before_bytes": 41993,
+          "bytes": 13034,
+          "original_sequent_sha256": "f823e3e3cae7f07968edccb6433da2be7a0938b33a6f55717c7f0e51cb23ef0f",
+          "proof_sha256": "97ed6edc27337ae135d1e8afc742e715082ce1a174f95748a487144fce33bfc9",
+          "selector": "@binding:Multivariate/topology.ml:3620:5:LIMPT_SEQUENTIAL:0"
+        },
+        {
+          "annotations": 19,
+          "before_annotations": 1453,
+          "before_bytes": 42139,
+          "bytes": 13086,
+          "original_sequent_sha256": "e6be065f3cd897cde492a14c3ea05a54f981662ff58b4901822d18834e85ae14",
+          "proof_sha256": "3b9585b41c142266abfa3b2657525d6ae4debb5fcd09e1e5577bd1ec86a1b761",
+          "selector": "@binding:Multivariate/topology.ml:3620:23:LIMPT_SEQUENTIAL_INJ:0"
+        },
+        {
+          "annotations": 19,
+          "before_annotations": 1458,
+          "before_bytes": 42314,
+          "bytes": 13104,
+          "original_sequent_sha256": "53d842dcb05ba17feb0ffc5fe4e5a3b4bf9805054548ce6a9df2cefb4190377f",
+          "proof_sha256": "b1876409965644821d3b444f47fe1db372a26f0204e9965cc827d356e4f2fed4",
+          "selector": "@binding:Multivariate/topology.ml:3620:45:LIMPT_SEQUENTIAL_DECREASING:0"
+        },
+        {
+          "annotations": 5,
+          "before_annotations": 1399,
+          "before_bytes": 52587,
+          "bytes": 20161,
+          "original_sequent_sha256": "9fd3ed06ee6fc59eb008eb346f706910c82def9adfb3de7aa38d5be68431c527",
+          "proof_sha256": "6bd997c43d0ac906022cff87e903085e714ee30475350a13c93aca3b4115500b",
+          "selector": "@binding:Multivariate/topology.ml:5815:4:CONVERGENT_EQ_CAUCHY_WITHIN:0"
+        },
+        {
+          "annotations": 10,
+          "before_annotations": 1443,
+          "before_bytes": 55938,
+          "bytes": 19679,
+          "original_sequent_sha256": "093e3db0df68a6176e9deb6ad88e2b88663017c973d5708b918a06d3174ef7a9",
+          "proof_sha256": "8eba1cd9eb91fdbcdc0f74f33c244b37e8c680f8ce1be8a33b14b54163a63d0c",
+          "selector": "@binding:Multivariate/topology.ml:10354:4:LIPSCHITZ_ON_SUP:0"
+        },
+        {
+          "annotations": 10,
+          "before_annotations": 1443,
+          "before_bytes": 54764,
+          "bytes": 19745,
+          "original_sequent_sha256": "9b28262d4f96bfb5ea9ba978d3119953aa7c02f752e46bb70912ace7cf4d50cc",
+          "proof_sha256": "43c6e5b20420b71326323cd5c29edee31dd7e167aa287afc3b146f131f9e7276",
+          "selector": "@binding:Multivariate/topology.ml:10387:4:LIPSCHITZ_ON_INF:0"
+        },
+        {
+          "annotations": 92,
+          "before_annotations": 1328,
+          "before_bytes": 67722,
+          "bytes": 35163,
+          "original_sequent_sha256": "e63be8601fd95bcadc6d317a678f55dfa81da938a2dcf81f1d23cdda5fa4dc0e",
+          "proof_sha256": "53008c728be7e1260b791215bbb7c17c61a72bd0d2fa024bada86cbc835d4b12",
+          "selector": "@binding:Multivariate/topology.ml:14451:4:FINITE_INTER_COLLINEAR_OPEN_SEGMENTS:0"
+        },
+        {
+          "annotations": 23,
+          "before_annotations": 1341,
+          "before_bytes": 56186,
+          "bytes": 23741,
+          "original_sequent_sha256": "e5b851da6a91e41a1c41d8bcf29087ff476d22ab775786e13511ed76c15873ab",
+          "proof_sha256": "8f8e525fb29f0f050952deb0a83c11828d81d9c330b3bd56942c5ec69bf27ed0",
+          "selector": "@binding:Multivariate/topology.ml:27010:4:UNIV_SECOND_COUNTABLE:0"
+        },
+        {
+          "annotations": 9,
+          "before_annotations": 1441,
+          "before_bytes": 69072,
+          "bytes": 32018,
+          "original_sequent_sha256": "64bcc0f4af2d1959e30ffc45e0756023169de3b1040e1f8a4afa403ed09fe0fb",
+          "proof_sha256": "daf3bdb12df3d6415e879ac1d1cb08be87f5600d85a742e85552277702a86bdf",
+          "selector": "@binding:Multivariate/topology.ml:28189:4:BROUWER_REDUCTION_THEOREM_GEN:0"
+        },
+        {
+          "annotations": 5,
+          "before_annotations": 1352,
+          "before_bytes": 59291,
+          "bytes": 24586,
+          "original_sequent_sha256": "44568d47c1846abe31b83b07c7ae5a99e650be756590073caa53ab2afad37629",
+          "proof_sha256": "2fbb879ad32f717c2ae4ee9dbc2757fa89649c585d8fb2f524bb91366816738b",
+          "selector": "@binding:Multivariate/topology.ml:29466:4:LOCALLY_COMPACT_CLOSED_UNION:0"
+        }
+      ]
+    },
+    {
+      "exact_whole_file_sequents": 154,
+      "files": [
+        "Arithmetic/godel.ml",
+        "Arithmetic/derived.ml"
+      ],
+      "original_replay": {
+        "checkpoint_driver_prefix_sha256": "5609be832e2c04742c80f212c5089156354ed46f7214b8c66966fbcb05c3caa6",
+        "checkpoint_original_loads": [
+          "Library/rstc.ml",
+          "Library/prime.ml",
+          "Arithmetic/fol.ml",
+          "Arithmetic/definability.ml",
+          "Arithmetic/tarski.ml"
+        ],
+        "files": {
+          "Arithmetic/derived.ml": "4a016a629ff0cf7558f4b379956c86334929f9d0f7b85d7065e7ca794cfb74ac",
+          "Arithmetic/godel.ml": "058e5987028eb620649f251a22f11ee450feb0d97e39792ba58bcaf236b46930"
+        },
+        "loads": [
+          "Arithmetic/make.ml"
+        ],
+        "original_driver": "Arithmetic/make.ml",
+        "original_driver_sha256": "810e98779e15d5cb4f11ae4269008348e9404f35531f06a2d24580e41e7f97f3",
+        "original_driver_window": [
+          894,
+          1270
+        ],
+        "original_source_sha256": {
+          "Arithmetic/derived.ml": "711910068b1e699f228f0ae7e51b1eb14b5aceff9adf07cd12babbcbff22a26c",
+          "Arithmetic/godel.ml": "7e28083ef3aecbc419297c92edf1f50ca4f3c26f27b7423f9c871078c618ac70"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "retained_candidates": [
+        {
+          "reason": "different original sequent serialization",
+          "selector": "@binding:Arithmetic/derived.ml:294:4:icongruence_general:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0"
+        }
+      ],
+      "scope": "arithmetic",
+      "selected": [
+        {
+          "annotations": 0,
+          "before_annotations": 14899,
+          "before_bytes": 632079,
+          "bytes": 125085,
+          "original_sequent_sha256": "779f6253bd1e3d986c0fd4fb02dab142792081491f21b991defa3858194a5c79",
+          "proof_sha256": "39680cad34c5fc839f11b262c412427e4897efc486318ef7317f2c620e2bfe0f",
+          "selector": "@binding:Arithmetic/derived.ml:397:4:isubst_general:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7306,
+          "before_bytes": 295228,
+          "bytes": 68379,
+          "original_sequent_sha256": "ffa5d33858ccab20d58c1800d2c5c02ec64b367f94a320d4d50ee046dfa0acca",
+          "proof_sha256": "f7162253e0d448e4e446641d1c42e6a12aecb1f08470c7679d544d51e06a444b",
+          "selector": "@binding:Arithmetic/derived.ml:578:4:FORMSUBST_TWICE_GENERAL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7962,
+          "before_bytes": 275317,
+          "bytes": 37575,
+          "original_sequent_sha256": "08817b90b79b8f232c626792f528a7cd363d0928d819ba65b7083ff5a22aed53",
+          "proof_sha256": "e80424913fce10a48288cbcd33124c6715dfa5d45d323809025c64b68216f677",
+          "selector": "@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8012,
+          "before_bytes": 303261,
+          "bytes": 61738,
+          "original_sequent_sha256": "55907ae1bf282836519f005a40441b44bd7b4a5cf9970538408db019465e2cf7",
+          "proof_sha256": "dca8a66ecc805987e5ac2df6fd5b3a8222d24fe1368a1f3048ab99df7a67aa1d",
+          "selector": "@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0"
+        }
+      ]
+    },
+    {
+      "exact_whole_file_sequents": 8,
+      "files": [
+        "Examples/brunn_minkowski.ml"
+      ],
+      "original_replay": {
+        "files": {
+          "Examples/brunn_minkowski.ml": "2f5522f1c34d0b9e6695336bf6b52b2cb08bd6ab4658355d878cb3a09a947395"
+        },
+        "loads": [
+          "Examples/brunn_minkowski.ml"
+        ],
+        "original_source_sha256": "ef868e3a937fe6327b9106079bb7a72cf9a88630567df0a70f9961668cead520",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "retained_candidates": [
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Examples/brunn_minkowski.ml:1112:4:INTERS_SUMS_CLOSED_BALL_SEQUENTIAL:0"
+        }
+      ],
+      "scope": "brunn",
+      "selected": [
+        {
+          "annotations": 283,
+          "before_annotations": 22893,
+          "before_bytes": 1457867,
+          "bytes": 722752,
+          "original_sequent_sha256": "eb33b3859bece607453d5039d61cc243f35a78ce4cb90d09a0691592f678b10f",
+          "proof_sha256": "d509e648045a1b0b0360c8ed7bc1a57dc557f2d5b3d050bbcce881fdfc3097da",
+          "selector": "@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0"
+        },
+        {
+          "annotations": 149,
+          "before_annotations": 1586,
+          "before_bytes": 60036,
+          "bytes": 31856,
+          "original_sequent_sha256": "6120cbc0495170ea98db82de40e06f450f9d81d4e431b917e3bc3909d5890d25",
+          "proof_sha256": "e501352928084f3d304777cabda373a95334465ed0877c8423ad370a724c2395",
+          "selector": "@binding:Examples/brunn_minkowski.ml:1191:4:BRUNN_MINKOWSKI_COMPACT:0"
+        }
+      ]
+    },
+    {
+      "exact_whole_file_sequents": 127,
+      "files": [
+        "Complex/complexnumbers.ml"
+      ],
+      "original_replay": {
+        "files": {
+          "Complex/complexnumbers.ml": "fd89eda6399e98b35aa79836ab86c51f8b88043cc59bba30c9d7f9bd238de8f2"
+        },
+        "loads": [
+          "Complex/complexnumbers.ml"
+        ],
+        "original_source_sha256": "05e66ffa20eb71d3a0eedda1530cd17e3cd29e21db7027e9c5f2e37386c3ce25",
+        "shared_needs_in_order": [
+          "Library/transc.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "retained_candidates": [
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:388:4:CX_MUL:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:416:4:COMPLEX_ENTIRE:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:436:4:COMPLEX_POW_1:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:440:4:COMPLEX_POW_2:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:460:4:COMPLEX_POW_II_2:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:608:4:COMPLEX_NORM_CNJ:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:617:4:CNJ_INV:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:623:4:CNJ_ADD:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:632:4:CNJ_MUL:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:698:4:COMPLEX_POLY_CLAUSES:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:770:4:COMPLEX_MUL_RINV:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:811:4:COMPLEX_INV_MUL:0"
+        },
+        {
+          "reason": "the published proof has declarative steps",
+          "selector": "@binding:Complex/complexnumbers.ml:820:4:COMPLEX_INV_1:0"
+        }
+      ],
+      "scope": "complex",
+      "selected": [
+        {
+          "annotations": 1,
+          "before_annotations": 3,
+          "before_bytes": 81,
+          "bytes": 47,
+          "original_sequent_sha256": "78f4a40f341792d2d783857fd6365c5ad137fe0fac75b692b02992553b68fee6",
+          "proof_sha256": "03904bdaba28ef5c1b18be02fdb82ff6c6e4771c2296c758e783052d3c1bd7c9",
+          "selector": "@binding:Complex/complexnumbers.ml:15:3:__miz3_local_612:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 296,
+          "bytes": 111,
+          "original_sequent_sha256": "159c6f4f8220fe23d001935908f47b4ad1daead367a43afa1fe22c89ced4ff93",
+          "proof_sha256": "d800289b328db01789e2335c4272886376e445121e73080e47ccd5c6998deaf8",
+          "selector": "@binding:Complex/complexnumbers.ml:17:4:complex_tybij:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 86,
+          "bytes": 86,
+          "original_sequent_sha256": "bd2acdaa5045ded78440d9269a8b5ca608c3608d1f2660a1202ea7c69ebfd477",
+          "proof_sha256": "3c4620f050211a69b10783b5b31815363a3fc463443db462b6be3b0df8fbe8a7",
+          "selector": "@binding:Complex/complexnumbers.ml:100:4:RE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 86,
+          "bytes": 86,
+          "original_sequent_sha256": "f09fd6fa85980f0c269f9ffca8a23ec175f1f83ed73bc93ddc1ff728f788eaac",
+          "proof_sha256": "325f31df4f85b5056785a313f2959aa2ce0e73b1c3b15ae74e8909d72fe98c75",
+          "selector": "@binding:Complex/complexnumbers.ml:104:4:IM:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 96,
+          "bytes": 96,
+          "original_sequent_sha256": "bbe36141f91deda2a423ea8dbaf30bf95ccc03bb21615b44c133797cc6264eb0",
+          "proof_sha256": "25cb816ffcd967e542d57ed3e9569aa1cb3536bd4eb0a773267d96357d4fc123",
+          "selector": "@binding:Complex/complexnumbers.ml:108:4:COMPLEX:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 2,
+          "before_bytes": 145,
+          "bytes": 129,
+          "original_sequent_sha256": "772256e5ea66eae4d0bfeb50d71cc060659610c55f8fcb1513699446358667de",
+          "proof_sha256": "758e6287a7b6c929018fdd9e2b5d442641504dc6e626f78f5168cf92b0256670",
+          "selector": "@binding:Complex/complexnumbers.ml:112:4:COMPLEX_EQ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 197,
+          "bytes": 55,
+          "original_sequent_sha256": "b393f7398ff44121c4a34fb75a4e2896135d6ebe93c76266c065c02341676b97",
+          "proof_sha256": "89a8a9f139a1428393e31c245d0e2f6a1417eb95651a3f729b5683d64cdcb416",
+          "selector": "@binding:Complex/complexnumbers.ml:131:4:COMPLEX_ADD_SYM:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 13,
+          "before_bytes": 329,
+          "bytes": 67,
+          "original_sequent_sha256": "42728e32ab211160c5dae823bec0e1f248cad722dbbd05f8062b34e384a82923",
+          "proof_sha256": "797d8eb0acc0d019449f24261879098c75ba22e0334e988b57699b5f5769b67f",
+          "selector": "@binding:Complex/complexnumbers.ml:135:4:COMPLEX_ADD_ASSOC:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 177,
+          "bytes": 55,
+          "original_sequent_sha256": "409526769bf90f5988f3c3bd619427fa7e2e4f3a2f4c97631f4cac917cf5828a",
+          "proof_sha256": "1a219f3597efb6037227cdedb36cf5f724c458c2307039ae539901f6de8cd7f4",
+          "selector": "@binding:Complex/complexnumbers.ml:139:4:COMPLEX_ADD_LID:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7,
+          "before_bytes": 208,
+          "bytes": 57,
+          "original_sequent_sha256": "a97c7baab77cdc83eca6bb59fc5d232714832b2da83cc84d0fa7f366b01865ae",
+          "proof_sha256": "ffcf1b245aee4f2cabd329cc7a0296015ddb9968346ebf2ee4c2237ac5747823",
+          "selector": "@binding:Complex/complexnumbers.ml:143:4:COMPLEX_ADD_LINV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 197,
+          "bytes": 55,
+          "original_sequent_sha256": "4b72dd6d8fb43c89f6228f00572d1b79b3eea8799de82fc6b552916370b47178",
+          "proof_sha256": "8f38628c7a59c91de34e32d97a75a9941fd9094cdbee5d952dea4ecfe07b8bd8",
+          "selector": "@binding:Complex/complexnumbers.ml:147:4:COMPLEX_MUL_SYM:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 13,
+          "before_bytes": 329,
+          "bytes": 67,
+          "original_sequent_sha256": "2f376fbe3c93ca93e1c3ffc05f310dbb2c33d395567094239017582c39772d78",
+          "proof_sha256": "4fb78708253094714d277b0a2157c323eb73dd10937382deec835583d9007ddd",
+          "selector": "@binding:Complex/complexnumbers.ml:151:4:COMPLEX_MUL_ASSOC:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 177,
+          "bytes": 55,
+          "original_sequent_sha256": "b94b8f200515b4d0d404ee0463e01df93805eed7e39ef09bfe654d36dd083993",
+          "proof_sha256": "432ffb6367d11856e63a029b334c915c89364d3987cdb811ed0ee70efcbdead9",
+          "selector": "@binding:Complex/complexnumbers.ml:155:4:COMPLEX_MUL_LID:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 15,
+          "before_bytes": 383,
+          "bytes": 71,
+          "original_sequent_sha256": "d6331c81b6a3c374ec5929a342270a1cc3768b80ee92db29fd1e3d2321b6c57e",
+          "proof_sha256": "edc48104e318d2744e0b66b33b6f8d4d43503b05e9a334b36faadba1f9e2e684",
+          "selector": "@binding:Complex/complexnumbers.ml:159:4:COMPLEX_ADD_LDISTRIB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 26,
+          "before_bytes": 673,
+          "bytes": 123,
+          "original_sequent_sha256": "b2c38e37f1773cf754438fbca1683cf8c7e300e6419c7e84a3526cbe0785127b",
+          "proof_sha256": "76c254733fae27f14a82ba12bffd3dc72859243a00da8ce6ec4e9f43de455f7a",
+          "selector": "@binding:Complex/complexnumbers.ml:163:4:COMPLEX_ADD_AC:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 26,
+          "before_bytes": 673,
+          "bytes": 123,
+          "original_sequent_sha256": "b9751b54187a51c0104752ef1c9d0ce8f74558c66003d8c6253c2a0e0faa40e3",
+          "proof_sha256": "83752a8285900b69c11b2bc6fa2ec9ccd38c3c2a9dfc28270c7fe2bad9e81f5d",
+          "selector": "@binding:Complex/complexnumbers.ml:167:4:COMPLEX_MUL_AC:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 173,
+          "bytes": 55,
+          "original_sequent_sha256": "36d0bdf1ca7c8961d411b6a72554f518ce62b4b4fc8dc34c93fe70eeb04fb3d5",
+          "proof_sha256": "02022baeba9066d4be9a7e8b445a8e9f98bfea4e27e17cd11a28412f8fd14a5c",
+          "selector": "@binding:Complex/complexnumbers.ml:171:4:COMPLEX_ADD_RID:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 173,
+          "bytes": 55,
+          "original_sequent_sha256": "c34536d0f971ddd54b7f8e35891b271b0259026b757d1004fa4ce1b46cffcfad",
+          "proof_sha256": "42dd54b4dd120b521ca1d80ad99775c81b8c3a8f639d0c56277950158188cd1a",
+          "selector": "@binding:Complex/complexnumbers.ml:175:4:COMPLEX_MUL_RID:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7,
+          "before_bytes": 204,
+          "bytes": 57,
+          "original_sequent_sha256": "3ebc3087f25cabdc7cde8502cf3c399107ea5c23622737461980ae6ea1baa8c9",
+          "proof_sha256": "b9d5125b265914ed1309881b70c52de2e23abbc1a91de5428c9416d489ba04cb",
+          "selector": "@binding:Complex/complexnumbers.ml:179:4:COMPLEX_ADD_RINV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 15,
+          "before_bytes": 387,
+          "bytes": 71,
+          "original_sequent_sha256": "a466b906bdbd61800a44e4c2803cc1107361881f6f93925fe30e86ab3b3f1e2e",
+          "proof_sha256": "73a9c191800a90a0b937b0459620219ccfd1fe97559aa4a77f2bebb64386304d",
+          "selector": "@binding:Complex/complexnumbers.ml:183:4:COMPLEX_ADD_RDISTRIB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 248,
+          "bytes": 67,
+          "original_sequent_sha256": "b82cfc7ceedbb87e881efce5b7debda2da5298e52745e634adee1ea600c3acd4",
+          "proof_sha256": "a6e87642b3d9a2f8cc1a9317ea2e5e13e079361c649c58b6a0cbc19f170cd1e4",
+          "selector": "@binding:Complex/complexnumbers.ml:187:4:COMPLEX_EQ_ADD_LCANCEL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 248,
+          "bytes": 67,
+          "original_sequent_sha256": "2cb2c06cae07e5dc9df67be76bae9f207a298705b1ea716f08dfe27d1e1608a2",
+          "proof_sha256": "df7ce0e66a10473f7274492f417b074c1717431d1d0299aab2c7b479643d68e5",
+          "selector": "@binding:Complex/complexnumbers.ml:191:4:COMPLEX_EQ_ADD_RCANCEL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7,
+          "before_bytes": 207,
+          "bytes": 61,
+          "original_sequent_sha256": "c6acd800b50345e7c854e4c8bec91922942ec51ce3c43495fcdabf990473203e",
+          "proof_sha256": "b310c1b83edef7f618ae7a6d284dca30ca91aede557abdd6d1d83ef7ec811de6",
+          "selector": "@binding:Complex/complexnumbers.ml:195:4:COMPLEX_MUL_RZERO:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7,
+          "before_bytes": 211,
+          "bytes": 61,
+          "original_sequent_sha256": "0a9c18e172b8d24e4f4ee9db5fa277a36fc1c5d8f520ab287af72d3f90d9f2c5",
+          "proof_sha256": "c7bb3fd65f22affcff61f614d9983cb0122108f2cad84336556379ef703d7f40",
+          "selector": "@binding:Complex/complexnumbers.ml:199:4:COMPLEX_MUL_LZERO:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 5,
+          "before_bytes": 149,
+          "bytes": 50,
+          "original_sequent_sha256": "9188b664ede2d4f503c2f2436d281e1d9d513d106c8a973e4047cdcbf6e37b51",
+          "proof_sha256": "82905c5eb81a55a506e5700adf74f4577eb5cbe0bad2ae3895d496ee42f7a546",
+          "selector": "@binding:Complex/complexnumbers.ml:203:4:COMPLEX_NEG_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 271,
+          "bytes": 61,
+          "original_sequent_sha256": "cc3016c45d9b17d4ce6f7d7f273a7e820b3da9320ac52cc295a767784e44f83f",
+          "proof_sha256": "0f1b3df467f7e4a0e9f4316bbf033cc4bdc2dea5f77112dbea5e7628698af403",
+          "selector": "@binding:Complex/complexnumbers.ml:207:4:COMPLEX_MUL_RNEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 275,
+          "bytes": 61,
+          "original_sequent_sha256": "73f3ff0afe480f608746e893ca5393107d731ced9a2f06711b3c12e2091f192d",
+          "proof_sha256": "776928884d5672b9fea6f11a6f09e0561e8b7061ce390897705732b8ee8dcd58",
+          "selector": "@binding:Complex/complexnumbers.ml:211:4:COMPLEX_MUL_LNEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 308,
+          "bytes": 63,
+          "original_sequent_sha256": "854754344913dae07e54033637e3b1863537cecb3881ddf89d126c0fb0883eb5",
+          "proof_sha256": "4a8292a2187d3a4560a461fa05b643c3325d9c62b65e297231e0ce6e9253f2f9",
+          "selector": "@binding:Complex/complexnumbers.ml:215:4:COMPLEX_NEG_ADD:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 5,
+          "before_bytes": 160,
+          "bytes": 49,
+          "original_sequent_sha256": "d224383b663bfad8ff494c16ef51da373c52a2fc30513990b5c5f4707fcf963b",
+          "proof_sha256": "810da55abc07b47c60836bc22711b90a3d19ba12c22d8cce5435ae0afd5df37b",
+          "selector": "@binding:Complex/complexnumbers.ml:219:4:COMPLEX_NEG_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 218,
+          "bytes": 67,
+          "original_sequent_sha256": "4191e12660a3a3f866404fc499da30d029cb4821a6360ff80dacb1be0e33423b",
+          "proof_sha256": "22511ca79bb414dd4ea26c286928eacca92164d8361df1f8c4c2091dfa8f5587",
+          "selector": "@binding:Complex/complexnumbers.ml:223:4:COMPLEX_EQ_ADD_LCANCEL_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 218,
+          "bytes": 67,
+          "original_sequent_sha256": "5d8c6d0d095de9ddec51072d36aca10c24e018755ec5e738773180de2109fdb4",
+          "proof_sha256": "f8790f3308c90913340fae7228613ad64b5c3279a9f6266eab9517fda949a086",
+          "selector": "@binding:Complex/complexnumbers.ml:227:4:COMPLEX_EQ_ADD_RCANCEL_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 249,
+          "bytes": 69,
+          "original_sequent_sha256": "8135c1c4b4e948ca3361f78b95e1d5b9dab10640c7db2e9adb221261f69c0a6d",
+          "proof_sha256": "4dad7461dfbe4a1c2dae6d272b8f000764b26ee1da5b08076c1c2d43d979bbe6",
+          "selector": "@binding:Complex/complexnumbers.ml:231:4:COMPLEX_LNEG_UNIQ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 249,
+          "bytes": 69,
+          "original_sequent_sha256": "05a1a298c2f85a8d4ee4a9e3f1b98cc37ce8440125bc9adc4391f56ceb896038",
+          "proof_sha256": "918398e2face90af2b216421d1235fe8aa670ec592e896d94901ae983f92b2c9",
+          "selector": "@binding:Complex/complexnumbers.ml:235:4:COMPLEX_RNEG_UNIQ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 275,
+          "bytes": 61,
+          "original_sequent_sha256": "c7740f53dd37e5de34b02efcde675e86f69b0ddb9f6f5ffb3faccae3ed2e6270",
+          "proof_sha256": "260581333a5f8b065ddb9264c950ccf22e6b6420a4264ef42f2e7828cd0650f9",
+          "selector": "@binding:Complex/complexnumbers.ml:239:4:COMPLEX_NEG_LMUL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 271,
+          "bytes": 61,
+          "original_sequent_sha256": "b3410ad3242d1fc642f02a95297d203e0ae7a9e041f314d55371ccb10fdaaa0b",
+          "proof_sha256": "9f70d22c7ad3d7585e5dabde58a755fd558e646edcc0d3d3e1abf744e282cb1c",
+          "selector": "@binding:Complex/complexnumbers.ml:243:4:COMPLEX_NEG_RMUL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 271,
+          "bytes": 59,
+          "original_sequent_sha256": "033fdd9c7fa0bb97d72199b23bf9f24904ee2a60c79888af84241e3abc477529",
+          "proof_sha256": "c5ce5f97b0a0e1fd9232b118b4f699719146d6a78bc7ff5a43af25d03241bdf3",
+          "selector": "@binding:Complex/complexnumbers.ml:247:4:COMPLEX_NEG_MUL2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 207,
+          "bytes": 55,
+          "original_sequent_sha256": "71554d83bdadd848992f7e43bb86246fc8f7a2e28d078f4fac1fc5a82fb993bd",
+          "proof_sha256": "20733a74dea2028e9f2a31a7eee84e734f00f6dae44e9fe89df73b849a651e8b",
+          "selector": "@binding:Complex/complexnumbers.ml:251:4:COMPLEX_SUB_ADD:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 203,
+          "bytes": 55,
+          "original_sequent_sha256": "8a8610478b0cdbd86979bb69e14aeeb7386f333364d547e1b08778c6ca2ef84e",
+          "proof_sha256": "a9b67abfee06aac678e7ae249118aff237e5a7b3e9aff207868315159be7e02c",
+          "selector": "@binding:Complex/complexnumbers.ml:255:4:COMPLEX_SUB_ADD2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 167,
+          "bytes": 55,
+          "original_sequent_sha256": "a244bd0a563e086d2ae5124348af6ce76ad7e43ce47e522142b06e82f4917752",
+          "proof_sha256": "c3ee6644e1da7d47ccb8d73c32ad3411d5a81435183bfb24a6fac35e2dbf6bff",
+          "selector": "@binding:Complex/complexnumbers.ml:259:4:COMPLEX_SUB_REFL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 218,
+          "bytes": 67,
+          "original_sequent_sha256": "deb21f8e6aa1bb42c68de13a7fdd417f7961fd916c50134b46bf399da363c163",
+          "proof_sha256": "53c574e51c3064946649e47d4c19be552f6527bb5f53b11f907e8fbe8e6a6b64",
+          "selector": "@binding:Complex/complexnumbers.ml:263:4:COMPLEX_SUB_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 219,
+          "bytes": 69,
+          "original_sequent_sha256": "c7675713f387ad2c5b1ed141e788825821cd8697bccf4538c043d19315afd285",
+          "proof_sha256": "342c753c49c11e430d90177f415436ad2761e4b5c3aab5e47c59bdc23df4100c",
+          "selector": "@binding:Complex/complexnumbers.ml:267:4:COMPLEX_NEG_EQ_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 234,
+          "bytes": 59,
+          "original_sequent_sha256": "de566d1da0309e6cf26163ca458d6c8380fe368baca2c53f68875ffcf00dba73",
+          "proof_sha256": "9fecf8c71d5303bd4d195fc46d9851542c09cc58352330cfe288629d48f88e23",
+          "selector": "@binding:Complex/complexnumbers.ml:271:4:COMPLEX_NEG_SUB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 207,
+          "bytes": 57,
+          "original_sequent_sha256": "f65c0eb671f09551a31af5a60cae2f5bf4f5915e9581bf1fbc0b234ce30a01f8",
+          "proof_sha256": "1e80012db8c5f87179e74731ae2e35c17b6339c2028a5e1ce20b78b73ce32305",
+          "selector": "@binding:Complex/complexnumbers.ml:275:4:COMPLEX_ADD_SUB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 189,
+          "bytes": 61,
+          "original_sequent_sha256": "92cda0fdc5ade5f2106539f2f9dcf477366595e8034a2841a8695b86d2de675b",
+          "proof_sha256": "ae22c3c48b46794cf82472ca29db8f9e143d4e34d0e191e688fa31af87838c00",
+          "selector": "@binding:Complex/complexnumbers.ml:279:4:COMPLEX_NEG_EQ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 245,
+          "bytes": 59,
+          "original_sequent_sha256": "fbebb5776fa366905f4dd1b727ba1518a66b867741149b08f6b6c4e881504a0b",
+          "proof_sha256": "d481499507e7c9cfc8ab7f9b429ed110e0f2523c36a67f8c0aa6e17908f8096f",
+          "selector": "@binding:Complex/complexnumbers.ml:283:4:COMPLEX_NEG_MINUS1:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 238,
+          "bytes": 57,
+          "original_sequent_sha256": "f9a4162da95d041a91703b79daf7d09406a99564b7265a31754ee5d442b8cfb7",
+          "proof_sha256": "508c79b254cbcd188d790f51e6ffc5a2e9224332770d15c1a4c1c816d6b5cb77",
+          "selector": "@binding:Complex/complexnumbers.ml:287:4:COMPLEX_SUB_SUB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 18,
+          "before_bytes": 453,
+          "bytes": 79,
+          "original_sequent_sha256": "df8ba54b13e699c3376affa8be5e34e1129a098141c192387cf17800765da637",
+          "proof_sha256": "23891a75a95b0f26f411b860bee72355785d0a558364d277e628927e8bcc7b51",
+          "selector": "@binding:Complex/complexnumbers.ml:291:4:COMPLEX_ADD2_SUB2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7,
+          "before_bytes": 208,
+          "bytes": 57,
+          "original_sequent_sha256": "1513d2e44d0cac79850d743d5c742a0819cff9e6efbfef57da08f053727d739a",
+          "proof_sha256": "62f6d8f8a24ae394ebfaca6e3920e154656a49c398fe0b9511e4eba24e0c446c",
+          "selector": "@binding:Complex/complexnumbers.ml:295:4:COMPLEX_SUB_LZERO:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 173,
+          "bytes": 55,
+          "original_sequent_sha256": "546f9ce313d9d58f55fd7b1c4efbd84a837c7c0139bb0fb08fec132028bcb037",
+          "proof_sha256": "a0ce929d26bd1a465a7a542c5696f0748081d204d731af044f75cd0303b2864d",
+          "selector": "@binding:Complex/complexnumbers.ml:299:4:COMPLEX_SUB_RZERO:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 275,
+          "bytes": 61,
+          "original_sequent_sha256": "37672c19067a486b4badc16bf0940d9e303c3db933030cf803cd7ae9658e46b4",
+          "proof_sha256": "de483da8252e68abb570d02e1262cab26a9243a4fe45d77cbe672d94f8bd4e91",
+          "selector": "@binding:Complex/complexnumbers.ml:303:4:COMPLEX_SUB_LNEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 234,
+          "bytes": 57,
+          "original_sequent_sha256": "b03e8ad6a02916588eec409d9524e0aab63392dc44ba90d7915f822d2e700595",
+          "proof_sha256": "c84b7d4c1ebc61eb03d34fb4cbd07667dbbad4a1a53ac6fc804d67cae86ccef1",
+          "selector": "@binding:Complex/complexnumbers.ml:307:4:COMPLEX_SUB_RNEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 271,
+          "bytes": 59,
+          "original_sequent_sha256": "047cbe7f2ae2a2fcecffc2ff949921ddd76f85e03227915724fdbde789386b79",
+          "proof_sha256": "d092649fa8b54b5fdbe5629a89c8cbf440707ec525cee50b9963f13f55c93ff7",
+          "selector": "@binding:Complex/complexnumbers.ml:311:4:COMPLEX_SUB_NEG2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 13,
+          "before_bytes": 325,
+          "bytes": 65,
+          "original_sequent_sha256": "bea50de0ed4b5891519c71a2a240817f2dc6dab3e48dee3b18e2ba72a8aebcd8",
+          "proof_sha256": "1ca62d02923e4cc8f0129d49786ab90387ec38d736c33aa1f4f6377fd80c4e88",
+          "selector": "@binding:Complex/complexnumbers.ml:315:4:COMPLEX_SUB_TRIANGLE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 248,
+          "bytes": 67,
+          "original_sequent_sha256": "fc3a694249c1162c2f38625fca938fe46bafb2acf421131fbc392103d46075f6",
+          "proof_sha256": "bfaa4df45f86958ea644ccfcb856c5ab18fce591f106937afea67034f294c732",
+          "selector": "@binding:Complex/complexnumbers.ml:319:4:COMPLEX_EQ_SUB_LADD:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 248,
+          "bytes": 67,
+          "original_sequent_sha256": "75b978040900492a843de5469e18115bef0699eb69d44eba8a08ece9dde263fb",
+          "proof_sha256": "6282e32443a01b08d7ad6714f0a330170a6beca9e459e5dfe69d9dec49380657",
+          "selector": "@binding:Complex/complexnumbers.ml:323:4:COMPLEX_EQ_SUB_RADD:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 203,
+          "bytes": 57,
+          "original_sequent_sha256": "e2e7550504d27020130acb0948052fa3add221e0c10350782af275ae671506ad",
+          "proof_sha256": "6159a9aa7fea86462b5e41a7d2844247f2c391b04ed653f234118ff2be4e0a35",
+          "selector": "@binding:Complex/complexnumbers.ml:327:4:COMPLEX_SUB_SUB2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 234,
+          "bytes": 59,
+          "original_sequent_sha256": "edfc4592fc9cd15725be66d921c3d8f307e74171173a92ad725e89721ead0a39",
+          "proof_sha256": "940dea36d342aa11a8cd8d8105a9fc6f36f1dd0c2f23d90e27be787e4ca0687c",
+          "selector": "@binding:Complex/complexnumbers.ml:331:4:COMPLEX_ADD_SUB2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 16,
+          "before_bytes": 429,
+          "bytes": 75,
+          "original_sequent_sha256": "339dcd36994dca0887f89d2e51e870b5528cd8a5c39e41fe549ad7ce45af641e",
+          "proof_sha256": "4b4525816ae053e0ff9ea430f77e01ee29099c0f3655f1a41fe1bd95ff9d8c67",
+          "selector": "@binding:Complex/complexnumbers.ml:335:4:COMPLEX_DIFFSQ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 194,
+          "bytes": 61,
+          "original_sequent_sha256": "d3208207f1ef1d7adca844e3080002093702119baef60514fc56d8ae096605d5",
+          "proof_sha256": "03803f26f610fcfaffd1536d01ebcfc86ffe8d9b456df7f2e2c52ec9484b7a46",
+          "selector": "@binding:Complex/complexnumbers.ml:339:4:COMPLEX_EQ_NEG2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 15,
+          "before_bytes": 383,
+          "bytes": 71,
+          "original_sequent_sha256": "b58c10a540b64a6821a5c912a77f6a607a5a22a5a9b30c92f9ec6d835da68bf6",
+          "proof_sha256": "c47024f1212bf3730d5ca9ad661e05b628328e9b8ad8e9e1e2216eacce002eaf",
+          "selector": "@binding:Complex/complexnumbers.ml:343:4:COMPLEX_SUB_LDISTRIB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 15,
+          "before_bytes": 387,
+          "bytes": 71,
+          "original_sequent_sha256": "78764e91a3a3eecb296dc36366aedc40dedf1dc28fd3d4dc976bd456b6182b61",
+          "proof_sha256": "7d19ca242b5e62b3f8561cd5dc9620ae0af2b12fe6f115342a3f850985f11ac9",
+          "selector": "@binding:Complex/complexnumbers.ml:347:4:COMPLEX_SUB_RDISTRIB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 1,
+          "before_bytes": 57,
+          "bytes": 54,
+          "original_sequent_sha256": "cff30e84adf537936473329e1b0767e84ce226f6cb02b8e12fed1edcddfefdbe",
+          "proof_sha256": "742510834744495ce8f58dfd01121b0bbdf624370a26562599a4e7470c6411fd",
+          "selector": "@binding:Complex/complexnumbers.ml:351:4:COMPLEX_MUL_2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 2,
+          "before_bytes": 89,
+          "bytes": 79,
+          "original_sequent_sha256": "d8af70978dfd0c80fdfdf109f45af29b5216a10b5630bfd280eeff50d652a6ae",
+          "proof_sha256": "0998de5cb637f3b5bcfd55616ab2cfbd7335b1c88867128cf9fb48361b99879f",
+          "selector": "@binding:Complex/complexnumbers.ml:359:4:CX_INJ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7,
+          "before_bytes": 196,
+          "bytes": 86,
+          "original_sequent_sha256": "881a036661e9d605295735471ee643eb3cf19dc350d0e3993fe1eeb276390ab6",
+          "proof_sha256": "128aca3d236e354db71ac92b0487625ee248d9cb1f152f4969ec11bca49d2d67",
+          "selector": "@binding:Complex/complexnumbers.ml:363:4:CX_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 127,
+          "before_bytes": 3867,
+          "bytes": 1129,
+          "original_sequent_sha256": "2f89d30c921103fcf7875050e6928489a60c5119e527a992572f7419bf86fa3c",
+          "proof_sha256": "70703ef8870263f8617ee749c7401d80e9e38fd0f52d50fe69cece30bc17bca6",
+          "selector": "@binding:Complex/complexnumbers.ml:367:4:CX_INV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 269,
+          "bytes": 97,
+          "original_sequent_sha256": "a03f6f906cd4baebec98840656c94764c908016b8d5f61c872393f6fed741c14",
+          "proof_sha256": "1ceefb5996916eab8b2971c084738241920b4bb3e202ec6cc4bb1cfebb97f7f1",
+          "selector": "@binding:Complex/complexnumbers.ml:380:4:CX_ADD:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 265,
+          "bytes": 93,
+          "original_sequent_sha256": "4b6bf6861436423887b0ffbfea61ee48cc4459126135c9fcd92d2bbad10c7dc8",
+          "proof_sha256": "f7ff675850f46df7074bb615538985670a42b79eabb2c3d7d1a7c00604c55db1",
+          "selector": "@binding:Complex/complexnumbers.ml:384:4:CX_SUB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 265,
+          "bytes": 93,
+          "original_sequent_sha256": "b33c3a9cccb8a1fff7f57b5d6a4ba7c9d3f91ce66a4fc9acc007237959348d91",
+          "proof_sha256": "14e3d9b8027c900d716a809d5fb33f4e460fe025f84993f73e04344d8cd19612",
+          "selector": "@binding:Complex/complexnumbers.ml:393:4:CX_DIV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 43,
+          "before_bytes": 1165,
+          "bytes": 361,
+          "original_sequent_sha256": "c29e8a922ce4123dd986c3ff5a51765b0114ba832e6c8c4bbdc22cfdf5ce1190",
+          "proof_sha256": "5a48c1bbe2a51b3cba926821c6e37efbbf6c46a5cc62124e4bf641cbce1b86f8",
+          "selector": "@binding:Complex/complexnumbers.ml:397:4:CX_POW:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 24,
+          "before_bytes": 758,
+          "bytes": 292,
+          "original_sequent_sha256": "8a1399fb2c698294fa71790b6158542cfab68708498dcae1356d85caa9aade48",
+          "proof_sha256": "77c7dc95abf663e60f7a3c314b8e3a651e392abed0270baaf5f23b8c26db6956",
+          "selector": "@binding:Complex/complexnumbers.ml:402:4:CX_ABS:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 153,
+          "bytes": 68,
+          "original_sequent_sha256": "2f6916e25bd1792672f92e8cfd3924851198cb1bf3539a6d999b8cf2f192fb55",
+          "proof_sha256": "e85716a8f074d76977626669e5a06da106e6917f795129e12d8b73023d990d4c",
+          "selector": "@binding:Complex/complexnumbers.ml:408:4:COMPLEX_NORM_CX:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 63,
+          "before_bytes": 1889,
+          "bytes": 500,
+          "original_sequent_sha256": "ea364501734a6c83620d193091998374a45533e9534e0bd207175c93d6a5c2c5",
+          "proof_sha256": "f41fb92d131175111b972c04bfa1b2fb2937d2ab0f861a9eed1c5dc86b88a4c0",
+          "selector": "@binding:Complex/complexnumbers.ml:425:4:COMPLEX_POW_ADD:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 60,
+          "before_bytes": 1715,
+          "bytes": 424,
+          "original_sequent_sha256": "42c76dc1bcd074c1e2937f5e9366e9ccffe3d29ad6da84abe5c3558ec4c98780",
+          "proof_sha256": "c40b962ddfee7aa894b907ae44196a6449d2abd4c05c54c2c4354761903e4e4b",
+          "selector": "@binding:Complex/complexnumbers.ml:431:4:COMPLEX_POW_POW:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 151,
+          "before_bytes": 4556,
+          "bytes": 921,
+          "original_sequent_sha256": "8398298adeffdc4c9c8cf0cc6e038afa03b85ca065f1120da5bddc91e9ded79d",
+          "proof_sha256": "2873c82fbc21141556b5fce9a1f05e99249c856d74d4c065f11714b98115d7f1",
+          "selector": "@binding:Complex/complexnumbers.ml:444:4:COMPLEX_POW_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 32,
+          "before_bytes": 1104,
+          "bytes": 328,
+          "original_sequent_sha256": "a38127e8f600f94ccd48a9b1d104d23f7529b6666e4ce2dbdcd01468ee527dda",
+          "proof_sha256": "e0c327aae03354991d4d7cbbbcdd004b17904bca27ae55949b7f7667025eddc6",
+          "selector": "@binding:Complex/complexnumbers.ml:451:4:COMPLEX_POW_ONE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 78,
+          "before_bytes": 2432,
+          "bytes": 452,
+          "original_sequent_sha256": "cb5d8820d90456d0eb06ee2acdad191caa382cffefe6bf0cd839f9fcb1b9672e",
+          "proof_sha256": "02c807236cb302a06c2934e935022ae340187176c0cf80e24b4bb6c7b7171c50",
+          "selector": "@binding:Complex/complexnumbers.ml:455:4:COMPLEX_POW_MUL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 62,
+          "before_bytes": 1875,
+          "bytes": 572,
+          "original_sequent_sha256": "5d35939da08e08ff95e62b389952a07de03004d5ce8f93ad674c5f5005ea5a86",
+          "proof_sha256": "7cd602cbb42221b0d435a90d76ecb2a10c44b60ada22b72c263aa7321b251db3",
+          "selector": "@binding:Complex/complexnumbers.ml:465:4:COMPLEX_POW_EQ_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 20,
+          "before_bytes": 660,
+          "bytes": 277,
+          "original_sequent_sha256": "2f6916e25bd1792672f92e8cfd3924851198cb1bf3539a6d999b8cf2f192fb55",
+          "proof_sha256": "1229913fabb64ed0d2ec65ec581920d7e9858d5d7edb26b2c810612ce71cad29",
+          "selector": "@binding:Complex/complexnumbers.ml:475:4:COMPLEX_NORM_CX:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 5,
+          "before_bytes": 205,
+          "bytes": 105,
+          "original_sequent_sha256": "32bff32a5b87bce00c6a916c9795c3be585fd4582f32a81e774d3eb6a2a69d8c",
+          "proof_sha256": "303c3dbff4575ffb76b7634c9a1bd81906a6954c12b3b1700df8bd9abec719e7",
+          "selector": "@binding:Complex/complexnumbers.ml:481:4:COMPLEX_NORM_POS:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 179,
+          "bytes": 77,
+          "original_sequent_sha256": "0677c2c50caeedc79b5b472dd7645bf1cd7aadb24f52d5a055ec9df589b21df8",
+          "proof_sha256": "5e836a850ac58bd57efd446dee8b10e0fc32feb30702a2c8347c0f2c8f8c1c24",
+          "selector": "@binding:Complex/complexnumbers.ml:486:4:COMPLEX_ABS_NORM:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 83,
+          "before_bytes": 2460,
+          "bytes": 853,
+          "original_sequent_sha256": "0277dba8ae68790cd092b1845a362e237db1b6967e57743cf82ed1aa46ea4d62",
+          "proof_sha256": "29de516177833d14c62290a57e57e648d2a415f94dd46c1bd0fa2003213e5bc4",
+          "selector": "@binding:Complex/complexnumbers.ml:490:4:COMPLEX_NORM_ZERO:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 6,
+          "before_bytes": 188,
+          "bytes": 88,
+          "original_sequent_sha256": "800427c9c4311ae6e3694a709c3bb9fac354749b3bddcaac7b1b77f21138e33b",
+          "proof_sha256": "764b628ecc26cf7a859804c1b3e7733503e136d35c1aa8876013b510d3ef7192",
+          "selector": "@binding:Complex/complexnumbers.ml:500:4:COMPLEX_NORM_NUM:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 4,
+          "before_bytes": 142,
+          "bytes": 54,
+          "original_sequent_sha256": "0673f0f866ae8e0f36dbb3d5ebd348a08c9463f74133876a035896355fc940a9",
+          "proof_sha256": "5f6fae46719b7f90c7f415bf60fcf70ee5808d75e4bb233dc3bb973565df2f98",
+          "selector": "@binding:Complex/complexnumbers.ml:504:4:COMPLEX_NORM_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 8,
+          "before_bytes": 257,
+          "bytes": 106,
+          "original_sequent_sha256": "ff399a95d44f71b2d0280c1236dd5eb38cc3fc6f11b5558bb38a2fe8745cadcd",
+          "proof_sha256": "b1fed8fa153ba330895808f8bd76fed13536af4c7220a09316009bd55975873a",
+          "selector": "@binding:Complex/complexnumbers.ml:508:4:COMPLEX_NORM_NZ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 61,
+          "before_bytes": 1627,
+          "bytes": 303,
+          "original_sequent_sha256": "690efed86ac218f368ce66da406d6b88ef8e40fdef63c9262876df82483511d2",
+          "proof_sha256": "a4d038647f7c610a0f62b732d4400942667dfb55cf37b973c8ad1855d720e264",
+          "selector": "@binding:Complex/complexnumbers.ml:512:4:COMPLEX_NORM_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 196,
+          "before_bytes": 4706,
+          "bytes": 637,
+          "original_sequent_sha256": "34bf4ad35807e84cffde45b1075dfb916b18c592dc2be765510067bad47d46de",
+          "proof_sha256": "525f11521a530a27935cc9ac907211f7751744cb6388e5e34789dad00d264288",
+          "selector": "@binding:Complex/complexnumbers.ml:517:4:COMPLEX_NORM_MUL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 43,
+          "before_bytes": 1381,
+          "bytes": 436,
+          "original_sequent_sha256": "4292cb3ff493ef2be0aeff6ffa23423c5e3816df0d8c62e7af7c43908269c6b0",
+          "proof_sha256": "16e3d3204a3a9539819b5c31e551b10ff113355bad1e14a1e74f106fe7f6c7ef",
+          "selector": "@binding:Complex/complexnumbers.ml:524:4:COMPLEX_NORM_POW:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 577,
+          "before_bytes": 14781,
+          "bytes": 2278,
+          "original_sequent_sha256": "3b6bfc7bd4166da161aae4562443f74cf3cb70f0ec93772ed8e23085f6674c8d",
+          "proof_sha256": "b18e46e8e702348784d6b9b3535783e490a8db22f225251ade7ad249d4467212",
+          "selector": "@binding:Complex/complexnumbers.ml:529:4:COMPLEX_NORM_INV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 337,
+          "bytes": 119,
+          "original_sequent_sha256": "b9553bb4e39db564c90ac20e7c12a455378e2fe2423379d5d46dd709dede3135",
+          "proof_sha256": "843c1737b46fc9222eac7d2abbd10f2c1ee94f96cfa6505bcd3cf4cc12357986",
+          "selector": "@binding:Complex/complexnumbers.ml:544:4:COMPLEX_NORM_DIV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 612,
+          "before_bytes": 15623,
+          "bytes": 3219,
+          "original_sequent_sha256": "f01832707ab8273db453b22401ed59fc3bd3ec3f0bb8ef55d393f120cd46bc59",
+          "proof_sha256": "da1dfaa1598620b04c066f9c549e3b8239bcdade1ca04d72cac22f249088f028",
+          "selector": "@binding:Complex/complexnumbers.ml:548:4:COMPLEX_NORM_TRIANGLE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 12,
+          "before_bytes": 416,
+          "bytes": 164,
+          "original_sequent_sha256": "30bd4910caaeff4ad02981ce3c673415228aca960605d44c8742bdc0abc3daab",
+          "proof_sha256": "051e350908ecf1dbe0b3dc7a7e0b6ca9b780fb4b9e0fa7ffa0b64f8bfce609e8",
+          "selector": "@binding:Complex/complexnumbers.ml:572:4:COMPLEX_NORM_TRIANGLE_SUB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 33,
+          "before_bytes": 1118,
+          "bytes": 393,
+          "original_sequent_sha256": "a499203159edd86c6629f05bf89bc65bf8d6e213177e8b6ba05a25b74880037f",
+          "proof_sha256": "0fca5cf91600593078c0927ef74a49bfa47a4ee164a296022d0dd0d834bbd864",
+          "selector": "@binding:Complex/complexnumbers.ml:577:4:COMPLEX_NORM_ABS_NORM:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 2,
+          "before_bytes": 108,
+          "bytes": 92,
+          "original_sequent_sha256": "a34c7461b02554da8c2359b37a45caa4c0076d8b8d3574a101fdbfdf4c52b841",
+          "proof_sha256": "33d8987a688afce027e6ffa08bc8c7b72fef5bb8dcc8caa975e016b73ea3b234",
+          "selector": "@binding:Complex/complexnumbers.ml:596:4:CNJ_INJ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 1,
+          "before_bytes": 88,
+          "bytes": 82,
+          "original_sequent_sha256": "f3267bfb78bceaf4e1b22281570bed27ecea3f805b448607bb4d74c746cadbca",
+          "proof_sha256": "92aab052032cf0ffef988ea90e084df060b2e917a4472358a23c677ad6e1038b",
+          "selector": "@binding:Complex/complexnumbers.ml:600:4:CNJ_CNJ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 1,
+          "before_bytes": 93,
+          "bytes": 90,
+          "original_sequent_sha256": "b86485f4df580ca2cc4d2ed887e2862abd37549b35f7f8619052833cdfbeb5c3",
+          "proof_sha256": "7788ddcb7501363aa63964ef6b9e5b231b52beb0a9f96a192a311026aba2d839",
+          "selector": "@binding:Complex/complexnumbers.ml:604:4:CNJ_CX:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 7,
+          "before_bytes": 219,
+          "bytes": 85,
+          "original_sequent_sha256": "72d5c18d865b4edc199ad0fdce6fa5937b7ce760d25e0737d27ae58dfd23c0f2",
+          "proof_sha256": "37df42ce0737f965368af04e1027a12366ca1d2410471433f881396d9c4dc723",
+          "selector": "@binding:Complex/complexnumbers.ml:613:4:CNJ_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 303,
+          "bytes": 88,
+          "original_sequent_sha256": "84cfb3f98793e1a09bf8a54a9991085739ffd9c0951c004da166fee70a080234",
+          "proof_sha256": "d4a7ed35793f767625c9c1c3d0e78e05ba664e5dfa91138d5596a6e9ea9c0d93",
+          "selector": "@binding:Complex/complexnumbers.ml:628:4:CNJ_SUB:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 303,
+          "bytes": 88,
+          "original_sequent_sha256": "7621dab473e0bf56330ffede63e93725982109e04cec4fc71825fdd415b4a096",
+          "proof_sha256": "86a4261b66c5776bf5938602cf4da52f681685acf22006c2cd019219e605a108",
+          "selector": "@binding:Complex/complexnumbers.ml:637:4:CNJ_DIV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 43,
+          "before_bytes": 1306,
+          "bytes": 370,
+          "original_sequent_sha256": "ddda4750f175e7eb0de78b990cd22939758657dff09a8b827778cfc7193fd761",
+          "proof_sha256": "eac5be2bd649e4c93bae2eb8fdbb9930cde39a75ff63b4fe8897a1614bad2db9",
+          "selector": "@binding:Complex/complexnumbers.ml:641:4:CNJ_POW:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 20,
+          "before_bytes": 550,
+          "bytes": 106,
+          "original_sequent_sha256": "362c9e643466cc2e4f181eefbf75bc94fe2321116f0b9a1380adc8123dfe911c",
+          "proof_sha256": "f074de507b2dfad373be8c1b67e491515db9b4e0d091a3aaf1d25a4bffd55d21",
+          "selector": "@binding:Complex/complexnumbers.ml:710:4:COMPLEX_POLY_NEG_CLAUSES:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 142,
+          "before_bytes": 4434,
+          "bytes": 504,
+          "original_sequent_sha256": "d6fa350bcbf7fe356b99ad33d4c6f72338620e53255c2839ec2f1c84fdc29065",
+          "proof_sha256": "aa28973f2073078740a4813867bed688ea7af9e5193d41e25a5c72463da6480f",
+          "selector": "@binding:Complex/complexnumbers.ml:765:4:COMPLEX_MUL_LINV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 5,
+          "before_bytes": 217,
+          "bytes": 110,
+          "original_sequent_sha256": "958fdb62897bec2055b58b67c5733c791fdbc57f1666c6ff2d3033022e54d632",
+          "proof_sha256": "d0f053c5f91e2d9e72ea67191d5ee31c45dedd0724eb57a17b627147b5e8a341",
+          "selector": "@binding:Complex/complexnumbers.ml:806:4:COMPLEX_INV_0:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 43,
+          "before_bytes": 1420,
+          "bytes": 400,
+          "original_sequent_sha256": "ccf9072298698eb187bd1b4938ad62be64b0f6ca11d0cf98e9fcde2cbd120554",
+          "proof_sha256": "83538ebfe5d16d12f3874f96b25d9418b5281be5de3637147fbae5b3978957bc",
+          "selector": "@binding:Complex/complexnumbers.ml:825:4:COMPLEX_POW_INV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 64,
+          "before_bytes": 2252,
+          "bytes": 592,
+          "original_sequent_sha256": "aa308219670c5648c600368579808e57170aaeaf87b93dde14904d44d6e0714c",
+          "proof_sha256": "9bc38519b86c89148512b8b60067200048aa940168ddedb6af12ae62c33c046b",
+          "selector": "@binding:Complex/complexnumbers.ml:830:4:COMPLEX_INV_INV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 15,
+          "before_bytes": 394,
+          "bytes": 112,
+          "original_sequent_sha256": "9b8321d91352cec9601ac4bb78466832dc3a4812a6f3c205e39b44e31e1920cc",
+          "proof_sha256": "3985db7063fec9da1b3836de9b25d06fb8a993ccfc30dbdf13b36979c937ba07",
+          "selector": "@binding:Complex/complexnumbers.ml:882:4:COMPLEX_POW_DIV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 9,
+          "before_bytes": 240,
+          "bytes": 72,
+          "original_sequent_sha256": "daa67451743804f34f30b06a4f4f6c339ba67953438ee0cb0ba440e25d86fdb7",
+          "proof_sha256": "f60a390e911e81b7c9fac256561fc708d6f5b16c3df074bd2f72abfc2e159df1",
+          "selector": "@binding:Complex/complexnumbers.ml:886:4:COMPLEX_DIV_REFL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 14,
+          "before_bytes": 312,
+          "bytes": 80,
+          "original_sequent_sha256": "5ac06fab1b283663581daf5757301f6c7afe6a2c87d911643e46de686aef502c",
+          "proof_sha256": "adf06e9dc4413a43a4b2c15ee472129d678978c4e6b1ca2489299c71a90576f2",
+          "selector": "@binding:Complex/complexnumbers.ml:890:4:COMPLEX_EQ_MUL_LCANCEL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 14,
+          "before_bytes": 312,
+          "bytes": 80,
+          "original_sequent_sha256": "49ebbd24bd764d68d3edcfbec0edbac7fe730b70c38827f3e97cfcd4107d08b6",
+          "proof_sha256": "98b25302f5606a2cb05cca51230b47171636ea2564903017b268b539fc3d61bf",
+          "selector": "@binding:Complex/complexnumbers.ml:894:4:COMPLEX_EQ_MUL_RCANCEL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 242,
+          "bytes": 69,
+          "original_sequent_sha256": "605fbbb62ac15925b10aaa69b29422f9868ef8eafb9201e381a185cf36cbd1fb",
+          "proof_sha256": "5e5ea02e6401b58a34448177a4e61ff179637aebb2c4fb1a1b5377fbe55ec32a",
+          "selector": "@binding:Complex/complexnumbers.ml:898:4:COMPLEX_MUL_RINV_UNIQ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 10,
+          "before_bytes": 242,
+          "bytes": 69,
+          "original_sequent_sha256": "90595be75598aa1d69096284665e81eee94b679c5a3350dfa1565a603e7d1995",
+          "proof_sha256": "205c187605f8c2b6ca1f512bcde78c36b51fff3d4942db66d51f27cd64d23c80",
+          "selector": "@binding:Complex/complexnumbers.ml:902:4:COMPLEX_MUL_LINV_UNIQ:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 288,
+          "bytes": 72,
+          "original_sequent_sha256": "ebdf941cb6904eed5e70e1c7f16de7de8ae7c0184ae41aa08ce9b09576d1155a",
+          "proof_sha256": "de10cdf820cc780ffd8599f2976c6bf443c66edc313e2aebbc0349b96414f18b",
+          "selector": "@binding:Complex/complexnumbers.ml:906:4:COMPLEX_DIV_LMUL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 11,
+          "before_bytes": 296,
+          "bytes": 72,
+          "original_sequent_sha256": "79afe4953feb03d29885cf695685bfd4cfa437ca0a8cb1b3f39b764e9d8b246f",
+          "proof_sha256": "07b524b346ed4d3b589294269a53e64df78848055357801bf0a30eb4f1e30555",
+          "selector": "@binding:Complex/complexnumbers.ml:910:4:COMPLEX_DIV_RMUL:0"
+        }
+      ]
+    },
+    {
+      "exact_whole_file_sequents": 145,
+      "files": [
+        "Rqe/work_thms.ml"
+      ],
+      "original_replay": {
+        "files": {
+          "Rqe/work_thms.ml": "12cbd2bfdf2d9c65fe6571d301f78c7e97a4443152535752251cc9f2017c5755"
+        },
+        "loads": [
+          "Rqe/work_thms.ml"
+        ],
+        "original_driver_prefix_bytes": 1254,
+        "original_driver_prefix_sha256": "d1a50d77595ee8cfed2a9668493e005032d24006eb6b04756829144885f81414",
+        "original_loading_driver": "Rqe/make.ml",
+        "original_source_sha256": "ffc723dbc539275e7e5fe8793d9753e0e8534819a3ca4b42850df3188a6045a9",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "retained_candidates": [],
+      "scope": "rqe",
+      "selected": [
+        {
+          "annotations": 0,
+          "before_annotations": 15067,
+          "before_bytes": 718174,
+          "bytes": 193451,
+          "original_sequent_sha256": "b40173e6126db345cadccaae5c56fd43dc551e2ccef73a7fc2c9d75243dde80f",
+          "proof_sha256": "f0eca9b9c983c7a5a6cefae32e77ca0c104a943027680fd90e7b87bb5320409a",
+          "selector": "@binding:Rqe/work_thms.ml:3004:4:INFERISIGN_ZERO_POS_POS:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 14971,
+          "before_bytes": 712532,
+          "bytes": 191578,
+          "original_sequent_sha256": "c26d0597d304a70b969ee69d0959ca67cd171f5750f181ddb2b0a2613bba61e3",
+          "proof_sha256": "9913de0e7e77a075a438423e7bceaacbf6c49a5afd90b123e9572c2a21adf092",
+          "selector": "@binding:Rqe/work_thms.ml:3140:4:INFERISIGN_ZERO_POS_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 14657,
+          "before_bytes": 694006,
+          "bytes": 185509,
+          "original_sequent_sha256": "1dae3c4902a7b1db41a604b9378151bfef318afd1b5f9966c76b4bc5a1b5f57c",
+          "proof_sha256": "4d3663bd66c16d496f84455d3c749b0f1083d6211ab0e679d9bb0ec384625a3c",
+          "selector": "@binding:Rqe/work_thms.ml:3678:4:INFERISIGN_ZERO_NEG_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 14657,
+          "before_bytes": 693985,
+          "bytes": 185709,
+          "original_sequent_sha256": "e7049735dbfbce8d02ef17eafea336432e607a203c45e565fb4fefab17dee670",
+          "proof_sha256": "2c3208a2e77d1291bad3286db82c84cc0cb18941d32a19169180e225a21bf589",
+          "selector": "@binding:Rqe/work_thms.ml:3816:4:INFERISIGN_NEG_ZERO_NEG:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 15053,
+          "before_bytes": 717320,
+          "bytes": 193186,
+          "original_sequent_sha256": "f05bcca7179193caca1dd0cb8e646bc5c8f6a3c972206d5964ee6443df2092d9",
+          "proof_sha256": "cf015f922805fb93f4378e9422c3a2214f3775081ef6f4e75fa94df19a61b61d",
+          "selector": "@binding:Rqe/work_thms.ml:3952:4:INFERISIGN_NEG_ZERO_POS:0"
+        }
+      ]
+    },
+    {
+      "exact_whole_file_sequents": 483,
+      "files": [
+        "Library/analysis.ml"
+      ],
+      "original_replay": {
+        "files": {
+          "Library/analysis.ml": "89f1012c8fc9be3fd3f940d97e0e32f94363e5957f2d958e95449855c3eae7dc"
+        },
+        "loads": [
+          "Library/analysis.ml",
+          "Library/transc.ml",
+          "Library/calc_real.ml",
+          "Examples/machin.ml",
+          "Examples/polylog.ml",
+          "Library/poly.ml"
+        ],
+        "original_source_sha256": "05f84f09e9df15cc28537786308110f9848f8e806209de89e557fa74a58cff88",
+        "shared_needs_in_order": [],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "retained_candidates": [],
+      "scope": "analysis",
+      "selected": [
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 260,
+          "bytes": 1024,
+          "original_sequent_sha256": "abca1c74235277a9975f867c6c9d29a31c6587994584b2b60b51b6150a874421",
+          "proof_sha256": "009ad152a927f4fba48dbc6bd36102cf9f881e71902ed99db8aa67e20a2f7625",
+          "selector": "@binding:Library/analysis.ml:497:4:REAL_LE_SQUARE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 416,
+          "bytes": 1060,
+          "original_sequent_sha256": "8e9fbcf1a4088fde3044d0b32cee115bed5380b75291eef625be8b35b1a6e153",
+          "proof_sha256": "e6204ad5626cc7af6251d4234cea6f11d502f8436acb4da42c1d61e65df3a2ea",
+          "selector": "@binding:Library/analysis.ml:542:4:REAL_LT_ADD1:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 492,
+          "bytes": 1658,
+          "original_sequent_sha256": "6e7fb92850cf2f790aa6e3e1d22eec8470f0430bb288f0181a368b26bbd9a7d2",
+          "proof_sha256": "b2be4a9aaf5d8767f4940562e1c34ccd6cb8022ba2599771c23461092990e376",
+          "selector": "@binding:Library/analysis.ml:622:4:REAL_EQ_LMUL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 987,
+          "bytes": 2373,
+          "original_sequent_sha256": "6d8f1d3631fd7a221a940ac6cba3885e3772f778b27c6a9112372718239a3ca4",
+          "proof_sha256": "9fdd90cbf4e0d9d20f83928696904b801f6e3b5393a19ff2620b5d821b542b17",
+          "selector": "@binding:Library/analysis.ml:682:4:REAL_INV_POS:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 304,
+          "bytes": 796,
+          "original_sequent_sha256": "694cfb6f3bf491c8ef71476380998c32f0b9ee38fb3e345538eb25e60c23f91d",
+          "proof_sha256": "c77cf89c8add53b272e00c6f7f23e3b3dfc863fcb80119182583f9842a78f33c",
+          "selector": "@binding:Library/analysis.ml:752:4:REAL_NEG_INV:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 524,
+          "bytes": 2753,
+          "original_sequent_sha256": "468cc34309e5d260b919fa997cb6fe18d47ff11aaefc88cc17b2e8cf718dce4b",
+          "proof_sha256": "6c544742504b9d8065a93d8ac2dcc1c77afaf2076a42704934a2068ee481e600",
+          "selector": "@binding:Library/analysis.ml:778:4:REAL_LE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 231,
+          "bytes": 1801,
+          "original_sequent_sha256": "57b8ff5bec2b3cf15f51b71dbb850e87edde036dc9c91d93c4e02568d0f3b7b6",
+          "proof_sha256": "5253f41e36413b9cc1ed36301f23244c592783cd2802dde7196f87cd91cbe6df",
+          "selector": "@binding:Library/analysis.ml:802:4:REAL_ADD:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1207,
+          "bytes": 2877,
+          "original_sequent_sha256": "110de3054bf66c0e7357ad69608101709e3cb23d9b8d89abd13329453ca638df",
+          "proof_sha256": "4f4b7ceb63308c3ce38a5f7e57b62e5d9afa697e09e780ca1ee1251add2d8dfe",
+          "selector": "@binding:Library/analysis.ml:871:4:REAL_LT_FRACTION:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1286,
+          "bytes": 2775,
+          "original_sequent_sha256": "4dc8349845cf3cc6a3985d248eb3ca264b96d89a3153569cbae7ea1bdd393daa",
+          "proof_sha256": "df35105bace42bc1187fad4148076c0dc0fcc8aa926a07875e1ce6eb1b566515",
+          "selector": "@binding:Library/analysis.ml:1033:4:REAL_SUB_INV2:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1594,
+          "bytes": 5476,
+          "original_sequent_sha256": "ac3bda80beb1860dc12ddd6508a48cc3c1ada0234246313352e4be6977418e97",
+          "proof_sha256": "772d57dca6b49b6eb2a25154fbf55a28228658b10e13c3df9c97752cb511117c",
+          "selector": "@binding:Library/analysis.ml:1138:4:REAL_INV_LT1:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1203,
+          "bytes": 7768,
+          "original_sequent_sha256": "e881ae2215b5795e800948837517f4f2bec3aa988e020bd976b04e107b21b4aa",
+          "proof_sha256": "6d30e7aea12755021d70ca225c88bad86eb5af630368356a2728ae96f40d7f66",
+          "selector": "@binding:Library/analysis.ml:1258:4:ABS_TRIANGLE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1417,
+          "bytes": 5242,
+          "original_sequent_sha256": "418fbac0159f4ed9032ed902f1e2d29cf3764188fa81f8e60cb837b7268f37a4",
+          "proof_sha256": "a24a0887ddabdfb000061980cb5f2689ff6817b70e9020c1d22049e129dd45b2",
+          "selector": "@binding:Library/analysis.ml:1279:4:ABS_MUL:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 485,
+          "bytes": 1766,
+          "original_sequent_sha256": "fece97500a9d9f51eaf974464951a8dedc16c5b46bc869c378cb7d08b90ffac6",
+          "proof_sha256": "663d3c03833cad859a78d6009e1d802aadbcdcb226bca406bd194856eb0a8e3f",
+          "selector": "@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 707,
+          "bytes": 1452,
+          "original_sequent_sha256": "efe3a8a54b1d471e13eedbc19157e6d35cb765ff604e9f4796f93fa32577b282",
+          "proof_sha256": "0485e92dd4d7ddc0cf308d7f3e9785deb29fa3ab30ea7c9a67b4cfd4e8809558",
+          "selector": "@binding:Library/analysis.ml:1696:4:REAL_SUP_UBOUND:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1336,
+          "bytes": 6167,
+          "original_sequent_sha256": "e0d0e06c377f9fcd3e17ed7f2bbe6296bb9fe1e25a3fa4d284ad6867b34e9a80",
+          "proof_sha256": "095a22aa227e4694df8f41821a7eca7455f39a87dc63cc7c3464f7b317aa2853",
+          "selector": "@binding:Library/analysis.ml:1761:4:REAL_ARCH_LEAST:0"
+        },
+        {
+          "annotations": 1,
+          "before_annotations": 1,
+          "before_bytes": 3815,
+          "bytes": 13362,
+          "original_sequent_sha256": "3ce2cca7b4b2983b1890b4ea6e561a61f32f1ceee4444bb71cf6a10e323f165e",
+          "proof_sha256": "16123264739ec3897c0d8922a5fc1afbbc43f9a061b4c390da5490fe66965703",
+          "selector": "@binding:Library/analysis.ml:2425:4:mtop_istopology:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 755,
+          "bytes": 2088,
+          "original_sequent_sha256": "7473063354887d4db13e9b87fcb722ca24ca12bb159006309eb1433b51f6e93c",
+          "proof_sha256": "d31b5557c85590f3578db8e8d544817bd78eaf15761f3cbea81dcb8d7d8b5086",
+          "selector": "@binding:Library/analysis.ml:3332:4:SUBSEQ_SUC:0"
+        },
+        {
+          "annotations": 2,
+          "before_annotations": 3,
+          "before_bytes": 1839,
+          "bytes": 3863,
+          "original_sequent_sha256": "c58131a5a4d57e4d916cb765500ffe9d316c8ebfddb65be2a130ec33161c626f",
+          "proof_sha256": "154f6617a0c011b233d05bf2aaa660bc77bc4ca4db1976137ff7e32ffc38ecc1",
+          "selector": "@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 2343,
+          "bytes": 8687,
+          "original_sequent_sha256": "ea1aab26588849eeff9b641fee70130fb8c30836e371722010df6f04ee606ea4",
+          "proof_sha256": "57efda86e60ec12f42e079a0107934719d7ab822aa73a501f477daf3a3efd094",
+          "selector": "@binding:Library/analysis.ml:5150:4:DIFF_CARAT:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 1,
+          "before_bytes": 3361,
+          "bytes": 14263,
+          "original_sequent_sha256": "8a8b0aeb055db96c869ae104788f1598b72344a0e81a3c96dd2d0b757a32eebe",
+          "proof_sha256": "4075cc47b094c9bb0141c781b92e08e633ff437c9a5d9524bc2f9e47e888dbbe",
+          "selector": "@binding:Library/analysis.ml:5178:4:DIFF_CHAIN:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1702,
+          "bytes": 5539,
+          "original_sequent_sha256": "4691771c96c005b1aff1bbaa545790dab049326ff6a6c1fd212c81f67ba29b72",
+          "proof_sha256": "e6569c280757ccbce919e2063a48c0d7103d7d46c6dbcbddb7447968c2fa16cb",
+          "selector": "@binding:Library/analysis.ml:5220:4:DIFF_POW:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 1180,
+          "bytes": 4102,
+          "original_sequent_sha256": "7553b8d8b506ed51d7a7f6e8cbb64e1df9d025f488b6323860be86f01d7af4dd",
+          "proof_sha256": "77525f0e87fc34ef1ca6e523572f6144fa92cf3bc93fbc25ff6a1ee06392be63",
+          "selector": "@binding:Library/analysis.ml:5428:4:CONT_BOUNDED_ABS:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 3322,
+          "bytes": 13725,
+          "original_sequent_sha256": "7fe1bb87efb03a3fa79dc678b92c47a500595984a26d4e7a4e4b99f3f1515f64",
+          "proof_sha256": "e388063a8a677fc22423c6f17092f7b9e711fa922764e72b2b9c35e56110ae92",
+          "selector": "@binding:Library/analysis.ml:5448:4:CONT_HASSUP:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 724,
+          "bytes": 2313,
+          "original_sequent_sha256": "c0ad6359f4e04ef9d84e449eece519cc1db9a4c43429e6886c4532a80427144f",
+          "proof_sha256": "9db3cc73087f497c1a7e99390c3f61c7630b118189b814dc3fbc72eb3e472c04",
+          "selector": "@binding:Library/analysis.ml:5772:4:INTERVAL_LEMMA:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 2482,
+          "bytes": 5888,
+          "original_sequent_sha256": "25b2bb4054b816c014b94bb8dd020a0f5be91f5fb253f555677eed8031085156",
+          "proof_sha256": "2946b6fe465447e488b548568c77fd49160a1310883336f61a670ca88702d255",
+          "selector": "@binding:Library/analysis.ml:5870:4:MVT_LEMMA:0"
+        },
+        {
+          "annotations": 0,
+          "before_annotations": 0,
+          "before_bytes": 2109,
+          "bytes": 5225,
+          "original_sequent_sha256": "0d9633d4da11e194f1ebf5f622d9f3b7566d21dd2344cf5917819d934bf52c73",
+          "proof_sha256": "f686ab82835a28650ba5a8c3b04b659c9d8b2b3e00a5e50ce42867339d49d9dd",
+          "selector": "@binding:Library/analysis.ml:5969:4:DIFF_ISCONST_END:0"
+        }
+      ]
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47609-structured-proof-typing-refinements",
+  "importer_commit": "49a4f64d6ae1eb50d760241e748752ef9c8ec0ca",
+  "preserved_topology_structure_probe": "multivariate-topology-original-prerequisites-structured-renderer-probe/archives/5cf051b8c161ce919beb.zip"
+}
