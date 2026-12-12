@@ -880,6 +880,12 @@ module Miz3_hol_input = struct
         tactic_sketch ~fallback:"interactive proof" (first_goal_tree expected commands)
     | _ -> failwith "missing interactive HOL transcript"
 
+  let proved_conjunction e = match arguments e [] with
+    | "o",[select;prove;{pexp_desc=Pexp_tuple [goal;tactic];_}]
+      when arguments select []=("CONJUNCTS",[]) && arguments prove []=("prove",[]) ->
+        Some(goal,tactic)
+    | _ -> None
+
   (* For a literal tuple of named proofs, use the code for the selected
      component, retaining local bindings it references in the original order. *)
   let tuple_component b rhs =
@@ -893,6 +899,14 @@ module Miz3_hol_input = struct
                   | _ -> (match list_vars v.pvb_pat with None -> None | Some ns ->
                       List.mapi (fun i n -> n.Location.txt,i) ns |> List.assoc_opt name |>
                       Option.map (nth v.pvb_expr))) bs
+            | Nonrecursive,Pexp_apply(fn,[Nolabel,{pexp_desc=Pexp_constant(Pconst_integer(index,None));_};
+                                              Nolabel,{pexp_desc=Pexp_ident {Location.txt=Longident.Lident name;_};_}])
+              when arguments fn []=("el",[]) && not(uses bs fn) ->
+                Option.bind (int_of_string_opt index) (fun i ->
+                  List.find_map (fun v -> match v.pvb_pat.ppat_desc with
+                    | Ppat_var n when n.txt=name && i>=0 && Option.is_some(proved_conjunction v.pvb_expr) ->
+                        Some(nth v.pvb_expr i)
+                    | _ -> None) bs)
             | _ -> None in
           match selected with Some v -> v
           | None when uses bs x -> {e with pexp_desc=Pexp_let(r,bs,x)}
@@ -1162,11 +1176,7 @@ module Miz3_hol_input = struct
       let rhs = if b.layout=Fixed_list then expose_conjunction_pair rhs else rhs in
       let body,scope,printed = scopes rhs Fun.id Fun.id in
       let normalized=if b.layout=Fixed_list && hyp stock=[] then normalized_conjunction body else None in
-      let conjuncts e i = match arguments e [] with
-        | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};
-               {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
-               {pexp_desc=Pexp_tuple [g;t];_}] -> Some(i,g,t)
-        | _ -> None in
+      let conjuncts e i = Option.map (fun (g,t) -> i,g,t) (proved_conjunction e) in
       let projected = match body.pexp_desc with
         | Pexp_apply({pexp_desc=Pexp_ident {Location.txt=Longident.Ldot(Longident.Lident "List","nth");_};_},
             [Nolabel,combined;Nolabel,{pexp_desc=Pexp_constant(Pconst_integer(i,None));_}]) ->

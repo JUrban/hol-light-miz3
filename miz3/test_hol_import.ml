@@ -40,6 +40,11 @@ let [miz3_normalized_left; miz3_normalized_right] =
 let [miz3_project_first; miz3_project_second; miz3_project_third] = (CONJUNCTS o prove)
   (`(!n:num. n + 0 = n) /\ (!n:num. 0 + n = n) /\ (!n:num. n * 1 = n)`,
    REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES]);;
+let miz3_project_tuple_third,miz3_project_tuple_first =
+  let ths = (CONJUNCTS o prove)
+    (`(!n:num. n + 0 = n) /\ (!n:num. 0 + n = n) /\ (!n:num. n * 1 = n)`,
+     REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES]) in
+  el 2 ths,el 0 ths;;
 let miz3_vacuous_projection,miz3_ground_projection =
   (CONJ_PAIR o prove) (`(!x. T) /\ 0 = 0`, REWRITE_TAC[]);;
 let miz3_undisch_proof = UNDISCH (prove (`p /\ q ==> p:bool`,MESON_TAC[]));;
@@ -114,6 +119,12 @@ let test_miz3_hol_import () =
     check_presentation "miz3/test_hol_import.ml" name
       ["ACCEPT_TAC (List.nth (CONJUNCTS th) " ^ string_of_int i ^ ")"])
     ["miz3_project_first";"miz3_project_second";"miz3_project_third"];
+  List.iter (fun (name,index,original) ->
+    check_presentation "miz3/test_hol_import.ml" name
+      ["ACCEPT_TAC (List.nth (CONJUNCTS th) " ^ string_of_int index ^ ")"];
+    exact name original (thm_of_string (miz3_of_hol_text fixture name)))
+    ["miz3_project_tuple_third",2,miz3_project_tuple_third;
+     "miz3_project_tuple_first",0,miz3_project_tuple_first];
   (match miz3_of_hol_extended fixture "miz3_undisch_proof" with
    | Miz3_hol_input.Sketch("UNDISCH",step) ->
        let closed=thm_of_string (string_of_miz3_theorem step) in
