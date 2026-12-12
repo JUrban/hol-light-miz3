@@ -33148,6 +33148,7 @@ Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:178:4:MILLER_RABIN_PS
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:183:4:MILLER_RABIN_PSEUDOPRIME_MOD_1:0	0	0
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:33:4:NOT_MILLER_RABIN_COMPOSITE:0	0	0
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:40:4:NOT_MILLER_RABIN_PSEUDOPRIME:0	0	0
+Examples/mizar.ml	@binding:Examples/mizar.ml:18:12:__miz3_local_912:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:1002:4:PNORM_RATIONAL:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:1010:4:PNORM_1:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:1015:4:PNORM_NEG:0	0	0

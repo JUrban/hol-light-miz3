@@ -15,10 +15,19 @@ let old_parse_term = parse_term;;
 let IMP_CHOOSE_RULE =
   let P = `P:A->bool`
   and Q = `Q:bool`
-  and pth = prove
+  and pth = Miz3_inline.prove
    (`(!x:A. P x ==> Q) ==> ((?) P ==> Q)`,
-    GEN_REWRITE_TAC (RAND_CONV o LAND_CONV o RAND_CONV) [GSYM ETA_AX] THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM]) in
+    ("@binding:Examples/mizar.ml:18:12:__miz3_local_912:0", {miz|parameter P be A->bool;
+parameter Q be bool;
+(!x:A. P x ==> Q) ==> (?) P ==> Q
+proof
+  assume !x:A. P x ==> Q [each];
+  assume (?) P [exists_point];
+  (?x:A. P x) [existential]
+    by (GEN_REWRITE_TAC RAND_CONV [ETA_AX] THEN ASM_REWRITE_TAC []),exists_point;
+  consider z such that P z [chosen] by existential;
+qed by MESON_TAC,each,chosen;
+|miz})) in
   fun v th ->
     let ant,con = dest_imp (concl th) in
     let pred = mk_abs(v,ant) in

@@ -29,7 +29,7 @@ Library/binomial	checked	Library/binomial.ml	runs/corpus-wide/1e804d96e6591e76d2
 100/combinations	checked	100/combinations.ml	runs/corpus-wide/f7d53c0f8b4b5ac66faa/|runs/repair-wave-93-current-presentations/9ad1ff862d97beead920/
 Examples/prover9	checked	Examples/prover9.ml	runs/corpus-prover9/621f15f681dd1f1cf094/|runs/corpus-wide/621f15f681dd1f1cf094/|runs/repair-wave-05-prover9/621f15f681dd1f1cf094/
 100/euler	checked	100/euler.ml	runs/corpus-wide/cf4cb2fa59465270997c/
-Examples/mizar	checked	Examples/mizar.ml	runs/corpus-main/f6698f0ba6850838c440/|runs/corpus-wide/f6698f0ba6850838c440/
+Examples/mizar	checked	Examples/mizar.ml	runs/corpus-main/f6698f0ba6850838c440/|runs/corpus-wide/f6698f0ba6850838c440/|runs/mizar-eager-choice-original-context-repair/07d74c66f9adc5ab011edfcc722120fe/|runs/mizar-eager-choice-original-context/554ef119516a88cb8029/
 Permutation/make	checked	Permutation/make.ml	runs/corpus-wide/77065218b0b586051c82/|runs/repair-wave-01-boyer-permutation/77065218b0b586051c82/
 Examples/prog	checked	Examples/prog.ml	runs/corpus-main/7bb4488dfeebe79f482e/|runs/repair-wave-02-prog/7bb4488dfeebe79f482e/
 Examples/bdd_examples	checked	Examples/bdd_examples.ml	runs/corpus-main/a3dc127c678091a6f875/|runs/repair-wave-04b-expression-pilots/a3dc127c678091a6f875/|runs/repair-wave-09-Examples-bdd_examples/a3dc127c678091a6f875/
@@ -174,7 +174,7 @@ Multivariate/flyspeck	pending	Multivariate/flyspeck.ml
 Examples/borsuk	selected bindings partial	Examples/borsuk.ml	runs/geometry-moretop/214ba6fc6e5fba0b1e48/
 Examples/division_algebras	selected bindings partial	Examples/division_algebras.ml	runs/geometry-moretop/03d04b61691c3f11785e/
 100/pick	selected bindings partial	100/pick.ml	runs/geometry-polytope/cff38ffc196c8d9f2c71/
-Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fifteen_theorem.ml	runs/fifteen-theorem-full/1255b468a831736d9d3c/|runs/fifteen-theorem-full/2f51e86e7530b5e8725d/|runs/fifteen-theorem-full/33292218c741d75a3770/|runs/fifteen-theorem-full/368c41ccc6bdb08db77e/|runs/fifteen-theorem-full/6853e72bfbcad236cb45/|runs/fifteen-theorem-full/6a324374bf08a4da096a/|runs/fifteen-theorem-full/a27041c2ada11c7989f5/|runs/fifteen-theorem-full/ed51c78fd3dbbbec171b/|runs/fifteen-theorem-full/1baaec5de765bcb4325f/|runs/fifteen-theorem-full/3428c3be1d6bd43c97d8/|runs/fifteen-theorem-full/5b595c5d297de31477be/
+Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fifteen_theorem.ml	runs/fifteen-theorem-full/1255b468a831736d9d3c/|runs/fifteen-theorem-full/1baaec5de765bcb4325f/|runs/fifteen-theorem-full/2f51e86e7530b5e8725d/|runs/fifteen-theorem-full/33292218c741d75a3770/|runs/fifteen-theorem-full/3428c3be1d6bd43c97d8/|runs/fifteen-theorem-full/368c41ccc6bdb08db77e/|runs/fifteen-theorem-full/5b595c5d297de31477be/|runs/fifteen-theorem-full/6853e72bfbcad236cb45/|runs/fifteen-theorem-full/6a324374bf08a4da096a/|runs/fifteen-theorem-full/a27041c2ada11c7989f5/|runs/fifteen-theorem-full/ed51c78fd3dbbbec171b/
 100/buffon	pending	100/buffon.ml	
 100/independence	pending	100/independence.ml	
 Examples/misiurewicz	pending	Examples/misiurewicz.ml	
@@ -587,7 +587,7 @@ source/Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	source load observ
 source/Probability/expectation.ml	pending	Probability/expectation.ml	
 source/Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	
 source/Probability/martingales.ml	pending	Probability/martingales.ml	
-source/Multivariate/cauchy.ml	selected bindings partial	Multivariate/cauchy.ml	runs/cauchy-progressive/02f83fcf8c2832d22dd7/|runs/cauchy-progressive/0852dadac99949f95fb5/|runs/cauchy-progressive/1caf3e84be162a4c0a55/|runs/cauchy-progressive/3908f25a81edb9833e7d/|runs/cauchy-progressive/81898f6a69995bc86f43/|runs/cauchy-progressive/92815196a42fe5bc0bb6/|runs/cauchy-progressive/9cc396daf75700f54689/|runs/cauchy-progressive/fc668b5da4923c0b2134/|runs/cauchy-progressive/0b4effc0fb5cd748263d/|runs/cauchy-progressive/1f3ba872774b38772d97/|runs/cauchy-progressive/5fb2a4cb48979e6a273d/
+source/Multivariate/cauchy.ml	selected bindings partial	Multivariate/cauchy.ml	runs/cauchy-progressive/02f83fcf8c2832d22dd7/|runs/cauchy-progressive/0852dadac99949f95fb5/|runs/cauchy-progressive/0b4effc0fb5cd748263d/|runs/cauchy-progressive/1caf3e84be162a4c0a55/|runs/cauchy-progressive/1f3ba872774b38772d97/|runs/cauchy-progressive/3908f25a81edb9833e7d/|runs/cauchy-progressive/5fb2a4cb48979e6a273d/|runs/cauchy-progressive/81898f6a69995bc86f43/|runs/cauchy-progressive/92815196a42fe5bc0bb6/|runs/cauchy-progressive/9cc396daf75700f54689/|runs/cauchy-progressive/fc668b5da4923c0b2134/
 source/Formal_ineqs/taylor/m_taylor.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/m_taylor.hl	
 source/WZ/wz.ml	pending	WZ/wz.ml	
 source/WZ/maxima.ml	pending	WZ/maxima.ml	

@@ -8324,7 +8324,7 @@ Examples/misiurewicz.ml	36354	37548	LEMMA_6/lemma	original call retained		92d5ca
 Examples/misiurewicz.ml	47161	62933	THEOREM	original call retained		ef882ef67fc57e414646c808713a9b8e294c9e40c8f3919f208493cb289d6958
 Examples/misiurewicz.ml	63191	65592	STRONG	original call retained		02f7f5f0f48938fb25a2f1116cafd29a13307024a95fc9a020c0359c96234dac
 Examples/misiurewicz.ml	65853	66475	COROLLARY	original call retained		c0e43f3c45e5478e62d6e9d0c728a5e74b82dae8d3312e5f1bdc0f2bf2659524
-Examples/mizar.ml	912	1073	IMP_CHOOSE_RULE/pth	original call retained		7508c3b67d67b7237724427ade9857156dcb6f59f2c15cf35f7a70a79a82084f
+Examples/mizar.ml	912	1073	IMP_CHOOSE_RULE/pth	checked call	@binding:Examples/mizar.ml:18:12:__miz3_local_912:0	7508c3b67d67b7237724427ade9857156dcb6f59f2c15cf35f7a70a79a82084f
 Examples/multiwf.ml	263	328	EMPTY_IS_FINITE	checked call	@binding:Examples/multiwf.ml:5:4:EMPTY_IS_FINITE:0	52a1bd887c641853150e628d9c4be853ace700d6abc3b2a9ef67907807490b0c
 Examples/multiwf.ml	353	433	SING_IS_FINITE	checked call	@binding:Examples/multiwf.ml:9:4:SING_IS_FINITE:0	db81497afb5e61017be17170579321d9e085b3f79f642ccf62ea75c811b978fd
 Examples/multiwf.ml	457	606	UNION_NONZERO	checked call	@binding:Examples/multiwf.ml:13:4:UNION_NONZERO:0	5b4568dec0d46f89908774301c2fe7e8e220eb494ca66f06ec0cec6fcb9039a0
