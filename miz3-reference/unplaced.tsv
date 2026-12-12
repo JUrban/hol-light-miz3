@@ -130,6 +130,3 @@
 @binding:Jordan/jordan_curve_theorem.ml:5687:4:terminal_unique:0	original proof retained after in-context checker error
 @binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
 @binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0	independently checked proof outside this source update
-@binding:Examples/apery.ml:1021:4:D_STEP_K:0	independently checked proof outside this source update
-@binding:Examples/apery.ml:1046:4:SS_SK2:0	independently checked proof outside this source update
-@binding:Examples/apery.ml:994:4:PFLAT_AAZZ:0	independently checked proof outside this source update

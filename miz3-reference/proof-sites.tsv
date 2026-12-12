@@ -7895,9 +7895,9 @@ Examples/apery.ml	46628	46968	LOP_BB_0	checked call	@binding:Examples/apery.ml:9
 Examples/apery.ml	46987	47355	LOP_BB_1	original call retained		0594b3a6865040074f38c63bf22a28fa030ac3486df11a2e8e0d0f6b2df61fa6
 Examples/apery.ml	47774	48315	LOP_AAZZ	checked call	@binding:Examples/apery.ml:972:4:LOP_AAZZ:0	70852de5949ef8ec41874bad0b8675767a68588fff96b97253671bfd25a8929c
 Examples/apery.ml	48415	48676	AA_REC_ROW	checked call	@binding:Examples/apery.ml:985:4:AA_REC_ROW:0	19347362c03d8d022894d1f78dd42bfe9a2206098b55721bd92aaf449b1cd27a
-Examples/apery.ml	48829	49769	PFLAT_AAZZ	original call retained		c8b5eacd512be9347d61e4842e99d610882508fe452ef120d44b35bb54d2a289
-Examples/apery.ml	50195	51389	D_STEP_K	original call retained		7d3d105015cdfcf29c390344ca40dc0d2ca81ba1149029e754e83db1ba7f6836
-Examples/apery.ml	51476	52616	SS_SK2	original call retained		4b5598f2d34107b9842a70dca4deca9594b8a0a4d6171ac9a66211765502a56c
+Examples/apery.ml	48829	49769	PFLAT_AAZZ	checked call	@binding:Examples/apery.ml:994:4:PFLAT_AAZZ:0	c8b5eacd512be9347d61e4842e99d610882508fe452ef120d44b35bb54d2a289
+Examples/apery.ml	50195	51389	D_STEP_K	checked call	@binding:Examples/apery.ml:1021:4:D_STEP_K:0	7d3d105015cdfcf29c390344ca40dc0d2ca81ba1149029e754e83db1ba7f6836
+Examples/apery.ml	51476	52616	SS_SK2	checked call	@binding:Examples/apery.ml:1046:4:SS_SK2:0	4b5598f2d34107b9842a70dca4deca9594b8a0a4d6171ac9a66211765502a56c
 Examples/apery.ml	53639	55559	SSN2_SUMMAND	original call retained		597454f390854991260ed45ea310e7f0ecc2009ee956cba2576c338485f63215
 Examples/apery.ml	55577	55851	SIGMA_1	original call retained		bf48dd3c2548111b066e6670082a4b315ffa1a7a893aa806cb4e515992afcdb9
 Examples/apery.ml	55871	56353	SIGMA_KP1	original call retained		946b1d87d3042726ce46f673cee84ef97356cfd4a04b86c47ee12f6008c14bf4

@@ -88,7 +88,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,143 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 88 proofs. The original loading contexts returned the rewritten files after checking 88 embedded sequents in `Autoformalization/three_squares.ml`. [Download the 47,143-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47143).
+The latest source edition embeds 47,146 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 3 proofs. Original fresh HOL sessions returned the rewritten ranges with 47 sequents matched in `Examples/apery.ml`. [Download the 47,146-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47146).
+
+The prior source edition embeds 47,143 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 88 proofs. The original loading contexts returned the rewritten files after checking 88 embedded sequents in `Autoformalization/three_squares.ml`. [Download the 47,143-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47143).
 
 The prior source edition embeds 47,055 independently checked proofs across 456 original files and has 437 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 193 embedded sequents in `Probability/distributions.ml`. [Download the 47,055-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47055).
 

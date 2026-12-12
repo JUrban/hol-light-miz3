@@ -37765,6 +37765,8 @@ EC/x25519.ml	@binding:EC/x25519.ml:570:4:purex25519:0	0	0
 EC/x25519.ml	@binding:EC/x25519.ml:583:4:PUREX25519_MOD:0	0	0
 EC/x25519.ml	@binding:EC/x25519.ml:613:4:RFCX25519_PUREX25519:0	0	0
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:19:4:MONTGOMERY_XZ_IN_CARRIER:0	0	0
+Examples/apery.ml	@binding:Examples/apery.ml:1021:4:D_STEP_K:0	0	0
+Examples/apery.ml	@binding:Examples/apery.ml:1046:4:SS_SK2:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:195:4:BB_ALT:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:221:4:DIVIDES_NPRODUCT_FROM_MEMBER:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:229:4:LOG_LCM_BOUND:0	0	0
@@ -37806,6 +37808,7 @@ Examples/apery.ml	@binding:Examples/apery.ml:948:4:LOP_BB_0:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:972:4:LOP_AAZZ:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:985:4:AA_REC_ROW:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:98:4:PRIMEPOW_DIVIDES_NUMSEG_LCM_SIMPLE:0	0	0
+Examples/apery.ml	@binding:Examples/apery.ml:994:4:PFLAT_AAZZ:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:102:4:DARIO_LEMMA2:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:118:4:DARIO:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:34:4:ABELIAN_CIRCLE_GROUP:0	0	0

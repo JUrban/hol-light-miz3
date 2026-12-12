@@ -151,7 +151,7 @@ EC/wei25519.ml	14	0	14	0	0	0	0	0
 EC/weierstrass.ml	14	1	13	0	0	0	0	0
 EC/x25519.ml	27	0	27	0	0	0	0	0
 EC/xzprojective.ml	8	0	8	0	0	0	0	0
-Examples/apery.ml	44	44	0	0	0	0	0	0
+Examples/apery.ml	47	47	0	0	0	0	0	0
 Examples/bdd_examples.ml	3	0	0	0	0	0	3	0
 Examples/bitblast.ml	58	0	0	0	0	0	58	0
 Examples/bitblast_generic.ml	43	0	0	0	0	0	43	0

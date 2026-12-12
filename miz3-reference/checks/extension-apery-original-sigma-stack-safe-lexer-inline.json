@@ -1,0 +1,24 @@
+{
+  "files": {
+    "Examples/apery.ml": "8689176196e7eb020cee418db6240828a24fba9e44d62a0307b2bfdbd09815a7"
+  },
+  "loads": [
+    "Examples/apery.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_window": {
+    "file": "Examples/apery.ml",
+    "original_range": [
+      0,
+      53459
+    ],
+    "original_window_sha256": "4a9aca8b2627274f7aafa70d03d00826cf6dc9a970a99cfd60e5d3aee1ef165d",
+    "rewritten_window_sha256": "8689176196e7eb020cee418db6240828a24fba9e44d62a0307b2bfdbd09815a7"
+  },
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "100/pnt.ml"
+  ],
+  "original_source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "original_through_binding": "@binding:Examples/apery.ml:1082:4:SIGMA_DEF:0"
+}
