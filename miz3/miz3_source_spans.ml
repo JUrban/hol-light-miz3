@@ -31,13 +31,10 @@ module Miz3_source_spans = struct
               Some (if List.for_all (fun n -> List.mem n b.names) names then Some v else None)
             else None) earlier |> Option.join
       | _ -> None in
-    let rec terminal e = match e.pexp_desc with
-      | Pexp_let(Asttypes.Nonrecursive,_,body) -> terminal body
-      | _ -> e in
     match b.layout with
     | Tuple -> Option.map (fun inner -> inner.pvb_pat,inner.pvb_expr) (follow [] b.rhs)
     | Single ->
-        let body=terminal b.rhs in
+        let body=Miz3_source_expression.terminal_body b.rhs in
         if body==b.rhs || not(Miz3_source_expression.direct_proof body) then None
         else Some(b.pattern,body)
     | _ -> None

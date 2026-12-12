@@ -214,8 +214,13 @@ module Miz3_source_expression = struct
     | "SIMP_TAC" | "PURE_SIMP_TAC" | "ONCE_SIMP_TAC" | "ASM_SIMP_TAC" -> Some 0
     | _ -> None
 
+  let rec terminal_body expr = match expr.pexp_desc with
+    | Pexp_let(Asttypes.Nonrecursive,_,body) -> terminal_body body
+    | _ -> expr
+
   let rec initial_expression_proofs ?terminal ?deferred ?argument_proofs ?(source_form=false)
       ?(outer_scope=Names.empty) transform expr =
+    let returned_proofs = Hashtbl.create 8 in
     let proof_initializer scope rhs =
       match call rhs [] with
       | ("new_definition" | "new_basic_definition" as name),[_] when not(Names.mem name scope) ->
@@ -309,7 +314,16 @@ module Miz3_source_expression = struct
                 (match b.pvb_pat.ppat_desc,record_prover scope rhs with
                  | Ppat_var n,Some rule -> after:=Names.add n.Location.txt (Some rule) !after
                  | _ -> ());
-                {b with pvb_expr=walk scope rhs} in
+                let value=walk scope rhs in
+                (* A nested initializer can return a theorem already observed
+                   at its terminal prove call. The enclosing name then denotes
+                   that same theorem and can cite its original source position. *)
+                let result=(terminal_body rhs).pexp_loc in
+                (match b.pvb_pat.ppat_desc with
+                 | Ppat_var n when Hashtbl.mem returned_proofs result ->
+                     after:=Names.add n.Location.txt (Some(Dependency(Proof result))) !after
+                 | _ -> ());
+                {b with pvb_expr=value} in
           let bs=List.map rewrite bindings in
           let body=if !introduced_module then body else walk !after body in
           {e with pexp_desc=Pexp_let(recursion,bs,body)}
@@ -322,7 +336,9 @@ module Miz3_source_expression = struct
       | Some emit when not(Names.is_empty scope) && direct_proof e ->
           (match local_dependencies scope e with
            | Some (_::_ as deps) ->
-               let loc=e.pexp_loc in emit (local_name loc) loc deps e
+               let loc=e.pexp_loc in
+               Hashtbl.replace returned_proofs loc ();
+               emit (local_name loc) loc deps e
            | _ -> e)
       | _ -> e
     and walk_argument scope expr =

@@ -643,6 +643,23 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let cv = REWRITE_CONV [] THENC REWRITE_CONV [] in fun goal -> cv goal;;" <> []
   then failwith "treated an unapplied conversion as a theorem";
+  let terminal_initializers source = inspect_initializer source (fun _ expression ->
+    let captured = ref [] in
+    let record _ loc dependencies rhs = captured := (loc,dependencies) :: !captured; rhs in
+    ignore(Miz3_source_expression.initial_expression_proofs ~terminal:record record expression);
+    !captured) in
+  (match terminal_initializers
+     "let test = let returned = let first = prove (`T`,REWRITE_TAC[]) in prove (`T`,ACCEPT_TAC first) in let last = prove (`T`,ACCEPT_TAC returned) in last;;"
+   with
+   | [_,["returned",Miz3_source_expression.Proof terminal];
+      inner,["first",Miz3_source_expression.Proof first]; premise,[]]
+        when terminal=inner && first=premise -> ()
+   | _ -> failwith "forwarded local theorem lost the original terminal proof");
+  (match terminal_initializers
+     "let test = let returned = let first = prove (`T`,REWRITE_TAC[]) in let discarded = prove (`T`,ACCEPT_TAC first) in TRUTH in let last = prove (`T`,ACCEPT_TAC returned) in last;;"
+   with
+   | [_,["first",Miz3_source_expression.Proof first]; premise,[]] when first=premise -> ()
+   | _ -> failwith "a discarded proof was incorrectly forwarded as the result");
   let deferred_initializers source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     let eager _ _ _ _ = failwith "treated a deferred proof as eager" in
