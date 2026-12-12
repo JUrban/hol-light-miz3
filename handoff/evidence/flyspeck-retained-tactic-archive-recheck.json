@@ -1,0 +1,50 @@
+{
+  "archives": [
+    "multivariate-flyspeck-original-prerequisites-original-retained-named-proof-replay/archives/283843b7af03707a5b14.zip",
+    "multivariate-flyspeck-original-prerequisites-original-retained-tactics-before-tracing/archives/97a1ff08d29d36925d98.zip"
+  ],
+  "checkpoint": "native-180.zip",
+  "file": "Multivariate/flyspeck.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620",
+  "original_replay": {
+    "files": {
+      "Multivariate/flyspeck.ml": "9938ac0dd3a9a8fac17efa9dedee3939cf1b69388d1044c710227e99d34178b2"
+    },
+    "loads": [
+      "Multivariate/flyspeck.ml"
+    ],
+    "original_source_sha256": "fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555",
+    "rejected_embeds": [],
+    "shared_needs_in_order": [
+      "Multivariate/polytope.ml",
+      "Multivariate/realanalysis.ml",
+      "Multivariate/geom.ml",
+      "Multivariate/cross.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "proofs": {
+    "@binding:Multivariate/flyspeck.ml:3805:4:WEDGE_LUNE_GT:0": {
+      "original_sequent_sha256": "8d84dcd6bc93692a1f5b125acce071ecf17ced9f37880e8d4c93049ac1dcf2c8",
+      "proof_sha256": "e69334a1c078f5b9b1813388f9aede293876f53500928fc38b7140b6df1cd515"
+    },
+    "@binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STRONG:0": {
+      "original_sequent_sha256": "0cd5fb432764825dad750fa466d1fd396356c97dab9a8cacd5496f9eea61161e",
+      "proof_sha256": "26e559a0ea74eff8854f4cfb303b921cd3120bcd86a79043db0371824370b154"
+    },
+    "@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0": {
+      "original_sequent_sha256": "a74feff8b50bcc748a38675d98afc4d9f15b26fd13152a265c2a25572e9b5ed9",
+      "proof_sha256": "d6561c5e6c7cdba59f6748f50ac7c25b009ec1cc7a1698db0f30f7036615b540"
+    },
+    "@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0": {
+      "original_sequent_sha256": "e632b601eaa1ccec32d5d3c3c1a355bfa318c7d2c15e83af1f4753aee00980bb",
+      "proof_sha256": "4f936949256323aa00ed23bb86a9d741973772798ab1a8039cba3db4642ccce8"
+    },
+    "@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0": {
+      "original_sequent_sha256": "469c8d186d3d163d7f1add1b733a24897df0f680e9be7e00e9c9bd4a83585798",
+      "proof_sha256": "4d8ffd17a2cee2c1cd584d42c3ad5a153e0ea09f529dce382f64b23dfc117565"
+    }
+  },
+  "rejections": [],
+  "whole_file": 293
+}
