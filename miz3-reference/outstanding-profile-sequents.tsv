@@ -3055,6 +3055,7 @@ source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:4569:4:ANR_OPEN_UN
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:6752:4:ANR_STRONG_DEFORMATION_RETRACTION:0	07c896ced4655be989a85ff0522f24ed
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:9297:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT_COMPONENT:0	8657cf1d11eaa613ebed1a843239113e
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:9480:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT:0	08c7bf3369691a35082816d3354ce69a
+source/Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:2798:4:INVERSE_FUNCTION_THEOREM:0	eb2f4234b119a9be32d34c01238364cc
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:10421:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE:0	103e6bf3d79ff2b4f8448fa94ecb212d
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0	baf94a4ed2779f6ddf020eb80b042139
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0	c30f5ef5f66a1b4479236627388b1535

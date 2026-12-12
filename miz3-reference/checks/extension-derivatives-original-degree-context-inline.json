@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Multivariate/derivatives.ml": "b23047ec1da84d4434e34ea0e03a1d643105191996dbcae74f9c55459180f38f"
+  },
+  "loads": [
+    "Multivariate/derivatives.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/degree.ml"
+  ],
+  "dependency_checkpoint": "/project/.git/miz3-recovery/dmtcp/derived/derivatives-after-degree-from-metric/derived.json"
+}

@@ -222,6 +222,7 @@ Examples/combin.ml	18	1013	26
 100/cosine.ml	16	1001	24
 Library/bitsize.ml	23	1001	10
 Multivariate/gamma.ml	74	993	69
+Multivariate/derivatives.ml	201	990	30
 Divstep/divstep.ml	10	984	20
 Formal_ineqs/lib/ssrfun.hl	56	961	18
 100/fta.ml	9	909	19
@@ -525,7 +526,6 @@ Model/make.ml	0	0	0
 Multivariate/canal.ml	0	0	0
 Multivariate/complex_database.ml	0	0	0
 Multivariate/degree.ml	0	0	0
-Multivariate/derivatives.ml	0	0	0
 Multivariate/flyspeck.ml	0	0	0
 Multivariate/make.ml	0	0	0
 Multivariate/make_complex.ml	0	0	0

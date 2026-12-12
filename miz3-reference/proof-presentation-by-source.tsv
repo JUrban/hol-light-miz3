@@ -273,6 +273,7 @@ Multivariate/complexes.ml	307	6	5	81	110	63059
 Multivariate/convex.ml	913	72	67	3013	1251	540507
 Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
+Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/gamma.ml	74	3	3	171	249	34140
 Multivariate/geom.ml	97	6	6	117	432	24404
