@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Library/matroids.ml": "92ccb1337392a2555cc819708aa776ff97ebe48a60a064fd3de5d95dca818e7c"
+  },
+  "loads": [
+    "Library/matroids.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Multivariate/make.ml",
+  "original_driver_prefix_sha256": "87878b2fd9575d89ca91bea51644fb53b8a457c56a22d9caf45706082c87c5eb",
+  "original_driver_prefix_bytes": 794,
+  "original_source_sha256": "c89b26ee05910f50c0d150c22af1062686656f66572f9e72216677a6b83a34b0"
+}

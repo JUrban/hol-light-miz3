@@ -1372,7 +1372,6 @@ Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transf
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:320:4:CARNAP:0	7	26	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:457:4:DET_LINEAR_ROWS_VSUM_LEMMA:0	7	25	716
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24006:4:DIMENSION_EXACTLY_RATIONAL_COORDINATES:0	7	24	30
-Library/matroids.ml	@binding:Library/matroids.ml:476:4:MATROID_SPAN_CHAIN:0	7	22	190
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37086:4:ZMAP3_MEASURABLE:0	7	21	9
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37278:4:YMAP2_MEASURABLE:0	7	21	9
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1285:4:Series.sin_infsum:0	7	21	1
@@ -1597,7 +1596,6 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:91:4:modusponens:0	4	6	2
 Examples/hol88.ml	@binding:Examples/hol88.ml:1053:4:LESS_EQ_SUC:0	4	6	2
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:376:4:euclid_scale0:0	4	6	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8906:4:GROUP_ZPOW_REM_ELEMENT_ORDER:0	4	6	5
-Library/matroids.ml	@binding:Library/matroids.ml:1500:4:MATROID_DIM_EMPTY:0	4	6	5
 Library/pocklington.ml	@binding:Library/pocklington.ml:28:4:nat_mod:0	4	6	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:279:4:AND_OR_COMM_lemma:0	4	6	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:380:4:OR_OR_COMM_lemma:0	4	6	1
@@ -1659,7 +1657,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37385:4:CX_
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:125:4:M_taylor.VECTOR_COMPONENT:0	3	9	10
 Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:65:4:Exp_log.neg_exp_infsum:0	3	9	1
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:314:4:HOLDS_IFF_FIXPOINT:0	3	8	1
-Library/matroids.ml	@binding:Library/matroids.ml:575:4:MATROID_STEINITZ_EXCHANGE:0	3	8	93
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:705:4:REAL_SERIES_DIFFS:0	3	8	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:277:4:iff_def:0	3	7	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:63:4:axiom_impiff:0	3	7	1
@@ -1771,6 +1768,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:19259:4:HAS_BOU
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:22899:4:CARATHEODORY_CONFORMAL_EXTENSION_LEMMA:0	0	193	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	0	190	
 EC/jacobian.ml	@binding:EC/jacobian.ml:257:4:JACOBIAN_CURVE_ADD:0	0	181	
+GL/gl.ml	@binding:GL/gl.ml:131:4:GLAXIOMS_TRANSNT_VALID:0	0	181	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:7793:4:MONOTONE_CONVERGENCE_INTERVAL:0	0	179	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:46:FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT:0	0	178	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3068:4:HOMOTOPIC_ON_NEIGHBOURHOOD_INTO_ANR:0	0	175	
@@ -2147,6 +2145,8 @@ Probability/clt.ml	@binding:Probability/clt.ml:10006:4:GENERAL_WEAK_CONVERGENCE_
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9268:4:ENDS_IN_INTERVAL:0	0	34	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13925:4:GROUP_ISOMORPHISM_GROUP_SUM_GEN:0	0	33	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16525:4:GROUP_EXACTNESS_MONOMORPHISM:0	0	33	
+Library/matroids.ml	@binding:Library/matroids.ml:1475:34:MATROID_DIM_GE_FINITE_CARD_EQ:0	0	33	
+Library/matroids.ml	@binding:Library/matroids.ml:1475:4:MATROID_DIM_EQ_FINITE_CARD_EQ:0	0	33	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4824:4:INTEGRAL_DOMAIN_DIVIDES_MUL_SELF:0	0	33	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10525:4:CLOSED_INTERVAL_AS_CONVEX_HULL:0	0	33	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:2087:4:DIMENSION_RELATIVE_FRONTIER_NONDENSE_OPEN:0	0	33	
@@ -2173,6 +2173,7 @@ Probability/distributions.ml	@binding:Probability/distributions.ml:4757:4:LOTUS_
 sets.ml	@binding:sets.ml:1090:4:IN_ELIM_QUAD_THM:0	0	32	
 EC/projective.ml	@binding:EC/projective.ml:193:4:PROJECTIVE_CURVE_NEG:0	0	31	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13854:4:SUBGROUP_ISOMORPHISM_GROUP_SUM_GEN:0	0	31	
+Library/matroids.ml	@binding:Library/matroids.ml:1140:52:MATROID_FINITE_DIM_BASIS:0	0	31	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:1569:4:RING_PRODUCT_CLAUSES:0	0	31	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19068:4:POWSER_VARPOW_MUL_EQ_0:0	0	31	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:919:4:RING_SUM_CLAUSES:0	0	31	
@@ -2216,6 +2217,8 @@ EC/weierstrass.ml	@binding:EC/weierstrass.ml:323:4:GROUP_ENDOMORPHISM_QUADY:0	0	
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:68:5:FINITE_WEIERSTRASS_CURVE:0	0	29	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:153:4:MONTGOMERY_XMAP_EQ_0:0	0	29	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3778:4:GROUP_ISOMORPHISMS_OPPOSITE_GROUP:0	0	29	
+Library/matroids.ml	@binding:Library/matroids.ml:1140:25:MATROID_FINITE_DIM_SUBSET:0	0	29	
+Library/matroids.ml	@binding:Library/matroids.ml:1140:5:MATROID_FINITE_DIM:0	0	29	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5373:4:RING_MONOMORPHISM_EQ:0	0	29	
 Library/words.ml	@binding:Library/words.ml:8700:16:__miz3_local_367080:0	0	29	
 Library/words.ml	@binding:Library/words.ml:8724:16:__miz3_local_368327:0	0	29	
@@ -2718,6 +2721,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:1573:4:THREE_SQ_2MOD4:0	0	15	
 Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	0	15	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	0	15	
+GL/gl.ml	@binding:GL/gl.ml:98:4:LOB_IMP_TRANSNT:0	0	15	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:15056:4:subf_lemma:0	0	15	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:23976:4:shift_inj:0	0	15	
 Library/card.ml	@binding:Library/card.ml:2945:4:CARD_EQ_EXP_INFINITE_FINITE:0	0	15	
@@ -3012,6 +3016,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:2875:4:SUM_GROUP_CLAUSES:
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5262:4:SUBGROUP_OF_GROUP_STABILIZER:0	0	12	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:530:4:GROUP_ZPOW_POW:0	0	12	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8080:4:GROUP_ISOMORPHISM_GROUP_KERNEL_GROUP_IMAGE:0	0	12	
+Library/matroids.ml	@binding:Library/matroids.ml:920:4:SUBMATROID_GEN:0	0	12	
 Library/permutations.ml	@binding:Library/permutations.ml:461:4:RESTRICT_COMPOSE:0	0	12	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:15246:4:BEZOUT_RING_IMP_BEZOUT:0	0	12	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:16450:4:VNREGULAR_PROD_RING:0	0	12	

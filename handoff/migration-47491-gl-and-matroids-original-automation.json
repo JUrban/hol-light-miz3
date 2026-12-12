@@ -1,0 +1,48 @@
+{
+  "tag": "miz3-migration-47491-gl-and-matroids-original-automation",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47491,
+  "files_with_proofs": 459,
+  "complete_file_receipts": 449,
+  "positions_with_original_inventory": 47201,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "proof_provenance": {
+    "proofs": 47491,
+    "exporter_recorded": 6763,
+    "archived_automatic": 31490,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 9015,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "203a34b82aecd99d606414fc9dce16823646742f",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "GL/gl.ml": 140,
+    "Library/matroids.ml": 156
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75088671,
+      "sha256": "b4cecd1704afae02f960a06246098d9a47e696a49c0065fcf6676b3f8305fd85"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 237440247,
+      "sha256": "a52a5dc4d8fcb07803b1e4d74e769529d1f9e43036f76ad195d2975226a5f1d7"
+    },
+    "hol-light-miz3-original-file-coverage-47491.csv": {
+      "bytes": 79414,
+      "sha256": "fdf0842b955d5f56777766edbddf9ddde824a27a7be09efa2f8e1ce1f4fb20df"
+    },
+    "hol-light-miz3-file-evidence-47491.jsonl.gz": {
+      "bytes": 3324447,
+      "sha256": "38cf41f87520e4bdd2711b0d64d7b8cf9735335d4c2e5bb2b2a6ffeace1ec5b6"
+    }
+  }
+}

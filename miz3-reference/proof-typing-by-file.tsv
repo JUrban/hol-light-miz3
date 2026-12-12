@@ -52,7 +52,6 @@ Model/syntax.ml	33	20705	133
 Logic/givensem.ml	45	20350	113
 Jordan/metric_spaces.ml	207	20119	129
 Divstep/idivstep.ml	45	18890	51
-Library/matroids.ml	156	18827	61
 Logic/prolog.ml	23	18713	120
 Arithmetic/arithprov.ml	52	17741	117
 Logic/canon.ml	28	17704	115
@@ -98,7 +97,6 @@ Library/card.ml	286	8969	59
 Library/jacobi.ml	57	8769	84
 100/ceva.ml	7	8590	43
 Formal_ineqs/arith/arith_float.hl	184	8587	50
-GL/gl.ml	140	8510	40
 Formal_ineqs/trig/matan.hl	17	8472	57
 Multivariate/cvectors.ml	273	8410	93
 100/liouville.ml	19	7931	70
@@ -283,6 +281,7 @@ EC/edwards.ml	20	502	2
 Library/bitmatch.ml	24	496	39
 Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
+Library/matroids.ml	156	481	7
 Examples/safetyliveness.ml	3	454	17
 WZ/wz.ml	71	442	23
 Probability/martingales.ml	82	439	11
@@ -314,6 +313,7 @@ miz3/Samples/other_mizs.ml	22	231	16
 EC/weierstrass.ml	14	225	3
 Tutorial/HOL_as_a_functional_programming_language.ml	11	224	19
 100/div3.ml	3	221	8
+GL/gl.ml	140	215	5
 Boyer_Moore/clausal_form.ml	13	213	8
 Geometric_Algebra/quaternions.ml	41	213	4
 Permutation/nummax.ml	12	210	4

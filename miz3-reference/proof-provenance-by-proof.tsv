@@ -11750,146 +11750,146 @@ GL/decid.ml	@binding:GL/decid.ml:329:4:GL_undecidability_of_Godels_formula:0	2d5
 GL/decid.ml	@binding:GL/decid.ml:338:4:GL_reflection_and_iterated_consistency:0	f684546cc750cd1127b97a694952fc7d9776dfc3dcad8dcea1558b1202d5bcdd	unknown	0	
 GL/decid.ml	@binding:GL/decid.ml:346:4:GL_Godel_sentence_equiconsistent_consistency:0	ee6be4ea9de96ce9e4fbdcbd35a103a7452a072e8a474f13de44777ff94a7fdd	unknown	0	
 GL/decid.ml	@binding:GL/decid.ml:354:4:GL_arithmetical_fixpoint:0	7789bd76ef3e32bcf5e006ef50c1645a7a7005e1fd383428c1b0101d360eef75	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:112:4:TRANSNT_IMP_LOB:0	fc7841253c32026d6f2b027b919a9686e80accb812b33083c3bb0add42048894	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:121:4:TRANSNT_EQ_LOB:0	ca059f9de63c971435985abbe75cddc859da99596b2c5aa267b7eeebafc7e86d	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:131:4:GLAXIOMS_TRANSNT_VALID:0	edec7950e6023e599fa9b668758d2534daae37708bac962c559f6da2383cd96b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:143:4:GL_TRANSNT_VALID:0	2e47fbd607187eeeaa73f3efaa3890cddbc86781fd994c08b9ae3f858a757fa9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:160:4:ITF_NT:0	08fa242f70723954390d981b6e511798a5e4a79a20be8a5d52563d567df52a21	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:169:4:GL_ITF_VALID:0	5a07e742e5f7a8f686bf7dc4188601f1e58cc66abc0f3285c38af52dfff064ca	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:176:4:GL_consistent:0	00f4b8754959ab93d3d86a736c7c14c15ed34915bb390133752e6c44cde59c39	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:188:4:GL_iff_imp1:0	9ad178819f1c743bd79128344ea517efda61bb9f951584f60a4efad1af60aff6	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:192:4:GL_iff_imp2:0	b885b07c82e68aa3c06a6eb1c9e93069477734256e4ecd39ba638587e89324fe	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:196:4:GL_imp_antisym:0	5cf911c7f6d0214b7e9dff9fca873887c712984b678ecf91cef34e3e5d45259a	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:200:4:GL_add_assum:0	c9133e99f3114fce60df4441d454252ad1d24ff5275635e218b7476f6154a972	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:204:4:GL_imp_refl_th:0	dca153d02458972053b8a45416c290cf5d1587539b24d24e9562a8b1a6d5131e	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:208:4:GL_imp_add_assum:0	c02ee6910deaaa80472c9cbc39c2cabb3e7491bfa8264683937e8f850e3674c9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:212:4:GL_imp_unduplicate:0	ef65c681be5b98cb87e393f12427b588c579ca6b729a6f4295df25e39e15c9d9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:216:4:GL_imp_trans:0	25abe095821e3d369892ebac9609b4cb6ddead35363a5818f7d12f5875a9fb38	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:220:4:GL_imp_swap:0	644ffe938129b031b814ef2ef91d4cb4cf43c1a6988d078e754c27c7485ff866	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:225:4:GL_imp_trans_chain_2:0	bd570013dfe345797ff62ea0a0838e7851cfe5102fb040cd17f7529d99800f4b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:230:4:GL_imp_trans_th:0	f0c5796986eebe76ca6c2f84b6d82b640c9b6dd48210368113a8d617f3437cfd	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:234:4:GLimp_add_concl:0	2218adde4157532b6f696159e7fda51bae3618b03535587e32156bff4cd03235	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:238:4:GL_imp_trans2:0	df4afaa769339e15808ede3362452af6690cd9c766aff04b04fcab61a8164f5f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:242:4:GL_imp_swap_th:0	4b49c420c0ff9a1dc5220494486a60c97e7943910adbda8f61ed1af1142cdfdf	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:247:4:GL_contrapos:0	8b322a010329cad0ea1367d27b54294dfd0f6da5c34b9b2086ac2b52bf1adde6	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:252:4:GL_imp_truefalse_th:0	e6c4160bc185fb8d293f8e3fe6adea57fe42dbde15d4158ad45204ac473f1bcb	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:256:4:GL_imp_insert:0	1eaddac21991293dfd39399a709cb9b4f3e5294286fb7b689e64c0cd9755f632	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:260:4:GL_imp_mono_th:0	4840de0a4ca7c14053910e31c1d154245315834e5fa661f87d6d7fd8e4a1e111	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:264:4:GL_ex_falso_th:0	f37ea365b1e7a0860aebf5faa55d4ec98c0c85c6aaf1fc1096f5034d240a89a0	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:268:4:GL_ex_falso:0	3e7549cd384ac12e89158891ed08d4d4ae2954f1b7b75daa3eb1701665f4ad4f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:272:4:GL_imp_contr_th:0	2297cb5306c35477eb31db063a777a159f627bbc26ac8d96d33f65e2b8d460e1	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:276:4:GL_contrad:0	d6e99a6927f393d622bdfaa14ed95a99197b8809f135743f6d7c98df40fbbf34	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:281:4:GL_bool_cases:0	35e1b16f788100838013f234fe464c3a6a8cff51a9e52b503a8a28802105e2d4	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:285:4:GL_imp_false_rule:0	b56f6f928987997173fa1604225dcbbda2314a92f8406c90afa281af506fee1b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:292:4:GL_imp_true_rule:0	49cdad8a0fd930145ba7a08f51cabf0aebf1b798ce291ab4bce6ab33655cbeb2	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:298:4:GL_truth_th:0	b2cb7921ae2f2bae35b6d59685a7efe684450426364ada93178352fbe75cccaf	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:302:4:GL_and_left_th:0	20214ea16af7a673b4e308796be4de7a2efee4f9a4042e0d4a58438156bb433a	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:307:4:GL_and_right_th:0	395fdf97baea9d830cd94e46c7c903e81ea5f4cc961e23dbc8dddf52de1c28d9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:312:4:GL_and_pair_th:0	a4b15c31147e213d71f0bb0885c8db54601bd8e71daf7861bd2a64b121d203dd	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:317:4:GL_and:0	21f1337f4b5064017e85af6ea0796e2986e7da2af39c8e25ff725b9f42f0f93c	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:321:4:GL_and_elim:0	592532e0c43f5964e00a19983ec99ceed7ac99452fde5250681e4cb4413f4c0c	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:325:4:GL_shunt:0	3d49f355b2fa2d105076c04074c167edc1f4fb77ee95ed408e957fc044b77265	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:329:4:GL_ante_conj:0	56f06396bd13423008717a3ab57c9f4ddc11000da75eeae9373002da4c344154	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:333:4:GL_modusponens_th:0	f550f10ace2a471ab917c973cda062a20b4bbea674da7bdde6094a47842eb97a	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:337:4:GL_not_not_false_th:0	30421209560ad22bd15b77edea32188799d988042324b2286c7e0fa3df1110ed	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:341:4:GL_iff_sym:0	5ec3c1d4bcb6f621f8c877d26de91341f0c2d9ad0a5e0ae2a1d62e2e950821a0	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:345:4:GL_iff_trans:0	16c0be610a78fc3685b0c14ab5a9d07abb5d5cbf2046e28c67e2fa35a8be4ece	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:349:4:GL_not_not_th:0	3e90507bdd7ab6a290ad118b6da9c0a42e880d4c3f9379bf18dfc72c1b42b2f9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:354:4:GL_contrapos_eq:0	01b14351977b099a7959f2bd812c401c7000adfbb8e2c68cf2734e0dd38784f2	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:359:4:GL_or_left_th:0	f01a4fcd5eee564ad40d2f9cec6748587b8e2709b70af561844de88c0688efee	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:364:4:GL_or_right_th:0	8b3f373d87174cb926a02f75e9945f59a4710c369939a20582a99a74a8e4b913	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:369:4:GL_ante_disj:0	a10ff08d11767931c17009a3b2d51a61f17bd25c7a5021db1114d15f7f4a023f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:377:4:GL_iff_def_th:0	8c38fb66cb3ace566e9b4ca227e358b2585838697e2dbddbae3bd1ebdb2ea4b5	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:383:4:GL_iff_refl_th:0	54abc230800e954a12888b46294a4800047ccde427fcc5c9dbfe84916397d9d0	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:387:4:GL_imp_box:0	0e79cf44c39624e9d70b38ed78e053952845e370e41f28c538d93a297165a0da	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:38:4:GL_axiom_addimp:0	f5ab39bbb4f21d2d880a3924b1c9b429ea48856f8efde3cd5117770336748974	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:391:4:GL_box_moduspones:0	07725dbef869595a8a4dd653912ccab46c131c22c86490292cc6cbcee576b5f0	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:395:4:GL_box_and:0	2b6ae107d62c47cbcba2cc4264b4a1048c6a3187ae78b09112119f6e872b710e	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:400:5:GL_box_and_inv:0	4fb43b2d2473b905e837a6258e0fef20cefa836225d53c35bc6f45eb26cfa5f9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:405:4:GL_and_comm:0	8ca22c3161a3fd27cf173eb1566303212f7f0942c9f38a9b6651d207765a0b17	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:409:4:GL_and_assoc:0	7959ce03c0022d8f83de42c72ab9cf169574f6a0e0ebe20904b438c7d4618e8b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:413:4:GL_disj_imp:0	c0d0fcd75b7f5ec69c31b94dd822e7590739a3df236840fcd90bca1b5ede059d	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:417:4:GL_or_elim:0	91e450eda17a3491a159ff3449e3be6bd757d2d5b9661d173fe639ed889dc7cd	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:421:4:GL_or_comm:0	928c9677e229df1168497f0cd136996e0a414d5808afe7d7fc7cdacb7289249f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:425:4:GL_or_assoc:0	b8f080450e321a21117cff9e555704173ed01dd14b8a7ff7e8080defe52813ad	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:429:4:GL_or_intror:0	5012d1e6636708d49accba06ca0fc41c7ed332a691e1c50a6ef6a5442d1563ca	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:42:4:GL_axiom_distribimp:0	736493b24b26ade16c35daccaa9c5a90c5101107758a38f60cc995f4435ac26f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:433:4:GL_or_introl:0	e792fce54706407f9ef16a0b01c160039fe2947e0b4a513db0ab66513ee803de	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:437:4:GL_or_transl:0	c8406f3ea596192727062f4c65a32828acbbf626628babc2b81b97c00551f5a3	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:441:4:GL_or_transr:0	e660aad2315cfe9a3c73cb43c637271e0f1c8093274e86b176340a638950c993	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:445:4:GL_frege:0	9643858fa9abe95a7df972d8e2557be57a5dbf1f4f7f2716f6b737f2cce91034	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:449:4:GL_and_intro:0	6b3875b5ab135d580d856a96c9ba3e7b8a76347512bfd6a337fe7a54c1673554	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:453:4:GL_not_def:0	af8a52086466790620862df8a0d7894e6f73dbca74032d9960e67171c40efc2d	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:457:4:GL_NC:0	e1723129047c642717a705723f57df1360b616b3d38e8d2288e8da00b20b4101	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:461:6:GL_nc_th:0	2e2f374be161887c1723993cba2e198e05b62e39c0cccbd7735906e72f89905b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:466:4:GL_imp_clauses:0	98e7c634350ab6ea36f08d8fd95cdccd74cb06742501d6777de3aa84c0508b3d	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:46:4:GL_axiom_doubleneg:0	815cae4164c2aa921acb93b60c2a14227ed846b1b4862e78c4fff6d8c558d3cd	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:476:4:GL_and_left_true_th:0	fb88c93a059ca2f988fcba2382f72c6bf2603bfa406a5162759add1494581f9d	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:482:4:GL_or_and_distr:0	5edf395ebae3539ea02be8dd75a4b2dde3b957e44a6026af912e829e31356d6a	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:492:4:GL_and_or_distr:0	53f16be8a5b40c6ee3a29d41fe12cf1202e4673e99b8aaabaa573bae904d59f9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:500:4:GL_or_and_distr_inv:0	2a2435fbcffb54731e878a22ea9a619d56924d7ee93070ed834794873ab93e3c	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:509:4:GL_or_and_distr_equiv:0	5e0e589575a30fc68d97a005962b09f1642bda0a0b71d48f258fe09e1d556e5d	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:50:4:GL_axiom_iffimp1:0	6ff30e1bd190ec780169634e7a2c7241e6757ec0027372626120f8b0b2dfbba5	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:513:4:GL_and_or_distr_inv_prelim:0	1ccc65f37257aca7a777c495f82963b5261762d6eca330bfb75fb8e023771e35	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:521:4:GL_and_or_distr_inv:0	f4a9d3d5bdc6e458077070fb1587d02a0a0f863c5194ddb0f00ba093ddfc2265	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:533:4:GL_and_or_distr_equiv:0	51458ed8d6a2ca500f366a37f76b372a895d5cd3ae32035da8afd4c003c85bf8	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:537:4:GL_DOUBLENEG_CL:0	168f24c67ef8f52cff7a00ff2aeb69c8b5de9d4a6c21dda9d2ce3406161a488f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:541:4:GL_DOUBLENEG:0	4396e31451a1aa79fce0ec730112077c6f4f1d4b6b4c931945d1d608cb94a885	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:545:4:GL_and_eq_or:0	0ff3fdd94fc5694b7548b999240154feeafb68d6bf72dd397e6074a29b7dea4b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:549:4:GL_tnd_th:0	356014b88b095a2574967cacf972f02d9e35d2bef1dc7a7edf873fced6ef8589	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:54:4:GL_axiom_iffimp2:0	52eefa3871adb33484a2d1a0d7877cbeb8366b5b64797918af4edf1546b36d93	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:554:4:GL_iff_mp:0	3d052b6f8f6c6691a77152c45db8c0562625cef595fbbcc1430cc5323e777eab	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:558:4:GL_and_subst:0	17b54ec0c12f0bea3abdfc925e16176141a63ac79baca03b88a8fefa6f8d4ede	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:564:4:GL_imp_mono_th:0	8ac312929a2932001d5af58e63e991c2e7e3b253e72565fe0a28e2c3349d6e33	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:569:4:GL_imp_mono:0	184599914c76cd3d7061bce629291686da2531948fbb6026192092ad8781eceb	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:574:4:GL_iff:0	3877421759eae59a533c423ec144a8e0143617fc235b85686d2306b43639d363	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:578:4:GL_iff_def:0	e43a2824f7d93c5682bf43a7b93d0798d775a22a9b600246f28a751f62960d94	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:584:4:GL_not_subst:0	8ba2ef5ae276a49fcee6efc8a24bda3a4b4d70f36123c169f42e2c8ad1b75841	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:588:4:GL_and_rigth_true_th:0	a7a4995fff16eaa26fabf200af32be2141fb0360ccb19a04efdea96422fd7a1a	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:58:4:GL_axiom_impiff:0	747d459b57f26aad9b158ee5bdd9116403e445bcd6ac216662f4958097f7ae51	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:596:4:GL_and_comm_th:0	24fd77ccb917bf1cccf6dc0bbef29b310c122dc64d65ff930845704089aa5782	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:602:4:GL_and_assoc_th:0	4da0d7e40f3ee647280169689030efab696952a8e35306e0027966fc7a4c2cfe	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:608:4:GL_and_subst_th:0	f0731f77f995a5beaf2b6ab84bc030972bc609af5180b245883fd95074329cf4	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:621:4:GL_imp_subst:0	5cd3e3bbedd48f1fd53361906e383a171b741689f02ce106d8f467e8f6cd389b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:62:4:GL_axiom_true:0	775264f403ff2eaea098527bec0669e703d9af4fb395dc44f5fafe8427df3f32	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:633:4:GL_de_morgan_and_th:0	207876cb1c5537ff22b89551f0550aa244d5195bc9fd3b3b9599b83e2db49f58	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:642:4:GL_iff_sym_th:0	08f2845a78d7c9f6d05dd58067f4773e9ed49e3551120b50573a10cc5eaba17b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:650:4:GL_iff_true_th:0	6ac6b8de82ff43dfec57bbb13859553c97ea6ab5780ba5d6eb2b749678c6a0c4	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:66:4:GL_axiom_not:0	2ec5879bf54071fd00f9fa3330f578e87cec6b4147b8fe403b00dc984c3dd69d	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:671:4:GL_or_subst_th:0	00e6fb662883cad910c926d71d438bf206bf7abc91fd54a8a63ac510c11c8073	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:687:4:GL_or_subst_right:0	cce140e70dd9e76edc2bbda0d65b3ea9f9d33734229db1d009f162e9c85b9346	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:692:4:GL_or_rid_th:0	0279354c808a0b9a6afb43f9b158a12edb44125b78dd9d1d85d3afd422bd3fe6	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:698:4:GL_or_lid_th:0	4818ac1d8c05e8efa9e307f791ec97d9a4dacd7f3b9abea1658e4279c0c064ef	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:704:4:GL_or_assoc_left_th:0	7cfe4ecb40b3dfcb49afd9af0c5239f2488bd5ee9b62d5fd769e14d1cf62725f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:709:4:GL_or_assoc_right_th:0	612ab328cad0d97e1b5dc1dfb0bcfd7eff6f55d2e6f0960d5b6f6356329e50d1	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:70:4:GL_axiom_and:0	f00b793dc5b31e4d342d197e9470ad2508cbf236c876b4727d8d3c80fd7f08b3	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:714:4:GL_or_assoc_th:0	b792c69f45037a60776b6c71042869a2366431835f1941e475c6a9f342c53eb0	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:718:4:GL_and_or_ldistrib_th:0	4aa8be6bdf7f073ea88bc5052c6f0b556d190eca4083bc6bf4d17451751a577e	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:731:4:GL_not_true_th:0	d2c5786867ba0e0b3c3708fd3a8257ad7fbc82da401920156aac0402d05b8901	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:738:4:GL_and_subst_right_th:0	fe3110cec4128bb60b2ea8b82b41f407bd917e1a64bbe05c7dc7579d445c28a6	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:74:4:GL_axiom_or:0	3f5a58baa0c8733617d7c183964e7b1333ef34b6ddf2a8c18a42a485a7befd5a	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:763:4:GL_and_subst_left_th:0	0ef2db01466e0f9861b822dc83aeb5733e6e41f5db55cf9a749a2dc7a35f41cc	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:788:4:GL_contrapos_th:0	7080e2c43dfe89a399809b93ce9e01406c9368fac42a6f02560e26dbd49eb962	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:78:4:GL_axiom_boximp:0	b3892f1445fb0777aed1d04fe2d0585276e59e79fd62b09a89d1bef7ad0d37df	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:798:4:GL_contrapos_eq_th:0	9f21ccd2420c084c720171540d20e5f564ce18baa51e5d85bdb802579544aaf8	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:808:4:GL_iff_sym_th:0	1cd477f734ee40f04059d9fa41e5410e24c4d5fd2a19b56b093afa89edb2b7f3	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:818:4:GL_de_morgan_or_th:0	cec7045e49fa12bbe9a2bb464ad8758a1f337000fcafacc7f9cbab49e04c2fd9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:825:4:GL_crysippus_th:0	821939c918b7ed3a01c04b36d302716ce3f1d0b8a1997d1b94843035b5a17ad9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:82:4:GL_axiom_lob:0	c829f91e15e77c72cdcbbfe9a017fb1b9c856e1e9de350392ae16e6e6c547c54	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:853:4:SUBST_IMP:0	30313c4e10e554ec648ab1a7c0dbe82ec2b060aa693c73cfc34a0699860ba5ae	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:863:4:SUBSTITUTION_LEMMA:0	76ddb6e9b020ad36ab7cc6d1616aff17e9f278c4e473d1ac8fe57a9a6e6cfaea	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:86:4:GL_modusponens:0	d30b6ab054e33bdd82a67be2a82cdc7bd71bbc7bc98bca9e3fe7e8d5c16bc1cd	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:871:4:GL_iff_subst:0	ad73b9e03ddd69727c8072059cf7af06d9897178e4fbc51e448cc1bc0c24619f	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:900:4:GL_box_iff_th:0	e3be3ea4c1cf67ebc63357df63191fccd78d5f82b3b212b423b514db5557fab6	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:90:4:GL_necessitation:0	692c4f965aeafbcbf638a118b049b1dc29eb789da562afed427c2d9e2b57ffd5	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:913:4:GL_box_iff:0	0b1a715d1ccae556abedae11a533f826d946df7856a2a0b55577cfed6b3fbf4b	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:925:4:GL_box_subst:0	4c4e0fa28d12ed88eb33b66c8e14481ae50617722316027f4191955c6de6a5d9	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:929:4:SUBST_IFF:0	ae1fdf7f8dcbccfc3888c0b7766c32991e1955207c069a2a57140b8b80e15d90	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:945:4:GL_box_and_th:0	48c1793a64c6993cab8867a29985b436e719731147e01200a03837837530b8d7	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:949:4:GL_box_and_inv_th:0	0d9810ca3816a5bde4fa08d45852a4ec218213e818d76065a6d16ac4c7d8d5bb	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:954:4:GL_schema_4:0	5ae441745d897848c88cddea44d8d04db06047336ed20f9df1ed48e8c4f87690	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:959:4:GL_dot_box:0	5edf3bc48f97260edf5269f81a1bcd8888394e70fc5b8b062243c205e0c896a7	unknown	0	
-GL/gl.ml	@binding:GL/gl.ml:98:4:LOB_IMP_TRANSNT:0	de1e64bb8a029391069155948730af1f2990ae39bfdca7d95153dce0d30e5993	unknown	0	
+GL/gl.ml	@binding:GL/gl.ml:112:4:TRANSNT_IMP_LOB:0	0a162086ef59c6ab10346020f8789483e0b6c3ad732a5652eb16e77b41424e8b	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:121:4:TRANSNT_EQ_LOB:0	886352e1eb221ec8224f646594fa497d20b8b73fc94860f01ae6991c5561abc4	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:131:4:GLAXIOMS_TRANSNT_VALID:0	a87b193eaf27f8eb7ad059547f44ddb8d14656b98c8b2b9225582cabd7b66d16	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:143:4:GL_TRANSNT_VALID:0	2d9617207b01cad4f405171e9d77d4e149ec643ed45d42467e42c331ae033415	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:160:4:ITF_NT:0	90c67eec87fb54a7a5ef540c57fd28d3b4388f6b4b1085fbec7d83716bc9c44c	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:169:4:GL_ITF_VALID:0	ff46cae5fe690fac1a0cba451d4c782b40d5ce2ac1f26250e98cc2601f522e33	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:176:4:GL_consistent:0	f58ca6467b87a59243b363cc029f784c76e31d5bfa1437c5bb43d5d024f60e22	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:188:4:GL_iff_imp1:0	d10fa1be9cca8bd00e6d9a96a1dc4cf7129012e2b787a6c42c9a66f83ae19472	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:192:4:GL_iff_imp2:0	f50d4ffe647df374d10845da85fcc1a471995e2b8b10df8c75552dd124e4b6ae	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:196:4:GL_imp_antisym:0	12240e120cfc1f609a1f8e72d5c4bfa1c96bf8718ad8642c7ac7ecd720f22e37	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:200:4:GL_add_assum:0	fa433e20185e4e82a96b6170adc0215a0886068d162c92978cf66c7ee7ae3f1f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:204:4:GL_imp_refl_th:0	b982542f94dafc40d0381610481bb03c73b0d37d3181ad2079a8f81f6a624f5b	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:208:4:GL_imp_add_assum:0	8db482d908e8ae8f292694160434661cdc905b46016589568e0cd25774928082	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:212:4:GL_imp_unduplicate:0	4a0ddb3b7bfe8a2af71008cf4a5bb9475c176e7fb874617fe3c649834fbd2562	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:216:4:GL_imp_trans:0	79aec04b09e2ba326b3a21415754338dc072ff066f9ad9c89d7c81c97b93870a	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:220:4:GL_imp_swap:0	99c229ae703a40d133c993a1abe2367377d5fd59a076a8d5fed31fb7d9d15837	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:225:4:GL_imp_trans_chain_2:0	c0bbfb21241dd0713ee4a0369d1d6f4a70fc4e82fd70ff0036c4c2f5eca04058	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:230:4:GL_imp_trans_th:0	5db9ffe771289b13842d5bd0552386274392d80efe32520b022642d04c607001	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:234:4:GLimp_add_concl:0	9dc074e212810a01aaa24ebd3bc259e722020df5df57d66c6666d2fb03b6c449	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:238:4:GL_imp_trans2:0	374abcd6fc72f7bcb0ea631b066336a7f712a4c5adf21db5fb26c8dbe491b48c	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:242:4:GL_imp_swap_th:0	d1fbeb911af5fa13fa181a8e8d0b9dfe8103cdfb55dfbe8acd548aa007cd7e52	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:247:4:GL_contrapos:0	401fa6fc583726a7be14697d2de698a8c3b75145f160f00588bbadc05a70a718	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:252:4:GL_imp_truefalse_th:0	6729d4e5dd14ecd889865374900334fdc9a7725c50ea0b76264d3de76a742ae8	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:256:4:GL_imp_insert:0	5eb4379ec75795637ee01d45c9252f758668a555a54ddbde96d5bf3c94685ba4	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:260:4:GL_imp_mono_th:0	e906642a7baca7f1f3359c23407b9c78b7f94adf3865e94c6d8356c613218892	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:264:4:GL_ex_falso_th:0	8cfd0dde69a286faaa2d57907c41d348e3950c833799c59782e2c69589a8178e	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:268:4:GL_ex_falso:0	22b43046e04e218be55a3666830b8416931f7ce1e8740d16cc752cf72f86fa5a	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:272:4:GL_imp_contr_th:0	4cad7e5edb487ab13576cf8e34742992c8ba564404cb23203cf4f2b92c37c60c	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:276:4:GL_contrad:0	68da77c5a059c7d00ec03f40a4da5c2f82af6757b37d54e3afc7762a9af5b7b8	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:281:4:GL_bool_cases:0	de0a3f9be66b9e31d959e13145a52047aa098507fab36e14d092298541edeb6f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:285:4:GL_imp_false_rule:0	507b941a27b1defa4bdd7a2bffc0cb0d336c11eeda332a1d2e8c14756deb38b8	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:292:4:GL_imp_true_rule:0	9af2c743acf9a282a6c7057830ae4b1f9458804119661f1eeab3a6bb88eabcd6	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:298:4:GL_truth_th:0	5b1d16444e8b0bdddfdbcb4de82f752681b1d21f69091f602e179d5bc7b5f398	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:302:4:GL_and_left_th:0	99a435ac9f0826bc4a51c61f26cb2459f82c38f069d9ee02e40cdc05aa0b2b74	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:307:4:GL_and_right_th:0	b67ecfd297fd0645dde465469bcb82596612d6956d9cab84703bb6daaf58ddcd	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:312:4:GL_and_pair_th:0	6b11140b6dd8fa1ed753d755bfa5417ae3b6c8693c42b7ae4fe2457116e70883	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:317:4:GL_and:0	42cf31a7b9ed9683305ea5c78dab183f865fd66c036b60c389d176232418410d	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:321:4:GL_and_elim:0	c6ab980561ec60a448748aa4eb707e6eaa18b6b106217ade563790a12330a259	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:325:4:GL_shunt:0	ce64303e66e039c89b3e5545b207c65f2f136206573a6eec2b0024c46b12813c	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:329:4:GL_ante_conj:0	1219c87e8e3dc75c8a317dcf809ac178a11e7e74ecb37b160b89d90cb4e021b2	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:333:4:GL_modusponens_th:0	d3c6db3a815c483a17351ea9c4a945252e5cb9fb746a954393388aed314c1983	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:337:4:GL_not_not_false_th:0	6096d5f7e2706d129129601fbce4d5bf6c5d843df27d26e3234b98c5a37dae4f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:341:4:GL_iff_sym:0	bca433cf411141eeb8d2fc32508ebfdb71a2e87861fb12f31655e1738302b522	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:345:4:GL_iff_trans:0	752c7039b2e77944622ee847fc82986baaedf722d5fd94419cd557d530ed66af	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:349:4:GL_not_not_th:0	5b28873f4307fd31316d4dbf04de7d6c675603dfd7f6e47795e9e4f2f405e442	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:354:4:GL_contrapos_eq:0	26800c9877f364a7d8ef52ee2ad7bb12e5bbac2d1044510bfa1a58c09e1a0737	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:359:4:GL_or_left_th:0	dac09107bb1e839c167d712cf063fa678c44ff32a5d0e09ab6ed39c45d2c92be	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:364:4:GL_or_right_th:0	8f020869ba73f97cab82f04aacf079963608a096be096127a40795e41d2f88b1	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:369:4:GL_ante_disj:0	4c64b63ed4c7061399f596ce86d7ef6f81105220c76291405c04fcf8086f98f1	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:377:4:GL_iff_def_th:0	dbb16a4553473bcb5f8de6a1cf957e70432c6e168d14cc157545680dfcfe816b	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:383:4:GL_iff_refl_th:0	b9ad7045a8fd378f39c6bd4ad566114a6505593f1ebaefd1e26ea96168a270ec	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:387:4:GL_imp_box:0	29711ef644bd6ba3d039d4eedb509a1af2193187861f6ad59284f9ee498dbe91	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:38:4:GL_axiom_addimp:0	96b409f4932aee2187e801c83d8c6dff5424adf7b8f626db432500dbf500cafd	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:391:4:GL_box_moduspones:0	ecf5c6598590a82380034ec8496ff5dcc1be11be7628403e36130fece578264a	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:395:4:GL_box_and:0	74ab42daeabba1fae802572b9b19ce42d210bc687f12dd28f80d16274f317acd	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:400:5:GL_box_and_inv:0	ee0be66bcfac6f1c3e155354ec315dab740ab776e6e0b17b5351220c4df146ed	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:405:4:GL_and_comm:0	5f7c57c6d1c306bf95b3c12b8ac30a5ad444463d947ea7dacc7c8cddda45f29c	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:409:4:GL_and_assoc:0	423dc6e45908a85e7620f089886361d1484f700fa6c43b09737a65cde7373ae7	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:413:4:GL_disj_imp:0	b8192eef1b2238d45dc32ddf21a3e6fc0b7cf0b3d07177724b00196db1f88ce1	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:417:4:GL_or_elim:0	2ea9c2f946523122e1ee0b660b33911ff10a34b078348fa2875c16c2a169340a	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:421:4:GL_or_comm:0	76d688d4a794862f9afa366d54e7974a790ca5c53268ad18db65d531c01d5190	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:425:4:GL_or_assoc:0	0f9aa7e31936d47852d13a5a1ce688005114a33bfa4ee30a964c4366b2a01a6d	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:429:4:GL_or_intror:0	f94016f0886c3352c502cb61ffe8efa123bf90c5c18b661832006b156a7b0f63	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:42:4:GL_axiom_distribimp:0	0986a0c1ed2ca6df5e3148fa8f84ac630e4ad8c7292f5f1a2abd3b357a6cfd96	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:433:4:GL_or_introl:0	575653705a2916e275fdb27848b0663d3c3dc4a443fd0808327628261f49aa32	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:437:4:GL_or_transl:0	f88824ce5eab7910b4ba4838f7bc370b5b953bf4e4aa3837b6f1a4a6f7b882d2	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:441:4:GL_or_transr:0	72dbb220f698863934131797ce4352014cf60a2272e930013b90bb1b70472388	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:445:4:GL_frege:0	1036fa552a89a0155384cc07f527b176cfd0686179f7d78142865a6d854cad40	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:449:4:GL_and_intro:0	71a36704b239b61718e9bb102eeb236123579a3bd7b0de28fa4369a5d586fe94	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:453:4:GL_not_def:0	acfff5e3fbccc8eaf81d007f1d898f173422d4707a9b35a5b6c6ad15c5e57f19	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:457:4:GL_NC:0	4783c14bb6b12f241107e85009bbf65f24267c1b1f2c0eb3c6003db10a1a9a56	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:461:6:GL_nc_th:0	3621e901030511b192d9031f5128e13dfcd462c0c6655ee4635499f4a2d92145	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:466:4:GL_imp_clauses:0	a3a2f8c58c3d127e925170f0a69ad7d32a4590b46d2e7260e4090bd1c59f8826	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:46:4:GL_axiom_doubleneg:0	95bc85fe509e56c91ae6ce7bf695909620e14b6ea691ada06cdbd70a337e4982	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:476:4:GL_and_left_true_th:0	8395fab8e5dd9825a8fc0955009e5ff6234901fe5c9a2de2cc4813a7ab40540b	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:482:4:GL_or_and_distr:0	f3ec30a65de82cb884b426f6fbf5197bd74e524366155083148ed4e878a53b46	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:492:4:GL_and_or_distr:0	8d01c36ba0104e22e9368b389749c5402ff45e0554b2d98c3056c33ccae8ba91	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:500:4:GL_or_and_distr_inv:0	58f8c08d24f643e01eca0bb69b895d050996987ee2bbe82278f6313bc489f522	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:509:4:GL_or_and_distr_equiv:0	bcd626947f47d58a0204562253e60309215f53e51d186fe303716a970d88ec72	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:50:4:GL_axiom_iffimp1:0	47e8d7fdf77ac9df1e589e1030e338d71c6e1ab8a4a80f487a83deb8d847c6c7	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:513:4:GL_and_or_distr_inv_prelim:0	9599a2c3f1072a5a946bdf7434a78f87c3067d38a67825dab28624249db23d22	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:521:4:GL_and_or_distr_inv:0	7cab91cb16a77e8df43812d6bc1ca189197ef822d8802d7bd5bb6abefcc443c2	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:533:4:GL_and_or_distr_equiv:0	2bde8bb90c765f49649fcbb0036f2b3120a5893a566e8fe310f2ee8b18ff6c79	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:537:4:GL_DOUBLENEG_CL:0	b860a79741c01e8786548ab4e7c4a3089e28e7b07d9131b8186599a91b0966e8	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:541:4:GL_DOUBLENEG:0	1ee29170d1ee6794f8bba27c44dad72b23493e3c2e125ae3646dbba6f8339421	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:545:4:GL_and_eq_or:0	cea3bddbe1191d0f04bac9467fda561b81f5325b7413617cc17549bd60e63a5e	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:549:4:GL_tnd_th:0	02fa0d0dd0ab5035619e0bf639c72d2bd282795e74b72eeaa860d13c3034416d	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:54:4:GL_axiom_iffimp2:0	9cbb57afc686e349cacbf0a0fe603b83e04f94f4c4f4aa40d21939e868dd0f3e	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:554:4:GL_iff_mp:0	158825f525c014ec748e484e71d5c309cc692d1d3ceffbfcaae23252e9f73725	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:558:4:GL_and_subst:0	919c6034325d4a3b28347c4421f34e425e93f4400b102c348c1a4173c6e55515	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:564:4:GL_imp_mono_th:0	f03c05d39952e67e3218b9134545e6a8b1cf4cc9a4865037c566b22c7820da35	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:569:4:GL_imp_mono:0	f1d61eb69582f6553421465eb0be94236b5e4a69e7c844a0621d8ddb931344d2	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:574:4:GL_iff:0	b3edeafcf57593e360abaac375bde39f6ff1d6266e660e1fcfc23668dd36af37	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:578:4:GL_iff_def:0	e711052762b1e7654d1a9e49f6564ad13bd6033444cb504833bb7ea22a0e0bd3	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:584:4:GL_not_subst:0	210ee75d0385bb30ffc519f6dcdc058af23a7be769ad8638542cbd7561e5a81a	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:588:4:GL_and_rigth_true_th:0	dd498af9feae008743dcc0b03c6b78bd8276eab3277676def1043342c7948d06	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:58:4:GL_axiom_impiff:0	aba4ba9ca6cbb97bbe16c0c66790b2693dc3d9c4f45aa636ab27b59c53b9a96f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:596:4:GL_and_comm_th:0	b4b98a95717b26f1f784a1333a9695aaff968f6792e780b814048485476c5c6f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:602:4:GL_and_assoc_th:0	88f54db969df40a966ff2eb904117dea52158b36e38efce3565a5c0b40d81a37	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:608:4:GL_and_subst_th:0	433038b1c24aafe6f8118133c07b95e428a793fa1a8a2177718c73a726e9076d	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:621:4:GL_imp_subst:0	29dc27b47313e36810e27c2a17d5eda429017f0288ffd8c79421d4b3bd9fb271	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:62:4:GL_axiom_true:0	959ba76de2e93ae419bd31836fb6ebf7bdb09f2a4a3a3a977609eed2ed4a0d0d	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:633:4:GL_de_morgan_and_th:0	65eb93c7541ae9cf25b0fe57fb40d6f11c34877df4c479b28230bd148d4ca816	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:642:4:GL_iff_sym_th:0	1d259da971c583c0c3991f7782952eadf755469a05bbcc866871efd552e3639f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:650:4:GL_iff_true_th:0	25dd36ccdb02d26e43352523e8ef249c7ccc75f84116a26b1d80361854c2336a	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:66:4:GL_axiom_not:0	2aff00221d7b69af7db5b314c39b0043493f6a494e47261e6cba620b0cd00890	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:671:4:GL_or_subst_th:0	0d3b44b5282e8fa9404045f5e528fb69c67ed93ddcd5169fa368848470feee6f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:687:4:GL_or_subst_right:0	fdc2458f9fc32605161d62046170e1e2769f6616e3e86106955ec84a4abd11ca	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:692:4:GL_or_rid_th:0	e31a1e02d55d3261d54be38dbed1bbddf85d52596caabadf5ac9d591fb68d7fc	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:698:4:GL_or_lid_th:0	c96fa7482a7cefc294e64bdac47c1fbece50d4b4f857dab17566a25c8a3cb362	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:704:4:GL_or_assoc_left_th:0	ef077d4028b8896efca6b71c9aa1716ec5eb45db4363eff3a51e8e303b48f968	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:709:4:GL_or_assoc_right_th:0	3031f2e5da6bf269c760e36b00658db140a3953322f612e2270bd04c532c9153	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:70:4:GL_axiom_and:0	0e99382f5d0219d5e6da97f95f272da1c4ed6f16e91cd290ab738e2b941dee8a	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:714:4:GL_or_assoc_th:0	95584b14475f5ac18bcd3cf35b75a4e4ca650ebf6bf04dd1fbb96c06b3cb491b	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:718:4:GL_and_or_ldistrib_th:0	30ace1b1d32ccac57ba5d1d7c533507a18bd0ad5e7361d6f1d3a8b0e73d612ed	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:731:4:GL_not_true_th:0	5e4940de9d9d8b39bbb711f3d0c2313de77f6e7ae0eb34295f0bfa5aaec4ce0d	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:738:4:GL_and_subst_right_th:0	1f5e7d959abcbc543f54e18098e34ec1f501a2d917a98b9a34e605e6802e853e	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:74:4:GL_axiom_or:0	172994ae1def99b3f7c5a15e60f81512bec3a0d2ca08d75f061970fbac451be1	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:763:4:GL_and_subst_left_th:0	653dbb35fcff2d87d7542e4f3910f69810f22d6c2a0ab03f3beb47faa0716da2	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:788:4:GL_contrapos_th:0	f047441482da2a04a18bc93693065f60fc2448e400a070440818808b7222f80b	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:78:4:GL_axiom_boximp:0	9cd93262d0d3118b84885e560b24cb84061b08b2bc44705f86cf533a4d13d936	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:798:4:GL_contrapos_eq_th:0	46f7b2358c6eb2ff58dea738620d36a46c7f96d04f6db815e2d4c2fe2179a315	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:808:4:GL_iff_sym_th:0	e83dce1ed8cd16f4287aed2b81b94204cc40c94708a72abfaae067b02ab4673d	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:818:4:GL_de_morgan_or_th:0	cbf941bbf223f170f33617d6a0f662be936e64dd54dfe59a6ab5440b56d02b47	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:825:4:GL_crysippus_th:0	45d450c057a7e3f81f0620dbf56b3d63090ed45c4a0beb0c5792bacae83c4ed6	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:82:4:GL_axiom_lob:0	bd4d86d16076a85e5b99739f42a36a49ea66c597aeb95f2a9d366803340221c5	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:853:4:SUBST_IMP:0	ef0ca41a698a0429adc3441b59611610b3fdb931fe4106948cbff232d99cdd12	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:863:4:SUBSTITUTION_LEMMA:0	86b7b43407237e6f7b71f0ccc4f711636ccde15acd0e0b3600fa81f3f61bc1e1	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:86:4:GL_modusponens:0	ba53412474203ae77bc28d0108f752778f708d0e9c065644e3d5cbebecbe6e79	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:871:4:GL_iff_subst:0	93781b8a844945baf830d45f53b3b561c83c457da4fa1e905fc4108f8814830b	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:900:4:GL_box_iff_th:0	6077ea6eed8838e84f38ad53762b3258ec55ab59c257a96c03cba951c42a783f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:90:4:GL_necessitation:0	6488808e0145bdc586c284c92759466a8179b68965a653bed8d59ef6577a4718	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:913:4:GL_box_iff:0	e23dc2f71bf8c881913e9b06fe96f9b5f38155139ab80b34a7ac3d1cc5a1f36f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:925:4:GL_box_subst:0	470e7b891162d87cfde00b5fe81cc03cc3895d079547bd819f7f6ac072931250	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:929:4:SUBST_IFF:0	3e09acba9f37dd982af80e404ef5ea114406c854366fd73f8d453d73ce20c631	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:945:4:GL_box_and_th:0	2c22af74f759d540541a2b6d0529c0fb20e18f0d4643c9e30d471a590b9d23c8	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:949:4:GL_box_and_inv_th:0	4cb5993b484e7b4632c4893cb2a1af63e1bddaf27a69a7dd85b780d224bc168f	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:954:4:GL_schema_4:0	7334b8b3c39b9132f52da391cc70b376fd7afb4db7bf4dc4dafee44de61d1993	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:959:4:GL_dot_box:0	6ab930b16b4983e8e17735c512c829e63beeb2de956cfc132c423aaa06c7ab14	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
+GL/gl.ml	@binding:GL/gl.ml:98:4:LOB_IMP_TRANSNT:0	ab36d33bc6f420edd92b653bde1bbd1f0a93ab833852dbbb32dec5c38a3291a1	archived_automatic	0	runs/gl-original-driver-unclassified-automation/698732ad930135d9c9ea/proofs/results.tsv
 GL/k4lr.ml	@binding:GL/k4lr.ml:100:4:K4LR_iff_imp2:0	d1593c60b25ed95d5682953a8a7245e3e3d87d981d9ab328747a757b190880c9	unknown	0	
 GL/k4lr.ml	@binding:GL/k4lr.ml:104:4:K4LR_imp_antisym:0	d5a0f6654d9b503695a3d597daf6e9c4a79e1565f3291fcee15d90ae45bd2d93	unknown	0	
 GL/k4lr.ml	@binding:GL/k4lr.ml:108:4:K4LR_add_assum:0	a7feabeeb1e9135997ef4d90ecd3d8aeb9856c957a32dcf0e79c882083c88f22	unknown	0	
@@ -17223,162 +17223,162 @@ Library/jacobi.ml	@binding:Library/jacobi.ml:956:4:INT_JACOBI_MINUS1:0	7422da7d0
 Library/jacobi.ml	@binding:Library/jacobi.ml:969:4:INT_JACOBI_OF_2:0	8f34da71c576e08d9228ad8c68fc3900425c22bd20316ca151deab664e6c4b6e	unknown	0	
 Library/jacobi.ml	@binding:Library/jacobi.ml:979:4:INT_JACOBI_LNEG:0	9db9257625cc12021c08868cd05d45785edb451402cf3680bcb8058231f26e36	unknown	0	
 Library/jacobi.ml	@binding:Library/jacobi.ml:988:4:INT_JACOBI_SQUARED:0	3753a3ae16fb901e871f5bd8b65e35338f0696ddbae12f45e70fa4678f9b9023	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1008:4:MATROID_STEINITZ_EXCHANGE_FINITE:0	568737a80e8f54c7a52b7464377c4031c4e7793458b32a2c456ed20469d6af4a	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1036:4:MATROID_STEINITZ_EXCHANGE_ALT:0	1b5bdd1f74b6c51b0184ae67275e0e5af710ec4de8cdcccacb1df5ac87bef028	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1073:4:MATROID_FINITE_DIM_IMP_SUBSET:0	c00fc5725033618ed6969619a45bea42fdfdb9ced2a7a82b317a1a6b7aa6715e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1077:4:MATROID_FINITE_DIM_SET:0	13b889645a4dddeea7da5d68e4366696c0075376cb7df5042f6d88b60755bab3	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1082:4:MATROID_DIM_SET:0	d8a4af1c673bd89973d8a97d93d5651c2e1cb9c7492e28176e2bae3746b0707e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1087:4:MATROID_FINITE_DIM_SPAN_EQ:0	ad791c415e1e60d2e5719e2dfdd34c729e58b73a7d938cf55450b6b7edd0cb73	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:108:4:MATROID_SPAN_UNION_LEFT:0	d35bc80c60d73d887956d8aa72914bc72197de280e72af65ff045a9877c96fea	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1094:4:MATROID_FINITE_DIM_SPAN:0	850058f0ad9275e4d871e52a8009b016a01b6cefddfd4d4441735d6f415160ea	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1101:4:MATROID_DIM_SPAN:0	ca2eb303f15ec7b73bedfec7eeb3e6a5c308780cafbbf4ea4b83d9031aa62a9e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1107:4:MATROID_FINITE_DIMENSIONAL:0	6fc0606f7d781249923d5d616ebdd6a2f1bab8ae11d0484262ec960ac5252c53	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1116:4:MATROID_FINITE_DIMENSIONAL_BASIS:0	4562972aee09a9776df69cc8a764aaef5b7f9d6712d1ff196fdc271a16758f93	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1124:4:MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS:0	81277f312a52be9f60ce494ac17c6525b165eab1defe8c9284e74f4e4ccdc3cb	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1133:4:MATROID_FINITE_DIMENSIONAL_ANY:0	eaf6dfb63caacce2ba92e0c48b568b944899b5a032f68c531a358794d496933f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1140:25:MATROID_FINITE_DIM_SUBSET:0	5bfa4e2f6285fa4a1edf9366aef75a3e302e98e9602c638520fc5a1a519ef6a1	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1140:52:MATROID_FINITE_DIM_BASIS:0	9b9c75fde24f3544cdefd33ac38fb384ce26b5ccd3f39ec20c3a923746b77bc4	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1140:5:MATROID_FINITE_DIM:0	09fbfb3ce78930afcf6c013b90abfec0770fadc77ae5fed31f6cfeb233830456	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:115:4:MATROID_SPAN_UNION_RIGHT:0	d4a7d94f3ebfb7ab14a5cc0176f5c2a92842ec31d90ddd25aef69f6d92aca8c2	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1178:4:MATROID_FINITE_DIMENSIONAL_DIM:0	8dc0c10137ec956c0f068cfdabdea0c616710a9c0c8636d0a496bab62d509f19	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1186:4:FINITE_IMP_MATROID_FINITE_DIM:0	4ab3784297358f93cf1988e24a90834f0c5c5979318bb69447ef702729379948	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1191:4:MATROID_FINITE_DIM_FINITE:0	4973e3cc5f79be827d1c4469d41ed41c2b35773f0179a57a5bcaacece2efc0d1	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1196:4:MATROID_FINITE_DIM_EMPTY:0	3be42e558c4e99d991f314f88d25b1a4b0d4ba7e068ee83137f3eaab23df8b37	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1200:4:MATROID_FINITE_DIM_MONO:0	2c4dd24dfdd471e5760930579ebb6ecb5f2a626d14dd5ba2af382d9e1fe6fd6f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1205:4:MATROID_FINITE_DIM_UNION:0	b623ec3fcad061e82922ef202a28b5a554de10570ebba33b90892e563e521c59	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1219:4:MATROID_FINITE_DIM_INSERT:0	a8d2e36b3ad899c8813f3b1940f606c934539c7e979291c98b230faed5147475	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1228:4:MATROID_DIMENSION_ALT:0	9bfda756ffa7c5ec16034ff7ab9489baae6a0a9be6db926fd0910575944f37e7	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:122:4:MATROID_SPAN_UNION_SUBSET:0	cede57c5badff74345dc7af98f2d6c88471593c1de4b9a13fc4b88d3703efe99	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1235:4:MATROID_DIM_BASIS:0	a1c60de69c0fb89a2785b0cc433e9bfb63cc471c2d23a568cf905c181ad17344	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1249:4:MATROID_DIM_ALT:0	ded7679001b6d08ecfe112fe7d9f0b2fac4c8084a3d41e1cc8b0cae7170e715c	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1261:4:MATROID_DIMENSION_UNIQUE:0	6765f9040ea0e66e416e592b95744c4618a964a65deb44609b8b0a8f81edf487	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1267:4:MATROID_DIMENSION_EQ_CARD:0	8886e7170119e350d0788df0baa5e9e460fced42aae16b6f8fa9de6bd4fe333b	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1272:4:MATROID_DIM_UNIQUE_ALT:0	e75a12c59c8d85a83615f73f720f36e4130961d8c48f398dd04dcf9a1a84a038	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1284:4:MATROID_DIM_UNIQUE:0	432f479e477f53b60a979735ae68287f0c8816613a691fb06947a2f4ff892e5f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1294:4:MATROID_SPAN_DIM_EQ:0	f78ab3b272859f8e1eb5528c0634e02e5bb6753aaeaebb8e1f5eb9c98f712aea	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1302:4:MATROID_SPAN_INSERT_REFL:0	06a93ebf5d26dbe2918160af93147b1a1224c1ded9815e5f05d4409a6edcf69e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1308:4:MATROID_BASIS_EXISTS_DIMENSION:0	b217aea83e43ae48e63eddf3536ee513000369ee379a410bfcffebfee5bd1cd0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:130:4:MATROID_SPAN_EXCHANGE_DELETE:0	27ee793e5c14752741522e8eee748f63158fc68ab3e5dde083718affdd8435af	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1315:4:MATROID_BASIS_EXISTS_DIM:0	698e49f776466b8279c379e5f918e67e29d769c9fcad716260022f33ad2afe72	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1328:4:MATROID_CONTAINS_BASIS_DIM:0	4c66438a7441a60a4b4d2b3549a98a9581185997e311c7e36f7fdedc18d3492d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1340:4:MATROID_DIM_EQ_CARD_GEN:0	b3d7e37ecb691e771f68c6e5cb41e2c5598bfb4953a32fc0a7ccb7674892df2f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1347:4:MATROID_DIM_EQ_CARD:0	9a48e6b872ad038aa7747d9bd9a2979056535d663e205dee3309a4c2c2810f2f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1354:4:MATROID_DIMENSION_LE:0	38fa4ed36aa395d4718ac6cdf5c41f2b81d2317824b4ba38ab12aa340517cd02	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1369:4:MATROID_DIMENSION_FINITE_LE:0	6ad139ccd4dd1fd76a38a693991bf64de22a4345140b3dc3b6db8c78901804a7	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1376:4:MATROID_DIM_LE:0	8d4bd1097c6a553ddf3f5b434891d048f9802cf04a7b6d5d96f105b80d6331af	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1393:4:MATROID_DIM_FINITE_LE:0	9a944caa0ac94d447052129d7a5ce79dc911047880d8c641dd4b167766a90a56	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1400:4:MATROID_DIM_LE_CARD_GEN:0	f4463366e1c14672466103fd18ffca3f0d5a92c0cb90f9127c881e5cf28a6245	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1407:4:MATROID_DIM_LE_CARD:0	c697706a632dce7f2e2f5c391e7735ee57a32f86e219df30b583f902daa9efee	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1412:4:MATROID_DIMENSION_GE_FINITE_CARD:0	1b0b731f5d52b9fa74137708b4de6734a446ec35933b7da3dbecb3e446c098fb	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1421:4:MATROID_DIMENSION_GE:0	48ddfaff21fe52f62718079267cf47f69c6b27e265b24efb15ca651cc074e9d4	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1429:4:MATROID_DIMENSION_GE_CARD:0	8856329120bd05dc3277255a102ec42c8f7cf58940a61016419c21370b5d9543	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1435:4:MATROID_DIM_GE_FINITE_CARD:0	751b732a87d426e20ae6ebdf482c10c091dd97ceff28d361fe393d7f90dc8d99	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:143:4:MATROID_SPAN_UNION_EQ:0	1f9de46aff274f535cbf1734506d0fce72ad9be6acdfc85ff9f6bc2dc76bc071	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1444:4:MATROID_DIM_GE:0	98de8dd5c4e419fe3f4c0b12203245e9f438dfc5b70c21943fe171bf076ae32d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1451:4:MATROID_DIM_GE_CARD_GEN:0	3183c5bcdce5a01bcb228c61e596ddfbe3cb8ce4919cb420a39220fce3379551	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1457:4:MATROID_DIM_GE_CARD:0	d9ee1dcf30280ff28aaac5194457b2b0b3b24f3399161c249c1e6bba0c4206e2	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1463:4:FINITE_IMP_MATROID_FINITE_DIM_SPAN:0	284b77c0663209786a9462eb69d3786589896d2684fc559a9a3d01027fce3a2a	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1469:4:MATROID_INDEPENDENT_IMP_FINITE:0	f52a46b9be029ac375f507c3e21f987bb565b2e894ba6757d40409df2577f623	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1475:34:MATROID_DIM_GE_FINITE_CARD_EQ:0	3115e4849534147935c24c6c406e0175a68b6155b808ef0192bac6a71e883cc7	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1475:4:MATROID_DIM_EQ_FINITE_CARD_EQ:0	72f73ddaf9823750bb0b12be10adda33cef83c5e7a2d326a4645bf873e6075d7	unknown	0	
+Library/matroids.ml	@binding:Library/matroids.ml:1008:4:MATROID_STEINITZ_EXCHANGE_FINITE:0	784ee467ca9aacd2c52bff8b2ce03ec65cac4e8bc5c66a170e8c909961ce1d4d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1036:4:MATROID_STEINITZ_EXCHANGE_ALT:0	d6f87b934e01cdf5980de6137fed54d86c70ab2456326df24bc3f2a6ef710178	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1073:4:MATROID_FINITE_DIM_IMP_SUBSET:0	cd94e5d7f5267e44bffe071a320db0714b5942ecf2642e1ecbf1e4c50bcb9a2a	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1077:4:MATROID_FINITE_DIM_SET:0	5c693c0cc29be28f42986fdc2811e5b2627a38d50a87c9509e4bd5c5fde1f164	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1082:4:MATROID_DIM_SET:0	24b5ba321fb643444c627f73693bc950ee7f41c2068a4be5981ca3c81451b1df	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1087:4:MATROID_FINITE_DIM_SPAN_EQ:0	3d59a2aa82b630fbc8c4323b0e08c3215fdb350cbe20bb8cd329af21eba95112	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:108:4:MATROID_SPAN_UNION_LEFT:0	ca83cb27f82d499d8a1280ca08779a8d5a7da2e644c5a77a12e72ce04645bb4a	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1094:4:MATROID_FINITE_DIM_SPAN:0	967e64ca631ef6f109ce481e0a92b18d883f0be92a124346043091adf7acc670	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1101:4:MATROID_DIM_SPAN:0	bc17355fa5c3f24eaa174a2f38d6b8ae8e8cbb2000e9a8fddb9c58dc0bef0adf	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1107:4:MATROID_FINITE_DIMENSIONAL:0	a0f09ae0a7cfc4b5a63f898d512e47e91c760fc5e44b9cc7b5932af0b33aee82	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1116:4:MATROID_FINITE_DIMENSIONAL_BASIS:0	0ffeb2ceb592394dd83a6db269554d407828a34596519d16139de9bc4cba5c42	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1124:4:MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS:0	c157b7f7d5fd027e311e78b2f6124539a39caad3b9e9d65420dc8decc16fc3f1	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1133:4:MATROID_FINITE_DIMENSIONAL_ANY:0	6961c39216b4082bb963f0d4dd759766820c8e2055f5b4209c0b316901ff07d8	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1140:25:MATROID_FINITE_DIM_SUBSET:0	9646792bc57fcbf256096d17084092bc36f4bb316350e862ed96354cc5521e83	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1140:52:MATROID_FINITE_DIM_BASIS:0	b225cb31d4a55187e7dc6f406a48285bea677660ae338dcfc53e8ba110367fd0	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1140:5:MATROID_FINITE_DIM:0	c133f0614c23e6c60ad4f1a190e3bc24a279caea01593fc2efadb639d085e567	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:115:4:MATROID_SPAN_UNION_RIGHT:0	f7966866b1da43d99c6a1625c6f35c98dccf8624c45a1a6e24c334a7ba2d2005	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1178:4:MATROID_FINITE_DIMENSIONAL_DIM:0	381145cb17f408833b8c36b4ca27f5ecdf482565ac7154436d711d4c0e03d71a	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1186:4:FINITE_IMP_MATROID_FINITE_DIM:0	b5a4843264393e1bec3d9d38867ac6ae9ca2c9540ad6ef388f91d38c1c54fa15	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1191:4:MATROID_FINITE_DIM_FINITE:0	c9df1902f42a39941ee9ed89a08d61c28160f0356c18464bd7a1bcb9f30f542d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1196:4:MATROID_FINITE_DIM_EMPTY:0	271215bbe0a8139c61f5320a4c90c9ef74d7a592024bbe2a4c70a5bc9dc8cc32	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1200:4:MATROID_FINITE_DIM_MONO:0	128c2baeaa5814e4c83af41b7570d77bdff2d0d1fd4276e9ad67ed3e2718f020	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1205:4:MATROID_FINITE_DIM_UNION:0	725e1611c8c55b0a836fabfb8c165361639c85f1e00976ae621bc5a604266ed3	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1219:4:MATROID_FINITE_DIM_INSERT:0	8759c5cec4a4d7fda4f3093a9cbd2f55676a0cb8aacc732e3008837f2cb9e585	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1228:4:MATROID_DIMENSION_ALT:0	957b51d64744f699ff845ef3047ed4dfff1868a1f02bd6b19c469c55570f0b3f	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:122:4:MATROID_SPAN_UNION_SUBSET:0	72d82752dab5fce406c1f4a191107eedf383510f4d1635a64d8d6704d8c5b19b	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1235:4:MATROID_DIM_BASIS:0	8da34aec741169f580d62cbeb4c6cb64c467bc890ccb5d275920485f715b551d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1249:4:MATROID_DIM_ALT:0	fbf4448fb1eca94bc39a21cbf0d42006ca7d28bbd2fb2edf25bffe66d8abe84c	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1261:4:MATROID_DIMENSION_UNIQUE:0	f372dfc4cd1146651ef2097208f7599138c2b3e2deabf006af9767a1f6127568	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1267:4:MATROID_DIMENSION_EQ_CARD:0	2fb2978f5b8bcf2b32e5e3e1687edff18a13c6a9891d266fd8a10262f664e550	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1272:4:MATROID_DIM_UNIQUE_ALT:0	14347c1840023eb5163171ec432230aa3638ae3b027f2295b3c4042805f56692	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1284:4:MATROID_DIM_UNIQUE:0	7e44a7feea1f05552786a9aa40eab66a672ad6d4f7eaadc6bf24720c59b312e2	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1294:4:MATROID_SPAN_DIM_EQ:0	239468935ab185a082dd3ba0424304764d0d717ac649fb890ac393750d915185	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1302:4:MATROID_SPAN_INSERT_REFL:0	31d0a004cf7f9a9035982afa5886f1fdccd6d6c6540ce7d599879d37c7d02b44	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1308:4:MATROID_BASIS_EXISTS_DIMENSION:0	0dd71c8fc3698dcb0d99f7b4b0b93966de80188cbdf5fbc211590bef455d20b3	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:130:4:MATROID_SPAN_EXCHANGE_DELETE:0	8e21f87be16b389578a26d82db72ddf620fe4578428919cd86b6f61e8088843e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1315:4:MATROID_BASIS_EXISTS_DIM:0	e68f82e908e785b8f5696dc4c6620ace30a0aa69e8027639ca9dd1612f7a29e0	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1328:4:MATROID_CONTAINS_BASIS_DIM:0	41b379f765639925c2fc206e470ca71fb3fec47c21abb747afea81a4a217470b	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1340:4:MATROID_DIM_EQ_CARD_GEN:0	dfa67b27eecd2c5b7cbfb660eb15214868272f8d63e785085a426d7e5fdb5093	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1347:4:MATROID_DIM_EQ_CARD:0	23221745aaf3dc9449e17647940d3f71d2a52b1319e18bb7b1e22a9cc59ee919	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1354:4:MATROID_DIMENSION_LE:0	8d94a3973597656ae4e8a81feb66de7cfec4d7c48ab23ea5d55912abee518ed8	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1369:4:MATROID_DIMENSION_FINITE_LE:0	f0a1d026755f18097d284489f67be08ff6194d22a515f675ec10addb708d01b3	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1376:4:MATROID_DIM_LE:0	28143249dea4ac18f78ad078187966b478107a31fc96bc49a96d49cfa29099fa	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1393:4:MATROID_DIM_FINITE_LE:0	73eb7ed79c0e0e661fe23f6b62fb241be4b741b40a998de9993990bc0face4dd	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1400:4:MATROID_DIM_LE_CARD_GEN:0	706d7d8899e8f8642393ccfcf0dc5bf7b60314a85beee6911602f81aeb6f9766	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1407:4:MATROID_DIM_LE_CARD:0	b3e8708db664cbc57c7abaffd92e143c2e5a0dc60d023e5412473a7c39a60e3f	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1412:4:MATROID_DIMENSION_GE_FINITE_CARD:0	b2fdefd1cec459a36a09f46f8e081b125d2fcc51e811a6d95768a607b44f93fc	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1421:4:MATROID_DIMENSION_GE:0	db2a9828de7bc40f799015ee09c42ed11fba4b60a32cb80f0e234c3fa43436af	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1429:4:MATROID_DIMENSION_GE_CARD:0	3736eb2494a4652d33581ec3cac3e76873d35f91e646b41af309d599c8ac5159	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1435:4:MATROID_DIM_GE_FINITE_CARD:0	af5dcadb013fdc609379dceefc866e0a964625ff487583c10f118a663760e999	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:143:4:MATROID_SPAN_UNION_EQ:0	a79ff986159875125d795cabdb26f6f2cc86df53e994232883242f267a250913	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1444:4:MATROID_DIM_GE:0	cf3eeb70710cc626e73e07e77594b57414231c022e16a668f270a73b0f3d2f4c	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1451:4:MATROID_DIM_GE_CARD_GEN:0	10636136403a3e3926210623c1601606f2ccf83262e2f37b3bd018dedf79edb1	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1457:4:MATROID_DIM_GE_CARD:0	0019bbf4fb06a6dab50ba4482313e1719175189b817878391aba87cba39fe485	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1463:4:FINITE_IMP_MATROID_FINITE_DIM_SPAN:0	d18fc03b00c0bb99928296c5269c61bac59dcbd96e55182e8f4a708120dfd082	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1469:4:MATROID_INDEPENDENT_IMP_FINITE:0	8ace4011823aed569fb3f87bdb0c50fd61662a9ede4db6a150d123491d8d2638	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1475:34:MATROID_DIM_GE_FINITE_CARD_EQ:0	1e453aba4ec72f4d888e16b6973bc8e3198b7cbb1cc5bb08b7a04b5975358e7e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1475:4:MATROID_DIM_EQ_FINITE_CARD_EQ:0	cb130a0998d8274852a03f4fcf3cbd750cd2d71f491ac154a640adabb147d723	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
 Library/matroids.ml	@binding:Library/matroids.ml:14:12:__miz3_local_701:0	61beeeb3c8e0711764fc467965bb107220456047bf5ced4b4448eacb8e8b1fb2	exporter_recorded	0	runs/automatic-local-library-matroids-provenance/6bce5225ae74e04bfced/proofs/9c9293e5208457eefe70510d12ad5040.exported.tsv
-Library/matroids.ml	@binding:Library/matroids.ml:1500:4:MATROID_DIM_EMPTY:0	8ab50a7f3081ce76a9f9328b0e89353140267a734f5a1f46e34f2012a4d3a5ea	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1507:4:MATROID_DIM_INSERT:0	4d4806318ebd57d4f6f15845a7d5546885d63d79a9ed0cd2148412d1d45f010f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1534:4:MATROID_DIM_SUBSET:0	57deb10c1dad97407d0ccb91a5dad97a940a504188a0842fc200c8fb421cf7ff	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1549:4:MATROID_DIM_SUBSET_ALT:0	d0489f7c9a91f28c08ebbd4ac54bce5f47250b156313659bdd8429a199e7ca3d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:154:4:MATROID_SPAN_INSERT_EQ:0	624ddd1049403d9edb0332d0b58cc587f610164ceb24383c8c6b19d3b1bdd400	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1556:4:MATROID_DIM_SPAN_SUBSET:0	d34826a2f459e1ed74f4deded19f949fc5c877878aaaf494f47bf3332dd2c7df	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1565:4:MATROID_DIM_SPAN_PSUBSET:0	b9fd435e6d35788e4b9ceabf278021b2d58b9598c65428c1aa1125a446c8c223	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1589:4:MATROID_DIM_SPAN_EQ_GEN:0	51cc8df2191a86f02a97e0541db97359fdcd5e9d4174d2111129c33b5b551d4d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1597:4:MATROID_DIM_SPAN_EQ:0	f39fc751e2582d15bda4f4f719cba3a42e3e1dd038d1457d4dba8fb2211b52ba	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1605:4:MATROID_DIM_EQ_SPAN:0	e4b3635c9c57ffea23752a6bca2d11e71b2b4bb09dcaadba59faad44d21940b6	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1612:4:MATROID_CHOOSE_SUBSET:0	6699c6d3632131569cf15981f10b22417bd8cb17ec73ab338b4ce73eadb18990	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1625:4:MATROID_CHOOSE_SUBSPACE:0	63857fd81a120cbd8ae4a51a33db64bc082441e797e6a1386ccba1bfb7c595b0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:162:4:MATROID_SPAN_DELETE_EQ:0	e8722297bcff3df6a343b503571cc9c3a02205082c19d2f028acda5d6b5f6fc0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1640:4:MATROID_LOWDIM_EXPAND_BASIS:0	4ae937d73cb7bcc2805ef372df6411405607fadd90e7c59988a65db8d84f0e9a	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:1666:4:MATROID_LOWDIM_EXPAND_DIMENSION:0	ce03c7fbf30920cf8b29ef1ae746120f0cc554d5ba40d35b78ec5f3d2844716a	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:171:4:MATROID_SPAN_TRANS:0	ac9f3f9cb2426942c44cc57f5043b2eb26244ca44ecb1a9c8d567a129ecfee06	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:179:4:MATROID_SPAN_FINITARY_GEN:0	6cb54c07b4d1a84b8ed09efe09b1160ebacb2e10b5c173aa502ae94cfd16e87d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:204:4:MATROID_SPAN_FINITARY_MINIMAL:0	d7241d96ec2fe553e4a834d1ed8e9eb0372d225c59cd1f24d542c317ceaec7a3	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:244:4:MATROID_SPANNING_IMP_SUBSET:0	ddde45a168a5a57214a747d545e91100c44f53393bbdee4cfe7904a351a49fd0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:248:4:MATROID_INDEPENDENT_IMP_SUBSET:0	971d3fa1cb67b06ac0e3d7c688efc135fea6f1cf5dd3fc653569b67b9d74b61e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:252:4:MATROID_DEPENDENT_IMP_SUBSET:0	a99e9a587bd971f1e70480aa6fea9a8128c31bae50113e31a9eadffd39267ec9	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:256:4:MATROID_BASIS_IMP_SUBSET:0	f9277759a7f5bfb593387f9ce853579fc6498137f083c8c3c045c8818a138209	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:260:4:MATROID_SPANNING_ALT:0	29577d3e5676b6a596bf4006591d30aaed4a6fa01ed891a6f850bc86aa2befe5	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:267:4:MATROID_SPANNING_SET:0	62d9846e19f1a9522daffdd7f0ea72f996b25db66cde907eda0bb89df6404d36	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:272:4:MATROID_INDEPENDENT:0	85d98e97f7eaa577da96500ba0e3b28892f90044b61af202932a488f04ead2dd	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:278:4:MATROID_DEPENDENT:0	9cecee7e7782a58d2aeade2663a2dd6da3200bb88502ef48e6628e200aa6a40b	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:290:4:MATROID_INDEPENDENT_EMPTY:0	ff6dcf1dc7279dd3a73bb56a991f317bd510cf4e6123203be3717a0bf0295404	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:294:4:MATROID_INDEPENDENT_MONO:0	fd1c3c6e46cabdb25282446d6b8291fcfeeddc03e532eeb269cdd313eee01a68	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:304:4:MATROID_INDEPENDENT_FINITARY:0	3585715a100dbd66c66f57d3189128d5df5249eb96c46cfe4ca04330c48aa576	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:324:4:MATROID_DEPENDENT_FINITARY:0	fe786170aacab1e2eff77e9dba523a1c0de372b7c718456c6265bb458421ed8d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:334:4:MATROID_INDEPENDENT_INSERT:0	ac18af5d49dbd3eedd9040e987cd6f647aaef2ae988a534f44012894863d2bf7	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:33:26:MATROID_SPAN_SUPERSET:0	0998f49d917f2381c9cef79382dcca72fb2fd4d5eb09debab8b08ecdae5dca28	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:33:49:MATROID_SPAN_MONO:0	b3225bd4e744ed08f68f1146944465ac5d7337c3e0d6d23c44724ba65a7a6233	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:33:5:MATROID_SPAN_SUBSET:0	21001b932e0c93b9898a729198d7a9600f958109094ea5b6ddb77bb4f13d7941	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:34:24:MATROID_SPAN_FINITARY:0	b0493f50905669cf0d5cc274ed7daa26e906028ff2fa333c6fd1b828b9590516	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:34:47:MATROID_SPAN_EXCHANGE:0	4a1b6c87be5f3abbb3ca92cc092fc2a807cca0537a2d34fbed590bcfb08a2ca0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:34:5:MATROID_SPAN_SPAN:0	9883657d473bd9f9c0d5872f1d72e8d9e78b45ed6fbfc10ef120d8dff0c6ec26	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:365:4:MATROID_SPAN_PSUBSET_INDEPENDENT:0	d63b4c72ac0db25bec8def0c5ef34b7f8e5c4e733577ab354e374ada6e58102c	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:381:4:MATROID_SPAN_PSUBSET_EXPLICIT:0	fa73d21446d4a9d51ad265a081f06f47bbbc396c64ca6b5eba4c41e1639544bc	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:393:4:MATROID_SPANNING_SUBSET_INDEPENDENT:0	4331234ba9757183d00e5084e446f6421b5ffbda10ccf6e81983c1aace175009	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:405:4:MATROID_SPANNING_PSUBSET_INDEPENDENT:0	71cef99a729be42c6f8333726f6fcc60cf116c1a4f80e47ff2e412bce33a3f8a	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:415:4:MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN:0	e46e8f92d70f706a0f7c5e5fe36f7c5c7f408779e539fb43138f27877c03aa24	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:41:4:MATROID_SPAN_INC:0	66e3f12f53e8d5af00b43304239e7d600d2fb2b7006ffabc25d48f48991ed0d8	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:431:4:MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT:0	34c672841c84283ae48dbd4189ee8d9d365c185e488896fcd070ecffb4fbcd3d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:445:4:MATROID_BASIS_EQ_MINIMAL_SPANNING:0	8b35b12161fbd499fd2fa0187add5f6caea345d833f05ca573b9cedd0cfcc533	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:461:4:MATROID_INDEPENDENT_CHAIN:0	8e786b839082c701484be2cd655b1006e0fc4aa224a30ee8ac6a0c6379255b88	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:46:4:SUBSET_MATROID_SPAN:0	2ae7fe67722e5bf69a12f66d841e2c30d6bc2007bffdae2c24cde0caabb35c2e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:476:4:MATROID_SPAN_CHAIN:0	2044ffbc7a0b9cea64f2116254824bdcf06371c65d71f47c705b7fb121c9c40b	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:495:4:MATROID_INTERMEDIATE_SPAN:0	4d9532d50dc6aeceaf0d38be3aa207e79bd9118027f3a6855acba00745a83c1c	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:525:4:MATROID_INTERMEDIATE_BASIS:0	bea42393162846ba575fa659776e73f3853dff830d51c6fcca3d8ad6ba734ba4	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:534:4:MATROID_INDEPENDENT_EXTENDS_TO_BASIS:0	dcb03b34b1c4aa02c34aea5382252527ce2205976c28870017f99a6027ddcf1d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:542:4:MATROID_BASIS_EXISTS:0	536cabd8766a6fa864cae3ac922dca0d7ce8203b46b7d31f67f39ee79f8642bb	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:546:4:MATROID_SPANNING_CONTAINS_BASIS:0	f8ec4fee6a15a60368e14aac2b9581d01818e4cd09ae3c26bfd0a496596e231f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:54:4:MATROID_SPAN_MINIMAL:0	9c65e5f41f28e4f3e39b31b9988aca5c8524942b88e493f377c59e8ea63688ba	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:554:4:MATROID_SPAN_DEPENDENCE:0	a90a13259c381f6b9a3a07663d2611307692c9f4d5434e9571c823407a143ed5	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:575:4:MATROID_STEINITZ_EXCHANGE:0	f942d3b7306db4d26c467ab4f38aaa48ada8dc87721b0cd7e5108a35c7e6a744	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:61:4:MATROID_SPAN_SET:0	bef8b810321328d1ee87ba316e69ea27d7dc951bc5908dd15cb52c44a6c4eaf8	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:634:4:MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE:0	8c1ed6626795ddcc98140a55b4ca9857b90082c21e31815d290d9b9fd1c90620	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:652:4:MATROID_EQ_SPANS_FINITE:0	167c6c2b1f8cee9f3433b9fe02b8b962647af959486cffdacc151fc491f3d7d9	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:660:4:MATROID_EQ_SPANS_SIZE:0	38cbc4f655c37143ecd62c58205799db31ba2e1e106087d3289ed6aa43776fb2	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:669:4:MATROID_BASES_FINITE:0	4f812323c4959d8d27a814d2c1427268ae72e9deab5a8cabbde9a840b6be0243	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:66:4:MATROID_SPAN_EQ:0	5f592d3f1212bca62856031266895047f7ee47ea757fc76a9c33cfcec1a8c1c0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:675:4:MATROID_BASES_SIZE:0	78c772e002d5a4b992a98faa8378d09ec3ed185dc1bf5888e552db25bad65742	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:682:4:MATROID_INDEPENDENT_CARD_LE_SPAN:0	07c2322e643ba5a5715965de40194de43c9bd43159470f67e14b775344d57355	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:739:4:MATROID_INDEPENDENT_CARD_LE_SPANNING:0	564264396d21d6a40e25923a4fd79f89b7ab2fda3f9467f2422fa3cecfb4feca	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:73:4:MATROID_SPAN_EQ_SET:0	58c07214452dbe8992556e91b2e07a38e7f61fb89a8096cb7ea5a50d07998b78	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:747:4:MATROID_EQ_SPANS_CARD_EQ:0	ab3a623e8820683b2b6af7dca4ffb85a589466f1034c70cc1ec3d495edc04e20	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:756:4:MATROID_BASES_CARD_EQ:0	34fe0b0d8b0516e4c63d3eb3c59bf02de650fa15e9999c45c7ce99109d2e30c5	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:762:4:MATROID_INDEPENDENT_SPANNING_FINITE:0	382f4ddefc9bc655666f52c8a03bf59b1683d6179b0ccbcd344c78d960b0d1ac	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:768:4:MATROID_DEPENDENT_FINITARY_MINIMAL:0	9cd24e074727514198dc02d97df9bdfc5e23d964b08ff49b40db0ef145aae2f2	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:788:4:MATROID_MINIMALLY_DEPENDENT:0	fb99a98b050316a641a70a7f0336341da597c22eaaad4aecc067a3722b719e25	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:80:4:MATROID_SPAN_SUBSET_EQ:0	21528924e5332fbdd859a4839a0621457318b6e6871d452857efd53964aeb8b8	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:815:4:MATROID_MINIMALLY_DEPENDENT_SUBSET:0	54acd7a7a1ddcc69ff1ead8d7d18822498f2933b87c9c5c005a30528b971a1f7	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:833:4:MATROID_SUBSPACE_IMP_SUBSET:0	96ba55737d460637b4483ea50ec600acaebf6a8dd5b4f4a82697ac98b0766810	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:837:4:MATROID_SUBSPACE_SET:0	c505fab0d5e2a36bdef9cdee4ae7a2748c223ab74ade881ca0940e80a9530e67	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:841:4:MATROID_SUBSPACE_SPAN:0	03ec3a54d978145d5373ccbd6e1d6c13426d31d2bf8bba6ae91d0362ed88ed7c	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:847:4:MATROID_SUBSPACE:0	828be3e220f9882544a27198b1deb7878eb925968f198a85fd9cb55461936dfb	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:854:4:MATROID_SUBSPACE_INTERS:0	7dad6b0648a1c0ba1f52990ce87eec45fdbd64581eb39d9d42e03cba512111b0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:865:4:MATROID_SUBSPACE_INTER:0	351e72defe6745f03e767633d67a2db1c08930798cb40c3b74ae3d7e803cdb54	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:872:4:MATROID_SPAN_INTER_SPANS:0	4e8cbb6d445d0816c620fcf93a716fe4aa1ddc92e7a5efef3c048fa682b1a47b	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:87:4:MATROID_SPAN_INTER_SUBSET:0	2f4072a7f7014b374b2c54006965c065bdd9e3c60d2e9b74fa3cfe5992e1952f	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:880:4:MATROID_SUBSPACE_CHAIN:0	26403adf136952883385dcf2bf43755e735770774f5031b02a420ee8cde59d7c	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:889:4:MATROID_SPAN_SUBSPACE:0	a0da3ca6af19aff4ce03ab990af5437e39ab7aede096ea4ab036c45e73903662	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:896:4:MATROID_SPAN_EQ_SELF:0	882e248486337496c6d14a10fa841ceba12715d60581e1adf5ef20bed007784a	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:902:4:MATROID_SPAN_OF_SUBSPACE:0	06863f488467340ac831a05b8aa823d875533f1937e898e23094657aa1c4a2d1	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:907:4:MATROID_SPAN_SUBSET_SUBSPACE:0	39e2ec918dafae4894fd3200c04fa54e5710f55e7f06019b2a65f3e317081763	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:920:4:SUBMATROID_GEN:0	2aa23cfc5cfc100b76dffbd8af1651c44c9aaf1d4a6388c3ef17f4113094a769	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:940:4:SUBMATROID:0	53b61690d8caf2ba34669c2cf7eb2c97d77248a041c4744f1569df6a7cc29113	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:947:4:SUBMATROID_SPAN:0	32a68d1a2ee1d963847bf28efabd9c405358adbbd9cbe8cfeef3d85b8f545007	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:954:4:SUBMATROID_SUBSET:0	8394d3ab5351f3e39b1787f437dd2f12d9e3f58e0416c51dd2583186afc332d9	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:95:4:MATROID_SPAN_UNION:0	70fdefbbead4e975764716ad06073db02ecb1908f36a950afbc8068afc72bd8e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:961:4:SUBMATROID_SET:0	0f9e5c0de1a112fa48f88d84e0ec3e283b06ba66b5e47977b08931bffc9f4a6c	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:966:4:MATROID_INDEPENDENT_SUBMATROID:0	21973b9eb138126a0372f9be820a18fdb43e7fce1f5cf944866f5f5191d585e0	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:974:4:MATROID_SPANNING_SUBMATROID:0	24544c5f48a41c5b1695cbff315cd772ec7a541f235caa6851d7211bc516909d	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:981:4:MATROID_SPANNING_SUBMATROID_SELF:0	fb61722a3f0f9a9e79be28507c3b6e0b9cf40fb97adf7a65f8090778409eae2e	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:986:4:MATROID_BASIS_SUBMATROID:0	76bf357fd2e45f8dccef3acb11a97a22d22650cf9aaa48433dbfcb9f83be205b	unknown	0	
-Library/matroids.ml	@binding:Library/matroids.ml:997:4:MATROID_SUBSET_CONTAINS_BASIS:0	60e90ab0f015b13192f7106a79a496b1007c5d40ebdcdd9e106347f44266a069	unknown	0	
+Library/matroids.ml	@binding:Library/matroids.ml:1500:4:MATROID_DIM_EMPTY:0	8f0d1e6d1ddcb8fc4428866bbe7b8dcfa690e604ec8773fd4073e09a95a0c2c7	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1507:4:MATROID_DIM_INSERT:0	2f910148bdb00237119e601a3dd7728a3d2c68f77c0d9a3b6dd13a29601cfdfd	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1534:4:MATROID_DIM_SUBSET:0	910849404ef22a301194a183a08687d6f75d986530b1a0a59530ca28591c0ae3	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1549:4:MATROID_DIM_SUBSET_ALT:0	9a3020d1fbcba059ddaf9cd17160e26884ddec97a48a7d1da96c32f5aa113422	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:154:4:MATROID_SPAN_INSERT_EQ:0	c1b2130c9189f1d567716c9affb07d5038183a7c17701c9e8186ad936613800c	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1556:4:MATROID_DIM_SPAN_SUBSET:0	495548277e383b653d41955fd82a39703ab743a0aff543b297f6c5614b9ca645	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1565:4:MATROID_DIM_SPAN_PSUBSET:0	3e14ad7f4217aea773cbafa0241c8fc7a6ce3669a3a9a31f59b31e728747fe79	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1589:4:MATROID_DIM_SPAN_EQ_GEN:0	35f8ceb97bbb0976faed257e6940240984d3ae6d8430b8def0482ba6f2d1ed40	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1597:4:MATROID_DIM_SPAN_EQ:0	492d8c65588dd7cc4a6764d2df502976d0edb7e43b43a6b8b5ce11ca8256faa3	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1605:4:MATROID_DIM_EQ_SPAN:0	0c20c5e80371d1c8e395e4cb38f782074bc38f1653cb9189bebe1e1705a6baa5	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1612:4:MATROID_CHOOSE_SUBSET:0	27e99a4289306074ee036a763c4176791781352d12e36d98a98e4e158ed827ab	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1625:4:MATROID_CHOOSE_SUBSPACE:0	d61de182f0305d183356282d7e221e3d5da8057d9807c21473d8c3fbe04b8628	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:162:4:MATROID_SPAN_DELETE_EQ:0	ffc2017975669a2211108f7d98b08636e23835a6f50322ea09b7110fe203f129	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1640:4:MATROID_LOWDIM_EXPAND_BASIS:0	77178e09ffb0ef99646fc6d37960ee678ffed4acd491e83abe81ce9beb6c0280	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:1666:4:MATROID_LOWDIM_EXPAND_DIMENSION:0	87c8c5cc29c141039b58f690a2a2335f0034d0fca57264e0b0c3021382d07061	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:171:4:MATROID_SPAN_TRANS:0	3d1f91e476f46d0acf044f7aa8bff4655c8fac92c5ac431438940cb923189d32	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:179:4:MATROID_SPAN_FINITARY_GEN:0	d38beb4fd2592d2848d3254f87aa02bead305bd7c65fe99e2b720b60f4a24dfc	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:204:4:MATROID_SPAN_FINITARY_MINIMAL:0	134c830b8b3ed7fb4a2da3e134ae4de96057cbd777f8369000c717730ab7ad61	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:244:4:MATROID_SPANNING_IMP_SUBSET:0	eb3b29f042851587a9acd4fcddb63badd386cc3a27adbbb1f641305fa3e815eb	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:248:4:MATROID_INDEPENDENT_IMP_SUBSET:0	fb0eb60792b419215a7326155e97e39732765a8872dd4132ba811d76810b8824	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:252:4:MATROID_DEPENDENT_IMP_SUBSET:0	354eaa4873228494c1068f484465cee68907afd3bfd804b0e6fd8abe8aa08f41	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:256:4:MATROID_BASIS_IMP_SUBSET:0	d666a264dc445779098abea73af3240d8808705b30e75090c80b3f21932239aa	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:260:4:MATROID_SPANNING_ALT:0	51d1ec067478af28bb6eedaa27d345d1c6ab70ef56133a92f5603464453ee6f9	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:267:4:MATROID_SPANNING_SET:0	a4a0bc90f0386b16e2869564d940a9dae216d39e0d0777742fe02be9258646e1	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:272:4:MATROID_INDEPENDENT:0	c3725ce80635e808aa7e471821be5715b76b4f88044fbe6609ba53b7772f40d1	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:278:4:MATROID_DEPENDENT:0	e364ca3b37bef505b9f26b8118877172ca008fc14fa009333a10f4cba801f5ca	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:290:4:MATROID_INDEPENDENT_EMPTY:0	5c6920539375d15623b3d55df237ddde449ab7de29ce9e141f558db1744347d5	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:294:4:MATROID_INDEPENDENT_MONO:0	e383156e9d10c8a8c369c6a77ed8acb67912d0629aa78e023754188e9ef89437	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:304:4:MATROID_INDEPENDENT_FINITARY:0	d043001be9c29bb035a1c331a28aa5c98526723eef86df8091d1b114cb3a72c9	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:324:4:MATROID_DEPENDENT_FINITARY:0	04a25630d6666c83aaa37ab2835228df2c1548a4a16b5c588b39b7bd95c32ca5	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:334:4:MATROID_INDEPENDENT_INSERT:0	9a8988a8ee73bb398378108cff6bebd02f139cfff85b6a90e545fbe10755e2a9	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:33:26:MATROID_SPAN_SUPERSET:0	e7c7cb563f06ba486d86f95f0eb0839a08e3661892d189209a76b959c2e91d2d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:33:49:MATROID_SPAN_MONO:0	8c8295438488294abab1e87eec7f12978e6a16344eaae236fadb74edb7010873	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:33:5:MATROID_SPAN_SUBSET:0	1e3161ceda1e542e1b29ba2f715218d5ca8489ca95cb83f040ad0299e9974f6b	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:34:24:MATROID_SPAN_FINITARY:0	1cb93230a504bbd3d63dd356d4a726eb2849aec77337f900c320cd98cbfed7fc	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:34:47:MATROID_SPAN_EXCHANGE:0	8bfde68c384b8a6f521ce0060add9004fb7a6deabfc612f56e52eae793e2eda5	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:34:5:MATROID_SPAN_SPAN:0	8657351a48d110eae161a68fc7118e8a3d9c1e9f12c1348026cd1963a464a517	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:365:4:MATROID_SPAN_PSUBSET_INDEPENDENT:0	76205ef5e1639f396cb3594218a81116918d6f3f8e4a78a827d4555d0195272c	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:381:4:MATROID_SPAN_PSUBSET_EXPLICIT:0	af9cdb06e32793b8a65fdf6f04ad9730f5f9ef0457ba0efd89c9f8f652025831	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:393:4:MATROID_SPANNING_SUBSET_INDEPENDENT:0	ab2513884f70866b41e43c62680e908bd3549096cf53052b51ca19a30bb0d795	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:405:4:MATROID_SPANNING_PSUBSET_INDEPENDENT:0	98dbe065048e31b0d1cc4f4440660a34c1726b0cd3d293ef993c35e7211616c1	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:415:4:MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN:0	10117cc281ebb8a3c2e6c1c16b97c9c7e9ca8ee3c28764746124102e28afa390	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:41:4:MATROID_SPAN_INC:0	a1505f5786a92b473da43c4d32da2c8a1bfd959efd4f24a4ee5fe9feba8dcad9	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:431:4:MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT:0	a0785625477afb426f3a8a1e25655e47e405170a61e37b136fc6545af053880d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:445:4:MATROID_BASIS_EQ_MINIMAL_SPANNING:0	a041f19d8daa0f0806ddb734093495b47fb44e9bf9930bfc2f333aa700a15268	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:461:4:MATROID_INDEPENDENT_CHAIN:0	6e6e1fd94f22194975c8e27224c1563ed80af70a3effe6261316900178937315	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:46:4:SUBSET_MATROID_SPAN:0	8d9deebbe8e4efcdf1791bbf0630170e699df7d45487ec28a2da47ca6ef067c0	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:476:4:MATROID_SPAN_CHAIN:0	e6ef9f977c9f1c08bc062d0437016ab15585d60dbd696bbdac168ce6c2b78f5b	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:495:4:MATROID_INTERMEDIATE_SPAN:0	a25be73e923395870d1ceeb1465c25d74a96c1118760ff854569c5a9e1a8149e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:525:4:MATROID_INTERMEDIATE_BASIS:0	df2c95371f4328710a6d49adcff87ed8078ecadffb9999e42e166866233d62e5	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:534:4:MATROID_INDEPENDENT_EXTENDS_TO_BASIS:0	ae29ebf81869674129a02d5e62b75d1fb530f57792db89f19c01e2a8ff575217	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:542:4:MATROID_BASIS_EXISTS:0	1ff1c68a39fbf29dd15f28b7b7908d77feb34c81d5bf32b6bff8e82e9d3d3da5	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:546:4:MATROID_SPANNING_CONTAINS_BASIS:0	171135bb79a5fe9ef10d4c834de262b171aa949c2ba7cd886c4fb064c1ccd030	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:54:4:MATROID_SPAN_MINIMAL:0	40cc873c53d46b66376f44a283fb7a205c83b110dccc13526c54b4d4ae5148a2	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:554:4:MATROID_SPAN_DEPENDENCE:0	46cec6531e7a11acbbdb53f9d03a2a079f9d1455c6f582bdc62075bb0f6a981a	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:575:4:MATROID_STEINITZ_EXCHANGE:0	4c901f0f23da9973d51cecf15c9286e78bf10636a2b6621632f8596e8fafc05e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:61:4:MATROID_SPAN_SET:0	d01af464e3b56dde1c9bd2aa9618ddf945b7b0f764038c7e50034a0e1eed9d30	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:634:4:MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE:0	c9553b49610c6d10ccfbabec3f49662eb672c889921b229a88bbac004500a6d8	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:652:4:MATROID_EQ_SPANS_FINITE:0	49c8a2302ab48bbfec0e971dd96296ec2364e49ac877a687ec554741079aa135	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:660:4:MATROID_EQ_SPANS_SIZE:0	4801279e0564d6b882b4e459a0722f2fb3794843db6ed7b7877274d09e4073a9	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:669:4:MATROID_BASES_FINITE:0	bb2bead7a31160453d39195d1a91e82870da1cfd4d507c93e1a9f8b5141e574e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:66:4:MATROID_SPAN_EQ:0	e7d4a13e2e1bebdd041e379e9ac90dc3dc7db5c30f5073c1d98bc9c8ff816f18	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:675:4:MATROID_BASES_SIZE:0	8895dd89aa4a96494d7470af44496ee3e7a9723c6fc2f571a513873ab997daa4	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:682:4:MATROID_INDEPENDENT_CARD_LE_SPAN:0	03a9d5c4ed8bde6d11258e16f5e173ede71d404f4f3a812f32d2397b564ddb59	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:739:4:MATROID_INDEPENDENT_CARD_LE_SPANNING:0	acf5c6de44b68c2640fa8ae67fb73cdd4539bccefd5726587c8cf3f53a944868	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:73:4:MATROID_SPAN_EQ_SET:0	841486c51451a733861971001d8df548b3b9b96c59ab0b03cc7b5de234228b5f	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:747:4:MATROID_EQ_SPANS_CARD_EQ:0	3fa71ee8e0c36a47e7a35fe21af67a0f442fc65f6d6caa80f937f59e3d5e8e33	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:756:4:MATROID_BASES_CARD_EQ:0	9b9afc81d9d76fe462bb5bcb4ca0d645adb7d61543d576bb9e83fdf71ec19aab	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:762:4:MATROID_INDEPENDENT_SPANNING_FINITE:0	85b21b5146c6a48726d63d836650f7400e5a5823403faeeedb6f6a5a15ae4b1a	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:768:4:MATROID_DEPENDENT_FINITARY_MINIMAL:0	8ea39efacc9020f4a58d6039cfed37e95e63214e6029ac3ac6f4e0d7fa76a19d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:788:4:MATROID_MINIMALLY_DEPENDENT:0	5ca8c85ae6040cd0ee91d3209b77ae8d8743892fe389c5d16b225b1e95d5bb88	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:80:4:MATROID_SPAN_SUBSET_EQ:0	69338f13bc55724b3108de0270eeb1eaafa5d6255663ed80c636f182cb646300	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:815:4:MATROID_MINIMALLY_DEPENDENT_SUBSET:0	d49b8128d101f389b18c99ff76da7fe2e829d89fd4d949648a64d1eabca1a027	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:833:4:MATROID_SUBSPACE_IMP_SUBSET:0	7e3def8032b73bdb5755b379b0e42de98ec200772c1a634ff5920fda9616e007	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:837:4:MATROID_SUBSPACE_SET:0	0872b025cfbd97d8f49adcdbcd85b2e4aa365030d586c38dcd62dac003f42966	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:841:4:MATROID_SUBSPACE_SPAN:0	a5c1e1e2ea8992fd58d8628316b27d0c3337002e778df6f9a022abdbc62caf40	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:847:4:MATROID_SUBSPACE:0	83a4ce6a5cf4a871a97f465ab7211deee24c1f28767e7d8e0a06b71c6d5c44b8	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:854:4:MATROID_SUBSPACE_INTERS:0	cb68f5694a4fc1295b9f6191cb127f254fc850b28a7e69e63a976fc8a0e5ad02	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:865:4:MATROID_SUBSPACE_INTER:0	ee9953635ea8c54e3656a95bc368c44a89c2b75b03ddb6c843a598eec1a00f79	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:872:4:MATROID_SPAN_INTER_SPANS:0	070f4d2209ca4fe6149d12afa9e01336e465dfe3b4b6222c6702ff495522af9e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:87:4:MATROID_SPAN_INTER_SUBSET:0	9eee865ba67199655cca9de8467f3871555189864a8f2ac1e5880d83f1f7c0fa	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:880:4:MATROID_SUBSPACE_CHAIN:0	6641c3669e0f5e11baa63db55b11073c0ca637f2651f1948018068df646e6346	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:889:4:MATROID_SPAN_SUBSPACE:0	90548b44fcf253eb3decbd4eab5a54e6edcec8559843ad978630d7b80e159208	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:896:4:MATROID_SPAN_EQ_SELF:0	74cd0e80a511771bce2c3beb744d9a8ea4aa15985a77440c8a4387e05ab394d1	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:902:4:MATROID_SPAN_OF_SUBSPACE:0	2b9e463835304866c439dc40320ab73329a770cea77e5264ba882c0b06bc1124	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:907:4:MATROID_SPAN_SUBSET_SUBSPACE:0	28efe2339998f9c42a2eba40d145b1b532e78697f465a8cd0f6f200567ac8c96	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:920:4:SUBMATROID_GEN:0	bf488388a0fbc9f9eb27328e48f9eb1a170d01681e3645df159c45f5f309be76	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:940:4:SUBMATROID:0	4c4d3b1ed5d1af629a18d0d7e01b7b8a1cbdfac74e9f2b6050f4a5c452590716	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:947:4:SUBMATROID_SPAN:0	3456437966ae03848824a388460a0d53a9090a13414093e7421b59a0541bad1a	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:954:4:SUBMATROID_SUBSET:0	8a881d955a70c0a12ae87ec6970575a870517b70226950c7b242e2312c31981e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:95:4:MATROID_SPAN_UNION:0	d015ca352add66b630dd1279918eb67922409e471c93a67879b98b9a6692924e	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:961:4:SUBMATROID_SET:0	13c786eb63425df81dc84005a5efdb0057bfd6e4e2602512706298f936413bc0	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:966:4:MATROID_INDEPENDENT_SUBMATROID:0	8a3007801ff5892bf89a8a90fa40963afb4633764d9c81b76875e5b27144605d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:974:4:MATROID_SPANNING_SUBMATROID:0	8a8f049715272a1d755225f479bcd7683bbb6f3b904235de687da18279b7cbfe	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:981:4:MATROID_SPANNING_SUBMATROID_SELF:0	623fd00945e243a3c75a95d66abbdda9d2c85e4ed4debca5ca6616b1c3dca09d	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:986:4:MATROID_BASIS_SUBMATROID:0	16af416f88090f8c1cc6031e4475f397da7190e8c2bf43dae0e85dadfec28e77	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
+Library/matroids.ml	@binding:Library/matroids.ml:997:4:MATROID_SUBSET_CONTAINS_BASIS:0	da2564bfe95f806112ee92cf18985684b0530b7b314b4a797331af0755515dce	archived_automatic	0	runs/matroids-original-multivariate-driver-unclassified-automation/47955cb843378f00259a/proofs/results.tsv
 Library/modmul_group.ml	@binding:Library/modmul_group.ml:108:4:GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP:0	a8e8c7123396057babfb9e54c980cef4da57b078b7922c50b23ecd146115037e	unknown	0	
 Library/modmul_group.ml	@binding:Library/modmul_group.ml:124:4:GROUP_ISOMORPHISM_PROD_MODMUL_GROUP:0	53b05c5d26a3be0ad08461686ef7ef412fc03c180e75cf37c077dfce39c60d59	unknown	0	
 Library/modmul_group.ml	@binding:Library/modmul_group.ml:12:4:MULT_EQ_2:0	9fe29c708c5cb4f793f19b2aa83aabf1f8cd2ad39aea9b064602c620af2bbf05	unknown	0	

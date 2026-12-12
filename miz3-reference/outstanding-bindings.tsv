@@ -157,8 +157,8 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_GALLAI_LEMMA:0	timeout		runs/repair-wave-215-geometry-entries/ed55c94c5132f16e4dd4/	600s
 @binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0	checked	Failure("a parameter preamble belongs to one theorem")	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
-@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	source_failed		runs/formal-inequalities-original-arithmetic-retained-proofs/2a0e4f42c8818bd7df4d/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
+@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:251:4:Arith_num.SYM_ZERO_EQ_ZERO:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_suc_array
