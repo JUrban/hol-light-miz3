@@ -11,6 +11,7 @@ import sys
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
+from miz3_proof_provenance import ORIGINS, PROOF_COLUMNS, PROOF_MEMBER
 from miz3_typing_stats import REPORTS
 from release_miz3_sources import collect_typing_stats, proof_text, typing_candidate, typing_report
 
@@ -39,6 +40,39 @@ def scan_candidates(read, groups, files):
     return typing_report(candidates)
 
 
+def proof_origins(read, proofs):
+    try:
+        rows = read('miz3-reference/' + PROOF_MEMBER).decode().splitlines()
+    except (KeyError, FileNotFoundError) as error:
+        raise ValueError('This edition has no published proof provenance report') from error
+    origins = {}
+    table = csv.DictReader(rows, delimiter='\t')
+    if tuple(table.fieldnames or ()) != PROOF_COLUMNS:
+        raise ValueError('Invalid proof provenance report columns')
+    for row in table:
+        key = row['file'], row['selector']
+        if key in proofs:
+            if (key in origins or row['origin'] not in ORIGINS or
+                    row['proof_sha256'] != proofs[key][0]):
+                raise ValueError(f'Proof provenance disagrees with the source proof at {key[1]}')
+            origins[key] = row['origin']
+    if missing := proofs.keys() - origins.keys():
+        raise ValueError(f'The provenance report omits {min(missing)[1]}')
+    return origins
+
+
+def compare_with_provenance(current, baseline, read, read_baseline):
+    current_origins = proof_origins(read, current.proofs)
+    baseline_origins = proof_origins(read_baseline, baseline.proofs)
+    header, *rows = current.compare(baseline).splitlines()
+    output = [header + '\tbaseline_origin\tcurrent_origin']
+    for row in rows:
+        file, selector, _ = row.split('\t', 2)
+        key = file, selector
+        output.append('\t'.join((row, baseline_origins[key], current_origins[key])))
+    return '\n'.join(output) + '\n'
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     choices = parser.add_mutually_exclusive_group(required=True)
@@ -49,9 +83,13 @@ if __name__ == '__main__':
     parser.add_argument('--format', choices=('candidates', *REPORTS), default='candidates',
                         help='choose a typing table, ranked by frequency within its scope')
     parser.add_argument('--baseline', type=Path, help='compare shared proof selectors with this source ZIP')
+    parser.add_argument('--with-provenance', action='store_true',
+                        help='include the recorded origin before and after each shared proof in a baseline comparison')
     args = parser.parse_args()
     if args.baseline and args.format != 'candidates':
         parser.error('--baseline emits a per-proof comparison and cannot be combined with --format')
+    if args.with_provenance and not args.baseline:
+        parser.error('--with-provenance requires --baseline')
     try:
         with ExitStack() as stack:
             if args.tree:
@@ -79,7 +117,10 @@ if __name__ == '__main__':
                 shared_files = files & groups.keys() & old_inventory & old_groups.keys()
                 current = collect_typing_stats(read, groups, shared_files)
                 baseline = collect_typing_stats(read_baseline, old_groups, shared_files)
-                report = current.compare(baseline)
+                if args.with_provenance:
+                    report = compare_with_provenance(current, baseline, read, read_baseline)
+                else:
+                    report = current.compare(baseline)
             elif args.format == 'candidates':
                 report = scan_candidates(read, groups, files)
             else:
