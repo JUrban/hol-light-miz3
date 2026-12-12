@@ -16,13 +16,7 @@ let involution = new_definition
 
 let INVOLUTION_IMAGE = Miz3_inline.prove
  (`!f s. involution f s ==> (IMAGE f s = s)`,
-  ("@binding:100/four_squares.ml:17:4:INVOLUTION_IMAGE:0", {miz|!(f:?183482->?183482) (s:?183482->bool). ((involution:(?183482->?183482)->(?183482->bool)->bool)
-(f:?183482->?183482)
-(s:?183482->bool)
-==> (IMAGE:(?183482->?183482)->(?183482->bool)->?183482->bool)
-    (f:?183482->?183482)
-    (s:?183482->bool) =
-    (s:?183482->bool)) by (REWRITE_TAC [involution; EXTENSION; IN_IMAGE] THEN MESON_TAC []);
+  ("@binding:100/four_squares.ml:17:4:INVOLUTION_IMAGE:0", {miz|!(f:?183482->?183482) s. (involution f s ==> IMAGE f s = s) by (REWRITE_TAC [involution; EXTENSION; IN_IMAGE] THEN MESON_TAC []);
 |miz}));;
 
 let INVOLUTION_DELETE = Miz3_inline.prove
@@ -30,14 +24,7 @@ let INVOLUTION_DELETE = Miz3_inline.prove
   ("@binding:100/four_squares.ml:21:4:INVOLUTION_DELETE:0", {miz|parameter f be ?183510->?183510;
 parameter s be ?183510->bool;
 parameter a be ?183510;
-(involution:(?183510->?183510)->(?183510->bool)->bool)
-(f:?183510->?183510)
-(s:?183510->bool) /\
-(a:?183510) IN (s:?183510->bool) /\
-(f:?183510->?183510) (a:?183510) = (a:?183510)
-==> (involution:(?183510->?183510)->(?183510->bool)->bool)
-    (f:?183510->?183510)
-    ((s:?183510->bool) DELETE (a:?183510)) by (REWRITE_TAC [involution; IN_DELETE] THEN MESON_TAC []);
+involution f s /\ a IN s /\ f a = a ==> involution f (s DELETE a) by (REWRITE_TAC [involution; IN_DELETE] THEN MESON_TAC []);
 |miz}));;
 
 let INVOLUTION_STEPDOWN = Miz3_inline.prove
@@ -45,49 +32,28 @@ let INVOLUTION_STEPDOWN = Miz3_inline.prove
   ("@binding:100/four_squares.ml:25:4:INVOLUTION_STEPDOWN:0", {miz|parameter s be ?183537->bool;
 parameter f be ?183537->?183537;
 parameter a be ?183537;
-(involution:(?183537->?183537)->(?183537->bool)->bool)
-(f:?183537->?183537)
-(s:?183537->bool) /\
-(a:?183537) IN (s:?183537->bool)
-==> (involution:(?183537->?183537)->(?183537->bool)->bool)
-    (f:?183537->?183537)
-    ((s:?183537->bool) DIFF
-     {(a:?183537), (f:?183537->?183537) (a:?183537)}) by (REWRITE_TAC [involution; IN_DIFF; IN_INSERT; NOT_IN_EMPTY] THEN MESON_TAC []);
+involution f s /\ a IN s ==> involution f (s DIFF {a, f a}) by (REWRITE_TAC [involution; IN_DIFF; IN_INSERT; NOT_IN_EMPTY] THEN MESON_TAC []);
 |miz}));;
 
 let INVOLUTION_NOFIXES = Miz3_inline.prove
  (`involution f s ==> involution f {x | x IN s /\ ~(f x = x)}`,
   ("@binding:100/four_squares.ml:29:4:INVOLUTION_NOFIXES:0", {miz|parameter s be ?183565->bool;
 parameter f be ?183565->?183565;
-(involution:(?183565->?183565)->(?183565->bool)->bool)
-(f:?183565->?183565)
-(s:?183565->bool)
-==> (involution:(?183565->?183565)->(?183565->bool)->bool)
-    (f:?183565->?183565)
-    {(x:?183565) | (x:?183565) IN (s:?183565->bool) /\
-                   ~((f:?183565->?183565) (x:?183565) = (x:?183565))} by (REWRITE_TAC [involution; IN_ELIM_THM] THEN MESON_TAC []);
+involution f s ==> involution f {x | x IN s /\ ~(f x = x)} by (REWRITE_TAC [involution; IN_ELIM_THM] THEN MESON_TAC []);
 |miz}));;
 
 let INVOLUTION_SUBSET = Miz3_inline.prove
  (`!f s t. involution f s /\ (!x. x IN t ==> f(x) IN t) /\ t SUBSET s
            ==> involution f t`,
-  ("@binding:100/four_squares.ml:33:4:INVOLUTION_SUBSET:0", {miz|!(f:?183601->?183601) (s:?183601->bool) (t:?183601->bool). ((involution:(?183601->?183601)->(?183601->bool)->bool)
-(f:?183601->?183601)
-(s:?183601->bool) /\
-(forall (x:?183601).
-     (x:?183601) IN (t:?183601->bool)
-     ==> (f:?183601->?183601) (x:?183601) IN (t:?183601->bool)) /\
-(t:?183601->bool) SUBSET (s:?183601->bool)
-==> (involution:(?183601->?183601)->(?183601->bool)->bool)
-    (f:?183601->?183601)
-    (t:?183601->bool)) by (REWRITE_TAC [involution; SUBSET] THEN MESON_TAC []);
+  ("@binding:100/four_squares.ml:33:4:INVOLUTION_SUBSET:0", {miz|!(f:?183601->?183601) s t. (involution f s /\ (forall x. x IN t ==> f x IN t) /\ t SUBSET s
+==> involution f t) by (REWRITE_TAC [involution; SUBSET] THEN MESON_TAC []);
 |miz}));;
 
 let INVOLUTION_EVEN = Miz3_inline.prove
  (`!s. FINITE(s) /\ involution f s /\ (!x:A. x IN s ==> ~(f x = x))
        ==> EVEN(CARD s)`,
   ("@binding:100/four_squares.ml:38:4:INVOLUTION_EVEN:0", {miz|parameter f be A->A;
-!(s:A->bool). (FINITE s /\ involution f s /\ (forall x. x IN s ==> ~(f x = x))
+!s. (FINITE s /\ involution f s /\ (forall x. x IN s ==> ~(f x = x))
 ==> EVEN (CARD s)) by (REWRITE_TAC [involution] THEN MESON_TAC [INVOLUTION_EVEN_NOFIXPOINTS]);
 |miz}));;
 
@@ -142,14 +108,8 @@ let INVOLUTION_ODD = Miz3_inline.prove
  (`!n s. FINITE(s) /\ involution f s /\ ODD(CARD s)
          ==> ?a. a IN s /\ (f a = a)`,
   ("@binding:100/four_squares.ml:63:4:INVOLUTION_ODD:0", {miz|parameter f be ?183713->?183713;
-!(n:?183685) (s:?183713->bool). ((FINITE:(?183713->bool)->bool) (s:?183713->bool) /\
-(involution:(?183713->?183713)->(?183713->bool)->bool)
-(f:?183713->?183713)
-(s:?183713->bool) /\
-ODD ((CARD:(?183713->bool)->num) (s:?183713->bool))
-==> (exists (a:?183713).
-         (a:?183713) IN (s:?183713->bool) /\
-         (f:?183713->?183713) (a:?183713) = (a:?183713))) by (REWRITE_TAC [GSYM NOT_EVEN] THEN MESON_TAC [INVOLUTION_EVEN]);
+!(n:?183685) s. (FINITE s /\ involution f s /\ ODD (CARD s)
+==> (exists a. a IN s /\ f a = a)) by (REWRITE_TAC [GSYM NOT_EVEN] THEN MESON_TAC [INVOLUTION_EVEN]);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -159,59 +119,21 @@ ODD ((CARD:(?183713->bool)->num) (s:?183713->bool))
 let INVOLUTION_FIX_FIX = Miz3_inline.prove
  (`!f g s. FINITE(s) /\ involution f s /\ involution g s /\
            (?!x. x IN s /\ (f x = x)) ==> ?x. x IN s /\ (g x = x)`,
-  ("@binding:100/four_squares.ml:72:4:INVOLUTION_FIX_FIX:0", {miz|!(f:?183768->?183768) (g:?183768->?183768) (s:?183768->bool). ((FINITE:(?183768->bool)->bool) (s:?183768->bool) /\
-(involution:(?183768->?183768)->(?183768->bool)->bool)
-(f:?183768->?183768)
-(s:?183768->bool) /\
-(involution:(?183768->?183768)->(?183768->bool)->bool)
-(g:?183768->?183768)
-(s:?183768->bool) /\
-(existsunique (x:?183768).
-     (x:?183768) IN (s:?183768->bool) /\
-     (f:?183768->?183768) (x:?183768) = (x:?183768))
-==> (exists (x:?183768).
-         (x:?183768) IN (s:?183768->bool) /\
-         (g:?183768->?183768) (x:?183768) = (x:?183768)))
+  ("@binding:100/four_squares.ml:72:4:INVOLUTION_FIX_FIX:0", {miz|!(f:?183768->?183768) g s. (FINITE s /\
+involution f s /\
+involution g s /\
+(existsunique x. x IN s /\ f x = x)
+==> (exists x. x IN s /\ g x = x))
 proof
   let f g be ?183768->?183768;
   let s be ?183768->bool;
-  assume (FINITE:(?183768->bool)->bool) (s:?183768->bool) /\
-  (involution:(?183768->?183768)->(?183768->bool)->bool)
-  (f:?183768->?183768)
-  (s:?183768->bool) /\
-  (involution:(?183768->?183768)->(?183768->bool)->bool)
-  (g:?183768->?183768)
-  (s:?183768->bool) /\
-  (existsunique (x:?183768).
-       (x:?183768) IN (s:?183768->bool) /\
-       (f:?183768->?183768) (x:?183768) = (x:?183768)) [hyp];
-  (FINITE:(?183768->bool)->bool) (s:?183768->bool) [part] by MESON_TAC, hyp;
-  (involution:(?183768->?183768)->(?183768->bool)->bool)
-  (f:?183768->?183768)
-  (s:?183768->bool) [part2] by MESON_TAC, hyp;
-  (involution:(?183768->?183768)->(?183768->bool)->bool)
-  (g:?183768->?183768)
-  (s:?183768->bool) [part3] by MESON_TAC, hyp;
-  existsunique (x:?183768).
-      (x:?183768) IN (s:?183768->bool) /\
-      (f:?183768->?183768) (x:?183768) = (x:?183768) [part4] by MESON_TAC, hyp;
-  (FINITE:(?183768->bool)->bool) (s:?183768->bool) /\
-  (involution:(?183768->?183768)->(?183768->bool)->bool)
-  (g:?183768->?183768)
-  (s:?183768->bool) /\
-  ODD ((CARD:(?183768->bool)->num) (s:?183768->bool)) [sufficient]
-  proof
-    ODD ((CARD:(?183768->bool)->num) (s:?183768->bool)) [sufficient2]
-    proof
-      (FINITE:(?183768->bool)->bool) (s:?183768->bool) /\
-      (involution:(?183768->?183768)->(?183768->bool)->bool)
-      (f:?183768->?183768)
-      (s:?183768->bool) /\
-      (existsunique (a:?183768).
-           (a:?183768) IN (s:?183768->bool) /\
-           (f:?183768->?183768) (a:?183768) = (a:?183768)) [sufficient3] by ASM_REWRITE_TAC [], part, part2, part3, part4;
-    qed by MATCH_MP_TAC INVOLUTION_FIX_ODD, sufficient3;
-  qed by ASM_REWRITE_TAC [], part, part2, part3, part4, sufficient2;
+  assume FINITE s /\
+  involution f s /\
+  involution g s /\
+  (existsunique x. x IN s /\ f x = x) [hyp];
+  FINITE s /\ involution f s /\ (existsunique a. a IN s /\ f a = a) [sufficient3] by ASM_REWRITE_TAC [], hyp;
+  ODD (CARD s) [sufficient2] by MATCH_MP_TAC INVOLUTION_FIX_ODD, sufficient3;
+  FINITE s /\ involution g s /\ ODD (CARD s) [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
 qed by MATCH_MP_TAC INVOLUTION_ODD, sufficient;
 |miz}));;
 
@@ -234,401 +156,250 @@ let tag = new_definition
 let ZAG_INVOLUTION_GENERAL = Miz3_inline.prove
  (`0 < x /\ 0 < y /\ 0 < z ==> (zag(zag(x,y,z)) = (x,y,z))`,
   ("@binding:100/four_squares.ml:95:4:ZAG_INVOLUTION_GENERAL:0", {miz|parameter x y z be num;
-0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-==> (zag:num#num#num->num#num#num)
-    ((zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num))) =
-    (x:num),(y:num),(z:num) [1]
+0 < x /\ 0 < y /\ 0 < z ==> zag (zag (x,y,z)) = x,y,z [1]
 proof
-  (x:num) + (z:num) < (y:num)
-  ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-  ==> (zag:num#num#num->num#num#num)
-      ((x:num) + 2 * (z:num),(z:num),(y:num) - ((x:num) + (z:num))) =
-      (x:num),(y:num),(z:num) [2]
+  x + z < y
+  ==> 0 < x /\ 0 < y /\ 0 < z
+  ==> zag (x + 2 * z,z,y - (x + z)) = x,y,z [2]
   proof
-    assume (x:num) + (z:num) < (y:num) [3];
-    ((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) < (z:num)
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> ((x:num) + 2 * (z:num)) + 2 * ((y:num) - ((x:num) + (z:num))),
-        (y:num) - ((x:num) + (z:num)),
-        (z:num) -
-        (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) =
-        (x:num),(y:num),(z:num) [4]
+    assume x + z < y [3];
+    (x + 2 * z) + y - (x + z) < z
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> (x + 2 * z) + 2 * (y - (x + z)),
+    y - (x + z),
+    z - ((x + 2 * z) + y - (x + z)) =
+    x,y,z [4]
     proof
-      assume ((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-             (z:num) [5];
-      ((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) < (z:num) /\
-      (x:num) + (z:num) < (y:num)
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> ((x:num) + 2 * (z:num)) + 2 * ((y:num) - ((x:num) + (z:num))) =
-          (x:num) /\
-          (y:num) - ((x:num) + (z:num)) = (y:num) /\
-          (z:num) -
-          (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) =
-          (z:num) [6] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> ((x:num) + 2 * (z:num)) + 2 * ((y:num) - ((x:num) + (z:num))) =
-          (x:num) /\
-          (y:num) - ((x:num) + (z:num)) = (y:num) /\
-          (z:num) -
-          (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) =
-          (z:num) [7]
+      assume (x + 2 * z) + y - (x + z) < z [5];
+      (x + 2 * z) + y - (x + z) < z /\ x + z < y
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> (x + 2 * z) + 2 * (y - (x + z)) = x /\
+          y - (x + z) = y /\
+          z - ((x + 2 * z) + y - (x + z)) = z [6] from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> (x + 2 * z) + 2 * (y - (x + z)) = x /\
+          y - (x + z) = y /\
+          z - ((x + 2 * z) + y - (x + z)) = z [7]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),3,5,6;
     qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [PAIR_EQ]),3,5,7;
-    (x:num) + 2 * (z:num) < 2 * (z:num)
-    ==> ~(((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-          (z:num))
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> 2 * (z:num) - ((x:num) + 2 * (z:num)),
-        (z:num),
-        (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) -
-        (z:num) =
-        (x:num),(y:num),(z:num) [8]
+    x + 2 * z < 2 * z
+    ==> ~((x + 2 * z) + y - (x + z) < z)
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> 2 * z - (x + 2 * z),z,((x + 2 * z) + y - (x + z)) - z = x,y,z [8]
     proof
-      assume (x:num) + 2 * (z:num) < 2 * (z:num) [9];
-      assume ~(((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-             (z:num)) [10];
-      (x:num) + 2 * (z:num) < 2 * (z:num) /\
-      ~(((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-        (z:num)) /\
-      (x:num) + (z:num) < (y:num)
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (z:num) - ((x:num) + 2 * (z:num)) = (x:num) /\
-          (z:num) = (y:num) /\
-          (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) -
-          (z:num) =
-          (z:num) [11] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (z:num) - ((x:num) + 2 * (z:num)) = (x:num) /\
-          (z:num) = (y:num) /\
-          (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) -
-          (z:num) =
-          (z:num) [12]
+      assume x + 2 * z < 2 * z [9];
+      assume ~((x + 2 * z) + y - (x + z) < z) [10];
+      x + 2 * z < 2 * z /\
+      ~((x + 2 * z) + y - (x + z) < z) /\
+      x + z < y
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * z - (x + 2 * z) = x /\
+          z = y /\
+          ((x + 2 * z) + y - (x + z)) - z = z [11] from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * z - (x + 2 * z) = x /\
+          z = y /\
+          ((x + 2 * z) + y - (x + z)) - z = z [12]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),3,10,9,11;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),3,10,9,12;
-    ~((x:num) + 2 * (z:num) < 2 * (z:num))
-    ==> ~(((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-          (z:num))
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> ((x:num) + 2 * (z:num)) - 2 * (z:num),
-        (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) -
-        (z:num),
-        (z:num) =
-        (x:num),(y:num),(z:num) [13]
+    ~(x + 2 * z < 2 * z)
+    ==> ~((x + 2 * z) + y - (x + z) < z)
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> (x + 2 * z) - 2 * z,((x + 2 * z) + y - (x + z)) - z,z = x,y,z [13]
     proof
-      assume ~((x:num) + 2 * (z:num) < 2 * (z:num)) [14];
-      assume ~(((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-             (z:num)) [15];
-      ~((x:num) + 2 * (z:num) < 2 * (z:num)) /\
-      ~(((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-        (z:num)) /\
-      (x:num) + (z:num) < (y:num)
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> ((x:num) + 2 * (z:num)) - 2 * (z:num) = (x:num) /\
-          (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) -
-          (z:num) =
-          (y:num) [16] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> ((x:num) + 2 * (z:num)) - 2 * (z:num) = (x:num) /\
-          (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num))) -
-          (z:num) =
-          (y:num) [17]
+      assume ~(x + 2 * z < 2 * z) [14];
+      assume ~((x + 2 * z) + y - (x + z) < z) [15];
+      ~(x + 2 * z < 2 * z) /\
+      ~((x + 2 * z) + y - (x + z) < z) /\
+      x + z < y
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> (x + 2 * z) - 2 * z = x /\
+          ((x + 2 * z) + y - (x + z)) - z = y [16] from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> (x + 2 * z) - 2 * z = x /\
+          ((x + 2 * z) + y - (x + z)) - z = y [17]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),3,15,14,16;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),3,15,14,17;
-    0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> (if ((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)) <
-            (z:num)
-         then ((x:num) + 2 * (z:num)) +
-              2 * ((y:num) - ((x:num) + (z:num))),
-              (y:num) - ((x:num) + (z:num)),
-              (z:num) -
-              (((x:num) + 2 * (z:num)) + (y:num) - ((x:num) + (z:num)))
-         else if (x:num) + 2 * (z:num) < 2 * (z:num)
-              then 2 * (z:num) - ((x:num) + 2 * (z:num)),
-                   (z:num),
-                   (((x:num) + 2 * (z:num)) +
-                    (y:num) - ((x:num) + (z:num))) -
-                   (z:num)
-              else ((x:num) + 2 * (z:num)) - 2 * (z:num),
-                   (((x:num) + 2 * (z:num)) +
-                    (y:num) - ((x:num) + (z:num))) -
-                   (z:num),
-                   (z:num)) =
-        (x:num),(y:num),(z:num) [18]
+    0 < x /\ 0 < y /\ 0 < z
+    ==> (if (x + 2 * z) + y - (x + z) < z
+     then (x + 2 * z) + 2 * (y - (x + z)),
+    y - (x + z),
+    z - ((x + 2 * z) + y - (x + z))
+     else if x + 2 * z < 2 * z
+     then 2 * z - (x + 2 * z),z,((x + 2 * z) + y - (x + z)) - z
+     else (x + 2 * z) - 2 * z,((x + 2 * z) + y - (x + z)) - z,z) =
+    x,y,z [18]
       by MIZ3_HOL_BRANCHES [""] 3 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),3,4,8,13;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [zag]),3,18;
-  (x:num) < 2 * (y:num)
-  ==> ~((x:num) + (z:num) < (y:num))
-  ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-  ==> (zag:num#num#num->num#num#num)
-      (2 * (y:num) - (x:num),(y:num),((x:num) + (z:num)) - (y:num)) =
-      (x:num),(y:num),(z:num) [19]
+  x < 2 * y
+  ==> ~(x + z < y)
+  ==> 0 < x /\ 0 < y /\ 0 < z
+  ==> zag (2 * y - x,y,(x + z) - y) = x,y,z [19]
   proof
-    assume (x:num) < 2 * (y:num) [20];
-    assume ~((x:num) + (z:num) < (y:num)) [21];
-    2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) < (y:num)
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> 2 * (y:num) - (x:num) + 2 * (((x:num) + (z:num)) - (y:num)),
-        ((x:num) + (z:num)) - (y:num),
-        (y:num) -
-        (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) =
-        (x:num),(y:num),(z:num) [22]
+    assume x < 2 * y [20];
+    assume ~(x + z < y) [21];
+    2 * y - x + (x + z) - y < y
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> 2 * y - x + 2 * ((x + z) - y),(x + z) - y,y - (2 * y - x + (x + z) - y) =
+    x,y,z [22]
     proof
-      assume 2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-             (y:num) [23];
-      2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) < (y:num) /\
-      (x:num) < 2 * (y:num) /\
-      ~((x:num) + (z:num) < (y:num))
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (y:num) - (x:num) + 2 * (((x:num) + (z:num)) - (y:num)) =
-          (x:num) /\
-          ((x:num) + (z:num)) - (y:num) = (y:num) /\
-          (y:num) -
-          (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) =
-          (z:num) [24] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (y:num) - (x:num) + 2 * (((x:num) + (z:num)) - (y:num)) =
-          (x:num) /\
-          ((x:num) + (z:num)) - (y:num) = (y:num) /\
-          (y:num) -
-          (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) =
-          (z:num) [25]
+      assume 2 * y - x + (x + z) - y < y [23];
+      2 * y - x + (x + z) - y < y /\ x < 2 * y /\ ~(x + z < y)
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * y - x + 2 * ((x + z) - y) = x /\
+          (x + z) - y = y /\
+          y - (2 * y - x + (x + z) - y) = z [24] from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * y - x + 2 * ((x + z) - y) = x /\
+          (x + z) - y = y /\
+          y - (2 * y - x + (x + z) - y) = z [25]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),21,20,23,24;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),21,20,23,25;
-    2 * (y:num) - (x:num) < 2 * (y:num)
-    ==> ~(2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-          (y:num))
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> 2 * (y:num) - (2 * (y:num) - (x:num)),
-        (y:num),
-        (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) -
-        (y:num) =
-        (x:num),(y:num),(z:num) [26]
+    2 * y - x < 2 * y
+    ==> ~(2 * y - x + (x + z) - y < y)
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> 2 * y - (2 * y - x),y,(2 * y - x + (x + z) - y) - y = x,y,z [26]
     proof
-      assume 2 * (y:num) - (x:num) < 2 * (y:num) [27];
-      assume ~(2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-             (y:num)) [28];
-      2 * (y:num) - (x:num) < 2 * (y:num) /\
-      ~(2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-        (y:num)) /\
-      (x:num) < 2 * (y:num) /\
-      ~((x:num) + (z:num) < (y:num))
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (y:num) - (2 * (y:num) - (x:num)) = (x:num) /\
-          (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) -
-          (y:num) =
-          (z:num) [29] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (y:num) - (2 * (y:num) - (x:num)) = (x:num) /\
-          (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) -
-          (y:num) =
-          (z:num) [30]
+      assume 2 * y - x < 2 * y [27];
+      assume ~(2 * y - x + (x + z) - y < y) [28];
+      2 * y - x < 2 * y /\
+      ~(2 * y - x + (x + z) - y < y) /\
+      x < 2 * y /\
+      ~(x + z < y)
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * y - (2 * y - x) = x /\ (2 * y - x + (x + z) - y) - y = z [29]
+        from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * y - (2 * y - x) = x /\ (2 * y - x + (x + z) - y) - y = z [30]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),21,20,28,27,29;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),21,20,28,27,30;
-    ~(2 * (y:num) - (x:num) < 2 * (y:num))
-    ==> ~(2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-          (y:num))
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> 2 * (y:num) - (x:num) - 2 * (y:num),
-        (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) -
-        (y:num),
-        (y:num) =
-        (x:num),(y:num),(z:num) [31]
+    ~(2 * y - x < 2 * y)
+    ==> ~(2 * y - x + (x + z) - y < y)
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> 2 * y - x - 2 * y,(2 * y - x + (x + z) - y) - y,y = x,y,z [31]
     proof
-      assume ~(2 * (y:num) - (x:num) < 2 * (y:num)) [32];
-      assume ~(2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-             (y:num)) [33];
-      ~(2 * (y:num) - (x:num) < 2 * (y:num)) /\
-      ~(2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-        (y:num)) /\
-      (x:num) < 2 * (y:num) /\
-      ~((x:num) + (z:num) < (y:num))
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (y:num) - (x:num) - 2 * (y:num) = (x:num) /\
-          (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) -
-          (y:num) =
-          (y:num) /\
-          (y:num) = (z:num) [34] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (y:num) - (x:num) - 2 * (y:num) = (x:num) /\
-          (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num)) -
-          (y:num) =
-          (y:num) /\
-          (y:num) = (z:num) [35]
+      assume ~(2 * y - x < 2 * y) [32];
+      assume ~(2 * y - x + (x + z) - y < y) [33];
+      ~(2 * y - x < 2 * y) /\
+      ~(2 * y - x + (x + z) - y < y) /\
+      x < 2 * y /\
+      ~(x + z < y)
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * y - x - 2 * y = x /\
+          (2 * y - x + (x + z) - y) - y = y /\
+          y = z [34] from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * y - x - 2 * y = x /\
+          (2 * y - x + (x + z) - y) - y = y /\
+          y = z [35]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),21,20,33,32,34;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),21,20,33,32,35;
-    0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> (if 2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num) <
-            (y:num)
-         then 2 * (y:num) - (x:num) +
-              2 * (((x:num) + (z:num)) - (y:num)),
-              ((x:num) + (z:num)) - (y:num),
-              (y:num) -
-              (2 * (y:num) - (x:num) + ((x:num) + (z:num)) - (y:num))
-         else if 2 * (y:num) - (x:num) < 2 * (y:num)
-              then 2 * (y:num) - (2 * (y:num) - (x:num)),
-                   (y:num),
-                   (2 * (y:num) - (x:num) +
-                    ((x:num) + (z:num)) - (y:num)) -
-                   (y:num)
-              else 2 * (y:num) - (x:num) - 2 * (y:num),
-                   (2 * (y:num) - (x:num) +
-                    ((x:num) + (z:num)) - (y:num)) -
-                   (y:num),
-                   (y:num)) =
-        (x:num),(y:num),(z:num) [36]
+    0 < x /\ 0 < y /\ 0 < z
+    ==> (if 2 * y - x + (x + z) - y < y
+     then 2 * y - x + 2 * ((x + z) - y),
+    (x + z) - y,
+    y - (2 * y - x + (x + z) - y)
+     else if 2 * y - x < 2 * y
+     then 2 * y - (2 * y - x),y,(2 * y - x + (x + z) - y) - y
+     else 2 * y - x - 2 * y,(2 * y - x + (x + z) - y) - y,y) =
+    x,y,z [36]
       by MIZ3_HOL_BRANCHES [""; ""] 3 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),21,20,22,26,31;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zag]),21,20,36;
-  ~((x:num) < 2 * (y:num))
-  ==> ~((x:num) + (z:num) < (y:num))
-  ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-  ==> (zag:num#num#num->num#num#num)
-      ((x:num) - 2 * (y:num),((x:num) + (z:num)) - (y:num),(y:num)) =
-      (x:num),(y:num),(z:num) [37]
+  ~(x < 2 * y)
+  ==> ~(x + z < y)
+  ==> 0 < x /\ 0 < y /\ 0 < z
+  ==> zag (x - 2 * y,(x + z) - y,y) = x,y,z [37]
   proof
-    assume ~((x:num) < 2 * (y:num)) [38];
-    assume ~((x:num) + (z:num) < (y:num)) [39];
-    (x:num) - 2 * (y:num) + (y:num) < ((x:num) + (z:num)) - (y:num)
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> (x:num) - 2 * (y:num) + 2 * (y:num),
-        (y:num),
-        ((x:num) + (z:num)) -
-        (y:num) -
-        ((x:num) - 2 * (y:num) + (y:num)) =
-        (x:num),(y:num),(z:num) [40]
+    assume ~(x < 2 * y) [38];
+    assume ~(x + z < y) [39];
+    x - 2 * y + y < (x + z) - y
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> x - 2 * y + 2 * y,y,(x + z) - y - (x - 2 * y + y) = x,y,z [40]
     proof
-      assume (x:num) - 2 * (y:num) + (y:num) <
-             ((x:num) + (z:num)) - (y:num) [41];
-      (x:num) - 2 * (y:num) + (y:num) < ((x:num) + (z:num)) - (y:num) /\
-      ~((x:num) < 2 * (y:num)) /\
-      ~((x:num) + (z:num) < (y:num))
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> (x:num) - 2 * (y:num) + 2 * (y:num) = (x:num) /\
-          ((x:num) + (z:num)) -
-          (y:num) -
-          ((x:num) - 2 * (y:num) + (y:num)) =
-          (z:num) [42] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> (x:num) - 2 * (y:num) + 2 * (y:num) = (x:num) /\
-          ((x:num) + (z:num)) -
-          (y:num) -
-          ((x:num) - 2 * (y:num) + (y:num)) =
-          (z:num) [43]
+      assume x - 2 * y + y < (x + z) - y [41];
+      x - 2 * y + y < (x + z) - y /\ ~(x < 2 * y) /\ ~(x + z < y)
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> x - 2 * y + 2 * y = x /\ (x + z) - y - (x - 2 * y + y) = z [42]
+        from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> x - 2 * y + 2 * y = x /\ (x + z) - y - (x - 2 * y + y) = z [43]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),39,38,41,42;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),39,38,41,43;
-    (x:num) - 2 * (y:num) < 2 * (((x:num) + (z:num)) - (y:num))
-    ==> ~((x:num) - 2 * (y:num) + (y:num) <
-          ((x:num) + (z:num)) - (y:num))
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> 2 * (((x:num) + (z:num)) - (y:num)) - ((x:num) - 2 * (y:num)),
-        ((x:num) + (z:num)) - (y:num),
-        ((x:num) - 2 * (y:num) + (y:num)) -
-        (((x:num) + (z:num)) - (y:num)) =
-        (x:num),(y:num),(z:num) [44]
+    x - 2 * y < 2 * ((x + z) - y)
+    ==> ~(x - 2 * y + y < (x + z) - y)
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> 2 * ((x + z) - y) - (x - 2 * y),
+    (x + z) - y,
+    (x - 2 * y + y) - ((x + z) - y) =
+    x,y,z [44]
     proof
-      assume (x:num) - 2 * (y:num) <
-             2 * (((x:num) + (z:num)) - (y:num)) [45];
-      assume ~((x:num) - 2 * (y:num) + (y:num) <
-             ((x:num) + (z:num)) - (y:num)) [46];
-      (x:num) - 2 * (y:num) < 2 * (((x:num) + (z:num)) - (y:num)) /\
-      ~((x:num) - 2 * (y:num) + (y:num) <
-        ((x:num) + (z:num)) - (y:num)) /\
-      ~((x:num) < 2 * (y:num)) /\
-      ~((x:num) + (z:num) < (y:num))
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (((x:num) + (z:num)) - (y:num)) - ((x:num) - 2 * (y:num)) =
-          (x:num) /\
-          ((x:num) + (z:num)) - (y:num) = (y:num) /\
-          ((x:num) - 2 * (y:num) + (y:num)) -
-          (((x:num) + (z:num)) - (y:num)) =
-          (z:num) [47] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> 2 * (((x:num) + (z:num)) - (y:num)) - ((x:num) - 2 * (y:num)) =
-          (x:num) /\
-          ((x:num) + (z:num)) - (y:num) = (y:num) /\
-          ((x:num) - 2 * (y:num) + (y:num)) -
-          (((x:num) + (z:num)) - (y:num)) =
-          (z:num) [48]
+      assume x - 2 * y < 2 * ((x + z) - y) [45];
+      assume ~(x - 2 * y + y < (x + z) - y) [46];
+      x - 2 * y < 2 * ((x + z) - y) /\
+      ~(x - 2 * y + y < (x + z) - y) /\
+      ~(x < 2 * y) /\
+      ~(x + z < y)
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * ((x + z) - y) - (x - 2 * y) = x /\
+          (x + z) - y = y /\
+          (x - 2 * y + y) - ((x + z) - y) = z [47] from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> 2 * ((x + z) - y) - (x - 2 * y) = x /\
+          (x + z) - y = y /\
+          (x - 2 * y + y) - ((x + z) - y) = z [48]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),39,38,46,45,47;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),39,38,46,45,48;
-    ~((x:num) - 2 * (y:num) < 2 * (((x:num) + (z:num)) - (y:num)))
-    ==> ~((x:num) - 2 * (y:num) + (y:num) <
-          ((x:num) + (z:num)) - (y:num))
-    ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> (x:num) - 2 * (y:num) - 2 * (((x:num) + (z:num)) - (y:num)),
-        ((x:num) - 2 * (y:num) + (y:num)) -
-        (((x:num) + (z:num)) - (y:num)),
-        ((x:num) + (z:num)) - (y:num) =
-        (x:num),(y:num),(z:num) [49]
+    ~(x - 2 * y < 2 * ((x + z) - y))
+    ==> ~(x - 2 * y + y < (x + z) - y)
+    ==> 0 < x /\ 0 < y /\ 0 < z
+    ==> x - 2 * y - 2 * ((x + z) - y),(x - 2 * y + y) - ((x + z) - y),(x + z) - y =
+    x,y,z [49]
     proof
-      assume ~((x:num) - 2 * (y:num) <
-               2 * (((x:num) + (z:num)) - (y:num))) [50];
-      assume ~((x:num) - 2 * (y:num) + (y:num) <
-             ((x:num) + (z:num)) - (y:num)) [51];
-      ~((x:num) - 2 * (y:num) < 2 * (((x:num) + (z:num)) - (y:num))) /\
-      ~((x:num) - 2 * (y:num) + (y:num) <
-        ((x:num) + (z:num)) - (y:num)) /\
-      ~((x:num) < 2 * (y:num)) /\
-      ~((x:num) + (z:num) < (y:num))
-      ==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> (x:num) - 2 * (y:num) - 2 * (((x:num) + (z:num)) - (y:num)) =
-          (x:num) /\
-          ((x:num) - 2 * (y:num) + (y:num)) -
-          (((x:num) + (z:num)) - (y:num)) =
-          (y:num) /\
-          ((x:num) + (z:num)) - (y:num) = (z:num) [52] from ARITH_TAC;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-      ==> (x:num) - 2 * (y:num) - 2 * (((x:num) + (z:num)) - (y:num)) =
-          (x:num) /\
-          ((x:num) - 2 * (y:num) + (y:num)) -
-          (((x:num) + (z:num)) - (y:num)) =
-          (y:num) /\
-          ((x:num) + (z:num)) - (y:num) = (z:num) [53]
+      assume ~(x - 2 * y < 2 * ((x + z) - y)) [50];
+      assume ~(x - 2 * y + y < (x + z) - y) [51];
+      ~(x - 2 * y < 2 * ((x + z) - y)) /\
+      ~(x - 2 * y + y < (x + z) - y) /\
+      ~(x < 2 * y) /\
+      ~(x + z < y)
+      ==> 0 < x /\ 0 < y /\ 0 < z
+      ==> x - 2 * y - 2 * ((x + z) - y) = x /\
+          (x - 2 * y + y) - ((x + z) - y) = y /\
+          (x + z) - y = z [52] from ARITH_TAC;
+      0 < x /\ 0 < y /\ 0 < z
+      ==> x - 2 * y - 2 * ((x + z) - y) = x /\
+          (x - 2 * y + y) - ((x + z) - y) = y /\
+          (x + z) - y = z [53]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),39,38,51,50,52;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),39,38,51,50,53;
-    0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-    ==> (if (x:num) - 2 * (y:num) + (y:num) <
-            ((x:num) + (z:num)) - (y:num)
-         then (x:num) - 2 * (y:num) + 2 * (y:num),
-              (y:num),
-              ((x:num) + (z:num)) -
-              (y:num) -
-              ((x:num) - 2 * (y:num) + (y:num))
-         else if (x:num) - 2 * (y:num) <
-                 2 * (((x:num) + (z:num)) - (y:num))
-              then 2 * (((x:num) + (z:num)) - (y:num)) -
-                   ((x:num) - 2 * (y:num)),
-                   ((x:num) + (z:num)) - (y:num),
-                   ((x:num) - 2 * (y:num) + (y:num)) -
-                   (((x:num) + (z:num)) - (y:num))
-              else (x:num) -
-                   2 * (y:num) -
-                   2 * (((x:num) + (z:num)) - (y:num)),
-                   ((x:num) - 2 * (y:num) + (y:num)) -
-                   (((x:num) + (z:num)) - (y:num)),
-                   ((x:num) + (z:num)) - (y:num)) =
-        (x:num),(y:num),(z:num) [54]
+    0 < x /\ 0 < y /\ 0 < z
+    ==> (if x - 2 * y + y < (x + z) - y
+     then x - 2 * y + 2 * y,y,(x + z) - y - (x - 2 * y + y)
+     else if x - 2 * y < 2 * ((x + z) - y)
+     then 2 * ((x + z) - y) - (x - 2 * y),
+         (x + z) - y,
+         (x - 2 * y + y) - ((x + z) - y)
+     else x - 2 * y - 2 * ((x + z) - y),
+         (x - 2 * y + y) - ((x + z) - y),
+         (x + z) - y) =
+    x,y,z [54]
       by MIZ3_HOL_BRANCHES [""; ""] 3 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),39,38,40,44,49;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zag]),39,38,54;
-  0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num)
-  ==> (zag:num#num#num->num#num#num)
-      (if (x:num) + (z:num) < (y:num)
-       then (x:num) + 2 * (z:num),(z:num),(y:num) - ((x:num) + (z:num))
-       else if (x:num) < 2 * (y:num)
-            then 2 * (y:num) - (x:num),
-                 (y:num),
-                 ((x:num) + (z:num)) - (y:num)
-            else (x:num) - 2 * (y:num),
-                 ((x:num) + (z:num)) - (y:num),
-                 (y:num)) =
-      (x:num),(y:num),(z:num) [55]
+  0 < x /\ 0 < y /\ 0 < z
+  ==> zag
+      (if x + z < y
+       then x + 2 * z,z,y - (x + z)
+       else if x < 2 * y
+            then 2 * y - x,y,(x + z) - y
+            else x - 2 * y,(x + z) - y,y) =
+      x,y,z [55]
     by MIZ3_HOL_BRANCHES [] 3 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),2,19,37;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [zag]),55;
 |miz}));;
@@ -639,72 +410,70 @@ let IN_TRIPLE = Miz3_inline.prove
 parameter a be ?184017;
 parameter b be ?184016;
 parameter c be ?184015;
-(a:?184017),(b:?184016),(c:?184015) IN
-{(x:?184017),(y:?184016),(z:?184015) | (P:?184017->?184016->?184015->bool)
-                                       (x:?184017)
-                                       (y:?184016)
-                                       (z:?184015)} <=>
-(P:?184017->?184016->?184015->bool) (a:?184017) (b:?184016) (c:?184015) by (REWRITE_TAC [IN_ELIM_THM; PAIR_EQ] THEN MESON_TAC []);
+a,b,c IN {x,y,z | P x y z} <=> P a b c by (REWRITE_TAC [IN_ELIM_THM; PAIR_EQ] THEN MESON_TAC []);
 |miz}));;
 
 let PRIME_SQUARE = Miz3_inline.prove
  (`!n. ~prime(n * n)`,
-  ("@binding:100/four_squares.ml:106:4:PRIME_SQUARE:0", {miz|!(n:num). (~prime (n * n))
+  ("@binding:100/four_squares.ml:106:4:PRIME_SQUARE:0", {miz|!n. ~prime (n * n) [1]
 proof
   let n be num;
-  cases;
-  suppose n = 0 [case_hyp];
-  qed by ASM_REWRITE_TAC [PRIME_0; MULT_CLAUSES], case_hyp;
-  suppose ~(n = 0) [case_hyp2];
-    n * n = 1 \/ (exists x. ~(x divides n * n ==> x = 1 \/ x = n * n)) [sufficient]
+  n = 0 ==> ~prime (n * n) [2]
+  proof
+    assume n = 0 [3];
+  qed
+    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [PRIME_0; MULT_CLAUSES]),3;
+  ~(n = 0) ==> ~prime (n * n) [4]
+  proof
+    assume ~(n = 0) [5];
+    n = 1 ==> n * n = 1 \/ (?x. ~(num_divides x (n * n) ==> x = 1 \/ x = n * n)) [6]
     proof
-      cases;
-      suppose n = 1 [case_hyp3];
-      qed by ASM_REWRITE_TAC [ARITH], case_hyp2, case_hyp3;
-      suppose ~(n = 1) [case_hyp4];
-        exists x. ~(x divides n * n ==> x = 1 \/ x = n * n) [sufficient2]
-        proof
-          take n;
-          ~(n = n * n) [sufficient3] by (GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV)
-            [ARITH_RULE (parse_term "n = n * 1")] THEN ASM_SIMP_TAC [EQ_MULT_LCANCEL]), case_hyp2, case_hyp4;
-        qed by ASM_SIMP_TAC [DIVIDES_LMUL; DIVIDES_REFL], case_hyp2, case_hyp4, sufficient3;
-      qed by DISJ2_TAC, case_hyp2, case_hyp4, sufficient2;
-    end;
-  qed by REWRITE_TAC [prime; NOT_FORALL_THM; DE_MORGAN_THM], sufficient;
-end;
+      assume n = 1 [7];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [ARITH]),5,7;
+    ~(n = 1)
+    ==> n * n = 1 \/ (?x. ~(num_divides x (n * n) ==> x = 1 \/ x = n * n)) [8]
+    proof
+      assume ~(n = 1) [9];
+      ~(n * 1 = n * n) [10]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [EQ_MULT_LCANCEL]),5,9;
+      ~(n = n * n) [11] by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV)
+  [ARITH_RULE (parse_term "n = n * 1")]),5,9,10;
+      ~(num_divides n (n * n) ==> n = 1 \/ n = n * n) [12]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [DIVIDES_LMUL; DIVIDES_REFL]),5,9,11;
+      ?x. ~(num_divides x (n * n) ==> x = 1 \/ x = n * n) [13]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "n:num")),5,9,12;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISJ2_TAC),5,9,13;
+    n * n = 1 \/ (?x. ~(num_divides x (n * n) ==> x = 1 \/ x = n * n)) [14]
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "n = 1")),5,6,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [prime; NOT_FORALL_THM; DE_MORGAN_THM]),5,14;
+qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,4;
 |miz}));;
 
 let PRIME_4X = Miz3_inline.prove
  (`!n. ~prime(4 * n)`,
-  ("@binding:100/four_squares.ml:117:4:PRIME_4X:0", {miz|!(n:num). ~(prime:num->bool) (4 * (n:num)) [1]
+  ("@binding:100/four_squares.ml:117:4:PRIME_4X:0", {miz|!n. ~prime (4 * n) [1]
 proof
   let n be num;
-  (n:num) = 0 ==> ~(2 = 2 * 2 * (n:num)) [2]
+  n = 0 ==> ~(2 = 2 * 2 * n) [2]
   proof
-    assume (n:num) = 0 [3];
-    (n:num) = 0 ==> ~(2 = 2 * 2 * (n:num)) [4] from ARITH_TAC;
+    assume n = 0 [3];
+    n = 0 ==> ~(2 = 2 * 2 * n) [4] from ARITH_TAC;
   qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),3,4;
-  ~((n:num) = 0) ==> ~(2 = 2 * 2 * (n:num)) [5]
+  ~(n = 0) ==> ~(2 = 2 * 2 * n) [5]
   proof
-    assume ~((n:num) = 0) [6];
-    ~((n:num) = 0) ==> ~(2 = 2 * 2 * (n:num)) [7] from ARITH_TAC;
+    assume ~(n = 0) [6];
+    ~(n = 0) ==> ~(2 = 2 * 2 * n) [7] from ARITH_TAC;
   qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),6,7;
-  ~(2 = 2 * 2 * (n:num)) [8]
+  ~(2 = 2 * 2 * n) [8]
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,5;
-  ~((num_divides:num->num->bool) 2 ((2 * 2) * (n:num))
-    ==> 2 = 1 \/ 2 = (2 * 2) * (n:num)) [9]
+  ~(num_divides 2 ((2 * 2) * n) ==> 2 = 1 \/ 2 = (2 * 2) * n) [9]
     by MIZ3_HOL_BRANCHES [] 1 (ASM_SIMP_TAC [GSYM MULT_ASSOC; DIVIDES_RMUL; DIVIDES_REFL; ARITH_EQ]),8;
-  ~((num_divides:num->num->bool) 2 (4 * (n:num))
-    ==> 2 = 1 \/ 2 = 4 * (n:num)) [10]
+  ~(num_divides 2 (4 * n) ==> 2 = 1 \/ 2 = 4 * n) [10]
     by MIZ3_HOL_BRANCHES [] 1 (SUBST1_TAC (SYM (NUM_REDUCE_CONV (parse_term "2 * 2")))),9;
-  ?(x:num).
-      ~((num_divides:num->num->bool) (x:num) (4 * (n:num))
-        ==> (x:num) = 1 \/ (x:num) = 4 * (n:num)) [11]
+  ?x. ~(num_divides x (4 * n) ==> x = 1 \/ x = 4 * n) [11]
     by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "2")),10;
-  4 * (n:num) = 1 \/
-  (?(x:num).
-       ~((num_divides:num->num->bool) (x:num) (4 * (n:num))
-         ==> (x:num) = 1 \/ (x:num) = 4 * (n:num))) [12]
+  4 * n = 1 \/ (?x. ~(num_divides x (4 * n) ==> x = 1 \/ x = 4 * n)) [12]
     by MIZ3_HOL_BRANCHES [] 1 (DISJ2_TAC),11;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [prime; NOT_FORALL_THM; DE_MORGAN_THM]),12;
@@ -713,385 +482,178 @@ qed
 let PRIME_XYZ_NONZERO = Miz3_inline.prove
  (`prime(x EXP 2 + 4 * y * z) ==> 0 < x /\ 0 < y /\ 0 < z`,
   ("@binding:100/four_squares.ml:125:4:PRIME_XYZ_NONZERO:0", {miz|parameter x y z be num;
-(prime:num->bool) ((x:num) EXP 2 + 4 * (y:num) * (z:num))
-==> 0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num) [1]
+prime (x EXP 2 + 4 * y * z) ==> 0 < x /\ 0 < y /\ 0 < z
 proof
-  ~(prime:num->bool) (0 EXP 2 + 4 * (y:num) * (z:num)) [2]
-    by REWRITE_TAC [EXP_2; MULT_CLAUSES; ADD_CLAUSES; PRIME_SQUARE; PRIME_4X];
-  ~(prime:num->bool) ((x:num) EXP 2 + 4 * 0 * (z:num)) [3]
-    from REWRITE_TAC [EXP_2; MULT_CLAUSES; ADD_CLAUSES; PRIME_SQUARE; PRIME_4X];
-  ~(prime:num->bool) ((x:num) EXP 2 + 4 * (y:num) * 0) [4]
-    from REWRITE_TAC [EXP_2; MULT_CLAUSES; ADD_CLAUSES; PRIME_SQUARE; PRIME_4X];
-  (x:num) = 0 \/ (y:num) = 0 \/ (z:num) = 0
-  ==> ~(prime:num->bool) ((x:num) EXP 2 + 4 * (y:num) * (z:num)) [5]
-    by MIZ3_HOL_BRANCHES [] 3 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST1_TAC)),2,3,4;
-  ~(0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num))
-  ==> ~(prime:num->bool) ((x:num) EXP 2 + 4 * (y:num) * (z:num)) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DE_MORGAN_THM; ARITH_RULE (parse_term "~(0 < x) = (x = 0)")]),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CONTRAPOS_CONV),6;
+  ~prime (0 EXP 2 + 4 * y * z) [branch] by REWRITE_TAC [EXP_2; MULT_CLAUSES; ADD_CLAUSES; PRIME_SQUARE; PRIME_4X];
+  ~prime (x EXP 2 + 4 * 0 * z) [branch2] by REWRITE_TAC [EXP_2; MULT_CLAUSES; ADD_CLAUSES; PRIME_SQUARE; PRIME_4X];
+  ~prime (x EXP 2 + 4 * y * 0) [branch3] by REWRITE_TAC [EXP_2; MULT_CLAUSES; ADD_CLAUSES; PRIME_SQUARE; PRIME_4X];
+  x = 0 \/ y = 0 \/ z = 0 ==> ~prime (x EXP 2 + 4 * y * z) [sufficient2] by DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST1_TAC), branch, branch2, branch3;
+  ~(0 < x /\ 0 < y /\ 0 < z) ==> ~prime (x EXP 2 + 4 * y * z) [sufficient] by REWRITE_TAC [DE_MORGAN_THM; ARITH_RULE `~(0 < x) = (x = 0)`], sufficient2;
+qed by CONV_TAC CONTRAPOS_CONV, sufficient;
 |miz}));;
 
 let ZAG_INVOLUTION = Miz3_inline.prove
  (`!p. prime(p) ==> involution zag (zset(p))`,
-  ("@binding:100/four_squares.ml:132:4:ZAG_INVOLUTION:0", {miz|!(p:num).
-    (prime:num->bool) (p:num)
-    ==> (involution:(num#num#num->num#num#num)->(num#num#num->bool)->bool)
-        (zag:num#num#num->num#num#num)
-        ((zset:num->num#num#num->bool) (p:num)) [1]
+  ("@binding:100/four_squares.ml:132:4:ZAG_INVOLUTION:0", {miz|forall p. prime p ==> involution zag (zset p)
 proof
   let p be num;
-  assume (prime:num->bool) (p:num) [2];
-  !(x:num) (y:num) (z:num).
-      (x:num),(y:num),(z:num) IN (zset:num->num#num#num->bool) (p:num)
-      ==> (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) IN
-          (zset:num->num#num#num->bool) (p:num) /\
-          (zag:num#num#num->num#num#num)
-          ((zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num))) =
-          (x:num),(y:num),(z:num) [3]
-  proof
+  assume prime p [hyp];
+  now [sufficient2]
     let x y z be num;
-    (prime:num->bool) ((x:num) EXP 2 + 4 * (y:num) * (z:num))
-    ==> (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) IN
-        {(x':num),(y':num),(z':num) | (x':num) EXP 2 +
-                                      4 * (y':num) * (z':num) =
-                                      (x:num) EXP 2 +
-                                      4 * (y:num) * (z:num)} /\
-        (zag:num#num#num->num#num#num)
-        ((zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num))) =
-        (x:num),(y:num),(z:num) [4]
+    thus x,y,z IN zset p ==> zag (x,y,z) IN zset p /\ zag (zag (x,y,z)) = x,y,z
     proof
-      assume (prime:num->bool) ((x:num) EXP 2 + 4 * (y:num) * (z:num)) [5];
-      (x:num) + (z:num) < (y:num)
-      ==> (x:num) + 2 * (z:num),(z:num),(y:num) - ((x:num) + (z:num)) IN
-          {(x':num),(y':num),(z':num) | (x':num) EXP 2 +
-                                        4 * (y':num) * (z':num) =
-                                        (x:num) EXP 2 +
-                                        4 * (y:num) * (z:num)} [6]
-      proof
-        assume (x:num) + (z:num) < (y:num) [7];
-        (int_add:int->int->int)
-        ((int_mul:int->int->int)
-         ((int_add:int->int->int) ((int_of_num:num->int)(x:num))
-         ((int_mul:int->int->int) ((int_of_num:num->int)2)
-         ((int_of_num:num->int)(z:num))))
-        ((int_add:int->int->int) ((int_of_num:num->int)(x:num))
-        ((int_mul:int->int->int) ((int_of_num:num->int)2)
-        ((int_of_num:num->int)(z:num)))))
-        ((int_mul:int->int->int) ((int_of_num:num->int)4)
-        ((int_mul:int->int->int) ((int_of_num:num->int)(z:num))
-        ((int_sub:int->int->int) ((int_of_num:num->int)(y:num))
-        ((int_add:int->int->int) ((int_of_num:num->int)(x:num))
-        ((int_of_num:num->int)(z:num)))))) =
-        (int_add:int->int->int)
-        ((int_mul:int->int->int) ((int_of_num:num->int)(x:num))
-        ((int_of_num:num->int)(x:num)))
-        ((int_mul:int->int->int) ((int_of_num:num->int)4)
-        ((int_mul:int->int->int) ((int_of_num:num->int)(y:num))
-        ((int_of_num:num->int)(z:num)))) [8]
-          by MIZ3_HOL_CONTEXT [""; ""] (INT_ARITH_TAC),5,7;
-        ((x:num) + 2 * (z:num)) EXP 2 +
-        4 * (z:num) * ((y:num) - ((x:num) + (z:num))) =
-        (x:num) EXP 2 + 4 * (y:num) * (z:num) [9] by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
-  [GSYM INT_OF_NUM_EQ;
-  GSYM INT_OF_NUM_ADD;
-  EXP_2;
-  GSYM INT_OF_NUM_MUL;
-  GSYM INT_OF_NUM_SUB;
-  LT_IMP_LE]),5,7,8;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [IN_TRIPLE]),5,7,9;
-      (x:num) < 2 * (y:num)
-      ==> ~((x:num) + (z:num) < (y:num))
-      ==> 2 * (y:num) - (x:num),(y:num),((x:num) + (z:num)) - (y:num) IN
-          {(x':num),(y':num),(z':num) | (x':num) EXP 2 +
-                                        4 * (y':num) * (z':num) =
-                                        (x:num) EXP 2 +
-                                        4 * (y:num) * (z:num)} [10]
-      proof
-        assume (x:num) < 2 * (y:num) [11];
-        assume ~((x:num) + (z:num) < (y:num)) [12];
-        (x:num) < 2 * (y:num)
-        ==> (y:num) <= (x:num) + (z:num)
-        ==> (2 * (y:num) - (x:num)) EXP 2 +
-            4 * (y:num) * (((x:num) + (z:num)) - (y:num)) =
-            (x:num) EXP 2 + 4 * (y:num) * (z:num) [13]
+      now [sufficient4]
+        assume prime (x EXP 2 + 4 * y * z) [hyp2];
+        thus zag (x,y,z) IN
+        {x',y',z' | x' EXP 2 + 4 * y' * z' = x EXP 2 + 4 * y * z} /\
+        zag (zag (x,y,z)) = x,y,z
         proof
-          assume (x:num) < 2 * (y:num) [14];
-          assume (y:num) <= (x:num) + (z:num) [15];
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_sub:int->int->int)
-            ((int_mul:int->int->int) ((int_of_num:num->int)2)
-            ((int_of_num:num->int)(y:num)))
-           ((int_of_num:num->int)(x:num)))
-          ((int_sub:int->int->int)
-           ((int_mul:int->int->int) ((int_of_num:num->int)2)
-           ((int_of_num:num->int)(y:num)))
-          ((int_of_num:num->int)(x:num))))
-          ((int_mul:int->int->int) ((int_of_num:num->int)4)
-          ((int_mul:int->int->int) ((int_of_num:num->int)(y:num))
-          ((int_sub:int->int->int)
-           ((int_add:int->int->int) ((int_of_num:num->int)(x:num))
-           ((int_of_num:num->int)(z:num)))
-          ((int_of_num:num->int)(y:num))))) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((int_of_num:num->int)(x:num))
-          ((int_of_num:num->int)(x:num)))
-          ((int_mul:int->int->int) ((int_of_num:num->int)4)
-          ((int_mul:int->int->int) ((int_of_num:num->int)(y:num))
-          ((int_of_num:num->int)(z:num)))) [16]
-            by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),5,15,14;
-        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
-  [GSYM INT_OF_NUM_EQ;
-  GSYM INT_OF_NUM_ADD;
-  EXP_2;
-  GSYM INT_OF_NUM_MUL;
-  GSYM INT_OF_NUM_SUB;
-  LT_IMP_LE]),5,15,14,16;
-        (2 * (y:num) - (x:num)) EXP 2 +
-        4 * (y:num) * (((x:num) + (z:num)) - (y:num)) =
-        (x:num) EXP 2 + 4 * (y:num) * (z:num) [17]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT])),5,12,11,13;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [IN_TRIPLE]),5,12,11,17;
-      ~((x:num) < 2 * (y:num))
-      ==> ~((x:num) + (z:num) < (y:num))
-      ==> (x:num) - 2 * (y:num),((x:num) + (z:num)) - (y:num),(y:num) IN
-          {(x':num),(y':num),(z':num) | (x':num) EXP 2 +
-                                        4 * (y':num) * (z':num) =
-                                        (x:num) EXP 2 +
-                                        4 * (y:num) * (z:num)} [18]
-      proof
-        assume ~((x:num) < 2 * (y:num)) [19];
-        assume ~((x:num) + (z:num) < (y:num)) [20];
-        2 * (y:num) <= (x:num)
-        ==> (y:num) <= (x:num) + (z:num)
-        ==> ((x:num) - 2 * (y:num)) EXP 2 +
-            4 * (((x:num) + (z:num)) - (y:num)) * (y:num) =
-            (x:num) EXP 2 + 4 * (y:num) * (z:num) [21]
-        proof
-          assume 2 * (y:num) <= (x:num) [22];
-          assume (y:num) <= (x:num) + (z:num) [23];
-          (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((int_sub:int->int->int) ((int_of_num:num->int)(x:num))
-           ((int_mul:int->int->int) ((int_of_num:num->int)2)
-           ((int_of_num:num->int)(y:num))))
-          ((int_sub:int->int->int) ((int_of_num:num->int)(x:num))
-          ((int_mul:int->int->int) ((int_of_num:num->int)2)
-          ((int_of_num:num->int)(y:num)))))
-          ((int_mul:int->int->int) ((int_of_num:num->int)4)
-          ((int_mul:int->int->int)
-           ((int_sub:int->int->int)
-            ((int_add:int->int->int) ((int_of_num:num->int)(x:num))
-            ((int_of_num:num->int)(z:num)))
-           ((int_of_num:num->int)(y:num)))
-          ((int_of_num:num->int)(y:num)))) =
-          (int_add:int->int->int)
-          ((int_mul:int->int->int) ((int_of_num:num->int)(x:num))
-          ((int_of_num:num->int)(x:num)))
-          ((int_mul:int->int->int) ((int_of_num:num->int)4)
-          ((int_mul:int->int->int) ((int_of_num:num->int)(y:num))
-          ((int_of_num:num->int)(z:num)))) [24]
-            by MIZ3_HOL_CONTEXT [""; ""; ""] (INT_ARITH_TAC),5,23,22;
-        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
-  [GSYM INT_OF_NUM_EQ;
-  GSYM INT_OF_NUM_ADD;
-  EXP_2;
-  GSYM INT_OF_NUM_MUL;
-  GSYM INT_OF_NUM_SUB;
-  LT_IMP_LE]),5,23,22,24;
-        ((x:num) - 2 * (y:num)) EXP 2 +
-        4 * (((x:num) + (z:num)) - (y:num)) * (y:num) =
-        (x:num) EXP 2 + 4 * (y:num) * (z:num) [25]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT])),5,20,19,21;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [IN_TRIPLE]),5,20,19,25;
-      (if (x:num) + (z:num) < (y:num)
-       then (x:num) + 2 * (z:num),(z:num),(y:num) - ((x:num) + (z:num))
-       else if (x:num) < 2 * (y:num)
-            then 2 * (y:num) - (x:num),
-                 (y:num),
-                 ((x:num) + (z:num)) - (y:num)
-            else (x:num) - 2 * (y:num),
-                 ((x:num) + (z:num)) - (y:num),
-                 (y:num)) IN
-      {(x':num),(y':num),(z':num) | (x':num) EXP 2 +
-                                    4 * (y':num) * (z':num) =
-                                    (x:num) EXP 2 +
-                                    4 * (y:num) * (z:num)} [26]
-        by MIZ3_HOL_BRANCHES [""] 3 (REPEAT COND_CASES_TAC),5,6,10,18;
-      (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) IN
-      {(x':num),(y':num),(z':num) | (x':num) EXP 2 +
-                                    4 * (y':num) * (z':num) =
-                                    (x:num) EXP 2 +
-                                    4 * (y:num) * (z:num)} [27]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [zag]),5,26;
-      0 < (x:num) /\ 0 < (y:num) /\ 0 < (z:num) [28]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [PRIME_XYZ_NONZERO]),5;
-      (zag:num#num#num->num#num#num)
-      ((zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num))) =
-      (x:num),(y:num),(z:num) [29]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC ZAG_INVOLUTION_GENERAL),5,28;
-    qed by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),5,27,29;
-    (x:num) EXP 2 + 4 * (y:num) * (z:num) = (p:num)
-    ==> (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) IN
-        {(x:num),(y:num),(z:num) | (x:num) EXP 2 +
-                                   4 * (y:num) * (z:num) =
-                                   (p:num)} /\
-        (zag:num#num#num->num#num#num)
-        ((zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num))) =
-        (x:num),(y:num),(z:num) [30]
-      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),2,4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [zset; IN_TRIPLE]),2,30;
-  !(p1:num) (p1':num) (p2:num).
-      (p1:num),(p1':num),(p2:num) IN
-      (zset:num->num#num#num->bool) (p:num)
-      ==> (zag:num#num#num->num#num#num) ((p1:num),(p1':num),(p2:num)) IN
-          (zset:num->num#num#num->bool) (p:num) /\
-          (zag:num#num#num->num#num#num)
-          ((zag:num#num#num->num#num#num)
-          ((p1:num),(p1':num),(p2:num))) =
-          (p1:num),(p1':num),(p2:num) [31] by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC
-  [parse_term "x:num"; parse_term "y:num"; parse_term "z:num"]),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [involution; FORALL_PAIR_THM]),2,31;
+          thus zag (x,y,z) IN
+          {x',y',z' | x' EXP 2 + 4 * y' * z' = x EXP 2 + 4 * y * z}
+          proof
+            now [branch]
+              assume x + z < y [hyp3];
+              thus x + 2 * z,z,y - (x + z) IN
+              {x',y',z' | x' EXP 2 + 4 * y' * z' = x EXP 2 + 4 * y * z}
+              proof
+                (&x + (&2 :int) * &z) * (&x + (&2 :int) * &z) +
+                &4 * &z * (&y - (&x + &z)) =
+                &x * &x + &4 * &y * &z [sufficient8] by INT_ARITH_TAC, hyp2, hyp3;
+                (x + 2 * z) EXP 2 + 4 * z * (y - (x + z)) = x EXP 2 + 4 * y * z [sufficient7] by ASM_SIMP_TAC
+                  [GSYM INT_OF_NUM_EQ;
+                  GSYM INT_OF_NUM_ADD;
+                  EXP_2;
+                  GSYM INT_OF_NUM_MUL;
+                  GSYM INT_OF_NUM_SUB;
+                  LT_IMP_LE], hyp2, hyp3, sufficient8;
+              qed by ASM_REWRITE_TAC [IN_TRIPLE], hyp2, hyp3, sufficient7;
+            end;
+            now [branch2]
+              assume ~(x + z < y) [hyp4];
+              assume x < 2 * y [hyp5];
+              thus 2 * y - x,y,(x + z) - y IN
+              {x',y',z' | x' EXP 2 + 4 * y' * z' = x EXP 2 + 4 * y * z}
+              proof
+                now [sufficient10]
+                  assume y <= x + z [hyp6];
+                  thus (2 * y - x) EXP 2 + 4 * y * ((x + z) - y) = x EXP 2 + 4 * y * z
+                  proof
+                    ((&2 :int) * &y - &x) * ((&2 :int) * &y - &x) +
+                    &4 * &y * ((&x + &z) - &y) =
+                    &x * &x + &4 * &y * &z [sufficient11] by INT_ARITH_TAC, hyp2, hyp6, hyp5;
+                  qed by ASM_SIMP_TAC
+                    [GSYM INT_OF_NUM_EQ;
+                    GSYM INT_OF_NUM_ADD;
+                    EXP_2;
+                    GSYM INT_OF_NUM_MUL;
+                    GSYM INT_OF_NUM_SUB;
+                    LT_IMP_LE], hyp2, hyp6, hyp5, sufficient11;
+                end;
+                (2 * y - x) EXP 2 + 4 * y * ((x + z) - y) = x EXP 2 + 4 * y * z [sufficient9] by RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT]), hyp2, hyp4, hyp5, sufficient10;
+              qed by ASM_REWRITE_TAC [IN_TRIPLE], hyp2, hyp4, hyp5, sufficient9;
+            end;
+            now [branch3]
+              assume ~(x + z < y) [hyp7];
+              assume ~(x < 2 * y) [hyp8];
+              thus x - 2 * y,(x + z) - y,y IN
+              {x',y',z' | x' EXP 2 + 4 * y' * z' = x EXP 2 + 4 * y * z}
+              proof
+                now [sufficient13]
+                  assume y <= x + z [hyp9];
+                  assume 2 * y <= x [hyp10];
+                  thus (x - 2 * y) EXP 2 + 4 * ((x + z) - y) * y = x EXP 2 + 4 * y * z
+                  proof
+                    (&x - (&2 :int) * &y) * (&x - (&2 :int) * &y) +
+                    &4 * ((&x + &z) - &y) * &y =
+                    &x * &x + &4 * &y * &z [sufficient14] by INT_ARITH_TAC, hyp2, hyp9, hyp10;
+                  qed by ASM_SIMP_TAC
+                    [GSYM INT_OF_NUM_EQ;
+                    GSYM INT_OF_NUM_ADD;
+                    EXP_2;
+                    GSYM INT_OF_NUM_MUL;
+                    GSYM INT_OF_NUM_SUB;
+                    LT_IMP_LE], hyp2, hyp9, hyp10, sufficient14;
+                end;
+                (x - 2 * y) EXP 2 + 4 * ((x + z) - y) * y = x EXP 2 + 4 * y * z [sufficient12] by RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT]), hyp2, hyp7, hyp8, sufficient13;
+              qed by ASM_REWRITE_TAC [IN_TRIPLE], hyp2, hyp7, hyp8, sufficient12;
+            end;
+            (if x + z < y
+             then x + 2 * z,z,y - (x + z)
+             else if x < 2 * y
+                  then 2 * y - x,y,(x + z) - y
+                  else x - 2 * y,(x + z) - y,y) IN
+            {x',y',z' | x' EXP 2 + 4 * y' * z' = x EXP 2 + 4 * y * z} [sufficient6] by REPEAT COND_CASES_TAC, hyp2, branch, branch2, branch3;
+          qed by REWRITE_TAC [zag], sufficient6;
+          thus zag (zag (x,y,z)) = x,y,z
+          proof
+            0 < x /\ 0 < y /\ 0 < z [sufficient5] by ASM_MESON_TAC [PRIME_XYZ_NONZERO], hyp2;
+          qed by MATCH_MP_TAC ZAG_INVOLUTION_GENERAL, sufficient5;
+        end;
+      end;
+      x EXP 2 + 4 * y * z = p
+      ==> zag (x,y,z) IN {x,y,z | x EXP 2 + 4 * y * z = p} /\
+          zag (zag (x,y,z)) = x,y,z [sufficient3] by DISCH_THEN ((o) SUBST_ALL_TAC SYM), hyp, sufficient4;
+    qed by REWRITE_TAC [zset; IN_TRIPLE], sufficient3;
+  end;
+  forall p1 p1' p2.
+      p1,p1',p2 IN zset p
+      ==> zag (p1,p1',p2) IN zset p /\ zag (zag (p1,p1',p2)) = p1,p1',p2 [sufficient] by MAP_EVERY X_GEN_TAC
+    [`x:num`; `y:num`; `z:num`], hyp, sufficient2;
+qed by REWRITE_TAC [involution; FORALL_PAIR_THM], sufficient;
 |miz}));;
 
 let TAG_INVOLUTION = Miz3_inline.prove
  (`!a. involution tag (zset a)`,
-  ("@binding:100/four_squares.ml:147:4:TAG_INVOLUTION:0", {miz|!(a:num). (involution tag (zset a))
+  ("@binding:100/four_squares.ml:147:4:TAG_INVOLUTION:0", {miz|forall a. involution tag (zset a)
 proof
-  (((!) :(num->bool)->bool)
-   (\(a :num).
-    (((!) :(num->bool)->bool)
-     (\(p1 :num).
-      (((!) :(num->bool)->bool)
-       (\(p1' :num).
-        (((!) :(num->bool)->bool)
-         (\(p2 :num).
-          ((((==>) :bool->bool->bool)
-            ((((IN) :num#num#num->(num#num#num->bool)->bool)
-              ((((,) :num->num#num->num#num#num) (p1 :num))
-               ((((,) :num->num->num#num) (p1' :num)) (p2 :num))))
-             ((GSPEC :(num#num#num->bool)->num#num#num->bool)
-              (\(v :num#num#num).
-               (((?) :(num->bool)->bool)
-                (\(x :num).
-                 (((?) :(num->bool)->bool)
-                  (\(y :num).
-                   (((?) :(num->bool)->bool)
-                    (\(z :num).
-                     ((((SETSPEC :num#num#num->bool->num#num#num->bool)
-                        (v :num#num#num))
-                       ((((=) :num->num->bool)
-                         ((((+) :num->num->num)
-                           ((((EXP) :num->num->num) (x :num))
-                            ((NUMERAL :num->num)
-                             ((BIT0 :num->num)
-                              ((BIT1 :num->num) (_0 :num))))))
-                          ((((*) :num->num->num)
-                            ((NUMERAL :num->num)
-                             ((BIT0 :num->num)
-                              ((BIT0 :num->num)
-                               ((BIT1 :num->num) (_0 :num))))))
-                           ((((*) :num->num->num) (y :num)) (z :num)))))
-                        (a :num)))
-                      ((((,) :num->num#num->num#num#num) (x :num))
-                       ((((,) :num->num->num#num) (y :num)) (z :num))))))))))))))
-           ((((IN) :num#num#num->(num#num#num->bool)->bool)
-             ((((,) :num->num#num->num#num#num) (p1 :num))
-              ((((,) :num->num->num#num) (p2 :num)) (p1' :num))))
-            ((GSPEC :(num#num#num->bool)->num#num#num->bool)
-             (\(v :num#num#num).
-              (((?) :(num->bool)->bool)
-               (\(x :num).
-                (((?) :(num->bool)->bool)
-                 (\(y :num).
-                  (((?) :(num->bool)->bool)
-                   (\(z :num).
-                    ((((SETSPEC :num#num#num->bool->num#num#num->bool)
-                       (v :num#num#num))
-                      ((((=) :num->num->bool)
-                        ((((+) :num->num->num)
-                          ((((EXP) :num->num->num) (x :num))
-                           ((NUMERAL :num->num)
-                            ((BIT0 :num->num)
-                             ((BIT1 :num->num) (_0 :num))))))
-                         ((((*) :num->num->num)
-                           ((NUMERAL :num->num)
-                            ((BIT0 :num->num)
-                             ((BIT0 :num->num)
-                              ((BIT1 :num->num) (_0 :num))))))
-                          ((((*) :num->num->num) (y :num)) (z :num)))))
-                       (a :num)))
-                     ((((,) :num->num#num->num#num#num) (x :num))
-                      ((((,) :num->num->num#num) (y :num)) (z :num)))))))))))))))))))))) [sufficient] by (REWRITE_TAC [IN_TRIPLE] THEN REWRITE_TAC [MULT_AC]);
+  forall a p1 p1' p2.
+      p1,p1',p2 IN {x,y,z | x EXP 2 + 4 * y * z = a}
+      ==> p1,p2,p1' IN {x,y,z | x EXP 2 + 4 * y * z = a} [sufficient] by REWRITE_TAC [IN_TRIPLE; MULT_AC];
 qed by REWRITE_TAC [involution; tag; zset; FORALL_PAIR_THM], sufficient;
 |miz}));;
 
 let ZAG_LEMMA = Miz3_inline.prove
  (`(zag(x,y,z) = (x,y,z)) ==> (y = x)`,
   ("@binding:100/four_squares.ml:152:4:ZAG_LEMMA:0", {miz|parameter z y x be num;
-(zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) =
-(x:num),(y:num),(z:num)
-==> (y:num) = (x:num) [1]
+zag (x,y,z) = x,y,z ==> y = x [1]
 proof
-  (x:num) + (z:num) < (y:num)
-  ==> (x:num) + 2 * (z:num) = (x:num) /\
-      (z:num) = (y:num) /\
-      (y:num) - ((x:num) + (z:num)) = (z:num)
-  ==> (y:num) = (x:num) [2]
+  x + z < y ==> x + 2 * z = x /\ z = y /\ y - (x + z) = z ==> y = x [2]
   proof
-    assume (x:num) + (z:num) < (y:num) [3];
-    (x:num) + (z:num) < (y:num)
-    ==> (x:num) + 2 * (z:num) = (x:num) /\
-        (z:num) = (y:num) /\
-        (y:num) - ((x:num) + (z:num)) = (z:num)
-    ==> (y:num) = (x:num) [4] from ARITH_TAC;
+    assume x + z < y [3];
+    x + z < y ==> x + 2 * z = x /\ z = y /\ y - (x + z) = z ==> y = x [4]
+      from ARITH_TAC;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),3,4;
-  (x:num) < 2 * (y:num)
-  ==> ~((x:num) + (z:num) < (y:num))
-  ==> 2 * (y:num) - (x:num) = (x:num) /\
-      ((x:num) + (z:num)) - (y:num) = (z:num)
-  ==> (y:num) = (x:num) [5]
+  x < 2 * y
+  ==> ~(x + z < y)
+  ==> 2 * y - x = x /\ (x + z) - y = z
+  ==> y = x [5]
   proof
-    assume (x:num) < 2 * (y:num) [6];
-    assume ~((x:num) + (z:num) < (y:num)) [7];
-    (x:num) < 2 * (y:num) /\ ~((x:num) + (z:num) < (y:num))
-    ==> 2 * (y:num) - (x:num) = (x:num) /\
-        ((x:num) + (z:num)) - (y:num) = (z:num)
-    ==> (y:num) = (x:num) [8] from ARITH_TAC;
+    assume x < 2 * y [6];
+    assume ~(x + z < y) [7];
+    x < 2 * y /\ ~(x + z < y) ==> 2 * y - x = x /\ (x + z) - y = z ==> y = x [8]
+      from ARITH_TAC;
   qed
     by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),7,6,8;
-  ~((x:num) < 2 * (y:num))
-  ==> ~((x:num) + (z:num) < (y:num))
-  ==> (x:num) - 2 * (y:num) = (x:num) /\
-      ((x:num) + (z:num)) - (y:num) = (y:num) /\
-      (y:num) = (z:num)
-  ==> (z:num) = (x:num) [9]
+  ~(x < 2 * y)
+  ==> ~(x + z < y)
+  ==> x - 2 * y = x /\ (x + z) - y = y /\ y = z
+  ==> z = x [9]
   proof
-    assume ~((x:num) < 2 * (y:num)) [10];
-    assume ~((x:num) + (z:num) < (y:num)) [11];
-    ~((x:num) < 2 * (y:num)) /\ ~((x:num) + (z:num) < (y:num))
-    ==> (x:num) - 2 * (y:num) = (x:num) /\
-        ((x:num) + (z:num)) - (y:num) = (y:num) /\
-        (y:num) = (z:num)
-    ==> (z:num) = (x:num) [12] from ARITH_TAC;
+    assume ~(x < 2 * y) [10];
+    assume ~(x + z < y) [11];
+    ~(x < 2 * y) /\ ~(x + z < y)
+    ==> x - 2 * y = x /\ (x + z) - y = y /\ y = z
+    ==> z = x [12] from ARITH_TAC;
   qed
     by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),11,10,12;
-  (if (x:num) + (z:num) < (y:num)
-   then (x:num) + 2 * (z:num),(z:num),(y:num) - ((x:num) + (z:num))
-   else if (x:num) < 2 * (y:num)
-        then 2 * (y:num) - (x:num),
-             (y:num),
-             ((x:num) + (z:num)) - (y:num)
-        else (x:num) - 2 * (y:num),
-             ((x:num) + (z:num)) - (y:num),
-             (y:num)) =
-  (x:num),(y:num),(z:num)
-  ==> (y:num) = (x:num) [13]
+  (if x + z < y
+   then x + 2 * z,z,y - (x + z)
+   else if x < 2 * y
+        then 2 * y - x,y,(x + z) - y
+        else x - 2 * y,(x + z) - y,y) =
+  x,y,z
+  ==> y = x [13]
     by MIZ3_HOL_BRANCHES [] 3 (REPEAT (then_ COND_CASES_TAC (ASM_SIMP_TAC [PAIR_EQ]))),2,5,9;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [zag; INT_POW_2]),13;
 |miz}));;
@@ -1112,28 +674,22 @@ proof
   z <= x EXP 2 + 4 * y * z [sufficient]
   proof
     thus x <= x EXP 2 + 4 * y * z by MESON_TAC
-      [EXP_2; LE_SQUARE_REFL; ARITH_RULE (parse_term "(a <= b ==> a <= b + c)")], part, part2;
+      [EXP_2; LE_SQUARE_REFL; ARITH_RULE `(a <= b ==> a <= b + c)`], part, part2;
     thus y <= x EXP 2 + 4 * y * z /\ z <= x EXP 2 + 4 * y * z
     proof
       thus y <= x EXP 2 + 4 * y * z
       proof
-        y <= 4 * y * z [sufficient4]
-        proof
-          y <= 4 * z * y [sufficient5]
-          proof
-            1 * y <= (4 * z) * y [sufficient6] by (ASM_REWRITE_TAC [LE_MULT_RCANCEL] THEN ASM_SIMP_TAC [ARITH_RULE (parse_term "0 < a ==> 1 <= 4 * a")]), part, part2;
-          qed by REWRITE_TAC
-            [ARITH_RULE (parse_term "y <= 4 * a * y <=> 1 * y <= (4 * a) * y")], part, part2, sufficient6;
-        qed by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [MULT_SYM], part, part2, sufficient5;
-      qed by MATCH_MP_TAC (ARITH_RULE (parse_term "y <= z ==> y <= x + z")), sufficient4;
+        1 * y <= (4 * z) * y [sufficient6] by (ASM_REWRITE_TAC [LE_MULT_RCANCEL] THEN ASM_SIMP_TAC [ARITH_RULE `0 < a ==> 1 <= 4 * a`]), part, part2;
+        y <= 4 * z * y [sufficient5] by REWRITE_TAC
+          [ARITH_RULE `y <= 4 * a * y <=> 1 * y <= (4 * a) * y`], sufficient6;
+        y <= 4 * y * z [sufficient4] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [MULT_SYM], part, part2, sufficient5;
+      qed by MATCH_MP_TAC (ARITH_RULE `y <= z ==> y <= x + z`), sufficient4;
       thus z <= x EXP 2 + 4 * y * z
       proof
-        z <= 4 * y * z [sufficient2]
-        proof
-          1 * z <= (4 * y) * z [sufficient3] by (ASM_REWRITE_TAC [LE_MULT_RCANCEL] THEN ASM_SIMP_TAC [ARITH_RULE (parse_term "0 < a ==> 1 <= 4 * a")]), part, part2;
-        qed by REWRITE_TAC
-          [ARITH_RULE (parse_term "y <= 4 * a * y <=> 1 * y <= (4 * a) * y")], part, part2, sufficient3;
-      qed by MATCH_MP_TAC (ARITH_RULE (parse_term "y <= z ==> y <= x + z")), sufficient2;
+        1 * z <= (4 * y) * z [sufficient3] by (ASM_REWRITE_TAC [LE_MULT_RCANCEL] THEN ASM_SIMP_TAC [ARITH_RULE `0 < a ==> 1 <= 4 * a`]), part, part2;
+        z <= 4 * y * z [sufficient2] by REWRITE_TAC
+          [ARITH_RULE `y <= 4 * a * y <=> 1 * y <= (4 * a) * y`], sufficient3;
+      qed by MATCH_MP_TAC (ARITH_RULE `y <= z ==> y <= x + z`), sufficient2;
     end;
   end;
 qed by FIRST_X_ASSUM ((o) SUBST1_TAC SYM), part, part2, part3, sufficient;
@@ -1141,626 +697,264 @@ qed by FIRST_X_ASSUM ((o) SUBST1_TAC SYM), part, part2, part3, sufficient;
 
 let ZSET_FINITE = Miz3_inline.prove
  (`!p. prime(p) ==> FINITE(zset p)`,
-  ("@binding:100/four_squares.ml:170:4:ZSET_FINITE:0", {miz|!(p:num). (prime p ==> FINITE (zset p))
+  ("@binding:100/four_squares.ml:170:4:ZSET_FINITE:0", {miz|forall p. prime p ==> FINITE (zset p)
 proof
   let p be num;
   assume prime p [hyp];
-  FINITE {m | m < p + 1} ==> FINITE (zset p) [sufficient]
-  proof
-    ((((==>) :bool->bool->bool)
-      ((FINITE :(num#num#num->bool)->bool)
-       ((GSPEC :(num#num#num->bool)->num#num#num->bool)
-        (\(v :num#num#num).
-         (((?) :(num->bool)->bool)
-          (\(x :num).
-           (((?) :(num#num->bool)->bool)
-            (\(y :num#num).
-             ((((SETSPEC :num#num#num->bool->num#num#num->bool)
-                (v :num#num#num))
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(m :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        ((((<) :num->num->bool) (m :num))
-                         ((((+) :num->num->num) (p :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num)))))) (m :num))))))))
-                ((((IN) :num#num->(num#num->bool)->bool) (y :num#num))
-                 ((GSPEC :(num#num->bool)->num#num->bool)
-                  (\(v :num#num).
-                   (((?) :(num->bool)->bool)
-                    (\(x :num).
-                     (((?) :(num->bool)->bool)
-                      (\(y :num).
-                       ((((SETSPEC :num#num->bool->num#num->bool)
-                          (v :num#num))
-                         ((((/\) :bool->bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (x :num))
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(m :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  ((((<) :num->num->bool) (m :num))
-                                   ((((+) :num->num->num) (p :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num))))))
-                                 (m :num))))))))
-                          ((((IN) :num->(num->bool)->bool) (y :num))
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(m :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((((<) :num->num->bool) (m :num))
-                                  ((((+) :num->num->num) (p :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num))))))
-                                (m :num)))))))))
-                        ((((,) :num->num->num#num) (x :num)) (y :num))))))))))))
-              ((((,) :num->num#num->num#num#num) (x :num)) (y :num#num)))))))))))
-     ((FINITE :(num#num#num->bool)->bool)
-      ((zset :num->num#num#num->bool) (p :num)))) [sufficient2]
+  now [sufficient5]
+    let x y z be num;
+    thus x EXP 2 + 4 * y * z = p
+    ==> x,y,z IN
+        {x,y | x IN {m | m < p + 1} /\
+               y IN {x,y | x IN {m | m < p + 1} /\ y IN {m | m < p + 1}}}
     proof
-      ((((SUBSET) :(num#num#num->bool)->(num#num#num->bool)->bool)
-        ((zset :num->num#num#num->bool) (p :num)))
-       ((GSPEC :(num#num#num->bool)->num#num#num->bool)
-        (\(v :num#num#num).
-         (((?) :(num->bool)->bool)
-          (\(x :num).
-           (((?) :(num#num->bool)->bool)
-            (\(y :num#num).
-             ((((SETSPEC :num#num#num->bool->num#num#num->bool)
-                (v :num#num#num))
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(m :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        ((((<) :num->num->bool) (m :num))
-                         ((((+) :num->num->num) (p :num))
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                       (m :num))))))))
-                ((((IN) :num#num->(num#num->bool)->bool) (y :num#num))
-                 ((GSPEC :(num#num->bool)->num#num->bool)
-                  (\(v :num#num).
-                   (((?) :(num->bool)->bool)
-                    (\(x :num).
-                     (((?) :(num->bool)->bool)
-                      (\(y :num).
-                       ((((SETSPEC :num#num->bool->num#num->bool)
-                          (v :num#num))
-                         ((((/\) :bool->bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (x :num))
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(m :num).
-                                ((((SETSPEC :num->bool->num->bool) (v :num))
-                                  ((((<) :num->num->bool) (m :num))
-                                   ((((+) :num->num->num) (p :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num))))))
-                                 (m :num))))))))
-                          ((((IN) :num->(num->bool)->bool) (y :num))
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(m :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((((<) :num->num->bool) (m :num))
-                                  ((((+) :num->num->num) (p :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num))))))
-                                (m :num)))))))))
-                        ((((,) :num->num->num#num) (x :num)) (y :num))))))))))))
-              ((((,) :num->num#num->num#num#num) (x :num)) (y :num#num)))))))))) [sufficient3]
+      x EXP 2 + 4 * y * z = p
+      ==> (exists x' p1 p2.
+               (x' <= p /\
+                (exists x y. (x <= p /\ y <= p) /\ p1 = x /\ p2 = y)) /\
+               x = x' /\
+               y = p1 /\
+               z = p2) [sufficient7]
       proof
-        (((!) :(num->bool)->bool)
-         (\(p1 :num).
-          (((!) :(num->bool)->bool)
-           (\(p1' :num).
-            (((!) :(num->bool)->bool)
-             (\(p2 :num).
-              ((((==>) :bool->bool->bool)
-                ((((=) :num->num->bool)
-                  ((((+) :num->num->num)
-                    ((((EXP) :num->num->num) (p1 :num))
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                   ((((*) :num->num->num)
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num)
-                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                    ((((*) :num->num->num) (p1' :num)) (p2 :num))))) (p :num)))
-               ((((IN) :num#num#num->(num#num#num->bool)->bool)
-                 ((((,) :num->num#num->num#num#num) (p1 :num))
-                  ((((,) :num->num->num#num) (p1' :num)) (p2 :num))))
-                ((GSPEC :(num#num#num->bool)->num#num#num->bool)
-                 (\(v :num#num#num).
-                  (((?) :(num->bool)->bool)
-                   (\(x :num).
-                    (((?) :(num#num->bool)->bool)
-                     (\(y :num#num).
-                      ((((SETSPEC :num#num#num->bool->num#num#num->bool)
-                         (v :num#num#num))
-                        ((((/\) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (x :num))
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(m :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((((<) :num->num->bool) (m :num))
-                                  ((((+) :num->num->num) (p :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))) (m :num))))))))
-                         ((((IN) :num#num->(num#num->bool)->bool) (y :num#num))
-                          ((GSPEC :(num#num->bool)->num#num->bool)
-                           (\(v :num#num).
-                            (((?) :(num->bool)->bool)
-                             (\(x :num).
-                              (((?) :(num->bool)->bool)
-                               (\(y :num).
-                                ((((SETSPEC :num#num->bool->num#num->bool)
-                                   (v :num#num))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((IN) :num->(num->bool)->bool) (x :num))
-                                     ((GSPEC :(num->bool)->num->bool)
-                                      (\(v :num).
-                                       (((?) :(num->bool)->bool)
-                                        (\(m :num).
-                                         ((((SETSPEC :num->bool->num->bool)
-                                            (v :num))
-                                           ((((<) :num->num->bool) (m :num))
-                                            ((((+) :num->num->num) (p :num))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num) (_0 :num))))))
-                                          (m :num))))))))
-                                   ((((IN) :num->(num->bool)->bool) (y :num))
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(m :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          ((((<) :num->num->bool) (m :num))
-                                           ((((+) :num->num->num) (p :num))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num) (_0 :num))))))
-                                         (m :num)))))))))
-                                 ((((,) :num->num->num#num) (x :num)) (y :num))))))))))))
-                       ((((,) :num->num#num->num#num#num) (x :num))
-                        (y :num#num))))))))))))))))) [sufficient4]
-        proof
-          now [sufficient5]
-            let x y z be num;
-            thus ((((==>) :bool->bool->bool)
-              ((((=) :num->num->bool)
-                ((((+) :num->num->num)
-                  ((((EXP) :num->num->num) (x :num))
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((((*) :num->num->num)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                  ((((*) :num->num->num) (y :num)) (z :num))))) (p :num)))
-             ((((IN) :num#num#num->(num#num#num->bool)->bool)
-               ((((,) :num->num#num->num#num#num) (x :num))
-                ((((,) :num->num->num#num) (y :num)) (z :num))))
-              ((GSPEC :(num#num#num->bool)->num#num#num->bool)
-               (\(v :num#num#num).
-                (((?) :(num->bool)->bool)
-                 (\(x :num).
-                  (((?) :(num#num->bool)->bool)
-                   (\(y :num#num).
-                    ((((SETSPEC :num#num#num->bool->num#num#num->bool)
-                       (v :num#num#num))
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(m :num).
-                             ((((SETSPEC :num->bool->num->bool) (v :num))
-                               ((((<) :num->num->bool) (m :num))
-                                ((((+) :num->num->num) (p :num))
-                                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                              (m :num))))))))
-                       ((((IN) :num#num->(num#num->bool)->bool) (y :num#num))
-                        ((GSPEC :(num#num->bool)->num#num->bool)
-                         (\(v :num#num).
-                          (((?) :(num->bool)->bool)
-                           (\(x :num).
-                            (((?) :(num->bool)->bool)
-                             (\(y :num).
-                              ((((SETSPEC :num#num->bool->num#num->bool)
-                                 (v :num#num))
-                                ((((/\) :bool->bool->bool)
-                                  ((((IN) :num->(num->bool)->bool) (x :num))
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(m :num).
-                                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                                         ((((<) :num->num->bool) (m :num))
-                                          ((((+) :num->num->num) (p :num))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num) (_0 :num))))))
-                                        (m :num))))))))
-                                 ((((IN) :num->(num->bool)->bool) (y :num))
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(m :num).
-                                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                                        ((((<) :num->num->bool) (m :num))
-                                         ((((+) :num->num->num) (p :num))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))
-                                       (m :num)))))))))
-                               ((((,) :num->num->num#num) (x :num)) (y :num))))))))))))
-                     ((((,) :num->num#num->num#num#num) (x :num)) (y :num#num)))))))))))
-            proof
-              x EXP 2 + 4 * y * z = p
-              ==> (exists x' p1 p2.
-                       (x' < p + 1 /\
-                        (exists x y. (x < p + 1 /\ y < p + 1) /\ p1 = x /\ p2 = y)) /\
-                       x = x' /\
-                       y = p1 /\
-                       z = p2) [sufficient6]
-              proof
-                x EXP 2 + 4 * y * z = p
-                ==> (exists x' p1 p2.
-                         (x' <= p /\
-                          (exists x y. (x <= p /\ y <= p) /\ p1 = x /\ p2 = y)) /\
-                         x = x' /\
-                         y = p1 /\
-                         z = p2) [sufficient7]
-                proof
-                  assume x EXP 2 + 4 * y * z = p [hyp2];
-                  (x <= p /\ (exists x y'. (x <= p /\ y' <= p) /\ y = x /\ z = y')) /\
-                  x = x /\
-                  y = y /\
-                  z = z [sufficient8]
-                  proof
-                    x <= p /\ (exists x y'. (x <= p /\ y' <= p) /\ y = x /\ z = y') [sufficient9]
-                    proof
-                      exists x' y'. x <= p /\ (x' <= p /\ y' <= p) /\ y = x' /\ z = y' [sufficient10]
-                      proof
-                        x <= p /\ (y <= p /\ z <= p) /\ y = y /\ z = z [sufficient11] by (REWRITE_TAC [] THEN ASM_MESON_TAC [ZSET_BOUND; PRIME_XYZ_NONZERO]), hyp, hyp2;
-                      qed by MAP_EVERY EXISTS_TAC [parse_term "y:num"; parse_term "z:num"], hyp, hyp2, sufficient11;
-                    qed by REWRITE_TAC [RIGHT_AND_EXISTS_THM], sufficient10;
-                  qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient9;
-                qed by MAP_EVERY EXISTS_TAC
-                  [parse_term "x:num"; parse_term "y:num"; parse_term "z:num"], hyp, hyp2, sufficient8;
-              qed by REWRITE_TAC [ARITH_RULE (parse_term "x < p + 1 <=> x <= p"); PAIR_EQ], sufficient7;
-            qed by REWRITE_TAC [IN_ELIM_THM; EXISTS_PAIR_THM; PAIR_EQ], sufficient6;
-          end;
-        qed by MAP_EVERY X_GEN_TAC
-          [parse_term "x:num"; parse_term "y:num"; parse_term "z:num"], hyp, sufficient5;
-      qed by REWRITE_TAC [zset; SUBSET; FORALL_PAIR_THM; IN_TRIPLE], sufficient4;
-    qed by MATCH_MP_TAC
-      (REWRITE_RULE [TAUT (parse_term "a /\\ b ==> c <=> b ==> a ==> c")]
-         FINITE_SUBSET), hyp, sufficient3;
-  qed by DISCH_THEN
+        assume x EXP 2 + 4 * y * z = p [hyp2];
+        x <= p /\ (y <= p /\ z <= p) /\ y = y /\ z = z [sufficient11] by (REWRITE_TAC [] THEN ASM_MESON_TAC [ZSET_BOUND; PRIME_XYZ_NONZERO]), hyp, hyp2;
+        exists x' y'. x <= p /\ (x' <= p /\ y' <= p) /\ y = x' /\ z = y' [sufficient10] by MAP_EVERY EXISTS_TAC [`y:num`; `z:num`], hyp, hyp2, sufficient11;
+        x <= p /\ (exists x y'. (x <= p /\ y' <= p) /\ y = x /\ z = y') [sufficient9] by REWRITE_TAC [RIGHT_AND_EXISTS_THM], sufficient10;
+        (x <= p /\ (exists x y'. (x <= p /\ y' <= p) /\ y = x /\ z = y')) /\
+        x = x /\
+        y = y /\
+        z = z [sufficient8] by ASM_REWRITE_TAC [], hyp, hyp2, sufficient9;
+      qed by MAP_EVERY EXISTS_TAC
+        [`x:num`; `y:num`; `z:num`], hyp, hyp2, sufficient8;
+      x EXP 2 + 4 * y * z = p
+      ==> (exists x' p1 p2.
+               (x' < p + 1 /\
+                (exists x y. (x < p + 1 /\ y < p + 1) /\ p1 = x /\ p2 = y)) /\
+               x = x' /\
+               y = p1 /\
+               z = p2) [sufficient6] by REWRITE_TAC [ARITH_RULE `x < p + 1 <=> x <= p`; PAIR_EQ], sufficient7;
+    qed by REWRITE_TAC [IN_ELIM_THM; EXISTS_PAIR_THM; PAIR_EQ], sufficient6;
+  end;
+  forall p1 p1' p2.
+      p1 EXP 2 + 4 * p1' * p2 = p
+      ==> p1,p1',p2 IN
+          {x,y | x IN {m | m < p + 1} /\
+                 y IN
+                 {x,y | x IN {m | m < p + 1} /\ y IN {m | m < p + 1}}} [sufficient4] by MAP_EVERY X_GEN_TAC
+    [`x:num`; `y:num`; `z:num`], hyp, sufficient5;
+  zset p SUBSET
+  {x,y | x IN {m | m < p + 1} /\
+         y IN {x,y | x IN {m | m < p + 1} /\ y IN {m | m < p + 1}}} [sufficient3] by REWRITE_TAC [zset; SUBSET; FORALL_PAIR_THM; IN_TRIPLE], sufficient4;
+  FINITE
+  {x,y | x IN {m | m < p + 1} /\
+         y IN {x,y | x IN {m | m < p + 1} /\ y IN {m | m < p + 1}}}
+  ==> FINITE (zset p) [sufficient2] by MATCH_MP_TAC
+    (REWRITE_RULE [TAUT `a /\ b ==> c <=> b ==> a ==> c`]
+       FINITE_SUBSET), sufficient3;
+  FINITE {m | m < p + 1} ==> FINITE (zset p) [sufficient] by DISCH_THEN
     (fun th -> MP_TAC (funpow 2 ((o) (MATCH_MP FINITE_PRODUCT) (CONJ th)) th)), hyp, sufficient2;
-qed by MP_TAC (SPEC (parse_term "p + 1") FINITE_NUMSEG_LT), hyp, sufficient;
+qed by MP_TAC (SPEC `p + 1` FINITE_NUMSEG_LT), hyp, sufficient;
 |miz}));;
 
 let SUM_OF_TWO_SQUARES = Miz3_inline.prove
  (`!p k. prime(p) /\ (p = 4 * k + 1) ==> ?x y. p = x EXP 2 + y EXP 2`,
-  ("@binding:100/four_squares.ml:187:4:SUM_OF_TWO_SQUARES:0", {miz|!(p:num) (k:num).
-    (prime:num->bool) (p:num) /\ (p:num) = 4 * (k:num) + 1
-    ==> (?(x:num) (y:num). (p:num) = (x:num) EXP 2 + (y:num) EXP 2) [1]
+  ("@binding:100/four_squares.ml:187:4:SUM_OF_TWO_SQUARES:0", {miz|!p k. prime p /\ p = 4 * k + 1 ==> (?x y. p = x EXP 2 + y EXP 2) [1]
 proof
-  !(p:num) (k:num).
-      (p:num) = 4 * (k:num) + 1
-      ==> (prime:num->bool) (p:num)
-      ==> (?(x:num) (y:num).
-               4 * (k:num) + 1 = (x:num) EXP 2 + (y:num) EXP 2) [2]
+  !p k.
+      p = 4 * k + 1
+      ==> prime p
+      ==> (?x y. 4 * k + 1 = x EXP 2 + y EXP 2) [2]
   proof
     let p k be num;
-    assume (p:num) = 4 * (k:num) + 1 [3];
-    assume (prime:num->bool) (p:num) [4];
-    !(x:num) (y:num) (z:num).
-        ((x:num),(y:num),(z:num) IN
-         (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-         (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) =
-         (x:num),(y:num),(z:num)) =
-        1,1,(k:num) =
-        (x:num),(y:num),(z:num) [5]
+    assume p = 4 * k + 1 [3];
+    assume prime p [4];
+    !x y z. (x,y,z IN zset (4 * k + 1) /\ zag (x,y,z) = x,y,z) = 1,1,k = x,y,z [5]
     proof
       let x y z be num;
-      (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) =
-      (x:num),(y:num),(z:num)
-      ==> (x:num) EXP 2 + 4 * (y:num) * (z:num) = 4 * (k:num) + 1
-      ==> 1,1,(k:num) = (x:num),(y:num),(z:num) [6]
+      zag (x,y,z) = x,y,z
+      ==> x EXP 2 + 4 * y * z = 4 * k + 1
+      ==> 1,1,k = x,y,z [6]
       proof
-        assume (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) =
-               (x:num),(y:num),(z:num) [7];
-        assume (x:num) EXP 2 + 4 * (y:num) * (z:num) = 4 * (k:num) + 1 [8];
-        (zag:num#num#num->num#num#num) ((x:num),(x:num),(z:num)) =
-        (x:num),(x:num),(z:num)
-        ==> (x:num) EXP 2 + 4 * (x:num) * (z:num) = 4 * (k:num) + 1
-        ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [9]
+        assume zag (x,y,z) = x,y,z [7];
+        assume x EXP 2 + 4 * y * z = 4 * k + 1 [8];
+        zag (x,x,z) = x,x,z
+        ==> x EXP 2 + 4 * x * z = 4 * k + 1
+        ==> 1,1,k = x,x,z [9]
         proof
-          assume (zag:num#num#num->num#num#num)
-                 ((x:num),(x:num),(z:num)) =
-                 (x:num),(x:num),(z:num) [10];
-          assume (x:num) EXP 2 + 4 * (x:num) * (z:num) =
-                 4 * (k:num) + 1 [11];
-          4 * (k:num) + 1 = (x:num) * (4 * (z:num) + (x:num))
-          ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [12]
+          assume zag (x,x,z) = x,x,z [10];
+          assume x EXP 2 + 4 * x * z = 4 * k + 1 [11];
+          4 * k + 1 = x * (4 * z + x) ==> 1,1,k = x,x,z [12]
           proof
-            assume 4 * (k:num) + 1 = (x:num) * (4 * (z:num) + (x:num)) [13];
-            ~((x:num) * (4 * (z:num) + (x:num)) = 1)
-            ==> ((num_divides:num->num->bool) (x:num)
-                 ((x:num) * (4 * (z:num) + (x:num)))
-                 ==> (x:num) = 1 \/
-                     (x:num) = (x:num) * (4 * (z:num) + (x:num)))
-            ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [14]
+            assume 4 * k + 1 = x * (4 * z + x) [13];
+            ~(x * (4 * z + x) = 1)
+            ==> (num_divides x (x * (4 * z + x))
+                 ==> x = 1 \/ x = x * (4 * z + x))
+            ==> 1,1,k = x,x,z [14]
             proof
-              assume ~((x:num) * (4 * (z:num) + (x:num)) = 1) [15];
-              ~(1 * (4 * (z:num) + 1) = 1)
-              ==> 4 * (k:num) + 1 = 1 * (4 * (z:num) + 1)
-              ==> (zag:num#num#num->num#num#num) (1,1,(z:num)) =
-                  1,1,(z:num)
-              ==> 1,1,(k:num) = 1,1,(z:num) [16]
+              assume ~(x * (4 * z + x) = 1) [15];
+              ~(1 * (4 * z + 1) = 1)
+              ==> 4 * k + 1 = 1 * (4 * z + 1)
+              ==> zag (1,1,z) = 1,1,z
+              ==> 1,1,k = 1,1,z [16]
               proof
-                assume ~(1 * (4 * (z:num) + 1) = 1) [17];
-                assume 4 * (k:num) + 1 = 1 * (4 * (z:num) + 1) [18];
-                assume (zag:num#num#num->num#num#num) (1,1,(z:num)) =
-                       1,1,(z:num) [19];
-                4 * (k:num) + 1 = 4 * (z:num) + 1 ==> (k:num) = (z:num) [20]
+                assume ~(1 * (4 * z + 1) = 1) [17];
+                assume 4 * k + 1 = 1 * (4 * z + 1) [18];
+                assume zag (1,1,z) = 1,1,z [19];
+                4 * k + 1 = 4 * z + 1 ==> k = z [20]
                   by MIZ3_HOL_CONTEXT [""; ""; ""] (ARITH_TAC),3,19,17;
-                4 * (k:num) + 1 = 1 * (4 * (z:num) + 1)
-                ==> 1,1,(k:num) = 1,1,(z:num) [21]
+                4 * k + 1 = 1 * (4 * z + 1) ==> 1,1,k = 1,1,z [21]
                   by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [MULT_CLAUSES; PAIR_EQ]),3,19,17,20;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "4 * k + 1 = 1 * (4 * z + 1)")),3,19,18,17,21;
-              (x:num) = 0 ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [22]
+              x = 0 ==> 1,1,k = x,x,z [22]
               proof
-                assume (x:num) = 0 [23];
-                4 * (k:num) + 1 = (x:num) * (4 * (z:num) + (x:num))
-                ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [24]
+                assume x = 0 [23];
+                4 * k + 1 = x * (4 * z + x) ==> 1,1,k = x,x,z [24]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [MULT_CLAUSES; ADD_EQ_0; ARITH_EQ]),3,10,15,23;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "4 * k + 1 = x * (4 * z + x)")),3,10,13,15,23,24;
-              4 * (z:num) + (x:num) = 1
-              ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [25]
+              4 * z + x = 1 ==> 1,1,k = x,x,z [25]
               proof
-                assume 4 * (z:num) + (x:num) = 1 [26];
-                (z:num) = 0
-                ==> 4 * (z:num) + (x:num) = 1
-                ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = (z:num) [27]
+                assume 4 * z + x = 1 [26];
+                z = 0 ==> 4 * z + x = 1 ==> 1 = x /\ 1 = x /\ k = z [27]
                 proof
-                  assume (z:num) = 0 [28];
-                  (x:num) = 1
-                  ==> 4 * (k:num) + 1 = (x:num) * (x:num)
-                  ==> (x:num) = 1
-                  ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = 0 [29]
+                  assume z = 0 [28];
+                  x = 1
+                  ==> 4 * k + 1 = x * x
+                  ==> x = 1
+                  ==> 1 = x /\ 1 = x /\ k = 0 [29]
                   proof
-                    assume (x:num) = 1 [30];
-                    4 * (k:num) + 1 = 1 ==> (k:num) = 0 [31]
+                    assume x = 1 [30];
+                    4 * k + 1 = 1 ==> k = 0 [31]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ARITH_TAC),3,10,15,28,30;
-                    4 * (k:num) + 1 = 1 * 1 ==> (k:num) = 0 [32]
+                    4 * k + 1 = 1 * 1 ==> k = 0 [32]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [MULT_CLAUSES]),3,10,15,28,30,31;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,10,15,28,30,32;
-                  ~((x:num) = 1)
-                  ==> 4 * (k:num) + 1 = (x:num) * (x:num)
-                  ==> (x:num) = 1
-                  ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = 0 [33]
+                  ~(x = 1)
+                  ==> 4 * k + 1 = x * x
+                  ==> x = 1
+                  ==> 1 = x /\ 1 = x /\ k = 0 [33]
                   proof
-                    assume ~((x:num) = 1) [34];
+                    assume ~(x = 1) [34];
                   qed
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),3,10,15,28,34;
-                  4 * (k:num) + 1 = (x:num) * (x:num)
-                  ==> (x:num) = 1
-                  ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = 0 [35]
+                  4 * k + 1 = x * x
+                  ==> x = 1
+                  ==> 1 = x /\ 1 = x /\ k = 0 [35]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "x = 1")),3,10,15,28,29,33;
-                  4 * (k:num) + 1 = (x:num) * (4 * (z:num) + (x:num))
-                  ==> 4 * (z:num) + (x:num) = 1
-                  ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = (z:num) [36]
+                  4 * k + 1 = x * (4 * z + x)
+                  ==> 4 * z + x = 1
+                  ==> 1 = x /\ 1 = x /\ k = z [36]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [MULT_CLAUSES; ADD_CLAUSES]),3,10,15,28,35;
-                  4 * (z:num) + (x:num) = 1
-                  ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = (z:num) [37]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "4 * k + 1 = x * (4 * z + x)")),3,10,13,15,28,36;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),3,10,13,15,28,37;
-                ~((z:num) = 0)
-                ==> 4 * (z:num) + (x:num) = 1
-                ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = (z:num) [38]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "4 * k + 1 = x * (4 * z + x)")),3,10,13,15,28,36;
+                ~(z = 0) ==> 4 * z + x = 1 ==> 1 = x /\ 1 = x /\ k = z [37]
                 proof
-                  assume ~((z:num) = 0) [39];
-                  ~((z:num) = 0)
-                  ==> 4 * (z:num) + (x:num) = 1
-                  ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = (z:num) [40]
+                  assume ~(z = 0) [38];
+                  ~(z = 0)
+                  ==> 4 * z + x = 1
+                  ==> 1 = x /\ 1 = x /\ k = z [39]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),3,10,13,15;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(z = 0)")),3,10,13,15,39,40;
-                4 * (z:num) + (x:num) = 1
-                ==> 1 = (x:num) /\ 1 = (x:num) /\ (k:num) = (z:num) [41]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "z = 0")),3,10,13,15,27,38;
-                4 * (z:num) + (x:num) = 1
-                ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [42]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),3,10,13,15,41;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(z = 0)")),3,10,13,15,38,39;
+                4 * z + x = 1 ==> 1 = x /\ 1 = x /\ k = z [40]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "z = 0")),3,10,13,15,27,37;
+                4 * z + x = 1 ==> 1,1,k = x,x,z [41]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [PAIR_EQ]),3,10,13,15,40;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "4 * z + x = 1")),3,10,13,15,26,42;
-              (x:num) = 0 \/ 4 * (z:num) + (x:num) = 1
-              ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [43]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "4 * z + x = 1")),3,10,13,15,26,41;
+              x = 0 \/ 4 * z + x = 1 ==> 1,1,k = x,x,z [42]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (STRIP_TAC),3,10,13,15,22,25;
-              (x:num) * (4 * (z:num) + (x:num)) = (x:num) * 1
-              ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [44]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [EQ_MULT_LCANCEL]),3,10,13,15,43;
-              (x:num) = (x:num) * (4 * (z:num) + (x:num))
-              ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [45]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [ARITH_RULE (parse_term "(a = a * b) = (a * b = a * 1)")]),3,10,13,15,44;
-              (x:num) = 1 \/
-              (x:num) = (x:num) * (4 * (z:num) + (x:num))
-              ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [46]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 SUBST_ALL_TAC MP_TAC)),3,10,13,15,16,45;
+              x * (4 * z + x) = x * 1 ==> 1,1,k = x,x,z [43]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [EQ_MULT_LCANCEL]),3,10,13,15,42;
+              x = x * (4 * z + x) ==> 1,1,k = x,x,z [44]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [ARITH_RULE (parse_term "(a = a * b) = (a * b = a * 1)")]),3,10,13,15,43;
+              x = 1 \/ x = x * (4 * z + x) ==> 1,1,k = x,x,z [45]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 SUBST_ALL_TAC MP_TAC)),3,10,13,15,16,44;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC [DIVIDES_RMUL; DIVIDES_REFL]),3,10,13,15,46;
-            ~((x:num) * (4 * (z:num) + (x:num)) = 1) /\
-            (!(x':num).
-                 (num_divides:num->num->bool) (x':num)
-                 ((x:num) * (4 * (z:num) + (x:num)))
-                 ==> (x':num) = 1 \/
-                     (x':num) = (x:num) * (4 * (z:num) + (x:num)))
-            ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [47]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC [DIVIDES_RMUL; DIVIDES_REFL]),3,10,13,15,45;
+            ~(x * (4 * z + x) = 1) /\
+            (!x'.
+                 num_divides x' (x * (4 * z + x))
+                 ==> x' = 1 \/ x' = x * (4 * z + x))
+            ==> 1,1,k = x,x,z [46]
               by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN
   (CONJUNCTS_THEN2 ASSUME_TAC ((o) MP_TAC (SPEC (parse_term "x:num"))))),3,10,13,14;
-            (prime:num->bool) ((x:num) * (4 * (z:num) + (x:num)))
-            ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [48]
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [prime]),3,10,13,47;
-            (prime:num->bool) (p:num)
-            ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [49]
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),3,10,13,48;
+            prime (x * (4 * z + x)) ==> 1,1,k = x,x,z [47]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [prime]),3,10,13,46;
+            prime p ==> 1,1,k = x,x,z [48]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),3,10,13,47;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "prime p")),4,3,10,13,49;
-          (x:num) * (4 * (z:num) + (x:num)) = 4 * (k:num) + 1
-          ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [50]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "prime p")),4,3,10,13,48;
+          x * (4 * z + x) = 4 * k + 1 ==> 1,1,k = x,x,z [49]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC SYM)),4,3,10,12;
-          (x:num) EXP 2 + 4 * (x:num) * (z:num) = 4 * (k:num) + 1
-          ==> 1,1,(k:num) = (x:num),(x:num),(z:num) [51]
+          x EXP 2 + 4 * x * z = 4 * k + 1 ==> 1,1,k = x,x,z [50]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
-  [EXP_2; ARITH_RULE (parse_term "x * x + 4 * x * z = x * (4 * z + x)")]),4,3,10,50;
+  [EXP_2; ARITH_RULE (parse_term "x * x + 4 * x * z = x * (4 * z + x)")]),4,3,10,49;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "x EXP 2 + 4 * x * z = 4 * k + 1")),4,3,11,10,51;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "x EXP 2 + 4 * x * z = 4 * k + 1")),4,3,11,10,50;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) SUBST_ALL_TAC (MATCH_MP ZAG_LEMMA))),4,3,8,7,9;
-      (x:num) EXP 2 + 4 * (y:num) * (z:num) = 4 * (k:num) + 1 /\
-      (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) =
-      (x:num),(y:num),(z:num)
-      ==> 1,1,(k:num) = (x:num),(y:num),(z:num) [52]
+      x EXP 2 + 4 * y * z = 4 * k + 1 /\ zag (x,y,z) = x,y,z
+      ==> 1,1,k = x,y,z [51]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,6;
-      (x:num),(y:num),(z:num) IN
-      (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-      (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) =
-      (x:num),(y:num),(z:num)
-      ==> 1,1,(k:num) = (x:num),(y:num),(z:num) [53]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zset; IN_TRIPLE]),4,3,52;
-      1 + 4 * (k:num) = 4 * (k:num) + 1 /\ (1 + (k:num)) - 1 = (k:num) [54]
+      x,y,z IN zset (4 * k + 1) /\ zag (x,y,z) = x,y,z
+      ==> 1,1,k = x,y,z [52]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zset; IN_TRIPLE]),4,3,51;
+      1 + 4 * k = 4 * k + 1 /\ (1 + k) - 1 = k [53]
         by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),4,3;
-      1 + 4 * 1 * (k:num) = 4 * (k:num) + 1 /\
-      (if 1 + (k:num) < 1
-       then 1 + 2 * (k:num),(k:num),1 - (1 + (k:num))
-       else 1,1,(1 + (k:num)) - 1) =
-      1,1,(k:num) [55]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [MULT_CLAUSES; ARITH_RULE (parse_term "~(1 + k < 1)"); PAIR_EQ]),4,3,54;
-      1,1,(k:num) IN (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-      (zag:num#num#num->num#num#num) (1,1,(k:num)) = 1,1,(k:num) [56]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zset; zag; IN_TRIPLE; ARITH]),4,3,55;
-      1,1,(k:num) = (x:num),(y:num),(z:num)
-      ==> (x:num),(y:num),(z:num) IN
-          (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-          (zag:num#num#num->num#num#num) ((x:num),(y:num),(z:num)) =
-          (x:num),(y:num),(z:num) [57]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,56;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,53,57;
-    !(p1:num) (p1':num) (p2:num).
-        ((p1:num),(p1':num),(p2:num) IN
-         (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-         (zag:num#num#num->num#num#num) ((p1:num),(p1':num),(p2:num)) =
-         (p1:num),(p1':num),(p2:num)) =
-        1,1,(k:num) =
-        (p1:num),(p1':num),(p2:num) [58] by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC
+      1 + 4 * 1 * k = 4 * k + 1 /\
+      (if 1 + k < 1 then 1 + 2 * k,k,1 - (1 + k) else 1,1,(1 + k) - 1) =
+      1,1,k [54]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [MULT_CLAUSES; ARITH_RULE (parse_term "~(1 + k < 1)"); PAIR_EQ]),4,3,53;
+      1,1,k IN zset (4 * k + 1) /\ zag (1,1,k) = 1,1,k [55]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zset; zag; IN_TRIPLE; ARITH]),4,3,54;
+      1,1,k = x,y,z
+      ==> x,y,z IN zset (4 * k + 1) /\ zag (x,y,z) = x,y,z [56]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,55;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,52,56;
+    !p1 p1' p2.
+    (p1,p1',p2 IN zset (4 * k + 1) /\ zag (p1,p1',p2) = p1,p1',p2) =
+    1,1,k =
+    p1,p1',p2 [57] by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC
   [parse_term "x:num"; parse_term "y:num"; parse_term "z:num"]),4,3,5;
-    !(y:num#num#num).
-        ((y:num#num#num) IN
-         (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-         (zag:num#num#num->num#num#num) (y:num#num#num) =
-         (y:num#num#num)) =
-        1,1,(k:num) =
-        (y:num#num#num) [59]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_PAIR_THM]),4,3,58;
-    ?(t:num#num#num).
-        !(y:num#num#num).
-            ((y:num#num#num) IN
-             (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-             (zag:num#num#num->num#num#num) (y:num#num#num) =
-             (y:num#num#num)) =
-            (t:num#num#num) =
-            (y:num#num#num) [60]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "1,1,k:num")),4,3,59;
-    ?!(t:num#num#num).
-        (t:num#num#num) IN
-        (zset:num->num#num#num->bool) (4 * (k:num) + 1) /\
-        (zag:num#num#num->num#num#num) (t:num#num#num) =
-        (t:num#num#num) [61]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXISTS_UNIQUE_ALT]),4,3,60;
-    (FINITE:(num#num#num->bool)->bool)
-    ((zset:num->num#num#num->bool) (p:num)) /\
-    (involution:(num#num#num->num#num#num)->(num#num#num->bool)->bool)
-    (zag:num#num#num->num#num#num)
-    ((zset:num->num#num#num->bool) (p:num)) /\
-    (involution:(num#num#num->num#num#num)->(num#num#num->bool)->bool)
-    (tag:num#num#num->num#num#num)
-    ((zset:num->num#num#num->bool) (p:num)) /\
-    (?!(t:num#num#num).
-         (t:num#num#num) IN (zset:num->num#num#num->bool) (p:num) /\
-         (zag:num#num#num->num#num#num) (t:num#num#num) =
-         (t:num#num#num)) [62]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [ZAG_INVOLUTION; TAG_INVOLUTION; ZSET_FINITE]),4,3,61;
-    ?(f:num#num#num->num#num#num).
-        (FINITE:(num#num#num->bool)->bool)
-        ((zset:num->num#num#num->bool) (p:num)) /\
-        (involution:(num#num#num->num#num#num)->(num#num#num->bool)->bool)
-        (f:num#num#num->num#num#num)
-        ((zset:num->num#num#num->bool) (p:num)) /\
-        (involution:(num#num#num->num#num#num)->(num#num#num->bool)->bool)
-        (tag:num#num#num->num#num#num)
-        ((zset:num->num#num#num->bool) (p:num)) /\
-        (?!(t:num#num#num).
-             (t:num#num#num) IN (zset:num->num#num#num->bool) (p:num) /\
-             (f:num#num#num->num#num#num) (t:num#num#num) =
-             (t:num#num#num)) [63]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "zag")),4,3,62;
-    ?(t:num#num#num).
-        (t:num#num#num) IN (zset:num->num#num#num->bool) (p:num) /\
-        (tag:num#num#num->num#num#num) (t:num#num#num) =
-        (t:num#num#num) [64]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INVOLUTION_FIX_FIX),4,3,63;
-    !(p1:num) (p1':num) (p2:num).
-        (p1:num) * (p1:num) + 4 * (p1':num) * (p2:num) = (p:num) /\
-        (p2:num) = (p1':num) /\
-        (p1':num) = (p2:num)
-        ==> (?(x:num) (y:num).
-                 4 * (k:num) + 1 =
-                 (x:num) * (x:num) + (y:num) * (y:num)) [65]
+    !y. (y IN zset (4 * k + 1) /\ zag y = y) = 1,1,k = y [58]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_PAIR_THM]),4,3,57;
+    ?t. !y. (y IN zset (4 * k + 1) /\ zag y = y) = t = y [59]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "1,1,k:num")),4,3,58;
+    ?!t. t IN zset (4 * k + 1) /\ zag t = t [60]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXISTS_UNIQUE_ALT]),4,3,59;
+    FINITE (zset p) /\
+    involution zag (zset p) /\
+    involution tag (zset p) /\
+    (?!t. t IN zset p /\ zag t = t) [61]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [ZAG_INVOLUTION; TAG_INVOLUTION; ZSET_FINITE]),4,3,60;
+    ?f.
+    FINITE (zset p) /\
+    involution f (zset p) /\
+    involution tag (zset p) /\
+    (?!t. t IN zset p /\ f t = t) [62]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "zag")),4,3,61;
+    ?t. t IN zset p /\ tag t = t [63]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INVOLUTION_FIX_FIX),4,3,62;
+    !p1 p1' p2.
+    p1 * p1 + 4 * p1' * p2 = p /\ p2 = p1' /\ p1' = p2
+    ==> (?x y. 4 * k + 1 = x * x + y * y) [64]
       by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [ARITH_RULE (parse_term "4 * x * y = (2 * x) * (2 * y)")]),4,3;
-    !(p1:num) (p1':num) (p2:num).
-        (p1:num),(p1':num),(p2:num) IN
-        (zset:num->num#num#num->bool) (p:num) /\
-        (p2:num) = (p1':num) /\
-        (p1':num) = (p2:num)
-        ==> (?(x:num) (y:num).
-                 4 * (k:num) + 1 = (x:num) EXP 2 + (y:num) EXP 2) [66]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zset; IN_TRIPLE; EXP_2]),4,3,65;
-    (?(t:num#num#num).
-         (t:num#num#num) IN (zset:num->num#num#num->bool) (p:num) /\
-         (tag:num#num#num->num#num#num) (t:num#num#num) =
-         (t:num#num#num))
-    ==> (?(x:num) (y:num).
-             4 * (k:num) + 1 = (x:num) EXP 2 + (y:num) EXP 2) [67]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM; FORALL_PAIR_THM; tag; PAIR_EQ]),4,3,66;
+    !p1 p1' p2.
+    p1,p1',p2 IN zset p /\ p2 = p1' /\ p1' = p2
+    ==> (?x y. 4 * k + 1 = x EXP 2 + y EXP 2) [65]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [zset; IN_TRIPLE; EXP_2]),4,3,64;
+    (?t. t IN zset p /\ tag t = t) ==> (?x y. 4 * k + 1 = x EXP 2 + y EXP 2) [66]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM; FORALL_PAIR_THM; tag; PAIR_EQ]),4,3,65;
   qed
-    by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "?t. t IN zset(p) /\\ (tag(t) = t)") MP_TAC),4,3,64,67;
-  !(p:num) (k:num).
-      (prime:num->bool) (p:num) /\ (p:num) = 4 * (k:num) + 1
-      ==> (?(x:num) (y:num).
-               4 * (k:num) + 1 = (x:num) EXP 2 + (y:num) EXP 2) [68]
+    by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "?t. t IN zset(p) /\\ (tag(t) = t)") MP_TAC),4,3,63,66;
+  !p k.
+      prime p /\ p = 4 * k + 1
+      ==> (?x y. 4 * k + 1 = x EXP 2 + y EXP 2) [67]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC []),68;
+qed by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC []),67;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -1971,7 +1165,7 @@ let SQUAREMOD_INJ_LEMMA = Miz3_inline.prove
            ((x + d) * (x + d) + m * p = x * x + n * p)
            ==> (d = 0)`,
   ("@binding:100/four_squares.ml:281:4:SQUAREMOD_INJ_LEMMA:0", {miz|parameter m n be num;
-!(p:num) (x:num) (d:num). (prime p /\ 2 * (x + d) < p /\ (x + d) * (x + d) + m * p = x * x + n * p
+!p x d. (prime p /\ 2 * (x + d) < p /\ (x + d) * (x + d) + m * p = x * x + n * p
 ==> d = 0)
 proof
   let p x d be num;
@@ -1981,38 +1175,32 @@ proof
   (x + d) * (x + d) + m * p = x * x + n * p [part3] by MESON_TAC, hyp;
   p divides d \/ p divides 2 * x + d [first]
   proof
-    prime p /\ p divides d * (2 * x + d) [sufficient]
+    exists x'. d * (2 * x + d) = p * x' [sufficient2]
     proof
-      exists x'. d * (2 * x + d) = p * x' [sufficient2]
+      take n - m;
+      exists a. a + d * (2 * x + d) + p * m = a + p * n [sufficient4]
       proof
-        take n - m;
-        d * (2 * x + d) = p * n - p * m [sufficient3]
-        proof
-          exists a. a + d * (2 * x + d) + p * m = a + p * n [sufficient4]
-          proof
-            take x * x;
-            x * x + (2 * x + d) * d + m * p = x * x + n * p [sufficient5] by (FIRST_ASSUM ((o) SUBST1_TAC SYM) THEN ARITH_TAC), part, part2, part3;
-          qed by ONCE_REWRITE_TAC [MULT_SYM], part, part2, part3, sufficient5;
-        qed by MATCH_MP_TAC
-          (ARITH_RULE (parse_term "!a:num. (a + b + d = a + c) ==> (b = c - d)")), part, part2, part3, sufficient4;
-      qed by REWRITE_TAC [LEFT_SUB_DISTRIB], sufficient3;
-    qed by ASM_REWRITE_TAC [divides], part, part2, part3, sufficient2;
+        take x * x;
+        x * x + (2 * x + d) * d + m * p = x * x + n * p [sufficient5] by (FIRST_ASSUM ((o) SUBST1_TAC SYM) THEN ARITH_TAC), part, part2, part3;
+      qed by ONCE_REWRITE_TAC [MULT_SYM], sufficient5;
+      d * (2 * x + d) = p * n - p * m [sufficient3] by MATCH_MP_TAC
+        (ARITH_RULE `!a:num. (a + b + d = a + c) ==> (b = c - d)`), sufficient4;
+    qed by REWRITE_TAC [LEFT_SUB_DISTRIB], sufficient3;
+    prime p /\ p divides d * (2 * x + d) [sufficient] by ASM_REWRITE_TAC [divides], part, part2, part3, sufficient2;
   qed by MATCH_MP_TAC PRIME_DIVPROD, sufficient;
   p divides d \/ p divides 2 * x + d ==> d = 0 [second]
   proof
     p <= d \/ d = 0 ==> d = 0 [first2]
     proof
       2 * (x + d) < p ==> p <= d \/ d = 0 ==> d = 0 [sufficient6] by ARITH_TAC, part, part3;
-    qed by UNDISCH_TAC (parse_term "2 * (x + d) < p"), part, part2, part3, sufficient6;
+    qed by MATCH_MP_TAC, sufficient6, part2;
     p <= 2 * x + d \/ 2 * x + d = 0 ==> d = 0 [second2]
     proof
-      p <= 2 * x + d \/ 2 * x = 0 /\ d = 0 ==> d = 0 [sufficient7]
-      proof
-        2 * (x + d) < p ==> p <= 2 * x + d \/ 2 * x = 0 /\ d = 0 ==> d = 0 [sufficient8] by ARITH_TAC, part, part3;
-      qed by UNDISCH_TAC (parse_term "2 * (x + d) < p"), part, part2, part3, sufficient8;
+      2 * (x + d) < p ==> p <= 2 * x + d \/ 2 * x = 0 /\ d = 0 ==> d = 0 [sufficient8] by ARITH_TAC, part, part3;
+      p <= 2 * x + d \/ 2 * x = 0 /\ d = 0 ==> d = 0 [sufficient7] by MATCH_MP_TAC, sufficient8, part2;
     qed by SIMP_TAC [ADD_EQ_0], part, part2, part3, sufficient7;
   qed by DISCH_THEN (DISJ_CASES_THEN ((o) MP_TAC (MATCH_MP DIVIDES_LE))), part, part2, part3, first2, second2;
-qed by SUBGOAL_THEN (parse_term "p divides d \\/ p divides (2 * x + d)") MP_TAC, part, part2, part3, first, second;
+qed by SUBGOAL_THEN `p divides d \/ p divides (2 * x + d)` MP_TAC, part, part2, part3, first, second;
 |miz}));;
 
 let SQUAREMOD_INJ = Miz3_inline.prove
@@ -2022,173 +1210,121 @@ let SQUAREMOD_INJ = Miz3_inline.prove
               ((x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p)
               ==> (x = y))`,
   ("@binding:100/four_squares.ml:295:4:SQUAREMOD_INJ:0", {miz|parameter a be num;
-!(p:num).
-    (prime:num->bool) (p:num)
-    ==> (!(x:num).
-             2 * (x:num) < (p:num)
-             ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num)) /\
-        (!(x:num) (y:num).
-             2 * (x:num) < (p:num) /\
-             2 * (y:num) < (p:num) /\
-             ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-             ((y:num) EXP 2 + (a:num)) MOD (p:num)
-             ==> (x:num) = (y:num)) [1]
+!p.
+    prime p
+    ==> (!x. 2 * x < p ==> (x EXP 2 + a) MOD p < p) /\
+        (!x y.
+             2 * x < p /\
+             2 * y < p /\
+             (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+             ==> x = y) [1]
 proof
-  !(x:num) (p:num).
-      2 * (x:num) < (p:num)
-      ==> (prime:num->bool) (p:num)
-      ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num) [2]
+  !x p. 2 * x < p ==> prime p ==> (x EXP 2 + a) MOD p < p [2]
   proof
     let x p be num;
-    assume 2 * (x:num) < (p:num) [3];
-    assume (prime:num->bool) (p:num) [4];
-    ~((p:num) = 0) ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num) [5]
+    assume 2 * x < p [3];
+    assume prime p [4];
+    ~(p = 0) ==> (x EXP 2 + a) MOD p < p [5]
     proof
-      assume ~((p:num) = 0) [6];
+      assume ~(p = 0) [6];
     qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [DIVISION]),4,3,6;
   qed
     by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
   ((o) ASSUME_TAC (MATCH_MP (ARITH_RULE (parse_term "x < a ==> ~(a = 0)"))))),4,3,5;
-  !(p:num) (x:num) (y:num).
-      ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-      ((y:num) EXP 2 + (a:num)) MOD (p:num)
-      ==> 2 * (y:num) < (p:num)
-      ==> 2 * (x:num) < (p:num)
-      ==> (prime:num->bool) (p:num)
-      ==> (x:num) = (y:num) [7]
+  !p x y.
+      (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+      ==> 2 * y < p
+      ==> 2 * x < p
+      ==> prime p
+      ==> x = y [7]
   proof
     let p x y be num;
-    assume ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-           ((y:num) EXP 2 + (a:num)) MOD (p:num) [8];
-    assume 2 * (y:num) < (p:num) [9];
-    assume 2 * (x:num) < (p:num) [10];
-    assume (prime:num->bool) (p:num) [11];
-    ~((p:num) = 0) ==> (x:num) = (y:num) [12]
+    assume (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p [8];
+    assume 2 * y < p [9];
+    assume 2 * x < p [10];
+    assume prime p [11];
+    ~(p = 0) ==> x = y [12]
     proof
-      assume ~((p:num) = 0) [13];
-      (x:num) EXP 2 + (a:num) =
-      ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) +
-      ((x:num) EXP 2 + (a:num)) MOD (p:num) /\
-      (y:num) EXP 2 + (a:num) =
-      ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) +
-      ((y:num) EXP 2 + (a:num)) MOD (p:num) [14]
+      assume ~(p = 0) [13];
+      x EXP 2 + a = (x EXP 2 + a) DIV p * p + (x EXP 2 + a) MOD p /\
+      y EXP 2 + a = (y EXP 2 + a) DIV p * p + (y EXP 2 + a) MOD p [14]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [DIVISION]),11,10,9,8,13;
-      !(d:num).
-          ~((p:num) = 0)
-          ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-              (((x:num) + (d:num)) EXP 2 + (a:num)) MOD (p:num)
-          ==> 2 * ((x:num) + (d:num)) < (p:num)
-          ==> (x:num) EXP 2 +
-              (((x:num) + (d:num)) EXP 2 + (a:num)) DIV (p:num) *
-              (p:num) =
-              ((x:num) + (d:num)) EXP 2 +
-              ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num)
-          ==> (x:num) = (x:num) + (d:num) [15]
+      !d.
+          ~(p = 0)
+          ==> (x EXP 2 + a) MOD p = ((x + d) EXP 2 + a) MOD p
+          ==> 2 * (x + d) < p
+          ==> x EXP 2 + ((x + d) EXP 2 + a) DIV p * p =
+              (x + d) EXP 2 + (x EXP 2 + a) DIV p * p
+          ==> x = x + d [15]
       proof
         let d be num;
-        assume ~((p:num) = 0) [16];
-        assume ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-               (((x:num) + (d:num)) EXP 2 + (a:num)) MOD (p:num) [17];
-        assume 2 * ((x:num) + (d:num)) < (p:num) [18];
-        ((x:num) + (d:num)) * ((x:num) + (d:num)) +
-        ((x:num) * (x:num) + (a:num)) DIV (p:num) * (p:num) =
-        (x:num) * (x:num) +
-        (((x:num) + (d:num)) * ((x:num) + (d:num)) + (a:num)) DIV
-        (p:num) *
-        (p:num)
-        ==> (d:num) = 0 [19]
+        assume ~(p = 0) [16];
+        assume (x EXP 2 + a) MOD p = ((x + d) EXP 2 + a) MOD p [17];
+        assume 2 * (x + d) < p [18];
+        (x + d) * (x + d) + (x * x + a) DIV p * p =
+        x * x + ((x + d) * (x + d) + a) DIV p * p
+        ==> d = 0 [19]
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [SQUAREMOD_INJ_LEMMA]),11,10,18,17,16;
-        ((x:num) + (d:num)) EXP 2 +
-        ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) =
-        (x:num) EXP 2 +
-        (((x:num) + (d:num)) EXP 2 + (a:num)) DIV (p:num) * (p:num)
-        ==> (x:num) + (d:num) = (x:num) [20]
+        (x + d) EXP 2 + (x EXP 2 + a) DIV p * p =
+        x EXP 2 + ((x + d) EXP 2 + a) DIV p * p
+        ==> x + d = x [20]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXP_2; ARITH_RULE (parse_term "(x + d = x) = (d = 0)")]),11,10,18,17,16,19;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [EQ_SYM_EQ]),11,10,18,17,16,20;
-      (x:num) <= (y:num)
-      ==> (x:num) EXP 2 +
-          ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) =
-          (y:num) EXP 2 +
-          ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num)
-      ==> (x:num) = (y:num) [21] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN
+      x <= y
+      ==> x EXP 2 + (y EXP 2 + a) DIV p * p =
+          y EXP 2 + (x EXP 2 + a) DIV p * p
+      ==> x = y [21] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN
   ((o) (X_CHOOSE_THEN (parse_term "d:num") SUBST_ALL_TAC)
      (REWRITE_RULE [LE_EXISTS]))),11,10,9,8,13,15;
-      !(d:num).
-          ~((p:num) = 0)
-          ==> (((y:num) + (d:num)) EXP 2 + (a:num)) MOD (p:num) =
-              ((y:num) EXP 2 + (a:num)) MOD (p:num)
-          ==> 2 * (y:num) < (p:num)
-          ==> 2 * ((y:num) + (d:num)) < (p:num)
-          ==> ((y:num) + (d:num)) EXP 2 +
-              ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) =
-              (y:num) EXP 2 +
-              (((y:num) + (d:num)) EXP 2 + (a:num)) DIV (p:num) *
-              (p:num)
-          ==> (y:num) + (d:num) = (y:num) [22]
+      !d.
+          ~(p = 0)
+          ==> ((y + d) EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+          ==> 2 * y < p
+          ==> 2 * (y + d) < p
+          ==> (y + d) EXP 2 + (y EXP 2 + a) DIV p * p =
+              y EXP 2 + ((y + d) EXP 2 + a) DIV p * p
+          ==> y + d = y [22]
       proof
         let d be num;
-        assume ~((p:num) = 0) [23];
-        assume (((y:num) + (d:num)) EXP 2 + (a:num)) MOD (p:num) =
-               ((y:num) EXP 2 + (a:num)) MOD (p:num) [24];
-        assume 2 * (y:num) < (p:num) [25];
-        assume 2 * ((y:num) + (d:num)) < (p:num) [26];
-        ((y:num) + (d:num)) * ((y:num) + (d:num)) +
-        ((y:num) * (y:num) + (a:num)) DIV (p:num) * (p:num) =
-        (y:num) * (y:num) +
-        (((y:num) + (d:num)) * ((y:num) + (d:num)) + (a:num)) DIV
-        (p:num) *
-        (p:num)
-        ==> (d:num) = 0 [27]
+        assume ~(p = 0) [23];
+        assume ((y + d) EXP 2 + a) MOD p = (y EXP 2 + a) MOD p [24];
+        assume 2 * y < p [25];
+        assume 2 * (y + d) < p [26];
+        (y + d) * (y + d) + (y * y + a) DIV p * p =
+        y * y + ((y + d) * (y + d) + a) DIV p * p
+        ==> d = 0 [27]
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [SQUAREMOD_INJ_LEMMA]),11,26,25,24,23;
-        ((y:num) + (d:num)) EXP 2 +
-        ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) =
-        (y:num) EXP 2 +
-        (((y:num) + (d:num)) EXP 2 + (a:num)) DIV (p:num) * (p:num)
-        ==> (y:num) + (d:num) = (y:num) [28]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXP_2; ARITH_RULE (parse_term "(x + d = x) = (d = 0)")]),11,26,25,24,23,27;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),11,26,25,24,23,28;
-      (y:num) <= (x:num)
-      ==> (x:num) EXP 2 +
-          ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) =
-          (y:num) EXP 2 +
-          ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num)
-      ==> (x:num) = (y:num) [29] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXP_2; ARITH_RULE (parse_term "(x + d = x) = (d = 0)")]),11,26,25,24,23,27;
+      y <= x
+      ==> x EXP 2 + (y EXP 2 + a) DIV p * p =
+          y EXP 2 + (x EXP 2 + a) DIV p * p
+      ==> x = y [28] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN
   ((o) (X_CHOOSE_THEN (parse_term "d:num") SUBST_ALL_TAC)
      (REWRITE_RULE [LE_EXISTS]))),11,10,9,8,13,22;
-      (x:num) EXP 2 + ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) =
-      (y:num) EXP 2 + ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num)
-      ==> (x:num) = (y:num) [30]
+      x EXP 2 + (y EXP 2 + a) DIV p * p =
+      y EXP 2 + (x EXP 2 + a) DIV p * p
+      ==> x = y [29]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (DISJ_CASES_THEN MP_TAC
-  (SPECL [parse_term "x:num"; parse_term "y:num"] LE_CASES)),11,10,9,8,13,21,29;
-      (x:num) EXP 2 + (a:num) =
-      ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) +
-      ((y:num) EXP 2 + (a:num)) MOD (p:num) /\
-      (y:num) EXP 2 + (a:num) =
-      ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) +
-      ((y:num) EXP 2 + (a:num)) MOD (p:num)
-      ==> (x:num) = (y:num) [31]
+  (SPECL [parse_term "x:num"; parse_term "y:num"] LE_CASES)),11,10,9,8,13,21,28;
+      x EXP 2 + a = (x EXP 2 + a) DIV p * p + (y EXP 2 + a) MOD p /\
+      y EXP 2 + a = (y EXP 2 + a) DIV p * p + (y EXP 2 + a) MOD p
+      ==> x = y [30]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN
   ((o) MP_TAC
      (MATCH_MP
         (ARITH_RULE
            (parse_term
-              "(x2 + a = xp + b:num) /\\ (y2 + a = yp + b)\n    ==> (x2 + yp = y2 + xp)"))))),11,10,9,8,13,30;
-      (x:num) EXP 2 + (a:num) =
-      ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) +
-      ((x:num) EXP 2 + (a:num)) MOD (p:num) /\
-      (y:num) EXP 2 + (a:num) =
-      ((y:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) +
-      ((y:num) EXP 2 + (a:num)) MOD (p:num)
-      ==> (x:num) = (y:num) [32]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),11,10,9,8,13,31;
-      (x:num) = (y:num) [33] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+              "(x2 + a = xp + b:num) /\\ (y2 + a = yp + b)\n    ==> (x2 + yp = y2 + xp)"))))),11,10,9,8,13,29;
+      x EXP 2 + a = (x EXP 2 + a) DIV p * p + (x EXP 2 + a) MOD p /\
+      y EXP 2 + a = (y EXP 2 + a) DIV p * p + (y EXP 2 + a) MOD p
+      ==> x = y [31]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),11,10,9,8,13,30;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term
      "(x EXP 2 + a = (x EXP 2 + a) DIV p * p + (x EXP 2 + a) MOD p) /\\\n    (y EXP 2 + a = (y EXP 2 + a) DIV p * p + (y EXP 2 + a) MOD p)")
-  MP_TAC),11,10,9,8,13,14,32;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [DIVISION]),11,10,9,8,13,33;
+  MP_TAC),11,10,9,8,13,14,31;
   qed
     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM
   ((o) ASSUME_TAC (MATCH_MP (ARITH_RULE (parse_term "x < a ==> ~(a = 0)"))))),11,10,9,8,12;
@@ -2243,381 +1379,212 @@ let LAGRANGE_LEMMA_ODD = Miz3_inline.prove
  (`!a p. prime(p) /\ ODD(p)
          ==> ?n x y. 2 * x < p /\ 2 * y < p /\
                      (n * p = x EXP 2 + y EXP 2 + a + 1)`,
-  ("@binding:100/four_squares.ml:339:4:LAGRANGE_LEMMA_ODD:0", {miz|!(a:num) (p:num).
-    (prime:num->bool) (p:num) /\ (ODD:num->bool) (p:num)
-    ==> (?(n:num) (x:num) (y:num).
-             2 * (x:num) < (p:num) /\
-             2 * (y:num) < (p:num) /\
-             (n:num) * (p:num) =
-             (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [1]
+  ("@binding:100/four_squares.ml:339:4:LAGRANGE_LEMMA_ODD:0", {miz|!a p. (prime p /\ ODD p
+==> (exists n x y.
+         2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1))
 proof
-  !(p:num) (a:num).
-      (ODD:num->bool) (p:num)
-      ==> (prime:num->bool) (p:num)
-      ==> (?(n:num) (x:num) (y:num).
-               2 * (x:num) < (p:num) /\
-               2 * (y:num) < (p:num) /\
-               (n:num) * (p:num) =
-               (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [2]
+  let a p be num;
+  assume prime p /\ ODD p [hyp];
+  ~(p = 0) [fact] by ASM_MESON_TAC [ODD], hyp;
+  ODD p /\
+  (forall x. 2 * x < p ==> (x EXP 2 + a) MOD p < p) /\
+  (forall x y.
+       2 * x < p /\
+       2 * y < p /\
+       (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+       ==> x = y) /\
+  (forall x. 2 * x < p ==> p - 1 - (x EXP 2 + 0) MOD p < p) /\
+  (forall x y.
+       2 * x < p /\
+       2 * y < p /\
+       p - 1 - (x EXP 2 + 0) MOD p = p - 1 - (y EXP 2 + 0) MOD p
+       ==> x = y) [first]
   proof
-    let p a be num;
-    assume (ODD:num->bool) (p:num) [3];
-    assume (prime:num->bool) (p:num) [4];
-    ~((p:num) = 0) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [ODD]),4,3;
-    ~((p:num) = 0)
-    ==> (?(n:num) (x:num) (y:num).
-             2 * (x:num) < (p:num) /\
-             2 * (y:num) < (p:num) /\
-             (n:num) * (p:num) =
-             (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [6]
+    ((forall x. 2 * x < p ==> (x EXP 2 + a) MOD p < p) /\
+     (forall x y.
+          2 * x < p /\
+          2 * y < p /\
+          (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+          ==> x = y)) /\
+    (forall x. 2 * x < p ==> p - 1 - (x EXP 2 + 0) MOD p < p) /\
+    (forall x y.
+         2 * x < p /\
+         2 * y < p /\
+         p - 1 - (x EXP 2 + 0) MOD p = p - 1 - (y EXP 2 + 0) MOD p
+         ==> x = y) [sufficient4]
     proof
-      assume ~((p:num) = 0) [7];
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-           ((y:num) EXP 2 + (a:num)) MOD (p:num)
-           ==> (x:num) = (y:num)) [8]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SQUAREMOD_INJ]),4,3,7;
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> ((x:num) EXP 2 + 0) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           ((x:num) EXP 2 + 0) MOD (p:num) =
-           ((y:num) EXP 2 + 0) MOD (p:num)
-           ==> (x:num) = (y:num)) [9]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SQUAREMOD_INJ]),4,3,7;
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) =
-           (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num)
-           ==> (x:num) = (y:num)) [10]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REFLECT_INJ),4,3,7,9;
-      ((!(x:num).
-            2 * (x:num) < (p:num)
-            ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num)) /\
-       (!(x:num) (y:num).
-            2 * (x:num) < (p:num) /\
-            2 * (y:num) < (p:num) /\
-            ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-            ((y:num) EXP 2 + (a:num)) MOD (p:num)
-            ==> (x:num) = (y:num))) /\
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) =
-           (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num)
-           ==> (x:num) = (y:num)) [11]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),4,3,7,8,10;
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-           ((y:num) EXP 2 + (a:num)) MOD (p:num)
-           ==> (x:num) = (y:num)) /\
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) =
-           (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num)
-           ==> (x:num) = (y:num)) [12]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
-  (TAUT (parse_term "(a /\\ b) /\\ (c /\\ d) ==> a /\\ b /\\ c /\\ d"))),4,3,7,11;
-      (ODD:num->bool) (p:num) /\
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-           ((y:num) EXP 2 + (a:num)) MOD (p:num)
-           ==> (x:num) = (y:num)) /\
-      (!(x:num).
-           2 * (x:num) < (p:num)
-           ==> (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) < (p:num)) /\
-      (!(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) =
-           (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num)
-           ==> (x:num) = (y:num)) [13]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,7,12;
-      !(y:num) (x:num).
-          ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-          (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num)
-          ==> 2 * (y:num) < (p:num)
-          ==> 2 * (x:num) < (p:num)
-          ==> (?(n:num) (x:num) (y:num).
-                   2 * (x:num) < (p:num) /\
-                   2 * (y:num) < (p:num) /\
-                   (n:num) * (p:num) =
-                   (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [14]
+      thus (forall x. 2 * x < p ==> (x EXP 2 + a) MOD p < p) /\
+      (forall x y.
+           2 * x < p /\
+           2 * y < p /\
+           (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+           ==> x = y) by ASM_MESON_TAC [SQUAREMOD_INJ], hyp, fact;
+      thus (forall x. 2 * x < p ==> p - 1 - (x EXP 2 + 0) MOD p < p) /\
+      (forall x y.
+           2 * x < p /\
+           2 * y < p /\
+           p - 1 - (x EXP 2 + 0) MOD p = p - 1 - (y EXP 2 + 0) MOD p
+           ==> x = y)
       proof
-        let y x be num;
-        assume ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-               (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num) [15];
-        assume 2 * (y:num) < (p:num) [16];
-        assume 2 * (x:num) < (p:num) [17];
-        ((y:num) EXP 2 + 0) MOD (p:num) < (p:num) [18]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [DIVISION]),4,3,7,17,16,15;
-        (x:num) EXP 2 + (a:num) =
-        ((x:num) EXP 2 + (a:num)) DIV (p:num) * (p:num) +
-        ((x:num) EXP 2 + (a:num)) MOD (p:num) /\
-        (y:num) EXP 2 =
-        (y:num) EXP 2 DIV (p:num) * (p:num) + (y:num) EXP 2 MOD (p:num) [19]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [DIVISION]),4,3,7,17,16,15;
-        (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 =
-        (((x:num) EXP 2 + (a:num)) MOD (p:num) +
-         (y:num) EXP 2 MOD (p:num) +
-         1) +
-        (((x:num) EXP 2 + (a:num)) DIV (p:num) +
-         (y:num) EXP 2 DIV (p:num)) *
-        (p:num) [20]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
-  (ARITH_RULE
-     (parse_term
-        "(x2 + a = xd * p + xm) /\\ (y2 = yd * p + ym)\n       ==> (x2 + y2 + a + 1 = (xm + ym + 1) + (xd + yd) * p)"))),4,3,7,17,16,15,19;
-        (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 =
-        (((x:num) EXP 2 + (a:num)) MOD (p:num) +
-         ((y:num) EXP 2 + 0) MOD (p:num) +
-         1) +
-        (((x:num) EXP 2 + (a:num)) DIV (p:num) +
-         (y:num) EXP 2 DIV (p:num)) *
-        (p:num) [21]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ADD_CLAUSES]),4,3,7,17,16,15,20;
-        ?(q:num).
-            (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 =
-            (((x:num) EXP 2 + (a:num)) MOD (p:num) +
-             ((y:num) EXP 2 + 0) MOD (p:num) +
-             1) +
-            (q:num) * (p:num) [22]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(x EXP 2 + a) DIV p + (y EXP 2) DIV p")),4,3,7,17,16,15,21;
-        ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) MOD (p:num) =
-        (((x:num) EXP 2 + (a:num)) MOD (p:num) +
-         ((y:num) EXP 2 + 0) MOD (p:num) +
-         1) MOD
-        (p:num) [23]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MOD_EQ),4,3,7,17,16,15,22;
-        (((x:num) EXP 2 + (a:num)) MOD (p:num) +
-         ((y:num) EXP 2 + 0) MOD (p:num) +
-         1) MOD
-        (p:num) =
-        ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) MOD (p:num) [24]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),4,3,7,17,16,15,23;
-        ~((p:num) = 0) ==> (p:num) = 1 * (p:num) + 0 /\ 0 < (p:num) [25]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ARITH_TAC),4,3,17,16,15;
-        (p:num) = 1 * (p:num) + 0 /\ 0 < (p:num) [26]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(p = 0)")),4,3,7,17,16,15,25;
-        ?(q:num). (p:num) = (q:num) * (p:num) + 0 /\ 0 < (p:num) [27]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "1")),4,3,7,17,16,15,26;
-        (p:num) MOD (p:num) = 0 [28]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MOD_UNIQ),4,3,7,17,16,15,27;
-        ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) MOD (p:num) = 0
-        ==> (?(n:num) (x:num) (y:num).
-                 2 * (x:num) < (p:num) /\
-                 2 * (y:num) < (p:num) /\
-                 (n:num) * (p:num) =
-                 (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [29]
+        (forall x. 2 * x < p ==> (x EXP 2 + 0) MOD p < p) /\
+        (forall x y.
+             2 * x < p /\
+             2 * y < p /\
+             (x EXP 2 + 0) MOD p = (y EXP 2 + 0) MOD p
+             ==> x = y) [sufficient5] by ASM_MESON_TAC [SQUAREMOD_INJ], hyp, fact;
+      qed by MATCH_MP_TAC REFLECT_INJ, sufficient5;
+    end;
+    (forall x. 2 * x < p ==> (x EXP 2 + a) MOD p < p) /\
+    (forall x y.
+         2 * x < p /\
+         2 * y < p /\
+         (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+         ==> x = y) /\
+    (forall x. 2 * x < p ==> p - 1 - (x EXP 2 + 0) MOD p < p) /\
+    (forall x y.
+         2 * x < p /\
+         2 * y < p /\
+         p - 1 - (x EXP 2 + 0) MOD p = p - 1 - (y EXP 2 + 0) MOD p
+         ==> x = y) [sufficient3] by MATCH_MP_TAC
+      (TAUT `(a /\ b) /\ (c /\ d) ==> a /\ b /\ c /\ d`), sufficient4;
+  qed by ASM_REWRITE_TAC [], hyp, fact, sufficient3;
+  (exists x y.
+       2 * x < p /\
+       2 * y < p /\
+       (x EXP 2 + a) MOD p = p - 1 - (y EXP 2 + 0) MOD p)
+  ==> (exists n x y.
+           2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [second]
+  proof
+    now [sufficient6]
+      let y x be num;
+      assume 2 * x < p [hyp2];
+      assume 2 * y < p [hyp3];
+      assume (x EXP 2 + a) MOD p = p - 1 - (y EXP 2 + 0) MOD p [hyp4];
+      thus exists n x y.
+          2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1
+      proof
+        (y EXP 2 + 0) MOD p < p
+        ==> (x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1 = p [fact2] by MATCH_MP
+          (ARITH_RULE `(x = p - 1 - y) ==> y < p ==> (x + y + 1 = p)`), hyp4;
+        (y EXP 2 + 0) MOD p < p [first2] by ASM_MESON_TAC [DIVISION], hyp, fact, hyp2, hyp3, hyp4;
+        (x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1 = p
+        ==> (exists n x y.
+                 2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [second2]
         proof
-          assume ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) MOD
-                 (p:num) =
-                 0 [30];
-          (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 =
-          ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) DIV (p:num) *
-          (p:num) /\
-          0 < (p:num)
-          ==> ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) DIV (p:num) *
-              (p:num) =
-              (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 [31]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),4,3,7,17,16,15,30;
-          (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 =
-          ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) DIV (p:num) *
-          (p:num) +
-          ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) MOD (p:num) /\
-          ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) MOD (p:num) <
-          (p:num)
-          ==> ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) DIV (p:num) *
-              (p:num) =
-              (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 [32]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES]),4,3,7,17,16,15,30,31;
-          ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) DIV (p:num) *
-          (p:num) =
-          (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 [33] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
-  ((o) ((o) MP_TAC (SPEC (parse_term "x EXP 2 + y EXP 2 + a + 1")))
-     (MATCH_MP DIVISION))),4,3,7,17,16,15,30,32;
-          2 * (x:num) < (p:num) /\
-          2 * (y:num) < (p:num) /\
-          ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) DIV (p:num) *
-          (p:num) =
-          (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 [34]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,7,17,16,15,30,33;
-        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
-  [parse_term "(x EXP 2 + y EXP 2 + a + 1) DIV p";
-  parse_term "x:num";
-  parse_term "y:num"]),4,3,7,17,16,15,30,34;
-        ((x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) MOD (p:num) =
-        (p:num) MOD (p:num)
-        ==> (?(n:num) (x:num) (y:num).
-                 2 * (x:num) < (p:num) /\
-                 2 * (y:num) < (p:num) /\
-                 (n:num) * (p:num) =
-                 (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [35]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "p MOD p = 0") SUBST1_TAC),4,3,7,17,16,15,28,29;
-        (((x:num) EXP 2 + (a:num)) MOD (p:num) +
-         ((y:num) EXP 2 + 0) MOD (p:num) +
-         1) MOD
-        (p:num) =
-        (p:num) MOD (p:num)
-        ==> (?(n:num) (x:num) (y:num).
-                 2 * (x:num) < (p:num) /\
-                 2 * (y:num) < (p:num) /\
-                 (n:num) * (p:num) =
-                 (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [36] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
-  (parse_term
-     "((x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1) MOD p =\n    (x EXP 2 + y EXP 2 + a + 1) MOD p")
-  SUBST1_TAC),4,3,7,17,16,15,24,35;
-        ((x:num) EXP 2 + (a:num)) MOD (p:num) +
-        ((y:num) EXP 2 + 0) MOD (p:num) +
-        1 =
-        (p:num)
-        ==> (?(n:num) (x:num) (y:num).
-                 2 * (x:num) < (p:num) /\
-                 2 * (y:num) < (p:num) /\
-                 (n:num) * (p:num) =
-                 (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [37] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
-  ((o) ((o) MP_TAC (C AP_THM (parse_term "p:num")))
-     (AP_TERM (parse_term "(MOD)")))),4,3,7,17,16,15,36;
-        (((y:num) EXP 2 + 0) MOD (p:num) < (p:num)
-         ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) +
-             ((y:num) EXP 2 + 0) MOD (p:num) +
-             1 =
-             (p:num))
-        ==> (?(n:num) (x:num) (y:num).
-                 2 * (x:num) < (p:num) /\
-                 2 * (y:num) < (p:num) /\
-                 (n:num) * (p:num) =
-                 (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [38]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,3,7,17,16,15,18,37;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
-  ((o) MP_TAC
-     (MATCH_MP
-        (ARITH_RULE
-           (parse_term "(x = p - 1 - y) ==> y < p ==> (x + y + 1 = p)"))))),4,3,7,17,16,15,38;
-      (?(x:num) (y:num).
-           2 * (x:num) < (p:num) /\
-           2 * (y:num) < (p:num) /\
-           ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-           (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num))
-      ==> (?(n:num) (x:num) (y:num).
-               2 * (x:num) < (p:num) /\
-               2 * (y:num) < (p:num) /\
-               (n:num) * (p:num) =
-               (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [39]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),4,3,7,14;
-      ((ODD:num->bool) (p:num) /\
-       (!(x:num).
-            2 * (x:num) < (p:num)
-            ==> ((x:num) EXP 2 + (a:num)) MOD (p:num) < (p:num)) /\
-       (!(x:num) (y:num).
-            2 * (x:num) < (p:num) /\
-            2 * (y:num) < (p:num) /\
-            ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-            ((y:num) EXP 2 + (a:num)) MOD (p:num)
-            ==> (x:num) = (y:num)) /\
-       (!(x:num).
-            2 * (x:num) < (p:num)
-            ==> (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) < (p:num)) /\
-       (!(x:num) (y:num).
-            2 * (x:num) < (p:num) /\
-            2 * (y:num) < (p:num) /\
-            (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num) =
-            (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num)
-            ==> (x:num) = (y:num))
-       ==> (?(x:num) (y:num).
-                2 * (x:num) < (p:num) /\
-                2 * (y:num) < (p:num) /\
-                ((x:num) EXP 2 + (a:num)) MOD (p:num) =
-                (p:num) - 1 - ((y:num) EXP 2 + 0) MOD (p:num)))
-      ==> (?(n:num) (x:num) (y:num).
-               2 * (x:num) < (p:num) /\
-               2 * (y:num) < (p:num) /\
-               (n:num) * (p:num) =
-               (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [40]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),4,3,7,13,39;
-      ((ODD:num->bool) (p:num) /\
-       (!(x:num).
-            2 * (x:num) < (p:num)
-            ==> (\(x:num). ((x:num) EXP 2 + (a:num)) MOD (p:num))
-                (x:num) <
-                (p:num)) /\
-       (!(x:num) (y:num).
-            2 * (x:num) < (p:num) /\
-            2 * (y:num) < (p:num) /\
-            (\(x:num). ((x:num) EXP 2 + (a:num)) MOD (p:num)) (x:num) =
-            (\(x:num). ((x:num) EXP 2 + (a:num)) MOD (p:num)) (y:num)
-            ==> (x:num) = (y:num)) /\
-       (!(x:num).
-            2 * (x:num) < (p:num)
-            ==> (\(x:num).
-                     (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num))
-                (x:num) <
-                (p:num)) /\
-       (!(x:num) (y:num).
-            2 * (x:num) < (p:num) /\
-            2 * (y:num) < (p:num) /\
-            (\(x:num). (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num))
-            (x:num) =
-            (\(x:num). (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num))
-            (y:num)
-            ==> (x:num) = (y:num))
-       ==> (?(x:num) (y:num).
-                2 * (x:num) < (p:num) /\
-                2 * (y:num) < (p:num) /\
-                (\(x:num). ((x:num) EXP 2 + (a:num)) MOD (p:num))
-                (x:num) =
-                (\(x:num).
-                     (p:num) - 1 - ((x:num) EXP 2 + 0) MOD (p:num))
-                (y:num)))
-      ==> (?(n:num) (x:num) (y:num).
-               2 * (x:num) < (p:num) /\
-               2 * (y:num) < (p:num) /\
-               (n:num) * (p:num) =
-               (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1) [41]
-        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [])),4,3,7,40;
-      ?(n:num) (x:num) (y:num).
-          2 * (x:num) < (p:num) /\
-          2 * (y:num) < (p:num) /\
-          (n:num) * (p:num) =
-          (x:num) EXP 2 + (y:num) EXP 2 + (a:num) + 1 [42] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+          ((x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1) MOD p =
+          (x EXP 2 + y EXP 2 + a + 1) MOD p [first3]
+          proof
+            exists q.
+                x EXP 2 + y EXP 2 + a + 1 =
+                ((x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1) + q * p [sufficient10]
+            proof
+              take (x EXP 2 + a) DIV p + y EXP 2 DIV p;
+              x EXP 2 + a = (x EXP 2 + a) DIV p * p + (x EXP 2 + a) MOD p /\
+              y EXP 2 = y EXP 2 DIV p * p + y EXP 2 MOD p [sufficient12] by ASM_MESON_TAC [DIVISION], hyp, fact, hyp2, hyp3, hyp4;
+              x EXP 2 + y EXP 2 + a + 1 =
+              ((x EXP 2 + a) MOD p + y EXP 2 MOD p + 1) +
+              ((x EXP 2 + a) DIV p + y EXP 2 DIV p) * p [sufficient11] by MATCH_MP_TAC
+                (ARITH_RULE
+                   `(x2 + a = xd * p + xm) /\ (y2 = yd * p + ym)
+                     ==> (x2 + y2 + a + 1 = (xm + ym + 1) + (xd + yd) * p)`), sufficient12;
+            qed by REWRITE_TAC [ADD_CLAUSES], sufficient11;
+            (x EXP 2 + y EXP 2 + a + 1) MOD p =
+            ((x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1) MOD p [sufficient9] by MATCH_MP_TAC MOD_EQ, sufficient10;
+          qed by CONV_TAC SYM_CONV, hyp, fact, hyp2, hyp3, hyp4, sufficient9;
+          (x EXP 2 + y EXP 2 + a + 1) MOD p = p MOD p
+          ==> (exists n x y.
+                   2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [second3]
+          proof
+            p MOD p = 0 [first4]
+            proof
+              exists q. p = q * p + 0 /\ 0 < p [sufficient13]
+              proof
+                take 1;
+                ~(p = 0) ==> p = 1 * p + 0 /\ 0 < p [sufficient14] by ARITH_TAC, hyp, hyp2, hyp3, hyp4;
+              qed by MATCH_MP_TAC, sufficient14, fact;
+            qed by MATCH_MP_TAC MOD_UNIQ, sufficient13;
+            (x EXP 2 + y EXP 2 + a + 1) MOD p = 0
+            ==> (exists n x y.
+                     2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [second4]
+            proof
+              assume (x EXP 2 + y EXP 2 + a + 1) MOD p = 0 [hyp5];
+              x EXP 2 + y EXP 2 + a + 1 =
+              (x EXP 2 + y EXP 2 + a + 1) DIV p * p +
+              (x EXP 2 + y EXP 2 + a + 1) MOD p /\
+              (x EXP 2 + y EXP 2 + a + 1) MOD p < p
+              ==> (x EXP 2 + y EXP 2 + a + 1) DIV p * p = x EXP 2 + y EXP 2 + a + 1 [sufficient17] by (ASM_REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES] THEN MESON_TAC []), hyp, fact, hyp2, hyp3, hyp4, hyp5;
+              (x EXP 2 + y EXP 2 + a + 1) DIV p * p = x EXP 2 + y EXP 2 + a + 1 [sufficient16] by FIRST_ASSUM
+                ((o) ((o) MP_TAC (SPEC `x EXP 2 + y EXP 2 + a + 1`))
+                   (MATCH_MP DIVISION)), hyp, fact, hyp2, hyp3, hyp4, hyp5, sufficient17;
+              2 * x < p /\
+              2 * y < p /\
+              (x EXP 2 + y EXP 2 + a + 1) DIV p * p = x EXP 2 + y EXP 2 + a + 1 [sufficient15] by ASM_REWRITE_TAC [], hyp, fact, hyp2, hyp3, hyp4, hyp5, sufficient16;
+            qed by MAP_EVERY EXISTS_TAC
+              [`(x EXP 2 + y EXP 2 + a + 1) DIV p`;
+              `x:num`;
+              `y:num`], hyp, fact, hyp2, hyp3, hyp4, hyp5, sufficient15;
+          qed by SUBGOAL_THEN `p MOD p = 0` SUBST1_TAC, hyp, fact, hyp2, hyp3, hyp4, first4, second4;
+          ((x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1) MOD p = p MOD p
+          ==> (exists n x y.
+                   2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [sufficient8] by SUBGOAL_THEN
+            `((x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1) MOD p =
+              (x EXP 2 + y EXP 2 + a + 1) MOD p`
+            SUBST1_TAC, hyp, fact, hyp2, hyp3, hyp4, first3, second3;
+        qed by DISCH_THEN
+          ((o) ((o) MP_TAC (C AP_THM `p:num`))
+             (AP_TERM `(MOD)`)), hyp, fact, hyp2, hyp3, hyp4, sufficient8;
+        ((y EXP 2 + 0) MOD p < p
+         ==> (x EXP 2 + a) MOD p + (y EXP 2 + 0) MOD p + 1 = p)
+        ==> (exists n x y.
+                 2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [sufficient7] by ANTS_TAC, hyp, fact, hyp2, hyp3, hyp4, first2, second2;
+      qed by MATCH_MP_TAC, sufficient7, fact2;
+    end;
+  qed by STRIP_TAC, hyp, fact, sufficient6;
+  (ODD p /\
+   (forall x. 2 * x < p ==> (x EXP 2 + a) MOD p < p) /\
+   (forall x y.
+        2 * x < p /\
+        2 * y < p /\
+        (x EXP 2 + a) MOD p = (y EXP 2 + a) MOD p
+        ==> x = y) /\
+   (forall x. 2 * x < p ==> p - 1 - (x EXP 2 + 0) MOD p < p) /\
+   (forall x y.
+        2 * x < p /\
+        2 * y < p /\
+        p - 1 - (x EXP 2 + 0) MOD p = p - 1 - (y EXP 2 + 0) MOD p
+        ==> x = y)
+   ==> (exists x y.
+            2 * x < p /\
+            2 * y < p /\
+            (x EXP 2 + a) MOD p = p - 1 - (y EXP 2 + 0) MOD p))
+  ==> (exists n x y.
+           2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [sufficient2] by ANTS_TAC, hyp, fact, first, second;
+  (ODD p /\
+   (forall x. 2 * x < p ==> (\x. (x EXP 2 + a) MOD p) x < p) /\
+   (forall x y.
+        2 * x < p /\
+        2 * y < p /\
+        (\x. (x EXP 2 + a) MOD p) x = (\x. (x EXP 2 + a) MOD p) y
+        ==> x = y) /\
+   (forall x. 2 * x < p ==> (\x. p - 1 - (x EXP 2 + 0) MOD p) x < p) /\
+   (forall x y.
+        2 * x < p /\
+        2 * y < p /\
+        (\x. p - 1 - (x EXP 2 + 0) MOD p) x =
+        (\x. p - 1 - (x EXP 2 + 0) MOD p) y
+        ==> x = y)
+   ==> (exists x y.
+            2 * x < p /\
+            2 * y < p /\
+            (\x. (x EXP 2 + a) MOD p) x =
+            (\x. p - 1 - (x EXP 2 + 0) MOD p) y))
+  ==> (exists n x y.
+           2 * x < p /\ 2 * y < p /\ n * p = x EXP 2 + y EXP 2 + a + 1) [sufficient] by REWRITE_TAC [], sufficient2;
+qed by MP_TAC
   (ISPECL
-     [parse_term "\\x. (x EXP 2 + a) MOD p";
-     parse_term "\\x. p - 1 - (x EXP 2 + 0) MOD p";
-     parse_term "p:num"] PIGEONHOLE_LEMMA_P12)),4,3,7,41;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),4,3,7,42;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "~(p = 0)") ASSUME_TAC),4,3,5,6;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+     [`\x. (x EXP 2 + a) MOD p`;
+     `\x. p - 1 - (x EXP 2 + 0) MOD p`;
+     `p:num`] PIGEONHOLE_LEMMA_P12), hyp, fact, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -2628,109 +1595,190 @@ let LAGRANGE_LEMMA = Miz3_inline.prove
  (`!a p. prime(p)
          ==> ?n x y. 2 * x <= p /\ 2 * y <= p /\
                      (n * p = x EXP 2 + y EXP 2 + a)`,
-  ("@binding:100/four_squares.ml:384:4:LAGRANGE_LEMMA:0", {miz|!(a:num) (p:num). (prime p
-==> (exists n x y.
-         2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a))
+  ("@binding:100/four_squares.ml:384:4:LAGRANGE_LEMMA:0", {miz|!a p.
+    prime p
+    ==> (?n x y.
+             2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a) [1]
 proof
-  let a p be num;
-  assume prime p [hyp];
-  cases;
-  suppose EVEN p [case_hyp];
-    ~(p = 1) /\ (forall x. x divides p ==> x = 1 \/ x = p)
-    ==> (exists n x y.
-             2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a) [sufficient]
+  !p a.
+      prime p
+      ==> (?n x y.
+               2 * x <= p /\
+               2 * y <= p /\
+               n * p = x EXP 2 + y EXP 2 + a) [2]
+  proof
+    let p a be num;
+    assume prime p [3];
+    EVEN p
+    ==> (?n x y. 2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a) [4]
     proof
-      (2 divides p ==> 2 = 1 \/ 2 = p)
-      ==> (exists n x y.
-               2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a) [sufficient2]
+      assume EVEN p [5];
+      num_divides 2 p [6]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [EVEN_EXISTS; divides]),3,5;
+      EVEN 2
+      ==> prime 2
+      ==> (?n x y.
+               2 * x <= 2 /\
+               2 * y <= 2 /\
+               n * 2 = x EXP 2 + y EXP 2 + a) [7]
       proof
-        2 divides p [first] by ASM_MESON_TAC [EVEN_EXISTS; divides], hyp, case_hyp;
-        2 = 1 \/ 2 = p
-        ==> (exists n x y.
-                 2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a) [second]
+        assume EVEN 2 [8];
+        assume prime 2 [9];
+        EVEN a
+        ==> (?n x y.
+                 2 * x <= 2 /\
+                 2 * y <= 2 /\
+                 n * 2 = x EXP 2 + y EXP 2 + a) [10]
         proof
-          2 = p
-          ==> (exists n x y.
-                   2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a) [sufficient3]
+          assume EVEN a [11];
+          !k.
+              ?n x y.
+                  2 * x <= 2 /\
+                  2 * y <= 2 /\
+                  n * 2 = x EXP 2 + y EXP 2 + 2 * k [12]
           proof
-            now [sufficient4]
-              assume prime 2 [hyp2];
-              assume EVEN 2 [hyp3];
-              thus exists n x y. 2 * x <= 2 /\ 2 * y <= 2 /\ n * 2 = x EXP 2 + y EXP 2 + a
-              proof
-                cases;
-                suppose EVEN a [case_hyp2];
-                  EVEN a
-                  ==> (exists n x y.
-                           2 * x <= 2 /\ 2 * y <= 2 /\ n * 2 = x EXP 2 + y EXP 2 + a) [sufficient5]
-                  proof
-                    (exists m. a = 2 * m)
-                    ==> (exists n x y.
-                             2 * x <= 2 /\ 2 * y <= 2 /\ n * 2 = x EXP 2 + y EXP 2 + a) [sufficient6]
-                    proof
-                      now [sufficient7]
-                        let k be num;
-                        thus exists n x y.
-                            2 * x <= 2 /\ 2 * y <= 2 /\ n * 2 = x EXP 2 + y EXP 2 + 2 * k
-                        proof
-                          2 * 0 <= 2 /\ 2 * 0 <= 2 /\ k * 2 = 0 EXP 2 + 0 EXP 2 + 2 * k [sufficient8] by (REWRITE_TAC [ARITH; ADD_CLAUSES] THEN ARITH_TAC), hyp2, hyp3;
-                        qed by MAP_EVERY EXISTS_TAC [parse_term "k:num"; parse_term "0"; parse_term "0"], hyp2, hyp3, sufficient8;
-                      end;
-                    qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "k:num") SUBST_ALL_TAC), hyp2, hyp3, sufficient7;
-                  qed by REWRITE_TAC [EVEN_EXISTS], sufficient6;
-                qed by UNDISCH_TAC (parse_term "EVEN a"), hyp2, hyp3, case_hyp2, sufficient5;
-                suppose ~EVEN a [case_hyp3];
-                  ~EVEN a
-                  ==> (exists n x y.
-                           2 * x <= 2 /\ 2 * y <= 2 /\ n * 2 = x EXP 2 + y EXP 2 + a) [sufficient9]
-                  proof
-                    (exists m. a = SUC (2 * m))
-                    ==> (exists n x y.
-                             2 * x <= 2 /\ 2 * y <= 2 /\ n * 2 = x EXP 2 + y EXP 2 + a) [sufficient10]
-                    proof
-                      now [sufficient11]
-                        let k be num;
-                        thus exists n x y.
-                            2 * x <= 2 /\ 2 * y <= 2 /\ n * 2 = x EXP 2 + y EXP 2 + SUC (2 * k)
-                        proof
-                          2 * 1 <= 2 /\
-                          2 * 0 <= 2 /\
-                          (k + 1) * 2 = 1 EXP 2 + 0 EXP 2 + SUC (2 * k) [sufficient12] by (REWRITE_TAC [ARITH; ADD_CLAUSES] THEN ARITH_TAC), hyp2, hyp3;
-                        qed by MAP_EVERY EXISTS_TAC [parse_term "k + 1"; parse_term "1"; parse_term "0"], hyp2, hyp3, sufficient12;
-                      end;
-                    qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "k:num") SUBST_ALL_TAC), hyp2, hyp3, sufficient11;
-                  qed by REWRITE_TAC [NOT_EVEN; ODD_EXISTS], sufficient10;
-                qed by UNDISCH_TAC (parse_term "~(EVEN(a))"), hyp2, hyp3, case_hyp3, sufficient9;
-              end;
-            end;
-          qed by DISCH_THEN ((o) SUBST_ALL_TAC SYM), hyp, case_hyp, sufficient4;
-        qed by REWRITE_TAC [ARITH_EQ], sufficient3;
-      qed by ANTS_TAC, hyp, case_hyp, first, second;
-    qed by DISCH_THEN ((o) ((o) MP_TAC (SPEC (parse_term "2"))) CONJUNCT2), hyp, case_hyp, sufficient2;
-  qed by FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [prime])), hyp, case_hyp, sufficient;
-  suppose ~EVEN p [case_hyp4];
-    cases;
-    suppose a = 0 [case_hyp5];
-    qed by (MAP_EVERY EXISTS_TAC [parse_term "0"; parse_term "0"; parse_term "0"] THEN ASM_REWRITE_TAC [LE_0; ADD_CLAUSES; MULT_CLAUSES; EXP_2]), hyp, case_hyp4, case_hyp5;
-    suppose ~(a = 0) [case_hyp6];
-      exists n x y.
-          2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a - 1 + 1 [sufficient13]
+            let k be num;
+            k * 2 = 2 * k [13]
+              by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),9,8;
+            2 * 0 <= 2 /\
+            2 * 0 <= 2 /\
+            k * 2 = 0 EXP 2 + 0 EXP 2 + 2 * k [14]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ARITH; ADD_CLAUSES]),9,8,13;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "k:num"; parse_term "0"; parse_term "0"]),9,8,14;
+          (?m. a = 2 * m)
+          ==> (?n x y.
+                   2 * x <= 2 /\
+                   2 * y <= 2 /\
+                   n * 2 = x EXP 2 + y EXP 2 + a) [15]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "k:num") SUBST_ALL_TAC)),9,8,12;
+          EVEN a
+          ==> (?n x y.
+                   2 * x <= 2 /\
+                   2 * y <= 2 /\
+                   n * 2 = x EXP 2 + y EXP 2 + a) [16]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EVEN_EXISTS]),9,8,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "EVEN a")),9,8,11,16;
+        ~EVEN a
+        ==> (?n x y.
+                 2 * x <= 2 /\
+                 2 * y <= 2 /\
+                 n * 2 = x EXP 2 + y EXP 2 + a) [17]
+        proof
+          assume ~EVEN a [18];
+          !k.
+              ?n x y.
+                  2 * x <= 2 /\
+                  2 * y <= 2 /\
+                  n * 2 = x EXP 2 + y EXP 2 + SUC (2 * k) [19]
+          proof
+            let k be num;
+            (k + 1) * 2 = SUC (1 + 2 * k) [20]
+              by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),9,8;
+            2 * 1 <= 2 /\
+            2 * 0 <= 2 /\
+            (k + 1) * 2 = 1 EXP 2 + 0 EXP 2 + SUC (2 * k) [21]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ARITH; ADD_CLAUSES]),9,8,20;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "k + 1"; parse_term "1"; parse_term "0"]),9,8,21;
+          (?m. a = SUC (2 * m))
+          ==> (?n x y.
+                   2 * x <= 2 /\
+                   2 * y <= 2 /\
+                   n * 2 = x EXP 2 + y EXP 2 + a) [22]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "k:num") SUBST_ALL_TAC)),9,8,19;
+          ~EVEN a
+          ==> (?n x y.
+                   2 * x <= 2 /\
+                   2 * y <= 2 /\
+                   n * 2 = x EXP 2 + y EXP 2 + a) [23]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NOT_EVEN; ODD_EXISTS]),9,8,22;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(EVEN(a))")),9,8,18,23;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "EVEN(a)")),9,8,10,17;
+      2 = p
+      ==> (?n x y.
+               2 * x <= p /\
+               2 * y <= p /\
+               n * p = x EXP 2 + y EXP 2 + a) [24]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),3,5,7;
+      2 = 1 \/ 2 = p
+      ==> (?n x y.
+               2 * x <= p /\
+               2 * y <= p /\
+               n * p = x EXP 2 + y EXP 2 + a) [25]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ARITH_EQ]),3,5,24;
+      (num_divides 2 p ==> 2 = 1 \/ 2 = p)
+      ==> (?n x y.
+               2 * x <= p /\
+               2 * y <= p /\
+               n * p = x EXP 2 + y EXP 2 + a) [26]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),3,5,6,25;
+      ~(p = 1) /\ (!x. num_divides x p ==> x = 1 \/ x = p)
+      ==> (?n x y.
+               2 * x <= p /\
+               2 * y <= p /\
+               n * p = x EXP 2 + y EXP 2 + a) [27]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) ((o) MP_TAC (SPEC (parse_term "2"))) CONJUNCT2)),3,5,26;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [prime]))),3,5,27;
+    ~EVEN p
+    ==> (?n x y. 2 * x <= p /\ 2 * y <= p /\ n * p = x EXP 2 + y EXP 2 + a) [28]
+    proof
+      assume ~EVEN p [29];
+      a = 0
+      ==> (?n x y.
+               2 * x <= p /\
+               2 * y <= p /\
+               n * p = x EXP 2 + y EXP 2 + a) [30]
       proof
+        assume a = 0 [31];
+        2 * 0 <= p /\ 2 * 0 <= p /\ 0 * p = 0 EXP 2 + 0 EXP 2 + a [32]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [LE_0; ADD_CLAUSES; MULT_CLAUSES; EXP_2]),3,29,31;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "0"; parse_term "0"; parse_term "0"]),3,29,31,32;
+      ~(a = 0)
+      ==> (?n x y.
+               2 * x <= p /\
+               2 * y <= p /\
+               n * p = x EXP 2 + y EXP 2 + a) [33]
+      proof
+        assume ~(a = 0) [34];
+        (?n x y.
+             2 * x < p /\
+             2 * y < p /\
+             n * p = x EXP 2 + y EXP 2 + a - 1 + 1)
+        ==> (?n x y.
+                 2 * x <= p /\
+                 2 * y <= p /\
+                 n * p = x EXP 2 + y EXP 2 + a - 1 + 1) [35]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC [LT_IMP_LE]),3,29,34;
         (prime p /\ ODD p
-         ==> (exists n x y.
+         ==> (?n x y.
                   2 * x < p /\
                   2 * y < p /\
                   n * p = x EXP 2 + y EXP 2 + a - 1 + 1))
-        ==> (exists n x y.
+        ==> (?n x y.
                  2 * x <= p /\
                  2 * y <= p /\
-                 n * p = x EXP 2 + y EXP 2 + a - 1 + 1) [sufficient14] by (ASM_REWRITE_TAC [GSYM NOT_EVEN] THEN MESON_TAC [LT_IMP_LE]), hyp, case_hyp4, case_hyp6;
-      qed by MP_TAC (SPECL [parse_term "a - 1"; parse_term "p:num"] LAGRANGE_LEMMA_ODD), hyp, case_hyp4, case_hyp6, sufficient14;
-    qed by FIRST_ASSUM
-      ((o) SUBST1_TAC
-         (MATCH_MP (ARITH_RULE (parse_term "~(a = 0) ==> (a = (a - 1) + 1)")))), hyp, case_hyp4, case_hyp6, sufficient13;
-  end;
-end;
+                 n * p = x EXP 2 + y EXP 2 + a - 1 + 1) [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM NOT_EVEN]),3,29,34,35;
+        ?n x y.
+            2 * x <= p /\
+            2 * y <= p /\
+            n * p = x EXP 2 + y EXP 2 + a - 1 + 1 [37]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPECL [parse_term "a - 1"; parse_term "p:num"] LAGRANGE_LEMMA_ODD)),3,29,34,36;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
+  ((o) SUBST1_TAC
+     (MATCH_MP (ARITH_RULE (parse_term "~(a = 0) ==> (a = (a - 1) + 1)"))))),3,29,34,37;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "a = 0")),3,29,30,33;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "EVEN(p)")),3,4,28;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -2747,441 +1795,140 @@ let REAL_INTEGER_CLOSURES = Miz3_inline.prove
    (!x r. (?n. abs(x) = &n) ==> ?p. abs(x pow r) = &p) /\
    (!x. (?n. abs(x) = &n) ==> ?p. abs(--x) = &p) /\
    (!x. (?n. abs(x) = &n) ==> ?p. abs(abs x) = &p)`,
-  ("@binding:100/four_squares.ml:416:4:REAL_INTEGER_CLOSURES:0", {miz|(!(n:num).
-     ?(p:num).
-         (real_abs:real->real) ((real_of_num:num->real)(n:num)) =
-         (real_of_num:num->real)(p:num)) /\
-(!(x:real) (y:real).
-     (?(m:num).
-          (real_abs:real->real) (x:real) =
-          (real_of_num:num->real)(m:num)) /\
-     (?(n:num).
-          (real_abs:real->real) (y:real) =
-          (real_of_num:num->real)(n:num))
-     ==> (?(p:num).
-              (real_abs:real->real)
-              ((real_add:real->real->real) (x:real) (y:real)) =
-              (real_of_num:num->real)(p:num))) /\
-(!(x:real) (y:real).
-     (?(m:num).
-          (real_abs:real->real) (x:real) =
-          (real_of_num:num->real)(m:num)) /\
-     (?(n:num).
-          (real_abs:real->real) (y:real) =
-          (real_of_num:num->real)(n:num))
-     ==> (?(p:num).
-              (real_abs:real->real)
-              ((real_sub:real->real->real) (x:real) (y:real)) =
-              (real_of_num:num->real)(p:num))) /\
-(!(x:real) (y:real).
-     (?(m:num).
-          (real_abs:real->real) (x:real) =
-          (real_of_num:num->real)(m:num)) /\
-     (?(n:num).
-          (real_abs:real->real) (y:real) =
-          (real_of_num:num->real)(n:num))
-     ==> (?(p:num).
-              (real_abs:real->real)
-              ((real_mul:real->real->real) (x:real) (y:real)) =
-              (real_of_num:num->real)(p:num))) /\
-(!(x:real) (r:num).
-     (?(n:num).
-          (real_abs:real->real) (x:real) =
-          (real_of_num:num->real)(n:num))
-     ==> (?(p:num).
-              (real_abs:real->real)
-              ((real_pow:real->num->real) (x:real) (r:num)) =
-              (real_of_num:num->real)(p:num))) /\
-(!(x:real).
-     (?(n:num).
-          (real_abs:real->real) (x:real) =
-          (real_of_num:num->real)(n:num))
-     ==> (?(p:num).
-              (real_abs:real->real) ((real_neg:real->real) (x:real)) =
-              (real_of_num:num->real)(p:num))) /\
-(!(x:real).
-     (?(n:num).
-          (real_abs:real->real) (x:real) =
-          (real_of_num:num->real)(n:num))
-     ==> (?(p:num).
-              (real_abs:real->real) ((real_abs:real->real) (x:real)) =
-              (real_of_num:num->real)(p:num))) [1]
+  ("@binding:100/four_squares.ml:416:4:REAL_INTEGER_CLOSURES:0", {miz|(forall n. exists p. abs (&n :real) = &p) /\
+(forall x y.
+     (exists m. abs x = &m) /\ (exists n. abs y = (&n :real))
+     ==> (exists p. abs (x + y) = &p)) /\
+(forall x y.
+     (exists m. abs x = &m) /\ (exists n. abs y = (&n :real))
+     ==> (exists p. abs (x - y) = &p)) /\
+(forall x y.
+     (exists m. abs x = &m) /\ (exists n. abs y = (&n :real))
+     ==> (exists p. abs (x * y) = &p)) /\
+(forall x r.
+     (exists n. abs x = (&n :real)) ==> (exists p. abs (x pow r) = &p)) /\
+(forall x.
+     (exists n. abs x = (&n :real)) ==> (exists p. abs (--x) = &p)) /\
+(forall x.
+     (exists n. abs x = (&n :real)) ==> (exists p. abs (abs x) = &p))
 proof
-  !(n:num).
-      ?(p:num).
-          (real_of_num:num->real)(n:num) =
-          (real_of_num:num->real)(p:num) [2] by MESON_TAC [];
-  !(n:num).
-      ?(p:num).
-          (real_abs:real->real) ((real_of_num:num->real)(n:num)) =
-          (real_of_num:num->real)(p:num) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_ABS_NUM]),2;
-  !(x:real) (y:real).
-      (?(m:num).
-           (real_abs:real->real) (x:real) =
-           (real_of_num:num->real)(m:num)) /\
-      (?(n:num).
-           (real_abs:real->real) (y:real) =
-           (real_of_num:num->real)(n:num))
-      ==> (?(p:num).
-               (real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-               ((real_abs:real->real) (y:real)) =
-               (real_of_num:num->real)(p:num)) [4]
-    from MESON_TAC [REAL_OF_NUM_MUL];
-  !(x:real) (y:real).
-      (?(m:num).
-           (real_abs:real->real) (x:real) =
-           (real_of_num:num->real)(m:num)) /\
-      (?(n:num).
-           (real_abs:real->real) (y:real) =
-           (real_of_num:num->real)(n:num))
-      ==> (?(p:num).
-               (real_abs:real->real)
-               ((real_mul:real->real->real) (x:real) (y:real)) =
-               (real_of_num:num->real)(p:num)) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_ABS_MUL]),4;
-  !(x:real) (r:num).
-      (?(n:num).
-           (real_abs:real->real) (x:real) =
-           (real_of_num:num->real)(n:num))
-      ==> (?(p:num).
-               (real_pow:real->num->real)
-               ((real_abs:real->real) (x:real))
-               (r:num) =
-               (real_of_num:num->real)(p:num)) [6]
-    from MESON_TAC [REAL_OF_NUM_POW];
-  !(x:real) (r:num).
-      (?(n:num).
-           (real_abs:real->real) (x:real) =
-           (real_of_num:num->real)(n:num))
-      ==> (?(p:num).
-               (real_abs:real->real)
-               ((real_pow:real->num->real) (x:real) (r:num)) =
-               (real_of_num:num->real)(p:num)) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_ABS_POW]),6;
-  !(x:real).
-      (?(n:num).
-           (real_abs:real->real) (x:real) =
-           (real_of_num:num->real)(n:num))
-      ==> (?(p:num).
-               (real_abs:real->real) ((real_neg:real->real) (x:real)) =
-               (real_of_num:num->real)(p:num)) [8]
-    from REWRITE_TAC [REAL_ABS_NEG];
-  !(x:real).
-      (?(n:num).
-           (real_abs:real->real) (x:real) =
-           (real_of_num:num->real)(n:num))
-      ==> (?(p:num).
-               (real_abs:real->real) ((real_abs:real->real) (x:real)) =
-               (real_of_num:num->real)(p:num)) [9]
-    from REWRITE_TAC [REAL_ABS_ABS];
-  (!(x:real) (y:real).
-       (?(m:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(m:num)) /\
-       (?(n:num).
-            (real_abs:real->real) (y:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real)
-                ((real_add:real->real->real) (x:real) (y:real)) =
-                (real_of_num:num->real)(p:num))) /\
-  (!(x:real).
-       (?(n:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real) ((real_neg:real->real) (x:real)) =
-                (real_of_num:num->real)(p:num)))
-  ==> (!(x:real) (y:real).
-           (?(m:num).
-                (real_abs:real->real) (x:real) =
-                (real_of_num:num->real)(m:num)) /\
-           (?(n:num).
-                (real_abs:real->real) (y:real) =
-                (real_of_num:num->real)(n:num))
-           ==> (?(p:num).
-                    (real_abs:real->real)
-                    ((real_add:real->real->real) (x:real)
-                    ((real_neg:real->real) (y:real))) =
-                    (real_of_num:num->real)(p:num))) [10]
-    from MESON_TAC [];
-  (!(x:real) (y:real).
-       (?(m:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(m:num)) /\
-       (?(n:num).
-            (real_abs:real->real) (y:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real)
-                ((real_add:real->real->real) (x:real) (y:real)) =
-                (real_of_num:num->real)(p:num))) /\
-  (!(x:real).
-       (?(n:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real) ((real_neg:real->real) (x:real)) =
-                (real_of_num:num->real)(p:num)))
-  ==> (!(x:real) (y:real).
-           (?(m:num).
-                (real_abs:real->real) (x:real) =
-                (real_of_num:num->real)(m:num)) /\
-           (?(n:num).
-                (real_abs:real->real) (y:real) =
-                (real_of_num:num->real)(n:num))
-           ==> (?(p:num).
-                    (real_abs:real->real)
-                    ((real_sub:real->real->real) (x:real) (y:real)) =
-                    (real_of_num:num->real)(p:num))) [11]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_sub]),10;
-  !(n:num) (m:num) (x:real) (y:real).
-      (y:real) = (real_of_num:num->real)(n:num)
-      ==> (x:real) = (real_of_num:num->real)(m:num)
-      ==> (?(p:num).
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_of_num:num->real)(p:num) \/
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_neg:real->real) ((real_of_num:num->real)(p:num))) [12]
+  forall n. exists p. abs (&n :real) = &p [branch] by (REWRITE_TAC [REAL_ABS_NUM] THEN MESON_TAC []);
+  forall (x :real) y.
+      (exists m. abs (x :real) = &m) /\ (exists n. abs y = &n)
+      ==> (exists p. abs ((x :real) * y) = &p) [branch2] by (REWRITE_TAC [REAL_ABS_MUL] THEN MESON_TAC [REAL_OF_NUM_MUL]);
+  forall (x :real) r.
+      (exists n. abs (x :real) = &n)
+      ==> (exists p. abs ((x :real) pow r) = &p) [branch3] by (REWRITE_TAC [REAL_ABS_POW] THEN MESON_TAC [REAL_OF_NUM_POW]);
+  forall (x :real).
+      (exists n. abs (x :real) = &n)
+      ==> (exists p. abs (--(x :real)) = &p) [branch4] by REWRITE_TAC [REAL_ABS_NEG];
+  forall (x :real).
+      (exists n. abs (x :real) = &n)
+      ==> (exists p. abs (abs (x :real)) = &p) [branch5] by REWRITE_TAC [REAL_ABS_ABS];
+  (forall (x :real) y.
+       (exists m. abs (x :real) = &m) /\ (exists n. abs y = &n)
+       ==> (exists p. abs ((x :real) + y) = &p)) /\
+  (forall (x :real).
+       (exists n. abs (x :real) = &n)
+       ==> (exists p. abs (--(x :real)) = &p))
+  ==> (forall (x :real) y.
+           (exists m. abs (x :real) = &m) /\ (exists n. abs y = &n)
+           ==> (exists p. abs ((x :real) - y) = &p)) [branch6] by (REWRITE_TAC [real_sub] THEN MESON_TAC []);
+  forall (x :real) y.
+      (exists m. abs (x :real) = &m) /\ (exists n. abs y = &n)
+      ==> (exists p. abs ((x :real) + y) = &p) [branch7]
   proof
-    let n m be num;
-    let x y be real;
-    assume (y:real) = (real_of_num:num->real)(n:num) [13];
-    assume (x:real) = (real_of_num:num->real)(m:num) [14];
-    ?(p:num).
-        (real_of_num:num->real)((m:num) + (n:num)) =
-        (real_of_num:num->real)(p:num) \/
-        (real_of_num:num->real)((m:num) + (n:num)) =
-        (real_neg:real->real) ((real_of_num:num->real)(p:num)) [15]
-      by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),14,13;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD]),14,13,15;
-  !(n:num) (m:num) (x:real) (y:real).
-      (y:real) = (real_neg:real->real) ((real_of_num:num->real)(n:num))
-      ==> (x:real) = (real_of_num:num->real)(m:num)
-      ==> (?(p:num).
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_of_num:num->real)(p:num) \/
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_neg:real->real) ((real_of_num:num->real)(p:num))) [16]
-  proof
-    let n m be num;
-    let x y be real;
-    assume (y:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(n:num)) [17];
-    assume (x:real) = (real_of_num:num->real)(m:num) [18];
-    ?(p:num).
-        (n:num) + (p:num) = (m:num) \/ (p:num) + (m:num) = (n:num) [19]
-      by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [LE_EXISTS; ADD_SYM; LE_CASES]),18,17;
-    ?(p:num).
-        (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_of_num:num->real)(p:num)) =
-        (real_of_num:num->real)(m:num) \/
-        (real_add:real->real->real) ((real_of_num:num->real)(p:num))
-        ((real_of_num:num->real)(m:num)) =
-        (real_of_num:num->real)(n:num) [20]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_EQ]),18,17,19;
-    ?(p:num).
-        (real_add:real->real->real) ((real_of_num:num->real)(m:num))
-        ((real_neg:real->real) ((real_of_num:num->real)(n:num))) =
-        (real_of_num:num->real)(p:num) \/
-        (real_add:real->real->real) ((real_of_num:num->real)(m:num))
-        ((real_neg:real->real) ((real_of_num:num->real)(n:num))) =
-        (real_neg:real->real) ((real_of_num:num->real)(p:num)) [21]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
-  [REAL_ARITH
-     (parse_term
-        "((real_add:real->real->real) ((real_neg:real->real) (a:real)) (b:real) =\n (c:real)) =\n(real_add:real->real->real) (a:real) (c:real) =\n(b:real)");
-  REAL_ARITH
-    (parse_term
-       "((real_add:real->real->real) (a:real) ((real_neg:real->real) (b:real)) =\n (c:real)) =\n(real_add:real->real->real) (b:real) (c:real) =\n(a:real)")]),18,17,20;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD]),18,17,21;
-  !(n:num) (m:num) (x:real) (y:real).
-      (y:real) = (real_of_num:num->real)(n:num)
-      ==> (x:real) =
-          (real_neg:real->real) ((real_of_num:num->real)(m:num))
-      ==> (?(p:num).
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_of_num:num->real)(p:num) \/
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_neg:real->real) ((real_of_num:num->real)(p:num))) [22]
-  proof
-    let n m be num;
-    let x y be real;
-    assume (y:real) = (real_of_num:num->real)(n:num) [23];
-    assume (x:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(m:num)) [24];
-    ?(p:num).
-        (m:num) + (p:num) = (n:num) \/ (p:num) + (n:num) = (m:num) [25]
-      by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [LE_EXISTS; ADD_SYM; LE_CASES]),24,23;
-    ?(p:num).
-        (real_add:real->real->real) ((real_of_num:num->real)(m:num))
-        ((real_of_num:num->real)(p:num)) =
-        (real_of_num:num->real)(n:num) \/
-        (real_add:real->real->real) ((real_of_num:num->real)(p:num))
-        ((real_of_num:num->real)(n:num)) =
-        (real_of_num:num->real)(m:num) [26]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_EQ]),24,23,25;
-    ?(p:num).
-        (real_add:real->real->real)
-        ((real_neg:real->real) ((real_of_num:num->real)(m:num)))
-        ((real_of_num:num->real)(n:num)) =
-        (real_of_num:num->real)(p:num) \/
-        (real_add:real->real->real)
-        ((real_neg:real->real) ((real_of_num:num->real)(m:num)))
-        ((real_of_num:num->real)(n:num)) =
-        (real_neg:real->real) ((real_of_num:num->real)(p:num)) [27]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
-  [REAL_ARITH
-     (parse_term
-        "((real_add:real->real->real) ((real_neg:real->real) (a:real)) (b:real) =\n (c:real)) =\n(real_add:real->real->real) (a:real) (c:real) =\n(b:real)");
-  REAL_ARITH
-    (parse_term
-       "((real_add:real->real->real) (a:real) ((real_neg:real->real) (b:real)) =\n (c:real)) =\n(real_add:real->real->real) (b:real) (c:real) =\n(a:real)")]),24,23,26;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD]),24,23,27;
-  !(n:num) (m:num) (x:real) (y:real).
-      (y:real) = (real_neg:real->real) ((real_of_num:num->real)(n:num))
-      ==> (x:real) =
-          (real_neg:real->real) ((real_of_num:num->real)(m:num))
-      ==> (?(p:num).
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_of_num:num->real)(p:num) \/
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_neg:real->real) ((real_of_num:num->real)(p:num))) [28]
-  proof
-    let n m be num;
-    let x y be real;
-    assume (y:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(n:num)) [29];
-    assume (x:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(m:num)) [30];
-    ?(p:num).
-        (real_neg:real->real)
-        ((real_of_num:num->real)((m:num) + (n:num))) =
-        (real_of_num:num->real)(p:num) \/
-        (real_neg:real->real)
-        ((real_of_num:num->real)((m:num) + (n:num))) =
-        (real_neg:real->real) ((real_of_num:num->real)(p:num)) [31]
-      by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),30,29;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD]),30,29,31;
-  !(x:real) (y:real).
-      (?(m:num).
-           (x:real) = (real_of_num:num->real)(m:num) \/
-           (x:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(m:num))) /\
-      (?(n:num).
-           (y:real) = (real_of_num:num->real)(n:num) \/
-           (y:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(n:num)))
-      ==> (?(p:num).
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_of_num:num->real)(p:num) \/
-               (real_add:real->real->real) (x:real) (y:real) =
-               (real_neg:real->real) ((real_of_num:num->real)(p:num))) [32]
-    by MIZ3_HOL_BRANCHES [] 4 (REPEAT STRIP_TAC),12,16,22,28;
-  !(x:real) (y:real).
-      (?(m:num).
-           (real_abs:real->real) (x:real) =
-           (real_of_num:num->real)(m:num)) /\
-      (?(n:num).
-           (real_abs:real->real) (y:real) =
-           (real_of_num:num->real)(n:num))
-      ==> (?(p:num).
-               (real_abs:real->real)
-               ((real_add:real->real->real) (x:real) (y:real)) =
-               (real_of_num:num->real)(p:num)) [33] by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
-  [REAL_ARITH
-     (parse_term
-        "(real_le:real->real->bool) ((real_of_num:num->real)0) (a:real)\n==> ((real_abs:real->real) (x:real) = (a:real)) =\n    ((x:real) = (a:real) \\/ (x:real) = (real_neg:real->real) (a:real))");
-  REAL_POS]),32;
-  (!(n:num).
-       ?(p:num).
-           (real_abs:real->real) ((real_of_num:num->real)(n:num)) =
-           (real_of_num:num->real)(p:num)) /\
-  (!(x:real) (y:real).
-       (?(m:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(m:num)) /\
-       (?(n:num).
-            (real_abs:real->real) (y:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real)
-                ((real_mul:real->real->real) (x:real) (y:real)) =
-                (real_of_num:num->real)(p:num))) /\
-  (!(x:real) (r:num).
-       (?(n:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real)
-                ((real_pow:real->num->real) (x:real) (r:num)) =
-                (real_of_num:num->real)(p:num))) /\
-  (!(x:real).
-       (?(n:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real) ((real_neg:real->real) (x:real)) =
-                (real_of_num:num->real)(p:num))) /\
-  (!(x:real).
-       (?(n:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real) ((real_abs:real->real) (x:real)) =
-                (real_of_num:num->real)(p:num))) /\
-  ((!(x:real) (y:real).
-        (?(m:num).
-             (real_abs:real->real) (x:real) =
-             (real_of_num:num->real)(m:num)) /\
-        (?(n:num).
-             (real_abs:real->real) (y:real) =
-             (real_of_num:num->real)(n:num))
-        ==> (?(p:num).
-                 (real_abs:real->real)
-                 ((real_add:real->real->real) (x:real) (y:real)) =
-                 (real_of_num:num->real)(p:num))) /\
-   (!(x:real).
-        (?(n:num).
-             (real_abs:real->real) (x:real) =
-             (real_of_num:num->real)(n:num))
-        ==> (?(p:num).
-                 (real_abs:real->real) ((real_neg:real->real) (x:real)) =
-                 (real_of_num:num->real)(p:num)))
-   ==> (!(x:real) (y:real).
-            (?(m:num).
-                 (real_abs:real->real) (x:real) =
-                 (real_of_num:num->real)(m:num)) /\
-            (?(n:num).
-                 (real_abs:real->real) (y:real) =
-                 (real_of_num:num->real)(n:num))
-            ==> (?(p:num).
-                     (real_abs:real->real)
-                     ((real_sub:real->real->real) (x:real) (y:real)) =
-                     (real_of_num:num->real)(p:num)))) /\
-  (!(x:real) (y:real).
-       (?(m:num).
-            (real_abs:real->real) (x:real) =
-            (real_of_num:num->real)(m:num)) /\
-       (?(n:num).
-            (real_abs:real->real) (y:real) =
-            (real_of_num:num->real)(n:num))
-       ==> (?(p:num).
-                (real_abs:real->real)
-                ((real_add:real->real->real) (x:real) (y:real)) =
-                (real_of_num:num->real)(p:num))) [34]
-    by MIZ3_HOL_BRANCHES [] 7 (REPEAT CONJ_TAC),3,5,7,8,9,11,33;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+    now [branch8]
+      let n m be num;
+      let x y be real;
+      assume x = &m [hyp];
+      assume y = &n [hyp2];
+      thus exists p. x + y = &p \/ x + y = -- &p by (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD] THEN MESON_TAC []), hyp, hyp2;
+    end;
+    now [branch9]
+      let n m be num;
+      let x y be real;
+      assume x = &m [hyp3];
+      assume y = -- &n [hyp4];
+      thus exists p. x + y = &p \/ x + y = -- &p
+      proof
+        exists p. &n + &p = (&m :real) \/ &p + (&m :real) = &n [sufficient4] by (REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_EQ] THEN MESON_TAC [LE_EXISTS; ADD_SYM; LE_CASES]), hyp3, hyp4;
+        exists p. (&m :real) + -- &n = &p \/ (&m :real) + -- &n = -- &p [sufficient3] by REWRITE_TAC
+          [REAL_ARITH
+             `((real_add:real->real->real) ((real_neg:real->real) (a:real)) (b:real) =
+         (c:real)) =
+        (real_add:real->real->real) (a:real) (c:real) =
+        (b:real)`;
+          REAL_ARITH
+            `((real_add:real->real->real) (a:real) ((real_neg:real->real) (b:real)) =
+         (c:real)) =
+        (real_add:real->real->real) (b:real) (c:real) =
+        (a:real)`], sufficient4;
+      qed by ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD], hyp3, hyp4, sufficient3;
+    end;
+    now [branch10]
+      let n m be num;
+      let x y be real;
+      assume x = -- &m [hyp5];
+      assume y = &n [hyp6];
+      thus exists p. x + y = &p \/ x + y = -- &p
+      proof
+        exists p. (&m :real) + &p = &n \/ &p + &n = (&m :real) [sufficient6] by (REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_EQ] THEN MESON_TAC [LE_EXISTS; ADD_SYM; LE_CASES]), hyp5, hyp6;
+        exists p. -- (&m :real) + &n = &p \/ -- (&m :real) + &n = -- &p [sufficient5] by REWRITE_TAC
+          [REAL_ARITH
+             `((real_add:real->real->real) ((real_neg:real->real) (a:real)) (b:real) =
+         (c:real)) =
+        (real_add:real->real->real) (a:real) (c:real) =
+        (b:real)`;
+          REAL_ARITH
+            `((real_add:real->real->real) (a:real) ((real_neg:real->real) (b:real)) =
+         (c:real)) =
+        (real_add:real->real->real) (b:real) (c:real) =
+        (a:real)`], sufficient6;
+      qed by ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD], hyp5, hyp6, sufficient5;
+    end;
+    now [branch11]
+      let n m be num;
+      let x y be real;
+      assume x = -- &m [hyp7];
+      assume y = -- &n [hyp8];
+      thus exists p. x + y = &p \/ x + y = -- &p by (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_OF_NUM_ADD] THEN MESON_TAC []), hyp7, hyp8;
+    end;
+    forall (x :real) y.
+        (exists m. (x :real) = &m \/ (x :real) = -- &m) /\
+        (exists n. y = &n \/ y = -- &n)
+        ==> (exists p. (x :real) + y = &p \/ (x :real) + y = -- &p) [sufficient2] by REPEAT STRIP_TAC, branch8, branch9, branch10, branch11;
+  qed by SIMP_TAC
+    [REAL_ARITH
+       `(real_le:real->real->bool) ((real_of_num:num->real)0) (a:real)
+  ==> ((real_abs:real->real) (x:real) = (a:real)) =
+      ((x:real) = (a:real) \/ (x:real) = (real_neg:real->real) (a:real))`;
+    REAL_POS], sufficient2;
+  (forall n. exists p. abs (&n :real) = &p) /\
+  (forall x y.
+       (exists m. abs x = &m) /\ (exists n. abs y = (&n :real))
+       ==> (exists p. abs (x * y) = &p)) /\
+  (forall x r.
+       (exists n. abs x = (&n :real)) ==> (exists p. abs (x pow r) = &p)) /\
+  (forall x.
+       (exists n. abs x = (&n :real)) ==> (exists p. abs (--x) = &p)) /\
+  (forall x.
+       (exists n. abs x = (&n :real)) ==> (exists p. abs (abs x) = &p)) /\
+  ((forall x y.
+        (exists m. abs x = &m) /\ (exists n. abs y = (&n :real))
+        ==> (exists p. abs (x + y) = &p)) /\
+   (forall x.
+        (exists n. abs x = (&n :real)) ==> (exists p. abs (--x) = &p))
+   ==> (forall x y.
+            (exists m. abs x = &m) /\ (exists n. abs y = (&n :real))
+            ==> (exists p. abs (x - y) = &p))) /\
+  (forall x y.
+       (exists m. abs x = &m) /\ (exists n. abs y = (&n :real))
+       ==> (exists p. abs (x + y) = &p)) [sufficient] by REPEAT CONJ_TAC, branch, branch2, branch3, branch4, branch5, branch6, branch7;
+qed by MATCH_MP_TAC
   (TAUT
-     (parse_term
-        "x /\\ c /\\ d /\\ e /\\ f /\\ (a /\\ e ==> b) /\\ a\n    ==> x /\\ a /\\ b /\\ c /\\ d /\\ e /\\ f"))),34;
+     `x /\ c /\ d /\ e /\ f /\ (a /\ e ==> b) /\ a
+    ==> x /\ a /\ b /\ c /\ d /\ e /\ f`), sufficient;
 |miz}));;
 
 let REAL_NUM_ROUND = Miz3_inline.prove
@@ -3217,195 +1964,54 @@ qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP (MATCH_MP REAL_ARCH_LEAST REAL_LT_01)))
 let REAL_POS_ABS_MIDDLE = Miz3_inline.prove
  (`!x n. &0 <= x /\ (abs(x - &n) = &1 / &2)
          ==> (x = &(n - 1) + &1 / &2) \/ (x = &n + &1 / &2)`,
-  ("@binding:100/four_squares.ml:455:4:REAL_POS_ABS_MIDDLE:0", {miz|!(x:real) (n:num).
-    (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-    (real_abs:real->real)
-    ((real_sub:real->real->real) (x:real)
-    ((real_of_num:num->real)(n:num))) =
-    (real_div:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)2)
-    ==> (x:real) =
-        (real_add:real->real->real)
-        ((real_of_num:num->real)((n:num) - 1))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) \/
-        (x:real) =
-        (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) [1]
+  ("@binding:100/four_squares.ml:455:4:REAL_POS_ABS_MIDDLE:0", {miz|forall x n.
+    &0 <= x /\ abs (x - &n) = &1 / &2
+    ==> x = &(n - 1) + &1 / &2 \/ x = &n + &1 / &2
 proof
   let x be real;
   let n be num;
-  (n:num) = 0
-  ==> (1 <= (n:num)
-       ==> (real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-           ((real_of_num:num->real)1) =
-           (real_of_num:num->real)((n:num) - 1))
-  ==> (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-      (real_abs:real->real)
-      ((real_sub:real->real->real) (x:real)
-      ((real_of_num:num->real)(n:num))) =
-      (real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)
-  ==> (x:real) =
-      (real_add:real->real->real)
-      ((real_of_num:num->real)((n:num) - 1))
-      ((real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)) \/
-      (x:real) =
-      (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-      ((real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)) [2]
-  proof
-    assume (n:num) = 0 [3];
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_div:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)2)) =
-    (T:bool)
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-        (real_abs:real->real)
-        ((real_sub:real->real->real) (x:real)
-        ((real_of_num:num->real)0)) =
-        (real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)
-    ==> (x:real) =
-        (real_add:real->real->real) ((real_of_num:num->real)0)
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) [4]
-      by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),3;
-    (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-    (real_abs:real->real)
-    ((real_sub:real->real->real) (x:real) ((real_of_num:num->real)0)) =
-    (real_div:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)2)
-    ==> (x:real) =
-        (real_add:real->real->real) ((real_of_num:num->real)0)
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) [5]
-      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (REAL_RAT_REDUCE_CONV (parse_term "&0 <= &1 / &2"))),3,4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [ARITH]),3,5;
-  1 <= (n:num)
-  ==> (1 <= (n:num)
-       ==> (real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-           ((real_of_num:num->real)1) =
-           (real_of_num:num->real)((n:num) - 1))
-  ==> (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-      (real_abs:real->real)
-      ((real_sub:real->real->real) (x:real)
-      ((real_of_num:num->real)(n:num))) =
-      (real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)
-  ==> (x:real) =
-      (real_add:real->real->real)
-      ((real_of_num:num->real)((n:num) - 1))
-      ((real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)) \/
-      (x:real) =
-      (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-      ((real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)) [6]
-  proof
-    assume 1 <= (n:num) [7];
-    (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-    (real_abs:real->real)
-    ((real_sub:real->real->real) (x:real)
-    ((real_of_num:num->real)(n:num))) =
-    (real_div:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)2)
-    ==> (x:real) =
-        (real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) \/
-        (x:real) =
-        (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) [8]
-      by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),7;
-    (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-    (real_abs:real->real)
-    ((real_sub:real->real->real) (x:real)
-    ((real_of_num:num->real)(n:num))) =
-    (real_div:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)2)
-    ==> (x:real) =
-        (real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_sub:real->real->real) ((real_of_num:num->real)1)
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2))) \/
-        (x:real) =
-        (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) [9]
-      by MIZ3_HOL_BRANCHES [""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),7,8;
-    (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-    (real_abs:real->real)
-    ((real_sub:real->real->real) (x:real)
-    ((real_of_num:num->real)(n:num))) =
-    (real_div:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)2)
-    ==> (x:real) =
-        (real_add:real->real->real)
-        ((real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_of_num:num->real)1))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) \/
-        (x:real) =
-        (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) [10]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
-  [REAL_ARITH
-     (parse_term
-        "(real_add:real->real->real)\n((real_sub:real->real->real) (n:real) ((real_of_num:num->real)1))\n(a:real) =\n(real_sub:real->real->real) (n:real)\n((real_sub:real->real->real) ((real_of_num:num->real)1) (a:real))")]),7,9;
-    (real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-    ((real_of_num:num->real)1) =
-    (real_of_num:num->real)((n:num) - 1)
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-        (real_abs:real->real)
-        ((real_sub:real->real->real) (x:real)
-        ((real_of_num:num->real)(n:num))) =
-        (real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)
-    ==> (x:real) =
-        (real_add:real->real->real)
-        ((real_of_num:num->real)((n:num) - 1))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) \/
-        (x:real) =
-        (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-        ((real_div:real->real->real) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)2)) [11]
-      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),7,10;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [ARITH]),7,11;
-  (1 <= (n:num)
-   ==> (real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-       ((real_of_num:num->real)1) =
-       (real_of_num:num->real)((n:num) - 1))
-  ==> (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-      (real_abs:real->real)
-      ((real_sub:real->real->real) (x:real)
-      ((real_of_num:num->real)(n:num))) =
-      (real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)
-  ==> (x:real) =
-      (real_add:real->real->real)
-      ((real_of_num:num->real)((n:num) - 1))
-      ((real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)) \/
-      (x:real) =
-      (real_add:real->real->real) ((real_of_num:num->real)(n:num))
-      ((real_div:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)2)) [12]
-    by MIZ3_HOL_BRANCHES [] 2 (DISJ_CASES_TAC (ARITH_RULE (parse_term "(n = 0) \\/ 1 <= n"))),2,6;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (SPECL [parse_term "1"; parse_term "n:num"] REAL_OF_NUM_SUB)),12;
+  now [first]
+    assume n = 0 [hyp];
+    thus (1 <= n ==> &n - (&1 :real) = &(n - 1))
+    ==> &0 <= x /\ abs (x - &n) = (&1 :real) / &2
+    ==> x = &(n - 1) + (&1 :real) / &2 \/ x = &n + (&1 :real) / &2
+    proof
+      &0 <= x /\ abs (x - &0) = &1 / &2 ==> x = &0 + &1 / &2 [sufficient2] by (MP_TAC (REAL_RAT_REDUCE_CONV `&0 <= &1 / &2`) THEN REAL_ARITH_TAC), hyp;
+    qed by ASM_REWRITE_TAC [ARITH], hyp, sufficient2;
+  end;
+  now [second]
+    assume 1 <= n [hyp2];
+    thus (1 <= n ==> &n - (&1 :real) = &(n - 1))
+    ==> &0 <= x /\ abs (x - &n) = (&1 :real) / &2
+    ==> x = &(n - 1) + (&1 :real) / &2 \/ x = &n + (&1 :real) / &2
+    proof
+      &0 <= x /\ abs (x - &n) = &1 / &2
+      ==> x = &n - (&1 - &1 / &2) \/ x = &n + &1 / &2 [sufficient5] by (CONV_TAC REAL_RAT_REDUCE_CONV THEN REAL_ARITH_TAC), hyp2;
+      &0 <= x /\ abs (x - &n) = &1 / &2
+      ==> x = &n - &1 + &1 / &2 \/ x = &n + &1 / &2 [sufficient4] by REWRITE_TAC
+        [REAL_ARITH
+           `(real_add:real->real->real)
+      ((real_sub:real->real->real) (n:real) ((real_of_num:num->real)1))
+      (a:real) =
+      (real_sub:real->real->real) (n:real)
+      ((real_sub:real->real->real) ((real_of_num:num->real)1) (a:real))`], sufficient5;
+      &n - (&1 :real) = &(n - 1)
+      ==> &0 <= x /\ abs (x - &n) = (&1 :real) / &2
+      ==> x = &(n - 1) + (&1 :real) / &2 \/ x = &n + (&1 :real) / &2 [sufficient3] by DISCH_THEN ((o) SUBST1_TAC SYM), hyp2, sufficient4;
+    qed by ASM_REWRITE_TAC [ARITH], hyp2, sufficient3;
+  end;
+  (1 <= n ==> &n - (&1 :real) = &(n - 1))
+  ==> &0 <= x /\ abs (x - &n) = (&1 :real) / &2
+  ==> x = &(n - 1) + (&1 :real) / &2 \/ x = &n + (&1 :real) / &2 [sufficient] by DISJ_CASES_TAC (ARITH_RULE `(n = 0) \/ 1 <= n`), first, second;
+qed by MP_TAC (SPECL [`1`; `n:num`] REAL_OF_NUM_SUB), sufficient;
 |miz}));;
 
 let REAL_RAT_ABS_MIDDLE = Miz3_inline.prove
  (`!m n p. (abs(&m / &p - &n) = &1 / &2)
          ==> (&m / &p = &(n - 1) + &1 / &2) \/ (&m / &p = &n + &1 / &2)`,
-  ("@binding:100/four_squares.ml:467:4:REAL_RAT_ABS_MIDDLE:0", {miz|!(m:num) (n:num) (p:num). (abs (&m / &p - &n) = &1 / &2
-==> &m / &p = &(n - 1) + &1 / &2 \/ &m / &p = &n + &1 / &2)
+  ("@binding:100/four_squares.ml:467:4:REAL_RAT_ABS_MIDDLE:0", {miz|forall m n p.
+    abs (&m / &p - &n) = &1 / &2
+    ==> &m / &p = &(n - 1) + &1 / &2 \/ &m / &p = &n + &1 / &2
 proof
   let m n p be num;
   assume abs (&m / &p - &n) = &1 / &2 [hyp];
@@ -12404,674 +11010,336 @@ let AUBREY_THM_4 = Miz3_inline.prove
             (&c / &q) pow 2 + (&d / &q) pow 2 = &N)
    ==> ?a b c d. &a pow 2 + &b pow 2 + &c pow 2 + &d pow 2 = &N`,
   ("@binding:100/four_squares.ml:762:4:AUBREY_THM_4:0", {miz|parameter N be num;
-(?(q:num).
-     ~((q:num) = 0) /\
-     (?(a:num) (b:num) (c:num) (d:num).
-          (real_add:real->real->real)
-          ((real_pow:real->num->real)
-           ((real_div:real->real->real)
-            ((real_of_num:num->real)(a:num))
-           ((real_of_num:num->real)(q:num)))
-          2)
-          ((real_add:real->real->real)
-           ((real_pow:real->num->real)
-            ((real_div:real->real->real)
-             ((real_of_num:num->real)(b:num))
-            ((real_of_num:num->real)(q:num)))
-           2)
-          ((real_add:real->real->real)
-           ((real_pow:real->num->real)
-            ((real_div:real->real->real)
-             ((real_of_num:num->real)(c:num))
-            ((real_of_num:num->real)(q:num)))
-           2)
-          ((real_pow:real->num->real)
-           ((real_div:real->real->real)
-            ((real_of_num:num->real)(d:num))
-           ((real_of_num:num->real)(q:num)))
-          2))) =
-          (real_of_num:num->real)(N:num)))
-==> (?(a:num) (b:num) (c:num) (d:num).
-         (real_add:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)(a:num))
-         2)
-         ((real_add:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)(b:num))
-          2)
-         ((real_add:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)(c:num))
-          2)
-         ((real_pow:real->num->real) ((real_of_num:num->real)(d:num))
-         2))) =
-         (real_of_num:num->real)(N:num)) [1]
+(?q.
+     ~(q = 0) /\
+     (?a b c d.
+          real_add
+          (real_pow (real_div (real_of_num a) (real_of_num q)) 2)
+          (real_add
+           (real_pow (real_div (real_of_num b) (real_of_num q)) 2)
+          (real_add
+           (real_pow (real_div (real_of_num c) (real_of_num q)) 2)
+          (real_pow (real_div (real_of_num d) (real_of_num q)) 2))) =
+          (real_of_num N)))
+==> (?a b c d.
+         real_add (real_pow (real_of_num a) 2)
+         (real_add (real_pow (real_of_num b) 2)
+         (real_add (real_pow (real_of_num c) 2)
+         (real_pow (real_of_num d) 2))) =
+         (real_of_num N)) [1]
 proof
-  !(m:num).
-      (~((m:num) = 0) /\
-       (?(a:num) (b:num) (c:num) (d:num).
-            (real_add:real->real->real)
-            ((real_pow:real->num->real)
-             ((real_div:real->real->real)
-              ((real_of_num:num->real)(a:num))
-             ((real_of_num:num->real)(m:num)))
-            2)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(b:num))
-              ((real_of_num:num->real)(m:num)))
-             2)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(c:num))
-              ((real_of_num:num->real)(m:num)))
-             2)
-            ((real_pow:real->num->real)
-             ((real_div:real->real->real)
-              ((real_of_num:num->real)(d:num))
-             ((real_of_num:num->real)(m:num)))
-            2))) =
-            (real_of_num:num->real)(N:num))) /\
-      (!(m':num).
-           (m':num) < (m:num)
-           ==> ~(~((m':num) = 0) /\
-                 (?(a:num) (b:num) (c:num) (d:num).
-                      (real_add:real->real->real)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(a:num))
-                       ((real_of_num:num->real)(m':num)))
+  !m.
+      (~(m = 0) /\
+       (?a b c d.
+            real_add
+            (real_pow (real_div (real_of_num a) (real_of_num m)) 2)
+            (real_add
+             (real_pow (real_div (real_of_num b) (real_of_num m)) 2)
+            (real_add
+             (real_pow (real_div (real_of_num c) (real_of_num m)) 2)
+            (real_pow (real_div (real_of_num d) (real_of_num m)) 2))) =
+            (real_of_num N))) /\
+      (!m'.
+           m' < m
+           ==> ~(~(m' = 0) /\
+                 (?a b c d.
+                      real_add
+                      (real_pow
+                       (real_div (real_of_num a) (real_of_num m'))
                       2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(b:num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num b) (real_of_num m'))
                        2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(c:num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num c) (real_of_num m'))
                        2)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(d:num))
-                       ((real_of_num:num->real)(m':num)))
+                      (real_pow
+                       (real_div (real_of_num d) (real_of_num m'))
                       2))) =
-                      (real_of_num:num->real)(N:num))))
-      ==> (?(a:num) (b:num) (c:num) (d:num).
-               (real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_of_num:num->real)(a:num))
-               2)
-               ((real_add:real->real->real)
-                ((real_pow:real->num->real)
-                 ((real_of_num:num->real)(b:num))
-                2)
-               ((real_add:real->real->real)
-                ((real_pow:real->num->real)
-                 ((real_of_num:num->real)(c:num))
-                2)
-               ((real_pow:real->num->real)
-                ((real_of_num:num->real)(d:num))
-               2))) =
-               (real_of_num:num->real)(N:num)) [2]
+                      (real_of_num N))))
+      ==> (?a b c d.
+               real_add (real_pow (real_of_num a) 2)
+               (real_add (real_pow (real_of_num b) 2)
+               (real_add (real_pow (real_of_num c) 2)
+               (real_pow (real_of_num d) 2))) =
+               (real_of_num N)) [2]
   proof
     let m be num;
-    (m:num) = 1
-    ==> (~((m:num) = 0) /\
-         (?(a:num) (b:num) (c:num) (d:num).
-              (real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(a:num))
-               ((real_of_num:num->real)(m:num)))
-              2)
-              ((real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(b:num))
-                ((real_of_num:num->real)(m:num)))
-               2)
-              ((real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(c:num))
-                ((real_of_num:num->real)(m:num)))
-               2)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(d:num))
-               ((real_of_num:num->real)(m:num)))
-              2))) =
-              (real_of_num:num->real)(N:num))) /\
-        (!(m':num).
-             (m':num) < (m:num)
-             ==> ~(~((m':num) = 0) /\
-                   (?(a:num) (b:num) (c:num) (d:num).
-                        (real_add:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_div:real->real->real)
-                          ((real_of_num:num->real)(a:num))
-                         ((real_of_num:num->real)(m':num)))
-                        2)
-                        ((real_add:real->real->real)
-                         ((real_pow:real->num->real)
-                          ((real_div:real->real->real)
-                           ((real_of_num:num->real)(b:num))
-                          ((real_of_num:num->real)(m':num)))
-                         2)
-                        ((real_add:real->real->real)
-                         ((real_pow:real->num->real)
-                          ((real_div:real->real->real)
-                           ((real_of_num:num->real)(c:num))
-                          ((real_of_num:num->real)(m':num)))
-                         2)
-                        ((real_pow:real->num->real)
-                         ((real_div:real->real->real)
-                          ((real_of_num:num->real)(d:num))
-                         ((real_of_num:num->real)(m':num)))
-                        2))) =
-                        (real_of_num:num->real)(N:num))))
-    ==> (?(a:num) (b:num) (c:num) (d:num).
-             (real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((real_of_num:num->real)(a:num))
-             2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_of_num:num->real)(b:num))
-              2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_of_num:num->real)(c:num))
-              2)
-             ((real_pow:real->num->real)
-              ((real_of_num:num->real)(d:num))
-             2))) =
-             (real_of_num:num->real)(N:num)) [3]
+    m = 1
+    ==> (~(m = 0) /\
+    (?a b c d.
+    real_add (real_pow (real_div (real_of_num a) (real_of_num m)) 2)
+    (real_add (real_pow (real_div (real_of_num b) (real_of_num m)) 2)
+    (real_add (real_pow (real_div (real_of_num c) (real_of_num m)) 2)
+    (real_pow (real_div (real_of_num d) (real_of_num m)) 2))) =
+    (real_of_num N))) /\
+    (!m'.
+    m' < m
+    ==> ~(~(m' = 0) /\
+         (?a b c d.
+              real_add
+              (real_pow (real_div (real_of_num a) (real_of_num m')) 2)
+              (real_add
+               (real_pow (real_div (real_of_num b) (real_of_num m')) 2)
+              (real_add
+               (real_pow (real_div (real_of_num c) (real_of_num m')) 2)
+              (real_pow (real_div (real_of_num d) (real_of_num m')) 2))) =
+              (real_of_num N))))
+    ==> (?a b c d.
+    real_add (real_pow (real_of_num a) 2)
+    (real_add (real_pow (real_of_num b) 2)
+    (real_add (real_pow (real_of_num c) 2) (real_pow (real_of_num d) 2))) =
+    (real_of_num N)) [3]
     proof
-      assume (m:num) = 1 [4];
-      (?(a:num) (b:num) (c:num) (d:num).
-           (real_add:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)(a:num))
-           2)
-           ((real_add:real->real->real)
-            ((real_pow:real->num->real)
-             ((real_of_num:num->real)(b:num))
-            2)
-           ((real_add:real->real->real)
-            ((real_pow:real->num->real)
-             ((real_of_num:num->real)(c:num))
-            2)
-           ((real_pow:real->num->real) ((real_of_num:num->real)(d:num))
-           2))) =
-           (real_of_num:num->real)(N:num)) /\
-      (!(m':num).
-           (m':num) < 1
-           ==> ~(~((m':num) = 0) /\
-                 (?(a:num) (b:num) (c:num) (d:num).
-                      (real_add:real->real->real)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(a:num))
-                       ((real_of_num:num->real)(m':num)))
+      assume m = 1 [4];
+      (?a b c d.
+           real_add (real_pow (real_of_num a) 2)
+           (real_add (real_pow (real_of_num b) 2)
+           (real_add (real_pow (real_of_num c) 2)
+           (real_pow (real_of_num d) 2))) =
+           (real_of_num N)) /\
+      (!m'.
+           m' < 1
+           ==> ~(~(m' = 0) /\
+                 (?a b c d.
+                      real_add
+                      (real_pow
+                       (real_div (real_of_num a) (real_of_num m'))
                       2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(b:num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num b) (real_of_num m'))
                        2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(c:num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num c) (real_of_num m'))
                        2)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(d:num))
-                       ((real_of_num:num->real)(m':num)))
+                      (real_pow
+                       (real_div (real_of_num d) (real_of_num m'))
                       2))) =
-                      (real_of_num:num->real)(N:num))))
-      ==> (?(a:num) (b:num) (c:num) (d:num).
-               (real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_of_num:num->real)(a:num))
-               2)
-               ((real_add:real->real->real)
-                ((real_pow:real->num->real)
-                 ((real_of_num:num->real)(b:num))
-                2)
-               ((real_add:real->real->real)
-                ((real_pow:real->num->real)
-                 ((real_of_num:num->real)(c:num))
-                2)
-               ((real_pow:real->num->real)
-                ((real_of_num:num->real)(d:num))
-               2))) =
-               (real_of_num:num->real)(N:num)) [5]
+                      (real_of_num N))))
+      ==> (?a b c d.
+               real_add (real_pow (real_of_num a) 2)
+               (real_add (real_pow (real_of_num b) 2)
+               (real_add (real_pow (real_of_num c) 2)
+               (real_pow (real_of_num d) 2))) =
+               (real_of_num N)) [5]
         by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),4;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_DIV_1; ARITH_EQ]),4,5;
-    ~((m:num) = 1)
-    ==> (~((m:num) = 0) /\
-         (?(a:num) (b:num) (c:num) (d:num).
-              (real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(a:num))
-               ((real_of_num:num->real)(m:num)))
-              2)
-              ((real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(b:num))
-                ((real_of_num:num->real)(m:num)))
-               2)
-              ((real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(c:num))
-                ((real_of_num:num->real)(m:num)))
-               2)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(d:num))
-               ((real_of_num:num->real)(m:num)))
-              2))) =
-              (real_of_num:num->real)(N:num))) /\
-        (!(m':num).
-             (m':num) < (m:num)
-             ==> ~(~((m':num) = 0) /\
-                   (?(a:num) (b:num) (c:num) (d:num).
-                        (real_add:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_div:real->real->real)
-                          ((real_of_num:num->real)(a:num))
-                         ((real_of_num:num->real)(m':num)))
-                        2)
-                        ((real_add:real->real->real)
-                         ((real_pow:real->num->real)
-                          ((real_div:real->real->real)
-                           ((real_of_num:num->real)(b:num))
-                          ((real_of_num:num->real)(m':num)))
-                         2)
-                        ((real_add:real->real->real)
-                         ((real_pow:real->num->real)
-                          ((real_div:real->real->real)
-                           ((real_of_num:num->real)(c:num))
-                          ((real_of_num:num->real)(m':num)))
-                         2)
-                        ((real_pow:real->num->real)
-                         ((real_div:real->real->real)
-                          ((real_of_num:num->real)(d:num))
-                         ((real_of_num:num->real)(m':num)))
-                        2))) =
-                        (real_of_num:num->real)(N:num))))
-    ==> (?(a:num) (b:num) (c:num) (d:num).
-             (real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((real_of_num:num->real)(a:num))
-             2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_of_num:num->real)(b:num))
-              2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_of_num:num->real)(c:num))
-              2)
-             ((real_pow:real->num->real)
-              ((real_of_num:num->real)(d:num))
-             2))) =
-             (real_of_num:num->real)(N:num)) [6]
+    ~(m = 1)
+    ==> (~(m = 0) /\
+    (?a b c d.
+    real_add (real_pow (real_div (real_of_num a) (real_of_num m)) 2)
+    (real_add (real_pow (real_div (real_of_num b) (real_of_num m)) 2)
+    (real_add (real_pow (real_div (real_of_num c) (real_of_num m)) 2)
+    (real_pow (real_div (real_of_num d) (real_of_num m)) 2))) =
+    (real_of_num N))) /\
+    (!m'.
+    m' < m
+    ==> ~(~(m' = 0) /\
+         (?a b c d.
+              real_add
+              (real_pow (real_div (real_of_num a) (real_of_num m')) 2)
+              (real_add
+               (real_pow (real_div (real_of_num b) (real_of_num m')) 2)
+              (real_add
+               (real_pow (real_div (real_of_num c) (real_of_num m')) 2)
+              (real_pow (real_div (real_of_num d) (real_of_num m')) 2))) =
+              (real_of_num N))))
+    ==> (?a b c d.
+    real_add (real_pow (real_of_num a) 2)
+    (real_add (real_pow (real_of_num b) 2)
+    (real_add (real_pow (real_of_num c) 2) (real_pow (real_of_num d) 2))) =
+    (real_of_num N)) [6]
     proof
-      assume ~((m:num) = 1) [7];
-      !(a:num) (b:num) (c:num) (d:num).
-          (!(m':num).
-               (m':num) < (m:num)
-               ==> ~(~((m':num) = 0) /\
-                     (?(a:num) (b:num) (c:num) (d:num).
-                          (real_add:real->real->real)
-                          ((real_pow:real->num->real)
-                           ((real_div:real->real->real)
-                            ((real_of_num:num->real)(a:num))
-                           ((real_of_num:num->real)(m':num)))
+      assume ~(m = 1) [7];
+      !a b c d.
+          (!m'.
+               m' < m
+               ==> ~(~(m' = 0) /\
+                     (?a b c d.
+                          real_add
+                          (real_pow
+                           (real_div (real_of_num a) (real_of_num m'))
                           2)
-                          ((real_add:real->real->real)
-                           ((real_pow:real->num->real)
-                            ((real_div:real->real->real)
-                             ((real_of_num:num->real)(b:num))
-                            ((real_of_num:num->real)(m':num)))
+                          (real_add
+                           (real_pow
+                            (real_div (real_of_num b) (real_of_num m'))
                            2)
-                          ((real_add:real->real->real)
-                           ((real_pow:real->num->real)
-                            ((real_div:real->real->real)
-                             ((real_of_num:num->real)(c:num))
-                            ((real_of_num:num->real)(m':num)))
+                          (real_add
+                           (real_pow
+                            (real_div (real_of_num c) (real_of_num m'))
                            2)
-                          ((real_pow:real->num->real)
-                           ((real_div:real->real->real)
-                            ((real_of_num:num->real)(d:num))
-                           ((real_of_num:num->real)(m':num)))
+                          (real_pow
+                           (real_div (real_of_num d) (real_of_num m'))
                           2))) =
-                          (real_of_num:num->real)(N:num))))
-          ==> (real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(a:num))
-               ((real_of_num:num->real)(m:num)))
-              2)
-              ((real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(b:num))
-                ((real_of_num:num->real)(m:num)))
-               2)
-              ((real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(c:num))
-                ((real_of_num:num->real)(m:num)))
-               2)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(d:num))
-               ((real_of_num:num->real)(m:num)))
-              2))) =
-              (real_of_num:num->real)(N:num)
-          ==> ~((m:num) = 0)
-          ==> (?(a:num) (b:num) (c:num) (d:num).
-                   (real_add:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)(a:num))
-                   2)
-                   ((real_add:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)(b:num))
-                    2)
-                   ((real_add:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)(c:num))
-                    2)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)(d:num))
-                   2))) =
-                   (real_of_num:num->real)(N:num)) [8]
+                          (real_of_num N))))
+          ==> real_add
+              (real_pow (real_div (real_of_num a) (real_of_num m)) 2)
+              (real_add
+               (real_pow (real_div (real_of_num b) (real_of_num m)) 2)
+              (real_add
+               (real_pow (real_div (real_of_num c) (real_of_num m)) 2)
+              (real_pow (real_div (real_of_num d) (real_of_num m)) 2))) =
+              (real_of_num N)
+          ==> ~(m = 0)
+          ==> (?a b c d.
+                   real_add (real_pow (real_of_num a) 2)
+                   (real_add (real_pow (real_of_num b) 2)
+                   (real_add (real_pow (real_of_num c) 2)
+                   (real_pow (real_of_num d) 2))) =
+                   (real_of_num N)) [8]
       proof
         let a b c d be num;
-        assume !(m':num).
-                   (m':num) < (m:num)
-                   ==> ~(~((m':num) = 0) /\
-                         (?(a:num) (b:num) (c:num) (d:num).
-                              (real_add:real->real->real)
-                              ((real_pow:real->num->real)
-                               ((real_div:real->real->real)
-                                ((real_of_num:num->real)(a:num))
-                               ((real_of_num:num->real)(m':num)))
+        assume !m'.
+                   m' < m
+                   ==> ~(~(m' = 0) /\
+                         (?a b c d.
+                              real_add
+                              (real_pow
+                               (real_div (real_of_num a)
+                               (real_of_num m'))
                               2)
-                              ((real_add:real->real->real)
-                               ((real_pow:real->num->real)
-                                ((real_div:real->real->real)
-                                 ((real_of_num:num->real)(b:num))
-                                ((real_of_num:num->real)(m':num)))
+                              (real_add
+                               (real_pow
+                                (real_div (real_of_num b)
+                                (real_of_num m'))
                                2)
-                              ((real_add:real->real->real)
-                               ((real_pow:real->num->real)
-                                ((real_div:real->real->real)
-                                 ((real_of_num:num->real)(c:num))
-                                ((real_of_num:num->real)(m':num)))
+                              (real_add
+                               (real_pow
+                                (real_div (real_of_num c)
+                                (real_of_num m'))
                                2)
-                              ((real_pow:real->num->real)
-                               ((real_div:real->real->real)
-                                ((real_of_num:num->real)(d:num))
-                               ((real_of_num:num->real)(m':num)))
+                              (real_pow
+                               (real_div (real_of_num d)
+                               (real_of_num m'))
                               2))) =
-                              (real_of_num:num->real)(N:num))) [9];
-        assume (real_add:real->real->real)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(a:num))
-                ((real_of_num:num->real)(m:num)))
-               2)
-               ((real_add:real->real->real)
-                ((real_pow:real->num->real)
-                 ((real_div:real->real->real)
-                  ((real_of_num:num->real)(b:num))
-                 ((real_of_num:num->real)(m:num)))
-                2)
-               ((real_add:real->real->real)
-                ((real_pow:real->num->real)
-                 ((real_div:real->real->real)
-                  ((real_of_num:num->real)(c:num))
-                 ((real_of_num:num->real)(m:num)))
-                2)
-               ((real_pow:real->num->real)
-                ((real_div:real->real->real)
-                 ((real_of_num:num->real)(d:num))
-                ((real_of_num:num->real)(m:num)))
-               2))) =
-               (real_of_num:num->real)(N:num) [10];
-        assume ~((m:num) = 0) [11];
-        (!(n:num) (p:num) (q:num) (r:num).
-             (real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(n:num))
-              ((real_of_num:num->real)(m:num)))
-             2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(p:num))
-               ((real_of_num:num->real)(m:num)))
-              2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(q:num))
-               ((real_of_num:num->real)(m:num)))
-              2)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(r:num))
-              ((real_of_num:num->real)(m:num)))
-             2))) =
-             (real_of_num:num->real)(N:num)
-             ==> (?(m':num) (n':num) (p':num) (q':num) (r':num).
-                      ~((m':num) = 0) /\
-                      (m':num) < (m:num) /\
-                      (real_add:real->real->real)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(n':num))
-                       ((real_of_num:num->real)(m':num)))
+                              (real_of_num N))) [9];
+        assume real_add
+               (real_pow (real_div (real_of_num a) (real_of_num m)) 2)
+               (real_add
+                (real_pow (real_div (real_of_num b) (real_of_num m)) 2)
+               (real_add
+                (real_pow (real_div (real_of_num c) (real_of_num m)) 2)
+               (real_pow (real_div (real_of_num d) (real_of_num m)) 2))) =
+               (real_of_num N) [10];
+        assume ~(m = 0) [11];
+        (!n p q r.
+             real_add
+             (real_pow (real_div (real_of_num n) (real_of_num m)) 2)
+             (real_add
+              (real_pow (real_div (real_of_num p) (real_of_num m)) 2)
+             (real_add
+              (real_pow (real_div (real_of_num q) (real_of_num m)) 2)
+             (real_pow (real_div (real_of_num r) (real_of_num m)) 2))) =
+             (real_of_num N)
+             ==> (?m' n' p' q' r'.
+                      ~(m' = 0) /\
+                      m' < m /\
+                      real_add
+                      (real_pow
+                       (real_div (real_of_num n') (real_of_num m'))
                       2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(p':num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num p') (real_of_num m'))
                        2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(q':num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num q') (real_of_num m'))
                        2)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(r':num))
-                       ((real_of_num:num->real)(m':num)))
+                      (real_pow
+                       (real_div (real_of_num r') (real_of_num m'))
                       2))) =
-                      (real_of_num:num->real)(N:num)))
-        ==> (?(a:num) (b:num) (c:num) (d:num).
-                 (real_add:real->real->real)
-                 ((real_pow:real->num->real)
-                  ((real_of_num:num->real)(a:num))
-                 2)
-                 ((real_add:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)(b:num))
-                  2)
-                 ((real_add:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)(c:num))
-                  2)
-                 ((real_pow:real->num->real)
-                  ((real_of_num:num->real)(d:num))
-                 2))) =
-                 (real_of_num:num->real)(N:num)) [12]
+                      (real_of_num N)))
+        ==> (?a b c d.
+                 real_add (real_pow (real_of_num a) 2)
+                 (real_add (real_pow (real_of_num b) 2)
+                 (real_add (real_pow (real_of_num c) 2)
+                 (real_pow (real_of_num d) 2))) =
+                 (real_of_num N)) [12]
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC []),7,11,10,9;
-        (!(n:num) (p:num) (q:num) (r:num).
-             ~((m:num) = 0) /\
-             ~((m:num) = 1) /\
-             (real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(n:num))
-              ((real_of_num:num->real)(m:num)))
-             2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(p:num))
-               ((real_of_num:num->real)(m:num)))
-              2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(q:num))
-               ((real_of_num:num->real)(m:num)))
-              2)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(r:num))
-              ((real_of_num:num->real)(m:num)))
-             2))) =
-             (real_of_num:num->real)(N:num)
-             ==> (?(m':num) (n':num) (p':num) (q':num) (r':num).
-                      ~((m':num) = 0) /\
-                      (m':num) < (m:num) /\
-                      (real_add:real->real->real)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(n':num))
-                       ((real_of_num:num->real)(m':num)))
+        (!n p q r.
+             ~(m = 0) /\
+             ~(m = 1) /\
+             real_add
+             (real_pow (real_div (real_of_num n) (real_of_num m)) 2)
+             (real_add
+              (real_pow (real_div (real_of_num p) (real_of_num m)) 2)
+             (real_add
+              (real_pow (real_div (real_of_num q) (real_of_num m)) 2)
+             (real_pow (real_div (real_of_num r) (real_of_num m)) 2))) =
+             (real_of_num N)
+             ==> (?m' n' p' q' r'.
+                      ~(m' = 0) /\
+                      m' < m /\
+                      real_add
+                      (real_pow
+                       (real_div (real_of_num n') (real_of_num m'))
                       2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(p':num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num p') (real_of_num m'))
                        2)
-                      ((real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(q':num))
-                        ((real_of_num:num->real)(m':num)))
+                      (real_add
+                       (real_pow
+                        (real_div (real_of_num q') (real_of_num m'))
                        2)
-                      ((real_pow:real->num->real)
-                       ((real_div:real->real->real)
-                        ((real_of_num:num->real)(r':num))
-                       ((real_of_num:num->real)(m':num)))
+                      (real_pow
+                       (real_div (real_of_num r') (real_of_num m'))
                       2))) =
-                      (real_of_num:num->real)(N:num)))
-        ==> (?(a:num) (b:num) (c:num) (d:num).
-                 (real_add:real->real->real)
-                 ((real_pow:real->num->real)
-                  ((real_of_num:num->real)(a:num))
-                 2)
-                 ((real_add:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)(b:num))
-                  2)
-                 ((real_add:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)(c:num))
-                  2)
-                 ((real_pow:real->num->real)
-                  ((real_of_num:num->real)(d:num))
-                 2))) =
-                 (real_of_num:num->real)(N:num)) [13]
+                      (real_of_num N)))
+        ==> (?a b c d.
+                 real_add (real_pow (real_of_num a) 2)
+                 (real_add (real_pow (real_of_num b) 2)
+                 (real_add (real_pow (real_of_num c) 2)
+                 (real_pow (real_of_num d) 2))) =
+                 (real_of_num N)) [13]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,11,10,9,12;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "m:num") AUBREY_LEMMA_4)),7,11,10,9,13;
     qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),7,8;
   qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "m = 1")),3,6;
-  (?(q:num).
-       (~((q:num) = 0) /\
-        (?(a:num) (b:num) (c:num) (d:num).
-             (real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(a:num))
-              ((real_of_num:num->real)(q:num)))
-             2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(b:num))
-               ((real_of_num:num->real)(q:num)))
-              2)
-             ((real_add:real->real->real)
-              ((real_pow:real->num->real)
-               ((real_div:real->real->real)
-                ((real_of_num:num->real)(c:num))
-               ((real_of_num:num->real)(q:num)))
-              2)
-             ((real_pow:real->num->real)
-              ((real_div:real->real->real)
-               ((real_of_num:num->real)(d:num))
-              ((real_of_num:num->real)(q:num)))
-             2))) =
-             (real_of_num:num->real)(N:num))) /\
-       (!(m:num).
-            (m:num) < (q:num)
-            ==> ~(~((m:num) = 0) /\
-                  (?(a:num) (b:num) (c:num) (d:num).
-                       (real_add:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(a:num))
-                        ((real_of_num:num->real)(m:num)))
+  (?q.
+       (~(q = 0) /\
+        (?a b c d.
+             real_add
+             (real_pow (real_div (real_of_num a) (real_of_num q)) 2)
+             (real_add
+              (real_pow (real_div (real_of_num b) (real_of_num q)) 2)
+             (real_add
+              (real_pow (real_div (real_of_num c) (real_of_num q)) 2)
+             (real_pow (real_div (real_of_num d) (real_of_num q)) 2))) =
+             (real_of_num N))) /\
+       (!m.
+            m < q
+            ==> ~(~(m = 0) /\
+                  (?a b c d.
+                       real_add
+                       (real_pow
+                        (real_div (real_of_num a) (real_of_num m))
                        2)
-                       ((real_add:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_div:real->real->real)
-                          ((real_of_num:num->real)(b:num))
-                         ((real_of_num:num->real)(m:num)))
+                       (real_add
+                        (real_pow
+                         (real_div (real_of_num b) (real_of_num m))
                         2)
-                       ((real_add:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_div:real->real->real)
-                          ((real_of_num:num->real)(c:num))
-                         ((real_of_num:num->real)(m:num)))
+                       (real_add
+                        (real_pow
+                         (real_div (real_of_num c) (real_of_num m))
                         2)
-                       ((real_pow:real->num->real)
-                        ((real_div:real->real->real)
-                         ((real_of_num:num->real)(d:num))
-                        ((real_of_num:num->real)(m:num)))
+                       (real_pow
+                        (real_div (real_of_num d) (real_of_num m))
                        2))) =
-                       (real_of_num:num->real)(N:num)))))
-  ==> (?(a:num) (b:num) (c:num) (d:num).
-           (real_add:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)(a:num))
-           2)
-           ((real_add:real->real->real)
-            ((real_pow:real->num->real)
-             ((real_of_num:num->real)(b:num))
-            2)
-           ((real_add:real->real->real)
-            ((real_pow:real->num->real)
-             ((real_of_num:num->real)(c:num))
-            2)
-           ((real_pow:real->num->real) ((real_of_num:num->real)(d:num))
-           2))) =
-           (real_of_num:num->real)(N:num)) [14]
+                       (real_of_num N)))))
+  ==> (?a b c d.
+           real_add (real_pow (real_of_num a) 2)
+           (real_add (real_pow (real_of_num b) 2)
+           (real_add (real_pow (real_of_num c) 2)
+           (real_pow (real_of_num d) 2))) =
+           (real_of_num N)) [14]
     by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "m:num") MP_TAC)),2;
 qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [num_WOP]),14;
 |miz}));;
@@ -13081,56 +11349,12 @@ qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [num_WOP]),14;
 (* ------------------------------------------------------------------------- *)
 
 let LAGRANGE_IDENTITY = (Miz3_inline.theorem "@binding:100/four_squares.ml:779:4:LAGRANGE_IDENTITY:0" {miz|parameter w1 z2 x1 y2 y1 x2 z1 w2 be real;
-(real_mul:real->real->real)
-((real_add:real->real->real) ((real_pow:real->num->real) (w1:real) 2)
-((real_add:real->real->real) ((real_pow:real->num->real) (x1:real) 2)
-((real_add:real->real->real) ((real_pow:real->num->real) (y1:real) 2)
-((real_pow:real->num->real) (z1:real) 2))))
-((real_add:real->real->real) ((real_pow:real->num->real) (w2:real) 2)
-((real_add:real->real->real) ((real_pow:real->num->real) (x2:real) 2)
-((real_add:real->real->real) ((real_pow:real->num->real) (y2:real) 2)
-((real_pow:real->num->real) (z2:real) 2)))) =
-(real_add:real->real->real)
-((real_pow:real->num->real)
- ((real_sub:real->real->real)
-  ((real_sub:real->real->real)
-   ((real_sub:real->real->real)
-    ((real_mul:real->real->real) (w1:real) (w2:real))
-   ((real_mul:real->real->real) (x1:real) (x2:real)))
-  ((real_mul:real->real->real) (y1:real) (y2:real)))
- ((real_mul:real->real->real) (z1:real) (z2:real)))
-2)
-((real_add:real->real->real)
- ((real_pow:real->num->real)
-  ((real_add:real->real->real)
-   ((real_mul:real->real->real) (w1:real) (x2:real))
-  ((real_add:real->real->real)
-   ((real_mul:real->real->real) (x1:real) (w2:real))
-  ((real_sub:real->real->real)
-   ((real_mul:real->real->real) (y1:real) (z2:real))
-  ((real_mul:real->real->real) (z1:real) (y2:real)))))
- 2)
-((real_add:real->real->real)
- ((real_pow:real->num->real)
-  ((real_add:real->real->real)
-   ((real_sub:real->real->real)
-    ((real_mul:real->real->real) (w1:real) (y2:real))
-   ((real_mul:real->real->real) (x1:real) (z2:real)))
-  ((real_add:real->real->real)
-   ((real_mul:real->real->real) (y1:real) (w2:real))
-  ((real_mul:real->real->real) (z1:real) (x2:real))))
- 2)
-((real_pow:real->num->real)
- ((real_add:real->real->real)
-  ((real_mul:real->real->real) (w1:real) (z2:real))
- ((real_add:real->real->real)
-  ((real_sub:real->real->real)
-   ((real_mul:real->real->real) (x1:real) (y2:real))
-  ((real_mul:real->real->real) (y1:real) (x2:real)))
- ((real_mul:real->real->real) (z1:real) (w2:real))))
-2))) [1] by ACCEPT_TAC (REAL_ARITH
-  (parse_term
-     "(real_mul:real->real->real)\n((real_add:real->real->real) ((real_pow:real->num->real) (w1:real) 2)\n((real_add:real->real->real) ((real_pow:real->num->real) (x1:real) 2)\n((real_add:real->real->real) ((real_pow:real->num->real) (y1:real) 2)\n((real_pow:real->num->real) (z1:real) 2))))\n((real_add:real->real->real) ((real_pow:real->num->real) (w2:real) 2)\n((real_add:real->real->real) ((real_pow:real->num->real) (x2:real) 2)\n((real_add:real->real->real) ((real_pow:real->num->real) (y2:real) 2)\n((real_pow:real->num->real) (z2:real) 2)))) =\n(real_add:real->real->real)\n((real_pow:real->num->real)\n ((real_sub:real->real->real)\n  ((real_sub:real->real->real)\n   ((real_sub:real->real->real)\n    ((real_mul:real->real->real) (w1:real) (w2:real))\n   ((real_mul:real->real->real) (x1:real) (x2:real)))\n  ((real_mul:real->real->real) (y1:real) (y2:real)))\n ((real_mul:real->real->real) (z1:real) (z2:real)))\n2)\n((real_add:real->real->real)\n ((real_pow:real->num->real)\n  ((real_add:real->real->real)\n   ((real_mul:real->real->real) (w1:real) (x2:real))\n  ((real_add:real->real->real)\n   ((real_mul:real->real->real) (x1:real) (w2:real))\n  ((real_sub:real->real->real)\n   ((real_mul:real->real->real) (y1:real) (z2:real))\n  ((real_mul:real->real->real) (z1:real) (y2:real)))))\n 2)\n((real_add:real->real->real)\n ((real_pow:real->num->real)\n  ((real_add:real->real->real)\n   ((real_sub:real->real->real)\n    ((real_mul:real->real->real) (w1:real) (y2:real))\n   ((real_mul:real->real->real) (x1:real) (z2:real)))\n  ((real_add:real->real->real)\n   ((real_mul:real->real->real) (y1:real) (w2:real))\n  ((real_mul:real->real->real) (z1:real) (x2:real))))\n 2)\n((real_pow:real->num->real)\n ((real_add:real->real->real)\n  ((real_mul:real->real->real) (w1:real) (z2:real))\n ((real_add:real->real->real)\n  ((real_sub:real->real->real)\n   ((real_mul:real->real->real) (x1:real) (y2:real))\n  ((real_mul:real->real->real) (y1:real) (x2:real)))\n ((real_mul:real->real->real) (z1:real) (w2:real))))\n2)))"));
+(w1 pow 2 + x1 pow 2 + y1 pow 2 + z1 pow 2) *
+(w2 pow 2 + x2 pow 2 + y2 pow 2 + z2 pow 2) =
+(w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2) pow 2 +
+(w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2) pow 2 +
+(w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2) pow 2 +
+(w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2) pow 2 by REAL_ARITH;
 |miz});;
 
 (* ------------------------------------------------------------------------- *)
@@ -15653,10 +13877,10 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC num_WF),2;
 
 let LAGRANGE_NUM = Miz3_inline.prove
  (`!n. ?w x y z. n = w EXP 2 + x EXP 2 + y EXP 2 + z EXP 2`,
-  ("@binding:100/four_squares.ml:889:4:LAGRANGE_NUM:0", {miz|!(n:num). (exists w x y z. n = w EXP 2 + x EXP 2 + y EXP 2 + z EXP 2)
+  ("@binding:100/four_squares.ml:889:4:LAGRANGE_NUM:0", {miz|forall n. exists w x y z. n = w EXP 2 + x EXP 2 + y EXP 2 + z EXP 2
 proof
   let n be num;
-qed by (MP_TAC (SPEC (parse_term "n:num") LAGRANGE_REAL_NUM) THEN REWRITE_TAC [REAL_POS; REAL_OF_NUM_POW; REAL_OF_NUM_ADD; REAL_OF_NUM_EQ]);
+qed by (MP_TAC (SPEC `n:num` LAGRANGE_REAL_NUM) THEN REWRITE_TAC [REAL_POS; REAL_OF_NUM_POW; REAL_OF_NUM_ADD; REAL_OF_NUM_EQ]);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -15667,79 +13891,24 @@ prioritize_int();;
 
 let LAGRANGE_INT = Miz3_inline.prove
  (`!a. &0 <= a <=> ?w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2`,
-  ("@binding:100/four_squares.ml:900:4:LAGRANGE_INT:0", {miz|!(a:int). (&0 <= a <=> (exists w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2))
+  ("@binding:100/four_squares.ml:900:4:LAGRANGE_INT:0", {miz|!a. (&0 <= a <=> (exists w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2))
 proof
   let a be int;
   &0 <= a ==> (exists w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2) [forward]
   proof
+    forall n. exists w x y z. &n = w pow 2 + x pow 2 + y pow 2 + z pow 2 [sufficient2]
+    proof
+      let n be num;
+      (exists w x y z. n = w EXP 2 + x EXP 2 + y EXP 2 + z EXP 2)
+      ==> (exists w x y z. &n = w pow 2 + x pow 2 + y pow 2 + z pow 2) [sufficient4] by (SIMP_TAC [GSYM INT_OF_NUM_EQ; GSYM INT_OF_NUM_POW; GSYM INT_OF_NUM_ADD] THEN MESON_TAC []);
+      (exists w x y z.
+           (&n :real) = &w pow 2 + &x pow 2 + &y pow 2 + &z pow 2)
+      ==> (exists w x y z. &n = w pow 2 + x pow 2 + y pow 2 + z pow 2) [sufficient3] by REWRITE_TAC [REAL_OF_NUM_POW; REAL_OF_NUM_ADD; REAL_OF_NUM_EQ], sufficient4;
+    qed by MP_TAC (SPEC `n:num` LAGRANGE_REAL_NUM), sufficient3;
     forall a.
         &0 <= a
-        ==> (exists w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2) [sufficient]
-    proof
-      forall n. exists w x y z. &n = w pow 2 + x pow 2 + y pow 2 + z pow 2 [sufficient2]
-      proof
-        let n be num;
-        ((((==>) :bool->bool->bool)
-          (((?) :(num->bool)->bool)
-           (\(w :num).
-            (((?) :(num->bool)->bool)
-             (\(x :num).
-              (((?) :(num->bool)->bool)
-               (\(y :num).
-                (((?) :(num->bool)->bool)
-                 (\(z :num).
-                  ((((=) :real->real->bool)
-                    ((real_of_num :num->real) (n :num)))
-                   (((real_add :real->real->real)
-                     (((real_pow :real->num->real)
-                       ((real_of_num :num->real) (w :num)))
-                      ((NUMERAL :num->num)
-                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                    (((real_add :real->real->real)
-                      (((real_pow :real->num->real)
-                        ((real_of_num :num->real) (x :num)))
-                       ((NUMERAL :num->num)
-                        ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                     (((real_add :real->real->real)
-                       (((real_pow :real->num->real)
-                         ((real_of_num :num->real) (y :num)))
-                        ((NUMERAL :num->num)
-                         ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                      (((real_pow :real->num->real)
-                        ((real_of_num :num->real) (z :num)))
-                       ((NUMERAL :num->num)
-                        ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))))))))))
-         (((?) :(int->bool)->bool)
-          (\(w :int).
-           (((?) :(int->bool)->bool)
-            (\(x :int).
-             (((?) :(int->bool)->bool)
-              (\(y :int).
-               (((?) :(int->bool)->bool)
-                (\(z :int).
-                 ((((=) :int->int->bool) ((int_of_num :num->int) (n :num)))
-                  (((int_add :int->int->int)
-                    (((int_pow :int->num->int) (w :int))
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                   (((int_add :int->int->int)
-                     (((int_pow :int->num->int) (x :int))
-                      ((NUMERAL :num->num)
-                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                    (((int_add :int->int->int)
-                      (((int_pow :int->num->int) (y :int))
-                       ((NUMERAL :num->num)
-                        ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                     (((int_pow :int->num->int) (z :int))
-                      ((NUMERAL :num->num)
-                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))))))))) [sufficient3]
-        proof
-          (exists w x y z. n = w EXP 2 + x EXP 2 + y EXP 2 + z EXP 2)
-          ==> (exists w x y z. &n = w pow 2 + x pow 2 + y pow 2 + z pow 2) [sufficient4] by (SIMP_TAC [GSYM INT_OF_NUM_EQ; GSYM INT_OF_NUM_POW; GSYM INT_OF_NUM_ADD] THEN MESON_TAC []);
-        qed by REWRITE_TAC [REAL_OF_NUM_POW; REAL_OF_NUM_ADD; REAL_OF_NUM_EQ], sufficient4;
-      qed by MP_TAC (SPEC (parse_term "n:num") LAGRANGE_REAL_NUM), sufficient3;
-    qed by REWRITE_TAC [GSYM INT_FORALL_POS], sufficient2;
-  qed by SPEC_TAC ((parse_term "a:int"), (parse_term "a:int")), sufficient;
+        ==> (exists w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2) [sufficient] by REWRITE_TAC [GSYM INT_FORALL_POS], sufficient2;
+  qed by SPEC_TAC (`a:int`, `a:int`), sufficient;
   (exists w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2) ==> &0 <= a [backward]
   proof
     assume exists w x y z. a = w pow 2 + x pow 2 + y pow 2 + z pow 2 [given];

@@ -1000,7 +1000,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1529:4:Multivariate_taylor.m_taylor_bounds:0	998	32
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:24991:4:ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_EQ:0	998	18
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:3604:4:CONNECTED_ARC_IMAGE_DELETE:0	997	21
-100/four_squares.ml	@binding:100/four_squares.ml:95:4:ZAG_INVOLUTION_GENERAL:0	994	4
 100/two_squares.ml	@binding:100/two_squares.ml:94:4:ZAG_INVOLUTION_GENERAL:0	994	4
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1444:4:GROUP_PRODUCT_CLAUSES_COMMUTING:0	992	19
 Rqe/asym.ml	@binding:Rqe/asym.ml:2468:4:poly_diff_aux_odd:0	991	18
@@ -1164,7 +1163,6 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:23815:4:RING_MONOMORPHISM_P
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:23816:4:RING_MONOMORPHISM_POLY_RINGS:0	852	20
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18788:4:VECTOR_VARIATION_COMPOSE_INCREASING_GEN:0	852	16
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:27268:4:INTERMEDIATE_CONTINUUM_EXISTS:0	852	23
-100/four_squares.ml	@binding:100/four_squares.ml:762:4:AUBREY_THM_4:0	851	19
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7320:4:SEPARATING_HYPERPLANE_SET_0_INSPAN:0	851	30
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12084:4:METRIC_DERIVED_SET_OF:0	851	18
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24407:4:COVERING_SPACE_LIFT_UNIQUE_IDENTITY:0	851	29
@@ -1383,8 +1381,6 @@ Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transf
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1985:4:Taylor_interval.nth_diff_strong2_eq:0	717	13
 Model/semantics.ml	@binding:Model/semantics.ml:1048:4:INST_TYPE_correct:0	717	25
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:42262:4:LF_COVERING_IMP_LF_CLOSED:0	717	17
-100/four_squares.ml	@binding:100/four_squares.ml:339:4:LAGRANGE_LEMMA_ODD:0	715	8
-100/four_squares.ml	@binding:100/four_squares.ml:416:4:REAL_INTEGER_CLOSURES:0	715	13
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:17344:34:VECTOR_VARIATION_SUM_LE:0	715	15
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:5849:4:HAS_INTEGRAL_TWIZZLE:0	715	44
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9279:37:SET_VARIATION_SUM_LE:0	715	15
@@ -1684,7 +1680,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:27824:4:HOMEOMORPHIC_FRONTI
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2487:4:CFUN_LIM_ADD:0	547	20
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:122:4:REAL_MUL_NN:0	547	7
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:249:4:CONTENT_EQ_0_GEN:0	547	20
-100/four_squares.ml	@binding:100/four_squares.ml:187:4:SUM_OF_TWO_SQUARES:0	546	18
 100/two_squares.ml	@binding:100/two_squares.ml:186:4:SUM_OF_TWO_SQUARES:0	546	18
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2483:4:FINITE_EXTENSION_TRANS_EQ:0	546	14
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3160:4:ORTHOGONALITY_PRESERVING_EQ_SIMILARITY_ALT:0	546	17
@@ -2005,7 +2000,6 @@ Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:145:4:Atn.halfatn_mon
 Probability/expectation.ml	@binding:Probability/expectation.ml:3331:4:SIMPLE_SLLN_SUBSEQ:0	425	28
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20995:4:INTEGRABLE_BOUNDED_VARIATION_BILINEAR_LMUL:0	424	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:2895:4:HAS_COMPLEX_REAL_DERIVATIVE_WITHIN_GEN:0	424	23
-100/four_squares.ml	@binding:100/four_squares.ml:132:4:ZAG_INVOLUTION:0	423	18
 100/two_squares.ml	@binding:100/two_squares.ml:131:4:ZAG_INVOLUTION:0	423	18
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:4770:4:FINITE_SUBGROUP_OF_SETWISE:0	422	14
 Library/poly.ml	@binding:Library/poly.ml:218:4:POLY_IVT_POS:0	422	11
@@ -2277,7 +2271,6 @@ Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:575:4:ARITH_PRIMR
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:26244:4:QUASI_COMPONENT_OF:0	351	10
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1369:4:ARC_SIMPLE_PATH_SUBPATH_INTERIOR:0	351	17
 Library/pratt.ml	@binding:Library/pratt.ml:678:4:LUCAS_PRIMEFACT:0	350	17
-100/four_squares.ml	@binding:100/four_squares.ml:170:4:ZSET_FINITE:0	349	28
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37299:4:CARLESON_THETA_FAMILY2_MEASURABLE:0	349	38
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:291:4:LEMMA_2_1:0	349	13
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:775:4:GEOMGA_ASSOC:0	349	28
@@ -2367,7 +2360,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:3076:4:CLOSED_MAP_CLOSURE
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23618:4:SUMMABLE_BILINEAR_LEFT:0	326	26
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23633:4:SUMMABLE_BILINEAR_RIGHT:0	326	26
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5963:4:FINITE_EQ_BOUNDED_DISCRETE:0	326	17
-100/four_squares.ml	@binding:100/four_squares.ml:295:4:SQUAREMOD_INJ:0	325	6
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9239:4:DISJOINT_INTERVAL:0	325	5
 100/liouville.ml	@binding:100/liouville.ml:109:4:POLY_ROOT_SEPARATE_LE:0	324	24
 100/liouville.ml	@binding:100/liouville.ml:97:4:SEPARATE_FINITE_SET:0	324	12
@@ -2581,7 +2573,6 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:414:4:UNLESS_thm7:0	276	13
 cart.ml	@binding:cart.ml:715:4:PCROSS_INTERS_INTERS:0	276	7
 real.ml	@binding:real.ml:1873:4:SQRT_MONO_LT:0	276	11
 sets.ml	@binding:sets.ml:2901:4:CROSS_INTERS_INTERS:0	276	7
-100/four_squares.ml	@binding:100/four_squares.ml:455:4:REAL_POS_ABS_MIDDLE:0	275	9
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:315:4:DIVSTEP_MAT_BOUNDS:0	275	16
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2977:4:Taylor_interval.second_derivative_add:0	275	12
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2990:4:Taylor_interval.second_derivative_sub:0	275	12
@@ -3616,7 +3607,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:16110:4:HOMEOMORPHIC_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17749:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	139	5
 Probability/distributions.ml	@binding:Probability/distributions.ml:5721:4:VARIANCE_POISSON_DIST:0	139	22
 theorems.ml	@binding:theorems.ml:390:4:EXISTS_UNIQUE_ALT:0	139	5
-100/four_squares.ml	@binding:100/four_squares.ml:152:4:ZAG_LEMMA:0	138	4
 100/two_squares.ml	@binding:100/two_squares.ml:151:4:ZAG_LEMMA:0	138	4
 100/two_squares.ml	@binding:100/two_squares.ml:46:4:INVOLUTION_FIX_ODD:0	138	10
 Library/prime.ml	@binding:Library/prime.ml:365:4:GCD_LE:0	138	4
@@ -4199,7 +4189,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:3801:4:MEASURABLE_INNER
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:152:4:COUNT_ZERO:0	91	11
 real.ml	@binding:real.ml:856:4:REAL_LT_LCANCEL_IMP:0	91	7
 100/buffon.ml	@binding:100/buffon.ml:124:4:HAS_REAL_INTEGRAL_SIN_0_PI:0	90	20
-100/four_squares.ml	@binding:100/four_squares.ml:779:4:LAGRANGE_IDENTITY:0	90	12
 100/reciprocity.ml	@binding:100/reciprocity.ml:228:4:COPRIME_NPRODUCT:0	90	8
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:590:4:FV_PRIMREC:0	90	12
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37483:4:CARLESON_THETA'_TBOX_MEASURABLE:0	90	21
@@ -4362,7 +4351,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:30388:4:CARD_EQ_GDELT
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12112:4:CARD_EQ_CONNECTED:0	83	19
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:577:4:AND_COMM_lemma:0	83	8
 arith.ml	@binding:arith.ml:1290:4:DIV_MULT2:0	83	4
-100/four_squares.ml	@binding:100/four_squares.ml:900:4:LAGRANGE_INT:0	82	19
 100/two_squares.ml	@binding:100/two_squares.ml:71:4:INVOLUTION_FIX_FIX:0	82	9
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:622:4:FV_GENERALIZE:0	82	10
 Examples/pell.ml	@binding:Examples/pell.ml:119:4:X_CLAUSES:0	82	3
@@ -4394,7 +4382,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:2170:4:HOMEOMORPHISM_ARC:0	
 Quaternions/qderivative.hl	@binding:Quaternions/qderivative.hl:32:4:QUAT_HAS_DERIVATIVE_SQUARE:0	81	7
 wf.ml	@binding:wf.ml:73:4:WF_UREC:0	81	12
 100/bernoulli.ml	@binding:100/bernoulli.ml:268:0:__miz3_expression_268_0:0	80	9
-100/four_squares.ml	@binding:100/four_squares.ml:147:4:TAG_INVOLUTION:0	80	22
 100/fta.ml	@binding:100/fta.ml:15:4:NPRODUCT_CLAUSES:0	80	9
 100/perfect.ml	@binding:100/perfect.ml:220:4:PERFECT_EUCLID:0	80	6
 100/wilson.ml	@binding:100/wilson.ml:21:4:FACT_NPRODUCT_ALT:0	80	5
@@ -4456,6 +4443,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4548:4:AFF_DIM_SUMS_INTER
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28895:4:LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT:0	77	4
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:408:4:SIMPLE_EXPECTATION_PRODUCT_COMPOSE_INDEP:0	77	10
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:981:4:UNLESS_STMT_cor18:0	77	11
+100/four_squares.ml	@binding:100/four_squares.ml:416:4:REAL_INTEGER_CLOSURES:0	76	9
 Examples/pell.ml	@binding:Examples/pell.ml:139:4:Y_CLAUSES:0	76	3
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:274:4:Cos_eval.cos_case5:0	76	31
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:316:4:Cos_eval.cos_case7:0	76	29
@@ -4545,7 +4533,6 @@ Rqe/asym.ml	@binding:Rqe/asym.ml:538:4:NORMALIZE_PAIR:0	72	5
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:794:4:DISJ_CONJ_lemma1:0	72	4
 calc_int.ml	@binding:calc_int.ml:141:4:REAL_LE_RNEG:0	72	6
 iterate.ml	@binding:iterate.ml:2237:4:SUM_UNION_RZERO:0	72	7
-100/four_squares.ml	@binding:100/four_squares.ml:72:4:INVOLUTION_FIX_FIX:0	71	8
 100/ramsey.ml	@binding:100/ramsey.ml:963:4:INFINITE_FINITE_CHOICE:0	71	13
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:243:4:ATOM_LT_TRUE:0	71	15
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:308:0:__miz3_expression_308_0:0	71	13
@@ -5566,7 +5553,6 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:4100:4:LEADSTO_thm42:0	36	2
 sets.ml	@binding:sets.ml:1090:4:IN_ELIM_QUAD_THM:0	36	4
 sets.ml	@binding:sets.ml:286:4:UNIONS_GSPEC:0	36	4
 sets.ml	@binding:sets.ml:297:4:INTERS_GSPEC:0	36	4
-100/four_squares.ml	@binding:100/four_squares.ml:117:4:PRIME_4X:0	35	4
 100/stirling.ml	@binding:100/stirling.ml:310:21:PI2_NZ:0	35	5
 100/transcendence.ml	@binding:100/transcendence.ml:18850:4:support_le_cancel:0	35	5
 100/transcendence.ml	@binding:100/transcendence.ml:4083:4:x_monomial_factorizations:0	35	13
@@ -5793,7 +5779,6 @@ theorems.ml	@binding:theorems.ml:204:4:UNWIND_THM1:0	31	3
 theorems.ml	@binding:theorems.ml:217:4:FORALL_UNWIND_THM2:0	31	3
 100/ballot.ml	@binding:100/ballot.ml:139:4:FORALL_RANGE_SUC:0	30	3
 100/ballot.ml	@binding:100/ballot.ml:145:4:IN_NUMSEG_RESTRICT_FALSE:0	30	5
-100/four_squares.ml	@binding:100/four_squares.ml:125:4:PRIME_XYZ_NONZERO:0	30	4
 100/two_squares.ml	@binding:100/two_squares.ml:124:4:PRIME_XYZ_NONZERO:0	30	4
 100/two_squares.ml	@binding:100/two_squares.ml:16:4:INVOLUTION_IMAGE:0	30	6
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:353:4:GFORM_CASES_ALT:0	30	9
@@ -7105,7 +7090,6 @@ int.ml	@binding:int.ml:1104:12:__miz3_local_48805:0	18	7
 sets.ml	@binding:sets.ml:1085:4:IN_ELIM_TRIPLE_THM:0	18	3
 sets.ml	@binding:sets.ml:3479:4:POWERSET_CLAUSES:0	18	1
 100/ballot.ml	@binding:100/ballot.ml:104:4:FINITE_COUNTINGS:0	17	6
-100/four_squares.ml	@binding:100/four_squares.ml:33:4:INVOLUTION_SUBSET:0	17	5
 100/platonic.ml	@binding:100/platonic.ml:1102:4:CARD_EQ_LEMMA:0	17	2
 100/polyhedron.ml	@binding:100/polyhedron.ml:157:4:FINITE_HYPERPLANE_CELLS:0	17	2
 100/transcendence.ml	@binding:100/transcendence.ml:17295:4:transcendence_all_0_QinC_monic_vanishing_at:0	17	5
@@ -7489,7 +7473,6 @@ theorems.ml	@binding:theorems.ml:154:4:IMP_CLAUSES:0	16	3
 theorems.ml	@binding:theorems.ml:212:4:UNWIND_THM2:0	16	3
 theorems.ml	@binding:theorems.ml:224:4:FORALL_UNWIND_THM1:0	16	3
 100/cubedissection.ml	@binding:100/cubedissection.ml:55:4:INTERVAL_LENGTH_CUBE_COMPONENT:0	15	1
-100/four_squares.ml	@binding:100/four_squares.ml:63:4:INVOLUTION_ODD:0	15	7
 100/reciprocity.ml	@binding:100/reciprocity.ml:15:4:IN_NUMSEG_1:0	15	2
 100/reciprocity.ml	@binding:100/reciprocity.ml:19:4:EVEN_DIV:0	15	2
 100/transcendence.ml	@binding:100/transcendence.ml:19751:4:polynomial_poly_reindex:0	15	4
@@ -7664,7 +7647,6 @@ theorems.ml	@binding:theorems.ml:181:4:EXISTS_UNIQUE_THM:0	15	3
 100/bertrand.ml	@binding:100/bertrand.ml:1246:4:PSI_UBOUND_1024_LOG:0	14	7
 100/birthday.ml	@binding:100/birthday.ml:21:4:FUNSPACE_EMPTY:0	14	5
 100/buffon.ml	@binding:100/buffon.ml:217:4:INDEP_RECT_PROB:0	14	1
-100/four_squares.ml	@binding:100/four_squares.ml:102:4:IN_TRIPLE:0	14	7
 100/friendship.ml	@binding:100/friendship.ml:156:4:CYCLE_MOD:0	14	5
 100/independence.ml	@binding:100/independence.ml:112:4:BETWEEN_COLLINEAR_DDIST_EQ:0	14	1
 100/transcendence.ml	@binding:100/transcendence.ml:1742:4:num_in_subring:0	14	2
@@ -8156,7 +8138,6 @@ theorems.ml	@binding:theorems.ml:265:4:EXISTS_OR_THM:0	13	3
 theorems.ml	@binding:theorems.ml:269:4:OR_EXISTS_THM:0	13	3
 100/buffon.ml	@binding:100/buffon.ml:1434:4:BUFFON_GENERAL_BRIDGE:0	12	1
 100/buffon.ml	@binding:100/buffon.ml:533:4:BUFFON_GENERAL_CORE_BOUND:0	12	1
-100/four_squares.ml	@binding:100/four_squares.ml:21:4:INVOLUTION_DELETE:0	12	4
 100/friendship.ml	@binding:100/friendship.ml:449:4:SHIFTABLE_REFL:0	12	4
 100/green.ml	@binding:100/green.ml:2616:4:POLAR_INTEGRAL_DECOMPOSITION:0	12	3
 100/independence.ml	@binding:100/independence.ml:657:4:TARSKI_AXIOM_8_NONEUCLIDEAN:0	12	2
@@ -8479,8 +8460,6 @@ theorems.ml	@binding:theorems.ml:51:4:ABS_SIMP:0	12	3
 100/buffon.ml	@binding:100/buffon.ml:60:4:UNIFORM_RV_CDF_MID:0	11	1
 100/buffon.ml	@binding:100/buffon.ml:71:4:UNIFORM_RV_CDF_HIGH:0	11	1
 100/cubedissection.ml	@binding:100/cubedissection.ml:1333:4:VALLEY_DESCENT:0	11	1
-100/four_squares.ml	@binding:100/four_squares.ml:25:4:INVOLUTION_STEPDOWN:0	11	4
-100/four_squares.ml	@binding:100/four_squares.ml:29:4:INVOLUTION_NOFIXES:0	11	4
 100/green.ml	@binding:100/green.ml:1132:4:CAUCHY_KERNEL_WEIGHTED_MEASURABLE:0	11	3
 100/green.ml	@binding:100/green.ml:1202:4:PATH_INTEGRABLE_CONTINUOUS_ABSOLUTELY_CONTINUOUS:0	11	4
 100/transcendence.ml	@binding:100/transcendence.ml:12323:4:distinct_minpolys_denominator:0	11	2
@@ -8765,6 +8744,7 @@ theorems.ml	@binding:theorems.ml:237:4:SWAP_EXISTS_THM:0	11	3
 100/bernoulli.ml	@binding:100/bernoulli.ml:253:0:__miz3_expression_253_0:0	10	6
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:277:4:MATRIC_CHARPOLY_DIFFERENCE:0	10	6
 100/derangements.ml	@binding:100/derangements.ml:9:4:PAIR_BETA_THM:0	10	5
+100/four_squares.ml	@binding:100/four_squares.ml:455:4:REAL_POS_ABS_MIDDLE:0	10	5
 100/fourier.ml	@binding:100/fourier.ml:1466:4:TRIGONOMETRIC_SET_MUL_ABSOLUTELY_INTEGRABLE:0	10	1
 100/friendship.ml	@binding:100/friendship.ml:272:4:FINITE_CYCLES:0	10	5
 100/green.ml	@binding:100/green.ml:3101:4:HERMITE_CUTOFF_CHI_HAS_DERIVATIVE:0	10	2
@@ -9201,7 +9181,6 @@ theorems.ml	@binding:theorems.ml:337:4:LEFT_FORALL_IMP_THM:0	10	3
 100/ballot.ml	@binding:100/ballot.ml:69:4:FINITE_FUNSPACE:0	9	3
 100/cubedissection.ml	@binding:100/cubedissection.ml:1540:4:VALLEY_IMPOSSIBLE:0	9	4
 100/desargues.ml	@binding:100/desargues.ml:66:4:DIRECTION_AXIOM_3:0	9	1
-100/four_squares.ml	@binding:100/four_squares.ml:17:4:INVOLUTION_IMAGE:0	9	4
 100/green.ml	@binding:100/green.ml:158:4:JACOBIAN_CNJ:0	9	2
 100/green.ml	@binding:100/green.ml:1649:4:HAS_VECTOR_DERIVATIVE_F_POLAR:0	9	3
 100/liouville.ml	@binding:100/liouville.ml:22:4:REAL_INTEGER_EQ_0:0	9	5
@@ -13105,8 +13084,6 @@ wf.ml	@binding:wf.ml:359:4:WF_REC_TAIL_GENERAL:0	4	2
 100/dirichlet.ml	@binding:100/dirichlet.ml:770:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT:0	3	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:271:4:Pm_lemma1.NUMSEG_LENGTH_POLYDIFF_LEMMA:0	3	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:952:4:Pm_eqn4_rhs.SEPTEMBER_2009_LEMMA_2:0	3	1
-100/four_squares.ml	@binding:100/four_squares.ml:281:4:SQUAREMOD_INJ_LEMMA:0	3	3
-100/four_squares.ml	@binding:100/four_squares.ml:467:4:REAL_RAT_ABS_MIDDLE:0	3	3
 100/green.ml	@binding:100/green.ml:1192:4:NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_PATH_IMAGE:0	3	2
 100/green.ml	@binding:100/green.ml:1751:4:FRECHET_DERIVATIVE_CX_LMUL:0	3	2
 100/green.ml	@binding:100/green.ml:228:4:WIRTINGER_DBAR_BOUNDED_SUPPORT:0	3	1
@@ -14442,7 +14419,6 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1860:4:Pm_eqn4_lhs.KEY_LEMMA2:0	2	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2349:4:Pm_eqn4_lhs.MESSY_JESSE2:0	2	2
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:617:4:Pm_lemma2.PLANETMATH_LEMMA_2_B:0	2	1
-100/four_squares.ml	@binding:100/four_squares.ml:384:4:LAGRANGE_LEMMA:0	2	2
 100/fourier.ml	@binding:100/fourier.ml:2487:4:SIMPLE_FOURIER_CONVERGENCE_PERIODIC:0	2	1
 100/fourier.ml	@binding:100/fourier.ml:4649:4:FOURIER_FEJER_CESARO_SUMMABLE_SIMPLE:0	2	2
 100/gcd.ml	@binding:100/gcd.ml:33:4:EGCD_GCD:0	2	2
@@ -17656,10 +17632,11 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:728:4:Pm_eqn4.LENGTH_1:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:976:4:Pm_eqn4_rhs.NOVEMBER_LEMMA_1:0	1	1
 100/feuerbach.ml	@binding:100/feuerbach.ml:160:4:NINE_POINT_CIRCLE_1:0	1	1
-100/four_squares.ml	@binding:100/four_squares.ml:106:4:PRIME_SQUARE:0	1	1
-100/four_squares.ml	@binding:100/four_squares.ml:38:4:INVOLUTION_EVEN:0	1	1
+100/four_squares.ml	@binding:100/four_squares.ml:17:4:INVOLUTION_IMAGE:0	1	1
+100/four_squares.ml	@binding:100/four_squares.ml:33:4:INVOLUTION_SUBSET:0	1	1
 100/four_squares.ml	@binding:100/four_squares.ml:443:4:REAL_NUM_ROUND:0	1	1
-100/four_squares.ml	@binding:100/four_squares.ml:889:4:LAGRANGE_NUM:0	1	1
+100/four_squares.ml	@binding:100/four_squares.ml:63:4:INVOLUTION_ODD:0	1	1
+100/four_squares.ml	@binding:100/four_squares.ml:72:4:INVOLUTION_FIX_FIX:0	1	1
 100/fourier.ml	@binding:100/fourier.ml:1264:4:SQUARE_INTEGRABLE_APPROXIMATE_CONTINUOUS_ENDS:0	1	1
 100/fourier.ml	@binding:100/fourier.ml:132:4:SQUARE_INTEGRABLE_ABS:0	1	1
 100/fourier.ml	@binding:100/fourier.ml:136:4:SQUARE_INTEGRABLE_SUM:0	1	1
@@ -31454,12 +31431,35 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:92:4:Pm_lemma1.PDI_POLY_DIFF_COMM:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:967:4:Pm_eqn4_rhs.FACT_DIV_LCANCELS:0	0	0
 100/feuerbach.ml	@binding:100/feuerbach.ml:187:4:NINE_POINT_CIRCLE_2:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:102:4:IN_TRIPLE:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:106:4:PRIME_SQUARE:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:117:4:PRIME_4X:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:125:4:PRIME_XYZ_NONZERO:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:132:4:ZAG_INVOLUTION:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:147:4:TAG_INVOLUTION:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:152:4:ZAG_LEMMA:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:158:4:ZSET_BOUND:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:170:4:ZSET_FINITE:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:187:4:SUM_OF_TWO_SQUARES:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:21:4:INVOLUTION_DELETE:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:259:4:PIGEONHOLE_LEMMA_P12:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:25:4:INVOLUTION_STEPDOWN:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:281:4:SQUAREMOD_INJ_LEMMA:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:295:4:SQUAREMOD_INJ:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:29:4:INVOLUTION_NOFIXES:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:322:4:REFLECT_INJ:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:339:4:LAGRANGE_LEMMA_ODD:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:384:4:LAGRANGE_LEMMA:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:38:4:INVOLUTION_EVEN:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:467:4:REAL_RAT_ABS_MIDDLE:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:473:4:AUBREY_LEMMA_4:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:47:4:INVOLUTION_FIX_ODD:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:762:4:AUBREY_THM_4:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:779:4:LAGRANGE_IDENTITY:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:791:4:LAGRANGE_REAL_NUM:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:889:4:LAGRANGE_NUM:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:900:4:LAGRANGE_INT:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:95:4:ZAG_INVOLUTION_GENERAL:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:108:4:SQUARE_INTEGRABLE_IMP_INTEGRABLE_PRODUCT:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:1136:4:REAL_INTEGRAL_TWEAK_ENDS:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:114:4:SQUARE_INTEGRABLE_ADD:0	0	0

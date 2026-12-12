@@ -241,7 +241,6 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:254:4:EXIST_TRANSITION_thm7:0	1
 Probability/expectation.ml	@binding:Probability/expectation.ml:20459:4:SIGNED_MEASURE_DIFFERENCE:0	100	311	7
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:203:4:ATOM_EQ_FALSE:0	100	279	1
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:523:4:G1_TRAD:0	100	278	1
-100/four_squares.ml	@binding:100/four_squares.ml:170:4:ZSET_FINITE:0	100	229	7
 Probability/distributions.ml	@binding:Probability/distributions.ml:4647:4:GEOMETRIC_CHAR_FN_IM:0	99	725	1
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:280:4:SIGMAPI_RTCP:0	99	577	33
 100/derangements.ml	@binding:100/derangements.ml:219:4:NUMBER_OF_PAIRINGS:0	99	227	14
@@ -831,7 +830,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:2170:4:HOMEOMORPHISM_ARC:0	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16536:4:HOMOTOPIC_WITH_IMP_SUBSET:0	21	51	27
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2440:4:REGULAR_CLOSED_UNIONS:0	21	45	4
 iterate.ml	@binding:iterate.ml:510:4:ITERATE_CLOSED_NONEMPTY:0	21	44	21
-100/four_squares.ml	@binding:100/four_squares.ml:147:4:TAG_INVOLUTION:0	21	42	3
 100/two_squares.ml	@binding:100/two_squares.ml:146:4:TAG_INVOLUTION:0	21	42	10
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:127:4:OPEN_IN_INTERS:0	21	37	45
 Probability/clt.ml	@binding:Probability/clt.ml:15816:4:NONNEG_BOUNDED_PARTIAL_SUMS_SUMMABLE:0	21	37	1
@@ -865,7 +863,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:31948:4:CAUCHY_CONTINUOUS
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:470:4:COMP_UNITY_cor12_lemma00:0	19	63	3
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:182:4:ARITH_GNUMERAL:0	19	58	105
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4407:4:AFF_DIM_AFFINE_INDEPENDENT:0	19	54	15
-100/four_squares.ml	@binding:100/four_squares.ml:900:4:LAGRANGE_INT:0	19	51	13
 Library/prime.ml	@binding:Library/prime.ml:1767:4:PRIME_FACTORIZATION:0	19	38	15
 GL/misc.ml	@binding:GL/misc.ml:201:4:FINITE_NOREPETITION:0	19	36	47
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1707:4:COLLINEAR_CVECTORS_VECTOR_TO_CVECTOR:0	19	36	26
@@ -2172,6 +2169,7 @@ Probability/characteristic_functions.ml	@binding:Probability/characteristic_func
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12864:4:CLOSED_SUBSTANDARD:0	0	29	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1425:4:LIM_BILINEAR:0	0	29	
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:5249:4:ALL2_EL_LT_LEM:0	0	29	
+100/four_squares.ml	@binding:100/four_squares.ml:416:4:REAL_INTEGER_CLOSURES:0	0	28	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2948:4:PRIME_SUBRING:0	0	28	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3886:4:RING_SETADD_LSUBSET:0	0	28	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:824:4:RING_OF_INT_CLAUSES:0	0	28	

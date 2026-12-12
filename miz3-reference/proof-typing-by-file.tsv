@@ -92,7 +92,6 @@ Logic/positive.ml	53	6515	45
 Model/modelset.ml	64	6510	101
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
-100/four_squares.ml	37	5824	82
 Jordan/misc_defs_and_lemmas.ml	86	5728	88
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
@@ -328,6 +327,7 @@ UnitTests/basic_tests.ml	9	114	12
 Library/rabin_test.ml	17	110	13
 Examples/hol88.ml	81	108	14
 Tutorial/Propositional_logic.ml	2	97	35
+100/four_squares.ml	37	95	15
 IsabelleLight/meta_rules.ml	17	93	8
 100/morley.ml	18	92	6
 Logic/fol_prop.ml	16	91	9
