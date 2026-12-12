@@ -114,6 +114,8 @@ Source assembly retained the checked local lemma in `EDWARDS_ADD_ASSOC` and plac
 
 A lexer that reads quoted tactics with constant stack space recovered `LOGZETA_EXISTS` and `NEARNEWMAN_EXISTS`. Both earlier workers reached the parser and exited during lexing, including in the 128 MiB stack control. The independent reader accepted both proofs and the original PNT article matched all 87 rewritten sequents. [Replay evidence](evidence/pnt-quoted-tactic-lexer-recoveries.json)
 
+A fresh replay of the archived Jordan candidate from a relocated directory reproduced all 36 embedding rejections and matched 671 other sequents. The candidate kept the original HOL proof at each rejected position. [Replay transcript and receipt](evidence/jordan-relocated-source-check.json)
+
 ## Readability and the reported examples
 
 Four automatic Pick exports kept their declarative structure and reduced explicit type annotations from 14,700 to 62. The original article recheck matched all 41 sequents. [Replay evidence](evidence/pick-original-structured-typing.json)

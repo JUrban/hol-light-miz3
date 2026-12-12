@@ -1,0 +1,17 @@
+{
+  "attempted": 707,
+  "candidate_sha256": "8723f3d02a99c15b31f9770b118354d323ea6f47e72d2f6a4df9fc84b981715a",
+  "embedding_rejections_reproduced": 36,
+  "file": "Jordan/jordan_curve_theorem.ml",
+  "native_transcript": "jordan-relocated-source-check.log.gz",
+  "native_transcript_sha256": "2004a36efb9a8f8af2b20534cb6cbc61dcbe2643fc61e0da1f11906f70fc60c6",
+  "original_driver_prefix_sha256": "09eeb296910055005f35980c1459856734fc53d4debe04f7f8e7efa13bacb211",
+  "original_receipt_sha256": {
+    "embedded.tsv": "b127395e92fe7cebcfb981c0f3083768c3182206f65f061d194800c271301503",
+    "probe-failures.tsv": "dab772fba40e6e85bd433ca4c805fb03a79def6e2781b246b9bca9761e666f12",
+    "runtime.tsv": "123f24e89dc85217bca7aaaeeec4fa5e179883df668043b2918cecbe9da05225"
+  },
+  "original_sequents_matched": 671,
+  "recipe": "handoff/replay_jordan_source_rejections.py --prepare-only followed by the archived probe in the exact restored original driver context",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
