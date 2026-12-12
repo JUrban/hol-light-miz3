@@ -145,6 +145,18 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
             raise ValueError(f'Original generator signature differs in {file}')
 
     check_transcript(corpus.read(record['corpus_transcript']))
+    context = record.get('original_driver_prefix')
+    prefix = None
+    if context:
+        driver = context['driver']
+        original_loader = source.read('hol-light/' + driver)
+        prefix = corpus.read(context['corpus_member'])
+        next_loads = tuple(f'{loader} "{file}";;'.encode() for loader in ('needs', 'loads', 'loadt'))
+        if (sha256(original_loader).hexdigest() != coverage[driver]['original_sha256'] or
+                len(prefix) != context['bytes'] or sha256(prefix).hexdigest() != context['sha256'] or
+                not original_loader.startswith(prefix) or
+                not original_loader[len(prefix):].lstrip().startswith(next_loads)):
+            raise ValueError(f'Original generator loading context differs in {file}')
     if state is not None:
         archive = state / record['archive']
         if archive.is_file():
@@ -152,6 +164,8 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
                 raise ValueError(f'Original generator archive digest differs in {file}')
             with ZipFile(archive) as original:
                 check_transcript(original.read(record['transcript_member']))
+                if context and original.read(context['archive_member']) != prefix:
+                    raise ValueError(f'Original generator archive has a different loader prefix in {file}')
             record['checkpoint_evidence'] = 'verified'
         else:
             record['checkpoint_evidence'] = 'archive_missing'

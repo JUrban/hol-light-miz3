@@ -1,0 +1,31 @@
+{
+  "archive": "jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/archives/0d0389b97c4258bd5c66.zip",
+  "archive_sha256": "20a50ced797366b438e7872005adc9a9c1049acb4574daef5341365b5394e4ed",
+  "corpus_transcript": "runs/jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/0d0389b97c4258bd5c66/independent.log",
+  "enclosing_binding": "dropq_conv/qname_conv",
+  "file": "Jordan/tactics_ext2.ml",
+  "literal_call": "prove(mk_eq(tm,markq qname tm),\n             REWRITE_TAC[mark_term])",
+  "ordinary_signature": "val dropq_conv : string -> term -> thm = <fun>",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 1077,
+    "corpus_member": "runs/jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/0d0389b97c4258bd5c66/source-prefix.ml",
+    "driver": "Jordan/make.ml",
+    "sha256": "136b9a880ceee2984777a63aa77be9d8fd335835d67ddf047cd9d9bca0645433"
+  },
+  "original_range": [
+    33236,
+    33304
+  ],
+  "original_sha256": "19669349aa294e1d64bdf4a38fc553d7440404296c8da4a39b93c18cc2574954",
+  "reason": "The conversion constructs the equation from the quantifier name and term supplied at each call. The proof of that equation runs when the conversion is applied.",
+  "reproduction_phrases": [
+    "loadt \"source-prefix.ml\";;",
+    "loadt \"Jordan/tactics_ext2.ml\";;",
+    "dropq_conv;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 356,
+  "transcript_member": "independent.log",
+  "transcript_sha256": "627129b30ca5c99ebe96fdfe2f684bc6b9aa667bc7e7b0e3f5770c514ffed5f0"
+}

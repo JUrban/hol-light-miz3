@@ -90,8 +90,16 @@ def score(label, archive_path, candidate):
         shared = profile.get('shared_needs_in_order', [])
         if not shared and profile.get('shared_first_need'):
             shared = [profile['shared_first_need']]
+        driver = {key: profile[key] for key in ('original_driver', 'original_driver_sha256',
+                                                'original_driver_prefix_sha256', 'original_driver_prefix_bytes')
+                  if key in profile}
+        if driver and 'source-prefix.ml' in archive.NameToInfo:
+            data = archive.read('source-prefix.ml')
+            if (len(data) != driver.get('original_driver_prefix_bytes') or
+                    sha256(data).hexdigest() != driver.get('original_driver_prefix_sha256')):
+                raise ValueError(f'{label} has different bytes for the recorded original driver prefix')
         return dict(label=label, archive_sha256=digest, roots=profile['roots'], load_trace=load_trace,
-                    shared_needs=shared, source_prefixes=profile.get('ordinary_source_prefixes', {}),
+                    shared_needs=shared, source_prefixes=profile.get('ordinary_source_prefixes', {}), driver_context=driver,
                     status=archive.read('status.txt').decode().strip(), attempted=len(rows),
                     observed=sum(r['original_sequent_md5'] is not None for r in rows),
                     independent_checks=sum(r['independent_reader'] == 'checked' for r in rows),
@@ -105,7 +113,7 @@ def compare(runs):
     selectors = [r['selector'] for r in first['proofs']]
     sequents = {}
     for run in runs:
-        if (any(run[key] != first[key] for key in ('roots', 'shared_needs', 'source_prefixes')) or
+        if (any(run[key] != first[key] for key in ('roots', 'shared_needs', 'source_prefixes', 'driver_context')) or
                 [r['selector'] for r in run['proofs']] != selectors):
             raise ValueError('The runs selected different original sources or proof positions')
         if run['load_trace'] and first['load_trace'] and run['load_trace'] != first['load_trace']:

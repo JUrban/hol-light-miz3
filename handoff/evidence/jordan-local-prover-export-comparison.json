@@ -1,0 +1,740 @@
+[
+  {
+    "archive_sha256": "3799bc988c74feec050c7b7d35b4a31cabd9fd14ba4ae6a3df55a633219aabf8",
+    "attempted": 31,
+    "driver_context": {
+      "original_driver": "Jordan/make.ml",
+      "original_driver_prefix_bytes": 1077,
+      "original_driver_prefix_sha256": "136b9a880ceee2984777a63aa77be9d8fd335835d67ddf047cd9d9bca0645433",
+      "original_driver_sha256": "a2f8c19ca0ea5f57f20fbc1f2dbb356876dcbab9599d8216da128e4a3d9ac31b"
+    },
+    "independent_checks": 0,
+    "label": "93ddf9c",
+    "load_trace": [
+      "Jordan/tactics_ext2.ml\t133b4c8ffa2df75d414edfe2b83981d3"
+    ],
+    "observed": 0,
+    "proof_origins": {},
+    "proofs": [
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:643:23:__miz3_local_20319:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:658:21:__miz3_local_21073:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:660:26:__miz3_local_21175:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:662:27:__miz3_local_21262:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:664:27:__miz3_local_21349:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:666:28:__miz3_local_21439:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:668:27:__miz3_local_21528:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:670:27:__miz3_local_21626:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:672:27:__miz3_local_21717:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:674:27:__miz3_local_21820:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:726:23:__miz3_local_24013:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:741:21:__miz3_local_24767:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:743:26:__miz3_local_24869:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:745:27:__miz3_local_24956:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:747:27:__miz3_local_25043:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:749:28:__miz3_local_25133:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:751:27:__miz3_local_25222:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:753:27:__miz3_local_25320:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:755:27:__miz3_local_25411:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:757:27:__miz3_local_25514:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:810:23:__miz3_local_27672:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:813:22:__miz3_local_27787:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:827:21:__miz3_local_28392:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:829:26:__miz3_local_28490:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:831:27:__miz3_local_28579:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:833:27:__miz3_local_28666:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:835:28:__miz3_local_28756:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:837:27:__miz3_local_28847:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:839:27:__miz3_local_28948:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:841:27:__miz3_local_29046:0",
+        "whole_rewritten_file_checked": false
+      },
+      {
+        "explicit_types_by_symbol": null,
+        "exporter": null,
+        "exporter_detail": "",
+        "independent_reader": null,
+        "origin": null,
+        "original_sequent_md5": null,
+        "selector": "@binding:Jordan/tactics_ext2.ml:843:27:__miz3_local_29146:0",
+        "whole_rewritten_file_checked": false
+      }
+    ],
+    "repaired_source_context": false,
+    "roots": [
+      "Jordan/tactics_ext2.ml"
+    ],
+    "shared_needs": [],
+    "source_prefixes": {},
+    "status": "partial",
+    "whole_rewritten_file_checks": 0
+  },
+  {
+    "archive_sha256": "388e3861978ece6a514d572209066cd342aedac1a58f3738bc767d2d8618e8bf",
+    "attempted": 31,
+    "driver_context": {
+      "original_driver": "Jordan/make.ml",
+      "original_driver_prefix_bytes": 1077,
+      "original_driver_prefix_sha256": "136b9a880ceee2984777a63aa77be9d8fd335835d67ddf047cd9d9bca0645433",
+      "original_driver_sha256": "a2f8c19ca0ea5f57f20fbc1f2dbb356876dcbab9599d8216da128e4a3d9ac31b"
+    },
+    "independent_checks": 31,
+    "label": "1bad8fc",
+    "load_trace": [
+      "Jordan/tactics_ext2.ml\t133b4c8ffa2df75d414edfe2b83981d3"
+    ],
+    "observed": 31,
+    "proof_origins": {
+      "automatic": 31
+    },
+    "proofs": [
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "7e4062c23b8c27d50c26bd2654553cfd",
+        "selector": "@binding:Jordan/tactics_ext2.ml:643:23:__miz3_local_20319:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "3b21c18b4861f7394c72ccca6b6dd9cc",
+        "selector": "@binding:Jordan/tactics_ext2.ml:658:21:__miz3_local_21073:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "aba231e93731c42f6b9a51d65b2deeae",
+        "selector": "@binding:Jordan/tactics_ext2.ml:660:26:__miz3_local_21175:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "Q": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "f6c924e65011271fc5a00fb6ed338317",
+        "selector": "@binding:Jordan/tactics_ext2.ml:662:27:__miz3_local_21262:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "89d6b9746ac156d2736c54fee14de8a4",
+        "selector": "@binding:Jordan/tactics_ext2.ml:664:27:__miz3_local_21349:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "Q": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "7e2b95505434b2d273c1aaa8d8b00da9",
+        "selector": "@binding:Jordan/tactics_ext2.ml:666:28:__miz3_local_21439:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "ff95ebf4ef6030dedeefe27686b93f37",
+        "selector": "@binding:Jordan/tactics_ext2.ml:668:27:__miz3_local_21528:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "571b4fe30ade29657df6e468722eb4d5",
+        "selector": "@binding:Jordan/tactics_ext2.ml:670:27:__miz3_local_21626:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "05485212c55b1ee31b9a667d05f2680a",
+        "selector": "@binding:Jordan/tactics_ext2.ml:672:27:__miz3_local_21717:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "86c5db2dc6e5393f65ee27553a28ea9a",
+        "selector": "@binding:Jordan/tactics_ext2.ml:674:27:__miz3_local_21820:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "7e4062c23b8c27d50c26bd2654553cfd",
+        "selector": "@binding:Jordan/tactics_ext2.ml:726:23:__miz3_local_24013:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "3b21c18b4861f7394c72ccca6b6dd9cc",
+        "selector": "@binding:Jordan/tactics_ext2.ml:741:21:__miz3_local_24767:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "aba231e93731c42f6b9a51d65b2deeae",
+        "selector": "@binding:Jordan/tactics_ext2.ml:743:26:__miz3_local_24869:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "Q": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "f6c924e65011271fc5a00fb6ed338317",
+        "selector": "@binding:Jordan/tactics_ext2.ml:745:27:__miz3_local_24956:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "89d6b9746ac156d2736c54fee14de8a4",
+        "selector": "@binding:Jordan/tactics_ext2.ml:747:27:__miz3_local_25043:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "Q": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "7e2b95505434b2d273c1aaa8d8b00da9",
+        "selector": "@binding:Jordan/tactics_ext2.ml:749:28:__miz3_local_25133:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "ff95ebf4ef6030dedeefe27686b93f37",
+        "selector": "@binding:Jordan/tactics_ext2.ml:751:27:__miz3_local_25222:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "571b4fe30ade29657df6e468722eb4d5",
+        "selector": "@binding:Jordan/tactics_ext2.ml:753:27:__miz3_local_25320:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "05485212c55b1ee31b9a667d05f2680a",
+        "selector": "@binding:Jordan/tactics_ext2.ml:755:27:__miz3_local_25411:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "86c5db2dc6e5393f65ee27553a28ea9a",
+        "selector": "@binding:Jordan/tactics_ext2.ml:757:27:__miz3_local_25514:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "19152ea9fe998898a4ad7a40c1c6d862",
+        "selector": "@binding:Jordan/tactics_ext2.ml:810:23:__miz3_local_27672:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "023e49d52e26dc30de4f2f830997fb24",
+        "selector": "@binding:Jordan/tactics_ext2.ml:813:22:__miz3_local_27787:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "d71a619bcc3c58aebd6d85bd0108c880",
+        "selector": "@binding:Jordan/tactics_ext2.ml:827:21:__miz3_local_28392:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "4905510b16b716fd147c01df205887c8",
+        "selector": "@binding:Jordan/tactics_ext2.ml:829:26:__miz3_local_28490:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "Q": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "ac052902e6ae3a76ac8666a53d456308",
+        "selector": "@binding:Jordan/tactics_ext2.ml:831:27:__miz3_local_28579:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "b594200506393cd5cffea635c9534afd",
+        "selector": "@binding:Jordan/tactics_ext2.ml:833:27:__miz3_local_28666:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "Q": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "6beee1d526ee5ba1245fef55d205569a",
+        "selector": "@binding:Jordan/tactics_ext2.ml:835:28:__miz3_local_28756:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "88d34722c0545e4de0dfa2edaf053e35",
+        "selector": "@binding:Jordan/tactics_ext2.ml:837:27:__miz3_local_28847:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "P": 1
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "8a4a04905b3bf24a6aa2172759cad51b",
+        "selector": "@binding:Jordan/tactics_ext2.ml:839:27:__miz3_local_28948:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "5f43375b9ce008dfb101798a2164b901",
+        "selector": "@binding:Jordan/tactics_ext2.ml:841:27:__miz3_local_29046:0",
+        "whole_rewritten_file_checked": true
+      },
+      {
+        "explicit_types_by_symbol": {
+          "x": 3
+        },
+        "exporter": "checked",
+        "exporter_detail": "",
+        "independent_reader": "checked",
+        "origin": "automatic",
+        "original_sequent_md5": "f8df7488da6640d3857117d030b54a0a",
+        "selector": "@binding:Jordan/tactics_ext2.ml:843:27:__miz3_local_29146:0",
+        "whole_rewritten_file_checked": true
+      }
+    ],
+    "repaired_source_context": false,
+    "roots": [
+      "Jordan/tactics_ext2.ml"
+    ],
+    "shared_needs": [],
+    "source_prefixes": {},
+    "status": "checked",
+    "whole_rewritten_file_checks": 31
+  }
+]

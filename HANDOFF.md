@@ -8,6 +8,10 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-115.zip` preserves the earlier importer run on the same 31 Jordan proof positions, using the same original driver prefix. It also retains a Morley attempt that failed while compiling checker support in its restored process.
+
+Checkpoint part `native-114.zip` preserves 31 independently checked proofs from literal applications of a local proof function in `Jordan/tactics_ext2.ml`. Its driver prefix identifies the original loading context. It records the source range and ordinary HOL signature of the runtime `dropq_conv` proof that remains in the article. The [fixed-target comparison](handoff/evidence/jordan-local-prover-export-comparison.json) uses the runs from both checkpoints.
+
 Checkpoint part `native-113.zip` preserves 15 native Jordan proofs evaluated while building the tactic and conversion initializers in `tactics_ext2.ml`. Its saved driver prefix reproduces the original context. The same part retains three more recorded Morley attempts, including the original load that returned before dynamic lookup of theorem names failed.
 
 Checkpoint part `native-112.zip` preserves the partial-batch reproduction for `Library/calc_real.ml`. The earlier observer found three of five selected positions. All three passed independent checking. The two missing selectors are recorded in the run profile. The part also records the original HOL signature and source range for the runtime square-root proof that remains in the file.
