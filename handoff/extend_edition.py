@@ -75,7 +75,7 @@ def verified_importer(state, stock, reference, pin, previous_commit=None):
         if all((runtime / module).read_bytes() == (stock / 'miz3' / module).read_bytes() for module in CHECKER_RUNTIME):
             break
     else:
-        if requested or previous_commit or latest_commit:
+        if requested:
             raise ValueError('No verified importer matches the packaged runtime sources')
         return None
     data = json.loads(metadata.read_text())

@@ -880,8 +880,9 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                     for ident in observed:
                         _,file,_,_,binding,_=ident.split(':')
                         local_name=binding.rsplit('.',1)[-1]
-                        if local_name.startswith('__miz3_local_'):
-                            local_observed.add((file,int(local_name.removeprefix('__miz3_local_'))))
+                        offset=local_name.removeprefix('__miz3_local_')
+                        if offset != local_name and offset.isdecimal():
+                            local_observed.add((file,int(offset)))
                 missing_sites=sorted(set(sites)-local_observed)
                 if missing:
                     meta['unobserved_selected_positions']=missing
