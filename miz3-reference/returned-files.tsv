@@ -2,6 +2,7 @@ file	run	load_files	released_sha256	run_status
 100/ballot.ml	extension-ballot-inline	100/ballot.ml	576ecf6f8297bcc509b127defd6ab64831b509b83b7723e907a164a84a064f3b	completed
 100/bernoulli.ml	extension-automatic-local-100-bernoulli-provenance-inline	100/bernoulli.ml	d3a463ee191c1c3d6abe6ac07091090451d97a6934af263f40b4b5003f0f9323	completed
 100/bertrand.ml	80-checked-a9a321f22b441f-98278e2e09	100/bertrand.ml|100/primerecip.ml	cdccefcaedb5326a6f7ddc4fddbe829f9ca62f29b0d1562b2301a75d9163ff39	completed
+100/buffon.ml	extension-100-buffon-original-prerequisites-inline	100/buffon.ml	e600c4cfb7b3bf2fc8ec2fa852044e6b9ec44d38ba091e3ae30adafc2d7a713f	completed
 100/cayley_hamilton.ml	cayley_hamilton-whole-source	100/cayley_hamilton.ml	855c618b6b1d1c11505d6b00db7baa69aa9312468d882b341a97347399663e40	completed
 100/ceva.ml	extension-ceva-inline	100/ceva.ml	af31651a7cd15f7e351f62aeb25d4ee239a1a44f4664165884ff6cc6fecf4fbb	completed
 100/chords.ml	extension-chords-power-of-point-original-context-inline	100/chords.ml	a6593bc077538e20e6d62b427aacf5e4a96584cf5c3c5fbe5a156a53aff9a991	completed

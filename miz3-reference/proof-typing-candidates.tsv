@@ -1415,6 +1415,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9372:4:HOLOMORPHIC_IFF_PO
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:50718:4:CX_INVA_WOUTER_MEASURABLE:0	11	85	4
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5039:4:HAS_MEASURE_ISOMETRY:0	11	82	135
 Logic/canon.ml	@binding:Logic/canon.ml:472:4:LOWMOD_TERMVAL:0	11	66	280
+100/buffon.ml	@binding:100/buffon.ml:124:4:HAS_REAL_INTEGRAL_SIN_0_PI:0	11	61	6
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:524:4:COMP_UNITY_cor13:0	11	57	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5262:4:HAS_REAL_DERIVATIVE_INVERSE_STRONG_X:0	11	49	34
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:245:4:Multivariate_taylor.has_derivative_lambda:0	11	45	1
@@ -3033,6 +3034,7 @@ iterate.ml	@binding:iterate.ml:1754:4:NSUM_RELATED:0	0	14
 iterate.ml	@binding:iterate.ml:2483:4:SUM_UNIONS_NONZERO:0	0	14	
 iterate.ml	@binding:iterate.ml:2557:4:SUM_RELATED:0	0	14	
 sets.ml	@binding:sets.ml:63:4:IN_ELIM_THM:0	0	14	
+100/buffon.ml	@binding:100/buffon.ml:217:4:INDEP_RECT_PROB:0	0	13	
 100/independence.ml	@binding:100/independence.ml:112:4:BETWEEN_COLLINEAR_DDIST_EQ:0	0	13	
 100/platonic.ml	@binding:100/platonic.ml:1972:4:MATRIX_LEMMA:0	0	13	
 100/transcendence.ml	@binding:100/transcendence.ml:7633:4:coprime_poly_if_linear_combination:0	0	13	

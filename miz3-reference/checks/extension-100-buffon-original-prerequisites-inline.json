@@ -1,0 +1,16 @@
+{
+  "files": {
+    "100/buffon.ml": "e600c4cfb7b3bf2fc8ec2fa852044e6b9ec44d38ba091e3ae30adafc2d7a713f"
+  },
+  "loads": [
+    "100/buffon.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Probability/measure.ml",
+    "Probability/random_variables.ml",
+    "Probability/independence.ml",
+    "Probability/expectation.ml"
+  ],
+  "original_source_sha256": "90759e5aedb978ffc352be1733320799c99da9c4043947a9e295ef8da555267b"
+}

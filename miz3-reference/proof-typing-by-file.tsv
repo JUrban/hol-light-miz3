@@ -317,6 +317,7 @@ Permutation/nummax.ml	12	210	4
 100/sqrt.ml	3	190	16
 Jordan/real_ext_geom_series.ml	2	180	14
 QBF/qbf.ml	8	179	7
+100/buffon.ml	32	178	24
 Jordan/tactics_ext2.ml	105	174	10
 Tutorial/Abstractions_and_quantifiers.ml	6	172	11
 100/pythagoras.ml	2	166	11
@@ -404,7 +405,6 @@ Tutorial/HOLs_number_systems.ml	15	1	1
 Tutorial/Semantics_of_programming_languages_deep.ml	8	1	1
 bool.ml	1	1	1
 100/arithmetic_geometric_mean.ml	5	0	0
-100/buffon.ml	0	0	0
 100/cubedissection.ml	0	0	0
 100/morley.ml	0	0	0
 100/primerecip.ml	7	0	0
