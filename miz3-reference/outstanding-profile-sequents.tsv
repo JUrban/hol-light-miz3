@@ -2042,6 +2042,11 @@ source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:25090:4:COVERING_SPA
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	0feffa00aa0a2bfc405f2bd43f20f3aa
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:5948:4:PATH_CONTAINS_ARC:0	a37a1a61009d85e8125335dfeee45870
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:9434:4:CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP:0	8cc162842fa9c0df3118d9b74ac477ad
+source/Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1257:4:EXPOSED_FACE_OF_LINEAR_IMAGE:0	fb3103868411278ade4ae4bd4e721d7d
+source/Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1893:4:EXTREME_POINT_OF_CONIC_HULL:0	acdc4a3d0665c22185ccd3958cf4db97
+source/Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:26:4:FACE_OF_LINEAR_IMAGE:0	febd2bd025be9e200d8b4f2fe2584e51
+source/Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4055:4:POLYTOPE_LINEAR_IMAGE_EQ:0	109bb7a9ddb9c9f253839fec05ad09bb
+source/Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:8135:4:SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM:0	35b461bd54314b43ddf085a80d33a348
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:10421:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE:0	103e6bf3d79ff2b4f8448fa94ecb212d
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0	baf94a4ed2779f6ddf020eb80b042139
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0	c30f5ef5f66a1b4479236627388b1535

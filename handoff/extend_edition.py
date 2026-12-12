@@ -110,7 +110,9 @@ def index_additional_checked_proofs(corpus, reference, placed):
 
 
 def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None, typing_baselines=(),
-           window_updates=()):
+           window_updates=(), reuse_checked_corpus=False):
+    if reuse_checked_corpus and native_inputs:
+        raise ValueError('Reusing the checked corpus requires an update without new native inputs')
     output.mkdir(parents=True, exist_ok=False)
     receipts = output / 'checks'
     receipts.mkdir()
@@ -182,6 +184,8 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
             if not rows or len(selectors) != len(rows) or not earlier <= selectors:
                 raise ValueError(f'Update drops an existing checked source position in {file}')
             data = (generated / file).read_bytes()
+            if reuse_checked_corpus and (rows != old.get(file) or data != published.read('hol-light/' + file)):
+                raise ValueError(f'Reusing the checked corpus requires identical source bytes and proof correspondence in {file}')
             if file in window_files:
                 original = subprocess.check_output(['git', 'show', pin.decode().strip() + ':' + file], cwd=stock)
                 covered = set()
@@ -237,7 +241,7 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
             archive.writestr(member, original_sequents[member])
     count = len(all_rows)
     print(f'{count} selected proofs, {count - sum(map(len, old.values()))} added', flush=True)
-    if updates or native_inputs:
+    if (updates or native_inputs) and not reuse_checked_corpus:
         pack(stock, output / CORPUS, [previous / CORPUS, *native_inputs], spans, source_tree=tree)
         index_additional_checked_proofs(output / CORPUS, reference, selected)
     else:
@@ -272,10 +276,12 @@ if __name__ == '__main__':
                         metavar=('FILE', 'CANDIDATE', 'RECEIPTS'),
                         help='update a file whose original fresh sessions have separate byte-range receipts')
     parser.add_argument('--native', action='append', default=[], type=Path)
+    parser.add_argument('--reuse-checked-corpus', action='store_true',
+                        help='reuse the previous proof ZIP when adding verification receipts to identical source proofs')
     parser.add_argument('--typing-baseline', action='append', default=[], type=Path,
                         help='backfill the file-level typing history from an earlier source ZIP')
     args = parser.parse_args()
     updated = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update]
     windows = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update_window]
     print(extend(args.stock, args.previous, args.out, updated, args.native, args.spans, args.proof_calls,
-                 args.state, args.typing_baseline, windows))
+                 args.state, args.typing_baseline, windows, reuse_checked_corpus=args.reuse_checked_corpus))
