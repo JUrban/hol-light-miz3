@@ -1,0 +1,54 @@
+{
+  "checkpoint": "native-189.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47652",
+  "original_contexts": {
+    "Multivariate/convex.ml": {
+      "archives": [
+        "multivariate-convex-original-prerequisites-retained-tactics-after-lexer-fix/archives/4fc2870bed9d07ad1250.zip"
+      ],
+      "matched": 925,
+      "original_replay": {
+        "files": {
+          "Multivariate/convex.ml": "ffb57e97a944cb5a661928e3a90265598cd4b7244288e7a29c5735e610c07d22"
+        },
+        "loads": [
+          "Multivariate/convex.ml"
+        ],
+        "original_source_sha256": "7b0c9481a8273787dc7cb9910074c11bd228d8025697b96d797f53eb066c5f6e",
+        "shared_needs_in_order": [
+          "Multivariate/topology.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0": {
+          "archive": "multivariate-convex-original-prerequisites-retained-tactics-after-lexer-fix/archives/4fc2870bed9d07ad1250.zip",
+          "original_sequent_sha256": "b896217a51fd36313010cd1751a32d521aa3f35942a1e4c2287c09cf9bc91f2f",
+          "presentation": "readable-direct",
+          "proof_sha256": "ef648b93d2fe5a3409d859c27761d1832778a82add43f1f47b305840cd9da456"
+        },
+        "@binding:Multivariate/convex.ml:15673:18:__miz3_local_757568:0": {
+          "archive": "multivariate-convex-original-prerequisites-retained-tactics-after-lexer-fix/archives/4fc2870bed9d07ad1250.zip",
+          "original_sequent_sha256": "58b98b44da4dffda9ac048572f424701bbe660d5844b161586c7b8880fbd0cce",
+          "presentation": "readable-direct",
+          "proof_sha256": "a925530b5296d8b483ae085ed3b158bf0fa4a586bca26284a54e224c6c50c8ab"
+        },
+        "@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0": {
+          "archive": "multivariate-convex-original-prerequisites-retained-tactics-after-lexer-fix/archives/4fc2870bed9d07ad1250.zip",
+          "original_sequent_sha256": "96a3134243877987682d8c404232d2f52a88545511303078819902c4af528ecf",
+          "presentation": "readable-direct",
+          "proof_sha256": "9ac94810b63c53b218cfdaa4a7a4f12924dfd50598b6af6022095819887c1556"
+        },
+        "@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0": {
+          "archive": "multivariate-convex-original-prerequisites-retained-tactics-after-lexer-fix/archives/4fc2870bed9d07ad1250.zip",
+          "original_sequent_sha256": "6ba9a5e6f0fbdf8e0fb17ce7c2a881ec144f6028e1e2bb92c06f93c717ae0d88",
+          "presentation": "readable-direct",
+          "proof_sha256": "971c4d50477c8ed5a171dc12ea2139530313b16aaceaf29eb6bc3a8e92993a30"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 4
+      }
+    }
+  }
+}
