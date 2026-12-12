@@ -471,6 +471,17 @@ python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
   --ordinary-shared-parent --profiles-at-once 1 --jobs 1
 ```
 
+The Jordan refinement retry in `native-090.zip` replays the final article from the byte-exact prefix of `Jordan/make.ml`. It snapshots `labels_flag` and `EVERY_STEP_TAC` at each theorem binding so later tactic changes do not affect earlier proofs. The independent reader starts from the same ordinary DMTCP stage and checks the saved proof text against the original HOL sequents.
+
+```bash
+python3 handoff/replay_jordan_refinements.py --root "$STOCK" \
+  --archive "$STATE/jordan-refinement-state-replay/archives/27477434078ce5a7b715.zip" \
+  --modules "$STATE/modules" --prefix "$STATE/jordan-driver/original-driver-prefix.ml" \
+  --out "$STATE/jordan-refinement-reproduction"
+```
+
+Use the existing image's original prefix path to reuse that image. On the recovery host the saved prefix is `/project/.git/miz3-recovery/dmtcp/jordan-driver/original-driver-prefix.ml`. A fresh path can initialize a separate image from the same archived prefix and the pinned HOL checkout.
+
 To check the published Divstep source in place:
 
 ```bash
