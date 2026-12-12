@@ -22,6 +22,8 @@ The [Metric sketch release](https://github.com/JUrban/hol-light-miz3/releases/ta
 
 The [Algebra sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-algebra-47317-v1) covers 3,269 ring and group theory positions. Megalodon accepted 3,182, including 915 structured sketches, 643 direct sketches and 1,624 header-only fallbacks. The definition diagnostics trace 86 of the 87 remaining mappings to the HOL `iterato` specification.
 
+The second Algebra release adds 1,551 checked proof bodies. It contains 1,799 structured sketches, 1,310 direct sketches and 73 header-only fallbacks. [Algebra v2](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-algebra-47317-v2).
+
 The [Words sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-words-47317-v1) includes all 858 checker-accepted positions, with 434 structured sketches, 417 direct sketches and seven header-only fallbacks after source timeouts. The exact typed profile includes the original `word` construction.
 
 The [second Words release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-words-47317-v2) recovered all seven remaining proof bodies. It contains 441 structured and 417 direct sketches, retaining 3,246 of 3,253 observed argument steps.
@@ -33,6 +35,12 @@ The [second Topology release](https://github.com/JUrban/hol-light-miz3/releases/
 Megalodon accepted 9,726 positions in the restored Realanalysis and Fourier context, including 191 structured sketches and 64 direct sketches. The other accepted positions have header-only sketches. The ledger also records 304 mapping diagnostics. [Realanalysis sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-realanalysis-47317-v1).
 
 The Core mapping expansion includes 4,076 checker-accepted source positions with exact large numeral rendering and a 2 GB checker limit. It includes 136 structured sketches and 128 direct sketches. [Additional Core-mapped sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-core-extended-47317-v1).
+
+The second Metric release contains all 2,462 checker-accepted positions, with 1,461 structured sketches, 624 direct sketches and 377 header-only fallbacks. The structured sketches retain 21,109 of 21,153 observed steps. [Metric v2](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-metric-47317-v2).
+
+Paths contains all 1,038 checker-accepted positions, with 273 structured sketches, 141 direct sketches and 624 header-only fallbacks. [Paths v1](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-paths-47317-v1).
+
+The first consolidated ledger verifies each of the 47,317 checked source selectors and links 23,375 accepted positions to their public ZIPs and exact checker inputs. [Coverage index v1](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v1).
 
 ## Reproduce the examples and Core run
 
