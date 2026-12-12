@@ -3,6 +3,7 @@ file	run	load_files	released_sha256	run_status
 100/bertrand.ml	80-checked-a9a321f22b441f-98278e2e09	100/bertrand.ml|100/primerecip.ml	cdccefcaedb5326a6f7ddc4fddbe829f9ca62f29b0d1562b2301a75d9163ff39	completed
 100/cayley_hamilton.ml	cayley_hamilton-whole-source	100/cayley_hamilton.ml	855c618b6b1d1c11505d6b00db7baa69aa9312468d882b341a97347399663e40	completed
 100/ceva.ml	extension-ceva-inline	100/ceva.ml	af31651a7cd15f7e351f62aeb25d4ee239a1a44f4664165884ff6cc6fecf4fbb	completed
+100/chords.ml	extension-chords-power-of-point-original-context-inline	100/chords.ml	a6593bc077538e20e6d62b427aacf5e4a96584cf5c3c5fbe5a156a53aff9a991	completed
 100/circle.ml	circle-whole-source	100/circle.ml	858a84f15211478673586dca6a4a6ee3f5811c1d61e631f45ac3409b7c805d46	completed
 100/cosine.ml	cosine-whole-source	100/cosine.ml	620c4d4bb4abbf9bcf5c791940d96f51a383f63f1fe74123c1aeb17b3f000c1d	completed
 100/desargues.ml	extension-desargues-inline	100/desargues.ml	d3918873add489434748aab522a8f01d189fba55971b5d557f16372484e98ab1	completed

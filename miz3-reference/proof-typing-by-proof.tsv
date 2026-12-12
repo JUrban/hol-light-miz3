@@ -981,7 +981,6 @@ Examples/pell.ml	@binding:Examples/pell.ml:254:4:XY_POWER_NEG:0	1407	12
 Library/primitive.ml	@binding:Library/primitive.ml:482:4:PRIME_DIVISOR_ORDER_EXISTS:0	1406	17
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:7334:4:LOCALLY_CONNECTED_FROM_UNION_AND_INTER_GEN:0	1406	22
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:7742:4:LOCALLY_PATH_CONNECTED_FROM_UNION_AND_INTER_GEN:0	1406	22
-100/chords.ml	@binding:100/chords.ml:46:4:SEGMENT_CHORDS:0	1405	23
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2759:4:COP_BINOMIAL_THEOREM:0	1405	21
 100/ramsey.ml	@binding:100/ramsey.ml:1185:4:RAMSEY_LEMMA3:0	1404	21
 Examples/vitali.ml	@binding:Examples/vitali.ml:11:4:NON_MEASURABLE_SET:0	1404	36
@@ -17148,6 +17147,7 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/ballot.ml	@binding:100/ballot.ml:102:4:vote_DISTINCT:0	2	2
 100/ballot.ml	@binding:100/ballot.ml:110:4:UNIV_VOTE:0	2	2
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:201:4:DETERMINANT_AS_POLYFUN:0	2	2
+100/chords.ml	@binding:100/chords.ml:46:4:SEGMENT_CHORDS:0	2	1
 100/derangements.ml	@binding:100/derangements.ml:100:4:CONVERSE_COMPOSE:0	2	2
 100/derangements.ml	@binding:100/derangements.ml:175:4:PAIRSUP_COMPOSE:0	2	2
 100/descartes.ml	@binding:100/descartes.ml:122:4:VARIATION_OFFSET:0	2	1

@@ -199,7 +199,6 @@ Ntrie/ntrie.ml	13	1548	24
 100/fourier.ml	156	1526	69
 GL/decid.ml	9	1513	20
 Examples/cong.ml	20	1470	24
-100/chords.ml	4	1405	23
 Examples/vitali.ml	1	1404	36
 Multivariate/polytope.ml	351	1384	43
 Library/rstc.ml	119	1344	28
@@ -356,6 +355,7 @@ EC/excluderoots.ml	9	4	3
 Formal_ineqs/arith/arith_num.hl	61	4	3
 Tutorial/Custom_tactics.ml	3	3	1
 100/arithmetic.ml	2	2	1
+100/chords.ml	4	2	1
 100/ptolemy.ml	3	2	1
 Examples/borsuk.ml	1	2	1
 100/cubic.ml	4	1	1

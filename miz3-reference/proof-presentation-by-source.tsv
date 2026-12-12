@@ -8,7 +8,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/cantor.ml	10	9	4	37	1096	3757
 100/cayley_hamilton.ml	16	2	2	54	2921	40057
 100/ceva.ml	7	5	4	125	13211	188049
-100/chords.ml	4	1	0	11	926	43112
+100/chords.ml	4	0	0	0	926	3509
 100/circle.ml	5	1	1	28	14233	18734
 100/combinations.ml	2	0	0	0	153	1812
 100/cosine.ml	16	2	2	36	1017	19805
