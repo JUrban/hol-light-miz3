@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-087.zip` preserves 285 independently checked polytope proofs from the active reader and the first 98 additional Fifteen Theorem proofs from the complete original file. Both archives retain their original sequents.
+
 Checkpoint part `native-086.zip` preserves 94 additional Cauchy proofs and 3 additional measure proofs independently checked in their original contexts.
 
 Checkpoint part `native-085.zip` preserves three additional homology proofs whose repaired Miz3 text matched the original sequents. The same part records the pinned `Cadical/make.ml` loading all four original support files and returning with an empty source binding inventory.
