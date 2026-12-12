@@ -11308,6 +11308,8 @@ Jordan/float.ml	@binding:Jordan/float.ml:476:4:INT_POW_EVEN_NEG1:0	f4457084b4f2e
 Jordan/float.ml	@binding:Jordan/float.ml:487:4:INT_POW_ODD_NEG1:0	e683ec165685a937dd51d6aeceee481b22cc8da7895b70752056bf3208567ba5	unknown	0	
 Jordan/float.ml	@binding:Jordan/float.ml:502:4:INT_ADD_NEG:0	d0be7b9361ac8cfe078b5e3cb3b47f119d4a7092f008288891d370800426a539	unknown	0	
 Jordan/float.ml	@binding:Jordan/float.ml:515:4:INT_ADD_NEGv2:0	fa01d52e34ecfb7d42086c915e48c344d1317f03d9952c11ea56ed83197e806a	unknown	0	
+Jordan/float.ml	@binding:Jordan/float.ml:578:4:REAL_ADD_LE_SUBST_RHS:0	381e145e52ebf91c96beb63ae5a4a75025fc6c6b438586f0a10534cc7b5af47a	exporter_recorded	0	runs/jordan-original-float-retained-selectors-compact/ea544c536f2268ca87a3/proofs/92294bc3893f84284cbee20f67387a9f.exported.tsv
+Jordan/float.ml	@binding:Jordan/float.ml:587:4:REAL_ADD_LE_SUBST_LHS:0	03dd9f536e26286b240848b0a43f1bd0bcd3528dab925571984b1c1aa303e28c	exporter_recorded	0	runs/jordan-original-float-retained-selectors-compact/ea544c536f2268ca87a3/proofs/31d762e794f1e8baf02e53747506ce0f.exported.tsv
 Jordan/float.ml	@binding:Jordan/float.ml:661:4:INTERVAL_ADD:0	20e136b19c6bdce51ed7eeda7312ad7114e958c9f3ea1eefaeeffc625361f4bb	unknown	0	
 Jordan/float.ml	@binding:Jordan/float.ml:680:4:INTERVAL_NEG:0	16304ceced0fd9e94bf0f1a60484b3bdadcc00c0a1fbeedb529ae11b28f01782	unknown	0	
 Jordan/float.ml	@binding:Jordan/float.ml:684:4:INTERVAL_NEG2:0	0604671afc918e44ec388c0f7573519de34645dc567d97da28eb7a7a7c7c684e	unknown	0	

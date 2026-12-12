@@ -1895,23 +1895,60 @@ add_test("FLOAT_CONV1",
 (* ------------------------------------------------------------------ *)
 
 
-let REAL_ADD_LE_SUBST_RHS = prove(
+let REAL_ADD_LE_SUBST_RHS = Miz3_inline.prove(
   `!a b c P. ((a <=. ((P b)) /\ (!x. (P x) =  x + (P (&. 0))) /\ (b <=. c)) ==> (a <=. (P c)))`,
-(((REPEAT GEN_TAC)))
-THEN (((REPEAT (TAUT_TAC `(b ==> a==> c) ==> (a /\ b ==> c)`))))
-THEN (((REPEAT DISCH_TAC)))
-THEN ((((H_RULER(ONCE_REWRITE_RULE))[HYP_INT 1] (HYP_INT 0))))
-THEN ((((ASM ONCE_REWRITE_TAC)[])))
-THEN ((((ASM MESON_TAC)[REAL_LE_RADD;REAL_LE_TRANS]))));;
+("@binding:Jordan/float.ml:578:4:REAL_ADD_LE_SUBST_RHS:0", {miz|forall a b c P.
+    a <= P b /\ (forall x. P x = x + P (&0)) /\ b <= c ==> a <= P c
+proof
+  let a b c be real;
+  let P be real->real;
+  b <= c ==> (forall x. P x = x + P (&0)) ==> a <= P b ==> a <= P c [sufficient]
+  proof
+    assume b <= c [hyp];
+    assume forall x. P x = x + P (&0) [hyp2];
+    assume a <= P b [hyp3];
+    a <= b + P (&0) [fact] by (H_RULER ONCE_REWRITE_RULE [HYP_INT 1] (HYP_INT 0) THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3;
+  qed by (ASM ONCE_REWRITE_TAC [] THEN ASM MESON_TAC [REAL_LE_RADD; REAL_LE_TRANS]), hyp, hyp2, hyp3, fact;
+qed by REPEAT (TAUT_TAC `(b ==> a==> c) ==> (a /\ b ==> c)`), sufficient;
+|miz}));;
 
-let REAL_ADD_LE_SUBST_LHS = prove(
+let REAL_ADD_LE_SUBST_LHS = Miz3_inline.prove(
   `!a b c P. (((P(a) <=. b /\ (!x. (P x) =  x + (P (&. 0))) /\ (c <=. a)))
      ==> ((P c) <=. b))`,
-(REP_GEN_TAC)
-THEN (DISCH_ALL_TAC)
-THEN (((H_RULER(ONCE_REWRITE_RULE)) [HYP_INT 1] (HYP_INT 0)))
-THEN (((ASM ONCE_REWRITE_TAC)[]))
-THEN (((ASM MESON_TAC)[REAL_LE_RADD;REAL_LE_TRANS])));;
+("@binding:Jordan/float.ml:587:4:REAL_ADD_LE_SUBST_LHS:0", {miz|!a b c P.
+    real_le (P a) b /\
+    (!x. P x = real_add x (P (real_of_num 0))) /\
+    real_le c a
+    ==> real_le (P c) b [1]
+proof
+  !a c b P.
+      real_le (P a) b /\
+      (!x. P x = real_add x (P (real_of_num 0))) /\
+      real_le c a
+      ==> real_le (P c) b [2]
+  proof
+    let a c b be real;
+    let P be real->real;
+    real_le (P a) b
+    ==> (!x. P x = real_add x (P (real_of_num 0)))
+    ==> real_le c a
+    ==> real_le (P c) b [3]
+    proof
+      assume real_le (P a) b [4];
+      assume !x. P x = real_add x (P (real_of_num 0)) [5];
+      assume real_le c a [6];
+      real_le (real_add a (P (real_of_num 0))) b ==> real_le (P c) b [7]
+      proof
+        assume real_le (real_add a (P (real_of_num 0))) b [8];
+        real_le (real_add c (P (real_of_num 0))) b [9]
+          by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-0"; ""] (ASM MESON_TAC [REAL_LE_RADD; REAL_LE_TRANS]),6,5,4,8;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"; ""] 1 (ASM ONCE_REWRITE_TAC []),6,5,4,8,9;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (H_RULER ONCE_REWRITE_RULE [HYP_INT 1] (HYP_INT 0)),6,5,4,7;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REP_GEN_TAC),2;
+|miz}));;
 (*
 let rec SPECL =
     function [] -> I |

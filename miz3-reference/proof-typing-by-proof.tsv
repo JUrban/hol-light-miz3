@@ -37905,6 +37905,8 @@ Jordan/float.ml	@binding:Jordan/float.ml:470:4:INT_POW_NEG1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:476:4:INT_POW_EVEN_NEG1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:487:4:INT_POW_ODD_NEG1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:502:4:INT_ADD_NEG:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:578:4:REAL_ADD_LE_SUBST_RHS:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:587:4:REAL_ADD_LE_SUBST_LHS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:661:4:INTERVAL_ADD:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:680:4:INTERVAL_NEG:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:684:4:INTERVAL_NEG2:0	0	0

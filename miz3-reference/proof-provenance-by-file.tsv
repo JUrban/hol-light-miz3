@@ -303,7 +303,7 @@ IsabelleLight/make.ml	6	0	0	0	0	0	6	0
 IsabelleLight/meta_rules.ml	17	0	0	0	0	0	17	0
 IsabelleLight/new_tactics.ml	0	0	0	0	0	0	0	0
 IsabelleLight/support.ml	0	0	0	0	0	0	0	0
-Jordan/float.ml	95	0	0	0	0	0	95	0
+Jordan/float.ml	97	2	0	0	0	0	95	0
 Jordan/jordan_curve_theorem.ml	1028	0	0	0	0	0	1028	0
 Jordan/lib_ext.ml	0	0	0	0	0	0	0	0
 Jordan/make.ml	0	0	0	0	0	0	0	0

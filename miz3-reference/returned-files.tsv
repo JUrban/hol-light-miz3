@@ -151,6 +151,7 @@ Geometric_Algebra/quaternions.ml	extension-geometric-quaternions-current-inline	
 IEEE/fixed.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	be742b01bcd3ded27da80d375c13aff7d2ed537cfaf2bc208124e8fcd8498908	completed
 IEEE/float.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	414d00d55356d108539000a715aa3f484c9941d283fce736c5272510b13f856a	completed
 IEEE/ieee.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	c56b61d162e15b92273d0266ee6f6c900df5c15cea981b99683916e2357c0fd9	completed
+Jordan/float.ml	extension-jordan-original-float-retained-selectors-compact-inline	Jordan/float.ml	f365855e65c465da8465177be7585449a6f6de3ef2506d30298c291dca242d5b	completed
 Jordan/jordan_curve_theorem.ml	extension-jordan-bulk-original-refinements-released-baseline-inline	Jordan/jordan_curve_theorem.ml	834af834ce0de57141e01833a47891adbaf38ce7009499ce0c9f9dc43da04293	completed
 Jordan/metric_spaces.ml	extension-jordan-original-metric-spaces-retained-selectors-inline	Jordan/metric_spaces.ml	124276267a5c56162561c5553473f631db7e5366fe297d65978bc256caac0980	completed
 Jordan/misc_defs_and_lemmas.ml	extension-jordan-original-misc-defs-and-lemmas-retained-selectors-inline	Jordan/misc_defs_and_lemmas.ml	3467644265940105fc7d3c0bc8cac5c684fbdaa8a5b0e7a569361b47dbb9c8c2	completed

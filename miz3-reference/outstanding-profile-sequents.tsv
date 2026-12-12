@@ -31,8 +31,6 @@ Divstep/make	@binding:Divstep/hull_light.ml:9533:4:theorem5:0	52c2aac29076c5f7a6
 Jordan/make	@binding:Jordan/float.ml:13:4:twopow:0	a1b3397a87743ecb7279c825deb4e6a4
 Jordan/make	@binding:Jordan/float.ml:19:4:float:0	db0e45e789f68e28a5453b406024b9e1
 Jordan/make	@binding:Jordan/float.ml:23:4:interval:0	3ee0e4811fb91550f35ee50e64b86eee
-Jordan/make	@binding:Jordan/float.ml:578:4:REAL_ADD_LE_SUBST_RHS:0	eaecc6cd3fcf56bddbbd91240a24ca16
-Jordan/make	@binding:Jordan/float.ml:587:4:REAL_ADD_LE_SUBST_LHS:0	4981b1ffa57baebd27b5054b72b23b08
 Jordan/make	@binding:Jordan/float.ml:909:4:ssqrt:0	300597c6c2ea200c8a30bc73dd1d9215
 Jordan/make	@binding:Jordan/jordan_curve_theorem.ml:10040:4:squ_closure_v:0	6ef03849a8ca61311c789860395cb21c
 Jordan/make	@binding:Jordan/jordan_curve_theorem.ml:10085:4:squ_closure_right_v:0	fd0fcf610c885d21e8dc91f8ec361f7b
@@ -1983,6 +1981,10 @@ source/Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:1419:4:unify_exist
 source/Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:613:4:tagb:0	665134e7a6946a5165c4c3bf2beced20
 source/Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:887:4:mark_term:0	d51c31b3ec59cd227153e1d12336dfb1
 source/Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:937:18:__miz3_local_33007:0	9a28a9dd2034c7653fb9fb55982a0d7e
+source/Jordan/float.ml	@binding:Jordan/float.ml:13:4:twopow:0	a1b3397a87743ecb7279c825deb4e6a4
+source/Jordan/float.ml	@binding:Jordan/float.ml:19:4:float:0	db0e45e789f68e28a5453b406024b9e1
+source/Jordan/float.ml	@binding:Jordan/float.ml:23:4:interval:0	3ee0e4811fb91550f35ee50e64b86eee
+source/Jordan/float.ml	@binding:Jordan/float.ml:909:4:ssqrt:0	300597c6c2ea200c8a30bc73dd1d9215
 source/Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1221:4:SUPP:0	a719f0e3ba1314949d61106199cfc458
 source/Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1224:4:FUN:0	dd8ce7e5acf082cd73e3ccc820a55851
 source/Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1232:4:compose:0	9e3dc4fec9fcc8e8d299e38ae730b3d2
