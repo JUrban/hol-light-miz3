@@ -1949,6 +1949,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4918:4:DIM_OPEN_IN:0	2	12
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2747:4:CFUN_INFSUM_REINDEX:0	1	41	1
 Library/binomial.ml	@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0	1	14	48
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:4:COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	13	16
+Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	0	570	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
 Tutorial/all.ml	@binding:Tutorial/all.ml:1743:4:KOCHEN_SPECKER_LEMMA:0	0	361	
@@ -1972,6 +1973,7 @@ EC/projective.ml	@binding:EC/projective.ml:264:4:PROJECTIVE_CURVE_ADD:0	0	165
 EC/jacobian.ml	@binding:EC/jacobian.ml:244:4:JACOBIAN_POINT_ADD:0	0	163	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23841:4:EDELSTEIN_FIX:0	0	162	
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:15:4:TRUONG_1:0	0	160	
+Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:55139:4:jordan_curve_no_inj3:0	0	158	
 EC/projective.ml	@binding:EC/projective.ml:251:4:PROJECTIVE_POINT_ADD:0	0	145	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5062:4:TOTALLY_TRANSCENDENTAL_EXTENSION:0	0	143	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:706:4:SIMPLY_CONNECTED_CONVEX_DIFF_FINITE:0	0	141	
@@ -2007,6 +2009,7 @@ iterate.ml	@binding:iterate.ml:328:4:SUPPORT_CLAUSES:0	0	90
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13048:4:RING_ZERODIVISOR_NILPOTENT_CLAUSES:0	0	89	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13088:4:RING_REGULAR_NILPOTENT_CLAUSES:0	0	89	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	0	86	
+Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54408:4:k33_planar_graph_data_expand:0	0	85	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:29186:4:MEASURABLE_ON_COMPOSE_SUB:0	0	85	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6350:4:HOMOLOGY_EXACTNESS_TRIPLE_2:0	0	84	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28335:4:FUBINI_MEASURE_ALT:0	0	83	
@@ -2159,6 +2162,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:2750:4:UNION_FRONTIER
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30998:4:BOREL_IN_EUCLIDEAN:0	0	41	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:862:4:LIMPT_SEQUENTIAL_INJ:0	0	41	
 100/pick.ml	@binding:100/pick.ml:1240:4:PROPERTIES_POLYGONAL_PATH_SNOC:0	0	40	
+Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:59137:4:JORDAN_CURVE_DEFS:0	0	40	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16567:4:VERY_SHORT_EXACT_SEQUENCE:0	0	40	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2624:4:PROD_GROUP:0	0	40	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18808:4:POLY_SUBRING_GENERATED_CLAUSES:0	0	40	
@@ -2569,6 +2573,7 @@ sets.ml	@binding:sets.ml:3479:4:POWERSET_CLAUSES:0	0	17
 100/transcendence.ml	@binding:100/transcendence.ml:631:4:image_pair:0	0	16	
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:387:4:CEXP_IB_VECTOR_DERIV:0	0	16	
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:128:4:WEIERSTRASS_CURVE_NEG:0	0	16	
+Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:57686:4:card_surj_bij:0	0	16	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:499:4:preimage_unions:0	0	16	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:973:4:INTER_FINITE:0	0	16	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1722:4:GROUP_SUM_IMAGE:0	0	16	

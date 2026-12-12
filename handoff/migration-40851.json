@@ -1,0 +1,36 @@
+{
+  "tag": "miz3-migration-40851",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 40851,
+  "files_with_proofs": 411,
+  "complete_file_receipts": 382,
+  "positions_with_original_inventory": 39782,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Jordan/jordan_curve_theorem.ml": 671
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 61292310,
+      "sha256": "00a2414743561c0c7c3d6e0803176e1d6cfff293e2a3ba1fa1914657d04c5e46"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 184456004,
+      "sha256": "e024bb640e049d206ceb14f1512684826aafe8c62505c9a30657e1ee1882f420"
+    },
+    "hol-light-miz3-original-file-coverage-40851.csv": {
+      "bytes": 79092,
+      "sha256": "7fb80bc810173a539e264f909b420db3139a969140aa134c0b0c5134d2031657"
+    },
+    "hol-light-miz3-file-evidence-40851.jsonl.gz": {
+      "bytes": 1091304,
+      "sha256": "a668e54a6bf6d34bc3eacfcd6f5d3853e32fcc9a6be24b3c55e1d86905146188"
+    }
+  }
+}
