@@ -95,12 +95,21 @@ def archived_original_source_failures(source, corpus, pin, coverage, stock):
         record = json.loads(corpus.read(member))
         file = record['file']
         profile = json.loads(corpus.read(prefix + 'profile.json'))
+        missing = record.get('missing_original_dependency')
+        preload = record.get('original_preload')
+        route = [preload, file] if preload else [file]
+        driver = 'stock hol.ml; ' + '; '.join('loadt ' + entry for entry in route)
         if (profile.get('source_commit') != pin or profile.get('roots') != [file]
                 or not profile.get('ordinary_reproduction')
                 or record['original_source_sha256'] != coverage[file]['original_sha256']
                 or profile.get('original_source_sha256') != record['original_source_sha256']
-                or record['driver'] != 'stock hol.ml; loadt ' + file):
+                or record['driver'] != driver):
             raise ValueError(f'Original source failure has an inconsistent loading context for {file}')
+        if preload and (profile.get('original_preload') != preload
+                        or record.get('original_preload_sha256') != coverage[preload]['original_sha256']):
+            raise ValueError(f'Original source failure has a different prerequisite in {file}')
+        if missing and any(entry == missing or entry.endswith('/' + missing) for entry in coverage):
+            raise ValueError(f'The original source tree contains the reported missing prerequisite in {file}')
         line = record['line']
         transcripts = []
         for role in ('original', 'independent'):
@@ -111,8 +120,14 @@ def archived_original_source_failures(source, corpus, pin, coverage, stock):
             if transcript.endswith('.gz'):
                 data = gzip.decompress(data)
             location = rf'(?m)^File "[^"\n]*{re.escape(file)}", line {line},'.encode()
-            if (status['source_loaded'] or not re.search(location, data)
-                    or record['description'].encode() not in data.splitlines()):
+            lines = data.splitlines()
+            if missing:
+                location_matched = file.encode() in data and (role == 'independent'
+                    or f'ORIGINAL_TRIG_TEST_NEEDS\t{missing}'.encode() in lines)
+            else:
+                location_matched = re.search(location, data)
+            if (status['source_loaded'] or not location_matched
+                    or record['description'].encode() not in lines):
                 raise ValueError(f'Original {role} loader did not reproduce the archived failure in {file}')
             transcripts.append(transcript)
         original = (stock / file).read_bytes() if stock is not None else source.read('hol-light/' + file)
@@ -121,10 +136,12 @@ def archived_original_source_failures(source, corpus, pin, coverage, stock):
         lines = original.splitlines(keepends=True)
         if not 1 <= line <= len(lines):
             raise ValueError(f'Original source failure is outside the pinned file {file}')
+        if missing and lines[line - 1].strip() != f'needs "{missing}";;'.encode():
+            raise ValueError(f'The missing dependency is outside the archived source location in {file}')
         first_unreached = sum(map(len, lines[:line]))
         results[file].append(dict(record, evidence=member, transcripts=transcripts,
                                   first_unreached_byte=first_unreached,
-                                  reproduction_phrases=[f'loadt "{file}";;']))
+                                  reproduction_phrases=[f'loadt "{entry}";;' for entry in route]))
     for row in optional(corpus, 'source-exceptions.tsv'):
         transcript = row['run_log']
         prefix = transcript.rsplit('/', 1)[0] + '/'
