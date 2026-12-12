@@ -120,7 +120,25 @@ selector	producer	independent_checker	run	detail
 @binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	timeout		runs/ec-structural-driver-prefix/3418b702d3329fbfa483/	240s
 @binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	source_failed		runs/apery-original-through-sigma/9bd467b7987e441117c9/	Failure("Miz3 HOL input compilation: Failure(\"typechecking error (cannot infer type of variables): =, GEN%PVAR%9493, UNION, GEN%PVAR%9494, Q, GSPEC, ?, SETSPEC, GEN%PVAR%9495, P, R, x\")")
-@binding:Examples/apery.ml:957:4:LOP_BB_1:0	worker_failed		runs/apery-original-through-sigma/9bd467b7987e441117c9/	worker received OCaml signal -10
+@binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("Miz3 HOL input compilation: Failure(\"typechecking error (cannot infer type of variables): =, GEN%PVAR%9493, UNION, GEN%PVAR%9494, Q, GSPEC, ?, SETSPEC, GEN%PVAR%9495, P, R, x\")")
+@binding:Examples/apery.ml:1201:4:V_SN2:0	timeout		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	240s
+@binding:Examples/apery.ml:1237:4:V_SN2_CL:0	timeout		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	240s
+@binding:Examples/apery.ml:1372:4:hyp_thm:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: ASSUME")
+@binding:Examples/apery.ml:1379:4:V_SN2_CL_G:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: GEN")
+@binding:Examples/apery.ml:1380:4:V_SNSK_CL_G:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: GEN")
+@binding:Examples/apery.ml:1381:4:V_SK2_CL_G:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: GEN")
+@binding:Examples/apery.ml:1412:4:apery_reduced:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: TRANS")
+@binding:Examples/apery.ml:1602:4:apery_bigd_nz:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: apery_prove_nz_product")
+@binding:Examples/apery.ml:1816:4:apery_k0_zero:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: apery_prove_coefficient")
+@binding:Examples/apery.ml:1819:4:apery_k1_zero:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: apery_prove_coefficient")
+@binding:Examples/apery.ml:1822:4:apery_k2_zero:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: apery_prove_coefficient")
+@binding:Examples/apery.ml:1850:4:apery_reconstruction:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: apery_abstract_identity")
+@binding:Examples/apery.ml:1868:4:apery_target_zero:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: TRANS")
+@binding:Examples/apery.ml:1876:4:P_EQ_DELTA_Q:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: GEN")
+@binding:Examples/apery.ml:1954:4:QFLAT_N1_BRACKET:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: DISCH")
+@binding:Examples/apery.ml:1970:4:QFLAT_N1_ZERO:0	worker_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	worker received OCaml signal -10
+@binding:Examples/apery.ml:2057:4:hyp1p:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: ASSUME")
+@binding:Examples/apery.ml:2111:4:bdry_cert_eq:0	worker_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	worker received OCaml signal -10
 @binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s

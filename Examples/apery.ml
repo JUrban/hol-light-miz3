@@ -5736,14 +5736,1397 @@ proof
 qed by REWRITE_TAC [lop], sufficient;
 |miz}));;
 
-let LOP_BB_1 = prove
+let LOP_BB_1 = Miz3_inline.prove
  (`lop bb 1 = &0`,
-  REWRITE_TAC[lop] THEN CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[bb; aa; cc; zz; GSYM ADD1] THEN
-  REWRITE_TAC[num_CONV `3`; num_CONV `2`; num_CONV `1`; SUM_CLAUSES_NUMSEG] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[num_CONV `3`; num_CONV `2`; num_CONV `1`; BINOM] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV);;
+  ("@binding:Examples/apery.ml:957:4:LOP_BB_1:0", {miz|lop bb 1 = &0
+proof
+  (&(SUC 0) + &(SUC (SUC 0))) pow SUC (SUC (SUC 0)) *
+  ((((&(if 0 <= SUC (SUC (SUC 0))
+        then FACT (SUC (SUC (SUC 0))) DIV
+             (FACT (SUC (SUC (SUC 0)) - 0) * FACT 0)
+        else 0) pow
+      SUC (SUC 0) *
+      &(if 0 <= SUC (SUC (SUC 0))
+        then FACT (SUC (SUC (SUC 0))) DIV
+             (FACT (SUC (SUC (SUC 0)) - 0) * FACT 0)
+        else 0) pow
+      SUC (SUC 0) +
+      &(if SUC 0 <= 4
+        then FACT 4 DIV (FACT (4 - SUC 0) * FACT (SUC 0))
+        else 0) pow
+      SUC (SUC 0) *
+      &(if SUC 0 <= SUC (SUC (SUC 0))
+        then FACT (SUC (SUC (SUC 0))) DIV
+             (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+        else 0) pow
+      SUC (SUC 0)) +
+     &(if SUC (SUC 0) <= 5
+       then FACT 5 DIV (FACT (5 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0) pow
+     SUC (SUC 0) *
+     &(if SUC (SUC 0) <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0) pow
+     SUC (SUC 0)) +
+    &(if SUC (SUC (SUC 0)) <= 6
+      then FACT 6 DIV
+           (FACT (6 - SUC (SUC (SUC 0))) * FACT (SUC (SUC (SUC 0))))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC (SUC (SUC 0)) <= SUC (SUC (SUC 0))
+      then FACT (SUC (SUC (SUC 0))) DIV
+           (FACT (SUC (SUC (SUC 0)) - SUC (SUC (SUC 0))) *
+            FACT (SUC (SUC (SUC 0))))
+      else 0) pow
+    SUC (SUC 0)) *
+   (((&0 + &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))) +
+     &(SUC 0) / &(SUC (SUC 0)) pow SUC (SUC (SUC 0))) +
+    &(SUC 0) / &(SUC (SUC (SUC 0))) pow SUC (SUC (SUC 0))) +
+   ((&0 +
+     &0 +
+     -- &(SUC 0) pow SUC (SUC 0) /
+     (&(SUC (SUC 0)) *
+      &(SUC 0) pow SUC (SUC (SUC 0)) *
+      &(if SUC 0 <= SUC (SUC (SUC 0))
+        then FACT (SUC (SUC (SUC 0))) DIV
+             (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+        else 0) *
+      &(if SUC 0 <= 4
+        then FACT 4 DIV (FACT (4 - SUC 0) * FACT (SUC 0))
+        else 0)) *
+     &(if SUC 0 <= 4
+       then FACT 4 DIV (FACT (4 - SUC 0) * FACT (SUC 0))
+       else 0) pow
+     SUC (SUC 0) *
+     &(if SUC 0 <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+       else 0) pow
+     SUC (SUC 0)) +
+    (&0 +
+     -- &(SUC 0) pow SUC (SUC 0) /
+     (&(SUC (SUC 0)) *
+      &(SUC 0) pow SUC (SUC (SUC 0)) *
+      &(if SUC 0 <= SUC (SUC (SUC 0))
+        then FACT (SUC (SUC (SUC 0))) DIV
+             (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+        else 0) *
+      &(if SUC 0 <= 4
+        then FACT 4 DIV (FACT (4 - SUC 0) * FACT (SUC 0))
+        else 0)) *
+     &(if SUC (SUC 0) <= 5
+       then FACT 5 DIV (FACT (5 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0) pow
+     SUC (SUC 0) *
+     &(if SUC (SUC 0) <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0) pow
+     SUC (SUC 0)) +
+    -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+    (&(SUC (SUC 0)) *
+     &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+     &(if SUC (SUC 0) <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0) *
+     &(if SUC (SUC 0) <= 5
+       then FACT 5 DIV (FACT (5 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0)) *
+    &(if SUC (SUC 0) <= 5
+      then FACT 5 DIV (FACT (5 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC (SUC 0) <= SUC (SUC (SUC 0))
+      then FACT (SUC (SUC (SUC 0))) DIV
+           (FACT (SUC (SUC (SUC 0)) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0)) +
+   ((&0 +
+     -- &(SUC 0) pow SUC (SUC 0) /
+     (&(SUC (SUC 0)) *
+      &(SUC 0) pow SUC (SUC (SUC 0)) *
+      &(if SUC 0 <= SUC (SUC (SUC 0))
+        then FACT (SUC (SUC (SUC 0))) DIV
+             (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+        else 0) *
+      &(if SUC 0 <= 4
+        then FACT 4 DIV (FACT (4 - SUC 0) * FACT (SUC 0))
+        else 0)) *
+     &(if SUC (SUC (SUC 0)) <= 6
+       then FACT 6 DIV
+            (FACT (6 - SUC (SUC (SUC 0))) * FACT (SUC (SUC (SUC 0))))
+       else 0) pow
+     SUC (SUC 0) *
+     &(if SUC (SUC (SUC 0)) <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC (SUC (SUC 0))) *
+             FACT (SUC (SUC (SUC 0))))
+       else 0) pow
+     SUC (SUC 0)) +
+    -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+    (&(SUC (SUC 0)) *
+     &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+     &(if SUC (SUC 0) <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0) *
+     &(if SUC (SUC 0) <= 5
+       then FACT 5 DIV (FACT (5 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+       else 0)) *
+    &(if SUC (SUC (SUC 0)) <= 6
+      then FACT 6 DIV
+           (FACT (6 - SUC (SUC (SUC 0))) * FACT (SUC (SUC (SUC 0))))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC (SUC (SUC 0)) <= SUC (SUC (SUC 0))
+      then FACT (SUC (SUC (SUC 0))) DIV
+           (FACT (SUC (SUC (SUC 0)) - SUC (SUC (SUC 0))) *
+            FACT (SUC (SUC (SUC 0))))
+      else 0) pow
+    SUC (SUC 0)) +
+   -- &(SUC 0) pow 4 /
+   (&(SUC (SUC 0)) *
+    &(SUC (SUC (SUC 0))) pow SUC (SUC (SUC 0)) *
+    &(if SUC (SUC (SUC 0)) <= SUC (SUC (SUC 0))
+      then FACT (SUC (SUC (SUC 0))) DIV
+           (FACT (SUC (SUC (SUC 0)) - SUC (SUC (SUC 0))) *
+            FACT (SUC (SUC (SUC 0))))
+      else 0) *
+    &(if SUC (SUC (SUC 0)) <= 6
+      then FACT 6 DIV
+           (FACT (6 - SUC (SUC (SUC 0))) * FACT (SUC (SUC (SUC 0))))
+      else 0)) *
+   &(if SUC (SUC (SUC 0)) <= 6
+     then FACT 6 DIV
+          (FACT (6 - SUC (SUC (SUC 0))) * FACT (SUC (SUC (SUC 0))))
+     else 0) pow
+   SUC (SUC 0) *
+   &(if SUC (SUC (SUC 0)) <= SUC (SUC (SUC 0))
+     then FACT (SUC (SUC (SUC 0))) DIV
+          (FACT (SUC (SUC (SUC 0)) - SUC (SUC (SUC 0))) *
+           FACT (SUC (SUC (SUC 0))))
+     else 0) pow
+   SUC (SUC 0)) -
+  (&(SUC (SUC 0)) * &(SUC 0) + &(SUC (SUC (SUC 0)))) *
+  (&17 * &(SUC 0) pow SUC (SUC 0) + &51 * &(SUC 0) + &39) *
+  (((&(if 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV (FACT (SUC (SUC 0) - 0) * FACT 0)
+       else 0) pow
+     SUC (SUC 0) *
+     &(if 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV (FACT (SUC (SUC 0) - 0) * FACT 0)
+       else 0) pow
+     SUC (SUC 0) +
+     &(if SUC 0 <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+       else 0) pow
+     SUC (SUC 0) *
+     &(if SUC 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV
+            (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+       else 0) pow
+     SUC (SUC 0)) +
+    &(if SUC (SUC 0) <= 4
+      then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC (SUC 0) <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0)) *
+   ((&0 + &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))) +
+    &(SUC 0) / &(SUC (SUC 0)) pow SUC (SUC (SUC 0))) +
+   (&0 +
+    &0 +
+    -- &(SUC 0) pow SUC (SUC 0) /
+    (&(SUC (SUC 0)) *
+     &(SUC 0) pow SUC (SUC (SUC 0)) *
+     &(if SUC 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV
+            (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+       else 0) *
+     &(if SUC 0 <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+       else 0)) *
+    &(if SUC 0 <= SUC (SUC (SUC 0))
+      then FACT (SUC (SUC (SUC 0))) DIV
+           (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC 0 <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0)) +
+   (&0 +
+    -- &(SUC 0) pow SUC (SUC 0) /
+    (&(SUC (SUC 0)) *
+     &(SUC 0) pow SUC (SUC (SUC 0)) *
+     &(if SUC 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV
+            (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+       else 0) *
+     &(if SUC 0 <= SUC (SUC (SUC 0))
+       then FACT (SUC (SUC (SUC 0))) DIV
+            (FACT (SUC (SUC (SUC 0)) - SUC 0) * FACT (SUC 0))
+       else 0)) *
+    &(if SUC (SUC 0) <= 4
+      then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC (SUC 0) <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0)) +
+   -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+   (&(SUC (SUC 0)) *
+    &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+    &(if SUC (SUC 0) <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) *
+    &(if SUC (SUC 0) <= 4
+      then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0)) *
+   &(if SUC (SUC 0) <= 4
+     then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+     else 0) pow
+   SUC (SUC 0) *
+   &(if SUC (SUC 0) <= SUC (SUC 0)
+     then FACT (SUC (SUC 0)) DIV
+          (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+     else 0) pow
+   SUC (SUC 0)) +
+  (&(SUC 0) + &(SUC 0)) pow SUC (SUC (SUC 0)) *
+  ((&(if 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - 0) * FACT 0)
+      else 0) pow
+    SUC (SUC 0) *
+    &(if 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - 0) * FACT 0)
+      else 0) pow
+    SUC (SUC 0) +
+    &(if SUC 0 <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0)) *
+   (&0 + &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))) +
+   &0 +
+   &0 +
+   -- &(SUC 0) pow SUC (SUC 0) /
+   (&(SUC (SUC 0)) *
+    &(SUC 0) pow SUC (SUC (SUC 0)) *
+    &(if SUC 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - SUC 0) * FACT (SUC 0))
+      else 0) *
+    &(if SUC 0 <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+      else 0)) *
+   &(if SUC 0 <= SUC (SUC 0)
+     then FACT (SUC (SUC 0)) DIV
+          (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+     else 0) pow
+   SUC (SUC 0) *
+   &(if SUC 0 <= SUC 0
+     then FACT (SUC 0) DIV (FACT (SUC 0 - SUC 0) * FACT (SUC 0))
+     else 0) pow
+   SUC (SUC 0)) =
+  &0 [sufficient6] by (CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV);
+  (&1 + &2) pow 3 *
+  ((((&(binom (3,0)) pow 2 * &(binom (3,0)) pow 2 +
+      &(binom (4,1)) pow 2 * &(binom (3,1)) pow 2) +
+     &(binom (5,2)) pow 2 * &(binom (3,2)) pow 2) +
+    &(binom (6,3)) pow 2 * &(binom (3,3)) pow 2) *
+   (((&0 + &1 / &1 pow 3) + &1 / &2 pow 3) + &1 / &3 pow 3) +
+   ((&0 +
+     &0 +
+     -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (3,1)) * &(binom (4,1))) *
+     &(binom (4,1)) pow 2 *
+     &(binom (3,1)) pow 2) +
+    (&0 +
+     -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (3,1)) * &(binom (4,1))) *
+     &(binom (5,2)) pow 2 *
+     &(binom (3,2)) pow 2) +
+    -- &1 pow 3 / (&2 * &2 pow 3 * &(binom (3,2)) * &(binom (5,2))) *
+    &(binom (5,2)) pow 2 *
+    &(binom (3,2)) pow 2) +
+   ((&0 +
+     -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (3,1)) * &(binom (4,1))) *
+     &(binom (6,3)) pow 2 *
+     &(binom (3,3)) pow 2) +
+    -- &1 pow 3 / (&2 * &2 pow 3 * &(binom (3,2)) * &(binom (5,2))) *
+    &(binom (6,3)) pow 2 *
+    &(binom (3,3)) pow 2) +
+   -- &1 pow 4 / (&2 * &3 pow 3 * &(binom (3,3)) * &(binom (6,3))) *
+   &(binom (6,3)) pow 2 *
+   &(binom (3,3)) pow 2) -
+  (&2 * &1 + &3) *
+  (&17 * &1 pow 2 + &51 * &1 + &39) *
+  (((&(binom (2,0)) pow 2 * &(binom (2,0)) pow 2 +
+     &(binom (3,1)) pow 2 * &(binom (2,1)) pow 2) +
+    &(binom (4,2)) pow 2 * &(binom (2,2)) pow 2) *
+   ((&0 + &1 / &1 pow 3) + &1 / &2 pow 3) +
+   (&0 +
+    &0 +
+    -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (2,1)) * &(binom (3,1))) *
+    &(binom (3,1)) pow 2 *
+    &(binom (2,1)) pow 2) +
+   (&0 +
+    -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (2,1)) * &(binom (3,1))) *
+    &(binom (4,2)) pow 2 *
+    &(binom (2,2)) pow 2) +
+   -- &1 pow 3 / (&2 * &2 pow 3 * &(binom (2,2)) * &(binom (4,2))) *
+   &(binom (4,2)) pow 2 *
+   &(binom (2,2)) pow 2) +
+  (&1 + &1) pow 3 *
+  ((&(binom (1,0)) pow 2 * &(binom (1,0)) pow 2 +
+    &(binom (2,1)) pow 2 * &(binom (1,1)) pow 2) *
+   (&0 + &1 / &1 pow 3) +
+   &0 +
+   &0 +
+   -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (1,1)) * &(binom (2,1))) *
+   &(binom (2,1)) pow 2 *
+   &(binom (1,1)) pow 2) =
+  &0 [sufficient5] by REWRITE_TAC
+    [num_CONV `3`;
+    num_CONV `2`;
+    num_CONV `1`;
+    BINOM], sufficient6;
+  (&(SUC 0) + &(SUC (SUC 0))) pow SUC (SUC (SUC 0)) *
+  ((if 0 <= SUC (SUC (SUC 0))
+    then (if 0 <= SUC (SUC 0)
+          then (if 0 <= SUC 0
+                then &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                     &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0) +
+                     &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                     SUC (SUC 0) *
+                     &(binom (SUC (SUC (SUC 0)),SUC 0)) pow SUC (SUC 0)
+                else &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                     &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0)) +
+               &(binom (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+               SUC (SUC 0) *
+               &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow SUC (SUC 0)
+          else if 0 <= SUC 0
+               then &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0) +
+                    &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                    SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),SUC 0)) pow SUC (SUC 0)
+               else &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0)) +
+         &(binom
+          (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+         SUC (SUC 0) *
+         &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow SUC (SUC 0)
+    else if 0 <= SUC (SUC 0)
+         then (if 0 <= SUC 0
+               then &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0) +
+                    &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                    SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),SUC 0)) pow SUC (SUC 0)
+               else &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0)) +
+              &(binom (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+              SUC (SUC 0) *
+              &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow SUC (SUC 0)
+         else if 0 <= SUC 0
+              then &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                   &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0) +
+                   &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                   SUC (SUC 0) *
+                   &(binom (SUC (SUC (SUC 0)),SUC 0)) pow SUC (SUC 0)
+              else &(binom (SUC (SUC (SUC 0)) + 0,0)) pow SUC (SUC 0) *
+                   &(binom (SUC (SUC (SUC 0)),0)) pow SUC (SUC 0)) *
+   (if SUC 0 <= SUC (SUC (SUC 0))
+    then (if SUC 0 <= SUC (SUC 0)
+          then (if SUC 0 <= SUC 0
+                then (if SUC 0 = 0
+                      then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                      else &0) +
+                     &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))
+                else if SUC 0 = 0
+                     then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                     else &0) +
+               &(SUC 0) / &(SUC (SUC 0)) pow SUC (SUC (SUC 0))
+          else if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                     else &0) +
+                    &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))
+               else if SUC 0 = 0
+                    then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                    else &0) +
+         &(SUC 0) / &(SUC (SUC (SUC 0))) pow SUC (SUC (SUC 0))
+    else if SUC 0 <= SUC (SUC 0)
+         then (if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                     else &0) +
+                    &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))
+               else if SUC 0 = 0
+                    then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                    else &0) +
+              &(SUC 0) / &(SUC (SUC 0)) pow SUC (SUC (SUC 0))
+         else if SUC 0 <= SUC 0
+              then (if SUC 0 = 0
+                    then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                    else &0) +
+                   &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))
+              else if SUC 0 = 0
+                   then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                   else &0) +
+   (if SUC 0 <= SUC (SUC (SUC 0))
+    then (if SUC 0 <= SUC (SUC 0)
+          then (if SUC 0 <= SUC 0
+                then (if SUC 0 = 0
+                      then if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                                SUC (SUC 0) *
+                                &(binom (SUC (SUC (SUC 0)),0)) pow
+                                SUC (SUC 0)
+                           else &0
+                      else &0) +
+                     (if SUC 0 <= SUC 0
+                      then (if SUC 0 = 0
+                            then -- &(SUC 0) pow SUC 0 /
+                                 (&(SUC (SUC 0)) *
+                                  &0 pow SUC (SUC (SUC 0)) *
+                                  &(binom (SUC (SUC (SUC 0)),0)) *
+                                  &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                 &(binom
+                                  (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                                 SUC (SUC 0) *
+                                 &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                                 SUC (SUC 0)
+                            else &0) +
+                           -- &(SUC 0) pow SUC (SUC 0) /
+                           (&(SUC (SUC 0)) *
+                            &(SUC 0) pow SUC (SUC (SUC 0)) *
+                            &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                            &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                           &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                           SUC (SUC 0) *
+                           &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                           SUC (SUC 0)
+                      else if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                                SUC (SUC 0) *
+                                &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                                SUC (SUC 0)
+                           else &0)
+                else if SUC 0 = 0
+                     then if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),0)) pow
+                               SUC (SUC 0)
+                          else &0
+                     else &0) +
+               (if SUC 0 <= SUC (SUC 0)
+                then (if SUC 0 <= SUC 0
+                      then (if SUC 0 = 0
+                            then -- &(SUC 0) pow SUC 0 /
+                                 (&(SUC (SUC 0)) *
+                                  &0 pow SUC (SUC (SUC 0)) *
+                                  &(binom (SUC (SUC (SUC 0)),0)) *
+                                  &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                 &(binom
+                                  (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                   SUC (SUC 0))) pow
+                                 SUC (SUC 0) *
+                                 &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                                 SUC (SUC 0)
+                            else &0) +
+                           -- &(SUC 0) pow SUC (SUC 0) /
+                           (&(SUC (SUC 0)) *
+                            &(SUC 0) pow SUC (SUC (SUC 0)) *
+                            &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                            &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                           &(binom
+                            (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+                           SUC (SUC 0) *
+                           &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                           SUC (SUC 0)
+                      else if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                  SUC (SUC 0))) pow
+                                SUC (SUC 0) *
+                                &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                                SUC (SUC 0)
+                           else &0) +
+                     -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+                     (&(SUC (SUC 0)) *
+                      &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+                      &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) *
+                      &(binom
+                       (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0)))) *
+                     &(binom
+                      (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+                     SUC (SUC 0) *
+                     &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                     SUC (SUC 0)
+                else if SUC 0 <= SUC 0
+                     then (if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                  SUC (SUC 0))) pow
+                                SUC (SUC 0) *
+                                &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                                SUC (SUC 0)
+                           else &0) +
+                          -- &(SUC 0) pow SUC (SUC 0) /
+                          (&(SUC (SUC 0)) *
+                           &(SUC 0) pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                          &(binom
+                           (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                          SUC (SUC 0)
+                     else if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom
+                                (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                 SUC (SUC 0))) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                               SUC (SUC 0)
+                          else &0)
+          else if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),0)) pow
+                               SUC (SUC 0)
+                          else &0
+                     else &0) +
+                    (if SUC 0 <= SUC 0
+                     then (if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                                SUC (SUC 0) *
+                                &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                                SUC (SUC 0)
+                           else &0) +
+                          -- &(SUC 0) pow SUC (SUC 0) /
+                          (&(SUC (SUC 0)) *
+                           &(SUC 0) pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                          &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                          SUC (SUC 0)
+                     else if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                               SUC (SUC 0)
+                          else &0)
+               else if SUC 0 = 0
+                    then if SUC 0 = 0
+                         then -- &(SUC 0) pow SUC 0 /
+                              (&(SUC (SUC 0)) *
+                               &0 pow SUC (SUC (SUC 0)) *
+                               &(binom (SUC (SUC (SUC 0)),0)) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                              &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                              SUC (SUC 0) *
+                              &(binom (SUC (SUC (SUC 0)),0)) pow
+                              SUC (SUC 0)
+                         else &0
+                    else &0) +
+         (if SUC 0 <= SUC (SUC (SUC 0))
+          then (if SUC 0 <= SUC (SUC 0)
+                then (if SUC 0 <= SUC 0
+                      then (if SUC 0 = 0
+                            then -- &(SUC 0) pow SUC 0 /
+                                 (&(SUC (SUC 0)) *
+                                  &0 pow SUC (SUC (SUC 0)) *
+                                  &(binom (SUC (SUC (SUC 0)),0)) *
+                                  &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                 &(binom
+                                  (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                   SUC (SUC (SUC 0)))) pow
+                                 SUC (SUC 0) *
+                                 &(binom
+                                  (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                                 SUC (SUC 0)
+                            else &0) +
+                           -- &(SUC 0) pow SUC (SUC 0) /
+                           (&(SUC (SUC 0)) *
+                            &(SUC 0) pow SUC (SUC (SUC 0)) *
+                            &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                            &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                           &(binom
+                            (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                             SUC (SUC (SUC 0)))) pow
+                           SUC (SUC 0) *
+                           &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                           SUC (SUC 0)
+                      else if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                  SUC (SUC (SUC 0)))) pow
+                                SUC (SUC 0) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                                SUC (SUC 0)
+                           else &0) +
+                     -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+                     (&(SUC (SUC 0)) *
+                      &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+                      &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) *
+                      &(binom
+                       (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0)))) *
+                     &(binom
+                      (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                       SUC (SUC (SUC 0)))) pow
+                     SUC (SUC 0) *
+                     &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                     SUC (SUC 0)
+                else if SUC 0 <= SUC 0
+                     then (if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                  SUC (SUC (SUC 0)))) pow
+                                SUC (SUC 0) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                                SUC (SUC 0)
+                           else &0) +
+                          -- &(SUC 0) pow SUC (SUC 0) /
+                          (&(SUC (SUC 0)) *
+                           &(SUC 0) pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                          &(binom
+                           (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                            SUC (SUC (SUC 0)))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                          SUC (SUC 0)
+                     else if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom
+                                (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                 SUC (SUC (SUC 0)))) pow
+                               SUC (SUC 0) *
+                               &(binom
+                                (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                               SUC (SUC 0)
+                          else &0) +
+               -- &(SUC 0) pow SUC (SUC (SUC (SUC 0))) /
+               (&(SUC (SUC 0)) *
+                &(SUC (SUC (SUC 0))) pow SUC (SUC (SUC 0)) *
+                &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) *
+                &(binom
+                 (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                  SUC (SUC (SUC 0))))) *
+               &(binom
+                (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+               SUC (SUC 0) *
+               &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+               SUC (SUC 0)
+          else if SUC 0 <= SUC (SUC 0)
+               then (if SUC 0 <= SUC 0
+                     then (if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                  SUC (SUC (SUC 0)))) pow
+                                SUC (SUC 0) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                                SUC (SUC 0)
+                           else &0) +
+                          -- &(SUC 0) pow SUC (SUC 0) /
+                          (&(SUC (SUC 0)) *
+                           &(SUC 0) pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                          &(binom
+                           (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                            SUC (SUC (SUC 0)))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                          SUC (SUC 0)
+                     else if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom
+                                (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                 SUC (SUC (SUC 0)))) pow
+                               SUC (SUC 0) *
+                               &(binom
+                                (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                               SUC (SUC 0)
+                          else &0) +
+                    -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+                    (&(SUC (SUC 0)) *
+                     &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+                     &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) *
+                     &(binom
+                      (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0)))) *
+                    &(binom
+                     (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                      SUC (SUC (SUC 0)))) pow
+                    SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                    SUC (SUC 0)
+               else if SUC 0 <= SUC 0
+                    then (if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom
+                                (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                 SUC (SUC (SUC 0)))) pow
+                               SUC (SUC 0) *
+                               &(binom
+                                (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                               SUC (SUC 0)
+                          else &0) +
+                         -- &(SUC 0) pow SUC (SUC 0) /
+                         (&(SUC (SUC 0)) *
+                          &(SUC 0) pow SUC (SUC (SUC 0)) *
+                          &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                          &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                         &(binom
+                          (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                           SUC (SUC (SUC 0)))) pow
+                         SUC (SUC 0) *
+                         &(binom (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                         SUC (SUC 0)
+                    else if SUC 0 = 0
+                         then -- &(SUC 0) pow SUC 0 /
+                              (&(SUC (SUC 0)) *
+                               &0 pow SUC (SUC (SUC 0)) *
+                               &(binom (SUC (SUC (SUC 0)),0)) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                              &(binom
+                               (SUC (SUC (SUC 0)) + SUC (SUC (SUC 0)),
+                                SUC (SUC (SUC 0)))) pow
+                              SUC (SUC 0) *
+                              &(binom
+                               (SUC (SUC (SUC 0)),SUC (SUC (SUC 0)))) pow
+                              SUC (SUC 0)
+                         else &0)
+    else if SUC 0 <= SUC (SUC 0)
+         then (if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),0)) pow
+                               SUC (SUC 0)
+                          else &0
+                     else &0) +
+                    (if SUC 0 <= SUC 0
+                     then (if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                                SUC (SUC 0) *
+                                &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                                SUC (SUC 0)
+                           else &0) +
+                          -- &(SUC 0) pow SUC (SUC 0) /
+                          (&(SUC (SUC 0)) *
+                           &(SUC 0) pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                          &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                          SUC (SUC 0)
+                     else if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                               SUC (SUC 0)
+                          else &0)
+               else if SUC 0 = 0
+                    then if SUC 0 = 0
+                         then -- &(SUC 0) pow SUC 0 /
+                              (&(SUC (SUC 0)) *
+                               &0 pow SUC (SUC (SUC 0)) *
+                               &(binom (SUC (SUC (SUC 0)),0)) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                              &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                              SUC (SUC 0) *
+                              &(binom (SUC (SUC (SUC 0)),0)) pow
+                              SUC (SUC 0)
+                         else &0
+                    else &0) +
+              (if SUC 0 <= SUC (SUC 0)
+               then (if SUC 0 <= SUC 0
+                     then (if SUC 0 = 0
+                           then -- &(SUC 0) pow SUC 0 /
+                                (&(SUC (SUC 0)) *
+                                 &0 pow SUC (SUC (SUC 0)) *
+                                 &(binom (SUC (SUC (SUC 0)),0)) *
+                                 &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                                &(binom
+                                 (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                  SUC (SUC 0))) pow
+                                SUC (SUC 0) *
+                                &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                                SUC (SUC 0)
+                           else &0) +
+                          -- &(SUC 0) pow SUC (SUC 0) /
+                          (&(SUC (SUC 0)) *
+                           &(SUC 0) pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                           &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                          &(binom
+                           (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                          SUC (SUC 0)
+                     else if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom
+                                (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                 SUC (SUC 0))) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                               SUC (SUC 0)
+                          else &0) +
+                    -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+                    (&(SUC (SUC 0)) *
+                     &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+                     &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) *
+                     &(binom
+                      (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0)))) *
+                    &(binom
+                     (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+                    SUC (SUC 0) *
+                    &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                    SUC (SUC 0)
+               else if SUC 0 <= SUC 0
+                    then (if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom
+                                (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                 SUC (SUC 0))) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                               SUC (SUC 0)
+                          else &0) +
+                         -- &(SUC 0) pow SUC (SUC 0) /
+                         (&(SUC (SUC 0)) *
+                          &(SUC 0) pow SUC (SUC (SUC 0)) *
+                          &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                          &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                         &(binom
+                          (SUC (SUC (SUC 0)) + SUC (SUC 0),SUC (SUC 0))) pow
+                         SUC (SUC 0) *
+                         &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                         SUC (SUC 0)
+                    else if SUC 0 = 0
+                         then -- &(SUC 0) pow SUC 0 /
+                              (&(SUC (SUC 0)) *
+                               &0 pow SUC (SUC (SUC 0)) *
+                               &(binom (SUC (SUC (SUC 0)),0)) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                              &(binom
+                               (SUC (SUC (SUC 0)) + SUC (SUC 0),
+                                SUC (SUC 0))) pow
+                              SUC (SUC 0) *
+                              &(binom (SUC (SUC (SUC 0)),SUC (SUC 0))) pow
+                              SUC (SUC 0)
+                         else &0)
+         else if SUC 0 <= SUC 0
+              then (if SUC 0 = 0
+                    then if SUC 0 = 0
+                         then -- &(SUC 0) pow SUC 0 /
+                              (&(SUC (SUC 0)) *
+                               &0 pow SUC (SUC (SUC 0)) *
+                               &(binom (SUC (SUC (SUC 0)),0)) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                              &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                              SUC (SUC 0) *
+                              &(binom (SUC (SUC (SUC 0)),0)) pow
+                              SUC (SUC 0)
+                         else &0
+                    else &0) +
+                   (if SUC 0 <= SUC 0
+                    then (if SUC 0 = 0
+                          then -- &(SUC 0) pow SUC 0 /
+                               (&(SUC (SUC 0)) *
+                                &0 pow SUC (SUC (SUC 0)) *
+                                &(binom (SUC (SUC (SUC 0)),0)) *
+                                &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                               &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                               SUC (SUC 0) *
+                               &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                               SUC (SUC 0)
+                          else &0) +
+                         -- &(SUC 0) pow SUC (SUC 0) /
+                         (&(SUC (SUC 0)) *
+                          &(SUC 0) pow SUC (SUC (SUC 0)) *
+                          &(binom (SUC (SUC (SUC 0)),SUC 0)) *
+                          &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0))) *
+                         &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                         SUC (SUC 0) *
+                         &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                         SUC (SUC 0)
+                    else if SUC 0 = 0
+                         then -- &(SUC 0) pow SUC 0 /
+                              (&(SUC (SUC 0)) *
+                               &0 pow SUC (SUC (SUC 0)) *
+                               &(binom (SUC (SUC (SUC 0)),0)) *
+                               &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                              &(binom (SUC (SUC (SUC 0)) + SUC 0,SUC 0)) pow
+                              SUC (SUC 0) *
+                              &(binom (SUC (SUC (SUC 0)),SUC 0)) pow
+                              SUC (SUC 0)
+                         else &0)
+              else if SUC 0 = 0
+                   then if SUC 0 = 0
+                        then -- &(SUC 0) pow SUC 0 /
+                             (&(SUC (SUC 0)) *
+                              &0 pow SUC (SUC (SUC 0)) *
+                              &(binom (SUC (SUC (SUC 0)),0)) *
+                              &(binom (SUC (SUC (SUC 0)) + 0,0))) *
+                             &(binom (SUC (SUC (SUC 0)) + 0,0)) pow
+                             SUC (SUC 0) *
+                             &(binom (SUC (SUC (SUC 0)),0)) pow
+                             SUC (SUC 0)
+                        else &0
+                   else &0)) -
+  (&(SUC (SUC 0)) * &(SUC 0) + &(SUC (SUC (SUC 0)))) *
+  (&17 * &(SUC 0) pow SUC (SUC 0) + &51 * &(SUC 0) + &39) *
+  ((if 0 <= SUC (SUC 0)
+    then (if 0 <= SUC 0
+          then &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+               &(binom (SUC (SUC 0),0)) pow SUC (SUC 0) +
+               &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+               &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+          else &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+               &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)) +
+         &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0) *
+         &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+    else if 0 <= SUC 0
+         then &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+              &(binom (SUC (SUC 0),0)) pow SUC (SUC 0) +
+              &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+              &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+         else &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+              &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)) *
+   (if SUC 0 <= SUC (SUC 0)
+    then (if SUC 0 <= SUC 0
+          then (if SUC 0 = 0
+                then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+                else &0) +
+               &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))
+          else if SUC 0 = 0
+               then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+               else &0) +
+         &(SUC 0) / &(SUC (SUC 0)) pow SUC (SUC (SUC 0))
+    else if SUC 0 <= SUC 0
+         then (if SUC 0 = 0
+               then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+               else &0) +
+              &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))
+         else if SUC 0 = 0
+              then &(SUC 0) / &0 pow SUC (SUC (SUC 0))
+              else &0) +
+   (if SUC 0 <= SUC (SUC 0)
+    then (if SUC 0 <= SUC 0
+          then (if SUC 0 = 0
+                then if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                     else &0
+                else &0) +
+               (if SUC 0 <= SUC 0
+                then (if SUC 0 = 0
+                      then -- &(SUC 0) pow SUC 0 /
+                           (&(SUC (SUC 0)) *
+                            &0 pow SUC (SUC (SUC 0)) *
+                            &(binom (SUC (SUC 0),0)) *
+                            &(binom (SUC (SUC 0) + 0,0))) *
+                           &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                           SUC (SUC 0) *
+                           &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                      else &0) +
+                     -- &(SUC 0) pow SUC (SUC 0) /
+                     (&(SUC (SUC 0)) *
+                      &(SUC 0) pow SUC (SUC (SUC 0)) *
+                      &(binom (SUC (SUC 0),SUC 0)) *
+                      &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                     &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                     &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                else if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                     else &0)
+          else if SUC 0 = 0
+               then if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow SUC (SUC (SUC 0)) *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                    else &0
+               else &0) +
+         (if SUC 0 <= SUC (SUC 0)
+          then (if SUC 0 <= SUC 0
+                then (if SUC 0 = 0
+                      then -- &(SUC 0) pow SUC 0 /
+                           (&(SUC (SUC 0)) *
+                            &0 pow SUC (SUC (SUC 0)) *
+                            &(binom (SUC (SUC 0),0)) *
+                            &(binom (SUC (SUC 0) + 0,0))) *
+                           &(binom
+                            (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                           SUC (SUC 0) *
+                           &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                           SUC (SUC 0)
+                      else &0) +
+                     -- &(SUC 0) pow SUC (SUC 0) /
+                     (&(SUC (SUC 0)) *
+                      &(SUC 0) pow SUC (SUC (SUC 0)) *
+                      &(binom (SUC (SUC 0),SUC 0)) *
+                      &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                     &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                     SUC (SUC 0) *
+                     &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+                else if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom
+                           (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0)
+                     else &0) +
+               -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+               (&(SUC (SUC 0)) *
+                &(SUC (SUC 0)) pow SUC (SUC (SUC 0)) *
+                &(binom (SUC (SUC 0),SUC (SUC 0))) *
+                &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0)))) *
+               &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+               SUC (SUC 0) *
+               &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+          else if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom
+                           (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0)
+                     else &0) +
+                    -- &(SUC 0) pow SUC (SUC 0) /
+                    (&(SUC (SUC 0)) *
+                     &(SUC 0) pow SUC (SUC (SUC 0)) *
+                     &(binom (SUC (SUC 0),SUC 0)) *
+                     &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                    &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                    SUC (SUC 0) *
+                    &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+               else if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow SUC (SUC (SUC 0)) *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                         SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                         SUC (SUC 0)
+                    else &0)
+    else if SUC 0 <= SUC 0
+         then (if SUC 0 = 0
+               then if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow SUC (SUC (SUC 0)) *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                    else &0
+               else &0) +
+              (if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow SUC (SUC (SUC 0)) *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                     else &0) +
+                    -- &(SUC 0) pow SUC (SUC 0) /
+                    (&(SUC (SUC 0)) *
+                     &(SUC 0) pow SUC (SUC (SUC 0)) *
+                     &(binom (SUC (SUC 0),SUC 0)) *
+                     &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                    &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                    &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+               else if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow SUC (SUC (SUC 0)) *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                         SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                    else &0)
+         else if SUC 0 = 0
+              then if SUC 0 = 0
+                   then -- &(SUC 0) pow SUC 0 /
+                        (&(SUC (SUC 0)) *
+                         &0 pow SUC (SUC (SUC 0)) *
+                         &(binom (SUC (SUC 0),0)) *
+                         &(binom (SUC (SUC 0) + 0,0))) *
+                        &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                        &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                   else &0
+              else &0)) +
+  (&(SUC 0) + &(SUC 0)) pow SUC (SUC (SUC 0)) *
+  ((if 0 <= SUC 0
+    then &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+         &(binom (SUC 0,0)) pow SUC (SUC 0) +
+         &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+         &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+    else &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+         &(binom (SUC 0,0)) pow SUC (SUC 0)) *
+   (if SUC 0 <= SUC 0
+    then (if SUC 0 = 0 then &(SUC 0) / &0 pow SUC (SUC (SUC 0)) else &0) +
+         &(SUC 0) / &(SUC 0) pow SUC (SUC (SUC 0))
+    else if SUC 0 = 0 then &(SUC 0) / &0 pow SUC (SUC (SUC 0)) else &0) +
+   (if SUC 0 <= SUC 0
+    then (if SUC 0 = 0
+          then if SUC 0 = 0
+               then -- &(SUC 0) pow SUC 0 /
+                    (&(SUC (SUC 0)) *
+                     &0 pow SUC (SUC (SUC 0)) *
+                     &(binom (SUC 0,0)) *
+                     &(binom (SUC 0 + 0,0))) *
+                    &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+                    &(binom (SUC 0,0)) pow SUC (SUC 0)
+               else &0
+          else &0) +
+         (if SUC 0 <= SUC 0
+          then (if SUC 0 = 0
+                then -- &(SUC 0) pow SUC 0 /
+                     (&(SUC (SUC 0)) *
+                      &0 pow SUC (SUC (SUC 0)) *
+                      &(binom (SUC 0,0)) *
+                      &(binom (SUC 0 + 0,0))) *
+                     &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                     &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+                else &0) +
+               -- &(SUC 0) pow SUC (SUC 0) /
+               (&(SUC (SUC 0)) *
+                &(SUC 0) pow SUC (SUC (SUC 0)) *
+                &(binom (SUC 0,SUC 0)) *
+                &(binom (SUC 0 + SUC 0,SUC 0))) *
+               &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+               &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+          else if SUC 0 = 0
+               then -- &(SUC 0) pow SUC 0 /
+                    (&(SUC (SUC 0)) *
+                     &0 pow SUC (SUC (SUC 0)) *
+                     &(binom (SUC 0,0)) *
+                     &(binom (SUC 0 + 0,0))) *
+                    &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                    &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+               else &0)
+    else if SUC 0 = 0
+         then if SUC 0 = 0
+              then -- &(SUC 0) pow SUC 0 /
+                   (&(SUC (SUC 0)) *
+                    &0 pow SUC (SUC (SUC 0)) *
+                    &(binom (SUC 0,0)) *
+                    &(binom (SUC 0 + 0,0))) *
+                   &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+                   &(binom (SUC 0,0)) pow SUC (SUC 0)
+              else &0
+         else &0)) =
+  &0 [sufficient4] by CONV_TAC NUM_REDUCE_CONV, sufficient5;
+  (&1 + &2) pow 3 *
+  (sum (0..3) (\k. &(binom (3 + k,k)) pow 2 * &(binom (3,k)) pow 2) *
+   sum (1..3) (\k. &1 / &k pow 3) +
+   sum (1..3)
+   (\k.
+        sum (1..k)
+        (\m.
+             -- &1 pow SUC m /
+             (&2 * &m pow 3 * &(binom (3,m)) * &(binom (3 + m,m))) *
+             &(binom (3 + k,k)) pow 2 *
+             &(binom (3,k)) pow 2))) -
+  (&2 * &1 + &3) *
+  (&17 * &1 pow 2 + &51 * &1 + &39) *
+  (sum (0..2) (\k. &(binom (2 + k,k)) pow 2 * &(binom (2,k)) pow 2) *
+   sum (1..2) (\k. &1 / &k pow 3) +
+   sum (1..2)
+   (\k.
+        sum (1..k)
+        (\m.
+             -- &1 pow SUC m /
+             (&2 * &m pow 3 * &(binom (2,m)) * &(binom (2 + m,m))) *
+             &(binom (2 + k,k)) pow 2 *
+             &(binom (2,k)) pow 2))) +
+  (&1 + &1) pow 3 *
+  (sum (0..1) (\k. &(binom (1 + k,k)) pow 2 * &(binom (1,k)) pow 2) *
+   sum (1..1) (\k. &1 / &k pow 3) +
+   sum (1..1)
+   (\k.
+        sum (1..k)
+        (\m.
+             -- &1 pow SUC m /
+             (&2 * &m pow 3 * &(binom (1,m)) * &(binom (1 + m,m))) *
+             &(binom (1 + k,k)) pow 2 *
+             &(binom (1,k)) pow 2))) =
+  &0 [sufficient3] by REWRITE_TAC
+    [num_CONV `3`;
+    num_CONV `2`;
+    num_CONV `1`;
+    SUM_CLAUSES_NUMSEG], sufficient4;
+  (&1 + &2) pow 3 * bb 3 -
+  (&2 * &1 + &3) * (&17 * &1 pow 2 + &51 * &1 + &39) * bb 2 +
+  (&1 + &1) pow 3 * bb 1 =
+  &0 [sufficient2] by REWRITE_TAC [bb; aa; cc; zz; GSYM ADD1], sufficient3;
+  (&1 + &2) pow 3 * bb (1 + 2) -
+  (&2 * &1 + &3) * (&17 * &1 pow 2 + &51 * &1 + &39) * bb (1 + 1) +
+  (&1 + &1) pow 3 * bb 1 =
+  &0 [sufficient] by CONV_TAC NUM_REDUCE_CONV, sufficient2;
+qed by REWRITE_TAC [lop], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* PFLAT decomposes over bb = aa*zz + ww. The aa*zz part is killed          *)
@@ -7566,117 +8949,3746 @@ let SIGMA_DEF = new_definition
 
 (* Reduce d(n+1,m), d(n+2,m) and d(n,m+1) to d_term n m using D_STEP_N and   *)
 (* D_STEP_K. REAL_FIELD then treats d_term n m as an atom.                   *)
-let SSN2_SUMMAND = prove
+let SSN2_SUMMAND = Miz3_inline.prove
  (`!n k m. 1 <= m /\ m <= k /\ k < n ==> ((((--(&2) - &9 * &n pow 2 + &3 * &k * &n - &6 * &k pow 2 - &n pow 4 - &5 * &n pow 3 - &6 * &k pow 3 - &k * &n pow 3 + &k * &n pow 2 + &4 * &k pow 2 * &n pow 2 + &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) / ((&n + &2) pow 3 * (&n + &2 + &k))) + (&2 * &k * (&2 * &n + &3) * (&k + &1) * (--(&n) + &k) / ((&n + &2) pow 3 * (&n + &2 + &k)))) * d_term n m + ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) * d_term (n+1) m - d_term (n+2) m = sigma_s n m * d_term n m - sigma_s n (m+1) * d_term n (m+1))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[SIGMA_DEF] THEN
-  SUBGOAL_THEN `d_term (n+1) m = (&n + &1 - &m) / (&n + &1 + &m) * d_term n m`
-    SUBST1_TAC THENL [MATCH_MP_TAC D_STEP_N THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `d_term (n+2) m = (&n + &2 - &m) / (&n + &2 + &m) * ((&n + &1 - &m) / (&n + &1 + &m) * d_term n m)`
-    SUBST1_TAC THENL
-   [SUBST1_TAC(ARITH_RULE `n + 2 = (n + 1) + 1`) THEN
-    MP_TAC(SPECL [`n+1`; `m:num`] D_STEP_N) THEN ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-    DISCH_THEN SUBST1_TAC THEN
-    MP_TAC(SPECL [`n:num`; `m:num`] D_STEP_N) THEN ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-    DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN `d_term n (m+1) = --(&m pow 3) / ((&m + &1) * (&n + &m + &1) * (&n - &m)) * d_term n m`
-    SUBST1_TAC THENL [MATCH_MP_TAC D_STEP_K THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-  SUBGOAL_THEN
-   `~(&n + &2 = &0) /\ ~(&n + &2 + &k = &0) /\ ~(&n + &1 + &m = &0) /\ ~(&n + &2 + &m = &0) /\ ~(&m + &1 = &0) /\ ~(&n + &m + &1 = &0) /\ ~(&n - &m = &0) /\ ~(&n + (&m + &1) + &1 = &0)`
-   MP_TAC THENL
-   [SUBGOAL_THEN `&m < &n` ASSUME_TAC THENL
-     [REWRITE_TAC[REAL_OF_NUM_LT] THEN ASM_ARITH_TAC; ALL_TAC] THEN
-    REPEAT CONJ_TAC THEN ASM_REAL_ARITH_TAC;
-    CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:1087:4:SSN2_SUMMAND:0", {miz|!n k m.
+    1 <= m /\ m <= k /\ k < n
+    ==> real_add
+        (real_mul
+         (real_add
+          (real_div
+           (real_add
+            (real_sub (real_neg (real_of_num 2))
+            (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+           (real_add
+            (real_sub
+             (real_sub
+              (real_sub
+               (real_sub
+                (real_sub
+                 (real_mul (real_of_num 3)
+                 (real_mul (real_of_num k) (real_of_num n)))
+                (real_mul (real_of_num 6) (real_pow (real_of_num k) 2)))
+               (real_pow (real_of_num n) 4))
+              (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+             (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+           (real_add
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+           (real_add
+            (real_mul (real_of_num 4)
+            (real_mul (real_pow (real_of_num k) 2)
+            (real_pow (real_of_num n) 2)))
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_mul (real_of_num 2)
+              (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+             (real_mul (real_of_num 4)
+             (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+            (real_of_num k))
+           (real_mul (real_of_num 7) (real_of_num n)))))))
+          (real_mul
+           (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))))
+         (real_mul (real_of_num 2)
+         (real_mul (real_of_num k)
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num n))
+          (real_of_num 3))
+         (real_mul (real_add (real_of_num k) (real_of_num 1))
+         (real_div
+          (real_add (real_neg (real_of_num n)) (real_of_num k))
+         (real_mul
+          (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k))))))))))
+        (d_term n m))
+        (real_sub
+         (real_mul
+          (real_mul
+           (real_add (real_mul (real_of_num 2) (real_of_num n))
+           (real_of_num 3))
+          (real_div
+           (real_add (real_pow (real_of_num n) 2)
+           (real_add (real_mul (real_of_num 3) (real_of_num n))
+           (real_of_num 3)))
+          (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+         (d_term (n + 1) m))
+        (d_term (n + 2) m)) =
+        real_sub (real_mul (sigma_s n m) (d_term n m))
+        (real_mul (sigma_s n (m + 1)) (d_term n (m + 1))) [1]
+proof
+  !k n m.
+      k < n
+      ==> m <= k
+      ==> 1 <= m
+      ==> real_add
+          (real_mul
+           (real_add
+            (real_div
+             (real_add
+              (real_sub (real_neg (real_of_num 2))
+              (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+             (real_add
+              (real_sub
+               (real_sub
+                (real_sub
+                 (real_sub
+                  (real_sub
+                   (real_mul (real_of_num 3)
+                   (real_mul (real_of_num k) (real_of_num n)))
+                  (real_mul (real_of_num 6)
+                  (real_pow (real_of_num k) 2)))
+                 (real_pow (real_of_num n) 4))
+                (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+               (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+              (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+             (real_add
+              (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+             (real_add
+              (real_mul (real_of_num 4)
+              (real_mul (real_pow (real_of_num k) 2)
+              (real_pow (real_of_num n) 2)))
+             (real_sub
+              (real_sub
+               (real_sub
+                (real_mul (real_of_num 2)
+                (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+               (real_mul (real_of_num 4)
+               (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+              (real_of_num k))
+             (real_mul (real_of_num 7) (real_of_num n)))))))
+            (real_mul
+             (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+            (real_add (real_of_num n)
+            (real_add (real_of_num 2) (real_of_num k)))))
+           (real_mul (real_of_num 2)
+           (real_mul (real_of_num k)
+           (real_mul
+            (real_add (real_mul (real_of_num 2) (real_of_num n))
+            (real_of_num 3))
+           (real_mul (real_add (real_of_num k) (real_of_num 1))
+           (real_div
+            (real_add (real_neg (real_of_num n)) (real_of_num k))
+           (real_mul
+            (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+           (real_add (real_of_num n)
+           (real_add (real_of_num 2) (real_of_num k))))))))))
+          (d_term n m))
+          (real_sub
+           (real_mul
+            (real_mul
+             (real_add (real_mul (real_of_num 2) (real_of_num n))
+             (real_of_num 3))
+            (real_div
+             (real_add (real_pow (real_of_num n) 2)
+             (real_add (real_mul (real_of_num 3) (real_of_num n))
+             (real_of_num 3)))
+            (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+           (d_term (n + 1) m))
+          (d_term (n + 2) m)) =
+          real_sub (real_mul (sigma_s n m) (d_term n m))
+          (real_mul (sigma_s n (m + 1)) (d_term n (m + 1))) [2]
+  proof
+    let k n m be num;
+    assume k < n [3];
+    assume m <= k [4];
+    assume 1 <= m [5];
+    1 <= m /\ m <= n [6]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),5,4,3;
+    d_term (n + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m) [7]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC D_STEP_N),5,4,3,6;
+    1 <= m /\ m <= n + 1 [8]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),5,4,3;
+    real_mul
+    (real_div
+    (real_add (real_add (real_of_num n) (real_of_num 1))
+    (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_add (real_of_num n) (real_of_num 1))
+    (real_add (real_of_num 1) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [9]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (REAL_ARITH_TAC),5,4,3;
+    real_mul
+    (real_div
+    (real_add (real_of_num (n + 1)) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num (n + 1)) (real_add (real_of_num 1) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [10]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),5,4,3,9;
+    d_term (n + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)
+    ==> real_mul
+    (real_div
+    (real_add (real_of_num (n + 1))
+    (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num (n + 1))
+    (real_add (real_of_num 1) (real_of_num m))))
+    (d_term (n + 1) m) =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [11]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),5,4,3,10;
+    (1 <= m /\ m <= n
+    ==> d_term (n + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m))
+    ==> real_mul
+    (real_div
+    (real_add (real_of_num (n + 1))
+    (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num (n + 1))
+    (real_add (real_of_num 1) (real_of_num m))))
+    (d_term (n + 1) m) =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [12]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),5,4,3,6,11;
+    real_mul
+    (real_div
+    (real_add (real_of_num (n + 1)) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num (n + 1)) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term (n + 1) m) =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [13]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPECL [parse_term "n:num"; parse_term "m:num"] D_STEP_N)),5,4,3,12;
+    d_term ((n + 1) + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num (n + 1)) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num (n + 1)) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term (n + 1) m)
+    ==> d_term ((n + 1) + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [14]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),5,4,3,13;
+    (1 <= m /\ m <= n + 1
+    ==> d_term ((n + 1) + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num (n + 1))
+    (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num (n + 1))
+    (real_add (real_of_num 1) (real_of_num m))))
+    (d_term (n + 1) m))
+    ==> d_term ((n + 1) + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [15]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),5,4,3,8,14;
+    d_term ((n + 1) + 1) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [16]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPECL [parse_term "n+1"; parse_term "m:num"] D_STEP_N)),5,4,3,15;
+    d_term (n + 2) m =
+    real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)) [17]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SUBST1_TAC (ARITH_RULE (parse_term "n + 2 = (n + 1) + 1"))),5,4,3,16;
+    1 <= m /\ m + 1 <= n [18]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),5,4,3;
+    d_term n (m + 1) =
+    real_mul
+    (real_div (real_neg (real_pow (real_of_num m) 3))
+    (real_mul (real_add (real_of_num m) (real_of_num 1))
+    (real_mul
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1)))
+    (real_sub (real_of_num n) (real_of_num m)))))
+    (d_term n m) [19]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC D_STEP_K),5,4,3,18;
+    m < n [20] by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),5,4,3;
+    real_lt (real_of_num m) (real_of_num n) [21]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LT]),5,4,3,20;
+    real_lt (real_of_num m) (real_of_num n)
+    ==> ~(real_add (real_of_num n) (real_of_num 2) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num m) (real_of_num 1) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1)) =
+    (real_of_num 0)) /\
+    ~(real_sub (real_of_num n) (real_of_num m) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n)
+    (real_add (real_add (real_of_num m) (real_of_num 1)) (real_of_num 1)) =
+    (real_of_num 0)) [22]
+    proof
+      assume real_lt (real_of_num m) (real_of_num n) [23];
+      ~(real_add (real_of_num n) (real_of_num 2) = (real_of_num 0)) [24]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+      ~(real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)) =
+        (real_of_num 0)) [25]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+      ~(real_add (real_of_num n)
+        (real_add (real_of_num 1) (real_of_num m)) =
+        (real_of_num 0)) [26]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+      ~(real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num m)) =
+        (real_of_num 0)) [27]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+      ~(real_add (real_of_num m) (real_of_num 1) = (real_of_num 0)) [28]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+      ~(real_add (real_of_num n)
+        (real_add (real_of_num m) (real_of_num 1)) =
+        (real_of_num 0)) [29]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+      ~(real_sub (real_of_num n) (real_of_num m) = (real_of_num 0)) [30]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+      ~(real_add (real_of_num n)
+        (real_add (real_add (real_of_num m) (real_of_num 1))
+        (real_of_num 1)) =
+        (real_of_num 0)) [31]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,23;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 8 (REPEAT CONJ_TAC),5,4,3,23,24,25,26,27,28,29,30,31;
+    ~(real_add (real_of_num n) (real_of_num 2) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num m) (real_of_num 1) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1)) =
+    (real_of_num 0)) /\
+    ~(real_sub (real_of_num n) (real_of_num m) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n)
+    (real_add (real_add (real_of_num m) (real_of_num 1)) (real_of_num 1)) =
+    (real_of_num 0)) [32]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&m < &n") ASSUME_TAC),5,4,3,21,22;
+    ~(real_add (real_of_num n) (real_of_num 2) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m)) =
+    (real_of_num 0)) /\
+    ~(real_add (real_of_num m) (real_of_num 1) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1)) =
+    (real_of_num 0)) /\
+    ~(real_sub (real_of_num n) (real_of_num m) = (real_of_num 0)) /\
+    ~(real_add (real_of_num n)
+    (real_add (real_add (real_of_num m) (real_of_num 1)) (real_of_num 1)) =
+    (real_of_num 0))
+    ==> real_add
+    (real_mul
+    (real_add
+    (real_div
+    (real_add
+    (real_sub (real_neg (real_of_num 2))
+    (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+    (real_add
+    (real_sub
+    (real_sub
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_mul (real_of_num 3)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num 6) (real_pow (real_of_num k) 2)))
+     (real_pow (real_of_num n) 4))
+    (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+    (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+    (real_add (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+    (real_add
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 2) (real_pow (real_of_num n) 2)))
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+    (real_of_num k))
+    (real_mul (real_of_num 7) (real_of_num n)))))))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)))))
+    (real_mul (real_of_num 2)
+    (real_mul (real_of_num k)
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k))))))))))
+    (d_term n m))
+    (real_sub
+    (real_mul
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_div
+    (real_add (real_pow (real_of_num n) 2)
+    (real_add (real_mul (real_of_num 3) (real_of_num n)) (real_of_num 3)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))) =
+    real_sub
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n))
+    (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num m) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n))
+    (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num m) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n))
+    (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1))))
+    (d_term n m))
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n))
+    (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_add (real_of_num m) (real_of_num 1)) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n))
+    (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_add (real_of_num m) (real_of_num 1)) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n))
+    (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_add (real_of_num m) (real_of_num 1))))
+    (real_add (real_of_num n)
+    (real_add (real_add (real_of_num m) (real_of_num 1)) (real_of_num 1))))
+    (real_mul
+    (real_div (real_neg (real_pow (real_of_num m) 3))
+    (real_mul (real_add (real_of_num m) (real_of_num 1))
+    (real_mul
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1)))
+    (real_sub (real_of_num n) (real_of_num m)))))
+    (d_term n m))) [33]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (CONV_TAC REAL_FIELD),5,4,3;
+    real_add
+    (real_mul
+    (real_add
+    (real_div
+    (real_add
+    (real_sub (real_neg (real_of_num 2))
+    (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+    (real_add
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 3)
+    (real_mul (real_of_num k) (real_of_num n)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 2)))
+    (real_pow (real_of_num n) 4))
+    (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+    (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+    (real_add (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+    (real_add
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 2) (real_pow (real_of_num n) 2)))
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+    (real_of_num k))
+    (real_mul (real_of_num 7) (real_of_num n)))))))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)))))
+    (real_mul (real_of_num 2)
+    (real_mul (real_of_num k)
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k))))))))))
+    (d_term n m))
+    (real_sub
+    (real_mul
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_div
+    (real_add (real_pow (real_of_num n) 2)
+    (real_add (real_mul (real_of_num 3) (real_of_num n)) (real_of_num 3)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))) =
+    real_sub
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num m) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num m) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1))))
+    (d_term n m))
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_add (real_of_num m) (real_of_num 1)) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_add (real_of_num m) (real_of_num 1)) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_add (real_of_num m) (real_of_num 1))))
+    (real_add (real_of_num n)
+    (real_add (real_add (real_of_num m) (real_of_num 1)) (real_of_num 1))))
+    (real_mul
+    (real_div (real_neg (real_pow (real_of_num m) 3))
+    (real_mul (real_add (real_of_num m) (real_of_num 1))
+    (real_mul
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1)))
+    (real_sub (real_of_num n) (real_of_num m)))))
+    (d_term n m))) [34] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "~(&n + &2 = &0) /\\ ~(&n + &2 + &k = &0) /\\ ~(&n + &1 + &m = &0) /\\ ~(&n + &2 + &m = &0) /\\ ~(&m + &1 = &0) /\\ ~(&n + &m + &1 = &0) /\\ ~(&n - &m = &0) /\\ ~(&n + (&m + &1) + &1 = &0)")
+  MP_TAC),5,4,3,32,33;
+    real_add
+    (real_mul
+    (real_add
+    (real_div
+    (real_add
+    (real_sub (real_neg (real_of_num 2))
+    (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+    (real_add
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 3)
+    (real_mul (real_of_num k) (real_of_num n)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 2)))
+    (real_pow (real_of_num n) 4))
+    (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+    (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+    (real_add (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+    (real_add
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 2) (real_pow (real_of_num n) 2)))
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+    (real_of_num k))
+    (real_mul (real_of_num 7) (real_of_num n)))))))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)))))
+    (real_mul (real_of_num 2)
+    (real_mul (real_of_num k)
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k))))))))))
+    (d_term n m))
+    (real_sub
+    (real_mul
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_div
+    (real_add (real_pow (real_of_num n) 2)
+    (real_add (real_mul (real_of_num 3) (real_of_num n)) (real_of_num 3)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))) =
+    real_sub
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num m) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num m) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1))))
+    (d_term n m))
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num (m + 1)) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num (m + 1)) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num (m + 1))))
+    (real_add (real_of_num n) (real_add (real_of_num (m + 1)) (real_of_num 1))))
+    (real_mul
+    (real_div (real_neg (real_pow (real_of_num m) 3))
+    (real_mul (real_add (real_of_num m) (real_of_num 1))
+    (real_mul
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1)))
+    (real_sub (real_of_num n) (real_of_num m)))))
+    (d_term n m))) [35]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),5,4,3,34;
+    real_add
+    (real_mul
+    (real_add
+    (real_div
+    (real_add
+    (real_sub (real_neg (real_of_num 2))
+    (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+    (real_add
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 3)
+    (real_mul (real_of_num k) (real_of_num n)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 2)))
+    (real_pow (real_of_num n) 4))
+    (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+    (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+    (real_add (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+    (real_add
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 2) (real_pow (real_of_num n) 2)))
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+    (real_of_num k))
+    (real_mul (real_of_num 7) (real_of_num n)))))))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)))))
+    (real_mul (real_of_num 2)
+    (real_mul (real_of_num k)
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k))))))))))
+    (d_term n m))
+    (real_sub
+    (real_mul
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_div
+    (real_add (real_pow (real_of_num n) 2)
+    (real_add (real_mul (real_of_num 3) (real_of_num n)) (real_of_num 3)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num m))))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))) =
+    real_sub
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num m) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num m) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1))))
+    (d_term n m))
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num (m + 1)) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num (m + 1)) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num (m + 1))))
+    (real_add (real_of_num n) (real_add (real_of_num (m + 1)) (real_of_num 1))))
+    (d_term n (m + 1))) [36] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "d_term n (m+1) = --(&m pow 3) / ((&m + &1) * (&n + &m + &1) * (&n - &m)) * d_term n m")
+  SUBST1_TAC),5,4,3,19,35;
+    real_add
+    (real_mul
+    (real_add
+    (real_div
+    (real_add
+    (real_sub (real_neg (real_of_num 2))
+    (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+    (real_add
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 3)
+    (real_mul (real_of_num k) (real_of_num n)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 2)))
+    (real_pow (real_of_num n) 4))
+    (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+    (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+    (real_add (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+    (real_add
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 2) (real_pow (real_of_num n) 2)))
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+    (real_of_num k))
+    (real_mul (real_of_num 7) (real_of_num n)))))))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)))))
+    (real_mul (real_of_num 2)
+    (real_mul (real_of_num k)
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k))))))))))
+    (d_term n m))
+    (real_sub
+    (real_mul
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_div
+    (real_add (real_pow (real_of_num n) 2)
+    (real_add (real_mul (real_of_num 3) (real_of_num n)) (real_of_num 3)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+    (real_mul
+    (real_div
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num m))))
+    (d_term n m)))
+    (d_term (n + 2) m)) =
+    real_sub
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num m) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num m) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1))))
+    (d_term n m))
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num (m + 1)) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num (m + 1)) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num (m + 1))))
+    (real_add (real_of_num n) (real_add (real_of_num (m + 1)) (real_of_num 1))))
+    (d_term n (m + 1))) [37] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "d_term (n+2) m = (&n + &2 - &m) / (&n + &2 + &m) * ((&n + &1 - &m) / (&n + &1 + &m) * d_term n m)")
+  SUBST1_TAC),5,4,3,17,36;
+    real_add
+    (real_mul
+    (real_add
+    (real_div
+    (real_add
+    (real_sub (real_neg (real_of_num 2))
+    (real_mul (real_of_num 9) (real_pow (real_of_num n) 2)))
+    (real_add
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 3)
+    (real_mul (real_of_num k) (real_of_num n)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 2)))
+    (real_pow (real_of_num n) 4))
+    (real_mul (real_of_num 5) (real_pow (real_of_num n) 3)))
+    (real_mul (real_of_num 6) (real_pow (real_of_num k) 3)))
+    (real_mul (real_of_num k) (real_pow (real_of_num n) 3)))
+    (real_add (real_mul (real_of_num k) (real_pow (real_of_num n) 2))
+    (real_add
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 2) (real_pow (real_of_num n) 2)))
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num k) 2) (real_of_num n)))
+    (real_mul (real_of_num 4)
+    (real_mul (real_pow (real_of_num k) 3) (real_of_num n))))
+    (real_of_num k))
+    (real_mul (real_of_num 7) (real_of_num n)))))))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)))))
+    (real_mul (real_of_num 2)
+    (real_mul (real_of_num k)
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_mul (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+    (real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k))))))))))
+    (d_term n m))
+    (real_sub
+    (real_mul
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_div
+    (real_add (real_pow (real_of_num n) 2)
+    (real_add (real_mul (real_of_num 3) (real_of_num n)) (real_of_num 3)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)))
+    (d_term (n + 1) m))
+    (d_term (n + 2) m)) =
+    real_sub
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num m) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num m) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num m)))
+    (real_add (real_of_num n) (real_add (real_of_num m) (real_of_num 1))))
+    (d_term n m))
+    (real_mul
+    (real_div
+    (real_add
+    (real_sub
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_pow (real_of_num (m + 1)) 3))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_of_num n)) (real_of_num 6))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 2))
+    (real_pow (real_of_num (m + 1)) 2)))
+    (real_mul
+    (real_div
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 10) (real_of_num n)) (real_of_num 6)))
+    (real_pow (real_add (real_of_num n) (real_of_num 2)) 3))
+    (real_of_num (m + 1))))
+    (real_add (real_of_num n) (real_add (real_of_num (m + 1)) (real_of_num 1))))
+    (d_term n (m + 1))) [38] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "d_term (n+1) m = (&n + &1 - &m) / (&n + &1 + &m) * d_term n m")
+  SUBST1_TAC),5,4,3,7,37;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SIGMA_DEF]),5,4,3,38;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let SIGMA_1 = prove
+let SIGMA_1 = Miz3_inline.prove
  (`!n. sigma_s n 1 = &0`,
-  GEN_TAC THEN REWRITE_TAC[SIGMA_DEF] THEN
-  SUBGOAL_THEN `~(&n + &2 = &0) /\ ~(&n + &1 + &1 = &0)` MP_TAC THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN REAL_ARITH_TAC;
-    REWRITE_TAC[REAL_MUL_RID; REAL_POW_ONE] THEN CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:1111:4:SIGMA_1:0", {miz|forall n. sigma_s n 1 = &0
+proof
+  let n be num;
+  ~(&n + &2 = &0) /\ ~(&n + &1 + &1 = &0) [first] by REAL_ARITH_TAC;
+  ~(&n + &2 = &0) /\ ~(&n + &1 + &1 = &0)
+  ==> ((&4 * &n + &6) / (&n + &2) pow 3 * &1 pow 3 -
+       (&4 * &n + &6) / (&n + &2) pow 2 * &1 pow 2 +
+       (&4 * &n pow 2 + &10 * &n + &6) / (&n + &2) pow 3 * &1) /
+      (&n + &1 + &1) =
+      &0 [second] by (REWRITE_TAC [REAL_MUL_RID; REAL_POW_ONE] THEN CONV_TAC REAL_FIELD);
+  ((&4 * &n + &6) / (&n + &2) pow 3 * &1 pow 3 -
+   (&4 * &n + &6) / (&n + &2) pow 2 * &1 pow 2 +
+   (&4 * &n pow 2 + &10 * &n + &6) / (&n + &2) pow 3 * &1) /
+  (&n + &1 + &1) =
+  &0 [sufficient] by SUBGOAL_THEN `~(&n + &2 = &0) /\ ~(&n + &1 + &1 = &0)` MP_TAC, first, second;
+qed by REWRITE_TAC [SIGMA_DEF], sufficient;
+|miz}));;
 
-let SIGMA_KP1 = prove
+let SIGMA_KP1 = Miz3_inline.prove
  (`!n k. sigma_s n (k+1) = &2 * &k * (&2 * &n + &3) * (&k + &1) * (--(&n) + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SIGMA_DEF] THEN
-  SUBGOAL_THEN `~(&n + &2 = &0) /\ ~(&n + (&k + &1) + &1 = &0) /\ ~(&n + &2 + &k = &0)` MP_TAC THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-    SUBGOAL_THEN `&0 <= &n /\ &0 <= &k` MP_TAC THENL
-     [REWRITE_TAC[REAL_POS]; REAL_ARITH_TAC];
-    REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:1118:4:SIGMA_KP1:0", {miz|!n k. (sigma_s n (k + 1) =
+&2 *
+&k *
+(&2 * &n + &3) *
+(&k + &1) *
+(-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k)))
+proof
+  let n k be num;
+  ~(&n + &2 = &0) /\ ~(&n + (&k + &1) + &1 = &0) /\ ~(&n + &2 + &k = &0) [first]
+  proof
+    &0 <= &n /\ &0 <= &k [first2] by REWRITE_TAC [REAL_POS];
+    &0 <= &n /\ &0 <= &k
+    ==> ~(&n + &2 = &0) /\
+        ~(&n + (&k + &1) + &1 = &0) /\
+        ~(&n + &2 + &k = &0) [second] by REAL_ARITH_TAC;
+  qed by SUBGOAL_THEN `&0 <= &n /\ &0 <= &k` MP_TAC, first2, second;
+  ~(&n + &2 = &0) /\ ~(&n + (&k + &1) + &1 = &0) /\ ~(&n + &2 + &k = &0)
+  ==> ((&4 * &n + &6) / (&n + &2) pow 3 * &(k + 1) pow 3 -
+       (&4 * &n + &6) / (&n + &2) pow 2 * &(k + 1) pow 2 +
+       (&4 * &n pow 2 + &10 * &n + &6) / (&n + &2) pow 3 * &(k + 1)) /
+      (&n + &(k + 1) + &1) =
+      &2 *
+      &k *
+      (&2 * &n + &3) *
+      (&k + &1) *
+      (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k)) [second2] by (REWRITE_TAC [GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD);
+  ((&4 * &n + &6) / (&n + &2) pow 3 * &(k + 1) pow 3 -
+   (&4 * &n + &6) / (&n + &2) pow 2 * &(k + 1) pow 2 +
+   (&4 * &n pow 2 + &10 * &n + &6) / (&n + &2) pow 3 * &(k + 1)) /
+  (&n + &(k + 1) + &1) =
+  &2 *
+  &k *
+  (&2 * &n + &3) *
+  (&k + &1) *
+  (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k)) [sufficient] by SUBGOAL_THEN
+    `~(&n + &2 = &0) /\ ~(&n + (&k + &1) + &1 = &0) /\ ~(&n + &2 + &k = &0)`
+    MP_TAC, first, second2;
+qed by REWRITE_TAC [SIGMA_DEF], sufficient;
+|miz}));;
 
 (* Sum the per-m identity over m=1..k. The right side telescopes, and the    *)
 (* boundary terms are SIGMA_1 and SIGMA_KP1.                                 *)
-let SSN2_SUMEQ = prove
+let SSN2_SUMEQ = Miz3_inline.prove
  (`!n k. 1 <= k /\ k < n ==> sum(1..k) (\m. (((--(&2) - &9 * &n pow 2 + &3 * &k * &n - &6 * &k pow 2 - &n pow 4 - &5 * &n pow 3 - &6 * &k pow 3 - &k * &n pow 3 + &k * &n pow 2 + &4 * &k pow 2 * &n pow 2 + &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) / ((&n + &2) pow 3 * (&n + &2 + &k))) + (&2 * &k * (&2 * &n + &3) * (&k + &1) * (--(&n) + &k) / ((&n + &2) pow 3 * (&n + &2 + &k)))) * d_term n m + ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) * d_term (n+1) m - d_term (n+2) m) = sum(1..k) (\m. sigma_s n m * d_term n m - sigma_s n (m+1) * d_term n (m+1))`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN REPEAT STRIP_TAC THEN BETA_TAC THEN
-  MATCH_MP_TAC SSN2_SUMMAND THEN ASM_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:1129:4:SSN2_SUMEQ:0", {miz|!n k. (1 <= k /\ k < n
+==> sum (1..k)
+    (\m.
+         ((-- &2 - &9 * &n pow 2 +
+           &3 * &k * &n -
+           &6 * &k pow 2 -
+           &n pow 4 -
+           &5 * &n pow 3 -
+           &6 * &k pow 3 -
+           &k * &n pow 3 +
+           &k * &n pow 2 +
+           &4 * &k pow 2 * &n pow 2 +
+           &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+          ((&n + &2) pow 3 * (&n + &2 + &k)) +
+          &2 *
+          &k *
+          (&2 * &n + &3) *
+          (&k + &1) *
+          (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+         d_term n m +
+         ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+         d_term (n + 1) m -
+         d_term (n + 2) m) =
+    sum (1..k)
+    (\m.
+         sigma_s n m * d_term n m -
+         sigma_s n (m + 1) * d_term n (m + 1)))
+proof
+  let n k be num;
+  assume 1 <= k /\ k < n [hyp];
+  forall i.
+      1 <= i /\ i <= k
+      ==> (\m.
+               ((-- &2 - &9 * &n pow 2 +
+                 &3 * &k * &n -
+                 &6 * &k pow 2 -
+                 &n pow 4 -
+                 &5 * &n pow 3 -
+                 &6 * &k pow 3 -
+                 &k * &n pow 3 +
+                 &k * &n pow 2 +
+                 &4 * &k pow 2 * &n pow 2 +
+                 &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+                ((&n + &2) pow 3 * (&n + &2 + &k)) +
+                &2 *
+                &k *
+                (&2 * &n + &3) *
+                (&k + &1) *
+                (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+               d_term n m +
+               ((&2 * &n + &3) *
+                (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+               d_term (n + 1) m -
+               d_term (n + 2) m)
+          i =
+          (\m.
+               sigma_s n m * d_term n m -
+               sigma_s n (m + 1) * d_term n (m + 1))
+          i [sufficient]
+  proof
+    let i be num;
+    assume 1 <= i /\ i <= k [hyp2];
+    1 <= i /\ i <= k /\ k < n [sufficient3] by ASM_ARITH_TAC, hyp, hyp2;
+    ((-- &2 - &9 * &n pow 2 +
+      &3 * &k * &n -
+      &6 * &k pow 2 -
+      &n pow 4 -
+      &5 * &n pow 3 -
+      &6 * &k pow 3 -
+      &k * &n pow 3 +
+      &k * &n pow 2 +
+      &4 * &k pow 2 * &n pow 2 +
+      &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+     ((&n + &2) pow 3 * (&n + &2 + &k)) +
+     &2 *
+     &k *
+     (&2 * &n + &3) *
+     (&k + &1) *
+     (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+    d_term n i +
+    ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+    d_term (n + 1) i -
+    d_term (n + 2) i =
+    sigma_s n i * d_term n i - sigma_s n (i + 1) * d_term n (i + 1) [sufficient2] by MATCH_MP_TAC SSN2_SUMMAND, sufficient3;
+  qed by BETA_TAC, hyp, hyp2, sufficient2;
+qed by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient;
+|miz}));;
 
-let SSN2_LHS = prove
+let SSN2_LHS = Miz3_inline.prove
  (`!n k. sum(1..k) (\m. (((--(&2) - &9 * &n pow 2 + &3 * &k * &n - &6 * &k pow 2 - &n pow 4 - &5 * &n pow 3 - &6 * &k pow 3 - &k * &n pow 3 + &k * &n pow 2 + &4 * &k pow 2 * &n pow 2 + &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) / ((&n + &2) pow 3 * (&n + &2 + &k))) + (&2 * &k * (&2 * &n + &3) * (&k + &1) * (--(&n) + &k) / ((&n + &2) pow 3 * (&n + &2 + &k)))) * d_term n m + ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) * d_term (n+1) m - d_term (n+2) m) = (((--(&2) - &9 * &n pow 2 + &3 * &k * &n - &6 * &k pow 2 - &n pow 4 - &5 * &n pow 3 - &6 * &k pow 3 - &k * &n pow 3 + &k * &n pow 2 + &4 * &k pow 2 * &n pow 2 + &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) / ((&n + &2) pow 3 * (&n + &2 + &k))) + (&2 * &k * (&2 * &n + &3) * (&k + &1) * (--(&n) + &k) / ((&n + &2) pow 3 * (&n + &2 + &k)))) * ss n k + ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) * ss (n+1) k - ss (n+2) k`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SUM_SUB_NUMSEG; SUM_ADD_NUMSEG; SUM_LMUL] THEN
-  REWRITE_TAC[GSYM SS_AS_DTERM]);;
+  ("@binding:Examples/apery.ml:1134:4:SSN2_LHS:0", {miz|!n k. (sum (1..k)
+(\m.
+     ((-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) +
+      &2 *
+      &k *
+      (&2 * &n + &3) *
+      (&k + &1) *
+      (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+     d_term n m +
+     ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+     d_term (n + 1) m -
+     d_term (n + 2) m) =
+((-- &2 - &9 * &n pow 2 +
+  &3 * &k * &n -
+  &6 * &k pow 2 -
+  &n pow 4 -
+  &5 * &n pow 3 -
+  &6 * &k pow 3 -
+  &k * &n pow 3 +
+  &k * &n pow 2 +
+  &4 * &k pow 2 * &n pow 2 +
+  &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+ ((&n + &2) pow 3 * (&n + &2 + &k)) +
+ &2 *
+ &k *
+ (&2 * &n + &3) *
+ (&k + &1) *
+ (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+ss n k +
+((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+ss (n + 1) k -
+ss (n + 2) k)
+proof
+  let n k be num;
+qed by REWRITE_TAC [SUM_SUB_NUMSEG; SUM_ADD_NUMSEG; SUM_LMUL; GSYM SS_AS_DTERM];
+|miz}));;
 
-let SS_SN2 = prove
+let SS_SN2 = Miz3_inline.prove
  (`!n k. 1 <= k /\ k < n ==> ss (n+2) k = ((--(&2) - &9 * &n pow 2 + &3 * &k * &n - &6 * &k pow 2 - &n pow 4 - &5 * &n pow 3 - &6 * &k pow 3 - &k * &n pow 3 + &k * &n pow 2 + &4 * &k pow 2 * &n pow 2 + &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) / ((&n + &2) pow 3 * (&n + &2 + &k))) * ss n k + ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) * ss (n+1) k + (&2 * &k * (&2 * &n + &3) * (&k + &1) * (--(&n) + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) * ss n (k+1)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL [`n:num`; `k:num`] SSN2_SUMEQ) THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[SSN2_LHS] THEN
-  MP_TAC(SPECL [`1`; `k:num`]
-    (INST [`\m. sigma_s n m * d_term n m`,`f:num->real`] SUM_DIFFS)) THEN
-  ASM_REWRITE_TAC[] THEN BETA_TAC THEN
-  DISCH_THEN(fun th -> DISCH_THEN(MP_TAC o CONV_RULE(RAND_CONV(REWRITE_CONV[th])))) THEN
-  REWRITE_TAC[SIGMA_1; SIGMA_KP1; REAL_MUL_LZERO; REAL_SUB_LZERO] THEN
-  REWRITE_TAC[SS_DIFF_K] THEN REWRITE_TAC[REAL_ADD_LDISTRIB] THEN
-  DISCH_THEN(fun th -> MP_TAC th) THEN REAL_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:1139:4:SS_SN2:0", {miz|!n k. (1 <= k /\ k < n
+==> ss (n + 2) k =
+    (-- &2 - &9 * &n pow 2 +
+     &3 * &k * &n -
+     &6 * &k pow 2 -
+     &n pow 4 -
+     &5 * &n pow 3 -
+     &6 * &k pow 3 -
+     &k * &n pow 3 +
+     &k * &n pow 2 +
+     &4 * &k pow 2 * &n pow 2 +
+     &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+    ((&n + &2) pow 3 * (&n + &2 + &k)) *
+    ss n k +
+    ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+    ss (n + 1) k +
+    (&2 *
+     &k *
+     (&2 * &n + &3) *
+     (&k + &1) *
+     (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+    ss n (k + 1))
+proof
+  let n k be num;
+  assume 1 <= k /\ k < n [hyp];
+  ((-- &2 - &9 * &n pow 2 +
+    &3 * &k * &n -
+    &6 * &k pow 2 -
+    &n pow 4 -
+    &5 * &n pow 3 -
+    &6 * &k pow 3 -
+    &k * &n pow 3 +
+    &k * &n pow 2 +
+    &4 * &k pow 2 * &n pow 2 +
+    &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+   ((&n + &2) pow 3 * &n + (&n + &2) pow 3 * &2 + (&n + &2) pow 3 * &k) +
+   &2 *
+   &k *
+   (&2 * &n + &3) *
+   (&k + &1) *
+   (-- &n + &k) /
+   ((&n + &2) pow 3 * &n + (&n + &2) pow 3 * &2 + (&n + &2) pow 3 * &k)) *
+  ss n k +
+  ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+  ss (n + 1) k -
+  ss (n + 2) k =
+  --((&2 *
+      &k *
+      (&2 * &n + &3) *
+      (&k + &1) *
+      (-- &n + &k) /
+      ((&n + &2) pow 3 * &n +
+       (&n + &2) pow 3 * &2 +
+       (&n + &2) pow 3 * &k)) *
+     d_term n (k + 1))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * &n +
+       (&n + &2) pow 3 * &2 +
+       (&n + &2) pow 3 * &k) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) /
+       ((&n + &2) pow 3 * &n +
+        (&n + &2) pow 3 * &2 +
+        (&n + &2) pow 3 * &k)) *
+      ss n k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) /
+       ((&n + &2) pow 3 * &n +
+        (&n + &2) pow 3 * &2 +
+        (&n + &2) pow 3 * &k)) *
+      d_term n (k + 1) [sufficient9] by REAL_ARITH_TAC, hyp;
+  ((-- &2 - &9 * &n pow 2 +
+    &3 * &k * &n -
+    &6 * &k pow 2 -
+    &n pow 4 -
+    &5 * &n pow 3 -
+    &6 * &k pow 3 -
+    &k * &n pow 3 +
+    &k * &n pow 2 +
+    &4 * &k pow 2 * &n pow 2 +
+    &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+   ((&n + &2) pow 3 * (&n + &2 + &k)) +
+   &2 *
+   &k *
+   (&2 * &n + &3) *
+   (&k + &1) *
+   (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+  ss n k +
+  ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+  ss (n + 1) k -
+  ss (n + 2) k =
+  --((&2 *
+      &k *
+      (&2 * &n + &3) *
+      (&k + &1) *
+      (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+     d_term n (k + 1))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      (ss n k + d_term n (k + 1)) [sufficient8] by REWRITE_TAC [REAL_ADD_LDISTRIB], sufficient9;
+  ((-- &2 - &9 * &n pow 2 +
+    &3 * &k * &n -
+    &6 * &k pow 2 -
+    &n pow 4 -
+    &5 * &n pow 3 -
+    &6 * &k pow 3 -
+    &k * &n pow 3 +
+    &k * &n pow 2 +
+    &4 * &k pow 2 * &n pow 2 +
+    &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+   ((&n + &2) pow 3 * (&n + &2 + &k)) +
+   &2 *
+   &k *
+   (&2 * &n + &3) *
+   (&k + &1) *
+   (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+  ss n k +
+  ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+  ss (n + 1) k -
+  ss (n + 2) k =
+  --((&2 *
+      &k *
+      (&2 * &n + &3) *
+      (&k + &1) *
+      (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+     d_term n (k + 1))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n (k + 1) [sufficient7] by REWRITE_TAC [SS_DIFF_K], sufficient8;
+  ((-- &2 - &9 * &n pow 2 +
+    &3 * &k * &n -
+    &6 * &k pow 2 -
+    &n pow 4 -
+    &5 * &n pow 3 -
+    &6 * &k pow 3 -
+    &k * &n pow 3 +
+    &k * &n pow 2 +
+    &4 * &k pow 2 * &n pow 2 +
+    &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+   ((&n + &2) pow 3 * (&n + &2 + &k)) +
+   &2 *
+   &k *
+   (&2 * &n + &3) *
+   (&k + &1) *
+   (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+  ss n k +
+  ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+  ss (n + 1) k -
+  ss (n + 2) k =
+  sigma_s n 1 * d_term n 1 - sigma_s n (k + 1) * d_term n (k + 1)
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n (k + 1) [sufficient6] by REWRITE_TAC [SIGMA_1; SIGMA_KP1; REAL_MUL_LZERO; REAL_SUB_LZERO], sufficient7;
+  sum (1..k)
+  (\k. sigma_s n k * d_term n k - sigma_s n (k + 1) * d_term n (k + 1)) =
+  sigma_s n 1 * d_term n 1 - sigma_s n (k + 1) * d_term n (k + 1)
+  ==> ((-- &2 - &9 * &n pow 2 +
+        &3 * &k * &n -
+        &6 * &k pow 2 -
+        &n pow 4 -
+        &5 * &n pow 3 -
+        &6 * &k pow 3 -
+        &k * &n pow 3 +
+        &k * &n pow 2 +
+        &4 * &k pow 2 * &n pow 2 +
+        &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+       ((&n + &2) pow 3 * (&n + &2 + &k)) +
+       &2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k -
+      ss (n + 2) k =
+      sum (1..k)
+      (\m.
+           sigma_s n m * d_term n m -
+           sigma_s n (m + 1) * d_term n (m + 1))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n (k + 1) [sufficient5] by DISCH_THEN
+    (fun th ->
+       DISCH_THEN ((o) MP_TAC (CONV_RULE (RAND_CONV (REWRITE_CONV [th]))))), hyp, sufficient6;
+  sum (1..k)
+  (\k.
+       (\m. sigma_s n m * d_term n m) k -
+       (\m. sigma_s n m * d_term n m) (k + 1)) =
+  (if 1 <= k
+   then (\m. sigma_s n m * d_term n m) 1 -
+        (\m. sigma_s n m * d_term n m) (k + 1)
+   else &0)
+  ==> ((-- &2 - &9 * &n pow 2 +
+        &3 * &k * &n -
+        &6 * &k pow 2 -
+        &n pow 4 -
+        &5 * &n pow 3 -
+        &6 * &k pow 3 -
+        &k * &n pow 3 +
+        &k * &n pow 2 +
+        &4 * &k pow 2 * &n pow 2 +
+        &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+       ((&n + &2) pow 3 * (&n + &2 + &k)) +
+       &2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k -
+      ss (n + 2) k =
+      sum (1..k)
+      (\m.
+           sigma_s n m * d_term n m -
+           sigma_s n (m + 1) * d_term n (m + 1))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n (k + 1) [sufficient4] by ASM_REWRITE_TAC [], hyp, sufficient5;
+  ((-- &2 - &9 * &n pow 2 +
+    &3 * &k * &n -
+    &6 * &k pow 2 -
+    &n pow 4 -
+    &5 * &n pow 3 -
+    &6 * &k pow 3 -
+    &k * &n pow 3 +
+    &k * &n pow 2 +
+    &4 * &k pow 2 * &n pow 2 +
+    &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+   ((&n + &2) pow 3 * (&n + &2 + &k)) +
+   &2 *
+   &k *
+   (&2 * &n + &3) *
+   (&k + &1) *
+   (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+  ss n k +
+  ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+  ss (n + 1) k -
+  ss (n + 2) k =
+  sum (1..k)
+  (\m. sigma_s n m * d_term n m - sigma_s n (m + 1) * d_term n (m + 1))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n (k + 1) [sufficient3] by MP_TAC
+    (SPECL [`1`; `k:num`]
+       (INST
+          [(`\m. sigma_s n m * d_term n m`,
+             `f:num->real`)] SUM_DIFFS)), hyp, sufficient4;
+  sum (1..k)
+  (\m.
+       ((-- &2 - &9 * &n pow 2 +
+         &3 * &k * &n -
+         &6 * &k pow 2 -
+         &n pow 4 -
+         &5 * &n pow 3 -
+         &6 * &k pow 3 -
+         &k * &n pow 3 +
+         &k * &n pow 2 +
+         &4 * &k pow 2 * &n pow 2 +
+         &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+        ((&n + &2) pow 3 * (&n + &2 + &k)) +
+        &2 *
+        &k *
+        (&2 * &n + &3) *
+        (&k + &1) *
+        (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+       d_term n m +
+       ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+       d_term (n + 1) m -
+       d_term (n + 2) m) =
+  sum (1..k)
+  (\m. sigma_s n m * d_term n m - sigma_s n (m + 1) * d_term n (m + 1))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n (k + 1) [sufficient2] by REWRITE_TAC [SSN2_LHS], sufficient3;
+  (1 <= k /\ k < n
+   ==> sum (1..k)
+       (\m.
+            ((-- &2 - &9 * &n pow 2 +
+              &3 * &k * &n -
+              &6 * &k pow 2 -
+              &n pow 4 -
+              &5 * &n pow 3 -
+              &6 * &k pow 3 -
+              &k * &n pow 3 +
+              &k * &n pow 2 +
+              &4 * &k pow 2 * &n pow 2 +
+              &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+             ((&n + &2) pow 3 * (&n + &2 + &k)) +
+             &2 *
+             &k *
+             (&2 * &n + &3) *
+             (&k + &1) *
+             (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+            d_term n m +
+            ((&2 * &n + &3) *
+             (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+            d_term (n + 1) m -
+            d_term (n + 2) m) =
+       sum (1..k)
+       (\m.
+            sigma_s n m * d_term n m -
+            sigma_s n (m + 1) * d_term n (m + 1)))
+  ==> ss (n + 2) k =
+      (-- &2 - &9 * &n pow 2 +
+       &3 * &k * &n -
+       &6 * &k pow 2 -
+       &n pow 4 -
+       &5 * &n pow 3 -
+       &6 * &k pow 3 -
+       &k * &n pow 3 +
+       &k * &n pow 2 +
+       &4 * &k pow 2 * &n pow 2 +
+       &2 * &k pow 2 * &n - &4 * &k pow 3 * &n - &k - &7 * &n) /
+      ((&n + &2) pow 3 * (&n + &2 + &k)) *
+      ss n k +
+      ((&2 * &n + &3) * (&n pow 2 + &3 * &n + &3) / (&n + &2) pow 3) *
+      ss (n + 1) k +
+      (&2 *
+       &k *
+       (&2 * &n + &3) *
+       (&k + &1) *
+       (-- &n + &k) / ((&n + &2) pow 3 * (&n + &2 + &k))) *
+      ss n (k + 1) [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC (SPECL [`n:num`; `k:num`] SSN2_SUMEQ), hyp, sufficient;
+|miz}));;
 
 (* ---- v=cc*ss recurrences (vv, V_SK2, V_SNSK, V_SN2) ---- *)
 let vv = new_definition `vv n k = cc n k * ss n k`;;
 
 (* The order-2 k-recurrence recorded as Sk2 in include/ann_v.v. *)
-let V_SK2 = prove
+let V_SK2 = Miz3_inline.prove
  (`!n k. k + 1 < n ==> vv n (k+2) = (--(&1) * (&n + &2 + &k) * (--(&n) + &k + &1) * (&n + &1 + &k) pow 2 * (--(&n) + &k) pow 2 / ((&k + &1) * (&k + &2) pow 5)) * vv n k + ((&n + &2 + &k) * (--(&n) + &k + &1) * (&2 * &k pow 3 + &8 * &k pow 2 + &11 * &k + &5 - &k * &n - &k * &n pow 2 - &2 * &n pow 2 - &2 * &n) / (&k + &2) pow 5) * vv n (k+1)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[vv] THEN
-  MP_TAC(SPECL[`n:num`;`k:num`] SS_SK2) THEN ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-  SUBST1_TAC(ARITH_RULE `k + 2 = (k + 1) + 1`) THEN REWRITE_TAC[CC_STEP_K] THEN
-  MP_TAC(SPECL[`n:num`;`k+1`] CC_STEP_K) THEN REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-  MP_TAC(SPECL[`n:num`;`k:num`] CC_STEP_K) THEN DISCH_THEN SUBST1_TAC THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-  SUBGOAL_THEN `~(&k + &1 = &0) /\ ~(&k + &2 = &0) /\ ~(&n + &2 + &k = &0) /\ ~(--(&n) + &k + &1 = &0)` MP_TAC THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-    SUBGOAL_THEN `&k + &1 < &n` MP_TAC THENL
-     [REWRITE_TAC[REAL_OF_NUM_ADD; REAL_OF_NUM_LT] THEN ASM_ARITH_TAC; REAL_ARITH_TAC];
-    REWRITE_TAC[GSYM REAL_OF_NUM_ADD; REAL_ARITH `(&k + &1) + &1 = &k + &2`] THEN CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:1156:4:V_SK2:0", {miz|!n k.
+    k + 1 < n
+    ==> vv n (k + 2) =
+        real_add
+        (real_mul
+         (real_mul (real_neg (real_of_num 1))
+         (real_mul
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_add (real_neg (real_of_num n))
+          (real_add (real_of_num k) (real_of_num 1)))
+         (real_mul
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+         (real_div
+          (real_pow
+           (real_add (real_neg (real_of_num n)) (real_of_num k))
+          2)
+         (real_mul (real_add (real_of_num k) (real_of_num 1))
+         (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+        (vv n k))
+        (real_mul
+         (real_mul
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_add (real_neg (real_of_num n))
+          (real_add (real_of_num k) (real_of_num 1)))
+         (real_div
+          (real_add
+           (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+          (real_add
+           (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+          (real_add (real_mul (real_of_num 11) (real_of_num k))
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_sub (real_of_num 5)
+             (real_mul (real_of_num k) (real_of_num n)))
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+           (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+          (real_mul (real_of_num 2) (real_of_num n))))))
+         (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+        (vv n (k + 1))) [1]
+proof
+  let n k be num;
+  assume k + 1 < n [2];
+  real_lt (real_add (real_of_num k) (real_of_num 1)) (real_of_num n) [3]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_LT]),2,2;
+  real_lt (real_add (real_of_num k) (real_of_num 1)) (real_of_num n)
+  ==> ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+      ~(real_add (real_of_num k) (real_of_num 2) = (real_of_num 0)) /\
+      ~(real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)) =
+        (real_of_num 0)) /\
+      ~(real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)) =
+        (real_of_num 0)) [4] by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),2;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_of_num k) (real_of_num 2) = (real_of_num 0)) /\
+  ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+  ~(real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)) =
+    (real_of_num 0)) [5]
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "&k + &1 < &n") MP_TAC),2,3,4;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_of_num k) (real_of_num 2) = (real_of_num 0)) /\
+  ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+  ~(real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)) =
+    (real_of_num 0))
+  ==> real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_add (real_of_num k) (real_of_num 1)) 2))
+         (real_sub (real_of_num n)
+         (real_add (real_of_num k) (real_of_num 1))))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 4))
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 2))
+         (real_sub (real_of_num n) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+      (cc n k)))
+      (real_add
+       (real_mul
+        (real_div
+         (real_mul (real_neg (real_of_num 1))
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+        (real_mul (real_add (real_of_num k) (real_of_num 2))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1))))))
+       (ss n k))
+      (real_mul
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_mul (real_add (real_of_num k) (real_of_num 2))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_add (real_neg (real_of_num n))
+       (real_add (real_of_num k) (real_of_num 1))))))
+      (ss n (k + 1)))) =
+      real_add
+      (real_mul
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k))
+        2)
+       (real_mul (real_add (real_of_num k) (real_of_num 1))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+      (real_mul (cc n k) (ss n k)))
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+      (real_mul
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_pow (real_of_num n) 2)
+           (real_pow (real_of_num k) 2))
+          (real_sub (real_of_num n) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+       (cc n k))
+      (ss n (k + 1)))) [6]
+    by MIZ3_HOL_CONTEXT [""] (CONV_TAC REAL_FIELD),2;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_of_num k) (real_of_num 2) = (real_of_num 0)) /\
+  ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+  ~(real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)) =
+    (real_of_num 0))
+  ==> real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_add (real_of_num k) (real_of_num 1)) 2))
+         (real_sub (real_of_num n)
+         (real_add (real_of_num k) (real_of_num 1))))
+        2)
+       (real_pow
+        (real_add (real_add (real_of_num k) (real_of_num 1))
+        (real_of_num 1))
+       4))
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 2))
+         (real_sub (real_of_num n) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+      (cc n k)))
+      (real_add
+       (real_mul
+        (real_div
+         (real_mul (real_neg (real_of_num 1))
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+        (real_mul (real_add (real_of_num k) (real_of_num 2))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1))))))
+       (ss n k))
+      (real_mul
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_mul (real_add (real_of_num k) (real_of_num 2))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_add (real_neg (real_of_num n))
+       (real_add (real_of_num k) (real_of_num 1))))))
+      (ss n (k + 1)))) =
+      real_add
+      (real_mul
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k))
+        2)
+       (real_mul (real_add (real_of_num k) (real_of_num 1))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+      (real_mul (cc n k) (ss n k)))
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+      (real_mul
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_pow (real_of_num n) 2)
+           (real_pow (real_of_num k) 2))
+          (real_sub (real_of_num n) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+       (cc n k))
+      (ss n (k + 1)))) [7]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
+  [GSYM REAL_OF_NUM_ADD; REAL_ARITH (parse_term "(&k + &1) + &1 = &k + &2")]),2,6;
+  real_mul
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add
+      (real_sub (real_pow (real_of_num n) 2)
+      (real_pow (real_add (real_of_num k) (real_of_num 1)) 2))
+     (real_sub (real_of_num n)
+     (real_add (real_of_num k) (real_of_num 1))))
+    2)
+   (real_pow
+    (real_add (real_add (real_of_num k) (real_of_num 1))
+    (real_of_num 1))
+   4))
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add
+      (real_sub (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 2))
+     (real_sub (real_of_num n) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+  (cc n k)))
+  (real_add
+   (real_mul
+    (real_div
+     (real_mul (real_neg (real_of_num 1))
+     (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 2))
+    (real_mul
+     (real_add (real_of_num n)
+     (real_add (real_of_num 2) (real_of_num k)))
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1))))))
+   (ss n k))
+  (real_mul
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_mul (real_add (real_of_num k) (real_of_num 2))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_add (real_neg (real_of_num n))
+   (real_add (real_of_num k) (real_of_num 1))))))
+  (ss n (k + 1)))) =
+  real_add
+  (real_mul
+   (real_mul (real_neg (real_of_num 1))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_mul
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_div
+    (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k)) 2)
+   (real_mul (real_add (real_of_num k) (real_of_num 1))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+  (real_mul (cc n k) (ss n k)))
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+  (real_mul
+   (real_mul
+    (real_div
+     (real_pow
+      (real_add
+       (real_sub (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 2))
+      (real_sub (real_of_num n) (real_of_num k)))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+   (cc n k))
+  (ss n (k + 1)))) [8] by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
+  (parse_term
+     "~(&k + &1 = &0) /\\ ~(&k + &2 = &0) /\\ ~(&n + &2 + &k = &0) /\\ ~(--(&n) + &k + &1 = &0)")
+  MP_TAC),2,5,7;
+  real_mul
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add
+      (real_sub (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num (k + 1)) 2))
+     (real_sub (real_of_num n) (real_of_num (k + 1))))
+    2)
+   (real_pow (real_add (real_of_num (k + 1)) (real_of_num 1)) 4))
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add
+      (real_sub (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 2))
+     (real_sub (real_of_num n) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+  (cc n k)))
+  (real_add
+   (real_mul
+    (real_div
+     (real_mul (real_neg (real_of_num 1))
+     (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 2))
+    (real_mul
+     (real_add (real_of_num n)
+     (real_add (real_of_num 2) (real_of_num k)))
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1))))))
+   (ss n k))
+  (real_mul
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_mul (real_add (real_of_num k) (real_of_num 2))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_add (real_neg (real_of_num n))
+   (real_add (real_of_num k) (real_of_num 1))))))
+  (ss n (k + 1)))) =
+  real_add
+  (real_mul
+   (real_mul (real_neg (real_of_num 1))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_mul
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_div
+    (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k)) 2)
+   (real_mul (real_add (real_of_num k) (real_of_num 1))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+  (real_mul (cc n k) (ss n k)))
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+  (real_mul
+   (real_mul
+    (real_div
+     (real_pow
+      (real_add
+       (real_sub (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 2))
+      (real_sub (real_of_num n) (real_of_num k)))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+   (cc n k))
+  (ss n (k + 1)))) [9]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),2,8;
+  cc n (k + 1) =
+  real_mul
+  (real_div
+   (real_pow
+    (real_add
+     (real_sub (real_pow (real_of_num n) 2)
+     (real_pow (real_of_num k) 2))
+    (real_sub (real_of_num n) (real_of_num k)))
+   2)
+  (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+  (cc n k)
+  ==> real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num (k + 1)) 2))
+         (real_sub (real_of_num n) (real_of_num (k + 1))))
+        2)
+       (real_pow (real_add (real_of_num (k + 1)) (real_of_num 1)) 4))
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 2))
+         (real_sub (real_of_num n) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+      (cc n k)))
+      (real_add
+       (real_mul
+        (real_div
+         (real_mul (real_neg (real_of_num 1))
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+        (real_mul (real_add (real_of_num k) (real_of_num 2))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1))))))
+       (ss n k))
+      (real_mul
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_mul (real_add (real_of_num k) (real_of_num 2))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_add (real_neg (real_of_num n))
+       (real_add (real_of_num k) (real_of_num 1))))))
+      (ss n (k + 1)))) =
+      real_add
+      (real_mul
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k))
+        2)
+       (real_mul (real_add (real_of_num k) (real_of_num 1))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+      (real_mul (cc n k) (ss n k)))
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+      (real_mul
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_pow (real_of_num n) 2)
+           (real_pow (real_of_num k) 2))
+          (real_sub (real_of_num n) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+       (cc n k))
+      (ss n (k + 1)))) [10]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),2,9;
+  cc n ((k + 1) + 1) =
+  real_mul
+  (real_div
+   (real_pow
+    (real_add
+     (real_sub (real_pow (real_of_num n) 2)
+     (real_pow (real_of_num (k + 1)) 2))
+    (real_sub (real_of_num n) (real_of_num (k + 1))))
+   2)
+  (real_pow (real_add (real_of_num (k + 1)) (real_of_num 1)) 4))
+  (cc n (k + 1))
+  ==> real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num (k + 1)) 2))
+         (real_sub (real_of_num n) (real_of_num (k + 1))))
+        2)
+       (real_pow (real_add (real_of_num (k + 1)) (real_of_num 1)) 4))
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 2))
+         (real_sub (real_of_num n) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+      (cc n k)))
+      (real_add
+       (real_mul
+        (real_div
+         (real_mul (real_neg (real_of_num 1))
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+        (real_mul (real_add (real_of_num k) (real_of_num 2))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1))))))
+       (ss n k))
+      (real_mul
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_mul (real_add (real_of_num k) (real_of_num 2))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_add (real_neg (real_of_num n))
+       (real_add (real_of_num k) (real_of_num 1))))))
+      (ss n (k + 1)))) =
+      real_add
+      (real_mul
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k))
+        2)
+       (real_mul (real_add (real_of_num k) (real_of_num 1))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+      (real_mul (cc n k) (ss n k)))
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+      (real_mul
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_pow (real_of_num n) 2)
+           (real_pow (real_of_num k) 2))
+          (real_sub (real_of_num n) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+       (cc n k))
+      (ss n (k + 1)))) [11]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),2,9;
+  real_mul (cc n ((k + 1) + 1))
+  (real_add
+   (real_mul
+    (real_div
+     (real_mul (real_neg (real_of_num 1))
+     (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 2))
+    (real_mul
+     (real_add (real_of_num n)
+     (real_add (real_of_num 2) (real_of_num k)))
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1))))))
+   (ss n k))
+  (real_mul
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_mul (real_add (real_of_num k) (real_of_num 2))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_add (real_neg (real_of_num n))
+   (real_add (real_of_num k) (real_of_num 1))))))
+  (ss n (k + 1)))) =
+  real_add
+  (real_mul
+   (real_mul (real_neg (real_of_num 1))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_mul
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_div
+    (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k)) 2)
+   (real_mul (real_add (real_of_num k) (real_of_num 1))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+  (real_mul (cc n k) (ss n k)))
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+  (real_mul (cc n (k + 1)) (ss n (k + 1)))) [12]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CC_STEP_K]),2,9;
+  real_mul (cc n (k + 2))
+  (real_add
+   (real_mul
+    (real_div
+     (real_mul (real_neg (real_of_num 1))
+     (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+    (real_mul (real_add (real_of_num k) (real_of_num 2))
+    (real_mul
+     (real_add (real_of_num n)
+     (real_add (real_of_num 2) (real_of_num k)))
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1))))))
+   (ss n k))
+  (real_mul
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_mul (real_add (real_of_num k) (real_of_num 2))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_add (real_neg (real_of_num n))
+   (real_add (real_of_num k) (real_of_num 1))))))
+  (ss n (k + 1)))) =
+  real_add
+  (real_mul
+   (real_mul (real_neg (real_of_num 1))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_mul
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_div
+    (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k)) 2)
+   (real_mul (real_add (real_of_num k) (real_of_num 1))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+  (real_mul (cc n k) (ss n k)))
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+  (real_mul (cc n (k + 1)) (ss n (k + 1)))) [13]
+    by MIZ3_HOL_BRANCHES [""] 1 (SUBST1_TAC (ARITH_RULE (parse_term "k + 2 = (k + 1) + 1"))),2,12;
+  ss n (k + 2) =
+  real_add
+  (real_mul
+   (real_div
+    (real_mul (real_neg (real_of_num 1))
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+   (real_mul (real_add (real_of_num k) (real_of_num 2))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_add (real_neg (real_of_num n))
+   (real_add (real_of_num k) (real_of_num 1))))))
+  (ss n k))
+  (real_mul
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_mul (real_add (real_of_num k) (real_of_num 2))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_add (real_neg (real_of_num n))
+   (real_add (real_of_num k) (real_of_num 1))))))
+  (ss n (k + 1)))
+  ==> real_mul (cc n (k + 2)) (ss n (k + 2)) =
+      real_add
+      (real_mul
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k))
+        2)
+       (real_mul (real_add (real_of_num k) (real_of_num 1))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+      (real_mul (cc n k) (ss n k)))
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+      (real_mul (cc n (k + 1)) (ss n (k + 1)))) [14]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),2,13;
+  (k + 1 < n
+   ==> ss n (k + 2) =
+       real_add
+       (real_mul
+        (real_div
+         (real_mul (real_neg (real_of_num 1))
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 3))
+        (real_mul (real_add (real_of_num k) (real_of_num 2))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1))))))
+       (ss n k))
+       (real_mul
+        (real_div
+         (real_add
+          (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+         (real_add
+          (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+         (real_add (real_mul (real_of_num 11) (real_of_num k))
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_sub (real_of_num 5)
+            (real_mul (real_of_num k) (real_of_num n)))
+           (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+          (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_of_num n))))))
+        (real_mul (real_add (real_of_num k) (real_of_num 2))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1))))))
+       (ss n (k + 1))))
+  ==> real_mul (cc n (k + 2)) (ss n (k + 2)) =
+      real_add
+      (real_mul
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k))
+        2)
+       (real_mul (real_add (real_of_num k) (real_of_num 1))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+      (real_mul (cc n k) (ss n k)))
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+      (real_mul (cc n (k + 1)) (ss n (k + 1)))) [15]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),2,14;
+  real_mul (cc n (k + 2)) (ss n (k + 2)) =
+  real_add
+  (real_mul
+   (real_mul (real_neg (real_of_num 1))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_mul
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_div
+    (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k)) 2)
+   (real_mul (real_add (real_of_num k) (real_of_num 1))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+  (real_mul (cc n k) (ss n k)))
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+  (real_mul (cc n (k + 1)) (ss n (k + 1)))) [16]
+    by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPECL [parse_term "n:num"; parse_term "k:num"] SS_SK2)),2,15;
+qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [vv]),2,16;
+|miz}));;
 
 (* Clean cc ratio helpers for k < n, avoiding the conditional in CC_STEP_N. *)
-let CC_NR = prove
+let CC_NR = Miz3_inline.prove
  (`!n k. k < n ==> cc (n+1) k = (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[CC_STEP_N] THEN COND_CASES_TAC THENL [ASM_ARITH_TAC; REWRITE_TAC[]]);;
+  ("@binding:Examples/apery.ml:1171:4:CC_NR:0", {miz|!n k. (k < n
+==> cc (n + 1) k = (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k)
+proof
+  let n k be num;
+  assume k < n [hyp];
+  (if k = n + 1
+   then &4 * &(binom (2 * n + 1,n + 1)) pow 2
+   else (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k) =
+  (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k [sufficient]
+  proof
+    cases;
+    suppose k = n + 1 [case_hyp];
+      &4 * &(binom (2 * n + 1,n + 1)) pow 2 =
+      (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k [reduced] by ASM_ARITH_TAC, hyp, case_hyp;
+    qed by REWRITE_TAC, case_hyp, reduced;
+    suppose ~(k = n + 1) [case_hyp2];
+    qed by REWRITE_TAC, case_hyp2;
+  end;
+qed by REWRITE_TAC [CC_STEP_N], sufficient;
+|miz}));;
 
-let CC_N2R = prove
+let CC_N2R = Miz3_inline.prove
  (`!n k. k < n ==> cc (n+2) k = (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 * ((&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k)`,
-  REPEAT STRIP_TAC THEN SUBST1_TAC(ARITH_RULE `n + 2 = (n + 1) + 1`) THEN
-  MP_TAC(SPECL[`n+1`;`k:num`] CC_NR) THEN ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN SUBST1_TAC THEN MP_TAC(SPECL[`n:num`;`k:num`] CC_NR) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-  REWRITE_TAC[REAL_ARITH `(&n + &1) + &1 = &n + &2`; REAL_ARITH `(&n + &1) + &1 + &k = &n + &2 + &k`;
-              REAL_ARITH `(&n + &1) + &1 - &k = &n + &2 - &k`]);;
+  ("@binding:Examples/apery.ml:1175:4:CC_N2R:0", {miz|!n k. (k < n
+==> cc (n + 2) k =
+    (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+    (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+    cc n k)
+proof
+  let n k be num;
+  assume k < n [hyp];
+  k < n + 1 [first] by ASM_ARITH_TAC, hyp;
+  cc ((n + 1) + 1) k =
+  (&(n + 1) + &1 + &k) pow 2 / (&(n + 1) + &1 - &k) pow 2 * cc (n + 1) k
+  ==> cc ((n + 1) + 1) k =
+      (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+      (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+      cc n k [second]
+  proof
+    (&(n + 1) + &1 + &k) pow 2 / (&(n + 1) + &1 - &k) pow 2 *
+    (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+    cc n k =
+    (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+    (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+    cc n k [sufficient6] by REWRITE_TAC [GSYM REAL_OF_NUM_ADD; REAL_ARITH `(&n + &1) + &1 = &n + &2`; REAL_ARITH `(&n + &1) + &1 + &k = &n + &2 + &k`; REAL_ARITH `(&n + &1) + &1 - &k = &n + &2 - &k`];
+    cc (n + 1) k = (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k
+    ==> (&(n + 1) + &1 + &k) pow 2 / (&(n + 1) + &1 - &k) pow 2 *
+        cc (n + 1) k =
+        (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+        (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+        cc n k [sufficient5] by DISCH_THEN SUBST1_TAC, hyp, sufficient6;
+    (k < n
+     ==> cc (n + 1) k =
+         (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 * cc n k)
+    ==> (&(n + 1) + &1 + &k) pow 2 / (&(n + 1) + &1 - &k) pow 2 *
+        cc (n + 1) k =
+        (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+        (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+        cc n k [sufficient4] by ASM_REWRITE_TAC [], hyp, sufficient5;
+    (&(n + 1) + &1 + &k) pow 2 / (&(n + 1) + &1 - &k) pow 2 * cc (n + 1) k =
+    (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+    (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+    cc n k [sufficient3] by MP_TAC (SPECL [`n:num`; `k:num`] CC_NR), hyp, sufficient4;
+  qed by DISCH_THEN SUBST1_TAC, hyp, sufficient3;
+  (k < n + 1
+   ==> cc ((n + 1) + 1) k =
+       (&(n + 1) + &1 + &k) pow 2 / (&(n + 1) + &1 - &k) pow 2 *
+       cc (n + 1) k)
+  ==> cc ((n + 1) + 1) k =
+      (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+      (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+      cc n k [sufficient2] by ANTS_TAC, hyp, first, second;
+  cc ((n + 1) + 1) k =
+  (&n + &2 + &k) pow 2 / (&n + &2 - &k) pow 2 *
+  (&n + &1 + &k) pow 2 / (&n + &1 - &k) pow 2 *
+  cc n k [sufficient] by MP_TAC (SPECL [`n+1`; `k:num`] CC_NR), hyp, sufficient2;
+qed by SUBST1_TAC (ARITH_RULE `n + 2 = (n + 1) + 1`), hyp, sufficient;
+|miz}));;
 
 (* V_SNSK is order 2 in (n,k). Reduce the cc ratios to cc n k and use *)
 (* SS_SNSK; the remaining atoms are ss n k, ss(n+1) k and ss n (k+1). *)
-let V_SNSK = prove
+let V_SNSK = Miz3_inline.prove
  (`!n k. k < n ==> vv (n+1) (k+1) = ((&n + &2 + &k) * (--(&n) + &k) * (&n + &1 + &k) pow 2 / (&k + &1) pow 4) * vv n k + ((&n + &2 + &k) pow 2 * (--(&n) - &1 + &k) pow 2 / (&k + &1) pow 4) * vv (n+1) k + ((--(&n) - &2 - &k) / (--(&n) + &k)) * vv n (k+1)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[vv] THEN
-  MP_TAC(SPECL[`n:num`;`k:num`] SS_SNSK) THEN ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-  REWRITE_TAC[CC_STEP_K] THEN
-  MP_TAC(SPECL[`n:num`;`k:num`] CC_NR) THEN ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-  REWRITE_TAC[CC_STEP_K; GSYM REAL_OF_NUM_ADD] THEN
-  SUBGOAL_THEN `~(&k + &1 = &0) /\ ~(&n + &2 + &k = &0) /\ ~(&n + &1 - &k = &0) /\ ~(--(&n) + &k = &0)` MP_TAC THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-    SUBGOAL_THEN `&k < &n` MP_TAC THENL
-     [REWRITE_TAC[REAL_OF_NUM_LT] THEN ASM_ARITH_TAC; REAL_ARITH_TAC];
-    REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:1186:4:V_SNSK:0", {miz|!n k.
+    k < n
+    ==> vv (n + 1) (k + 1) =
+        real_add
+        (real_mul
+         (real_mul
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_add (real_neg (real_of_num n)) (real_of_num k))
+         (real_div
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+        (vv n k))
+        (real_add
+         (real_mul
+          (real_mul
+           (real_pow
+            (real_add (real_of_num n)
+            (real_add (real_of_num 2) (real_of_num k)))
+           2)
+          (real_div
+           (real_pow
+            (real_add
+             (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+            (real_of_num k))
+           2)
+          (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+         (vv (n + 1) k))
+        (real_mul
+         (real_div
+          (real_sub
+           (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+          (real_of_num k))
+         (real_add (real_neg (real_of_num n)) (real_of_num k)))
+        (vv n (k + 1)))) [1]
+proof
+  let n k be num;
+  assume k < n [2];
+  real_lt (real_of_num k) (real_of_num n) [3]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_OF_NUM_LT]),2,2;
+  real_lt (real_of_num k) (real_of_num n)
+  ==> ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+      ~(real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)) =
+        (real_of_num 0)) /\
+      ~(real_add (real_of_num n)
+        (real_sub (real_of_num 1) (real_of_num k)) =
+        (real_of_num 0)) /\
+      ~(real_add (real_neg (real_of_num n)) (real_of_num k) =
+        (real_of_num 0)) [4] by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),2;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+  ~(real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)) =
+    (real_of_num 0)) /\
+  ~(real_add (real_neg (real_of_num n)) (real_of_num k) =
+    (real_of_num 0)) [5]
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "&k < &n") MP_TAC),2,3,4;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_of_num n) (real_add (real_of_num 2) (real_of_num k)) =
+    (real_of_num 0)) /\
+  ~(real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)) =
+    (real_of_num 0)) /\
+  ~(real_add (real_neg (real_of_num n)) (real_of_num k) =
+    (real_of_num 0))
+  ==> real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub
+           (real_pow (real_add (real_of_num n) (real_of_num 1)) 2)
+          (real_pow (real_of_num k) 2))
+         (real_sub (real_add (real_of_num n) (real_of_num 1))
+         (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow
+        (real_add (real_of_num n)
+        (real_sub (real_of_num 1) (real_of_num k)))
+       2))
+      (cc n k)))
+      (real_add
+       (real_mul
+        (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k))))
+       (ss n k))
+      (real_add (ss (n + 1) k)
+      (real_mul
+       (real_div (real_sub (real_of_num n) (real_of_num k))
+       (real_add (real_of_num n)
+       (real_add (real_of_num 2) (real_of_num k))))
+      (ss n (k + 1))))) =
+      real_add
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+      (real_mul (cc n k) (ss n k)))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (real_mul
+        (real_mul
+         (real_div
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+         (real_pow
+          (real_add (real_of_num n)
+          (real_sub (real_of_num 1) (real_of_num k)))
+         2))
+        (cc n k))
+       (ss (n + 1) k)))
+      (real_mul
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (real_mul
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_pow (real_of_num n) 2)
+           (real_pow (real_of_num k) 2))
+          (real_sub (real_of_num n) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+       (cc n k))
+      (ss n (k + 1))))) [6]
+    by MIZ3_HOL_CONTEXT [""] (CONV_TAC REAL_FIELD),2;
+  real_mul
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add
+      (real_sub (real_pow (real_add (real_of_num n) (real_of_num 1)) 2)
+      (real_pow (real_of_num k) 2))
+     (real_sub (real_add (real_of_num n) (real_of_num 1))
+     (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 1) (real_of_num k)))
+   2))
+  (cc n k)))
+  (real_add
+   (real_mul
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k))))
+   (ss n k))
+  (real_add (ss (n + 1) k)
+  (real_mul
+   (real_div (real_sub (real_of_num n) (real_of_num k))
+   (real_add (real_of_num n)
+   (real_add (real_of_num 2) (real_of_num k))))
+  (ss n (k + 1))))) =
+  real_add
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+  (real_mul (cc n k) (ss n k)))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 2) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow
+      (real_add (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+      (real_of_num k))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+   (real_mul
+    (real_mul
+     (real_div
+      (real_pow
+       (real_add (real_of_num n)
+       (real_add (real_of_num 1) (real_of_num k)))
+      2)
+     (real_pow
+      (real_add (real_of_num n)
+      (real_sub (real_of_num 1) (real_of_num k)))
+     2))
+    (cc n k))
+   (ss (n + 1) k)))
+  (real_mul
+   (real_div
+    (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+    (real_of_num k))
+   (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (real_mul
+   (real_mul
+    (real_div
+     (real_pow
+      (real_add
+       (real_sub (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 2))
+      (real_sub (real_of_num n) (real_of_num k)))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+   (cc n k))
+  (ss n (k + 1))))) [7] by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
+  (parse_term
+     "~(&k + &1 = &0) /\\ ~(&n + &2 + &k = &0) /\\ ~(&n + &1 - &k = &0) /\\ ~(--(&n) + &k = &0)")
+  MP_TAC),2,5,6;
+  real_mul
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add
+      (real_sub (real_pow (real_of_num (n + 1)) 2)
+      (real_pow (real_of_num k) 2))
+     (real_sub (real_of_num (n + 1)) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 1) (real_of_num k)))
+   2))
+  (cc n k)))
+  (real_add
+   (real_mul
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k))))
+   (ss n k))
+  (real_add (ss (n + 1) k)
+  (real_mul
+   (real_div (real_sub (real_of_num n) (real_of_num k))
+   (real_add (real_of_num n)
+   (real_add (real_of_num 2) (real_of_num k))))
+  (ss n (k + 1))))) =
+  real_add
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+  (real_mul (cc n k) (ss n k)))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 2) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow
+      (real_add (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+      (real_of_num k))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+   (real_mul
+    (real_mul
+     (real_div
+      (real_pow
+       (real_add (real_of_num n)
+       (real_add (real_of_num 1) (real_of_num k)))
+      2)
+     (real_pow
+      (real_add (real_of_num n)
+      (real_sub (real_of_num 1) (real_of_num k)))
+     2))
+    (cc n k))
+   (ss (n + 1) k)))
+  (real_mul
+   (real_div
+    (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+    (real_of_num k))
+   (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (real_mul
+   (real_mul
+    (real_div
+     (real_pow
+      (real_add
+       (real_sub (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 2))
+      (real_sub (real_of_num n) (real_of_num k)))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+   (cc n k))
+  (ss n (k + 1))))) [8]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CC_STEP_K; GSYM REAL_OF_NUM_ADD]),2,7;
+  cc (n + 1) k =
+  real_mul
+  (real_div
+   (real_pow
+    (real_add (real_of_num n)
+    (real_add (real_of_num 1) (real_of_num k)))
+   2)
+  (real_pow
+   (real_add (real_of_num n)
+   (real_sub (real_of_num 1) (real_of_num k)))
+  2))
+  (cc n k)
+  ==> real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num (n + 1)) 2)
+          (real_pow (real_of_num k) 2))
+         (real_sub (real_of_num (n + 1)) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+      (cc (n + 1) k))
+      (real_add
+       (real_mul
+        (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k))))
+       (ss n k))
+      (real_add (ss (n + 1) k)
+      (real_mul
+       (real_div (real_sub (real_of_num n) (real_of_num k))
+       (real_add (real_of_num n)
+       (real_add (real_of_num 2) (real_of_num k))))
+      (ss n (k + 1))))) =
+      real_add
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+      (real_mul (cc n k) (ss n k)))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (real_mul (cc (n + 1) k) (ss (n + 1) k)))
+      (real_mul
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (real_mul
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_pow (real_of_num n) 2)
+           (real_pow (real_of_num k) 2))
+          (real_sub (real_of_num n) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+       (cc n k))
+      (ss n (k + 1))))) [9]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),2,8;
+  (k < n
+   ==> cc (n + 1) k =
+       real_mul
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow
+        (real_add (real_of_num n)
+        (real_sub (real_of_num 1) (real_of_num k)))
+       2))
+       (cc n k))
+  ==> real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_pow (real_of_num (n + 1)) 2)
+          (real_pow (real_of_num k) 2))
+         (real_sub (real_of_num (n + 1)) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+      (cc (n + 1) k))
+      (real_add
+       (real_mul
+        (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k))))
+       (ss n k))
+      (real_add (ss (n + 1) k)
+      (real_mul
+       (real_div (real_sub (real_of_num n) (real_of_num k))
+       (real_add (real_of_num n)
+       (real_add (real_of_num 2) (real_of_num k))))
+      (ss n (k + 1))))) =
+      real_add
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+      (real_mul (cc n k) (ss n k)))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (real_mul (cc (n + 1) k) (ss (n + 1) k)))
+      (real_mul
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (real_mul
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_pow (real_of_num n) 2)
+           (real_pow (real_of_num k) 2))
+          (real_sub (real_of_num n) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+       (cc n k))
+      (ss n (k + 1))))) [10]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),2,9;
+  real_mul
+  (real_mul
+   (real_div
+    (real_pow
+     (real_add
+      (real_sub (real_pow (real_of_num (n + 1)) 2)
+      (real_pow (real_of_num k) 2))
+     (real_sub (real_of_num (n + 1)) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+  (cc (n + 1) k))
+  (real_add
+   (real_mul
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k))))
+   (ss n k))
+  (real_add (ss (n + 1) k)
+  (real_mul
+   (real_div (real_sub (real_of_num n) (real_of_num k))
+   (real_add (real_of_num n)
+   (real_add (real_of_num 2) (real_of_num k))))
+  (ss n (k + 1))))) =
+  real_add
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+  (real_mul (cc n k) (ss n k)))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 2) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow
+      (real_add (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+      (real_of_num k))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+   (real_mul (cc (n + 1) k) (ss (n + 1) k)))
+  (real_mul
+   (real_div
+    (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+    (real_of_num k))
+   (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (real_mul
+   (real_mul
+    (real_div
+     (real_pow
+      (real_add
+       (real_sub (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 2))
+      (real_sub (real_of_num n) (real_of_num k)))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+   (cc n k))
+  (ss n (k + 1))))) [11]
+    by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPECL [parse_term "n:num"; parse_term "k:num"] CC_NR)),2,10;
+  real_mul (cc (n + 1) (k + 1))
+  (real_add
+   (real_mul
+    (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k))))
+   (ss n k))
+  (real_add (ss (n + 1) k)
+  (real_mul
+   (real_div (real_sub (real_of_num n) (real_of_num k))
+   (real_add (real_of_num n)
+   (real_add (real_of_num 2) (real_of_num k))))
+  (ss n (k + 1))))) =
+  real_add
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+  (real_mul (cc n k) (ss n k)))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 2) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow
+      (real_add (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+      (real_of_num k))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+   (real_mul (cc (n + 1) k) (ss (n + 1) k)))
+  (real_mul
+   (real_div
+    (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+    (real_of_num k))
+   (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (real_mul (cc n (k + 1)) (ss n (k + 1))))) [12]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CC_STEP_K]),2,11;
+  ss (n + 1) (k + 1) =
+  real_add
+  (real_mul
+   (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+   (real_add (real_of_num n)
+   (real_add (real_of_num 2) (real_of_num k))))
+  (ss n k))
+  (real_add (ss (n + 1) k)
+  (real_mul
+   (real_div (real_sub (real_of_num n) (real_of_num k))
+   (real_add (real_of_num n)
+   (real_add (real_of_num 2) (real_of_num k))))
+  (ss n (k + 1))))
+  ==> real_mul (cc (n + 1) (k + 1)) (ss (n + 1) (k + 1)) =
+      real_add
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+      (real_mul (cc n k) (ss n k)))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (real_mul (cc (n + 1) k) (ss (n + 1) k)))
+      (real_mul
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (real_mul (cc n (k + 1)) (ss n (k + 1))))) [13]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),2,12;
+  (k < n
+   ==> ss (n + 1) (k + 1) =
+       real_add
+       (real_mul
+        (real_div (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k))))
+       (ss n k))
+       (real_add (ss (n + 1) k)
+       (real_mul
+        (real_div (real_sub (real_of_num n) (real_of_num k))
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k))))
+       (ss n (k + 1)))))
+  ==> real_mul (cc (n + 1) (k + 1)) (ss (n + 1) (k + 1)) =
+      real_add
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+      (real_mul (cc n k) (ss n k)))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (real_mul (cc (n + 1) k) (ss (n + 1) k)))
+      (real_mul
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (real_mul (cc n (k + 1)) (ss n (k + 1))))) [14]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),2,13;
+  real_mul (cc (n + 1) (k + 1)) (ss (n + 1) (k + 1)) =
+  real_add
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+  (real_mul (cc n k) (ss n k)))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 2) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow
+      (real_add (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+      (real_of_num k))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+   (real_mul (cc (n + 1) k) (ss (n + 1) k)))
+  (real_mul
+   (real_div
+    (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+    (real_of_num k))
+   (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (real_mul (cc n (k + 1)) (ss n (k + 1))))) [15]
+    by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPECL [parse_term "n:num"; parse_term "k:num"] SS_SNSK)),2,14;
+qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [vv]),2,15;
+|miz}));;
 
 (* V_SN2 is order 2 in n. Normalize sign-equal squared denominators before   *)
 (* REAL_FIELD to reduce the denominator set.                                 *)
@@ -7720,69 +12732,1660 @@ let V_SN2_CL = prove
  (`1 <= k /\ (k:num) < n ==> ((&n + &2) pow 3 * (&n + &1 - &k) pow 2 * (&n + &2 - &k) pow 2 * (-- &n + &k)) * vv (n + 2) k = (&n pow 8 + &3 * &n pow 7 * &k - &2 * &n pow 6 * &k pow 2 - &6 * &n pow 5 * &k pow 3 + &5 * &n pow 4 * &k pow 4 + &7 * &n pow 3 * &k pow 5 - &4 * &n pow 2 * &k pow 6 - &4 * &n * &k pow 7 + &9 * &n pow 7 + &17 * &n pow 6 * &k - &20 * &n pow 5 * &k pow 2 - &16 * &n pow 4 * &k pow 3 + &37 * &n pow 3 * &k pow 4 + &5 * &n pow 2 * &k pow 5 - &26 * &n * &k pow 6 - &6 * &k pow 7 + &34 * &n pow 6 + &36 * &n pow 5 * &k - &57 * &n pow 4 * &k pow 2 + &9 * &n pow 3 * &k pow 3 + &53 * &n pow 2 * &k pow 4 - &45 * &n * &k pow 5 - &30 * &k pow 6 + &70 * &n pow 5 + &34 * &n pow 4 * &k - &67 * &n pow 3 * &k pow 2 + &37 * &n pow 2 * &k pow 3 - &19 * &n * &k pow 4 - &55 * &k pow 5 + &85 * &n pow 4 + &9 * &n pow 3 * &k - &41 * &n pow 2 * &k pow 2 - &5 * &n * &k pow 3 - &48 * &k pow 4 + &61 * &n pow 3 - &11 * &n pow 2 * &k - &25 * &n * &k pow 2 - &25 * &k pow 3 + &24 * &n pow 2 - &12 * &n * &k - &12 * &k pow 2 + &4 * &n - &4 * &k) * vv n k + (-- &2 * &n pow 8 + &2 * &n pow 7 * &k + &4 * &n pow 6 * &k pow 2 - &4 * &n pow 5 * &k pow 3 - &2 * &n pow 4 * &k pow 4 + &2 * &n pow 3 * &k pow 5 - &21 * &n pow 7 + &25 * &n pow 6 * &k + &26 * &n pow 5 * &k pow 2 - &34 * &n pow 4 * &k pow 3 - &5 * &n pow 3 * &k pow 4 + &9 * &n pow 2 * &k pow 5 - &95 * &n pow 6 + &125 * &n pow 5 * &k + &60 * &n pow 4 * &k pow 2 - &108 * &n pow 3 * &k pow 3 + &3 * &n pow 2 * &k pow 4 + &15 * &n * &k pow 5 - &240 * &n pow 5 + &332 * &n pow 4 * &k + &43 * &n pow 3 * &k pow 2 - &165 * &n pow 2 * &k pow 3 + &21 * &n * &k pow 4 + &9 * &k pow 5 - &365 * &n pow 4 + &509 * &n pow 3 * &k - &45 * &n pow 2 * &k pow 2 - &117 * &n * &k pow 3 + &18 * &k pow 4 - &333 * &n pow 3 + &447 * &n pow 2 * &k - &87 * &n * &k pow 2 - &27 * &k pow 3 - &168 * &n pow 2 + &204 * &n * &k - &36 * &k pow 2 - &36 * &n + &36 * &k) * vv (n + 1) k + (&4 * &n pow 2 * &k pow 6 + &4 * &n * &k pow 7 + &20 * &n pow 2 * &k pow 5 + &34 * &n * &k pow 6 + &6 * &k pow 7 + &40 * &n pow 2 * &k pow 4 + &110 * &n * &k pow 5 + &42 * &k pow 6 + &40 * &n pow 2 * &k pow 3 + &180 * &n * &k pow 4 + &120 * &k pow 5 + &20 * &n pow 2 * &k pow 2 + &160 * &n * &k pow 3 + &180 * &k pow 4 + &4 * &n pow 2 * &k + &74 * &n * &k pow 2 + &150 * &k pow 3 + &14 * &n * &k + &66 * &k pow 2 + &12 * &k) * vv n (k + 1)`,
   STRIP_TAC THEN MP_TAC(SPECL[`n:num`;`k:num`]V_SN2) THEN ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN SUBGOAL_THEN `~(&n + &2 = &0) /\ ~(&n + &1 - &k = &0) /\ ~(&n + &2 - &k = &0) /\ ~(-- &n + &k = &0)` MP_TAC THENL [SUBGOAL_THEN `&k < &n` MP_TAC THENL [REWRITE_TAC[REAL_OF_NUM_LT] THEN ASM_ARITH_TAC; ALL_TAC] THEN STRIP_TAC THEN REPEAT CONJ_TAC THEN ASM_REAL_ARITH_TAC; REWRITE_TAC[REAL_RING `(&k - &n - &2) pow 2 = (&n + &2 - &k) pow 2`] THEN CONV_TAC REAL_FIELD]);;
 
-let V_SNSK_CL = prove
+let V_SNSK_CL = Miz3_inline.prove
  (`(k:num) < n ==> ((&k + &1) pow 4 * (-- &n + &k)) * vv (n + 1) (k + 1) = (&n pow 5 + &n pow 4 * &k - &2 * &n pow 3 * &k pow 2 - &2 * &n pow 2 * &k pow 3 + &n * &k pow 4 + &k pow 5 + &4 * &n pow 4 - &8 * &n pow 2 * &k pow 2 + &4 * &k pow 4 + &5 * &n pow 3 - &5 * &n pow 2 * &k - &5 * &n * &k pow 2 + &5 * &k pow 3 + &2 * &n pow 2 - &4 * &n * &k + &2 * &k pow 2) * vv n k + (-- &n pow 5 + &n pow 4 * &k + &2 * &n pow 3 * &k pow 2 - &2 * &n pow 2 * &k pow 3 - &n * &k pow 4 + &k pow 5 - &6 * &n pow 4 + &8 * &n pow 3 * &k + &4 * &n pow 2 * &k pow 2 - &8 * &n * &k pow 3 + &2 * &k pow 4 - &13 * &n pow 3 + &19 * &n pow 2 * &k - &3 * &n * &k pow 2 - &3 * &k pow 3 - &12 * &n pow 2 + &16 * &n * &k - &4 * &k pow 2 - &4 * &n + &4 * &k) * vv (n + 1) k + (-- &n * &k pow 4 - &k pow 5 - &4 * &n * &k pow 3 - &6 * &k pow 4 - &6 * &n * &k pow 2 - &14 * &k pow 3 - &4 * &n * &k - &16 * &k pow 2 - &n - &9 * &k - &2) * vv n (k + 1)`,
-  STRIP_TAC THEN MP_TAC(SPECL[`n:num`;`k:num`]V_SNSK) THEN ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN SUBGOAL_THEN `~(&k + &1 = &0) /\ ~(-- &n + &k = &0)` MP_TAC THENL [SUBGOAL_THEN `&k < &n` MP_TAC THENL [REWRITE_TAC[REAL_OF_NUM_LT] THEN ASM_ARITH_TAC; ALL_TAC] THEN STRIP_TAC THEN REPEAT CONJ_TAC THEN ASM_REAL_ARITH_TAC; CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:1241:4:V_SNSK_CL:0", {miz|parameter n k be num;
+k < n
+==> real_mul
+    (real_mul (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)
+    (real_add (real_neg (real_of_num n)) (real_of_num k)))
+    (vv (n + 1) (k + 1)) =
+    real_add
+    (real_mul
+     (real_add (real_pow (real_of_num n) 5)
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+       (real_mul (real_of_num 2)
+       (real_mul (real_pow (real_of_num n) 3)
+       (real_pow (real_of_num k) 2))))
+      (real_mul (real_of_num 2)
+      (real_mul (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 3))))
+     (real_add (real_mul (real_of_num n) (real_pow (real_of_num k) 4))
+     (real_add (real_pow (real_of_num k) 5)
+     (real_add
+      (real_sub (real_mul (real_of_num 4) (real_pow (real_of_num n) 4))
+      (real_mul (real_of_num 8)
+      (real_mul (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 2))))
+     (real_add (real_mul (real_of_num 4) (real_pow (real_of_num k) 4))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+       (real_mul (real_of_num 5)
+       (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+      (real_mul (real_of_num 5)
+      (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+     (real_add (real_mul (real_of_num 5) (real_pow (real_of_num k) 3))
+     (real_add
+      (real_sub (real_mul (real_of_num 2) (real_pow (real_of_num n) 2))
+      (real_mul (real_of_num 4)
+      (real_mul (real_of_num n) (real_of_num k))))
+     (real_mul (real_of_num 2) (real_pow (real_of_num k) 2)))))))))))
+    (vv n k))
+    (real_add
+     (real_mul
+      (real_add (real_pow (real_neg (real_of_num n)) 5)
+      (real_add (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+      (real_add
+       (real_sub
+        (real_sub
+         (real_mul (real_of_num 2)
+         (real_mul (real_pow (real_of_num n) 3)
+         (real_pow (real_of_num k) 2)))
+        (real_mul (real_of_num 2)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 3))))
+       (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+      (real_add
+       (real_sub (real_pow (real_of_num k) 5)
+       (real_mul (real_of_num 6) (real_pow (real_of_num n) 4)))
+      (real_add
+       (real_mul (real_of_num 8)
+       (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+      (real_add
+       (real_sub
+        (real_mul (real_of_num 4)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 2)))
+       (real_mul (real_of_num 8)
+       (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+      (real_add
+       (real_sub
+        (real_mul (real_of_num 2) (real_pow (real_of_num k) 4))
+       (real_mul (real_of_num 13) (real_pow (real_of_num n) 3)))
+      (real_add
+       (real_sub
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 19)
+          (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+         (real_mul (real_of_num 3)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 3) (real_pow (real_of_num k) 3)))
+       (real_mul (real_of_num 12) (real_pow (real_of_num n) 2)))
+      (real_add
+       (real_sub
+        (real_sub
+         (real_mul (real_of_num 16)
+         (real_mul (real_of_num n) (real_of_num k)))
+        (real_mul (real_of_num 4) (real_pow (real_of_num k) 2)))
+       (real_mul (real_of_num 4) (real_of_num n)))
+      (real_mul (real_of_num 4) (real_of_num k)))))))))))
+     (vv (n + 1) k))
+    (real_mul
+     (real_sub
+      (real_sub
+       (real_sub
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_sub
+               (real_mul (real_neg (real_of_num n))
+               (real_pow (real_of_num k) 4))
+              (real_pow (real_of_num k) 5))
+             (real_mul (real_of_num 4)
+             (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+            (real_mul (real_of_num 6) (real_pow (real_of_num k) 4)))
+           (real_mul (real_of_num 6)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+          (real_mul (real_of_num 14) (real_pow (real_of_num k) 3)))
+         (real_mul (real_of_num 4)
+         (real_mul (real_of_num n) (real_of_num k))))
+        (real_mul (real_of_num 16) (real_pow (real_of_num k) 2)))
+       (real_of_num n))
+      (real_mul (real_of_num 9) (real_of_num k)))
+     (real_of_num 2))
+    (vv n (k + 1)))) [1]
+proof
+  assume k < n [2];
+  real_lt (real_of_num k) (real_of_num n) [3]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_OF_NUM_LT]),2,2;
+  real_lt (real_of_num k) (real_of_num n)
+  ==> ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+      ~(real_add (real_neg (real_of_num n)) (real_of_num k) =
+        (real_of_num 0)) [4]
+  proof
+    assume real_lt (real_of_num k) (real_of_num n) [5];
+    ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) [6]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),2,5;
+    ~(real_add (real_neg (real_of_num n)) (real_of_num k) = (real_of_num 0)) [7]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),2,5;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 2 (REPEAT CONJ_TAC),2,5,6,7;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_neg (real_of_num n)) (real_of_num k) =
+    (real_of_num 0)) [8]
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "&k < &n") MP_TAC),2,3,4;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_neg (real_of_num n)) (real_of_num k) =
+    (real_of_num 0))
+  ==> real_mul
+      (real_mul (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)
+      (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+       (vv n k))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (vv (n + 1) k))
+      (real_mul
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (vv n (k + 1))))) =
+      real_add
+      (real_mul
+       (real_add (real_pow (real_of_num n) 5)
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+         (real_mul (real_of_num 2)
+         (real_mul (real_pow (real_of_num n) 3)
+         (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 2)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 3))))
+       (real_add
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 4))
+       (real_add (real_pow (real_of_num k) 5)
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 4) (real_pow (real_of_num n) 4))
+        (real_mul (real_of_num 8)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 4) (real_pow (real_of_num k) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+         (real_mul (real_of_num 5)
+         (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+        (real_mul (real_of_num 5)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 5) (real_pow (real_of_num k) 3))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2))
+        (real_mul (real_of_num 4)
+        (real_mul (real_of_num n) (real_of_num k))))
+       (real_mul (real_of_num 2) (real_pow (real_of_num k) 2)))))))))))
+      (vv n k))
+      (real_add
+       (real_mul
+        (real_add (real_pow (real_neg (real_of_num n)) 5)
+        (real_add
+         (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 2)
+           (real_mul (real_pow (real_of_num n) 3)
+           (real_pow (real_of_num k) 2)))
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 3))))
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+        (real_add
+         (real_sub (real_pow (real_of_num k) 5)
+         (real_mul (real_of_num 6) (real_pow (real_of_num n) 4)))
+        (real_add
+         (real_mul (real_of_num 8)
+         (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 8)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 2) (real_pow (real_of_num k) 4))
+         (real_mul (real_of_num 13) (real_pow (real_of_num n) 3)))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_mul (real_of_num 19)
+            (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+           (real_mul (real_of_num 3)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+          (real_mul (real_of_num 3) (real_pow (real_of_num k) 3)))
+         (real_mul (real_of_num 12) (real_pow (real_of_num n) 2)))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 16)
+           (real_mul (real_of_num n) (real_of_num k)))
+          (real_mul (real_of_num 4) (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 4) (real_of_num n)))
+        (real_mul (real_of_num 4) (real_of_num k)))))))))))
+       (vv (n + 1) k))
+      (real_mul
+       (real_sub
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_sub
+               (real_sub
+                (real_sub
+                 (real_mul (real_neg (real_of_num n))
+                 (real_pow (real_of_num k) 4))
+                (real_pow (real_of_num k) 5))
+               (real_mul (real_of_num 4)
+               (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+              (real_mul (real_of_num 6) (real_pow (real_of_num k) 4)))
+             (real_mul (real_of_num 6)
+             (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+            (real_mul (real_of_num 14) (real_pow (real_of_num k) 3)))
+           (real_mul (real_of_num 4)
+           (real_mul (real_of_num n) (real_of_num k))))
+          (real_mul (real_of_num 16) (real_pow (real_of_num k) 2)))
+         (real_of_num n))
+        (real_mul (real_of_num 9) (real_of_num k)))
+       (real_of_num 2))
+      (vv n (k + 1)))) [9]
+    by MIZ3_HOL_CONTEXT [""] (CONV_TAC REAL_FIELD),2;
+  real_mul
+  (real_mul (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)
+  (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_add (real_of_num n)
+     (real_add (real_of_num 2) (real_of_num k)))
+    (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+    (real_div
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 1) (real_of_num k)))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+   (vv n k))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 2) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow
+      (real_add (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+      (real_of_num k))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+   (vv (n + 1) k))
+  (real_mul
+   (real_div
+    (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+    (real_of_num k))
+   (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (vv n (k + 1))))) =
+  real_add
+  (real_mul
+   (real_add (real_pow (real_of_num n) 5)
+   (real_add
+    (real_sub
+     (real_sub (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+     (real_mul (real_of_num 2)
+     (real_mul (real_pow (real_of_num n) 3)
+     (real_pow (real_of_num k) 2))))
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num n) 2)
+    (real_pow (real_of_num k) 3))))
+   (real_add (real_mul (real_of_num n) (real_pow (real_of_num k) 4))
+   (real_add (real_pow (real_of_num k) 5)
+   (real_add
+    (real_sub (real_mul (real_of_num 4) (real_pow (real_of_num n) 4))
+    (real_mul (real_of_num 8)
+    (real_mul (real_pow (real_of_num n) 2)
+    (real_pow (real_of_num k) 2))))
+   (real_add (real_mul (real_of_num 4) (real_pow (real_of_num k) 4))
+   (real_add
+    (real_sub
+     (real_sub (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+     (real_mul (real_of_num 5)
+     (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+    (real_mul (real_of_num 5)
+    (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+   (real_add (real_mul (real_of_num 5) (real_pow (real_of_num k) 3))
+   (real_add
+    (real_sub (real_mul (real_of_num 2) (real_pow (real_of_num n) 2))
+    (real_mul (real_of_num 4)
+    (real_mul (real_of_num n) (real_of_num k))))
+   (real_mul (real_of_num 2) (real_pow (real_of_num k) 2)))))))))))
+  (vv n k))
+  (real_add
+   (real_mul
+    (real_add (real_pow (real_neg (real_of_num n)) 5)
+    (real_add (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+    (real_add
+     (real_sub
+      (real_sub
+       (real_mul (real_of_num 2)
+       (real_mul (real_pow (real_of_num n) 3)
+       (real_pow (real_of_num k) 2)))
+      (real_mul (real_of_num 2)
+      (real_mul (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 3))))
+     (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+    (real_add
+     (real_sub (real_pow (real_of_num k) 5)
+     (real_mul (real_of_num 6) (real_pow (real_of_num n) 4)))
+    (real_add
+     (real_mul (real_of_num 8)
+     (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+    (real_add
+     (real_sub
+      (real_mul (real_of_num 4)
+      (real_mul (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 2)))
+     (real_mul (real_of_num 8)
+     (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+    (real_add
+     (real_sub (real_mul (real_of_num 2) (real_pow (real_of_num k) 4))
+     (real_mul (real_of_num 13) (real_pow (real_of_num n) 3)))
+    (real_add
+     (real_sub
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 19)
+        (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+       (real_mul (real_of_num 3)
+       (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+      (real_mul (real_of_num 3) (real_pow (real_of_num k) 3)))
+     (real_mul (real_of_num 12) (real_pow (real_of_num n) 2)))
+    (real_add
+     (real_sub
+      (real_sub
+       (real_mul (real_of_num 16)
+       (real_mul (real_of_num n) (real_of_num k)))
+      (real_mul (real_of_num 4) (real_pow (real_of_num k) 2)))
+     (real_mul (real_of_num 4) (real_of_num n)))
+    (real_mul (real_of_num 4) (real_of_num k)))))))))))
+   (vv (n + 1) k))
+  (real_mul
+   (real_sub
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_mul (real_neg (real_of_num n))
+             (real_pow (real_of_num k) 4))
+            (real_pow (real_of_num k) 5))
+           (real_mul (real_of_num 4)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 4)))
+         (real_mul (real_of_num 6)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 14) (real_pow (real_of_num k) 3)))
+       (real_mul (real_of_num 4)
+       (real_mul (real_of_num n) (real_of_num k))))
+      (real_mul (real_of_num 16) (real_pow (real_of_num k) 2)))
+     (real_of_num n))
+    (real_mul (real_of_num 9) (real_of_num k)))
+   (real_of_num 2))
+  (vv n (k + 1)))) [10]
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "~(&k + &1 = &0) /\\ ~(-- &n + &k = &0)") MP_TAC),2,8,9;
+  vv (n + 1) (k + 1) =
+  real_add
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+   (real_div
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+  (vv n k))
+  (real_add
+   (real_mul
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 2) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow
+      (real_add (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+      (real_of_num k))
+     2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+   (vv (n + 1) k))
+  (real_mul
+   (real_div
+    (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+    (real_of_num k))
+   (real_add (real_neg (real_of_num n)) (real_of_num k)))
+  (vv n (k + 1))))
+  ==> real_mul
+      (real_mul (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)
+      (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (vv (n + 1) (k + 1)) =
+      real_add
+      (real_mul
+       (real_add (real_pow (real_of_num n) 5)
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+         (real_mul (real_of_num 2)
+         (real_mul (real_pow (real_of_num n) 3)
+         (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 2)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 3))))
+       (real_add
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 4))
+       (real_add (real_pow (real_of_num k) 5)
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 4) (real_pow (real_of_num n) 4))
+        (real_mul (real_of_num 8)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 4) (real_pow (real_of_num k) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+         (real_mul (real_of_num 5)
+         (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+        (real_mul (real_of_num 5)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 5) (real_pow (real_of_num k) 3))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2))
+        (real_mul (real_of_num 4)
+        (real_mul (real_of_num n) (real_of_num k))))
+       (real_mul (real_of_num 2) (real_pow (real_of_num k) 2)))))))))))
+      (vv n k))
+      (real_add
+       (real_mul
+        (real_add (real_pow (real_neg (real_of_num n)) 5)
+        (real_add
+         (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 2)
+           (real_mul (real_pow (real_of_num n) 3)
+           (real_pow (real_of_num k) 2)))
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 3))))
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+        (real_add
+         (real_sub (real_pow (real_of_num k) 5)
+         (real_mul (real_of_num 6) (real_pow (real_of_num n) 4)))
+        (real_add
+         (real_mul (real_of_num 8)
+         (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 8)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 2) (real_pow (real_of_num k) 4))
+         (real_mul (real_of_num 13) (real_pow (real_of_num n) 3)))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_mul (real_of_num 19)
+            (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+           (real_mul (real_of_num 3)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+          (real_mul (real_of_num 3) (real_pow (real_of_num k) 3)))
+         (real_mul (real_of_num 12) (real_pow (real_of_num n) 2)))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 16)
+           (real_mul (real_of_num n) (real_of_num k)))
+          (real_mul (real_of_num 4) (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 4) (real_of_num n)))
+        (real_mul (real_of_num 4) (real_of_num k)))))))))))
+       (vv (n + 1) k))
+      (real_mul
+       (real_sub
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_sub
+               (real_sub
+                (real_sub
+                 (real_mul (real_neg (real_of_num n))
+                 (real_pow (real_of_num k) 4))
+                (real_pow (real_of_num k) 5))
+               (real_mul (real_of_num 4)
+               (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+              (real_mul (real_of_num 6) (real_pow (real_of_num k) 4)))
+             (real_mul (real_of_num 6)
+             (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+            (real_mul (real_of_num 14) (real_pow (real_of_num k) 3)))
+           (real_mul (real_of_num 4)
+           (real_mul (real_of_num n) (real_of_num k))))
+          (real_mul (real_of_num 16) (real_pow (real_of_num k) 2)))
+         (real_of_num n))
+        (real_mul (real_of_num 9) (real_of_num k)))
+       (real_of_num 2))
+      (vv n (k + 1)))) [11]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),2,10;
+  (k < n
+   ==> vv (n + 1) (k + 1) =
+       real_add
+       (real_mul
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+       (vv n k))
+       (real_add
+        (real_mul
+         (real_mul
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_div
+          (real_pow
+           (real_add
+            (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+           (real_of_num k))
+          2)
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+        (vv (n + 1) k))
+       (real_mul
+        (real_div
+         (real_sub
+          (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+         (real_of_num k))
+        (real_add (real_neg (real_of_num n)) (real_of_num k)))
+       (vv n (k + 1)))))
+  ==> real_mul
+      (real_mul (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)
+      (real_add (real_neg (real_of_num n)) (real_of_num k)))
+      (vv (n + 1) (k + 1)) =
+      real_add
+      (real_mul
+       (real_add (real_pow (real_of_num n) 5)
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+         (real_mul (real_of_num 2)
+         (real_mul (real_pow (real_of_num n) 3)
+         (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 2)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 3))))
+       (real_add
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 4))
+       (real_add (real_pow (real_of_num k) 5)
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 4) (real_pow (real_of_num n) 4))
+        (real_mul (real_of_num 8)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 4) (real_pow (real_of_num k) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+         (real_mul (real_of_num 5)
+         (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+        (real_mul (real_of_num 5)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 5) (real_pow (real_of_num k) 3))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2))
+        (real_mul (real_of_num 4)
+        (real_mul (real_of_num n) (real_of_num k))))
+       (real_mul (real_of_num 2) (real_pow (real_of_num k) 2)))))))))))
+      (vv n k))
+      (real_add
+       (real_mul
+        (real_add (real_pow (real_neg (real_of_num n)) 5)
+        (real_add
+         (real_mul (real_pow (real_of_num n) 4) (real_of_num k))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 2)
+           (real_mul (real_pow (real_of_num n) 3)
+           (real_pow (real_of_num k) 2)))
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 3))))
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+        (real_add
+         (real_sub (real_pow (real_of_num k) 5)
+         (real_mul (real_of_num 6) (real_pow (real_of_num n) 4)))
+        (real_add
+         (real_mul (real_of_num 8)
+         (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num n) 2)
+          (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 8)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 2) (real_pow (real_of_num k) 4))
+         (real_mul (real_of_num 13) (real_pow (real_of_num n) 3)))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_mul (real_of_num 19)
+            (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+           (real_mul (real_of_num 3)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+          (real_mul (real_of_num 3) (real_pow (real_of_num k) 3)))
+         (real_mul (real_of_num 12) (real_pow (real_of_num n) 2)))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 16)
+           (real_mul (real_of_num n) (real_of_num k)))
+          (real_mul (real_of_num 4) (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 4) (real_of_num n)))
+        (real_mul (real_of_num 4) (real_of_num k)))))))))))
+       (vv (n + 1) k))
+      (real_mul
+       (real_sub
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_sub
+               (real_sub
+                (real_sub
+                 (real_mul (real_neg (real_of_num n))
+                 (real_pow (real_of_num k) 4))
+                (real_pow (real_of_num k) 5))
+               (real_mul (real_of_num 4)
+               (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+              (real_mul (real_of_num 6) (real_pow (real_of_num k) 4)))
+             (real_mul (real_of_num 6)
+             (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+            (real_mul (real_of_num 14) (real_pow (real_of_num k) 3)))
+           (real_mul (real_of_num 4)
+           (real_mul (real_of_num n) (real_of_num k))))
+          (real_mul (real_of_num 16) (real_pow (real_of_num k) 2)))
+         (real_of_num n))
+        (real_mul (real_of_num 9) (real_of_num k)))
+       (real_of_num 2))
+      (vv n (k + 1)))) [12]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),2,11;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPECL [parse_term "n:num"; parse_term "k:num"] V_SNSK)),2,12;
+|miz}));;
 
-let V_SK2_CL = prove
+let V_SK2_CL = Miz3_inline.prove
  (`(k:num) + 1 < n ==> ((&k + &1) * (&k + &2) pow 5) * vv n (k + 2) = (&n pow 6 - &3 * &n pow 4 * &k pow 2 + &3 * &n pow 2 * &k pow 4 - &k pow 6 + &3 * &n pow 5 - &5 * &n pow 4 * &k - &6 * &n pow 3 * &k pow 2 + &10 * &n pow 2 * &k pow 3 + &3 * &n * &k pow 4 - &5 * &k pow 5 + &n pow 4 - &10 * &n pow 3 * &k + &8 * &n pow 2 * &k pow 2 + &10 * &n * &k pow 3 - &9 * &k pow 4 - &3 * &n pow 3 - &n pow 2 * &k + &11 * &n * &k pow 2 - &7 * &k pow 3 - &2 * &n pow 2 + &4 * &n * &k - &2 * &k pow 2) * vv n k + (&n pow 4 * &k pow 2 - &3 * &n pow 2 * &k pow 4 + &2 * &k pow 6 + &3 * &n pow 4 * &k + &2 * &n pow 3 * &k pow 2 - &16 * &n pow 2 * &k pow 3 - &3 * &n * &k pow 4 + &16 * &k pow 5 + &2 * &n pow 4 + &6 * &n pow 3 * &k - &31 * &n pow 2 * &k pow 2 - &16 * &n * &k pow 3 + &53 * &k pow 4 + &4 * &n pow 3 - &25 * &n pow 2 * &k - &32 * &n * &k pow 2 + &93 * &k pow 3 - &7 * &n pow 2 - &28 * &n * &k + &91 * &k pow 2 - &9 * &n + &47 * &k + &10) * vv n (k + 1)`,
-  STRIP_TAC THEN MP_TAC(SPECL[`n:num`;`k:num`]V_SK2) THEN ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN SUBGOAL_THEN `~(&k + &1 = &0) /\ ~(&k + &2 = &0)` MP_TAC THENL [REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN STRIP_TAC THEN REPEAT CONJ_TAC THEN REAL_ARITH_TAC; CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:1245:4:V_SK2_CL:0", {miz|parameter n k be num;
+k + 1 < n
+==> real_mul
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))
+    (vv n (k + 2)) =
+    real_add
+    (real_mul
+     (real_add
+      (real_sub (real_pow (real_of_num n) 6)
+      (real_mul (real_of_num 3)
+      (real_mul (real_pow (real_of_num n) 4)
+      (real_pow (real_of_num k) 2))))
+     (real_add
+      (real_sub
+       (real_mul (real_of_num 3)
+       (real_mul (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 4)))
+      (real_pow (real_of_num k) 6))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 3) (real_pow (real_of_num n) 5))
+       (real_mul (real_of_num 5)
+       (real_mul (real_pow (real_of_num n) 4) (real_of_num k))))
+      (real_mul (real_of_num 6)
+      (real_mul (real_pow (real_of_num n) 3)
+      (real_pow (real_of_num k) 2))))
+     (real_add
+      (real_mul (real_of_num 10)
+      (real_mul (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 3)))
+     (real_add
+      (real_sub
+       (real_mul (real_of_num 3)
+       (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+      (real_mul (real_of_num 5) (real_pow (real_of_num k) 5)))
+     (real_add
+      (real_sub (real_pow (real_of_num n) 4)
+      (real_mul (real_of_num 10)
+      (real_mul (real_pow (real_of_num n) 3) (real_of_num k))))
+     (real_add
+      (real_mul (real_of_num 8)
+      (real_mul (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 2)))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_sub
+         (real_mul (real_of_num 10)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 3)))
+        (real_mul (real_of_num 9) (real_pow (real_of_num k) 4)))
+       (real_mul (real_of_num 3) (real_pow (real_of_num n) 3)))
+      (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 11)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 2)))
+       (real_mul (real_of_num 7) (real_pow (real_of_num k) 3)))
+      (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+     (real_sub
+      (real_mul (real_of_num 4)
+      (real_mul (real_of_num n) (real_of_num k)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))))))))
+    (vv n k))
+    (real_mul
+     (real_add
+      (real_sub
+       (real_mul (real_pow (real_of_num n) 4)
+       (real_pow (real_of_num k) 2))
+      (real_mul (real_of_num 3)
+      (real_mul (real_pow (real_of_num n) 2)
+      (real_pow (real_of_num k) 4))))
+     (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 6))
+     (real_add
+      (real_mul (real_of_num 3)
+      (real_mul (real_pow (real_of_num n) 4) (real_of_num k)))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 2)
+        (real_mul (real_pow (real_of_num n) 3)
+        (real_pow (real_of_num k) 2)))
+       (real_mul (real_of_num 16)
+       (real_mul (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 3))))
+      (real_mul (real_of_num 3)
+      (real_mul (real_of_num n) (real_pow (real_of_num k) 4))))
+     (real_add (real_mul (real_of_num 16) (real_pow (real_of_num k) 5))
+     (real_add (real_mul (real_of_num 2) (real_pow (real_of_num n) 4))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 6)
+        (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+       (real_mul (real_of_num 31)
+       (real_mul (real_pow (real_of_num n) 2)
+       (real_pow (real_of_num k) 2))))
+      (real_mul (real_of_num 16)
+      (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+     (real_add (real_mul (real_of_num 53) (real_pow (real_of_num k) 4))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 4) (real_pow (real_of_num n) 3))
+       (real_mul (real_of_num 25)
+       (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+      (real_mul (real_of_num 32)
+      (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+     (real_add
+      (real_sub
+       (real_sub
+        (real_mul (real_of_num 93) (real_pow (real_of_num k) 3))
+       (real_mul (real_of_num 7) (real_pow (real_of_num n) 2)))
+      (real_mul (real_of_num 28)
+      (real_mul (real_of_num n) (real_of_num k))))
+     (real_add
+      (real_sub
+       (real_mul (real_of_num 91) (real_pow (real_of_num k) 2))
+      (real_mul (real_of_num 9) (real_of_num n)))
+     (real_add (real_mul (real_of_num 47) (real_of_num k))
+     (real_of_num 10)))))))))))))
+    (vv n (k + 1))) [1]
+proof
+  assume k + 1 < n [2];
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) [3]
+    by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),2;
+  ~(real_add (real_of_num k) (real_of_num 2) = (real_of_num 0)) [4]
+    by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),2;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_of_num k) (real_of_num 2) = (real_of_num 0)) [5]
+    by MIZ3_HOL_BRANCHES [""] 2 (STRIP_TAC),2,3,4;
+  ~(real_add (real_of_num k) (real_of_num 1) = (real_of_num 0)) /\
+  ~(real_add (real_of_num k) (real_of_num 2) = (real_of_num 0))
+  ==> real_mul
+      (real_mul (real_add (real_of_num k) (real_of_num 1))
+      (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))
+      (real_add
+       (real_mul
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_neg (real_of_num n))
+         (real_add (real_of_num k) (real_of_num 1)))
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add (real_neg (real_of_num n)) (real_of_num k))
+         2)
+        (real_mul (real_add (real_of_num k) (real_of_num 1))
+        (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+       (vv n k))
+      (real_mul
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_neg (real_of_num n))
+        (real_add (real_of_num k) (real_of_num 1)))
+       (real_div
+        (real_add
+         (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+        (real_add (real_mul (real_of_num 11) (real_of_num k))
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_sub (real_of_num 5)
+           (real_mul (real_of_num k) (real_of_num n)))
+          (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_of_num n))))))
+       (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+      (vv n (k + 1)))) =
+      real_add
+      (real_mul
+       (real_add
+        (real_sub (real_pow (real_of_num n) 6)
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 4)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 3)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 4)))
+        (real_pow (real_of_num k) 6))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 3) (real_pow (real_of_num n) 5))
+         (real_mul (real_of_num 5)
+         (real_mul (real_pow (real_of_num n) 4) (real_of_num k))))
+        (real_mul (real_of_num 6)
+        (real_mul (real_pow (real_of_num n) 3)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 10)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 3)))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 3)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+        (real_mul (real_of_num 5) (real_pow (real_of_num k) 5)))
+       (real_add
+        (real_sub (real_pow (real_of_num n) 4)
+        (real_mul (real_of_num 10)
+        (real_mul (real_pow (real_of_num n) 3) (real_of_num k))))
+       (real_add
+        (real_mul (real_of_num 8)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 2)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 10)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 3)))
+          (real_mul (real_of_num 9) (real_pow (real_of_num k) 4)))
+         (real_mul (real_of_num 3) (real_pow (real_of_num n) 3)))
+        (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 11)
+          (real_mul (real_of_num n) (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 7) (real_pow (real_of_num k) 3)))
+        (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+       (real_sub
+        (real_mul (real_of_num 4)
+        (real_mul (real_of_num n) (real_of_num k)))
+       (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))))))))
+      (vv n k))
+      (real_mul
+       (real_add
+        (real_sub
+         (real_mul (real_pow (real_of_num n) 4)
+         (real_pow (real_of_num k) 2))
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 4))))
+       (real_add
+        (real_mul (real_of_num 2) (real_pow (real_of_num k) 6))
+       (real_add
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 4) (real_of_num k)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num n) 3)
+          (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 16)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 3))))
+        (real_mul (real_of_num 3)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 4))))
+       (real_add
+        (real_mul (real_of_num 16) (real_pow (real_of_num k) 5))
+       (real_add
+        (real_mul (real_of_num 2) (real_pow (real_of_num n) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 6)
+          (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+         (real_mul (real_of_num 31)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 16)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+       (real_add
+        (real_mul (real_of_num 53) (real_pow (real_of_num k) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 4) (real_pow (real_of_num n) 3))
+         (real_mul (real_of_num 25)
+         (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+        (real_mul (real_of_num 32)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 93) (real_pow (real_of_num k) 3))
+         (real_mul (real_of_num 7) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 28)
+        (real_mul (real_of_num n) (real_of_num k))))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 91) (real_pow (real_of_num k) 2))
+        (real_mul (real_of_num 9) (real_of_num n)))
+       (real_add (real_mul (real_of_num 47) (real_of_num k))
+       (real_of_num 10)))))))))))))
+      (vv n (k + 1))) [6]
+    by MIZ3_HOL_CONTEXT [""] (CONV_TAC REAL_FIELD),2;
+  real_mul
+  (real_mul (real_add (real_of_num k) (real_of_num 1))
+  (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))
+  (real_add
+   (real_mul
+    (real_mul (real_neg (real_of_num 1))
+    (real_mul
+     (real_add (real_of_num n)
+     (real_add (real_of_num 2) (real_of_num k)))
+    (real_mul
+     (real_add (real_neg (real_of_num n))
+     (real_add (real_of_num k) (real_of_num 1)))
+    (real_mul
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 1) (real_of_num k)))
+     2)
+    (real_div
+     (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k)) 2)
+    (real_mul (real_add (real_of_num k) (real_of_num 1))
+    (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+   (vv n k))
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+  (vv n (k + 1)))) =
+  real_add
+  (real_mul
+   (real_add
+    (real_sub (real_pow (real_of_num n) 6)
+    (real_mul (real_of_num 3)
+    (real_mul (real_pow (real_of_num n) 4)
+    (real_pow (real_of_num k) 2))))
+   (real_add
+    (real_sub
+     (real_mul (real_of_num 3)
+     (real_mul (real_pow (real_of_num n) 2)
+     (real_pow (real_of_num k) 4)))
+    (real_pow (real_of_num k) 6))
+   (real_add
+    (real_sub
+     (real_sub (real_mul (real_of_num 3) (real_pow (real_of_num n) 5))
+     (real_mul (real_of_num 5)
+     (real_mul (real_pow (real_of_num n) 4) (real_of_num k))))
+    (real_mul (real_of_num 6)
+    (real_mul (real_pow (real_of_num n) 3)
+    (real_pow (real_of_num k) 2))))
+   (real_add
+    (real_mul (real_of_num 10)
+    (real_mul (real_pow (real_of_num n) 2)
+    (real_pow (real_of_num k) 3)))
+   (real_add
+    (real_sub
+     (real_mul (real_of_num 3)
+     (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+    (real_mul (real_of_num 5) (real_pow (real_of_num k) 5)))
+   (real_add
+    (real_sub (real_pow (real_of_num n) 4)
+    (real_mul (real_of_num 10)
+    (real_mul (real_pow (real_of_num n) 3) (real_of_num k))))
+   (real_add
+    (real_mul (real_of_num 8)
+    (real_mul (real_pow (real_of_num n) 2)
+    (real_pow (real_of_num k) 2)))
+   (real_add
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_mul (real_of_num 10)
+       (real_mul (real_of_num n) (real_pow (real_of_num k) 3)))
+      (real_mul (real_of_num 9) (real_pow (real_of_num k) 4)))
+     (real_mul (real_of_num 3) (real_pow (real_of_num n) 3)))
+    (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+   (real_add
+    (real_sub
+     (real_sub
+      (real_mul (real_of_num 11)
+      (real_mul (real_of_num n) (real_pow (real_of_num k) 2)))
+     (real_mul (real_of_num 7) (real_pow (real_of_num k) 3)))
+    (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+   (real_sub
+    (real_mul (real_of_num 4)
+    (real_mul (real_of_num n) (real_of_num k)))
+   (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))))))))
+  (vv n k))
+  (real_mul
+   (real_add
+    (real_sub
+     (real_mul (real_pow (real_of_num n) 4)
+     (real_pow (real_of_num k) 2))
+    (real_mul (real_of_num 3)
+    (real_mul (real_pow (real_of_num n) 2)
+    (real_pow (real_of_num k) 4))))
+   (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 6))
+   (real_add
+    (real_mul (real_of_num 3)
+    (real_mul (real_pow (real_of_num n) 4) (real_of_num k)))
+   (real_add
+    (real_sub
+     (real_sub
+      (real_mul (real_of_num 2)
+      (real_mul (real_pow (real_of_num n) 3)
+      (real_pow (real_of_num k) 2)))
+     (real_mul (real_of_num 16)
+     (real_mul (real_pow (real_of_num n) 2)
+     (real_pow (real_of_num k) 3))))
+    (real_mul (real_of_num 3)
+    (real_mul (real_of_num n) (real_pow (real_of_num k) 4))))
+   (real_add (real_mul (real_of_num 16) (real_pow (real_of_num k) 5))
+   (real_add (real_mul (real_of_num 2) (real_pow (real_of_num n) 4))
+   (real_add
+    (real_sub
+     (real_sub
+      (real_mul (real_of_num 6)
+      (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+     (real_mul (real_of_num 31)
+     (real_mul (real_pow (real_of_num n) 2)
+     (real_pow (real_of_num k) 2))))
+    (real_mul (real_of_num 16)
+    (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+   (real_add (real_mul (real_of_num 53) (real_pow (real_of_num k) 4))
+   (real_add
+    (real_sub
+     (real_sub (real_mul (real_of_num 4) (real_pow (real_of_num n) 3))
+     (real_mul (real_of_num 25)
+     (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+    (real_mul (real_of_num 32)
+    (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+   (real_add
+    (real_sub
+     (real_sub (real_mul (real_of_num 93) (real_pow (real_of_num k) 3))
+     (real_mul (real_of_num 7) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 28)
+    (real_mul (real_of_num n) (real_of_num k))))
+   (real_add
+    (real_sub (real_mul (real_of_num 91) (real_pow (real_of_num k) 2))
+    (real_mul (real_of_num 9) (real_of_num n)))
+   (real_add (real_mul (real_of_num 47) (real_of_num k))
+   (real_of_num 10)))))))))))))
+  (vv n (k + 1))) [7]
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "~(&k + &1 = &0) /\\ ~(&k + &2 = &0)") MP_TAC),2,5,6;
+  vv n (k + 2) =
+  real_add
+  (real_mul
+   (real_mul (real_neg (real_of_num 1))
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_mul
+    (real_pow
+     (real_add (real_of_num n)
+     (real_add (real_of_num 1) (real_of_num k)))
+    2)
+   (real_div
+    (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k)) 2)
+   (real_mul (real_add (real_of_num k) (real_of_num 1))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+  (vv n k))
+  (real_mul
+   (real_mul
+    (real_add (real_of_num n)
+    (real_add (real_of_num 2) (real_of_num k)))
+   (real_mul
+    (real_add (real_neg (real_of_num n))
+    (real_add (real_of_num k) (real_of_num 1)))
+   (real_div
+    (real_add (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+    (real_add (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+    (real_add (real_mul (real_of_num 11) (real_of_num k))
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_sub (real_of_num 5)
+       (real_mul (real_of_num k) (real_of_num n)))
+      (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+     (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 2) (real_of_num n))))))
+   (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+  (vv n (k + 1)))
+  ==> real_mul
+      (real_mul (real_add (real_of_num k) (real_of_num 1))
+      (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))
+      (vv n (k + 2)) =
+      real_add
+      (real_mul
+       (real_add
+        (real_sub (real_pow (real_of_num n) 6)
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 4)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 3)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 4)))
+        (real_pow (real_of_num k) 6))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 3) (real_pow (real_of_num n) 5))
+         (real_mul (real_of_num 5)
+         (real_mul (real_pow (real_of_num n) 4) (real_of_num k))))
+        (real_mul (real_of_num 6)
+        (real_mul (real_pow (real_of_num n) 3)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 10)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 3)))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 3)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+        (real_mul (real_of_num 5) (real_pow (real_of_num k) 5)))
+       (real_add
+        (real_sub (real_pow (real_of_num n) 4)
+        (real_mul (real_of_num 10)
+        (real_mul (real_pow (real_of_num n) 3) (real_of_num k))))
+       (real_add
+        (real_mul (real_of_num 8)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 2)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 10)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 3)))
+          (real_mul (real_of_num 9) (real_pow (real_of_num k) 4)))
+         (real_mul (real_of_num 3) (real_pow (real_of_num n) 3)))
+        (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 11)
+          (real_mul (real_of_num n) (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 7) (real_pow (real_of_num k) 3)))
+        (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+       (real_sub
+        (real_mul (real_of_num 4)
+        (real_mul (real_of_num n) (real_of_num k)))
+       (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))))))))
+      (vv n k))
+      (real_mul
+       (real_add
+        (real_sub
+         (real_mul (real_pow (real_of_num n) 4)
+         (real_pow (real_of_num k) 2))
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 4))))
+       (real_add
+        (real_mul (real_of_num 2) (real_pow (real_of_num k) 6))
+       (real_add
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 4) (real_of_num k)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num n) 3)
+          (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 16)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 3))))
+        (real_mul (real_of_num 3)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 4))))
+       (real_add
+        (real_mul (real_of_num 16) (real_pow (real_of_num k) 5))
+       (real_add
+        (real_mul (real_of_num 2) (real_pow (real_of_num n) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 6)
+          (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+         (real_mul (real_of_num 31)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 16)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+       (real_add
+        (real_mul (real_of_num 53) (real_pow (real_of_num k) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 4) (real_pow (real_of_num n) 3))
+         (real_mul (real_of_num 25)
+         (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+        (real_mul (real_of_num 32)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 93) (real_pow (real_of_num k) 3))
+         (real_mul (real_of_num 7) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 28)
+        (real_mul (real_of_num n) (real_of_num k))))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 91) (real_pow (real_of_num k) 2))
+        (real_mul (real_of_num 9) (real_of_num n)))
+       (real_add (real_mul (real_of_num 47) (real_of_num k))
+       (real_of_num 10)))))))))))))
+      (vv n (k + 1))) [8]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),2,7;
+  (k + 1 < n
+   ==> vv n (k + 2) =
+       real_add
+       (real_mul
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_neg (real_of_num n))
+         (real_add (real_of_num k) (real_of_num 1)))
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add (real_neg (real_of_num n)) (real_of_num k))
+         2)
+        (real_mul (real_add (real_of_num k) (real_of_num 1))
+        (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+       (vv n k))
+       (real_mul
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_neg (real_of_num n))
+         (real_add (real_of_num k) (real_of_num 1)))
+        (real_div
+         (real_add
+          (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+         (real_add
+          (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+         (real_add (real_mul (real_of_num 11) (real_of_num k))
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_sub (real_of_num 5)
+            (real_mul (real_of_num k) (real_of_num n)))
+           (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+          (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+         (real_mul (real_of_num 2) (real_of_num n))))))
+        (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))))
+       (vv n (k + 1))))
+  ==> real_mul
+      (real_mul (real_add (real_of_num k) (real_of_num 1))
+      (real_pow (real_add (real_of_num k) (real_of_num 2)) 5))
+      (vv n (k + 2)) =
+      real_add
+      (real_mul
+       (real_add
+        (real_sub (real_pow (real_of_num n) 6)
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 4)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 3)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 4)))
+        (real_pow (real_of_num k) 6))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 3) (real_pow (real_of_num n) 5))
+         (real_mul (real_of_num 5)
+         (real_mul (real_pow (real_of_num n) 4) (real_of_num k))))
+        (real_mul (real_of_num 6)
+        (real_mul (real_pow (real_of_num n) 3)
+        (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_mul (real_of_num 10)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 3)))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 3)
+         (real_mul (real_of_num n) (real_pow (real_of_num k) 4)))
+        (real_mul (real_of_num 5) (real_pow (real_of_num k) 5)))
+       (real_add
+        (real_sub (real_pow (real_of_num n) 4)
+        (real_mul (real_of_num 10)
+        (real_mul (real_pow (real_of_num n) 3) (real_of_num k))))
+       (real_add
+        (real_mul (real_of_num 8)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 2)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_mul (real_of_num 10)
+           (real_mul (real_of_num n) (real_pow (real_of_num k) 3)))
+          (real_mul (real_of_num 9) (real_pow (real_of_num k) 4)))
+         (real_mul (real_of_num 3) (real_pow (real_of_num n) 3)))
+        (real_mul (real_pow (real_of_num n) 2) (real_of_num k)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 11)
+          (real_mul (real_of_num n) (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 7) (real_pow (real_of_num k) 3)))
+        (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+       (real_sub
+        (real_mul (real_of_num 4)
+        (real_mul (real_of_num n) (real_of_num k)))
+       (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))))))))
+      (vv n k))
+      (real_mul
+       (real_add
+        (real_sub
+         (real_mul (real_pow (real_of_num n) 4)
+         (real_pow (real_of_num k) 2))
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 2)
+        (real_pow (real_of_num k) 4))))
+       (real_add
+        (real_mul (real_of_num 2) (real_pow (real_of_num k) 6))
+       (real_add
+        (real_mul (real_of_num 3)
+        (real_mul (real_pow (real_of_num n) 4) (real_of_num k)))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num n) 3)
+          (real_pow (real_of_num k) 2)))
+         (real_mul (real_of_num 16)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 3))))
+        (real_mul (real_of_num 3)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 4))))
+       (real_add
+        (real_mul (real_of_num 16) (real_pow (real_of_num k) 5))
+       (real_add
+        (real_mul (real_of_num 2) (real_pow (real_of_num n) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 6)
+          (real_mul (real_pow (real_of_num n) 3) (real_of_num k)))
+         (real_mul (real_of_num 31)
+         (real_mul (real_pow (real_of_num n) 2)
+         (real_pow (real_of_num k) 2))))
+        (real_mul (real_of_num 16)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 3))))
+       (real_add
+        (real_mul (real_of_num 53) (real_pow (real_of_num k) 4))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 4) (real_pow (real_of_num n) 3))
+         (real_mul (real_of_num 25)
+         (real_mul (real_pow (real_of_num n) 2) (real_of_num k))))
+        (real_mul (real_of_num 32)
+        (real_mul (real_of_num n) (real_pow (real_of_num k) 2))))
+       (real_add
+        (real_sub
+         (real_sub
+          (real_mul (real_of_num 93) (real_pow (real_of_num k) 3))
+         (real_mul (real_of_num 7) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 28)
+        (real_mul (real_of_num n) (real_of_num k))))
+       (real_add
+        (real_sub
+         (real_mul (real_of_num 91) (real_pow (real_of_num k) 2))
+        (real_mul (real_of_num 9) (real_of_num n)))
+       (real_add (real_mul (real_of_num 47) (real_of_num k))
+       (real_of_num 10)))))))))))))
+      (vv n (k + 1))) [9]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),2,8;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPECL [parse_term "n:num"; parse_term "k:num"] V_SK2)),2,9;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Reduce the interior telescoping identity triangularly through the *)
 (* rational recurrences to three base values of vv. *)
 (* ------------------------------------------------------------------------- *)
 
-let CANCEL_LEM = prove
+let CANCEL_LEM = Miz3_inline.prove
  (`!d a b:real. ~(d = &0) /\ d * a = d * b ==> a = b`,
-  MESON_TAC[REAL_EQ_MUL_LCANCEL]);;
+  ("@binding:Examples/apery.ml:1254:4:CANCEL_LEM:0", {miz|forall d a b. ~(d = &0) /\ d * a = d * b ==> a = b by MESON_TAC [REAL_EQ_MUL_LCANCEL];
+|miz}));;
 
 
 (* Rational-clearing certificate infrastructure. *)
-let RAT_ADD = prove
+let RAT_ADD = Miz3_inline.prove
  (`!a b c d:real.
         ~(b = &0) /\ ~(d = &0)
         ==> a / b + c / d = (a * d + c * b) / (b * d)`,
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:1260:4:RAT_ADD:0", {miz|forall a b c d.
+    ~(b = &0) /\ ~(d = &0)
+    ==> a / b + c / d = (a * d + c * b) / (b * d) by CONV_TAC REAL_FIELD;
+|miz}));;
 
-let RAT_SUB = prove
+let RAT_SUB = Miz3_inline.prove
  (`!a b c d:real.
         ~(b = &0) /\ ~(d = &0)
         ==> a / b - c / d = (a * d - c * b) / (b * d)`,
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:1266:4:RAT_SUB:0", {miz|forall a b c d.
+    ~(b = &0) /\ ~(d = &0)
+    ==> a / b - c / d = (a * d - c * b) / (b * d) by CONV_TAC REAL_FIELD;
+|miz}));;
 
-let RAT_MUL = prove
+let RAT_MUL = Miz3_inline.prove
  (`!a b c d:real.
         ~(b = &0) /\ ~(d = &0)
         ==> (a / b) * (c / d) = (a * c) / (b * d)`,
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:1272:4:RAT_MUL:0", {miz|forall a b c d.
+    ~(b = &0) /\ ~(d = &0) ==> a / b * c / d = (a * c) / (b * d) by CONV_TAC REAL_FIELD;
+|miz}));;
 
-let RAT_NEG = prove
+let RAT_NEG = Miz3_inline.prove
  (`!a b:real. --(a / b) = (--a) / b`,
-  REWRITE_TAC[real_div; REAL_MUL_LNEG]);;
+  ("@binding:Examples/apery.ml:1278:4:RAT_NEG:0", {miz|forall a b. --(a / b) = --a / b by REWRITE_TAC [real_div; REAL_MUL_LNEG];
+|miz}));;
 
-let RAT_INV = prove
+let RAT_INV = Miz3_inline.prove
  (`!a b:real. ~(a = &0) /\ ~(b = &0) ==> inv(a / b) = b / a`,
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:1282:4:RAT_INV:0", {miz|forall a b. ~(a = &0) /\ ~(b = &0) ==> inv (a / b) = b / a by CONV_TAC REAL_FIELD;
+|miz}));;
 
-let RAT_DIV = prove
+let RAT_DIV = Miz3_inline.prove
  (`!a b c d:real.
         ~(b = &0) /\ ~(c = &0) /\ ~(d = &0)
         ==> (a / b) / (c / d) = (a * d) / (b * c)`,
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:1286:4:RAT_DIV:0", {miz|forall a b c d.
+    ~(b = &0) /\ ~(c = &0) /\ ~(d = &0)
+    ==> a / b / (c / d) = (a * d) / (b * c) by CONV_TAC REAL_FIELD;
+|miz}));;
 
-let RAT_EQ_CROSS = prove
+let RAT_EQ_CROSS = Miz3_inline.prove
  (`!a b c d:real.
         ~(b = &0) /\ ~(d = &0)
         ==> (a / b = c / d <=> a * d = c * b)`,
-  CONV_TAC REAL_FIELD);;
-let REAL_POW_NZ = prove(`!x n. ~(x = &0) ==> ~(x pow n = &0)`, SIMP_TAC[REAL_POW_EQ_0]);;
-let REAL_MUL_NZ = prove(`!x y. ~(x = &0) /\ ~(y = &0) ==> ~(x * y = &0)`, REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM]);;
+  ("@binding:Examples/apery.ml:1292:4:RAT_EQ_CROSS:0", {miz|forall a b c d.
+    ~(b = &0) /\ ~(d = &0) ==> (a / b = c / d <=> a * d = c * b) by CONV_TAC REAL_FIELD;
+|miz}));;
+let REAL_POW_NZ = Miz3_inline.prove(`!x n. ~(x = &0) ==> ~(x pow n = &0)`, ("@binding:Examples/apery.ml:1297:4:REAL_POW_NZ:0", {miz|forall x n. ~(x = &0) ==> ~(x pow n = &0) by SIMP_TAC [REAL_POW_EQ_0];
+|miz}));;
+let REAL_MUL_NZ = Miz3_inline.prove(`!x y. ~(x = &0) /\ ~(y = &0) ==> ~(x * y = &0)`, ("@binding:Examples/apery.ml:1298:4:REAL_MUL_NZ:0", {miz|forall x y. ~(x = &0) /\ ~(y = &0) ==> ~(x * y = &0) by REWRITE_TAC [REAL_ENTIRE; DE_MORGAN_THM];
+|miz}));;
 let div_tm = `(/):real->real->real` and inv_tm = `inv:real->real`
 and mul_tm = `( * ):real->real->real` and add_tm = `(+):real->real->real`
 and sub_tm = `(-):real->real->real` and pow_tm = `(pow):real->num->real`
 and neg_tm = `(--):real->real`;;
-let DIV1 = GSYM REAL_DIV_1;;
+let DIV1 = (Miz3_inline.theorem "@binding:Examples/apery.ml:1303:4:DIV1:0" {miz|forall x. x = x / &1 by GSYM REAL_DIV_1;
+|miz});;
 let dest_div = dest_binop div_tm;;
 let is_binop_op op t = is_comb t && is_comb(rator t) && rator(rator t) = op;;
 let has_div t = can (find_term (fun s -> is_binop_op div_tm s || (is_comb s && rator s = inv_tm))) t;;
@@ -8031,16 +14634,18 @@ let apery_make_raw terms =
       th,num,den)
     terms;;
 
-let APERY_RAT_CANCEL = prove
+let APERY_RAT_CANCEL = Miz3_inline.prove
  (`!g n d:real. ~(g = &0)
                   ==> (g * n) / (g * d) = n / d`,
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:1552:4:APERY_RAT_CANCEL:0", {miz|forall g n d. ~(g = &0) ==> (g * n) / (g * d) = n / d by CONV_TAC REAL_FIELD;
+|miz}));;
 
-let APERY_RAT_SCALE = prove
+let APERY_RAT_SCALE = Miz3_inline.prove
  (`!d D q n:real.
         ~(d = &0) /\ D = q * d
         ==> D * (n / d) = q * n`,
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:1557:4:APERY_RAT_SCALE:0", {miz|forall d D q n. ~(d = &0) /\ D = q * d ==> D * n / d = q * n by CONV_TAC REAL_FIELD;
+|miz}));;
 
 let apery_prove_poly_eq l r =
   TRANS (REAL_POLY_CONV l) (SYM(REAL_POLY_CONV r));;
@@ -8080,7 +14685,163 @@ let apery_bigd =
     (&k - &n - &2) pow 2 * (&k - &n - &1) pow 2 *
     (&k - &n + &1)):real`;;
 
-let apery_bigd_poly = REAL_POLY_CONV apery_bigd
+let apery_bigd_poly = (Miz3_inline.theorem "@binding:Examples/apery.ml:1601:4:apery_bigd_poly:0" {miz|parameter k n be num;
+(&k - &n) pow 2 *
+(&n + &2) pow 3 *
+(&n + &3) pow 3 *
+(&k - &n - &4) pow 2 *
+(&k - &n - &3) pow 2 *
+(&k - &n - &2) pow 2 *
+(&k - &n - &1) pow 2 *
+(&k - &n + &1) =
+&k pow 11 * &n pow 6 +
+-- &11 * &k pow 10 * &n pow 7 +
+&55 * &k pow 9 * &n pow 8 +
+-- &165 * &k pow 8 * &n pow 9 +
+&330 * &k pow 7 * &n pow 10 +
+-- &462 * &k pow 6 * &n pow 11 +
+&462 * &k pow 5 * &n pow 12 +
+-- &330 * &k pow 4 * &n pow 13 +
+&165 * &k pow 3 * &n pow 14 +
+-- &55 * &k pow 2 * &n pow 15 +
+&11 * &k * &n pow 16 +
+-- &1 * &n pow 17 +
+&15 * &k pow 11 * &n pow 5 +
+-- &184 * &k pow 10 * &n pow 6 +
+&1015 * &k pow 9 * &n pow 7 +
+-- &3330 * &k pow 8 * &n pow 8 +
+&7230 * &k pow 7 * &n pow 9 +
+-- &10920 * &k pow 6 * &n pow 10 +
+&11718 * &k pow 5 * &n pow 11 +
+-- &8940 * &k pow 4 * &n pow 12 +
+&4755 * &k pow 3 * &n pow 13 +
+-- &1680 * &k pow 2 * &n pow 14 +
+&355 * &k * &n pow 15 +
+-- &34 * &n pow 16 +
+&93 * &k pow 11 * &n pow 4 +
+-- &1308 * &k pow 10 * &n pow 5 +
+&8115 * &k pow 9 * &n pow 6 +
+-- &29520 * &k pow 8 * &n pow 7 +
+&70290 * &k pow 7 * &n pow 8 +
+-- &115416 * &k pow 6 * &n pow 9 +
+&133686 * &k pow 5 * &n pow 10 +
+-- &109440 * &k pow 4 * &n pow 11 +
+&62145 * &k pow 3 * &n pow 12 +
+-- &23340 * &k pow 2 * &n pow 13 +
+&5223 * &k * &n pow 14 +
+-- &528 * &n pow 15 +
+&305 * &k pow 11 * &n pow 3 +
+-- &5122 * &k pow 10 * &n pow 4 +
+&36695 * &k pow 9 * &n pow 5 +
+-- &150720 * &k pow 8 * &n pow 6 +
+&398730 * &k pow 7 * &n pow 7 +
+-- &718620 * &k pow 6 * &n pow 8 +
+&904974 * &k pow 5 * &n pow 9 +
+-- &799320 * &k pow 4 * &n pow 10 +
+&486645 * &k pow 3 * &n pow 11 +
+-- &194930 * &k pow 2 * &n pow 12 +
+&46315 * &k * &n pow 13 +
+-- &4952 * &n pow 14 +
+&558 * &k pow 11 * &n pow 2 +
+-- &11933 * &k pow 10 * &n pow 3 +
+&102590 * &k pow 9 * &n pow 4 +
+-- &487845 * &k pow 8 * &n pow 5 +
+&1458813 * &k pow 7 * &n pow 6 +
+-- &2921457 * &k pow 6 * &n pow 7 +
+&4035969 * &k pow 5 * &n pow 8 +
+-- &3871845 * &k pow 4 * &n pow 9 +
+&2540025 * &k pow 3 * &n pow 10 +
+-- &1089198 * &k pow 2 * &n pow 11 +
+&275549 * &k * &n pow 12 +
+-- &31226 * &n pow 13 +
+&540 * &k pow 11 * &n +
+-- &16542 * &k pow 10 * &n pow 2 +
+&181470 * &k pow 9 * &n pow 3 +
+-- &1036530 * &k pow 8 * &n pow 4 +
+&3588255 * &k pow 7 * &n pow 5 +
+-- &8115792 * &k pow 6 * &n pow 6 +
+&12440961 * &k pow 5 * &n pow 7 +
+-- &13069350 * &k pow 4 * &n pow 8 +
+&9292845 * &k pow 3 * &n pow 9 +
+-- &4283910 * &k pow 2 * &n pow 10 +
+&1157337 * &k * &n pow 11 +
+-- &139284 * &n pow 12 +
+&216 * &k pow 11 +
+-- &12636 * &k pow 10 * &n +
+&198180 * &k pow 9 * &n pow 2 +
+-- &1442790 * &k pow 8 * &n pow 3 +
+&5989869 * &k pow 7 * &n pow 4 +
+-- &15649920 * &k pow 6 * &n pow 5 +
+&27022511 * &k pow 5 * &n pow 6 +
+-- &31402270 * &k pow 4 * &n pow 7 +
+&24366755 * &k pow 3 * &n pow 8 +
+-- &12129824 * &k pow 2 * &n pow 9 +
+&3509029 * &k * &n pow 10 +
+-- &449120 * &n pow 11 +
+-- &4104 * &k pow 10 +
+&122040 * &k pow 9 * &n +
+-- &1265220 * &k pow 8 * &n pow 2 +
+&6670065 * &k pow 7 * &n pow 3 +
+-- &20812566 * &k pow 6 * &n pow 4 +
+&41316519 * &k pow 5 * &n pow 5 +
+-- &53794400 * &k pow 4 * &n pow 6 +
+&45904895 * &k pow 3 * &n pow 7 +
+-- &24778950 * &k pow 2 * &n pow 8 +
+&7687601 * &k * &n pow 9 +
+-- &1045880 * &n pow 10 +
+&32400 * &k pow 9 +
+-- &631800 * &k pow 8 * &n +
+&4709934 * &k pow 7 * &n pow 2 +
+-- &18521373 * &k pow 6 * &n pow 3 +
+&43536624 * &k pow 5 * &n pow 4 +
+-- &64539915 * &k pow 4 * &n pow 5 +
+&61030566 * &k pow 3 * &n pow 6 +
+-- &35782467 * &k pow 2 * &n pow 7 +
+&11871276 * &k * &n pow 8 +
+-- &1705245 * &n pow 9 +
+-- &136080 * &k pow 8 +
+&1884060 * &k pow 7 * &n +
+-- &10330686 * &k pow 6 * &n pow 2 +
+&30100336 * &k pow 5 * &n pow 3 +
+-- &51792350 * &k pow 4 * &n pow 4 +
+&54430780 * &k pow 3 * &n pow 5 +
+-- &34335754 * &k pow 2 * &n pow 6 +
+&11931224 * &k * &n pow 7 +
+-- &1751530 * &n pow 8 +
+&318168 * &k pow 7 +
+-- &3148956 * &k pow 6 * &n +
+&12323808 * &k pow 5 * &n pow 2 +
+-- &24977680 * &k pow 4 * &n pow 3 +
+&28346248 * &k pow 3 * &n pow 4 +
+-- &17849292 * &k pow 2 * &n pow 5 +
+&5618080 * &k * &n pow 6 +
+-- &630376 * &n pow 7 +
+-- &368712 * &k pow 6 +
+&2320272 * &k pow 5 * &n +
+-- &5077440 * &k pow 4 * &n pow 2 +
+&3924960 * &k pow 3 * &n pow 3 +
+&1071288 * &k pow 2 * &n pow 4 +
+-- &2996784 * &k * &n pow 5 +
+&1126416 * &n pow 6 +
+&43200 * &k pow 5 +
+&745200 * &k pow 4 * &n +
+-- &4430592 * &k pow 3 * &n pow 2 +
+&8564256 * &k pow 2 * &n pow 3 +
+-- &7033536 * &k * &n pow 4 +
+&2111472 * &n pow 5 +
+&384480 * &k pow 4 +
+-- &2522880 * &k pow 3 * &n +
+&5583168 * &k pow 2 * &n pow 2 +
+-- &5135616 * &k * &n pow 3 +
+&1690848 * &n pow 4 +
+-- &393984 * &k pow 3 +
+&1492992 * &k pow 2 * &n +
+-- &1804032 * &k * &n pow 2 +
+&705024 * &n pow 3 +
+&124416 * &k pow 2 +
+-- &248832 * &k * &n +
+&124416 * &n pow 2 by REAL_POLY_CONV apery_bigd;
+|miz})
 and apery_bigd_nz = apery_prove_nz_product apery_bigd;;
 
 let apery_scale_fractions reduced =
@@ -8340,20 +15101,1665 @@ let apery_original_zero i zero_th =
     zero_th;;
 
 let apery_linear_form_zero =
-  REWRITE_CONV
-   [apery_original_zero 1 apery_k0_zero;
-    apery_original_zero 2 apery_k1_zero;
-    apery_original_zero 3 apery_k2_zero;
-    REAL_MUL_LZERO; REAL_ADD_LID; REAL_ADD_RID]
-   apery_linear_form;;
+  (Miz3_inline.undisch_theorem "@binding:Examples/apery.ml:1860:4:apery_linear_form_zero:0" {miz|parameter n k be num;
+1 <= k /\ k + 1 < n
+==> real_add
+    (real_mul
+     (real_sub
+      (real_add
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num n))
+        (real_of_num 7))
+       (real_mul
+        (real_add (real_of_num 928)
+        (real_add (real_mul (real_of_num 1266) (real_of_num n))
+        (real_add
+         (real_mul (real_of_num 643) (real_pow (real_of_num n) 2))
+        (real_add
+         (real_mul (real_of_num 144) (real_pow (real_of_num n) 3))
+        (real_mul (real_of_num 12) (real_pow (real_of_num n) 4))))))
+       (real_pow (real_add (real_of_num n) (real_of_num 1)) 6)))
+      (real_add
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num n))
+        (real_of_num 5))
+       (real_mul
+        (real_add
+         (real_mul (real_of_num 13896) (real_pow (real_of_num n) 10))
+        (real_add
+         (real_mul (real_of_num 347400) (real_pow (real_of_num n) 9))
+        (real_add
+         (real_mul (real_of_num 3868998) (real_pow (real_of_num n) 8))
+        (real_add
+         (real_mul (real_of_num 25269960) (real_pow (real_of_num n) 7))
+        (real_add
+         (real_mul (real_of_num 107159724)
+         (real_pow (real_of_num n) 6))
+        (real_add
+         (real_mul (real_of_num 308199360)
+         (real_pow (real_of_num n) 5))
+        (real_add
+         (real_mul (real_of_num 608681313)
+         (real_pow (real_of_num n) 4))
+        (real_add
+         (real_mul (real_of_num 814935630)
+         (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 707785777)
+         (real_pow (real_of_num n) 2))
+        (real_add (real_mul (real_of_num 360083510) (real_of_num n))
+        (real_of_num 81495208)))))))))))
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_of_num 2)
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 9) (real_pow (real_of_num n) 2))
+         (real_mul (real_of_num 3)
+         (real_mul (real_of_num k) (real_of_num n))))
+        (real_add
+         (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+        (real_add (real_pow (real_of_num n) 4)
+        (real_add
+         (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 3))
+           (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num k) 2)
+          (real_pow (real_of_num n) 2))))
+         (real_mul (real_of_num 2)
+         (real_mul (real_pow (real_of_num k) 2) (real_of_num n))))
+        (real_add
+         (real_mul (real_of_num 4)
+         (real_mul (real_pow (real_of_num k) 3) (real_of_num n)))
+        (real_add (real_of_num k)
+        (real_mul (real_of_num 7) (real_of_num n)))))))))))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_mul
+        (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num n))
+        (real_of_num 2))
+       2)))))))))
+      (real_add
+       (real_mul
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 7))
+        (real_add
+         (real_mul (real_of_num 408) (real_pow (real_of_num n) 9))
+        (real_add
+         (real_mul (real_of_num 10404) (real_pow (real_of_num n) 8))
+        (real_add
+         (real_mul (real_of_num 117046) (real_pow (real_of_num n) 7))
+        (real_add
+         (real_mul (real_of_num 761526) (real_pow (real_of_num n) 6))
+        (real_add
+         (real_mul (real_of_num 3153520) (real_pow (real_of_num n) 5))
+        (real_add
+         (real_mul (real_of_num 8607233) (real_pow (real_of_num n) 4))
+        (real_add
+         (real_mul (real_of_num 15461616) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 17602001) (real_pow (real_of_num n) 2))
+        (real_add (real_mul (real_of_num 11509566) (real_of_num n))
+        (real_of_num 3291016)))))))))))))
+       (real_add
+        (real_mul
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_pow (real_of_num (n + 1)) 2)
+          (real_add (real_mul (real_of_num 3) (real_of_num (n + 1)))
+          (real_of_num 3)))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 1))
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_of_num 2)
+         (real_add
+          (real_sub
+           (real_mul (real_of_num 9) (real_pow (real_of_num n) 2))
+          (real_mul (real_of_num 3)
+          (real_mul (real_of_num k) (real_of_num n))))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+         (real_add (real_pow (real_of_num n) 4)
+         (real_add
+          (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+         (real_add
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_mul (real_of_num k) (real_pow (real_of_num n) 3))
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+           (real_mul (real_of_num 4)
+           (real_mul (real_pow (real_of_num k) 2)
+           (real_pow (real_of_num n) 2))))
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num k) 2) (real_of_num n))))
+         (real_add
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num k) 3) (real_of_num n)))
+         (real_add (real_of_num k)
+         (real_mul (real_of_num 7) (real_of_num n)))))))))))
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num n))
+         (real_of_num 2))
+        2))))))))
+       (real_mul
+        (real_mul (real_of_num 2)
+        (real_mul (real_of_num k)
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+         (real_of_num 3))
+        (real_mul
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+        (real_div
+         (real_add (real_of_num (n + 1))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+        (real_mul
+         (real_add (real_neg (real_of_num (n + 1))) (real_of_num k))
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+         (real_of_num 2))
+        2)))))))))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))))))
+      (real_mul
+       (real_add (real_mul (real_of_num 2) (real_of_num n))
+       (real_of_num 3))
+      (real_mul
+       (real_add
+        (real_mul (real_of_num 12) (real_pow (real_of_num n) 4))
+       (real_add
+        (real_mul (real_of_num 96) (real_pow (real_of_num n) 3))
+       (real_add
+        (real_mul (real_of_num 283) (real_pow (real_of_num n) 2))
+       (real_add (real_mul (real_of_num 364) (real_of_num n))
+       (real_of_num 173)))))
+      (real_mul (real_pow (real_add (real_of_num n) (real_of_num 4)) 6)
+      (real_add
+       (real_mul
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_of_num (n + 2))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_of_num 2)
+         (real_add
+          (real_sub
+           (real_mul (real_of_num 9)
+           (real_pow (real_of_num (n + 2)) 2))
+          (real_mul (real_of_num 3)
+          (real_mul (real_of_num k) (real_of_num (n + 2)))))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+         (real_add (real_pow (real_of_num (n + 2)) 4)
+         (real_add
+          (real_mul (real_of_num 5) (real_pow (real_of_num (n + 2)) 3))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+         (real_add
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_mul (real_of_num k)
+             (real_pow (real_of_num (n + 2)) 3))
+            (real_mul (real_of_num k)
+            (real_pow (real_of_num (n + 2)) 2)))
+           (real_mul (real_of_num 4)
+           (real_mul (real_pow (real_of_num k) 2)
+           (real_pow (real_of_num (n + 2)) 2))))
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num k) 2) (real_of_num (n + 2)))))
+         (real_add
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num k) 3) (real_of_num (n + 2))))
+         (real_add (real_of_num k)
+         (real_mul (real_of_num 7) (real_of_num (n + 2))))))))))))
+        (real_div
+         (real_pow
+          (real_add (real_of_num (n + 2))
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 2))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+         (real_of_num 2))
+        2)))))))
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_of_num 2)
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 9) (real_pow (real_of_num n) 2))
+         (real_mul (real_of_num 3)
+         (real_mul (real_of_num k) (real_of_num n))))
+        (real_add
+         (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+        (real_add (real_pow (real_of_num n) 4)
+        (real_add
+         (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 3))
+           (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num k) 2)
+          (real_pow (real_of_num n) 2))))
+         (real_mul (real_of_num 2)
+         (real_mul (real_pow (real_of_num k) 2) (real_of_num n))))
+        (real_add
+         (real_mul (real_of_num 4)
+         (real_mul (real_pow (real_of_num k) 3) (real_of_num n)))
+        (real_add (real_of_num k)
+        (real_mul (real_of_num 7) (real_of_num n)))))))))))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_mul
+        (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num n))
+        (real_of_num 2))
+       2))))))))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num (n + 2)))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_pow (real_of_num (n + 2)) 2)
+         (real_add (real_mul (real_of_num 3) (real_of_num (n + 2)))
+         (real_of_num 3)))
+        (real_div
+         (real_pow
+          (real_add (real_of_num (n + 2))
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+         (real_of_num 2))
+        2)))))
+       (real_add
+        (real_mul
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_pow (real_of_num (n + 1)) 2)
+          (real_add (real_mul (real_of_num 3) (real_of_num (n + 1)))
+          (real_of_num 3)))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 1))
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_of_num 2)
+         (real_add
+          (real_sub
+           (real_mul (real_of_num 9) (real_pow (real_of_num n) 2))
+          (real_mul (real_of_num 3)
+          (real_mul (real_of_num k) (real_of_num n))))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+         (real_add (real_pow (real_of_num n) 4)
+         (real_add
+          (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+         (real_add
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_mul (real_of_num k) (real_pow (real_of_num n) 3))
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+           (real_mul (real_of_num 4)
+           (real_mul (real_pow (real_of_num k) 2)
+           (real_pow (real_of_num n) 2))))
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num k) 2) (real_of_num n))))
+         (real_add
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num k) 3) (real_of_num n)))
+         (real_add (real_of_num k)
+         (real_mul (real_of_num 7) (real_of_num n)))))))))))
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num n))
+         (real_of_num 2))
+        2))))))))
+       (real_mul
+        (real_mul (real_of_num 2)
+        (real_mul (real_of_num k)
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+         (real_of_num 3))
+        (real_mul
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+        (real_div
+         (real_add (real_of_num (n + 1))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+        (real_mul
+         (real_add (real_neg (real_of_num (n + 1))) (real_of_num k))
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+         (real_of_num 2))
+        2)))))))))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))))))
+      (real_mul
+       (real_mul (real_of_num 2)
+       (real_mul (real_of_num k)
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num (n + 2)))
+        (real_of_num 3))
+       (real_mul
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+       (real_div
+        (real_add (real_of_num (n + 2))
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+       (real_mul
+        (real_add (real_neg (real_of_num (n + 2))) (real_of_num k))
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num (n + 2))) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+        (real_of_num 2))
+       2)))))))))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (real_mul (real_neg (real_of_num 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_add (real_of_num 2)
+        (real_add
+         (real_sub
+          (real_mul (real_of_num 9) (real_pow (real_of_num n) 2))
+         (real_mul (real_of_num 3)
+         (real_mul (real_of_num k) (real_of_num n))))
+        (real_add
+         (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+        (real_add (real_pow (real_of_num n) 4)
+        (real_add
+         (real_mul (real_of_num 5) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+        (real_add
+         (real_sub
+          (real_sub
+           (real_sub
+            (real_mul (real_of_num k) (real_pow (real_of_num n) 3))
+           (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num k) 2)
+          (real_pow (real_of_num n) 2))))
+         (real_mul (real_of_num 2)
+         (real_mul (real_pow (real_of_num k) 2) (real_of_num n))))
+        (real_add
+         (real_mul (real_of_num 4)
+         (real_mul (real_pow (real_of_num k) 3) (real_of_num n)))
+        (real_add (real_of_num k)
+        (real_mul (real_of_num 7) (real_of_num n)))))))))))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_mul
+        (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num n))
+        (real_of_num 2))
+       2))))))))
+      (real_mul
+       (real_div
+        (real_sub
+         (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num (n + 1))) (real_of_num k)))
+      (real_mul
+       (real_add (real_of_num n)
+       (real_add (real_of_num 2) (real_of_num k)))
+      (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+      (real_div
+       (real_pow
+        (real_add (real_of_num n)
+        (real_add (real_of_num 1) (real_of_num k)))
+       2)
+      (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))))))))))))))
+     (real_sub
+      (real_add
+       (real_mul (qc10 n (k + 1))
+       (real_mul
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))))
+      (real_mul (qc01 n (k + 1))
+      (real_mul (real_neg (real_of_num 1))
+      (real_mul
+       (real_add (real_of_num n)
+       (real_add (real_of_num 2) (real_of_num k)))
+      (real_mul
+       (real_add (real_neg (real_of_num n))
+       (real_add (real_of_num k) (real_of_num 1)))
+      (real_mul
+       (real_pow
+        (real_add (real_of_num n)
+        (real_add (real_of_num 1) (real_of_num k)))
+       2)
+      (real_div
+       (real_pow (real_add (real_neg (real_of_num n)) (real_of_num k))
+       2)
+      (real_mul (real_add (real_of_num k) (real_of_num 1))
+      (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))))
+     (qc00 n k)))
+    (vv n k))
+    (real_add
+     (real_mul
+      (real_sub
+       (real_add
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 7))
+        (real_add
+         (real_mul (real_of_num 408) (real_pow (real_of_num n) 9))
+        (real_add
+         (real_mul (real_of_num 7956) (real_pow (real_of_num n) 8))
+        (real_add
+         (real_mul (real_of_num 68086) (real_pow (real_of_num n) 7))
+        (real_add
+         (real_mul (real_of_num 336284) (real_pow (real_of_num n) 6))
+        (real_add
+         (real_mul (real_of_num 1058890) (real_pow (real_of_num n) 5))
+        (real_add
+         (real_mul (real_of_num 2209767) (real_pow (real_of_num n) 4))
+        (real_add
+         (real_mul (real_of_num 3063206) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 2724789) (real_pow (real_of_num n) 2))
+        (real_add (real_mul (real_of_num 1413006) (real_of_num n))
+        (real_of_num 325664)))))))))))))
+       (real_add
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 5))
+        (real_mul
+         (real_add
+          (real_mul (real_of_num 13896) (real_pow (real_of_num n) 10))
+         (real_add
+          (real_mul (real_of_num 347400) (real_pow (real_of_num n) 9))
+         (real_add
+          (real_mul (real_of_num 3868998) (real_pow (real_of_num n) 8))
+         (real_add
+          (real_mul (real_of_num 25269960)
+          (real_pow (real_of_num n) 7))
+         (real_add
+          (real_mul (real_of_num 107159724)
+          (real_pow (real_of_num n) 6))
+         (real_add
+          (real_mul (real_of_num 308199360)
+          (real_pow (real_of_num n) 5))
+         (real_add
+          (real_mul (real_of_num 608681313)
+          (real_pow (real_of_num n) 4))
+         (real_add
+          (real_mul (real_of_num 814935630)
+          (real_pow (real_of_num n) 3))
+         (real_add
+          (real_mul (real_of_num 707785777)
+          (real_pow (real_of_num n) 2))
+         (real_add (real_mul (real_of_num 360083510) (real_of_num n))
+         (real_of_num 81495208)))))))))))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_pow (real_of_num n) 2)
+         (real_add (real_mul (real_of_num 3) (real_of_num n))
+         (real_of_num 3)))
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num n))
+         (real_of_num 2))
+        2)))))))
+       (real_add
+        (real_mul
+         (real_mul (real_neg (real_of_num 1))
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num n))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num n))
+          (real_of_num 7))
+         (real_add
+          (real_mul (real_of_num 408) (real_pow (real_of_num n) 9))
+         (real_add
+          (real_mul (real_of_num 10404) (real_pow (real_of_num n) 8))
+         (real_add
+          (real_mul (real_of_num 117046) (real_pow (real_of_num n) 7))
+         (real_add
+          (real_mul (real_of_num 761526) (real_pow (real_of_num n) 6))
+         (real_add
+          (real_mul (real_of_num 3153520) (real_pow (real_of_num n) 5))
+         (real_add
+          (real_mul (real_of_num 8607233) (real_pow (real_of_num n) 4))
+         (real_add
+          (real_mul (real_of_num 15461616)
+          (real_pow (real_of_num n) 3))
+         (real_add
+          (real_mul (real_of_num 17602001)
+          (real_pow (real_of_num n) 2))
+         (real_add (real_mul (real_of_num 11509566) (real_of_num n))
+         (real_of_num 3291016)))))))))))))
+        (real_add
+         (real_mul (real_neg (real_of_num 1))
+         (real_mul
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_add (real_of_num 2)
+          (real_add
+           (real_sub
+            (real_mul (real_of_num 9)
+            (real_pow (real_of_num (n + 1)) 2))
+           (real_mul (real_of_num 3)
+           (real_mul (real_of_num k) (real_of_num (n + 1)))))
+          (real_add
+           (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+          (real_add (real_pow (real_of_num (n + 1)) 4)
+          (real_add
+           (real_mul (real_of_num 5)
+           (real_pow (real_of_num (n + 1)) 3))
+          (real_add
+           (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+          (real_add
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_mul (real_of_num k)
+              (real_pow (real_of_num (n + 1)) 3))
+             (real_mul (real_of_num k)
+             (real_pow (real_of_num (n + 1)) 2)))
+            (real_mul (real_of_num 4)
+            (real_mul (real_pow (real_of_num k) 2)
+            (real_pow (real_of_num (n + 1)) 2))))
+           (real_mul (real_of_num 2)
+           (real_mul (real_pow (real_of_num k) 2)
+           (real_of_num (n + 1)))))
+          (real_add
+           (real_mul (real_of_num 4)
+           (real_mul (real_pow (real_of_num k) 3)
+           (real_of_num (n + 1))))
+          (real_add (real_of_num k)
+          (real_mul (real_of_num 7) (real_of_num (n + 1))))))))))))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 1))
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_mul
+          (real_pow
+           (real_add
+            (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+           (real_of_num k))
+          2)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))))
+        (real_add
+         (real_mul
+          (real_mul
+           (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+           (real_of_num 3))
+          (real_mul
+           (real_add (real_pow (real_of_num (n + 1)) 2)
+           (real_add (real_mul (real_of_num 3) (real_of_num (n + 1)))
+           (real_of_num 3)))
+          (real_div
+           (real_pow
+            (real_add (real_of_num (n + 1))
+            (real_add (real_of_num 2) (real_of_num k)))
+           2)
+          (real_mul
+           (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2))
+           3)
+          (real_pow
+           (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+           (real_of_num 2))
+          2)))))
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num n))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_pow (real_of_num n) 2)
+          (real_add (real_mul (real_of_num 3) (real_of_num n))
+          (real_of_num 3)))
+         (real_div
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num n))
+          (real_of_num 2))
+         2))))))
+        (real_mul
+         (real_mul (real_of_num 2)
+         (real_mul (real_of_num k)
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+          (real_of_num 3))
+         (real_mul
+          (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+         (real_div
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_mul
+          (real_add (real_neg (real_of_num (n + 1))) (real_of_num k))
+         (real_mul
+          (real_pow
+           (real_add
+            (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+           (real_of_num k))
+          2)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))))))
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))))))
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num n))
+        (real_of_num 3))
+       (real_mul
+        (real_add
+         (real_mul (real_of_num 12) (real_pow (real_of_num n) 4))
+        (real_add
+         (real_mul (real_of_num 96) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 283) (real_pow (real_of_num n) 2))
+        (real_add (real_mul (real_of_num 364) (real_of_num n))
+        (real_of_num 173)))))
+       (real_mul
+        (real_pow (real_add (real_of_num n) (real_of_num 4)) 6)
+       (real_add
+        (real_mul
+         (real_mul (real_neg (real_of_num 1))
+         (real_mul
+          (real_add (real_of_num (n + 2))
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_add (real_of_num 2)
+          (real_add
+           (real_sub
+            (real_mul (real_of_num 9)
+            (real_pow (real_of_num (n + 2)) 2))
+           (real_mul (real_of_num 3)
+           (real_mul (real_of_num k) (real_of_num (n + 2)))))
+          (real_add
+           (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+          (real_add (real_pow (real_of_num (n + 2)) 4)
+          (real_add
+           (real_mul (real_of_num 5)
+           (real_pow (real_of_num (n + 2)) 3))
+          (real_add
+           (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+          (real_add
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_mul (real_of_num k)
+              (real_pow (real_of_num (n + 2)) 3))
+             (real_mul (real_of_num k)
+             (real_pow (real_of_num (n + 2)) 2)))
+            (real_mul (real_of_num 4)
+            (real_mul (real_pow (real_of_num k) 2)
+            (real_pow (real_of_num (n + 2)) 2))))
+           (real_mul (real_of_num 2)
+           (real_mul (real_pow (real_of_num k) 2)
+           (real_of_num (n + 2)))))
+          (real_add
+           (real_mul (real_of_num 4)
+           (real_mul (real_pow (real_of_num k) 3)
+           (real_of_num (n + 2))))
+          (real_add (real_of_num k)
+          (real_mul (real_of_num 7) (real_of_num (n + 2))))))))))))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 2))
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+         (real_mul
+          (real_pow
+           (real_add
+            (real_sub (real_neg (real_of_num (n + 2))) (real_of_num 1))
+           (real_of_num k))
+          2)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+          (real_of_num 2))
+         2)))))))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_pow (real_of_num n) 2)
+         (real_add (real_mul (real_of_num 3) (real_of_num n))
+         (real_of_num 3)))
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num n))
+         (real_of_num 2))
+        2))))))
+       (real_add
+        (real_mul
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num (n + 2)))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_pow (real_of_num (n + 2)) 2)
+          (real_add (real_mul (real_of_num 3) (real_of_num (n + 2)))
+          (real_of_num 3)))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 2))
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+          (real_of_num 2))
+         2)))))
+        (real_add
+         (real_mul (real_neg (real_of_num 1))
+         (real_mul
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_add (real_of_num 2)
+          (real_add
+           (real_sub
+            (real_mul (real_of_num 9)
+            (real_pow (real_of_num (n + 1)) 2))
+           (real_mul (real_of_num 3)
+           (real_mul (real_of_num k) (real_of_num (n + 1)))))
+          (real_add
+           (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+          (real_add (real_pow (real_of_num (n + 1)) 4)
+          (real_add
+           (real_mul (real_of_num 5)
+           (real_pow (real_of_num (n + 1)) 3))
+          (real_add
+           (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+          (real_add
+           (real_sub
+            (real_sub
+             (real_sub
+              (real_mul (real_of_num k)
+              (real_pow (real_of_num (n + 1)) 3))
+             (real_mul (real_of_num k)
+             (real_pow (real_of_num (n + 1)) 2)))
+            (real_mul (real_of_num 4)
+            (real_mul (real_pow (real_of_num k) 2)
+            (real_pow (real_of_num (n + 1)) 2))))
+           (real_mul (real_of_num 2)
+           (real_mul (real_pow (real_of_num k) 2)
+           (real_of_num (n + 1)))))
+          (real_add
+           (real_mul (real_of_num 4)
+           (real_mul (real_pow (real_of_num k) 3)
+           (real_of_num (n + 1))))
+          (real_add (real_of_num k)
+          (real_mul (real_of_num 7) (real_of_num (n + 1))))))))))))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 1))
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_mul
+          (real_pow
+           (real_add
+            (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+           (real_of_num k))
+          2)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))))
+        (real_add
+         (real_mul
+          (real_mul
+           (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+           (real_of_num 3))
+          (real_mul
+           (real_add (real_pow (real_of_num (n + 1)) 2)
+           (real_add (real_mul (real_of_num 3) (real_of_num (n + 1)))
+           (real_of_num 3)))
+          (real_div
+           (real_pow
+            (real_add (real_of_num (n + 1))
+            (real_add (real_of_num 2) (real_of_num k)))
+           2)
+          (real_mul
+           (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2))
+           3)
+          (real_pow
+           (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+           (real_of_num 2))
+          2)))))
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num n))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_pow (real_of_num n) 2)
+          (real_add (real_mul (real_of_num 3) (real_of_num n))
+          (real_of_num 3)))
+         (real_div
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num n))
+          (real_of_num 2))
+         2))))))
+        (real_mul
+         (real_mul (real_of_num 2)
+         (real_mul (real_of_num k)
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+          (real_of_num 3))
+         (real_mul
+          (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+         (real_div
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 2) (real_of_num k)))
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_mul
+          (real_add (real_neg (real_of_num (n + 1))) (real_of_num k))
+         (real_mul
+          (real_pow
+           (real_add
+            (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+           (real_of_num k))
+          2)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))))))
+        (real_mul
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))))))
+       (real_mul
+        (real_mul (real_of_num 2)
+        (real_mul (real_of_num k)
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num (n + 2)))
+         (real_of_num 3))
+        (real_mul
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+        (real_div
+         (real_add (real_of_num (n + 2))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+        (real_mul
+         (real_add (real_neg (real_of_num (n + 2))) (real_of_num k))
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 2))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+         (real_of_num 2))
+        2)))))))))
+       (real_add
+        (real_mul
+         (real_add (real_of_num (n + 1))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_neg (real_of_num (n + 1))) (real_of_num k))
+        (real_div
+         (real_pow
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+       (real_add
+        (real_mul
+         (real_mul
+          (real_pow
+           (real_add (real_of_num (n + 1))
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_div
+          (real_pow
+           (real_add
+            (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+           (real_of_num k))
+          2)
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_pow (real_of_num n) 2)
+         (real_add (real_mul (real_of_num 3) (real_of_num n))
+         (real_of_num 3)))
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num n))
+         (real_of_num 2))
+        2))))))
+       (real_mul
+        (real_div
+         (real_sub
+          (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 2))
+         (real_of_num k))
+        (real_add (real_neg (real_of_num (n + 1))) (real_of_num k)))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))))))))))))))
+      (real_sub
+       (real_mul (qc10 n (k + 1))
+       (real_mul
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        2)
+       (real_div
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))))
+      (qc10 n k)))
+     (vv (n + 1) k))
+    (real_mul
+     (real_sub
+      (real_add
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num n))
+        (real_of_num 5))
+       (real_mul
+        (real_add
+         (real_mul (real_of_num 13896) (real_pow (real_of_num n) 10))
+        (real_add
+         (real_mul (real_of_num 347400) (real_pow (real_of_num n) 9))
+        (real_add
+         (real_mul (real_of_num 3868998) (real_pow (real_of_num n) 8))
+        (real_add
+         (real_mul (real_of_num 25269960) (real_pow (real_of_num n) 7))
+        (real_add
+         (real_mul (real_of_num 107159724)
+         (real_pow (real_of_num n) 6))
+        (real_add
+         (real_mul (real_of_num 308199360)
+         (real_pow (real_of_num n) 5))
+        (real_add
+         (real_mul (real_of_num 608681313)
+         (real_pow (real_of_num n) 4))
+        (real_add
+         (real_mul (real_of_num 814935630)
+         (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 707785777)
+         (real_pow (real_of_num n) 2))
+        (real_add (real_mul (real_of_num 360083510) (real_of_num n))
+        (real_of_num 81495208)))))))))))
+       (real_mul (real_of_num 2)
+       (real_mul (real_of_num k)
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num n))
+        (real_of_num 3))
+       (real_mul
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+       (real_div
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num n))
+        (real_of_num 2))
+       2)))))))))))
+      (real_add
+       (real_mul
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 7))
+        (real_add
+         (real_mul (real_of_num 408) (real_pow (real_of_num n) 9))
+        (real_add
+         (real_mul (real_of_num 10404) (real_pow (real_of_num n) 8))
+        (real_add
+         (real_mul (real_of_num 117046) (real_pow (real_of_num n) 7))
+        (real_add
+         (real_mul (real_of_num 761526) (real_pow (real_of_num n) 6))
+        (real_add
+         (real_mul (real_of_num 3153520) (real_pow (real_of_num n) 5))
+        (real_add
+         (real_mul (real_of_num 8607233) (real_pow (real_of_num n) 4))
+        (real_add
+         (real_mul (real_of_num 15461616) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 17602001) (real_pow (real_of_num n) 2))
+        (real_add (real_mul (real_of_num 11509566) (real_of_num n))
+        (real_of_num 3291016)))))))))))))
+       (real_add
+        (real_mul
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_pow (real_of_num (n + 1)) 2)
+          (real_add (real_mul (real_of_num 3) (real_of_num (n + 1)))
+          (real_of_num 3)))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 1))
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))
+        (real_mul (real_of_num 2)
+        (real_mul (real_of_num k)
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+        (real_div
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+        (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num n))
+         (real_of_num 2))
+        2))))))))))
+       (real_mul
+        (real_mul (real_of_num 2)
+        (real_mul (real_of_num k)
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+         (real_of_num 3))
+        (real_mul
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+        (real_div
+         (real_add (real_of_num (n + 1))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+        (real_mul
+         (real_add (real_neg (real_of_num (n + 1))) (real_of_num k))
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+         (real_of_num 2))
+        2)))))))))
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k))))))
+      (real_mul
+       (real_add (real_mul (real_of_num 2) (real_of_num n))
+       (real_of_num 3))
+      (real_mul
+       (real_add
+        (real_mul (real_of_num 12) (real_pow (real_of_num n) 4))
+       (real_add
+        (real_mul (real_of_num 96) (real_pow (real_of_num n) 3))
+       (real_add
+        (real_mul (real_of_num 283) (real_pow (real_of_num n) 2))
+       (real_add (real_mul (real_of_num 364) (real_of_num n))
+       (real_of_num 173)))))
+      (real_mul (real_pow (real_add (real_of_num n) (real_of_num 4)) 6)
+      (real_add
+       (real_mul
+        (real_mul (real_neg (real_of_num 1))
+        (real_mul
+         (real_add (real_of_num (n + 2))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_add (real_of_num 2)
+         (real_add
+          (real_sub
+           (real_mul (real_of_num 9)
+           (real_pow (real_of_num (n + 2)) 2))
+          (real_mul (real_of_num 3)
+          (real_mul (real_of_num k) (real_of_num (n + 2)))))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 2))
+         (real_add (real_pow (real_of_num (n + 2)) 4)
+         (real_add
+          (real_mul (real_of_num 5) (real_pow (real_of_num (n + 2)) 3))
+         (real_add
+          (real_mul (real_of_num 6) (real_pow (real_of_num k) 3))
+         (real_add
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_mul (real_of_num k)
+             (real_pow (real_of_num (n + 2)) 3))
+            (real_mul (real_of_num k)
+            (real_pow (real_of_num (n + 2)) 2)))
+           (real_mul (real_of_num 4)
+           (real_mul (real_pow (real_of_num k) 2)
+           (real_pow (real_of_num (n + 2)) 2))))
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num k) 2) (real_of_num (n + 2)))))
+         (real_add
+          (real_mul (real_of_num 4)
+          (real_mul (real_pow (real_of_num k) 3) (real_of_num (n + 2))))
+         (real_add (real_of_num k)
+         (real_mul (real_of_num 7) (real_of_num (n + 2))))))))))))
+        (real_div
+         (real_pow
+          (real_add (real_of_num (n + 2))
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 2))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+         (real_of_num 2))
+        2)))))))
+       (real_mul (real_of_num 2)
+       (real_mul (real_of_num k)
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num n))
+        (real_of_num 3))
+       (real_mul
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+       (real_div
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num n))
+        (real_of_num 2))
+       2))))))))))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num (n + 2)))
+         (real_of_num 3))
+        (real_mul
+         (real_add (real_pow (real_of_num (n + 2)) 2)
+         (real_add (real_mul (real_of_num 3) (real_of_num (n + 2)))
+         (real_of_num 3)))
+        (real_div
+         (real_pow
+          (real_add (real_of_num (n + 2))
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+         (real_of_num 2))
+        2)))))
+       (real_add
+        (real_mul
+         (real_mul
+          (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+          (real_of_num 3))
+         (real_mul
+          (real_add (real_pow (real_of_num (n + 1)) 2)
+          (real_add (real_mul (real_of_num 3) (real_of_num (n + 1)))
+          (real_of_num 3)))
+         (real_div
+          (real_pow
+           (real_add (real_of_num (n + 1))
+           (real_add (real_of_num 2) (real_of_num k)))
+          2)
+         (real_mul
+          (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+         (real_pow
+          (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+          (real_of_num 2))
+         2)))))
+        (real_mul (real_of_num 2)
+        (real_mul (real_of_num k)
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num n))
+         (real_of_num 3))
+        (real_mul
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+        (real_div
+         (real_add (real_of_num n)
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+        (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num n))
+         (real_of_num 2))
+        2))))))))))
+       (real_mul
+        (real_mul (real_of_num 2)
+        (real_mul (real_of_num k)
+        (real_mul
+         (real_add (real_mul (real_of_num 2) (real_of_num (n + 1)))
+         (real_of_num 3))
+        (real_mul
+         (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+        (real_div
+         (real_add (real_of_num (n + 1))
+         (real_add (real_of_num 2) (real_of_num k)))
+        (real_mul
+         (real_pow (real_add (real_of_num (n + 1)) (real_of_num 2)) 3)
+        (real_mul
+         (real_add (real_neg (real_of_num (n + 1))) (real_of_num k))
+        (real_mul
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow
+         (real_sub (real_sub (real_of_num k) (real_of_num (n + 1)))
+         (real_of_num 2))
+        2)))))))))
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k))))))
+      (real_mul
+       (real_mul (real_of_num 2)
+       (real_mul (real_of_num k)
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num (n + 2)))
+        (real_of_num 3))
+       (real_mul
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+       (real_div
+        (real_add (real_of_num (n + 2))
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_pow (real_add (real_of_num (n + 2)) (real_of_num 2)) 3)
+       (real_mul
+        (real_add (real_neg (real_of_num (n + 2))) (real_of_num k))
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num (n + 2))) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num (n + 2)))
+        (real_of_num 2))
+       2)))))))))
+      (real_add
+       (real_mul
+        (real_mul
+         (real_pow
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 2) (real_of_num k)))
+         2)
+        (real_div
+         (real_pow
+          (real_add
+           (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 1))
+          (real_of_num k))
+         2)
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)))
+       (real_mul (real_of_num 2)
+       (real_mul (real_of_num k)
+       (real_mul
+        (real_add (real_mul (real_of_num 2) (real_of_num n))
+        (real_of_num 3))
+       (real_mul
+        (real_pow (real_add (real_of_num k) (real_of_num 1)) 5)
+       (real_div
+        (real_add (real_of_num n)
+        (real_add (real_of_num 2) (real_of_num k)))
+       (real_mul
+        (real_pow (real_add (real_of_num n) (real_of_num 2)) 3)
+       (real_mul (real_add (real_neg (real_of_num n)) (real_of_num k))
+       (real_mul
+        (real_pow
+         (real_add
+          (real_sub (real_neg (real_of_num n)) (real_of_num 1))
+         (real_of_num k))
+        2)
+       (real_pow
+        (real_sub (real_sub (real_of_num k) (real_of_num n))
+        (real_of_num 2))
+       2))))))))))
+      (real_mul
+       (real_div
+        (real_sub
+         (real_sub (real_neg (real_of_num (n + 1))) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num (n + 1))) (real_of_num k)))
+      (real_div
+       (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+       (real_of_num k))
+      (real_add (real_neg (real_of_num n)) (real_of_num k)))))))))))))
+     (real_sub
+      (real_add (qc00 n (k + 1))
+      (real_add
+       (real_mul (qc10 n (k + 1))
+       (real_div
+        (real_sub (real_sub (real_neg (real_of_num n)) (real_of_num 2))
+        (real_of_num k))
+       (real_add (real_neg (real_of_num n)) (real_of_num k))))
+      (real_mul (qc01 n (k + 1))
+      (real_mul
+       (real_add (real_of_num n)
+       (real_add (real_of_num 2) (real_of_num k)))
+      (real_mul
+       (real_add (real_neg (real_of_num n))
+       (real_add (real_of_num k) (real_of_num 1)))
+      (real_div
+       (real_add
+        (real_mul (real_of_num 2) (real_pow (real_of_num k) 3))
+       (real_add
+        (real_mul (real_of_num 8) (real_pow (real_of_num k) 2))
+       (real_add (real_mul (real_of_num 11) (real_of_num k))
+       (real_sub
+        (real_sub
+         (real_sub
+          (real_sub (real_of_num 5)
+          (real_mul (real_of_num k) (real_of_num n)))
+         (real_mul (real_of_num k) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 2) (real_pow (real_of_num n) 2)))
+       (real_mul (real_of_num 2) (real_of_num n))))))
+      (real_pow (real_add (real_of_num k) (real_of_num 2)) 5)))))))
+     (qc01 n k)))
+    (vv n (k + 1)))) =
+    (real_of_num 0) [1] by exec_tactic "ACCEPT_TAC (DISCH_ALL\n  (REWRITE_CONV\n     [apery_original_zero 1 apery_k0_zero;\n     apery_original_zero 2 apery_k1_zero;\n     apery_original_zero 3 apery_k2_zero;\n     REAL_MUL_LZERO;\n     REAL_ADD_LID;\n     REAL_ADD_RID] apery_linear_form))";
+|miz});;
 
 let apery_target_zero =
   TRANS apery_reduced
     (TRANS apery_reconstruction apery_linear_form_zero);;
 
-let APERY_SUB_EQ_ZERO = prove
+let APERY_SUB_EQ_ZERO = Miz3_inline.prove
  (`!a b:real. a - b = &0 <=> a = b`,
-  REAL_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:1872:4:APERY_SUB_EQ_ZERO:0", {miz|forall a b. a - b = &0 <=> a = b by REAL_ARITH_TAC;
+|miz}));;
 
 let P_EQ_DELTA_Q =
   let l,r = dest_binop sub_tm apery_target in
@@ -8361,51 +16767,372 @@ let P_EQ_DELTA_Q =
     apery_target_zero in
   GEN `n:num` (GEN `k:num` (DISCH apery_hyp eq));;
 
-let VV_SUPPORT = prove
+let VV_SUPPORT = Miz3_inline.prove
  (`!m k. m < k ==> vv m k = &0`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[vv; cc] THEN
-  SUBGOAL_THEN `binom(m,k) = 0` SUBST1_TAC THENL
-   [ASM_REWRITE_TAC[BINOM_EQ_0]; REWRITE_TAC[ARITH] THEN CONV_TAC REAL_RING]);;
+  ("@binding:Examples/apery.ml:1882:4:VV_SUPPORT:0", {miz|forall m k. m < k ==> vv m k = &0
+proof
+  let m k be num;
+  assume m < k [hyp];
+  binom (m,k) = 0 [first] by ASM_REWRITE_TAC [BINOM_EQ_0], hyp;
+  (&(binom (m + k,k)) pow 2 * &0 pow 2) * ss m k = &0 [second] by CONV_TAC REAL_RING, hyp;
+  (&(binom (m + k,k)) pow 2 * &(binom (m,k)) pow 2) * ss m k = &0 [sufficient] by SUBGOAL_THEN `binom(m,k) = 0` SUBST1_TAC, hyp, first, second;
+qed by REWRITE_TAC [vv; cc], sufficient;
+|miz}));;
 
-let VV_ZERO_K = prove
+let VV_ZERO_K = Miz3_inline.prove
  (`!m. vv m 0 = &0`,
-  GEN_TAC THEN REWRITE_TAC[vv; ss] THEN
-  REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH] THEN REWRITE_TAC[REAL_MUL_RZERO]);;
+  ("@binding:Examples/apery.ml:1888:4:VV_ZERO_K:0", {miz|forall m. vv m 0 = &0
+proof
+  let m be num;
+  cc m 0 *
+  sum (1..0)
+  (\m'.
+       -- &1 pow (m' - 1) /
+       (&2 * &m' pow 3 * &(binom (m + m',m')) * &(binom (m,m')))) =
+  &0 [sufficient] by REWRITE_TAC [SUM_CLAUSES_NUMSEG; ARITH; REAL_MUL_RZERO];
+qed by REWRITE_TAC [vv; ss], sufficient;
+|miz}));;
 
-let WW_EXT = prove
+let WW_EXT = Miz3_inline.prove
  (`!n i. i <= 4 ==> ww (n+i) = sum(0..n+4) (\j. vv (n+i) j)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ww; GSYM vv] THEN CONV_TAC SYM_CONV THEN
-  MATCH_MP_TAC SUM_SUPERSET THEN CONJ_TAC THENL
-   [REWRITE_TAC[SUBSET; IN_NUMSEG] THEN ASM_ARITH_TAC;
-    X_GEN_TAC `j:num` THEN REWRITE_TAC[IN_NUMSEG] THEN STRIP_TAC THEN
-    REWRITE_TAC[] THEN MATCH_MP_TAC VV_SUPPORT THEN ASM_ARITH_TAC]);;
+  ("@binding:Examples/apery.ml:1893:4:WW_EXT:0", {miz|forall n i. i <= 4 ==> ww (n + i) = sum (0..n + 4) (\j. vv (n + i) j)
+proof
+  let n i be num;
+  assume i <= 4 [hyp];
+  0..n + i SUBSET 0..n + 4 /\
+  (forall x.
+       x IN 0..n + 4 /\ ~(x IN 0..n + i) ==> (\j. vv (n + i) j) x = &0) [sufficient3]
+  proof
+    thus 0..n + i SUBSET 0..n + 4 by (REWRITE_TAC [SUBSET; IN_NUMSEG] THEN ASM_ARITH_TAC), hyp;
+    thus forall x.
+        x IN 0..n + 4 /\ ~(x IN 0..n + i) ==> (\j. vv (n + i) j) x = &0
+    proof
+      now [sufficient4]
+        let j be num;
+        thus j IN 0..n + 4 /\ ~(j IN 0..n + i) ==> (\j. vv (n + i) j) j = &0
+        proof
+          (0 <= j /\ j <= n + 4) /\ ~(0 <= j /\ j <= n + i) ==> vv (n + i) j = &0 [sufficient5]
+          proof
+            assume (0 <= j /\ j <= n + 4) /\ ~(0 <= j /\ j <= n + i) [hyp2];
+            n + i < j [sufficient6] by ASM_ARITH_TAC, hyp2;
+          qed by MATCH_MP_TAC VV_SUPPORT, sufficient6;
+        qed by REWRITE_TAC [IN_NUMSEG], sufficient5;
+      end;
+    qed by X_GEN_TAC `j:num`, hyp, sufficient4;
+  end;
+  sum (0..n + 4) (\j. vv (n + i) j) = sum (0..n + i) (\k. vv (n + i) k) [sufficient2] by MATCH_MP_TAC SUM_SUPERSET, sufficient3;
+  sum (0..n + i) (\k. vv (n + i) k) = sum (0..n + 4) (\j. vv (n + i) j) [sufficient] by CONV_TAC SYM_CONV, hyp, sufficient2;
+qed by REWRITE_TAC [ww; GSYM vv], sufficient;
+|miz}));;
 
-let INTERIOR_TELE = prove
+let INTERIOR_TELE = Miz3_inline.prove
  (`!n. 3 <= n ==> sum(1..n-2) (\j. pflat2 vv n j) = qflat vv n (n-1) - qflat vv n 1`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `sum(1..n-2) (\j. pflat2 vv n j) = sum(1..n-2)(\j. qflat vv n (j+1) - qflat vv n j)` SUBST1_TAC THENL
-   [MATCH_MP_TAC SUM_EQ_NUMSEG THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
-    MATCH_MP_TAC P_EQ_DELTA_Q THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  ONCE_REWRITE_TAC[REAL_ARITH `a - b = --(b - a)`] THEN
-  REWRITE_TAC[SUM_NEG; SUM_DIFFS] THEN
-  SUBGOAL_THEN `1 <= n - 2` ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-  ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `(n-2)+1 = n-1` SUBST1_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:1901:4:INTERIOR_TELE:0", {miz|!n. (3 <= n
+==> sum (1..n - 2) (\j. pflat2 vv n j) =
+    qflat vv n (n - 1) - qflat vv n 1)
+proof
+  let n be num;
+  assume 3 <= n [hyp];
+  sum (1..n - 2) (\j. pflat2 vv n j) =
+  sum (1..n - 2) (\j. qflat vv n (j + 1) - qflat vv n j) [first]
+  proof
+    forall i.
+        1 <= i /\ i <= n - 2
+        ==> (\j. pflat2 vv n j) i =
+            (\j. qflat vv n (j + 1) - qflat vv n j) i [sufficient]
+    proof
+      let i be num;
+      assume 1 <= i /\ i <= n - 2 [hyp2];
+      1 <= i /\ i + 1 < n [sufficient3] by ASM_ARITH_TAC, hyp2;
+      pflat2 vv n i = qflat vv n (i + 1) - qflat vv n i [sufficient2] by MATCH_MP_TAC P_EQ_DELTA_Q, sufficient3;
+    qed by REWRITE_TAC [], sufficient2;
+  qed by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient;
+  sum (1..n - 2) (\j. qflat vv n (j + 1) - qflat vv n j) =
+  qflat vv n (n - 1) - qflat vv n 1 [second]
+  proof
+    1 <= n - 2 [fact] by ASM_ARITH_TAC, hyp;
+    n - 2 + 1 = n - 1 [first2] by ASM_ARITH_TAC, fact;
+    --(qflat vv n 1 - qflat vv n (n - 1)) =
+    --(qflat vv n 1 - qflat vv n (n - 1)) [second2] by REAL_ARITH_TAC, hyp, fact;
+    --(qflat vv n 1 - qflat vv n (n - 2 + 1)) =
+    --(qflat vv n 1 - qflat vv n (n - 1)) [sufficient6] by SUBGOAL_THEN `(n-2)+1 = n-1` SUBST1_TAC, hyp, fact, first2, second2;
+    --(if 1 <= n - 2 then qflat vv n 1 - qflat vv n (n - 2 + 1) else &0) =
+    --(qflat vv n 1 - qflat vv n (n - 1)) [sufficient5] by ASM_REWRITE_TAC [], hyp, fact, sufficient6;
+    sum (1..n - 2) (\j. --(qflat vv n j - qflat vv n (j + 1))) =
+    --(qflat vv n 1 - qflat vv n (n - 1)) [sufficient4] by REWRITE_TAC [SUM_NEG; SUM_DIFFS], sufficient5;
+  qed by ONCE_REWRITE_TAC [REAL_ARITH `a - b = --(b - a)`], sufficient4;
+qed by SUBGOAL_THEN
+  `sum(1..n-2) (\j. pflat2 vv n j) = sum(1..n-2)(\j. qflat vv n (j+1) - qflat vv n j)`
+  SUBST1_TAC, hyp, first, second;
+|miz}));;
 
-let PFLAT_WW_DECOMP = prove
+let PFLAT_WW_DECOMP = Miz3_inline.prove
  (`!n. pflat ww n = sum(0..n+4) (\j. pflat2 vv n j)`,
-  GEN_TAC THEN
-  REWRITE_TAC[pflat;
-    REWRITE_RULE[ADD_CLAUSES] (MP (SPECL[`n:num`;`0`] WW_EXT) (ARITH_RULE `0<=4`));
-    MP (SPECL[`n:num`;`1`] WW_EXT) (ARITH_RULE `1<=4`);
-    MP (SPECL[`n:num`;`2`] WW_EXT) (ARITH_RULE `2<=4`);
-    MP (SPECL[`n:num`;`3`] WW_EXT) (ARITH_RULE `3<=4`);
-    MP (SPECL[`n:num`;`4`] WW_EXT) (ARITH_RULE `4<=4`)] THEN
-  REWRITE_TAC[GSYM SUM_LMUL] THEN REWRITE_TAC[GSYM SUM_ADD_NUMSEG] THEN
-  MATCH_MP_TAC SUM_EQ_NUMSEG THEN
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[pflat2; pflat] THEN REAL_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:1914:4:PFLAT_WW_DECOMP:0", {miz|forall n. pflat ww n = sum (0..n + 4) (\j. pflat2 vv n j)
+proof
+  let n be num;
+  forall i.
+      0 <= i /\ i <= n + 4
+      ==> (\i.
+               (&2 * &n + &7) *
+               (&928 +
+                &1266 * &n +
+                &643 * &n pow 2 +
+                &144 * &n pow 3 +
+                &12 * &n pow 4) *
+               (&n + &1) pow 6 *
+               vv n i +
+               (-- &1 *
+                (&2 * &n + &3) *
+                (&2 * &n + &7) *
+                (&408 * &n pow 9 +
+                 &7956 * &n pow 8 +
+                 &68086 * &n pow 7 +
+                 &336284 * &n pow 6 +
+                 &1058890 * &n pow 5 +
+                 &2209767 * &n pow 4 +
+                 &3063206 * &n pow 3 +
+                 &2724789 * &n pow 2 +
+                 &1413006 * &n +
+                 &325664)) *
+               vv (n + 1) i +
+               (&2 * &n + &5) *
+               (&13896 * &n pow 10 +
+                &347400 * &n pow 9 +
+                &3868998 * &n pow 8 +
+                &25269960 * &n pow 7 +
+                &107159724 * &n pow 6 +
+                &308199360 * &n pow 5 +
+                &608681313 * &n pow 4 +
+                &814935630 * &n pow 3 +
+                &707785777 * &n pow 2 +
+                &360083510 * &n +
+                &81495208) *
+               vv (n + 2) i +
+               (-- &1 *
+                (&2 * &n + &3) *
+                (&2 * &n + &7) *
+                (&408 * &n pow 9 +
+                 &10404 * &n pow 8 +
+                 &117046 * &n pow 7 +
+                 &761526 * &n pow 6 +
+                 &3153520 * &n pow 5 +
+                 &8607233 * &n pow 4 +
+                 &15461616 * &n pow 3 +
+                 &17602001 * &n pow 2 +
+                 &11509566 * &n +
+                 &3291016)) *
+               vv (n + 3) i +
+               (&2 * &n + &3) *
+               (&12 * &n pow 4 +
+                &96 * &n pow 3 +
+                &283 * &n pow 2 +
+                &364 * &n +
+                &173) *
+               (&n + &4) pow 6 *
+               vv (n + 4) i)
+          i =
+          (\j. pflat2 vv n j) i [sufficient4]
+  proof
+    let i be num;
+    assume 0 <= i /\ i <= n + 4 [hyp];
+  qed by REWRITE_TAC [pflat2; pflat];
+  sum (0..n + 4)
+  (\i.
+       (&2 * &n + &7) *
+       (&928 +
+        &1266 * &n +
+        &643 * &n pow 2 +
+        &144 * &n pow 3 +
+        &12 * &n pow 4) *
+       (&n + &1) pow 6 *
+       vv n i +
+       (-- &1 *
+        (&2 * &n + &3) *
+        (&2 * &n + &7) *
+        (&408 * &n pow 9 +
+         &7956 * &n pow 8 +
+         &68086 * &n pow 7 +
+         &336284 * &n pow 6 +
+         &1058890 * &n pow 5 +
+         &2209767 * &n pow 4 +
+         &3063206 * &n pow 3 +
+         &2724789 * &n pow 2 +
+         &1413006 * &n +
+         &325664)) *
+       vv (n + 1) i +
+       (&2 * &n + &5) *
+       (&13896 * &n pow 10 +
+        &347400 * &n pow 9 +
+        &3868998 * &n pow 8 +
+        &25269960 * &n pow 7 +
+        &107159724 * &n pow 6 +
+        &308199360 * &n pow 5 +
+        &608681313 * &n pow 4 +
+        &814935630 * &n pow 3 +
+        &707785777 * &n pow 2 +
+        &360083510 * &n +
+        &81495208) *
+       vv (n + 2) i +
+       (-- &1 *
+        (&2 * &n + &3) *
+        (&2 * &n + &7) *
+        (&408 * &n pow 9 +
+         &10404 * &n pow 8 +
+         &117046 * &n pow 7 +
+         &761526 * &n pow 6 +
+         &3153520 * &n pow 5 +
+         &8607233 * &n pow 4 +
+         &15461616 * &n pow 3 +
+         &17602001 * &n pow 2 +
+         &11509566 * &n +
+         &3291016)) *
+       vv (n + 3) i +
+       (&2 * &n + &3) *
+       (&12 * &n pow 4 +
+        &96 * &n pow 3 +
+        &283 * &n pow 2 +
+        &364 * &n +
+        &173) *
+       (&n + &4) pow 6 *
+       vv (n + 4) i) =
+  sum (0..n + 4) (\j. pflat2 vv n j) [sufficient3] by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient4;
+  sum (0..n + 4)
+  (\x.
+       (&2 * &n + &7) *
+       (&928 +
+        &1266 * &n +
+        &643 * &n pow 2 +
+        &144 * &n pow 3 +
+        &12 * &n pow 4) *
+       (&n + &1) pow 6 *
+       vv n x) +
+  sum (0..n + 4)
+  (\x.
+       (-- &1 *
+        (&2 * &n + &3) *
+        (&2 * &n + &7) *
+        (&408 * &n pow 9 +
+         &7956 * &n pow 8 +
+         &68086 * &n pow 7 +
+         &336284 * &n pow 6 +
+         &1058890 * &n pow 5 +
+         &2209767 * &n pow 4 +
+         &3063206 * &n pow 3 +
+         &2724789 * &n pow 2 +
+         &1413006 * &n +
+         &325664)) *
+       vv (n + 1) x) +
+  sum (0..n + 4)
+  (\x.
+       (&2 * &n + &5) *
+       (&13896 * &n pow 10 +
+        &347400 * &n pow 9 +
+        &3868998 * &n pow 8 +
+        &25269960 * &n pow 7 +
+        &107159724 * &n pow 6 +
+        &308199360 * &n pow 5 +
+        &608681313 * &n pow 4 +
+        &814935630 * &n pow 3 +
+        &707785777 * &n pow 2 +
+        &360083510 * &n +
+        &81495208) *
+       vv (n + 2) x) +
+  sum (0..n + 4)
+  (\x.
+       (-- &1 *
+        (&2 * &n + &3) *
+        (&2 * &n + &7) *
+        (&408 * &n pow 9 +
+         &10404 * &n pow 8 +
+         &117046 * &n pow 7 +
+         &761526 * &n pow 6 +
+         &3153520 * &n pow 5 +
+         &8607233 * &n pow 4 +
+         &15461616 * &n pow 3 +
+         &17602001 * &n pow 2 +
+         &11509566 * &n +
+         &3291016)) *
+       vv (n + 3) x) +
+  sum (0..n + 4)
+  (\x.
+       (&2 * &n + &3) *
+       (&12 * &n pow 4 +
+        &96 * &n pow 3 +
+        &283 * &n pow 2 +
+        &364 * &n +
+        &173) *
+       (&n + &4) pow 6 *
+       vv (n + 4) x) =
+  sum (0..n + 4) (\j. pflat2 vv n j) [sufficient2] by REWRITE_TAC [GSYM SUM_ADD_NUMSEG], sufficient3;
+  (&2 * &n + &7) *
+  (&928 +
+   &1266 * &n +
+   &643 * &n pow 2 +
+   &144 * &n pow 3 +
+   &12 * &n pow 4) *
+  (&n + &1) pow 6 *
+  sum (0..n + 4) (\j. vv n j) +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&408 * &n pow 9 +
+    &7956 * &n pow 8 +
+    &68086 * &n pow 7 +
+    &336284 * &n pow 6 +
+    &1058890 * &n pow 5 +
+    &2209767 * &n pow 4 +
+    &3063206 * &n pow 3 +
+    &2724789 * &n pow 2 +
+    &1413006 * &n +
+    &325664)) *
+  sum (0..n + 4) (\j. vv (n + 1) j) +
+  (&2 * &n + &5) *
+  (&13896 * &n pow 10 +
+   &347400 * &n pow 9 +
+   &3868998 * &n pow 8 +
+   &25269960 * &n pow 7 +
+   &107159724 * &n pow 6 +
+   &308199360 * &n pow 5 +
+   &608681313 * &n pow 4 +
+   &814935630 * &n pow 3 +
+   &707785777 * &n pow 2 +
+   &360083510 * &n +
+   &81495208) *
+  sum (0..n + 4) (\j. vv (n + 2) j) +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&408 * &n pow 9 +
+    &10404 * &n pow 8 +
+    &117046 * &n pow 7 +
+    &761526 * &n pow 6 +
+    &3153520 * &n pow 5 +
+    &8607233 * &n pow 4 +
+    &15461616 * &n pow 3 +
+    &17602001 * &n pow 2 +
+    &11509566 * &n +
+    &3291016)) *
+  sum (0..n + 4) (\j. vv (n + 3) j) +
+  (&2 * &n + &3) *
+  (&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173) *
+  (&n + &4) pow 6 *
+  sum (0..n + 4) (\j. vv (n + 4) j) =
+  sum (0..n + 4) (\j. pflat2 vv n j) [sufficient] by REWRITE_TAC [GSYM SUM_LMUL], sufficient2;
+qed by REWRITE_TAC
+  [pflat;
+  REWRITE_RULE [ADD_CLAUSES]
+    (MP (SPECL [`n:num`; `0`] WW_EXT)
+       (ARITH_RULE `0<=4`));
+  MP (SPECL [`n:num`; `1`] WW_EXT)
+    (ARITH_RULE `1<=4`);
+  MP (SPECL [`n:num`; `2`] WW_EXT)
+    (ARITH_RULE `2<=4`);
+  MP (SPECL [`n:num`; `3`] WW_EXT)
+    (ARITH_RULE `3<=4`);
+  MP (SPECL [`n:num`; `4`] WW_EXT)
+    (ARITH_RULE `4<=4`)], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The j=0 edge group, called "around_n_0" in the Coq development. Here      *)
@@ -8413,23 +17140,137 @@ let PFLAT_WW_DECOMP = prove
 (* V_SNSK and V_SK2 at k=0 to multiples of vv n 1, while column 0 vanishes.  *)
 (* ------------------------------------------------------------------------- *)
 
-let VSNSK_K0 = prove
+let VSNSK_K0 = Miz3_inline.prove
  (`!n. 0 < n ==> vv (n+1) 1 = (-- &n - &2 - &0) / (-- &n + &0) * vv n 1`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL [`n:num`; `0`] V_SNSK) THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[ADD_CLAUSES] THEN REWRITE_TAC[VV_ZERO_K] THEN
-  REWRITE_TAC[REAL_MUL_RZERO; REAL_ADD_LID]);;
+  ("@binding:Examples/apery.ml:1934:4:VSNSK_K0:0", {miz|!n. (0 < n ==> vv (n + 1) 1 = (-- &n - &2 - &0) / (-- &n + &0) * vv n 1)
+proof
+  let n be num;
+  assume 0 < n [hyp];
+  vv (n + 1) 1 =
+  ((&n + &2 + &0) *
+   (-- &n + &0) *
+   (&n + &1 + &0) pow 2 / (&0 + &1) pow 4) *
+  vv n 0 +
+  ((&n + &2 + &0) pow 2 * (-- &n - &1 + &0) pow 2 / (&0 + &1) pow 4) *
+  vv (n + 1) 0 +
+  (-- &n - &2 - &0) / (-- &n + &0) * vv n 1
+  ==> vv (n + 1) 1 = (-- &n - &2 - &0) / (-- &n + &0) * vv n 1 [sufficient3] by REWRITE_TAC [VV_ZERO_K; REAL_MUL_RZERO; REAL_ADD_LID];
+  vv (n + 1) (0 + 1) =
+  ((&n + &2 + &0) *
+   (-- &n + &0) *
+   (&n + &1 + &0) pow 2 / (&0 + &1) pow 4) *
+  vv n 0 +
+  ((&n + &2 + &0) pow 2 * (-- &n - &1 + &0) pow 2 / (&0 + &1) pow 4) *
+  vv (n + 1) 0 +
+  (-- &n - &2 - &0) / (-- &n + &0) * vv n (0 + 1)
+  ==> vv (n + 1) 1 = (-- &n - &2 - &0) / (-- &n + &0) * vv n 1 [sufficient2] by REWRITE_TAC [ADD_CLAUSES], sufficient3;
+  (0 < n
+   ==> vv (n + 1) (0 + 1) =
+       ((&n + &2 + &0) *
+        (-- &n + &0) *
+        (&n + &1 + &0) pow 2 / (&0 + &1) pow 4) *
+       vv n 0 +
+       ((&n + &2 + &0) pow 2 * (-- &n - &1 + &0) pow 2 / (&0 + &1) pow 4) *
+       vv (n + 1) 0 +
+       (-- &n - &2 - &0) / (-- &n + &0) * vv n (0 + 1))
+  ==> vv (n + 1) 1 = (-- &n - &2 - &0) / (-- &n + &0) * vv n 1 [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC (SPECL [`n:num`; `0`] V_SNSK), hyp, sufficient;
+|miz}));;
 
-let VSK2_K0 = prove
+let VSK2_K0 = Miz3_inline.prove
  (`!n. 0 + 1 < n ==> vv n 2 =
       ((&n + &2 + &0) * (-- &n + &0 + &1) *
        (&2 * &0 pow 3 + &8 * &0 pow 2 + &11 * &0 + &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
        (&0 + &2) pow 5) * vv n 1`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL [`n:num`; `0`] V_SK2) THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[ARITH_RULE `0+2 = 2`; ARITH_RULE `0+1 = 1`] THEN
-  REWRITE_TAC[VV_ZERO_K] THEN
-  REWRITE_TAC[REAL_MUL_RZERO; REAL_ADD_LID]);;
+  ("@binding:Examples/apery.ml:1941:4:VSK2_K0:0", {miz|!n. (0 + 1 < n
+==> vv n 2 =
+    ((&n + &2 + &0) *
+     (-- &n + &0 + &1) *
+     (&2 * &0 pow 3 +
+      &8 * &0 pow 2 +
+      &11 * &0 +
+      &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
+     (&0 + &2) pow 5) *
+    vv n 1)
+proof
+  let n be num;
+  assume 0 + 1 < n [hyp];
+  vv n 2 =
+  (-- &1 *
+   (&n + &2 + &0) *
+   (-- &n + &0 + &1) *
+   (&n + &1 + &0) pow 2 *
+   (-- &n + &0) pow 2 / ((&0 + &1) * (&0 + &2) pow 5)) *
+  vv n 0 +
+  ((&n + &2 + &0) *
+   (-- &n + &0 + &1) *
+   (&2 * &0 pow 3 +
+    &8 * &0 pow 2 +
+    &11 * &0 +
+    &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
+   (&0 + &2) pow 5) *
+  vv n 1
+  ==> vv n 2 =
+      ((&n + &2 + &0) *
+       (-- &n + &0 + &1) *
+       (&2 * &0 pow 3 +
+        &8 * &0 pow 2 +
+        &11 * &0 +
+        &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
+       (&0 + &2) pow 5) *
+      vv n 1 [sufficient3] by REWRITE_TAC [VV_ZERO_K; REAL_MUL_RZERO; REAL_ADD_LID];
+  vv n (0 + 2) =
+  (-- &1 *
+   (&n + &2 + &0) *
+   (-- &n + &0 + &1) *
+   (&n + &1 + &0) pow 2 *
+   (-- &n + &0) pow 2 / ((&0 + &1) * (&0 + &2) pow 5)) *
+  vv n 0 +
+  ((&n + &2 + &0) *
+   (-- &n + &0 + &1) *
+   (&2 * &0 pow 3 +
+    &8 * &0 pow 2 +
+    &11 * &0 +
+    &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
+   (&0 + &2) pow 5) *
+  vv n (0 + 1)
+  ==> vv n 2 =
+      ((&n + &2 + &0) *
+       (-- &n + &0 + &1) *
+       (&2 * &0 pow 3 +
+        &8 * &0 pow 2 +
+        &11 * &0 +
+        &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
+       (&0 + &2) pow 5) *
+      vv n 1 [sufficient2] by REWRITE_TAC
+    [ARITH_RULE `0+2 = 2`; ARITH_RULE `0+1 = 1`], sufficient3;
+  (0 + 1 < n
+   ==> vv n (0 + 2) =
+       (-- &1 *
+        (&n + &2 + &0) *
+        (-- &n + &0 + &1) *
+        (&n + &1 + &0) pow 2 *
+        (-- &n + &0) pow 2 / ((&0 + &1) * (&0 + &2) pow 5)) *
+       vv n 0 +
+       ((&n + &2 + &0) *
+        (-- &n + &0 + &1) *
+        (&2 * &0 pow 3 +
+         &8 * &0 pow 2 +
+         &11 * &0 +
+         &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
+        (&0 + &2) pow 5) *
+       vv n (0 + 1))
+  ==> vv n 2 =
+      ((&n + &2 + &0) *
+       (-- &n + &0 + &1) *
+       (&2 * &0 pow 3 +
+        &8 * &0 pow 2 +
+        &11 * &0 +
+        &5 - &0 * &n - &0 * &n pow 2 - &2 * &n pow 2 - &2 * &n) /
+       (&0 + &2) pow 5) *
+      vv n 1 [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC (SPECL [`n:num`; `0`] V_SK2), hyp, sufficient;
+|miz}));;
 
 (* The bracket coefficient (after the two substitutions) is identically 0,
    proven by clearing the qc denominators with the certificate machinery. *)
@@ -8461,20 +17302,22 @@ let QFLAT_N1_ZERO = prove
   CONV_TAC REAL_RING);;
 
 let INTERIOR_FULL =
-  let col0 = prove
-   (`!n. pflat2 vv n 0 = &0`,
-    GEN_TAC THEN REWRITE_TAC[pflat2; pflat; VV_ZERO_K] THEN REAL_ARITH_TAC) in
-  prove
-   (`!n. 3 <= n
-         ==> sum(0..n-2) (\j. pflat2 vv n j) = qflat vv n (n-1)`,
-    GEN_TAC THEN DISCH_TAC THEN
-    SUBGOAL_THEN `0 <= n - 2` ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-    ASM_SIMP_TAC[SUM_CLAUSES_LEFT] THEN
-    REWRITE_TAC[col0] THEN
-    SUBGOAL_THEN `0 + 1 = 1` SUBST1_TAC THENL [ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_ADD_LID] THEN
-    ASM_SIMP_TAC[INTERIOR_TELE] THEN
-    ASM_SIMP_TAC[QFLAT_N1_ZERO] THEN REAL_ARITH_TAC);;
+  (Miz3_inline.theorem "@binding:Examples/apery.ml:1981:4:INTERIOR_FULL:0" {miz|!n. (3 <= n ==> sum (0..n - 2) (\j. pflat2 vv n j) = qflat vv n (n - 1))
+proof
+  let n be num;
+  assume 3 <= n [hyp];
+  0 <= n - 2 [fact] by ASM_ARITH_TAC;
+  0 + 1 = 1 [first] by ARITH_TAC, hyp, fact;
+  &0 + sum (1..n - 2) (\j. pflat2 vv n j) = qflat vv n (n - 1) [second]
+  proof
+    qflat vv n (n - 1) - qflat vv n 1 = qflat vv n (n - 1) [sufficient4] by (ASM_SIMP_TAC [QFLAT_N1_ZERO] THEN REAL_ARITH_TAC), hyp, fact;
+    sum (1..n - 2) (\j. pflat2 vv n j) = qflat vv n (n - 1) [sufficient3] by ASM_SIMP_TAC [INTERIOR_TELE], hyp, fact, sufficient4;
+  qed by REWRITE_TAC [REAL_ADD_LID], sufficient3;
+  &0 + sum (0 + 1..n - 2) (\j. pflat2 vv n j) = qflat vv n (n - 1) [sufficient2] by SUBGOAL_THEN `0 + 1 = 1` SUBST1_TAC, hyp, fact, first, second;
+  pflat2 vv n 0 + sum (0 + 1..n - 2) (\j. pflat2 vv n j) =
+  qflat vv n (n - 1) [sufficient] by exec_tactic "let col0 =\n  prove\n    ((parse_term \"!n. pflat2 vv n 0 = &0\"),\n      (then_ (then_ GEN_TAC (REWRITE_TAC [pflat2; pflat; VV_ZERO_K]))\n         REAL_ARITH_TAC)) in\nREWRITE_TAC [col0]", hyp, fact, sufficient2;
+qed by ASM_SIMP_TAC [SUM_CLAUSES_LEFT], hyp, fact, sufficient;
+|miz});;
 
 (* Boundary cofactor-certificate data, parameterized by n = p + 1. *)
 let bdry_target_tm = `&86400 * &p pow 30 * vv (p + 5) (p + 5) + &8078400 * &p pow 29 * vv (p + 5) (p + 5) + &362887200 * &p pow 28 * vv (p + 5) (p + 5) + &10428570000 * &p pow 27 * vv (p + 5) (p + 5) + &215392683600 * &p pow 26 * vv (p + 5) (p + 5) + &3405403544400 * &p pow 25 * vv (p + 5) (p + 5) + &42861452187600 * &p pow 24 * vv (p + 5) (p + 5) + &440966497496400 * &p pow 23 * vv (p + 5) (p + 5) + &3778529254779600 * &p pow 22 * vv (p + 5) (p + 5) + &27338261118368400 * &p pow 21 * vv (p + 5) (p + 5) + &168724467724827600 * &p pow 20 * vv (p + 5) (p + 5) + &895057507693364400 * &p pow 19 * vv (p + 5) (p + 5) + &4104216831896967600 * &p pow 18 * vv (p + 5) (p + 5) + &16332677083169564400 * &p pow 17 * vv (p + 5) (p + 5) + &56556428408403519600 * &p pow 16 * vv (p + 5) (p + 5) + &170659353088829228400 * &p pow 15 * vv (p + 5) (p + 5) + &448891109951332287600 * &p pow 14 * vv (p + 5) (p + 5) + &1028439709562976476400 * &p pow 13 * vv (p + 5) (p + 5) + &2048425921871487291600 * &p pow 12 * vv (p + 5) (p + 5) + &3536036211260748614400 * &p pow 11 * vv (p + 5) (p + 5) + &5266547855879921467200 * &p pow 10 * vv (p + 5) (p + 5) + &6726728254681418688000 * &p pow 9 * vv (p + 5) (p + 5) + &7308645420971257286400 * &p pow 8 * vv (p + 5) (p + 5) + &6683234045544602726400 * &p pow 7 * vv (p + 5) (p + 5) + &5070923003829241728000 * &p pow 6 * vv (p + 5) (p + 5) + &3131718550216865280000 * &p pow 5 * vv (p + 5) (p + 5) + &1532406867052032000000 * &p pow 4 * vv (p + 5) (p + 5) + &570965862021120000000 * &p pow 3 * vv (p + 5) (p + 5) + &152016410603520000000 * &p pow 2 * vv (p + 5) (p + 5) + &25730522726400000000 * &p * vv (p + 5) (p + 5) + &2078244864000000000 * vv (p + 5) (p + 5) + &86400 * &p pow 30 * vv (p + 5) (p + 4) + &8078400 * &p pow 29 * vv (p + 5) (p + 4) + &362887200 * &p pow 28 * vv (p + 5) (p + 4) + &10428570000 * &p pow 27 * vv (p + 5) (p + 4) + &215392683600 * &p pow 26 * vv (p + 5) (p + 4) + &3405403544400 * &p pow 25 * vv (p + 5) (p + 4) + &42861452187600 * &p pow 24 * vv (p + 5) (p + 4) + &440966497496400 * &p pow 23 * vv (p + 5) (p + 4) + &3778529254779600 * &p pow 22 * vv (p + 5) (p + 4) + &27338261118368400 * &p pow 21 * vv (p + 5) (p + 4) + &168724467724827600 * &p pow 20 * vv (p + 5) (p + 4) + &895057507693364400 * &p pow 19 * vv (p + 5) (p + 4) + &4104216831896967600 * &p pow 18 * vv (p + 5) (p + 4) + &16332677083169564400 * &p pow 17 * vv (p + 5) (p + 4) + &56556428408403519600 * &p pow 16 * vv (p + 5) (p + 4) + &170659353088829228400 * &p pow 15 * vv (p + 5) (p + 4) + &448891109951332287600 * &p pow 14 * vv (p + 5) (p + 4) + &1028439709562976476400 * &p pow 13 * vv (p + 5) (p + 4) + &2048425921871487291600 * &p pow 12 * vv (p + 5) (p + 4) + &3536036211260748614400 * &p pow 11 * vv (p + 5) (p + 4) + &5266547855879921467200 * &p pow 10 * vv (p + 5) (p + 4) + &6726728254681418688000 * &p pow 9 * vv (p + 5) (p + 4) + &7308645420971257286400 * &p pow 8 * vv (p + 5) (p + 4) + &6683234045544602726400 * &p pow 7 * vv (p + 5) (p + 4) + &5070923003829241728000 * &p pow 6 * vv (p + 5) (p + 4) + &3131718550216865280000 * &p pow 5 * vv (p + 5) (p + 4) + &1532406867052032000000 * &p pow 4 * vv (p + 5) (p + 4) + &570965862021120000000 * &p pow 3 * vv (p + 5) (p + 4) + &152016410603520000000 * &p pow 2 * vv (p + 5) (p + 4) + &25730522726400000000 * &p * vv (p + 5) (p + 4) + &2078244864000000000 * vv (p + 5) (p + 4) + &86400 * &p pow 30 * vv (p + 5) (p + 3) + &8078400 * &p pow 29 * vv (p + 5) (p + 3) + &362887200 * &p pow 28 * vv (p + 5) (p + 3) + &10428570000 * &p pow 27 * vv (p + 5) (p + 3) + &215392683600 * &p pow 26 * vv (p + 5) (p + 3) + &3405403544400 * &p pow 25 * vv (p + 5) (p + 3) + &42861452187600 * &p pow 24 * vv (p + 5) (p + 3) + &440966497496400 * &p pow 23 * vv (p + 5) (p + 3) + &3778529254779600 * &p pow 22 * vv (p + 5) (p + 3) + &27338261118368400 * &p pow 21 * vv (p + 5) (p + 3) + &168724467724827600 * &p pow 20 * vv (p + 5) (p + 3) + &895057507693364400 * &p pow 19 * vv (p + 5) (p + 3) + &4104216831896967600 * &p pow 18 * vv (p + 5) (p + 3) + &16332677083169564400 * &p pow 17 * vv (p + 5) (p + 3) + &56556428408403519600 * &p pow 16 * vv (p + 5) (p + 3) + &170659353088829228400 * &p pow 15 * vv (p + 5) (p + 3) + &448891109951332287600 * &p pow 14 * vv (p + 5) (p + 3) + &1028439709562976476400 * &p pow 13 * vv (p + 5) (p + 3) + &2048425921871487291600 * &p pow 12 * vv (p + 5) (p + 3) + &3536036211260748614400 * &p pow 11 * vv (p + 5) (p + 3) + &5266547855879921467200 * &p pow 10 * vv (p + 5) (p + 3) + &6726728254681418688000 * &p pow 9 * vv (p + 5) (p + 3) + &7308645420971257286400 * &p pow 8 * vv (p + 5) (p + 3) + &6683234045544602726400 * &p pow 7 * vv (p + 5) (p + 3) + &5070923003829241728000 * &p pow 6 * vv (p + 5) (p + 3) + &3131718550216865280000 * &p pow 5 * vv (p + 5) (p + 3) + &1532406867052032000000 * &p pow 4 * vv (p + 5) (p + 3) + &570965862021120000000 * &p pow 3 * vv (p + 5) (p + 3) + &152016410603520000000 * &p pow 2 * vv (p + 5) (p + 3) + &25730522726400000000 * &p * vv (p + 5) (p + 3) + &2078244864000000000 * vv (p + 5) (p + 3) + &86400 * &p pow 30 * vv (p + 5) (p + 2) + &8078400 * &p pow 29 * vv (p + 5) (p + 2) + &362887200 * &p pow 28 * vv (p + 5) (p + 2) + &10428570000 * &p pow 27 * vv (p + 5) (p + 2) + &215392683600 * &p pow 26 * vv (p + 5) (p + 2) + &3405403544400 * &p pow 25 * vv (p + 5) (p + 2) + &42861452187600 * &p pow 24 * vv (p + 5) (p + 2) + &440966497496400 * &p pow 23 * vv (p + 5) (p + 2) + &3778529254779600 * &p pow 22 * vv (p + 5) (p + 2) + &27338261118368400 * &p pow 21 * vv (p + 5) (p + 2) + &168724467724827600 * &p pow 20 * vv (p + 5) (p + 2) + &895057507693364400 * &p pow 19 * vv (p + 5) (p + 2) + &4104216831896967600 * &p pow 18 * vv (p + 5) (p + 2) + &16332677083169564400 * &p pow 17 * vv (p + 5) (p + 2) + &56556428408403519600 * &p pow 16 * vv (p + 5) (p + 2) + &170659353088829228400 * &p pow 15 * vv (p + 5) (p + 2) + &448891109951332287600 * &p pow 14 * vv (p + 5) (p + 2) + &1028439709562976476400 * &p pow 13 * vv (p + 5) (p + 2) + &2048425921871487291600 * &p pow 12 * vv (p + 5) (p + 2) + &3536036211260748614400 * &p pow 11 * vv (p + 5) (p + 2) + &5266547855879921467200 * &p pow 10 * vv (p + 5) (p + 2) + &6726728254681418688000 * &p pow 9 * vv (p + 5) (p + 2) + &7308645420971257286400 * &p pow 8 * vv (p + 5) (p + 2) + &6683234045544602726400 * &p pow 7 * vv (p + 5) (p + 2) + &5070923003829241728000 * &p pow 6 * vv (p + 5) (p + 2) + &3131718550216865280000 * &p pow 5 * vv (p + 5) (p + 2) + &1532406867052032000000 * &p pow 4 * vv (p + 5) (p + 2) + &570965862021120000000 * &p pow 3 * vv (p + 5) (p + 2) + &152016410603520000000 * &p pow 2 * vv (p + 5) (p + 2) + &25730522726400000000 * &p * vv (p + 5) (p + 2) + &2078244864000000000 * vv (p + 5) (p + 2) + &86400 * &p pow 30 * vv (p + 5) (p + 1) + &8078400 * &p pow 29 * vv (p + 5) (p + 1) + &362887200 * &p pow 28 * vv (p + 5) (p + 1) + &10428570000 * &p pow 27 * vv (p + 5) (p + 1) + &215392683600 * &p pow 26 * vv (p + 5) (p + 1) + &3405403544400 * &p pow 25 * vv (p + 5) (p + 1) + &42861452187600 * &p pow 24 * vv (p + 5) (p + 1) + &440966497496400 * &p pow 23 * vv (p + 5) (p + 1) + &3778529254779600 * &p pow 22 * vv (p + 5) (p + 1) + &27338261118368400 * &p pow 21 * vv (p + 5) (p + 1) + &168724467724827600 * &p pow 20 * vv (p + 5) (p + 1) + &895057507693364400 * &p pow 19 * vv (p + 5) (p + 1) + &4104216831896967600 * &p pow 18 * vv (p + 5) (p + 1) + &16332677083169564400 * &p pow 17 * vv (p + 5) (p + 1) + &56556428408403519600 * &p pow 16 * vv (p + 5) (p + 1) + &170659353088829228400 * &p pow 15 * vv (p + 5) (p + 1) + &448891109951332287600 * &p pow 14 * vv (p + 5) (p + 1) + &1028439709562976476400 * &p pow 13 * vv (p + 5) (p + 1) + &2048425921871487291600 * &p pow 12 * vv (p + 5) (p + 1) + &3536036211260748614400 * &p pow 11 * vv (p + 5) (p + 1) + &5266547855879921467200 * &p pow 10 * vv (p + 5) (p + 1) + &6726728254681418688000 * &p pow 9 * vv (p + 5) (p + 1) + &7308645420971257286400 * &p pow 8 * vv (p + 5) (p + 1) + &6683234045544602726400 * &p pow 7 * vv (p + 5) (p + 1) + &5070923003829241728000 * &p pow 6 * vv (p + 5) (p + 1) + &3131718550216865280000 * &p pow 5 * vv (p + 5) (p + 1) + &1532406867052032000000 * &p pow 4 * vv (p + 5) (p + 1) + &570965862021120000000 * &p pow 3 * vv (p + 5) (p + 1) + &152016410603520000000 * &p pow 2 * vv (p + 5) (p + 1) + &25730522726400000000 * &p * vv (p + 5) (p + 1) + &2078244864000000000 * vv (p + 5) (p + 1) + &86400 * &p pow 30 * vv (p + 5) p + &8078400 * &p pow 29 * vv (p + 5) p + &362887200 * &p pow 28 * vv (p + 5) p + &10428570000 * &p pow 27 * vv (p + 5) p + &215392683600 * &p pow 26 * vv (p + 5) p + &3405403544400 * &p pow 25 * vv (p + 5) p + &42861452187600 * &p pow 24 * vv (p + 5) p + &440966497496400 * &p pow 23 * vv (p + 5) p + &3778529254779600 * &p pow 22 * vv (p + 5) p + &27338261118368400 * &p pow 21 * vv (p + 5) p + &168724467724827600 * &p pow 20 * vv (p + 5) p + &895057507693364400 * &p pow 19 * vv (p + 5) p + &4104216831896967600 * &p pow 18 * vv (p + 5) p + &16332677083169564400 * &p pow 17 * vv (p + 5) p + &56556428408403519600 * &p pow 16 * vv (p + 5) p + &170659353088829228400 * &p pow 15 * vv (p + 5) p + &448891109951332287600 * &p pow 14 * vv (p + 5) p + &1028439709562976476400 * &p pow 13 * vv (p + 5) p + &2048425921871487291600 * &p pow 12 * vv (p + 5) p + &3536036211260748614400 * &p pow 11 * vv (p + 5) p + &5266547855879921467200 * &p pow 10 * vv (p + 5) p + &6726728254681418688000 * &p pow 9 * vv (p + 5) p + &7308645420971257286400 * &p pow 8 * vv (p + 5) p + &6683234045544602726400 * &p pow 7 * vv (p + 5) p + &5070923003829241728000 * &p pow 6 * vv (p + 5) p + &3131718550216865280000 * &p pow 5 * vv (p + 5) p + &1532406867052032000000 * &p pow 4 * vv (p + 5) p + &570965862021120000000 * &p pow 3 * vv (p + 5) p + &152016410603520000000 * &p pow 2 * vv (p + 5) p + &25730522726400000000 * &p * vv (p + 5) p + &2078244864000000000 * vv (p + 5) p - &5875200 * &p pow 30 * vv (p + 4) (p + 4) - &531705600 * &p pow 29 * vv (p + 4) (p + 4) - &23143161600 * &p pow 28 * vv (p + 4) (p + 4) - &645118344000 * &p pow 27 * vv (p + 4) (p + 4) - &12937723063200 * &p pow 26 * vv (p + 4) (p + 4) - &198813883658400 * &p pow 25 * vv (p + 4) (p + 4) - &2434588099596000 * &p pow 24 * vv (p + 4) (p + 4) - &24392951581460400 * &p pow 23 * vv (p + 4) (p + 4) - &203747287422438000 * &p pow 22 * vv (p + 4) (p + 4) - &1438304928191420400 * &p pow 21 * vv (p + 4) (p + 4) - &8668833730765808400 * &p pow 20 * vv (p + 4) (p + 4) - &44948837666429517600 * &p pow 19 * vv (p + 4) (p + 4) - &201630497138837870400 * &p pow 18 * vv (p + 4) (p + 4) - &785609015217746025600 * &p pow 17 * vv (p + 4) (p + 4) - &2665695137627519942400 * &p pow 16 * vv (p + 4) (p + 4) - &7888347224039849295600 * &p pow 15 * vv (p + 4) (p + 4) - &20364058389551739692400 * &p pow 14 * vv (p + 4) (p + 4) - &45824930112674566479600 * &p pow 13 * vv (p + 4) (p + 4) - &89715535994909135120400 * &p pow 12 * vv (p + 4) (p + 4) - &152337250801809675993600 * &p pow 11 * vv (p + 4) (p + 4) - &223340858390707585243200 * &p pow 10 * vv (p + 4) (p + 4) - &280997791316050973760000 * &p pow 9 * vv (p + 4) (p + 4) - &300947436653714406316800 * &p pow 8 * vv (p + 4) (p + 4) - &271448229099226849689600 * &p pow 7 * vv (p + 4) (p + 4) - &203291888645926062259200 * &p pow 6 * vv (p + 4) (p + 4) - &124002094822877552947200 * &p pow 5 * vv (p + 4) (p + 4) - &59966518938292688486400 * &p pow 4 * vv (p + 4) (p + 4) - &22095468783012475699200 * &p pow 3 * vv (p + 4) (p + 4) - &5821117997491283558400 * &p pow 2 * vv (p + 4) (p + 4) - &975542934487774003200 * &p * vv (p + 4) (p + 4) - &78060170476781568000 * vv (p + 4) (p + 4) - &5875200 * &p pow 30 * vv (p + 4) (p + 3) - &531705600 * &p pow 29 * vv (p + 4) (p + 3) - &23143161600 * &p pow 28 * vv (p + 4) (p + 3) - &645118344000 * &p pow 27 * vv (p + 4) (p + 3) - &12937723063200 * &p pow 26 * vv (p + 4) (p + 3) - &198813883658400 * &p pow 25 * vv (p + 4) (p + 3) - &2434588099596000 * &p pow 24 * vv (p + 4) (p + 3) - &24392951581460400 * &p pow 23 * vv (p + 4) (p + 3) - &203747287422438000 * &p pow 22 * vv (p + 4) (p + 3) - &1438304928191420400 * &p pow 21 * vv (p + 4) (p + 3) - &8668833730765808400 * &p pow 20 * vv (p + 4) (p + 3) - &44948837666429517600 * &p pow 19 * vv (p + 4) (p + 3) - &201630497138837870400 * &p pow 18 * vv (p + 4) (p + 3) - &785609015217746025600 * &p pow 17 * vv (p + 4) (p + 3) - &2665695137627519942400 * &p pow 16 * vv (p + 4) (p + 3) - &7888347224039849295600 * &p pow 15 * vv (p + 4) (p + 3) - &20364058389551739692400 * &p pow 14 * vv (p + 4) (p + 3) - &45824930112674566479600 * &p pow 13 * vv (p + 4) (p + 3) - &89715535994909135120400 * &p pow 12 * vv (p + 4) (p + 3) - &152337250801809675993600 * &p pow 11 * vv (p + 4) (p + 3) - &223340858390707585243200 * &p pow 10 * vv (p + 4) (p + 3) - &280997791316050973760000 * &p pow 9 * vv (p + 4) (p + 3) - &300947436653714406316800 * &p pow 8 * vv (p + 4) (p + 3) - &271448229099226849689600 * &p pow 7 * vv (p + 4) (p + 3) - &203291888645926062259200 * &p pow 6 * vv (p + 4) (p + 3) - &124002094822877552947200 * &p pow 5 * vv (p + 4) (p + 3) - &59966518938292688486400 * &p pow 4 * vv (p + 4) (p + 3) - &22095468783012475699200 * &p pow 3 * vv (p + 4) (p + 3) - &5821117997491283558400 * &p pow 2 * vv (p + 4) (p + 3) - &975542934487774003200 * &p * vv (p + 4) (p + 3) - &78060170476781568000 * vv (p + 4) (p + 3) - &5875200 * &p pow 30 * vv (p + 4) (p + 2) - &531705600 * &p pow 29 * vv (p + 4) (p + 2) - &23143161600 * &p pow 28 * vv (p + 4) (p + 2) - &645118344000 * &p pow 27 * vv (p + 4) (p + 2) - &12937723063200 * &p pow 26 * vv (p + 4) (p + 2) - &198813883658400 * &p pow 25 * vv (p + 4) (p + 2) - &2434588099596000 * &p pow 24 * vv (p + 4) (p + 2) - &24392951581460400 * &p pow 23 * vv (p + 4) (p + 2) - &203747287422438000 * &p pow 22 * vv (p + 4) (p + 2) - &1438304928191420400 * &p pow 21 * vv (p + 4) (p + 2) - &8668833730765808400 * &p pow 20 * vv (p + 4) (p + 2) - &44948837666429517600 * &p pow 19 * vv (p + 4) (p + 2) - &201630497138837870400 * &p pow 18 * vv (p + 4) (p + 2) - &785609015217746025600 * &p pow 17 * vv (p + 4) (p + 2) - &2665695137627519942400 * &p pow 16 * vv (p + 4) (p + 2) - &7888347224039849295600 * &p pow 15 * vv (p + 4) (p + 2) - &20364058389551739692400 * &p pow 14 * vv (p + 4) (p + 2) - &45824930112674566479600 * &p pow 13 * vv (p + 4) (p + 2) - &89715535994909135120400 * &p pow 12 * vv (p + 4) (p + 2) - &152337250801809675993600 * &p pow 11 * vv (p + 4) (p + 2) - &223340858390707585243200 * &p pow 10 * vv (p + 4) (p + 2) - &280997791316050973760000 * &p pow 9 * vv (p + 4) (p + 2) - &300947436653714406316800 * &p pow 8 * vv (p + 4) (p + 2) - &271448229099226849689600 * &p pow 7 * vv (p + 4) (p + 2) - &203291888645926062259200 * &p pow 6 * vv (p + 4) (p + 2) - &124002094822877552947200 * &p pow 5 * vv (p + 4) (p + 2) - &59966518938292688486400 * &p pow 4 * vv (p + 4) (p + 2) - &22095468783012475699200 * &p pow 3 * vv (p + 4) (p + 2) - &5821117997491283558400 * &p pow 2 * vv (p + 4) (p + 2) - &975542934487774003200 * &p * vv (p + 4) (p + 2) - &78060170476781568000 * vv (p + 4) (p + 2) - &5875200 * &p pow 30 * vv (p + 4) (p + 1) - &531705600 * &p pow 29 * vv (p + 4) (p + 1) - &23143161600 * &p pow 28 * vv (p + 4) (p + 1) - &645118344000 * &p pow 27 * vv (p + 4) (p + 1) - &12937723063200 * &p pow 26 * vv (p + 4) (p + 1) - &198813883658400 * &p pow 25 * vv (p + 4) (p + 1) - &2434588099596000 * &p pow 24 * vv (p + 4) (p + 1) - &24392951581460400 * &p pow 23 * vv (p + 4) (p + 1) - &203747287422438000 * &p pow 22 * vv (p + 4) (p + 1) - &1438304928191420400 * &p pow 21 * vv (p + 4) (p + 1) - &8668833730765808400 * &p pow 20 * vv (p + 4) (p + 1) - &44948837666429517600 * &p pow 19 * vv (p + 4) (p + 1) - &201630497138837870400 * &p pow 18 * vv (p + 4) (p + 1) - &785609015217746025600 * &p pow 17 * vv (p + 4) (p + 1) - &2665695137627519942400 * &p pow 16 * vv (p + 4) (p + 1) - &7888347224039849295600 * &p pow 15 * vv (p + 4) (p + 1) - &20364058389551739692400 * &p pow 14 * vv (p + 4) (p + 1) - &45824930112674566479600 * &p pow 13 * vv (p + 4) (p + 1) - &89715535994909135120400 * &p pow 12 * vv (p + 4) (p + 1) - &152337250801809675993600 * &p pow 11 * vv (p + 4) (p + 1) - &223340858390707585243200 * &p pow 10 * vv (p + 4) (p + 1) - &280997791316050973760000 * &p pow 9 * vv (p + 4) (p + 1) - &300947436653714406316800 * &p pow 8 * vv (p + 4) (p + 1) - &271448229099226849689600 * &p pow 7 * vv (p + 4) (p + 1) - &203291888645926062259200 * &p pow 6 * vv (p + 4) (p + 1) - &124002094822877552947200 * &p pow 5 * vv (p + 4) (p + 1) - &59966518938292688486400 * &p pow 4 * vv (p + 4) (p + 1) - &22095468783012475699200 * &p pow 3 * vv (p + 4) (p + 1) - &5821117997491283558400 * &p pow 2 * vv (p + 4) (p + 1) - &975542934487774003200 * &p * vv (p + 4) (p + 1) - &78060170476781568000 * vv (p + 4) (p + 1) - &5875200 * &p pow 30 * vv (p + 4) p - &531705600 * &p pow 29 * vv (p + 4) p - &23143161600 * &p pow 28 * vv (p + 4) p - &645118344000 * &p pow 27 * vv (p + 4) p - &12937723063200 * &p pow 26 * vv (p + 4) p - &198813883658400 * &p pow 25 * vv (p + 4) p - &2434588099596000 * &p pow 24 * vv (p + 4) p - &24392951581460400 * &p pow 23 * vv (p + 4) p - &203747287422438000 * &p pow 22 * vv (p + 4) p - &1438304928191420400 * &p pow 21 * vv (p + 4) p - &8668833730765808400 * &p pow 20 * vv (p + 4) p - &44948837666429517600 * &p pow 19 * vv (p + 4) p - &201630497138837870400 * &p pow 18 * vv (p + 4) p - &785609015217746025600 * &p pow 17 * vv (p + 4) p - &2665695137627519942400 * &p pow 16 * vv (p + 4) p - &7888347224039849295600 * &p pow 15 * vv (p + 4) p - &20364058389551739692400 * &p pow 14 * vv (p + 4) p - &45824930112674566479600 * &p pow 13 * vv (p + 4) p - &89715535994909135120400 * &p pow 12 * vv (p + 4) p - &152337250801809675993600 * &p pow 11 * vv (p + 4) p - &223340858390707585243200 * &p pow 10 * vv (p + 4) p - &280997791316050973760000 * &p pow 9 * vv (p + 4) p - &300947436653714406316800 * &p pow 8 * vv (p + 4) p - &271448229099226849689600 * &p pow 7 * vv (p + 4) p - &203291888645926062259200 * &p pow 6 * vv (p + 4) p - &124002094822877552947200 * &p pow 5 * vv (p + 4) p - &59966518938292688486400 * &p pow 4 * vv (p + 4) p - &22095468783012475699200 * &p pow 3 * vv (p + 4) p - &5821117997491283558400 * &p pow 2 * vv (p + 4) p - &975542934487774003200 * &p * vv (p + 4) p - &78060170476781568000 * vv (p + 4) p + &100051200 * &p pow 30 * vv (p + 3) (p + 3) + &8754480000 * &p pow 29 * vv (p + 3) (p + 3) + &368531121600 * &p pow 28 * vv (p + 3) (p + 3) + &9938659672800 * &p pow 27 * vv (p + 3) (p + 3) + &192903118509600 * &p pow 26 * vv (p + 3) (p + 3) + &2870042040460800 * &p pow 25 * vv (p + 3) (p + 3) + &34041230378229600 * &p pow 24 * vv (p + 3) (p + 3) + &330499602498906000 * &p pow 23 * vv (p + 3) (p + 3) + &2676234486822346800 * &p pow 22 * vv (p + 3) (p + 3) + &18323900138719414800 * &p pow 21 * vv (p + 3) (p + 3) + &107171867178462949200 * &p pow 20 * vv (p + 3) (p + 3) + &539535096905776272000 * &p pow 19 * vv (p + 3) (p + 3) + &2351124315094488696000 * &p pow 18 * vv (p + 3) (p + 3) + &8904095421382345428000 * &p pow 17 * vv (p + 3) (p + 3) + &29384085997286989920000 * &p pow 16 * vv (p + 3) (p + 3) + &84619170854511220746000 * &p pow 15 * vv (p + 3) (p + 3) + &212715365862162701214000 * &p pow 14 * vv (p + 3) (p + 3) + &466408774454909389074000 * &p pow 13 * vv (p + 3) (p + 3) + &890326223697581454330000 * &p pow 12 * vv (p + 3) (p + 3) + &1475020089467688277728000 * &p pow 11 * vv (p + 3) (p + 3) + &2111403896600435550244800 * &p pow 10 * vv (p + 3) (p + 3) + &2595526711983247684320000 * &p pow 9 * vv (p + 3) (p + 3) + &2717989800773944583750400 * &p pow 8 * vv (p + 3) (p + 3) + &2398836674899685209651200 * &p pow 7 * vv (p + 3) (p + 3) + &1759214135097125512934400 * &p pow 6 * vv (p + 3) (p + 3) + &1051592446215753746227200 * &p pow 5 * vv (p + 3) (p + 3) + &498755575720787082854400 * &p pow 4 * vv (p + 3) (p + 3) + &180380146074985857024000 * &p pow 3 * vv (p + 3) (p + 3) + &46681981418812126003200 * &p pow 2 * vv (p + 3) (p + 3) + &7691324341654860595200 * &p * vv (p + 3) (p + 3) + &605554271057136844800 * vv (p + 3) (p + 3) + &100051200 * &p pow 30 * vv (p + 3) (p + 2) + &8754480000 * &p pow 29 * vv (p + 3) (p + 2) + &368531121600 * &p pow 28 * vv (p + 3) (p + 2) + &9938659672800 * &p pow 27 * vv (p + 3) (p + 2) + &192903118509600 * &p pow 26 * vv (p + 3) (p + 2) + &2870042040460800 * &p pow 25 * vv (p + 3) (p + 2) + &34041230378229600 * &p pow 24 * vv (p + 3) (p + 2) + &330499602498906000 * &p pow 23 * vv (p + 3) (p + 2) + &2676234486822346800 * &p pow 22 * vv (p + 3) (p + 2) + &18323900138719414800 * &p pow 21 * vv (p + 3) (p + 2) + &107171867178462949200 * &p pow 20 * vv (p + 3) (p + 2) + &539535096905776272000 * &p pow 19 * vv (p + 3) (p + 2) + &2351124315094488696000 * &p pow 18 * vv (p + 3) (p + 2) + &8904095421382345428000 * &p pow 17 * vv (p + 3) (p + 2) + &29384085997286989920000 * &p pow 16 * vv (p + 3) (p + 2) + &84619170854511220746000 * &p pow 15 * vv (p + 3) (p + 2) + &212715365862162701214000 * &p pow 14 * vv (p + 3) (p + 2) + &466408774454909389074000 * &p pow 13 * vv (p + 3) (p + 2) + &890326223697581454330000 * &p pow 12 * vv (p + 3) (p + 2) + &1475020089467688277728000 * &p pow 11 * vv (p + 3) (p + 2) + &2111403896600435550244800 * &p pow 10 * vv (p + 3) (p + 2) + &2595526711983247684320000 * &p pow 9 * vv (p + 3) (p + 2) + &2717989800773944583750400 * &p pow 8 * vv (p + 3) (p + 2) + &2398836674899685209651200 * &p pow 7 * vv (p + 3) (p + 2) + &1759214135097125512934400 * &p pow 6 * vv (p + 3) (p + 2) + &1051592446215753746227200 * &p pow 5 * vv (p + 3) (p + 2) + &498755575720787082854400 * &p pow 4 * vv (p + 3) (p + 2) + &180380146074985857024000 * &p pow 3 * vv (p + 3) (p + 2) + &46681981418812126003200 * &p pow 2 * vv (p + 3) (p + 2) + &7691324341654860595200 * &p * vv (p + 3) (p + 2) + &605554271057136844800 * vv (p + 3) (p + 2) + &100051200 * &p pow 30 * vv (p + 3) (p + 1) + &8754480000 * &p pow 29 * vv (p + 3) (p + 1) + &368531121600 * &p pow 28 * vv (p + 3) (p + 1) + &9938659672800 * &p pow 27 * vv (p + 3) (p + 1) + &192903118509600 * &p pow 26 * vv (p + 3) (p + 1) + &2870042040460800 * &p pow 25 * vv (p + 3) (p + 1) + &34041230378229600 * &p pow 24 * vv (p + 3) (p + 1) + &330499602498906000 * &p pow 23 * vv (p + 3) (p + 1) + &2676234486822346800 * &p pow 22 * vv (p + 3) (p + 1) + &18323900138719414800 * &p pow 21 * vv (p + 3) (p + 1) + &107171867178462949200 * &p pow 20 * vv (p + 3) (p + 1) + &539535096905776272000 * &p pow 19 * vv (p + 3) (p + 1) + &2351124315094488696000 * &p pow 18 * vv (p + 3) (p + 1) + &8904095421382345428000 * &p pow 17 * vv (p + 3) (p + 1) + &29384085997286989920000 * &p pow 16 * vv (p + 3) (p + 1) + &84619170854511220746000 * &p pow 15 * vv (p + 3) (p + 1) + &212715365862162701214000 * &p pow 14 * vv (p + 3) (p + 1) + &466408774454909389074000 * &p pow 13 * vv (p + 3) (p + 1) + &890326223697581454330000 * &p pow 12 * vv (p + 3) (p + 1) + &1475020089467688277728000 * &p pow 11 * vv (p + 3) (p + 1) + &2111403896600435550244800 * &p pow 10 * vv (p + 3) (p + 1) + &2595526711983247684320000 * &p pow 9 * vv (p + 3) (p + 1) + &2717989800773944583750400 * &p pow 8 * vv (p + 3) (p + 1) + &2398836674899685209651200 * &p pow 7 * vv (p + 3) (p + 1) + &1759214135097125512934400 * &p pow 6 * vv (p + 3) (p + 1) + &1051592446215753746227200 * &p pow 5 * vv (p + 3) (p + 1) + &498755575720787082854400 * &p pow 4 * vv (p + 3) (p + 1) + &180380146074985857024000 * &p pow 3 * vv (p + 3) (p + 1) + &46681981418812126003200 * &p pow 2 * vv (p + 3) (p + 1) + &7691324341654860595200 * &p * vv (p + 3) (p + 1) + &605554271057136844800 * vv (p + 3) (p + 1) + &100051200 * &p pow 30 * vv (p + 3) p + &8754480000 * &p pow 29 * vv (p + 3) p + &368531121600 * &p pow 28 * vv (p + 3) p + &9938659672800 * &p pow 27 * vv (p + 3) p + &192903118509600 * &p pow 26 * vv (p + 3) p + &2870042040460800 * &p pow 25 * vv (p + 3) p + &34041230378229600 * &p pow 24 * vv (p + 3) p + &330499602498906000 * &p pow 23 * vv (p + 3) p + &2676234486822346800 * &p pow 22 * vv (p + 3) p + &18323900138719414800 * &p pow 21 * vv (p + 3) p + &107171867178462949200 * &p pow 20 * vv (p + 3) p + &539535096905776272000 * &p pow 19 * vv (p + 3) p + &2351124315094488696000 * &p pow 18 * vv (p + 3) p + &8904095421382345428000 * &p pow 17 * vv (p + 3) p + &29384085997286989920000 * &p pow 16 * vv (p + 3) p + &84619170854511220746000 * &p pow 15 * vv (p + 3) p + &212715365862162701214000 * &p pow 14 * vv (p + 3) p + &466408774454909389074000 * &p pow 13 * vv (p + 3) p + &890326223697581454330000 * &p pow 12 * vv (p + 3) p + &1475020089467688277728000 * &p pow 11 * vv (p + 3) p + &2111403896600435550244800 * &p pow 10 * vv (p + 3) p + &2595526711983247684320000 * &p pow 9 * vv (p + 3) p + &2717989800773944583750400 * &p pow 8 * vv (p + 3) p + &2398836674899685209651200 * &p pow 7 * vv (p + 3) p + &1759214135097125512934400 * &p pow 6 * vv (p + 3) p + &1051592446215753746227200 * &p pow 5 * vv (p + 3) p + &498755575720787082854400 * &p pow 4 * vv (p + 3) p + &180380146074985857024000 * &p pow 3 * vv (p + 3) p + &46681981418812126003200 * &p pow 2 * vv (p + 3) p + &7691324341654860595200 * &p * vv (p + 3) p + &605554271057136844800 * vv (p + 3) p - &5875200 * &p pow 30 * vv (p + 2) (p + 2) - &496454400 * &p pow 29 * vv (p + 2) (p + 2) - &20182060800 * &p pow 28 * vv (p + 2) (p + 2) - &525618187200 * &p pow 27 * vv (p + 2) (p + 2) - &9852752455200 * &p pow 26 * vv (p + 2) (p + 2) - &141586844400000 * &p pow 25 * vv (p + 2) (p + 2) - &1622232668800800 * &p pow 24 * vv (p + 2) (p + 2) - &15216881838073200 * &p pow 23 * vv (p + 2) (p + 2) - &119073794633478000 * &p pow 22 * vv (p + 2) (p + 2) - &788051854021597200 * &p pow 21 * vv (p + 2) (p + 2) - &4456431820361307600 * &p pow 20 * vv (p + 2) (p + 2) - &21698902868784314400 * &p pow 19 * vv (p + 2) (p + 2) - &91488093769366401600 * &p pow 18 * vv (p + 2) (p + 2) - &335371585401421898400 * &p pow 17 * vv (p + 2) (p + 2) - &1071741009953880273600 * &p pow 16 * vv (p + 2) (p + 2) - &2990187354937999316400 * &p pow 15 * vv (p + 2) (p + 2) - &7286317532356332927600 * &p pow 14 * vv (p + 2) (p + 2) - &15495293033114667080400 * &p pow 13 * vv (p + 2) (p + 2) - &28705606152407588235600 * &p pow 12 * vv (p + 2) (p + 2) - &46182416910666822374400 * &p pow 11 * vv (p + 2) (p + 2) - &64239717512203855070400 * &p pow 10 * vv (p + 2) (p + 2) - &76792560532261627104000 * &p pow 9 * vv (p + 2) (p + 2) - &78257413215454645036800 * &p pow 8 * vv (p + 2) (p + 2) - &67266599790575125555200 * &p pow 7 * vv (p + 2) (p + 2) - &48082785202227797222400 * &p pow 6 * vv (p + 2) (p + 2) - &28038494276947532390400 * &p pow 5 * vv (p + 2) (p + 2) - &12983983325854385356800 * &p pow 4 * vv (p + 2) (p + 2) - &4588914693828752179200 * &p pow 3 * vv (p + 2) (p + 2) - &1161635825544796569600 * &p pow 2 * vv (p + 2) (p + 2) - &187382292824929075200 * &p * vv (p + 2) (p + 2) - &14457776783228928000 * vv (p + 2) (p + 2) - &5875200 * &p pow 30 * vv (p + 2) (p + 1) - &496454400 * &p pow 29 * vv (p + 2) (p + 1) - &20182060800 * &p pow 28 * vv (p + 2) (p + 1) - &525618187200 * &p pow 27 * vv (p + 2) (p + 1) - &9852752455200 * &p pow 26 * vv (p + 2) (p + 1) - &141586844400000 * &p pow 25 * vv (p + 2) (p + 1) - &1622232668800800 * &p pow 24 * vv (p + 2) (p + 1) - &15216881838073200 * &p pow 23 * vv (p + 2) (p + 1) - &119073794633478000 * &p pow 22 * vv (p + 2) (p + 1) - &788051854021597200 * &p pow 21 * vv (p + 2) (p + 1) - &4456431820361307600 * &p pow 20 * vv (p + 2) (p + 1) - &21698902868784314400 * &p pow 19 * vv (p + 2) (p + 1) - &91488093769366401600 * &p pow 18 * vv (p + 2) (p + 1) - &335371585401421898400 * &p pow 17 * vv (p + 2) (p + 1) - &1071741009953880273600 * &p pow 16 * vv (p + 2) (p + 1) - &2990187354937999316400 * &p pow 15 * vv (p + 2) (p + 1) - &7286317532356332927600 * &p pow 14 * vv (p + 2) (p + 1) - &15495293033114667080400 * &p pow 13 * vv (p + 2) (p + 1) - &28705606152407588235600 * &p pow 12 * vv (p + 2) (p + 1) - &46182416910666822374400 * &p pow 11 * vv (p + 2) (p + 1) - &64239717512203855070400 * &p pow 10 * vv (p + 2) (p + 1) - &76792560532261627104000 * &p pow 9 * vv (p + 2) (p + 1) - &78257413215454645036800 * &p pow 8 * vv (p + 2) (p + 1) - &67266599790575125555200 * &p pow 7 * vv (p + 2) (p + 1) - &48082785202227797222400 * &p pow 6 * vv (p + 2) (p + 1) - &28038494276947532390400 * &p pow 5 * vv (p + 2) (p + 1) - &12983983325854385356800 * &p pow 4 * vv (p + 2) (p + 1) - &4588914693828752179200 * &p pow 3 * vv (p + 2) (p + 1) - &1161635825544796569600 * &p pow 2 * vv (p + 2) (p + 1) - &187382292824929075200 * &p * vv (p + 2) (p + 1) - &14457776783228928000 * vv (p + 2) (p + 1) - &6144 * &p pow 36 * vv (p + 2) p - &620544 * &p pow 35 * vv (p + 2) p - &28987904 * &p pow 34 * vv (p + 2) p - &834080512 * &p pow 33 * vv (p + 2) p - &16536232576 * &p pow 32 * vv (p + 2) p - &237992445312 * &p pow 31 * vv (p + 2) p - &2524448111840 * &p pow 30 * vv (p + 2) p - &19094043856880 * &p pow 29 * vv (p + 2) p - &84930052439712 * &p pow 28 * vv (p + 2) p + &118658072299224 * &p pow 27 * vv (p + 2) p + &6431501826725016 * &p pow 26 * vv (p + 2) p + &71678736688287948 * &p pow 25 * vv (p + 2) p + &540910526248772544 * &p pow 24 * vv (p + 2) p + &3188730795997568056 * &p pow 23 * vv (p + 2) p + &15435386921408029448 * &p pow 22 * vv (p + 2) p + &62797485945725990384 * &p pow 21 * vv (p + 2) p + &217325630001711612952 * &p pow 20 * vv (p + 2) p + &643374836522472875904 * &p pow 19 * vv (p + 2) p + &1630470160060555356048 * &p pow 18 * vv (p + 2) p + &3521020120832964747652 * &p pow 17 * vv (p + 2) p + &6398130758709710542648 * &p pow 16 * vv (p + 2) p + &9502157509633529151984 * &p pow 15 * vv (p + 2) p + &10688372791664183883728 * &p pow 14 * vv (p + 2) p + &6638329791127933431984 * &p pow 13 * vv (p + 2) p - &5554811960251988017744 * &p pow 12 * vv (p + 2) p - &25822534213178540481024 * &p pow 11 * vv (p + 2) p - &49390971012287656118464 * &p pow 10 * vv (p + 2) p - &67980001135054126118656 * &p pow 9 * vv (p + 2) p - &74113229191144003251968 * &p pow 8 * vv (p + 2) p - &65782169606130748581888 * &p pow 7 * vv (p + 2) p - &47702630539562001196032 * &p pow 6 * vv (p + 2) p - &27976556011639155793920 * &p pow 5 * vv (p + 2) p - &12979163376076643942400 * &p pow 4 * vv (p + 2) p - &4588914693828752179200 * &p pow 3 * vv (p + 2) p - &1161635825544796569600 * &p pow 2 * vv (p + 2) p - &187382292824929075200 * &p * vv (p + 2) p - &14457776783228928000 * vv (p + 2) p + &2304 * &p pow 39 * vv (p + 1) (p + 1) + &230784 * &p pow 38 * vv (p + 1) (p + 1) + &10764096 * &p pow 37 * vv (p + 1) (p + 1) + &312068384 * &p pow 36 * vv (p + 1) (p + 1) + &6317830480 * &p pow 35 * vv (p + 1) (p + 1) + &94877232680 * &p pow 34 * vv (p + 1) (p + 1) + &1092254723116 * &p pow 33 * vv (p + 1) (p + 1) + &9773469084190 * &p pow 32 * vv (p + 1) (p + 1) + &67476088586106 * &p pow 31 * vv (p + 1) (p + 1) + &342141389214020 * &p pow 30 * vv (p + 1) (p + 1) + &1027139502314288 * &p pow 29 * vv (p + 1) (p + 1) - &1297555270421814 * &p pow 28 * vv (p + 1) (p + 1) - &41263951052723926 * &p pow 27 * vv (p + 1) (p + 1) - &318826850532591560 * &p pow 26 * vv (p + 1) (p + 1) - &1656699426673743740 * &p pow 25 * vv (p + 1) (p + 1) - &6497196792270769814 * &p pow 24 * vv (p + 1) (p + 1) - &19307638051713569558 * &p pow 23 * vv (p + 1) (p + 1) - &39123357908632644740 * &p pow 22 * vv (p + 1) (p + 1) - &20955766889623745456 * &p pow 21 * vv (p + 1) (p + 1) + &241387928982110219350 * &p pow 20 * vv (p + 1) (p + 1) + &1363019725448586314998 * &p pow 19 * vv (p + 1) (p + 1) + &4717398751624442875400 * &p pow 18 * vv (p + 1) (p + 1) + &12638719031598643956984 * &p pow 17 * vv (p + 1) (p + 1) + &27968295012528167990264 * &p pow 16 * vv (p + 1) (p + 1) + &52494117416637223144140 * &p pow 15 * vv (p + 1) (p + 1) + &84600469751306467276824 * &p pow 14 * vv (p + 1) (p + 1) + &117698725049716974432472 * &p pow 13 * vv (p + 1) (p + 1) + &141520574973996777178880 * &p pow 12 * vv (p + 1) (p + 1) + &146800849357163126187680 * &p pow 11 * vv (p + 1) (p + 1) + &130798754783636058640000 * &p pow 10 * vv (p + 1) (p + 1) + &99414862782326354652800 * &p pow 9 * vv (p + 1) (p + 1) + &63832457918049064872960 * &p pow 8 * vv (p + 1) (p + 1) + &34166598062862273010176 * &p pow 7 * vv (p + 1) (p + 1) + &14971506147769068859392 * &p pow 6 * vv (p + 1) (p + 1) + &5237154433747425853440 * &p pow 5 * vv (p + 1) (p + 1) + &1410141886982406144000 * &p pow 4 * vv (p + 1) (p + 1) + &276260933972430028800 * &p pow 3 * vv (p + 1) (p + 1) + &35751560630737305600 * &p pow 2 * vv (p + 1) (p + 1) + &2501285852794060800 * &p * vv (p + 1) (p + 1) + &49418312299315200 * vv (p + 1) (p + 1) + &4608 * &p pow 38 * vv (p + 1) p + &458496 * &p pow 37 * vv (p + 1) p + &21237888 * &p pow 36 * vv (p + 1) p + &611281728 * &p pow 35 * vv (p + 1) p + &12277378592 * &p pow 34 * vv (p + 1) p + &182627316240 * &p pow 33 * vv (p + 1) p + &2075431882936 * &p pow 32 * vv (p + 1) p + &18189450912748 * &p pow 31 * vv (p + 1) p + &120558124892188 * &p pow 30 * vv (p + 1) p + &549012426950680 * &p pow 29 * vv (p + 1) p + &896051073904368 * &p pow 28 * vv (p + 1) p - &11731671400316872 * &p pow 27 * vv (p + 1) p - &148681143742913604 * &p pow 26 * vv (p + 1) p - &1072503852383283124 * &p pow 25 * vv (p + 1) p - &5880307899901461712 * &p pow 24 * vv (p + 1) p - &26499042287527473748 * &p pow 23 * vv (p + 1) p - &101680990614354132460 * &p pow 22 * vv (p + 1) p - &339237467181816330544 * &p pow 21 * vv (p + 1) p - &998716848028472920912 * &p pow 20 * vv (p + 1) p - &2624909353059633378208 * &p pow 19 * vv (p + 1) p - &6217148865380344557868 * &p pow 18 * vv (p + 1) p - &13361464334559953528740 * &p pow 17 * vv (p + 1) p - &26150214104994046450440 * &p pow 16 * vv (p + 1) p - &46596490032954618364336 * &p pow 15 * vv (p + 1) p - &75285000846286601127392 * &p pow 14 * vv (p + 1) p - &109490843962042027787744 * &p pow 13 * vv (p + 1) p - &141989074943144168196608 * &p pow 12 * vv (p + 1) p - &162431161027925879313536 * &p pow 11 * vv (p + 1) p - &162020406972445279257088 * &p pow 10 * vv (p + 1) p - &139148817967626079041024 * &p pow 9 * vv (p + 1) p - &101447522175348867205120 * &p pow 8 * vv (p + 1) p - &61737529205943750936576 * &p pow 7 * vv (p + 1) p - &30703843886562149400576 * &p pow 6 * vv (p + 1) p - &12128037469898724311040 * &p pow 5 * vv (p + 1) p - &3651112853877414297600 * &p pow 4 * vv (p + 1) p - &784342373170426675200 * &p pow 3 * vv (p + 1) p - &106346735428593254400 * &p pow 2 * vv (p + 1) p - &6631869355602739200 * &p * vv (p + 1) p + &49418312299315200 * vv (p + 1) p`;;
@@ -8524,17 +17367,33 @@ let bdry_cof16_tm = `--(&768 * &p pow 33) - &70848 * &p pow 32 - &3061216 * &p p
 (* ========================================================================= *)
 
 (* 6-term numseg expansion. *)
-let SUM_6 = prove
+let SUM_6 = Miz3_inline.prove
  (`!f m. sum(m..m+5) f = f m + f(m+1) + f(m+2) + f(m+3) + f(m+4) + f(m+5)`,
-  REPEAT GEN_TAC THEN
-  SIMP_TAC([SUM_CLAUSES_LEFT;
-    ARITH_RULE `m<=m+5`; ARITH_RULE `m+1<=m+5`; ARITH_RULE `m+2<=m+5`;
-    ARITH_RULE `m+3<=m+5`; ARITH_RULE `m+4<=m+5`] @
-    (CONJUNCTS o ARITH_RULE)
-     `((m+1)+1 = m+2) /\ ((m+2)+1 = m+3) /\ ((m+3)+1 = m+4) /\ ((m+4)+1 = m+5) /\
+  ("@binding:Examples/apery.ml:2045:4:SUM_6:0", {miz|forall f m.
+    sum (m..m + 5) f =
+    f m + f (m + 1) + f (m + 2) + f (m + 3) + f (m + 4) + f (m + 5)
+proof
+  let f be num->real;
+  let m be num;
+  f m +
+  f (m + 1) +
+  f (m + 2) +
+  f (m + 3) +
+  f (m + 4) +
+  sum (m + 5..m + 5) f =
+  f m + f (m + 1) + f (m + 2) + f (m + 3) + f (m + 4) + f (m + 5) [sufficient] by REWRITE_TAC [SUM_SING_NUMSEG];
+qed by SIMP_TAC
+  ([SUM_CLAUSES_LEFT;
+   ARITH_RULE `m<=m+5`;
+   ARITH_RULE `m+1<=m+5`;
+   ARITH_RULE `m+2<=m+5`;
+   ARITH_RULE `m+3<=m+5`;
+   ARITH_RULE `m+4<=m+5`] @
+     ((o) CONJUNCTS ARITH_RULE
+        `((m+1)+1 = m+2) /\ ((m+2)+1 = m+3) /\ ((m+3)+1 = m+4) /\ ((m+4)+1 = m+5) /\
       ((m+1)+2 = m+3) /\ ((m+1)+3 = m+4) /\ ((m+1)+4 = m+5) /\
-      ((m+2)+2 = m+4) /\ ((m+2)+3 = m+5) /\ ((m+3)+2 = m+5)`) THEN
-  REWRITE_TAC[SUM_SING_NUMSEG] THEN REAL_ARITH_TAC);;
+      ((m+2)+2 = m+4) /\ ((m+2)+3 = m+5) /\ ((m+3)+2 = m+5)`)), sufficient;
+|miz}));;
 
 let hyp1p = ASSUME `1 <= p`;;
 

@@ -1,0 +1,26 @@
+{
+  "files": {
+    "Examples/apery.ml": "85b81e5de2c8c60769ad5c577c4308c2e802456c94d39513d09b27648aa8e0ed"
+  },
+  "loads": [
+    "Examples/apery.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_window": {
+    "file": "Examples/apery.ml",
+    "original_range": [
+      0,
+      230086
+    ],
+    "original_window_sha256": "a1b6f219f276d7fe1acca7d1c46ad124a313b4c830fa37f55aaed7e7a0aa5f30",
+    "rewritten_window_sha256": "85b81e5de2c8c60769ad5c577c4308c2e802456c94d39513d09b27648aa8e0ed"
+  },
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "100/pnt.ml"
+  ],
+  "original_source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "original_through_binding": "@binding:Examples/apery.ml:2111:4:bdry_cert_eq:0",
+  "native_stack_bytes": 67108864,
+  "ocaml_stack_words": 32000000
+}

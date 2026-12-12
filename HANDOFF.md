@@ -112,7 +112,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,317 independently checked proofs across 459 original files and has 441 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 1,166 embedded sequents in `Multivariate/vectors.ml`, 71 embedded sequents in `WZ/wz.ml`. [Download the 47,317-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47317).
+The latest source edition embeds 47,355 independently checked proofs across 459 original files and has 441 complete-file receipts. It adds 38 proofs. Original fresh HOL sessions returned the rewritten ranges with 85 sequents matched in `Examples/apery.ml`. [Download the 47,355-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47355).
+
+The prior source edition embeds 47,317 independently checked proofs across 459 original files and has 441 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 1,166 embedded sequents in `Multivariate/vectors.ml`, 71 embedded sequents in `WZ/wz.ml`. [Download the 47,317-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47317).
 
 The prior source edition embeds 47,314 independently checked proofs across 459 original files and has 441 complete-file receipts. It adds 4 proofs. The original loading contexts returned the rewritten files after checking 36 embedded sequents in `Examples/machin.ml`. [Download the 47,314-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47314).
 
