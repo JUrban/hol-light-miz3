@@ -1,0 +1,26 @@
+{
+  "files": {
+    "Arithmetic/sigmacomplete.ml": "81bbe72df6c8db140157c6efe5c53f8c0ccba8f582400f6d94699711216b1802"
+  },
+  "loads": [
+    "Arithmetic/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver": "Arithmetic/make.ml",
+  "checkpoint_driver_prefix_sha256": "5609be832e2c04742c80f212c5089156354ed46f7214b8c66966fbcb05c3caa6",
+  "original_driver_window": [
+    894,
+    1270
+  ],
+  "original_driver_sha256": "810e98779e15d5cb4f11ae4269008348e9404f35531f06a2d24580e41e7f97f3",
+  "checkpoint_original_loads": [
+    "Library/rstc.ml",
+    "Library/prime.ml",
+    "Arithmetic/fol.ml",
+    "Arithmetic/definability.ml",
+    "Arithmetic/tarski.ml"
+  ],
+  "original_source_sha256": {
+    "Arithmetic/sigmacomplete.ml": "1d22d224a754ea41dccb5efe06669f661de7dc001679e2cf8a6988dbd4e8c97e"
+  }
+}

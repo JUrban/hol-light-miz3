@@ -32,7 +32,6 @@ Geometric_Algebra/geometricalgebra.ml	220	34432	125
 Arithmetic/godel.ml	44	33024	121
 100/bertrand.ml	87	32697	68
 Logic/positive.ml	53	32264	150
-Arithmetic/sigmacomplete.ml	52	31607	108
 100/polyhedron.ml	53	31024	139
 Arithmetic/derived.ml	110	30196	96
 Logic/birkhoff.ml	40	28943	137
@@ -108,6 +107,7 @@ Examples/schnirelmann.ml	32	7297	61
 Logic/trs.ml	8	6941	30
 Complex/quelim.ml	31	6841	62
 100/lhopital.ml	3	6731	30
+Arithmetic/sigmacomplete.ml	52	6678	102
 Formal_ineqs/trig/cos_eval.hl	51	6646	48
 Library/poly.ml	118	6556	83
 Model/modelset.ml	64	6510	101

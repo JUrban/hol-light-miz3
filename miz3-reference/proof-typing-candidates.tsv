@@ -55,7 +55,6 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:10694:4:CTAN_CONVERGES:0	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13654:4:COFACTOR_MATRIX_MUL:0	358	1172	95
 100/birthday.ml	@binding:100/birthday.ml:218:4:BIRTHDAY_THM_EXPLICIT:0	350	1876	34
 Probability/expectation.ml	@binding:Probability/expectation.ml:11192:4:INDEP_FIN_INTER_SIGMA_FUTURE:0	345	973	1
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST_FORMSUBST_SAME_NONE:0	343	2196	1
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:823:4:EQLOGIC_COMPLETE:0	342	1169	90
 Logic/given.ml	@binding:Logic/given.ml:1840:4:ISARESOLVENT_TAUTOLOGY_L:0	340	867	32
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:56:4:form_DISTINCT:0	340	436	1
@@ -84,7 +83,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:17558:4:HOMOTOPIC_JOIN_LEMM
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11313:4:HAS_REAL_INTEGRAL_AREA_UNDER_CURVE_UNIV:0	300	943	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37345:4:CARLESON_THETA'_2D_MEASURABLE:0	298	1269	24
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:470:4:G1:0	289	929	1
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	289	869	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9752:4:TAYLOR_CATN:0	282	1787	19
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:172:4:COFACTOR_ENTRY_AS_POLYFUN:0	282	799	11
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:4455:4:INDUCT_MATRIX_ELEMENTARY_ALT:0	279	578	1

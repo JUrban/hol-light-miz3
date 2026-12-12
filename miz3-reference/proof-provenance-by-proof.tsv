@@ -3069,10 +3069,10 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:226:4:ATOM_EQ_T
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:230:4:ATOM_LE_TRUE:0	7e674b1a2f167ded11028ccd9d6ed1bb22f6ee0a5ed84f185f681a3296a81dde	unknown	0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:243:4:ATOM_LT_TRUE:0	de179b9d101e4205141c1a68a3dc2b73ac75bea21ed1d244d22344d4cf4784ce	unknown	0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:24:4:suc_inj':0	82e02fba8969978981a04434ea0fbb8fd3cdf656615d811171fbf70d4cc10f30	unknown	0	
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST_FORMSUBST_SAME_NONE:0	56f234c301327e4bb90e009155c83af7d564862ee665690b2b29fef194c4f94f	unknown	0	
+Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST_FORMSUBST_SAME_NONE:0	a686e7aa83615ebfa82457e07eab950daaabea49aaf3632bfe54addad4230e20	exporter_recorded	0	runs/arithmetic-original-axiom-and-ranked-typing/a4ecd1940e8f9a1c0bf5/proofs/d880374f255a1d003baf5f257a8ba43b.exported.tsv
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:284:4:num_cases_rule:0	c9bf9b87addb9aae49d0a933f21fe94311ca1bb27a6152b6dc5e78f7378d8a0d	unknown	0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:28:4:num_cases':0	b77d89d431a54b8fafac9ba2e00db2cd15bd4b69b99caaf0638e553645ac5094	unknown	0	
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	d25135be1c4ed2f409a6a5839a683e6bb459cfc527a244ff0856b022e7c947b2	unknown	0	
+Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	ae2c2d9f7b520acd2a20b6b183efdd86f1d43d5ce94213158cb7110bafae294b	exporter_recorded	0	runs/arithmetic-original-axiom-and-ranked-typing/a4ecd1940e8f9a1c0bf5/proofs/61986aa62476bcea76a135b5a040d3ed.exported.tsv
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:570:4:G1_ROBINSON:0	a9d88d6c124a32db2321ef840fd6839e68267381d662670ab2c0a6153e5adc00	unknown	0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:57:4:add_0':0	a5540d6a0a0c758ff5f75b00543466979f0cd92d519c1d748697c8ced9fb7591	unknown	0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:609:4:TRUE_GENERALIZE:0	f1914414bbf6bb8691e4e70b5828ca49a71a2b643f9a04f0646d35235f7bb100	unknown	0	
@@ -3094,7 +3094,7 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:69:4:mul_suc':0
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:73:4:lt_def':0	3c242632cbbf606e045de528eeab2d9a48ff32a77ee9ba74143c883ebecc25f7	unknown	0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:81:4:SIGMA1_COMPLETE_ADD:0	b7deb23fb18885c7919fd321a87dd998cec8d4989581fb5fb941f99e019029e6	unknown	0	
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:86:4:SIGMA1_COMPLETE_MUL:0	196f3ded7fd23be595ba6905b2db2d891da544d3740a8da01647dbde0d013457	unknown	0	
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	f8733c937c24911aede82537e5a990baa9a43159e6f190e3adae131c0203903c	unknown	0	
+Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	47d5f77ad4d0ec4664a9c6574e67515578767db9773b1f4f4c0f69fc954499e2	exporter_recorded	0	runs/arithmetic-original-axiom-and-ranked-typing/a4ecd1940e8f9a1c0bf5/proofs/f71e9b262784c6051e72166c40325b76.exported.tsv
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:110:4:GFORM_CASES:0	658299c05a856d16c57a0767bd54b7a055493500a56611e49888337a3277a797	unknown	0	
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:150:4:ARITH_GNUMERAL1:0	28925914728f3da1297d74f3414ace9a32a520dadcb959392e70f035ba0eb1b7	unknown	0	
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:157:4:FV_GNUMERAL1:0	2ad1bfba4fea9a2cd421cb7be8552a484ba9c85551a4435b485038b4b7013bed	unknown	0	

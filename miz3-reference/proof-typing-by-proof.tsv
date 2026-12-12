@@ -2,7 +2,6 @@ file	selector	typed_symbols	distinct_symbols
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	24204	80
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0	22893	86
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	20224	33
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24440:4:COVERING_SPACE_LIFT_HOMOTOPY:0	19535	85
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
@@ -276,7 +275,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:40671:4:URYSOHN_COMPLETEL
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17734:4:HOMOTOPIC_PATHS_ASSOC:0	3306	24
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10577:4:ABSOLUTELY_INTEGRABLE_SET_VARIATION:0	3291	49
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:33:4:INTER_INTERIOR_UNIONS_INTERVALS:0	3270	37
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST_FORMSUBST_SAME_NONE:0	3256	39
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:39271:4:FUNSPACE:0	3252	46
 100/piseries.ml	@binding:100/piseries.ml:388:4:COT_HALF_MULTIPLE:0	3249	20
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:34506:4:THETA_QUAL_PERK_IN_F0:0	3247	33
@@ -820,7 +818,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:3620:23:LIMPT_SEQUENT
 Library/transc.ml	@binding:Library/transc.ml:741:4:POWSER_EQUAL_0:0	1452	31
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:34282:4:SUP_FINITE_REALLIM:0	1451	26
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:2070:4:cell_partition:0	1450	9
-Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	1449	29
 Complex/fundamental.ml	@binding:Complex/fundamental.ml:194:4:BOLZANO_WEIERSTRASS_COMPLEX_DISC:0	1448	39
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17783:4:HOMOTOPIC_PATHS_RINV:0	1448	42
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:16725:5:LOCALLY_COMPACT_SPACE_NEIGHBOURHOOD_BASE:0	1447	22
@@ -33124,6 +33121,9 @@ Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:445:19:ARITH_PRIM
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:452:14:ARITH_RTC:0	0	0
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:490:15:ARITH_RTCP:0	0	0
 Arithmetic/pa.ml	@binding:Arithmetic/pa.ml:30:4:PA_SOUND:0	0	0
+Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST_FORMSUBST_SAME_NONE:0	0	0
+Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	0	0
+Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:10017:4:PHISIG_CPSI_KEEP:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:10034:4:DYHO_MEM_BAND:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:10054:4:PHISIG_CPSI_KEEP_GEOM:0	0	0
