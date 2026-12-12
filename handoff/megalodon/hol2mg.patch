@@ -6,16 +6,30 @@ index 422fc6f..f996080 100644
 -LIBSRC = lib/hol.ml lib/mg.ml lib/rewrite.ml lib/emptycase.ml lib/registry.ml lib/elab.ml lib/literal.ml lib/manifest.ml lib/emptyproof.ml lib/bridge.ml lib/proofimport.ml lib/nativeproof.ml
 +LIBSRC = lib/hol.ml lib/mg.ml lib/rewrite.ml lib/emptycase.ml lib/registry.ml lib/elab.ml lib/literal.ml lib/manifest.ml lib/emptyproof.ml lib/bridge.ml lib/proofimport.ml lib/nativeproof.ml lib/sketch.ml
 diff --git a/bin/main.ml b/bin/main.ml
-index 60b77ca..1a246b9 100644
+index 60b77ca..094602e 100644
 --- a/bin/main.ml
 +++ b/bin/main.ml
-@@ -136,0 +137,5 @@
+@@ -124,0 +125 @@ let () =
++      let sketch_mode = opt "--sketch-index" <> None in
+@@ -127 +128,4 @@ let () =
+-      let target_of c = (match List.assoc_opt c name_map with Some t -> Some t | None -> if valid_name c then Some c else None) in
++      let target_of c = match List.assoc_opt c name_map with
++        | Some t -> Some t
++        | None when sketch_mode && c = "<>" -> Some "not_equal"
++        | None -> if valid_name c then Some c else None in
+@@ -136,0 +141,4 @@ let () =
 +        (* The sketch profile can translate the ordered iteration specification
 +           through the exported kernel definition and ordinary choice machinery. *)
-+        if opt "--sketch-index" <> None &&
-+           List.exists (fun (d : thm_record) -> d.name = "iterato") ex.basic_definitions then
++        if sketch_mode && List.exists (fun (d : thm_record) -> d.name = "iterato") ex.basic_definitions then
 +          Hashtbl.remove reg.Registry.consts "iterato";
-@@ -387,0 +393,8 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+@@ -143,0 +152,3 @@ let () =
++        let has_mapping c = match List.assoc_opt c ex.constants with
++          | Some scheme when sketch_mode -> Registry.find_const reg c scheme <> None
++          | _ -> Hashtbl.mem reg.Registry.consts c in
+@@ -145 +156 @@ let () =
+-          d.name <> "" && (not (Hashtbl.mem reg.Registry.consts d.name) || has_override d.name) && not (List.mem d.name builtin)) ex.basic_definitions) in
++          d.name <> "" && (not (has_mapping d.name) || has_override d.name) && not (List.mem d.name builtin)) ex.basic_definitions) in
+@@ -387,0 +399,8 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
 +      (match opt "--sketch-index" with
 +       | Some index ->
 +           let seconds = match opt "--timeout" with Some s -> int_of_string s | None -> 10 in
