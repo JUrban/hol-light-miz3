@@ -32,6 +32,22 @@ def optional(archive, member):
     return table(archive, member) if member in archive.NameToInfo else ()
 
 
+def call_binding_positions(spans):
+    positions = defaultdict(set)
+    if spans is not None:
+        for line in spans.read_text().splitlines():
+            fields = line.split('\t')
+            if len(fields) != 9 or fields[0] == '!':
+                continue
+            file, line, column, name, start, end, *_ = fields
+            positions[file, int(start), int(end)].add((int(line), int(column), name))
+    return positions
+
+
+def selector_positions(selectors):
+    return group(sorted(set(selectors)), lambda selector: selector.rsplit(':', 1)[0])
+
+
 def archived_profile_attempt(archive, prefix):
     def present(names):
         return [prefix + name for name in names if prefix + name in archive.NameToInfo]
@@ -110,7 +126,7 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
     return record
 
 
-def evidence_rows(source, corpus, state=None):
+def evidence_rows(source, corpus, state=None, spans=None):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
         raise ValueError('The source release and proof corpus have different original revisions')
@@ -161,6 +177,12 @@ def evidence_rows(source, corpus, state=None):
     site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
     retained_calls = group((row for row in table(source, REFERENCE + 'proof-sites.tsv')
                             if row['placement'] == 'original call retained'), lambda row: row['file'])
+    positions = call_binding_positions(spans)
+    checked = {}
+    if positions:
+        for proof in table(corpus, 'proof-index.tsv'):
+            checked.setdefault(proof['selector'], proof)
+    by_position = selector_positions(checked)
     for member in sorted(source.NameToInfo):
         if member.startswith(evidence_path) and member.endswith('-runtime-generator.json'):
             generator = archived_generator(source, corpus, member, pin, coverage, retained_calls, state)
@@ -203,6 +225,8 @@ def evidence_rows(source, corpus, state=None):
             raise ValueError(f'Source evidence disagrees for {file}')
         if len({row['selector'] for row in failures[file]}) != int(native[file]['observed_unresolved_bindings']):
             raise ValueError(f'Archived unresolved binding count disagrees for {file}')
+        attempts = selector_positions(row['selector'] for row in failures[file])
+        original_sequents = selector_positions(row['selector'] for row in gaps[file])
         for check in original_native[file]:
             if (check['original_sha256'] != counts['original_sha256'] or
                     any(check[field] not in corpus.NameToInfo for field in ('positions_file', 'loader', 'transcript', 'proof_receipt'))):
@@ -215,6 +239,15 @@ def evidence_rows(source, corpus, state=None):
             call = dict(original_range=[start, end], enclosing_bindings=site['enclosing_bindings'])
             if 'original_call_sha256' in site:
                 call['original_call_sha256'] = site['original_call_sha256']
+            bindings = []
+            for line, column, name in sorted(positions.get((file, start, end), ())):
+                key = f'@binding:{file}:{line}:{column}:{name}'
+                bindings.append(dict(line=line, byte_column=column, name=name,
+                                     outstanding_attempt_selectors=attempts.get(key, []),
+                                     outstanding_sequent_selectors=original_sequents.get(key, []),
+                                     independently_checked=[checked[s] for s in by_position.get(key, [])]))
+            if bindings:
+                call['original_binding_positions'] = bindings
             calls.append(call)
         if counts['literal_calls_found'] and len(calls) != (
                 int(counts['literal_calls_found']) - int(counts['literal_calls_covered'])):
@@ -238,11 +271,12 @@ if __name__ == '__main__':
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--corpus', required=True, type=Path)
     parser.add_argument('--state', type=Path, help='restored checkpoint to verify exact runtime modules')
+    parser.add_argument('--spans', type=Path, help='original parser spans for linking retained calls to archived bindings')
     parser.add_argument('--file', help='emit the evidence for one original file')
     args = parser.parse_args()
     count = 0
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
-        for row in evidence_rows(source, corpus, args.state):
+        for row in evidence_rows(source, corpus, args.state, args.spans):
             if args.file is None or args.file == row['file']:
                 print(json.dumps(row, sort_keys=True))
                 count += 1
