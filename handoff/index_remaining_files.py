@@ -353,6 +353,14 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
                 not original_loader.startswith(prefix) or
                 not original_loader[len(prefix):].lstrip().startswith(next_loads)):
             raise ValueError(f'Original generator loading context differs in {file}')
+    dependency = record.get('original_checker')
+    checker = None
+    if dependency:
+        checker = corpus.read(dependency['corpus_member'])
+        if (dependency['source_commit'] != pin or
+                sha256(checker).hexdigest() != dependency['sha256'] or
+                dependency['sha256'] != coverage[dependency['file']]['original_sha256']):
+            raise ValueError(f'Original generator checker differs in {file}')
     if state is not None:
         archive = state / record['archive']
         if archive.is_file():
@@ -365,6 +373,8 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
                     raise ValueError(f'The restored archive has a different source slice in {file}')
                 if context and original.read(context['archive_member']) != prefix:
                     raise ValueError(f'Original generator archive has a different loader prefix in {file}')
+                if dependency and original.read(dependency['archive_member']) != checker:
+                    raise ValueError(f'Original generator archive has a different checker in {file}')
             record['checkpoint_evidence'] = 'verified'
         else:
             record['checkpoint_evidence'] = 'archive_missing'
