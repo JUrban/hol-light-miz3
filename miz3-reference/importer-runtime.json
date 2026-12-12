@@ -1,7 +1,7 @@
 {
   "files": {
     "HOL_IMPORT.md": "78710a00831e30a59e6de420d13abb6b5172fe909f18ead40e3c2d9ab8c95ae6",
-    "build_miz3_sources.py": "24c426944807d6e5afbcdce439452d62d6edaa1057d30c8dc2043211fcfbae02",
+    "build_miz3_sources.py": "e1e945b37c02d962b285247475a67355754102384a02fc417771b83fd9924fe7",
     "cdd_cert_integer.py": "1c1a83f9b34159bf9f52ae4e08f68926579c21ad5df1805753b23cdfabe650c1",
     "hol_miz3_worker.py": "71b91bec6e97fc5d962e030b638c761f6b054c16d4ffb76ffeb60222b4826183",
     "miz3.ml": "504cc898b7f33f228165299aa9e694918f3276bf6d1ed74e1dc6c625091d630e",
@@ -16,7 +16,7 @@
     "miz3_inline.ml": "2787d93f0c92e4accfbfcd9db6a274f51150542cc6e3e2ff9663fc578f395957",
     "miz3_native_positions.py": "83fb8f4dbff2c8a5852c25a05dafc799f12b5550164b3b3d784dfc2da6d0651c",
     "miz3_of_hol.ml": "36242e0b90393be723dac74d9f7dc8c8d8a40b2035f2565a4d57c8fbb45896c3",
-    "miz3_of_hol_input.ml": "30b9d83bf15b2f47cb589ca51680aed7f3ab4cecf2ab7bc9ffc913b83257da2f",
+    "miz3_of_hol_input.ml": "930889c6398ddfb2f43ddfb259d228d8ef6a9499539f11444e0a1d07670679b2",
     "miz3_parse_scope.ml": "7df2f977bcf899b8614752ac0996ec24e7b8e28d44643b506726ea50338be24c",
     "miz3_private_modules.ml": "89ce54b9251ee92383ce1245629b8ffbed6a250157adbaaf21d0c7225bf136ba",
     "miz3_proof_calls.ml": "a0a2621ea6bf9cccfdd802f3c6a44addcd3ad2443bf6a249e1d56e3f23d1f979",
@@ -45,8 +45,8 @@
     "verify_miz3_corpus.py": "ae6cc0fcad9f26e7ced062ac0d44ecd0b6c717bf91615e3463b830a9cb487f1e",
     "verify_miz3_sources.py": "2565bf09f25daa44e08dac0203add2e5e4aef4e0f989c48a3d73ccd7ccafc375"
   },
-  "importer_commit": "64a73365ec5df48487d6daced5288f0bf02e0f4b",
+  "importer_commit": "d67ba5379e240745fc95ffa75532a717f827277e",
   "native_import_regression": "passed",
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
-  "transcript_sha256": "b90aab8cacd801403d848ef26602a6c8e4cb2a044e438021ddb2f23e14e43b40"
+  "transcript_sha256": "955f42228342825156d0bc4d8ea5ac18a9b89010c3b0328df2e42898efe833e8"
 }

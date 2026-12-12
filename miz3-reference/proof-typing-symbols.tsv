@@ -1,10 +1,10 @@
 symbol	count
-x	505911
+x	505953
 real_of_num	201656
 n	183857
 s	156892
-y	153939
-f	153119
+y	153955
+f	153136
 p	151582
 i	147086
 a	139906
@@ -23,7 +23,7 @@ z	57688
 CONS	57481
 q	53584
 x'	51918
-g	49897
+g	49905
 d	46340
 e	38951
 j	38395
@@ -35,7 +35,7 @@ real_add	35068
 h	33210
 IMAGE	30389
 l	28637
-vec	27236
+vec	27241
 drop	26866
 SUC	26647
 _0	26008
@@ -51,7 +51,7 @@ P	20722
 vector_sub	20647
 BIT1	20378
 real_inv	20297
-vector_norm	19540
+vector_norm	19712
 A	18795
 APPEND	17685
 poly	17256
@@ -125,7 +125,7 @@ poly_ring	5617
 interpsigns	5591
 eqs	5541
 a'	5495
-ball	5437
+ball	5442
 flr	5427
 r'	5379
 UNIV	5305
@@ -199,7 +199,7 @@ basis	3331
 lambda	3328
 hyps	3317
 COND	3270
-cball	3254
+cball	3267
 real_zpow	3243
 pdimindex	3197
 g'	3167
@@ -359,7 +359,7 @@ ring_pow	1467
 rational	1452
 t0	1452
 sndcart	1449
-convex	1441
+convex	1442
 nJ	1433
 product_topology	1410
 interval_upperbound	1395
@@ -439,9 +439,9 @@ nn	1005
 ring_neg	1001
 qfree	998
 jordan'h_edge	996
+sphere	996
 binom	995
 eps	992
-sphere	991
 open_segment	988
 cartesian_product	984
 PRE	983
@@ -472,7 +472,7 @@ complex_neg	908
 o	907
 jordan'squ	903
 monomial_mul	903
-homeomorphism	897
+homeomorphism	898
 FVS	882
 complexity	876
 outerga	876

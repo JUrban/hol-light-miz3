@@ -1963,6 +1963,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1295:4:DISJOINT_HALFSPACES_IMP_COLLINEAR:0	0	224	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	0	220	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0	0	218	
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23736:20:__miz3_local_1205955:0	0	217	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	0	215	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:7805:4:PERRON_FROBENIUS:0	0	212	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:22899:4:CARATHEODORY_CONFORMAL_EXTENSION_LEMMA:0	0	193	
@@ -2893,6 +2894,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:26312:4:POLY_RECIP_MUL:0	0	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3481:4:RING_IDEAL_0:0	0	15	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:644:4:RING_OF_INT_EQ_0:0	0	15	
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:316:4:LIM_COMPLEX_INV:0	0	15	
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:24041:49:__miz3_local_1222129:0	0	15	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:8827:4:HOLOMORPHIC_UNIFORM_LIMIT:0	0	15	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:13029:4:IS_INTERVAL_CLOSURE:0	0	15	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:3740:4:DEPENDENT_AFFINE_DEPENDENT_CASES:0	0	15	

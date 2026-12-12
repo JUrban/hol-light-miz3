@@ -3719,6 +3719,7 @@ Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:529:4:ARITH_PROV:0	221	
 Examples/forster.ml	@binding:Examples/forster.ml:59:4:FORSTER_PUZZLE:0	221	4
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1170:4:dot_scale_euclidean:0	221	10
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	221	1
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23736:20:__miz3_local_1205955:0	221	4
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14467:4:FINITE_SEGMENT:0	221	25
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:86:4:SIGMA1_COMPLETE_MUL:0	220	22
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:50698:4:CX_THETA_WOUTER_MEASURABLE:0	220	24
@@ -8300,6 +8301,7 @@ Library/pocklington.ml	@binding:Library/pocklington.ml:947:4:PRIME_IMP_SQUAREFRE
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20575:4:ISOMORPHIC_RING_POWSER_POWSER:0	21	2
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20887:4:ISOMORPHIC_RING_POLY_POLY:0	21	2
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7866:4:RING_IDEAL_CARTESIAN_PRODUCT:0	21	1
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12738:19:__miz3_local_638121:0	21	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4918:4:DIM_OPEN_IN:0	21	8
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5659:4:IN_CONVEX_HULL_EXCHANGE:0	21	4
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1272:4:CDOT_LADD:0	21	4
@@ -8428,6 +8430,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:939:4:RING_SUM_CLAUSES_NUMS
 Logic/fol.ml	@binding:Logic/fol.ml:104:4:form_CASES:0	20	6
 Logic/fol.ml	@binding:Logic/fol.ml:163:4:FUNCTIONS_SING:0	20	6
 Logic/linear.ml	@binding:Logic/linear.ml:195:4:SUFFIX_REFL:0	20	5
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:24041:49:__miz3_local_1222129:0	20	5
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:4529:4:WINDING_NUMBER_POS_MEETS:0	20	13
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14900:4:DENSE_COMPLEMENT_SUBSPACE:0	20	2
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1780:23:CORTHOGONAL_LRMUL_EQ:0	20	8
@@ -9912,6 +9915,7 @@ Logic/givensem.ml	@binding:Logic/givensem.ml:420:4:SUB_MONO:0	13	5
 Model/modelset.ml	@binding:Model/modelset.ml:18:4:VALMOD:0	13	4
 Model/modelset.ml	@binding:Model/modelset.ml:342:4:MK_V_CLAUSES:0	13	6
 Model/syntax.ml	@binding:Model/syntax.ml:69:4:WELLTYPED:0	13	4
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23330:17:__miz3_local_1184310:0	13	3
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:1444:4:LINEAR_COMPLEX_LMUL:0	13	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10160:4:CONVEX_EPIGRAPH:0	13	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11668:4:CONVEX_RELATIVE_INTERIOR:0	13	2
@@ -13992,6 +13996,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13087:4:MAXIMUM_MODULUS_F
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:17317:4:HURWITZ_NO_ZEROS:0	5	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:19801:39:SIMPLY_CONNECTED_EQ_CONTINUOUS_SQRT:0	5	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:19801:4:SIMPLY_CONNECTED_EQ_CONTINUOUS_LOG:0	5	1
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23983:18:__miz3_local_1218911:0	5	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:314:4:RECTIFIABLE_VALID_PATH:0	5	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:52:4:DIFFERENTIABLE_IMP_PIECEWISE_DIFFERENTIABLE:0	5	2
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:285:4:BILINEAR_EQ_MBASIS:0	5	3
@@ -14909,6 +14914,7 @@ Multivariate/canal.ml	@binding:Multivariate/canal.ml:854:4:CONTINUOUS_AT_CX_NORM
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12633:4:ANALYTIC_CONTINUATION:0	4	3
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1523:4:HAS_PATH_INTEGRAL_CONST_LINEPATH:0	4	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:16574:4:LANDAU_PICARD:0	4	2
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:24195:34:__miz3_local_1229829:0	4	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:350:4:NEGLIGIBLE_VALID_PATH_IMAGE:0	4	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:38:4:DIFFERENTIABLE_ON_IMP_PIECEWISE_DIFFERENTIABLE:0	4	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:7021:4:HAS_PATH_INTEGRAL_BOUND_PARTCIRCLEPATH_STRONG:0	4	3
@@ -24575,6 +24581,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:198:4:VALID_PATH_EQ:0	1	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21019:4:SIMPLY_CONNECTED_INSIDE_SIMPLE_PATH:0	1	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21044:4:SIMPLY_CONNECTED_INTER:0	1	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21202:4:RIEMANN_MAPPING_THEOREM:0	1	1
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23601:18:__miz3_local_1198871:0	1	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:256:4:VALID_PATH_TRANSLATION_EQ:0	1	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:271:4:VALID_PATH_LINEAR_IMAGE_EQ:0	1	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:27:4:PIECEWISE_DIFFERENTIABLE_ON_IMP_CONTINUOUS_ON:0	1	1
@@ -41579,8 +41586,10 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20922:4:WINDING_NUMBER_HO
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20949:4:WINDING_NUMBER_HOMOTOPIC_LOOPS_EQ:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20987:4:HOMOTOPIC_LOOPS_PARTCIRCLEPATH:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:2122:4:NORM_SUM_LEMMA:0	0	0
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21231:14:__miz3_local_1077087:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:2130:4:CAUCHY_THEOREM_QUADRISECTION:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:2227:4:HOLOMORPHIC_POINT_SMALL_TRIANGLE:0	0	0
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23239:20:__miz3_local_1179415:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:2358:4:CAUCHY_THEOREM_TRIANGLE:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:24256:4:JORDAN_SCHOENFLIES:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:2519:4:CAUCHY_THEOREM_FLAT_LEMMA:0	0	0
