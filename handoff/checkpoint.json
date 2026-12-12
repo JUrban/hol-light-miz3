@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1138,
-  "member_count": 11935,
+  "raw_archives": 1140,
+  "member_count": 11937,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -441,6 +441,11 @@
       "file": "native-080.zip",
       "bytes": 245687,
       "sha256": "5dc04f89a3560e11c41251d94b074b0bb6fb78d55fa8e902c993440bff0f8a91"
+    },
+    {
+      "file": "native-081.zip",
+      "bytes": 91975,
+      "sha256": "5262842e68a67b24607a1251b3c94a7ce22c1b61f32183c4eb2b9fa92772ed81"
     }
   ],
   "migration_checkpoint": {
@@ -1686,6 +1691,19 @@
         "Multivariate/homology-local-meson-repair": {
           "archives": 1,
           "independently_checked_positions": 1
+        }
+      }
+    },
+    {
+      "part": "native-081.zip",
+      "native_runs": {
+        "Arithmetic/make": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/Formal_ineqs/trig/unused.hl": {
+          "archives": 1,
+          "independently_checked_positions": 0
         }
       }
     }

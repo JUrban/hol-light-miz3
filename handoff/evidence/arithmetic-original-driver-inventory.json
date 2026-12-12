@@ -1,0 +1,47 @@
+{
+  "original_source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "driver": "Arithmetic/make.ml",
+  "driver_sha256": "810e98779e15d5cb4f11ae4269008348e9404f35531f06a2d24580e41e7f97f3",
+  "archive": "arithmetic-original-driver-inventory/archives/a99cde5a931433016539.zip",
+  "archive_sha256": "336a0d3669b9944a3c0a6936c30bf262047f5d84a17aa7bfd6a2c8bee76b9e5f",
+  "original_bindings": 468,
+  "checked_proof_sequents": 366,
+  "declaration_sequents": 102,
+  "files": {
+    "Arithmetic/arithprov.ml": {
+      "original_bindings": 77,
+      "declaration_sequents": 29,
+      "checked_proof_sequents": 48
+    },
+    "Arithmetic/definability.ml": {
+      "original_bindings": 47,
+      "declaration_sequents": 12,
+      "checked_proof_sequents": 35
+    },
+    "Arithmetic/derived.ml": {
+      "original_bindings": 114,
+      "declaration_sequents": 4,
+      "checked_proof_sequents": 110
+    },
+    "Arithmetic/fol.ml": {
+      "original_bindings": 78,
+      "declaration_sequents": 25,
+      "checked_proof_sequents": 53
+    },
+    "Arithmetic/godel.ml": {
+      "original_bindings": 56,
+      "declaration_sequents": 12,
+      "checked_proof_sequents": 44
+    },
+    "Arithmetic/sigmacomplete.ml": {
+      "original_bindings": 58,
+      "declaration_sequents": 6,
+      "checked_proof_sequents": 52
+    },
+    "Arithmetic/tarski.ml": {
+      "original_bindings": 38,
+      "declaration_sequents": 14,
+      "checked_proof_sequents": 24
+    }
+  }
+}
