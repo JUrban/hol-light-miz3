@@ -2,84 +2,106 @@
 (* HOL basics                                                                *)
 (* ========================================================================= *)
 
-ARITH_RULE
- `(a * x + b * y + a * y) EXP 3 + (b * x) EXP 3 +
-  (a * x + b * y + b * x) EXP 3 + (a * y) EXP 3 =
-  (a * x + a * y + b * x) EXP 3 + (b * y) EXP 3 +
-  (a * y + b * y + b * x) EXP 3 + (a * x) EXP 3`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:5:0:__miz3_expression_5_0:0" {miz|parameter y b a x be num;
+(a * x + b * y + a * y) EXP 3 +
+(b * x) EXP 3 +
+(a * x + b * y + b * x) EXP 3 +
+(a * y) EXP 3 =
+(a * x + a * y + b * x) EXP 3 +
+(b * y) EXP 3 +
+(a * y + b * y + b * x) EXP 3 +
+(a * x) EXP 3 by ARITH_RULE;
+|miz});;
 
 (* ========================================================================= *)
 (* Propositional logic                                                       *)
 (* ========================================================================= *)
 
-TAUT
- `(~input_a ==> (internal <=> T)) /\
-  (~input_b ==> (output <=> internal)) /\
-  (input_a ==> (output <=> F)) /\
-  (input_b ==> (output <=> F))
-  ==> (output <=> ~(input_a \/ input_b))`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:15:0:__miz3_expression_15_0:0" {miz|parameter internal output input_a input_b be bool;
+(~input_a ==> (internal <=> true)) /\
+(~input_b ==> (output <=> internal)) /\
+(input_a ==> (output <=> false)) /\
+(input_b ==> (output <=> false))
+==> (output <=> ~(input_a \/ input_b)) by TAUT;
+|miz});;
 
-TAUT
-`(i1 /\ i2 <=> a) /\
- (i1 /\ i3 <=> b) /\
- (i2 /\ i3 <=> c) /\
- (i1 /\ c <=> d) /\
- (m /\ r <=> e) /\
- (m /\ w <=> f) /\
- (n /\ w <=> g) /\
- (p /\ w <=> h) /\
- (q /\ w <=> i) /\
- (s /\ x <=> j) /\
- (t /\ x <=> k) /\
- (v /\ x <=> l) /\
- (i1 \/ i2 <=> m) /\
- (i1 \/ i3 <=> n) /\
- (i1 \/ q <=> p) /\
- (i2 \/ i3 <=> q) /\
- (i3 \/ a <=> r) /\
- (a \/ w <=> s) /\
- (b \/ w <=> t) /\
- (d \/ h <=> u) /\
- (c \/ w <=> v) /\
- (~e <=> w) /\
- (~u <=> x) /\
- (i \/ l <=> o1) /\
- (g \/ k <=> o2) /\
- (f \/ j <=> o3)
- ==> (o1 <=> ~i1) /\ (o2 <=> ~i2) /\ (o3 <=> ~i3)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:22:0:__miz3_expression_22_0:0" {miz|parameter m n p q r a s b t d h c v e w u x i l g k f j o1 i1 o2 i2 o3 i3 be bool;
+(i1 /\ i2 <=> a) /\
+(i1 /\ i3 <=> b) /\
+(i2 /\ i3 <=> c) /\
+(i1 /\ c <=> d) /\
+(m /\ r <=> e) /\
+(m /\ w <=> f) /\
+(n /\ w <=> g) /\
+(p /\ w <=> h) /\
+(q /\ w <=> i) /\
+(s /\ x <=> j) /\
+(t /\ x <=> k) /\
+(v /\ x <=> l) /\
+(i1 \/ i2 <=> m) /\
+(i1 \/ i3 <=> n) /\
+(i1 \/ q <=> p) /\
+(i2 \/ i3 <=> q) /\
+(i3 \/ a <=> r) /\
+(a \/ w <=> s) /\
+(b \/ w <=> t) /\
+(d \/ h <=> u) /\
+(c \/ w <=> v) /\
+(~e <=> w) /\
+(~u <=> x) /\
+(i \/ l <=> o1) /\
+(g \/ k <=> o2) /\
+(f \/ j <=> o3)
+==> (o1 <=> ~i1) /\ (o2 <=> ~i2) /\ (o3 <=> ~i3) by TAUT;
+|miz});;
 
 (* ========================================================================= *)
 (* Abstractions and quantifiers                                              *)
 (* ========================================================================= *)
 
-MESON[]
- `((?x. !y. P(x) <=> P(y)) <=> ((?x. Q(x)) <=> (!y. Q(y)))) <=>
-  ((?x. !y. Q(x) <=> Q(y)) <=> ((?x. P(x)) <=> (!y. P(y))))`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:55:0:__miz3_expression_55_0:0" {miz|parameter Q be ?143284->bool;
+parameter P be ?143296->bool;
+((exists x. forall y. P x <=> P y) <=>
+ (exists x. Q x) <=>
+ (forall y. Q y)) <=>
+(exists x. forall y. Q x <=> Q y) <=>
+(exists x. P x) <=>
+(forall y. P y) by MESON [];
+|miz});;
 
-MESON[]
-`(!x y z. P x y /\ P y z ==> P x z) /\
- (!x y z. Q x y /\ Q y z ==> Q x z) /\
- (!x y. P x y ==> P y x) /\
- (!x y. P x y \/ Q x y)
- ==> (!x y. P x y) \/ (!x y. Q x y)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:59:0:__miz3_expression_59_0:0" {miz|parameter P Q be ?143398->?143398->bool;
+(forall x y z. P x y /\ P y z ==> P x z) /\
+(forall x y z. Q x y /\ Q y z ==> Q x z) /\
+(forall x y. P x y ==> P y x) /\
+(forall x y. P x y \/ Q x y)
+==> (forall x y. P x y) \/ (forall x y. Q x y) by MESON [];
+|miz});;
 
-let ewd1062 = MESON[]
- `(!x. x <= x) /\
-  (!x y z. x <= y /\ y <= z ==> x <= z) /\
-  (!x y. f(x) <= y <=> x <= g(y))
-  ==> (!x y. x <= y ==> f(x) <= f(y)) /\
-      (!x y. x <= y ==> g(x) <= g(y))`;;
+let ewd1062 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:66:4:ewd1062:0" {miz|parameter f g be num->num;
+(forall x. x <= x) /\
+(forall x y z. x <= y /\ y <= z ==> x <= z) /\
+(forall x y. f x <= y <=> x <= g y)
+==> (forall x y. x <= y ==> f x <= f y) /\
+    (forall x y. x <= y ==> g x <= g y) by MESON [];
+|miz});;
 
-let ewd1062 = MESON[]
- `(!x. R x x) /\
-  (!x y z. R x y /\ R y z ==> R x z) /\
-  (!x y. R (f x) y <=> R x (g y))
-  ==> (!x y. R x y ==> R (f x) (f y)) /\
-      (!x y. R x y ==> R (g x) (g y))`;;
+let ewd1062 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:73:4:ewd1062:0" {miz|parameter f g be ?143579->?143579;
+parameter R be ?143579->?143579->bool;
+(forall x. R x x) /\
+(forall x y z. R x y /\ R y z ==> R x z) /\
+(forall x y. R (f x) y <=> R x (g y))
+==> (forall x y. R x y ==> R (f x) (f y)) /\
+    (forall x y. R x y ==> R (g x) (g y)) by MESON [];
+|miz});;
 
-MESON[] `(?!x. g(f x) = x) <=> (?!y. f(g y) = y)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:80:0:__miz3_expression_80_0:0" {miz|parameter f be ?143599->?143600;
+parameter g be ?143600->?143599;
+(existsunique x. g (f x) = x) <=> (existsunique y. f (g y) = y) by MESON [];
+|miz});;
 
-MESON [ADD_ASSOC; ADD_SYM] `m + (n + p) = n + (m + p)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:82:0:__miz3_expression_82_0:0" {miz|parameter n m p be num;
+m + n + p = n + m + p by MESON [ADD_ASSOC; ADD_SYM];
+|miz});;
 
 (* ========================================================================= *)
 (* Tactics and tacticals                                                     *)
@@ -94,7 +116,18 @@ e(ONCE_REWRITE_TAC[EQ_SYM_EQ]);;
 e DISCH_TAC;;
 e(ASM_REWRITE_TAC[]);;
 e(CONV_TAC ARITH_RULE);;
-let trivial = top_thm();;
+let trivial = (Miz3_inline.theorem "@binding:Tutorial/all.ml:97:4:trivial:0" {miz|parameter f be num#num->num;
+parameter n be num;
+2 <= n /\ n <= 2 ==> f (2,2) + n < f (n,n) + 7
+proof
+  n = 2 ==> f (n,n) + n < f (n,n) + 7 [sufficient3]
+  proof
+    assume n = 2 [hyp];
+  qed by (ASM_REWRITE_TAC [] THEN CONV_TAC ARITH_RULE), hyp;
+  2 = n ==> f (n,n) + n < f (n,n) + 7 [sufficient2] by ONCE_REWRITE_TAC [EQ_SYM_EQ], sufficient3;
+  2 = n ==> f (2,2) + n < f (n,n) + 7 [sufficient] by SIMP_TAC [], sufficient2;
+qed by CONV_TAC (REWRITE_CONV [LE_ANTISYM]), sufficient;
+|miz});;
 
 g `2 <= n /\ n <= 2 ==> f(2,2) + n < f(n,n) + 7`;;
 e(CONV_TAC(REWRITE_CONV[LE_ANTISYM]));;
@@ -103,52 +136,155 @@ e(ONCE_REWRITE_TAC[EQ_SYM_EQ]);;
 e DISCH_TAC;;
 e(ASM_REWRITE_TAC[]);;
 e(CONV_TAC ARITH_RULE);;
-let trivial = top_thm();;
+let trivial = (Miz3_inline.theorem "@binding:Tutorial/all.ml:106:4:trivial:0" {miz|parameter f be num#num->num;
+parameter n be num;
+2 <= n /\ n <= 2 ==> f (2,2) + n < f (n,n) + 7
+proof
+  n = 2 ==> f (n,n) + n < f (n,n) + 7 [sufficient3]
+  proof
+    assume n = 2 [hyp];
+  qed by (ASM_REWRITE_TAC [] THEN CONV_TAC ARITH_RULE), hyp;
+  2 = n ==> f (n,n) + n < f (n,n) + 7 [sufficient2] by ONCE_REWRITE_TAC [EQ_SYM_EQ], sufficient3;
+  2 = n ==> f (2,2) + n < f (n,n) + 7 [sufficient] by SIMP_TAC [], sufficient2;
+qed by CONV_TAC (REWRITE_CONV [LE_ANTISYM]), sufficient;
+|miz});;
 
 g `2 <= n /\ n <= 2 ==> f(2,2) + n < f(n,n) + 7`;;
 e(CONV_TAC(REWRITE_CONV[LE_ANTISYM]) THEN
   SIMP_TAC[] THEN ONCE_REWRITE_TAC[EQ_SYM_EQ] THEN
   DISCH_TAC THEN ASM_REWRITE_TAC[] THEN CONV_TAC ARITH_RULE);;
-let trivial = top_thm();;
+let trivial = (Miz3_inline.theorem "@binding:Tutorial/all.ml:112:4:trivial:0" {miz|parameter f be num#num->num;
+parameter n be num;
+2 <= n /\ n <= 2 ==> f (2,2) + n < f (n,n) + 7
+proof
+  n = 2 ==> f (n,n) + n < f (n,n) + 7 [sufficient3]
+  proof
+    assume n = 2 [hyp];
+  qed by (ASM_REWRITE_TAC [] THEN CONV_TAC ARITH_RULE), hyp;
+  2 = n ==> f (n,n) + n < f (n,n) + 7 [sufficient2] by ONCE_REWRITE_TAC [EQ_SYM_EQ], sufficient3;
+  2 = n ==> f (2,2) + n < f (n,n) + 7 [sufficient] by SIMP_TAC [], sufficient2;
+qed by CONV_TAC (REWRITE_CONV [LE_ANTISYM]), sufficient;
+|miz});;
 
-let trivial = prove
+let trivial = Miz3_inline.prove
  (`2 <= n /\ n <= 2 ==> f(2,2) + n < f(n,n) + 7`,
-  CONV_TAC(REWRITE_CONV[LE_ANTISYM]) THEN
-  SIMP_TAC[] THEN ONCE_REWRITE_TAC[EQ_SYM_EQ] THEN
-  DISCH_TAC THEN ASM_REWRITE_TAC[] THEN CONV_TAC ARITH_RULE);;
+  ("@binding:Tutorial/all.ml:114:4:trivial:0", {miz|parameter f be num#num->num;
+parameter n be num;
+2 <= n /\ n <= 2 ==> f (2,2) + n < f (n,n) + 7
+proof
+  n = 2 ==> f (n,n) + n < f (n,n) + 7 [sufficient3]
+  proof
+    assume n = 2 [hyp];
+  qed by (ASM_REWRITE_TAC [] THEN CONV_TAC ARITH_RULE), hyp;
+  2 = n ==> f (n,n) + n < f (n,n) + 7 [sufficient2] by ONCE_REWRITE_TAC [EQ_SYM_EQ], sufficient3;
+  2 = n ==> f (2,2) + n < f (n,n) + 7 [sufficient] by SIMP_TAC [], sufficient2;
+qed by CONV_TAC (REWRITE_CONV [LE_ANTISYM]), sufficient;
+|miz}));;
 
-let trivial = prove
+let trivial = Miz3_inline.prove
  (`!x y:real. &0 < x * y ==> (&0 < x <=> &0 < y)`,
-  REPEAT GEN_TAC THEN MP_TAC(SPECL [`--x`; `y:real`] REAL_LE_MUL) THEN
-  MP_TAC(SPECL [`x:real`; `--y`] REAL_LE_MUL) THEN REAL_ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:120:4:trivial:0", {miz|forall x y. &0 < x * y ==> (&0 < x <=> &0 < y)
+proof
+  let x y be real;
+  (&0 <= x /\ &0 <= --y ==> &0 <= x * --y)
+  ==> (&0 <= --x /\ &0 <= y ==> &0 <= --x * y)
+  ==> &0 < x * y
+  ==> (&0 < x <=> &0 < y) [sufficient2] by REAL_ARITH_TAC;
+  (&0 <= --x /\ &0 <= y ==> &0 <= --x * y)
+  ==> &0 < x * y
+  ==> (&0 < x <=> &0 < y) [sufficient] by MP_TAC
+    (SPECL [`x:real`; `--y`]
+       (Miz3_import_facts.get "@binding:realax.ml:1743:23:REAL_LE_MUL:0")), sufficient2;
+qed by MP_TAC
+  (SPECL [`--x`; `y:real`]
+     (Miz3_import_facts.get "@binding:realax.ml:1743:23:REAL_LE_MUL:0")), sufficient;
+|miz}));;
 
-let trivial = prove
+let trivial = Miz3_inline.prove
  (`!x y:real. &0 < x * y ==> (&0 < x <=> &0 < y)`,
-  MATCH_MP_TAC REAL_WLOG_LE THEN CONJ_TAC THEN REPEAT GEN_TAC THEN
-  MP_TAC(SPECL [`--x`; `y:real`] REAL_LE_MUL) THEN REAL_ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:125:4:trivial:0", {miz|forall x y. &0 < x * y ==> (&0 < x <=> &0 < y)
+proof
+  (forall x y.
+       &0 < x * y ==> (&0 < x <=> &0 < y) <=>
+       &0 < y * x ==> (&0 < y <=> &0 < x)) /\
+  (forall x y. x <= y ==> &0 < x * y ==> (&0 < x <=> &0 < y)) [sufficient]
+  proof
+    thus forall x y.
+        &0 < x * y ==> (&0 < x <=> &0 < y) <=>
+        &0 < y * x ==> (&0 < y <=> &0 < x)
+    proof
+      let x y be real;
+      (&0 <= --x /\ &0 <= y ==> &0 <= --x * y)
+      ==> (&0 < x * y ==> (&0 < x <=> &0 < y) <=>
+           &0 < y * x ==> (&0 < y <=> &0 < x)) [sufficient3] by REAL_ARITH_TAC;
+    qed by MP_TAC
+      (SPECL [`--x`; `y:real`]
+         (Miz3_import_facts.get "@binding:realax.ml:1743:23:REAL_LE_MUL:0")), sufficient3;
+    thus forall x y. x <= y ==> &0 < x * y ==> (&0 < x <=> &0 < y)
+    proof
+      let x y be real;
+      (&0 <= --x /\ &0 <= y ==> &0 <= --x * y)
+      ==> x <= y
+      ==> &0 < x * y
+      ==> (&0 < x <=> &0 < y) [sufficient2] by REAL_ARITH_TAC;
+    qed by MP_TAC
+      (SPECL [`--x`; `y:real`]
+         (Miz3_import_facts.get "@binding:realax.ml:1743:23:REAL_LE_MUL:0")), sufficient2;
+  end;
+qed by MATCH_MP_TAC REAL_WLOG_LE, sufficient;
+|miz}));;
 
-let SUM_OF_NUMBERS = prove
+let SUM_OF_NUMBERS = Miz3_inline.prove
  (`!n. nsum(1..n) (\i. i) = (n * (n + 1)) DIV 2`,
-  INDUCT_TAC THEN ASM_REWRITE_TAC[NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:130:4:SUM_OF_NUMBERS:0", {miz|forall n. nsum (1..n) (\i. i) = (n * (n + 1)) DIV 2
+proof
+  nsum (1..0) (\i. i) = (0 * (0 + 1)) DIV 2 [base] by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC);
+  now [step]
+    let n be num;
+    assume nsum (1..n) (\i. i) = (n * (n + 1)) DIV 2 [hyp];
+    thus nsum (1..SUC n) (\i. i) = (SUC n * (SUC n + 1)) DIV 2 by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let SUM_OF_SQUARES = prove
+let SUM_OF_SQUARES = Miz3_inline.prove
  (`!n. nsum(1..n) (\i. i * i) = (n * (n + 1) * (2 * n + 1)) DIV 6`,
-  INDUCT_TAC THEN ASM_REWRITE_TAC[NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:134:4:SUM_OF_SQUARES:0", {miz|forall n. nsum (1..n) (\i. i * i) = (n * (n + 1) * (2 * n + 1)) DIV 6
+proof
+  nsum (1..0) (\i. i * i) = (0 * (0 + 1) * (2 * 0 + 1)) DIV 6 [base] by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC);
+  now [step]
+    let n be num;
+    assume nsum (1..n) (\i. i * i) = (n * (n + 1) * (2 * n + 1)) DIV 6 [hyp];
+    thus nsum (1..SUC n) (\i. i * i) =
+    (SUC n * (SUC n + 1) * (2 * SUC n + 1)) DIV 6 by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let SUM_OF_CUBES = prove
+let SUM_OF_CUBES = Miz3_inline.prove
  (`!n. nsum(1..n) (\i. i*i*i) = (n * n * (n + 1) * (n + 1)) DIV 4`,
-  INDUCT_TAC THEN ASM_REWRITE_TAC[NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:138:4:SUM_OF_CUBES:0", {miz|!n. (nsum (1..n) (\i. i * i * i) = (n * n * (n + 1) * (n + 1)) DIV 4)
+proof
+  nsum (1..0) (\i. i * i * i) = (0 * 0 * (0 + 1) * (0 + 1)) DIV 4 [base] by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC);
+  now [step]
+    let n be num;
+    assume nsum (1..n) (\i. i * i * i) = (n * n * (n + 1) * (n + 1)) DIV 4 [hyp];
+    thus nsum (1..SUC n) (\i. i * i * i) =
+    (SUC n * SUC n * (SUC n + 1) * (SUC n + 1)) DIV 4 by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ARITH_TAC), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
 (* ========================================================================= *)
 (* HOL's number systems                                                      *)
 (* ========================================================================= *)
 
-REAL_ARITH `!x y:real. (abs(x) - abs(y)) <= abs(x - y)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:146:0:__miz3_expression_146_0:0" {miz|forall x y. abs x - abs y <= abs (x - y) by REAL_ARITH;
+|miz});;
 
-INT_ARITH
- `!a b a' b' D:int.
-     (a pow 2 - D * b pow 2) * (a' pow 2 - D * b' pow 2) =
-     (a * a' + D * b * b') pow 2 - D * (a * b' + a' * b) pow 2`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:148:0:__miz3_expression_148_0:0" {miz|!(a:int) b a' b' D. ((a pow 2 - D * b pow 2) * (a' pow 2 - D * b' pow 2) =
+(a * a' + D * b * b') pow 2 - D * (a * b' + a' * b) pow 2) by INT_ARITH;
+|miz});;
 
 REAL_ARITH
  `!x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11:real.
@@ -163,22 +299,38 @@ REAL_ARITH
         x11 = abs(x10) - x9
         ==> x1 = x10 /\ x2 = x11`;;
 
-REAL_ARITH `!x y:real. x < y ==> x < (x + y) / &2 /\ (x + y) / &2 < y`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:166:0:__miz3_expression_166_0:0" {miz|forall x y. x < y ==> x < (x + y) / &2 /\ (x + y) / &2 < y by REAL_ARITH;
+|miz});;
 
-REAL_ARITH
- `((x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 2) =
-  ((&1 / &6) * ((x1 + x2) pow 4 + (x1 + x3) pow 4 + (x1 + x4) pow 4 +
-                (x2 + x3) pow 4 + (x2 + x4) pow 4 + (x3 + x4) pow 4) +
-   (&1 / &6) * ((x1 - x2) pow 4 + (x1 - x3) pow 4 + (x1 - x4) pow 4 +
-                (x2 - x3) pow 4 + (x2 - x4) pow 4 + (x3 - x4) pow 4))`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:168:0:__miz3_expression_168_0:0" {miz|parameter x1 x2 x3 x4 be real;
+(x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 2 =
+&1 / &6 *
+((x1 + x2) pow 4 +
+ (x1 + x3) pow 4 +
+ (x1 + x4) pow 4 +
+ (x2 + x3) pow 4 +
+ (x2 + x4) pow 4 +
+ (x3 + x4) pow 4) +
+&1 / &6 *
+((x1 - x2) pow 4 +
+ (x1 - x3) pow 4 +
+ (x1 - x4) pow 4 +
+ (x2 - x3) pow 4 +
+ (x2 - x4) pow 4 +
+ (x3 - x4) pow 4) by REAL_ARITH;
+|miz});;
 
-ARITH_RULE `x < 2 ==> 2 * x + 1 < 4`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:175:0:__miz3_expression_175_0:0" {miz|parameter x be num;
+x < 2 ==> 2 * x + 1 < 4 by ARITH_RULE;
+|miz});;
 
 (**** Fails
 ARITH_RULE `~(2 * m + 1 = 2 * n)`;;
  ****)
 
-ARITH_RULE `x < 2 EXP 30 ==> (429496730 * x) DIV (2 EXP 32) = x DIV 10`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:181:0:__miz3_expression_181_0:0" {miz|parameter x be num;
+x < 2 EXP 30 ==> (429496730 * x) DIV 2 EXP 32 = x DIV 10 by ARITH_RULE;
+|miz});;
 
 (**** Fails
 ARITH_RULE `x <= 2 EXP 30 ==> (429496730 * x) DIV (2 EXP 32) = x DIV 10`;;
@@ -194,39 +346,49 @@ REAL_ARITH `!x y:real. x = y ==> x * y = y pow 2`;;
 
 prioritize_real();;
 
-REAL_RING
-  `s = (a + b + c) / &2
-   ==> s * (s - b) * (s - c) + s * (s - c) * (s - a) +
-       s * (s - a) * (s - b) - (s - a) * (s - b) * (s - c) =
-       a * b * c`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:197:0:__miz3_expression_197_0:0" {miz|parameter s a b c be real;
+s = (a + b + c) / &2
+==> s * (s - b) * (s - c) +
+    s * (s - c) * (s - a) +
+    s * (s - a) * (s - b) - (s - a) * (s - b) * (s - c) =
+    a * b * c by REAL_RING;
+|miz});;
 
-REAL_RING `a pow 2 = &2 /\ x pow 2 + a * x + &1 = &0 ==> x pow 4 + &1 = &0`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:203:0:__miz3_expression_203_0:0" {miz|parameter a x be real;
+a pow 2 = &2 /\ x pow 2 + a * x + &1 = &0 ==> x pow 4 + &1 = &0 by REAL_RING;
+|miz});;
 
-REAL_RING
- `(a * x pow 2 + b * x + c = &0) /\
-  (a * y pow 2 + b * y + c = &0) /\
-  ~(x = y)
-  ==> (a * x * y = c) /\ (a * (x + y) + b = &0)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:205:0:__miz3_expression_205_0:0" {miz|parameter c a x y b be real;
+a * x pow 2 + b * x + c = &0 /\
+a * y pow 2 + b * y + c = &0 /\
+~(x = y)
+==> a * x * y = c /\ a * (x + y) + b = &0 by REAL_RING;
+|miz});;
 
-REAL_RING
- `p = (&3 * a1 - a2 pow 2) / &3 /\
-  q = (&9 * a1 * a2 - &27 * a0 - &2 * a2 pow 3) / &27 /\
-  x = z + a2 / &3 /\
-  x * w = w pow 2 - p / &3
-  ==> (z pow 3 + a2 * z pow 2 + a1 * z + a0 = &0 <=>
-       if p = &0 then x pow 3 = q
-       else (w pow 3) pow 2 - q * (w pow 3) - p pow 3 / &27 = &0)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:211:0:__miz3_expression_211_0:0" {miz|parameter a2 a1 z a0 x q w p be real;
+p = (&3 * a1 - a2 pow 2) / &3 /\
+q = (&9 * a1 * a2 - &27 * a0 - &2 * a2 pow 3) / &27 /\
+x = z + a2 / &3 /\
+x * w = w pow 2 - p / &3
+==> (z pow 3 + a2 * z pow 2 + a1 * z + a0 = &0 <=>
+     (if p = &0
+      then x pow 3 = q
+      else w pow 3 pow 2 - q * w pow 3 - p pow 3 / &27 = &0)) by REAL_RING;
+|miz});;
 
-REAL_FIELD `&0 < x ==> &1 / x - &1 / (&1 + x) = &1 / (x * (&1 + x))`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:220:0:__miz3_expression_220_0:0" {miz|parameter x be real;
+&0 < x ==> &1 / x - &1 / (&1 + x) = &1 / (x * (&1 + x)) by REAL_FIELD;
+|miz});;
 
-REAL_FIELD
-`s pow 2 = b pow 2 - &4 * a * c
- ==> (a * x pow 2 + b * x + c = &0 <=>
-      if a = &0 then
-         if b = &0 then
-            if c = &0 then T else F
-         else x = --c / b
-      else x = (--b + s) / (&2 * a) \/ x = (--b + --s) / (&2 * a))`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:222:0:__miz3_expression_222_0:0" {miz|parameter c x b s a be real;
+s pow 2 = b pow 2 - &4 * a * c
+==> (a * x pow 2 + b * x + c = &0 <=>
+     (if a = &0
+      then if b = &0
+           then if c = &0 then true else false
+           else x = --c / b
+      else x = (--b + s) / (&2 * a) \/ x = (--b + --s) / (&2 * a))) by REAL_FIELD;
+|miz});;
 
 (**** This needs an external SDP solver to assist with proof
 
@@ -262,13 +424,17 @@ PURE_SOS
 
 needs "Examples/cooper.ml";;
 
-COOPER_RULE `ODD n ==> 2 * n DIV 2 < n`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:265:0:__miz3_expression_265_0:0" {miz|parameter n be num;
+ODD n ==> 2 * n DIV 2 < n by COOPER_RULE;
+|miz});;
 
-COOPER_RULE `!n. n >= 8 ==> ?a b. n = 3 * a + 5 * b`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:267:0:__miz3_expression_267_0:0" {miz|forall n. n >= 8 ==> (exists a b. n = 3 * a + 5 * b) by COOPER_RULE;
+|miz});;
 
 needs "Rqe/make.ml";;
 
-REAL_QELIM_CONV `!x. &0 <= x ==> ?y. y pow 2 = x`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:271:0:__miz3_expression_271_0:0" {miz|(forall x. &0 <= x ==> (exists y. y pow 2 = x)) <=> true by REAL_QELIM_CONV `!x. &0 <= x ==> ?y. y pow 2 = x`;
+|miz});;
 
 (* ========================================================================= *)
 (* Inductive definitions                                                     *)
@@ -298,23 +464,104 @@ let oriented_area = new_definition
  `oriented_area ((ax,ay),(bx,by),(cx,cy)) =
       ((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / &2`;;
 
-let MOVE_INVARIANT = prove
+let MOVE_INVARIANT = Miz3_inline.prove
  (`!p p'. move p p' ==> oriented_area p = oriented_area p'`,
-  REWRITE_TAC[FORALL_PAIR_THM; move; oriented_area] THEN CONV_TAC REAL_RING);;
+  ("@binding:Tutorial/all.ml:301:4:MOVE_INVARIANT:0", {miz|forall p p'. move p p' ==> oriented_area p = oriented_area p' by (REWRITE_TAC [FORALL_PAIR_THM; move; oriented_area] THEN CONV_TAC REAL_RING);
+|miz}));;
 
-let REACHABLE_INVARIANT = prove
+let REACHABLE_INVARIANT = Miz3_inline.prove
  (`!p p'. reachable p p' ==> oriented_area p = oriented_area p'`,
-  MATCH_MP_TAC reachable_INDUCT THEN MESON_TAC[MOVE_INVARIANT]);;
+  ("@binding:Tutorial/all.ml:305:4:REACHABLE_INVARIANT:0", {miz|forall p p'. reachable p p' ==> oriented_area p = oriented_area p'
+proof
+  (forall p. oriented_area p = oriented_area p) /\
+  (forall p q r.
+       move p q /\ oriented_area q = oriented_area r
+       ==> oriented_area p = oriented_area r) [sufficient] by MESON_TAC [MOVE_INVARIANT];
+qed by MATCH_MP_TAC reachable_INDUCT, sufficient;
+|miz}));;
 
-let IMPOSSIBILITY_B = prove
+let IMPOSSIBILITY_B = Miz3_inline.prove
  (`~(reachable ((&0,&0),(&3,&0),(&0,&3)) ((&1,&2),(&2,&5),(-- &2,&3)) \/
      reachable ((&0,&0),(&3,&0),(&0,&3)) ((&1,&2),(-- &2,&3),(&2,&5)) \/
      reachable ((&0,&0),(&3,&0),(&0,&3)) ((&2,&5),(&1,&2),(-- &2,&3)) \/
      reachable ((&0,&0),(&3,&0),(&0,&3)) ((&2,&5),(-- &2,&3),(&1,&2)) \/
      reachable ((&0,&0),(&3,&0),(&0,&3)) ((-- &2,&3),(&1,&2),(&2,&5)) \/
      reachable ((&0,&0),(&3,&0),(&0,&3)) ((-- &2,&3),(&2,&5),(&1,&2)))`,
-  STRIP_TAC THEN FIRST_ASSUM(MP_TAC o MATCH_MP REACHABLE_INVARIANT) THEN
-  REWRITE_TAC[oriented_area] THEN REAL_ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:309:4:IMPOSSIBILITY_B:0", {miz|~(reachable ((&0,&0),(&3,&0),&0,&3) ((&1,&2),(&2,&5),-- &2,&3) \/
+  reachable ((&0,&0),(&3,&0),&0,&3) ((&1,&2),(-- &2,&3),&2,&5) \/
+  reachable ((&0,&0),(&3,&0),&0,&3) ((&2,&5),(&1,&2),-- &2,&3) \/
+  reachable ((&0,&0),(&3,&0),&0,&3) ((&2,&5),(-- &2,&3),&1,&2) \/
+  reachable ((&0,&0),(&3,&0),&0,&3) ((-- &2,&3),(&1,&2),&2,&5) \/
+  reachable ((&0,&0),(&3,&0),&0,&3) ((-- &2,&3),(&2,&5),&1,&2))
+proof
+  now [branch]
+    assume reachable ((&0,&0),(&3,&0),&0,&3) ((&1,&2),(&2,&5),-- &2,&3) [hyp];
+    thus false
+    proof
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&1,&2),(&2,&5),-- &2,&3) [fact] by MATCH_MP REACHABLE_INVARIANT, hyp;
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&1,&2),(&2,&5),-- &2,&3)
+      ==> false [sufficient] by (REWRITE_TAC [oriented_area] THEN REAL_ARITH_TAC), hyp;
+    qed by MATCH_MP_TAC, sufficient, fact;
+  end;
+  now [branch2]
+    assume reachable ((&0,&0),(&3,&0),&0,&3) ((&1,&2),(-- &2,&3),&2,&5) [hyp2];
+    thus false
+    proof
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&1,&2),(-- &2,&3),&2,&5) [fact2] by MATCH_MP REACHABLE_INVARIANT, hyp2;
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&1,&2),(-- &2,&3),&2,&5)
+      ==> false [sufficient2] by (REWRITE_TAC [oriented_area] THEN REAL_ARITH_TAC), hyp2;
+    qed by MATCH_MP_TAC, sufficient2, fact2;
+  end;
+  now [branch3]
+    assume reachable ((&0,&0),(&3,&0),&0,&3) ((&2,&5),(&1,&2),-- &2,&3) [hyp3];
+    thus false
+    proof
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&2,&5),(&1,&2),-- &2,&3) [fact3] by MATCH_MP REACHABLE_INVARIANT, hyp3;
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&2,&5),(&1,&2),-- &2,&3)
+      ==> false [sufficient3] by (REWRITE_TAC [oriented_area] THEN REAL_ARITH_TAC), hyp3;
+    qed by MATCH_MP_TAC, sufficient3, fact3;
+  end;
+  now [branch4]
+    assume reachable ((&0,&0),(&3,&0),&0,&3) ((&2,&5),(-- &2,&3),&1,&2) [hyp4];
+    thus false
+    proof
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&2,&5),(-- &2,&3),&1,&2) [fact4] by MATCH_MP REACHABLE_INVARIANT, hyp4;
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((&2,&5),(-- &2,&3),&1,&2)
+      ==> false [sufficient4] by (REWRITE_TAC [oriented_area] THEN REAL_ARITH_TAC), hyp4;
+    qed by MATCH_MP_TAC, sufficient4, fact4;
+  end;
+  now [branch5]
+    assume reachable ((&0,&0),(&3,&0),&0,&3) ((-- &2,&3),(&1,&2),&2,&5) [hyp5];
+    thus false
+    proof
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((-- &2,&3),(&1,&2),&2,&5) [fact5] by MATCH_MP REACHABLE_INVARIANT, hyp5;
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((-- &2,&3),(&1,&2),&2,&5)
+      ==> false [sufficient5] by (REWRITE_TAC [oriented_area] THEN REAL_ARITH_TAC), hyp5;
+    qed by MATCH_MP_TAC, sufficient5, fact5;
+  end;
+  now [branch6]
+    assume reachable ((&0,&0),(&3,&0),&0,&3) ((-- &2,&3),(&2,&5),&1,&2) [hyp6];
+    thus false
+    proof
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((-- &2,&3),(&2,&5),&1,&2) [fact6] by MATCH_MP REACHABLE_INVARIANT, hyp6;
+      oriented_area ((&0,&0),(&3,&0),&0,&3) =
+      oriented_area ((-- &2,&3),(&2,&5),&1,&2)
+      ==> false [sufficient6] by (REWRITE_TAC [oriented_area] THEN REAL_ARITH_TAC), hyp6;
+    qed by MATCH_MP_TAC, sufficient6, fact6;
+  end;
+qed by STRIP_TAC, branch, branch2, branch3, branch4, branch5, branch6;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Verification of a simple concurrent program.                              *)
@@ -348,38 +595,102 @@ let indinv = new_definition
 
 needs "Library/rstc.ml";;
 
-let INDUCTIVE_INVARIANT = prove
+let INDUCTIVE_INVARIANT = Miz3_inline.prove
  (`!init invariant transition P.
         (!s. init s ==> invariant s) /\
         (!s s'. invariant s /\ transition s s' ==> invariant s') /\
         (!s. invariant s ==> P s)
         ==> !s s':A. init s /\ RTC transition s s' ==> P s'`,
-  REPEAT GEN_TAC THEN MP_TAC(ISPECL
-   [`transition:A->A->bool`;
-    `\s s':A. invariant s ==> invariant s'`] RTC_INDUCT) THEN
-  MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:351:4:INDUCTIVE_INVARIANT:0", {miz|!init (invariant:A->bool) (transition:A->A->bool) (P:A->bool). ((forall s. init s ==> invariant s) /\
+(forall s s'. invariant s /\ transition s s' ==> invariant s') /\
+(forall s. invariant s ==> P s)
+==> (forall s s'. init s /\ RTC transition s s' ==> P s'))
+proof
+  now [sufficient]
+    let invariant init' P be A->bool;
+    let transition be A->A->bool;
+    thus (forall s. init' s ==> invariant s) /\
+    (forall s s'. invariant s /\ transition s s' ==> invariant s') /\
+    (forall s. invariant s ==> P s)
+    ==> (forall s s'. init' s /\ RTC transition s s' ==> P s')
+    proof
+      ((forall x y.
+            transition x y ==> (\s s'. invariant s ==> invariant s') x y) /\
+       (forall x. (\s s'. invariant s ==> invariant s') x x) /\
+       (forall x y z.
+            (\s s'. invariant s ==> invariant s') x y /\
+            (\s s'. invariant s ==> invariant s') y z
+            ==> (\s s'. invariant s ==> invariant s') x z)
+       ==> (forall x y.
+                RTC transition x y
+                ==> (\s s'. invariant s ==> invariant s') x y))
+      ==> (forall s. init' s ==> invariant s) /\
+          (forall s s'. invariant s /\ transition s s' ==> invariant s') /\
+          (forall s. invariant s ==> P s)
+      ==> (forall s s'. init' s /\ RTC transition s s' ==> P s') [sufficient2] by MESON_TAC [];
+    qed by MP_TAC
+      (ISPECL
+         [`transition:A->A->bool`;
+         `\s s':A. invariant s ==> invariant s'`] RTC_INDUCT), sufficient2;
+  end;
+qed by REPEAT GEN_TAC, sufficient;
+|miz}));;
 
-let MUTEX = prove
+let MUTEX = Miz3_inline.prove
  (`!s s'. init s /\ RTC trans s s' ==> mutex s'`,
-  MATCH_MP_TAC INDUCTIVE_INVARIANT THEN EXISTS_TAC `indinv` THEN
-  REWRITE_TAC[init; trans; indinv; mutex; FORALL_PAIR_THM; PAIR_EQ] THEN
-  ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:362:4:MUTEX:0", {miz|forall s s'. init s /\ RTC trans s s' ==> mutex s'
+proof
+  exists invariant.
+      (forall s. init s ==> invariant s) /\
+      (forall s s'. invariant s /\ trans s s' ==> invariant s') /\
+      (forall s. invariant s ==> mutex s) [sufficient]
+  proof
+    take indinv;
+  qed by (REWRITE_TAC [init; trans; indinv; mutex; FORALL_PAIR_THM; PAIR_EQ] THEN ARITH_TAC);
+qed by MATCH_MP_TAC INDUCTIVE_INVARIANT, sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* Wellfounded induction                                                     *)
 (* ========================================================================= *)
 
-let NSQRT_2 = prove
+let NSQRT_2 = Miz3_inline.prove
  (`!p q. p * p = 2 * q * q ==> q = 0`,
-  MATCH_MP_TAC num_WF THEN REWRITE_TAC[RIGHT_IMP_FORALL_THM] THEN
-  REPEAT STRIP_TAC THEN FIRST_ASSUM(MP_TAC o AP_TERM `EVEN`) THEN
-  REWRITE_TAC[EVEN_MULT; ARITH] THEN REWRITE_TAC[EVEN_EXISTS] THEN
-  DISCH_THEN(X_CHOOSE_THEN `m:num` SUBST_ALL_TAC) THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`q:num`; `m:num`]) THEN
-  ASM_REWRITE_TAC[ARITH_RULE
-   `q < 2 * m ==> q * q = 2 * m * m ==> m = 0 <=>
-    (2 * m) * 2 * m = 2 * q * q ==> 2 * m <= q`] THEN
-  ASM_MESON_TAC[LE_MULT2; MULT_EQ_0; ARITH_RULE `2 * x <= x <=> x = 0`]);;
+  ("@binding:Tutorial/all.ml:372:4:NSQRT_2:0", {miz|forall p q. p * p = 2 * q * q ==> q = 0
+proof
+  forall p q.
+      (forall m q. m < p ==> m * m = 2 * q * q ==> q = 0)
+      ==> p * p = 2 * q * q
+      ==> q = 0 [sufficient2]
+  proof
+    let p q be num;
+    assume forall m q. m < p ==> m * m = 2 * q * q ==> q = 0 [hyp];
+    assume p * p = 2 * q * q [hyp2];
+    EVEN (p * p) <=> EVEN (2 * q * q) [fact] by AP_TERM `EVEN`, hyp2;
+    now [sufficient6]
+      let m be num;
+      assume forall m' q. m' < 2 * m ==> m' * m' = 2 * q * q ==> q = 0 [hyp3];
+      assume (2 * m) * 2 * m = 2 * q * q [hyp4];
+      thus q = 0
+      proof
+        q < 2 * m ==> q * q = 2 * m * m ==> m = 0 [fact2] by SPECL [`q:num`; `m:num`], hyp3;
+        2 * m <= q ==> q = 0 [sufficient8] by ASM_MESON_TAC
+          [LE_MULT2; MULT_EQ_0; ARITH_RULE `2 * x <= x <=> x = 0`], hyp4;
+        (q < 2 * m ==> q * q = 2 * m * m ==> m = 0) ==> q = 0 [sufficient7] by ASM_REWRITE_TAC
+          [ARITH_RULE
+             `q < 2 * m ==> q * q = 2 * m * m ==> m = 0 <=>
+            (2 * m) * 2 * m = 2 * q * q ==> 2 * m <= q`], hyp4, sufficient8;
+      qed by MATCH_MP_TAC, sufficient7, fact2;
+    end;
+    (exists m. p = 2 * m) ==> q = 0 [sufficient5] by DISCH_THEN (X_CHOOSE_THEN `m:num` SUBST_ALL_TAC), hyp, hyp2, sufficient6;
+    EVEN p ==> q = 0 [sufficient4] by REWRITE_TAC [EVEN_EXISTS], sufficient5;
+    (EVEN (p * p) <=> EVEN (2 * q * q)) ==> q = 0 [sufficient3] by REWRITE_TAC [EVEN_MULT; ARITH], sufficient4;
+  qed by MATCH_MP_TAC, sufficient3, fact;
+  forall p.
+      (forall m. m < p ==> (forall q. m * m = 2 * q * q ==> q = 0))
+      ==> (forall q. p * p = 2 * q * q ==> q = 0) [sufficient] by REWRITE_TAC [RIGHT_IMP_FORALL_THM], sufficient2;
+qed by MATCH_MP_TAC num_WF, sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* Changing proof style                                                      *)
@@ -419,26 +730,78 @@ let using ths tac = MAP_EVERY MP_TAC ths THEN tac;;
 
 let so constr arg tac = constr arg (FIRST_ASSUM MP_TAC THEN tac);;
 
-let NSQRT_2 = prove
+let NSQRT_2 = Miz3_inline.prove
  (`!p q. p * p = 2 * q * q ==> q = 0`,
-  suffices_to_prove
-   `!p. (!m. m < p ==> (!q. m * m = 2 * q * q ==> q = 0))
-        ==> (!q. p * p = 2 * q * q ==> q = 0)`
-   (MATCH_ACCEPT_TAC num_WF) THEN
-  fix [`p:num`] THEN
-  assume("A") `!m. m < p ==> !q. m * m = 2 * q * q ==> q = 0` THEN
-  fix [`q:num`] THEN
-  assume("B") `p * p = 2 * q * q` THEN
-  so have `EVEN(p * p) <=> EVEN(2 * q * q)` (trivial) THEN
-  so have `EVEN(p)` (using [ARITH; EVEN_MULT] trivial) THEN
-  so consider (`m:num`,"C",`p = 2 * m`) (using [EVEN_EXISTS] trivial) THEN
-  cases ("D",`q < p \/ p <= q`) (arithmetic) THENL
-   [so have `q * q = 2 * m * m ==> m = 0` (by ["A"] trivial) THEN
-    so we're finished (by ["B"; "C"] algebra);
-
-    so have `p * p <= q * q` (using [LE_MULT2] trivial) THEN
-    so have `q * q = 0` (by ["B"] arithmetic) THEN
-    so we're finished (algebra)]);;
+  ("@binding:Tutorial/all.ml:422:4:NSQRT_2:0", {miz|!p q. p * p = 2 * q * q ==> q = 0 [1]
+proof
+  !p.
+      (!m. m < p ==> (!q. m * m = 2 * q * q ==> q = 0))
+      ==> (!q. p * p = 2 * q * q ==> q = 0) [2]
+  proof
+    let p be num;
+    (!m. m < p ==> (!q. m * m = 2 * q * q ==> q = 0))
+    ==> (!q. p * p = 2 * q * q ==> q = 0) [3]
+    proof
+      assume !m. m < p ==> (!q. m * m = 2 * q * q ==> q = 0) [4];
+      !q. p * p = 2 * q * q ==> q = 0 [5]
+      proof
+        let q be num;
+        p * p = 2 * q * q ==> q = 0 [6]
+        proof
+          assume p * p = 2 * q * q [7];
+          EVEN (p * p) = EVEN (2 * q * q) ==> q = 0 [8]
+          proof
+            assume EVEN (p * p) = EVEN (2 * q * q) [9];
+            EVEN p ==> q = 0 [10]
+            proof
+              assume EVEN p [11];
+              !m. p = 2 * m ==> q = 0 [12]
+              proof
+                let m be num;
+                assume p = 2 * m [13];
+                q < p ==> q = 0 [14]
+                proof
+                  assume q < p [15];
+                  (q * q = 2 * m * m ==> m = 0) ==> q = 0 [16]
+                  proof
+                    assume q * q = 2 * m * m ==> m = 0 [17];
+                  qed
+                    by MIZ3_HOL_CONTEXT ["A"; "B"; ""; ""; "C"; "D"; ""] (exec_tactic "so we're finished (by [\"B\"; \"C\"] algebra)"),4,7,9,11,13,15,17;
+                qed
+                  by MIZ3_HOL_BRANCHES ["A"; "B"; ""; ""; "C"; "D"] 1 (exec_tactic "so have (parse_term \"q * q = 2 * m * m ==> m = 0\") (by [\"A\"] trivial)"),4,7,9,11,13,15,16;
+                p <= q ==> q = 0 [18]
+                proof
+                  assume p <= q [19];
+                  p * p <= q * q ==> q = 0 [20]
+                  proof
+                    assume p * p <= q * q [21];
+                    q * q = 0 ==> q = 0 [22]
+                    proof
+                      assume q * q = 0 [23];
+                    qed
+                      by MIZ3_HOL_CONTEXT ["A"; "B"; ""; ""; "C"; "D"; ""; ""] (so we're finished algebra),4,7,9,11,13,19,21,23;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["A"; "B"; ""; ""; "C"; "D"; ""] 1 (exec_tactic "so have (parse_term \"q * q = 0\") (by [\"B\"] arithmetic)"),4,7,9,11,13,19,21,22;
+                qed
+                  by MIZ3_HOL_BRANCHES ["A"; "B"; ""; ""; "C"; "D"] 1 (so have (parse_term "p * p <= q * q") (using [LE_MULT2] trivial)),4,7,9,11,13,19,20;
+              qed
+                by MIZ3_HOL_BRANCHES ["A"; "B"; ""; ""; "C"] 2 (exec_tactic "cases (\"D\", (parse_term \"q < p \\\\/ p <= q\")) arithmetic"),4,7,9,11,13,14,18;
+            qed
+              by MIZ3_HOL_BRANCHES ["A"; "B"; ""; ""] 1 (exec_tactic "so consider ((parse_term \"m:num\"), \"C\", (parse_term \"p = 2 * m\"))\n  (using [EVEN_EXISTS] trivial)"),4,7,9,11,12;
+          qed
+            by MIZ3_HOL_BRANCHES ["A"; "B"; ""] 1 (so have (parse_term "EVEN(p)") (using [ARITH; EVEN_MULT] trivial)),4,7,9,10;
+        qed
+          by MIZ3_HOL_BRANCHES ["A"; "B"] 1 (so have (parse_term "EVEN(p * p) <=> EVEN(2 * q * q)") trivial),4,7,8;
+      qed
+        by MIZ3_HOL_BRANCHES ["A"] 1 (exec_tactic "assume \"B\" (parse_term \"p * p = 2 * q * q\")"),4,6;
+    qed by MIZ3_HOL_BRANCHES ["A"] 1 (fix [parse_term "q:num"]),4,5;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "assume \"A\" (parse_term \"!m. m < p ==> !q. m * m = 2 * q * q ==> q = 0\")"),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (suffices_to_prove
+  (parse_term
+     "!p. (!m. m < p ==> (!q. m * m = 2 * q * q ==> q = 0))\n        ==> (!q. p * p = 2 * q * q ==> q = 0)")
+  (MATCH_ACCEPT_TAC num_WF)),2;
+|miz}));;
 
 (* ========================================================================= *)
 (* Recursive definitions                                                     *)
@@ -465,64 +828,258 @@ let fusc_def = define
  `(fusc (2 * n) = if n = 0 then 0 else fusc(n)) /\
   (fusc (2 * n + 1) = if n = 0 then 1 else fusc(n) + fusc(n + 1))`;;
 
-let fusc = prove
+let fusc = Miz3_inline.prove
  (`fusc 0 = 0 /\
    fusc 1 = 1 /\
    fusc (2 * n) = fusc(n) /\
    fusc (2 * n + 1) = fusc(n) + fusc(n + 1)`,
-  REWRITE_TAC[fusc_def] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-  MP_TAC(INST [`0`,`n:num`] fusc_def) THEN ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:468:4:fusc:0", {miz|parameter n be num;
+fusc 0 = 0 /\
+fusc 1 = 1 /\
+fusc (2 * n) = fusc n /\
+fusc (2 * n + 1) = fusc n + fusc (n + 1) [1]
+proof
+  n = 0
+  ==> fusc 0 = 0 /\
+      fusc 1 = 1 /\
+      0 = fusc n /\
+      (if T then 1 else fusc n + fusc (n + 1)) = fusc n + fusc (n + 1) [2]
+  proof
+    assume n = 0 [3];
+    fusc (2 * 0) = (if 0 = 0 then 0 else fusc 0) /\
+    fusc (2 * 0 + 1) = (if 0 = 0 then 1 else fusc 0 + fusc (0 + 1))
+    ==> fusc 0 = 0 /\ fusc 1 = 1 /\ 0 = fusc 0 /\ 1 = fusc 0 + fusc (0 + 1) [4]
+      by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),3;
+    fusc 0 = 0 /\ fusc 1 = 1 /\ 0 = fusc 0 /\ 1 = fusc 0 + fusc (0 + 1) [5]
+      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (INST [((parse_term "0"), (parse_term "n:num"))] fusc_def)),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,5;
+  ~(n = 0)
+  ==> fusc 0 = 0 /\
+      fusc 1 = 1 /\
+      fusc n = fusc n /\
+      (if F then 1 else fusc n + fusc (n + 1)) = fusc n + fusc (n + 1) [6]
+  proof
+    assume ~(n = 0) [7];
+    fusc (2 * 0) = (if 0 = 0 then 0 else fusc 0) /\
+    fusc (2 * 0 + 1) = (if 0 = 0 then 1 else fusc 0 + fusc (0 + 1))
+    ==> fusc 0 = 0 /\ fusc 1 = 1 [8]
+      by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),7;
+    fusc 0 = 0 /\ fusc 1 = 1 [9]
+      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (INST [((parse_term "0"), (parse_term "n:num"))] fusc_def)),7,8;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,9;
+  fusc 0 = 0 /\
+  fusc 1 = 1 /\
+  (if n = 0 then 0 else fusc n) = fusc n /\
+  (if n = 0 then 1 else fusc n + fusc (n + 1)) = fusc n + fusc (n + 1) [10]
+    by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [fusc_def]),10;
+|miz}));;
 
 let binom = define
  `(!n. binom(n,0) = 1) /\
   (!k. binom(0,SUC(k)) = 0) /\
   (!n k. binom(SUC(n),SUC(k)) = binom(n,SUC(k)) + binom(n,k))`;;
 
-let BINOM_LT = prove
+let BINOM_LT = Miz3_inline.prove
  (`!n k. n < k ==> (binom(n,k) = 0)`,
-  INDUCT_TAC THEN INDUCT_TAC THEN REWRITE_TAC[binom; ARITH; LT_SUC; LT] THEN
-  ASM_SIMP_TAC[ARITH_RULE `n < k ==> n < SUC(k)`; ARITH]);;
+  ("@binding:Tutorial/all.ml:481:4:BINOM_LT:0", {miz|forall n k. n < k ==> binom (n,k) = 0
+proof
+  forall k. 0 < k ==> binom (0,k) = 0 [base]
+  proof
+    0 < 0 ==> binom (0,0) = 0 [base2] by REWRITE_TAC [binom; ARITH; LT_SUC; LT];
+    now [step]
+      let k be num;
+      thus 0 < SUC k ==> binom (0,SUC k) = 0 by REWRITE_TAC [binom; ARITH; LT_SUC; LT];
+    end;
+  qed by INDUCT_TAC, base2, step;
+  now [step2]
+    let n be num;
+    assume forall k. n < k ==> binom (n,k) = 0 [hyp2];
+    thus forall k. SUC n < k ==> binom (SUC n,k) = 0
+    proof
+      SUC n < 0 ==> binom (SUC n,0) = 0 [base3] by REWRITE_TAC [binom; ARITH; LT_SUC; LT];
+      now [step3]
+        let k be num;
+        assume SUC n < k ==> binom (SUC n,k) = 0 [hyp3];
+        thus SUC n < SUC k ==> binom (SUC n,SUC k) = 0 by (REWRITE_TAC [binom; ARITH; LT_SUC; LT] THEN ASM_SIMP_TAC [ARITH_RULE `n < k ==> n < SUC(k)`; ARITH]), hyp2, hyp3;
+      end;
+    qed by INDUCT_TAC, base3, step3;
+  end;
+qed by INDUCT_TAC, base, step2;
+|miz}));;
 
-let BINOM_REFL = prove
+let BINOM_REFL = Miz3_inline.prove
  (`!n. binom(n,n) = 1`,
-  INDUCT_TAC THEN ASM_SIMP_TAC[binom; BINOM_LT; LT; ARITH]);;
+  ("@binding:Tutorial/all.ml:486:4:BINOM_REFL:0", {miz|forall n. binom (n,n) = 1
+proof
+  binom (0,0) = 1 [base] by ASM_SIMP_TAC [binom; BINOM_LT; LT; ARITH];
+  now [step]
+    let n be num;
+    assume binom (n,n) = 1 [hyp];
+    thus binom (SUC n,SUC n) = 1 by ASM_SIMP_TAC [binom; BINOM_LT; LT; ARITH], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let BINOM_FACT = prove
+let BINOM_FACT = Miz3_inline.prove
  (`!n k. FACT n * FACT k * binom(n+k,k) = FACT(n + k)`,
-  INDUCT_TAC THEN REWRITE_TAC[FACT; ADD_CLAUSES; MULT_CLAUSES; BINOM_REFL] THEN
-  INDUCT_TAC THEN REWRITE_TAC[ADD_CLAUSES; FACT; MULT_CLAUSES; binom] THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `SUC k`) THEN POP_ASSUM MP_TAC THEN
-  REWRITE_TAC[ADD_CLAUSES; FACT; binom] THEN CONV_TAC NUM_RING);;
+  ("@binding:Tutorial/all.ml:490:4:BINOM_FACT:0", {miz|forall n k. FACT n * FACT k * binom (n + k,k) = FACT (n + k)
+proof
+  forall k. FACT 0 * FACT k * binom (0 + k,k) = FACT (0 + k) [base] by REWRITE_TAC [FACT; ADD_CLAUSES; MULT_CLAUSES; BINOM_REFL];
+  now [step]
+    let n be num;
+    assume forall k. FACT n * FACT k * binom (n + k,k) = FACT (n + k) [hyp];
+    thus forall k.
+        FACT (SUC n) * FACT k * binom (SUC n + k,k) = FACT (SUC n + k)
+    proof
+      (n * FACT n + FACT n) * FACT 0 * binom (SUC (n + 0),0) =
+      (n + 0) * FACT (n + 0) + FACT (n + 0) [base2] by REWRITE_TAC [ADD_CLAUSES; FACT; MULT_CLAUSES; binom];
+      now [step2]
+        let k be num;
+        assume (n * FACT n + FACT n) * FACT k * binom (SUC (n + k),k) =
+        (n + k) * FACT (n + k) + FACT (n + k) [hyp2];
+        thus (n * FACT n + FACT n) * FACT (SUC k) * binom (SUC (n + SUC k),SUC k) =
+        (n + SUC k) * FACT (n + SUC k) + FACT (n + SUC k)
+        proof
+          FACT n * FACT (SUC k) * binom (n + SUC k,SUC k) = FACT (n + SUC k) [fact] by SPEC `SUC k`, hyp;
+          (n * FACT n + FACT n) * FACT k * binom (SUC (n + k),k) =
+          (n + k) * FACT (n + k) + FACT (n + k)
+          ==> FACT n * FACT (SUC k) * binom (n + SUC k,SUC k) = FACT (n + SUC k)
+          ==> (n * FACT n + FACT n) *
+              (k * FACT k + FACT k) *
+              ((binom (n + k,SUC k) + binom (n + k,k)) + binom (SUC (n + k),k)) =
+              ((n + k) * ((n + k) * FACT (n + k) + FACT (n + k)) +
+               (n + k) * FACT (n + k) +
+               FACT (n + k)) +
+              (n + k) * FACT (n + k) +
+              FACT (n + k) [sufficient4] by (REWRITE_TAC [ADD_CLAUSES; FACT; binom] THEN CONV_TAC NUM_RING);
+          FACT n * FACT (SUC k) * binom (n + SUC k,SUC k) = FACT (n + SUC k)
+          ==> (n * FACT n + FACT n) *
+              (k * FACT k + FACT k) *
+              ((binom (n + k,SUC k) + binom (n + k,k)) + binom (SUC (n + k),k)) =
+              ((n + k) * ((n + k) * FACT (n + k) + FACT (n + k)) +
+               (n + k) * FACT (n + k) +
+               FACT (n + k)) +
+              (n + k) * FACT (n + k) +
+              FACT (n + k) [sufficient3] by MATCH_MP_TAC, sufficient4, hyp2;
+          (n * FACT n + FACT n) *
+          (k * FACT k + FACT k) *
+          ((binom (n + k,SUC k) + binom (n + k,k)) + binom (SUC (n + k),k)) =
+          ((n + k) * ((n + k) * FACT (n + k) + FACT (n + k)) +
+           (n + k) * FACT (n + k) +
+           FACT (n + k)) +
+          (n + k) * FACT (n + k) +
+          FACT (n + k) [sufficient2] by MATCH_MP_TAC, sufficient3, fact;
+        qed by REWRITE_TAC [ADD_CLAUSES; FACT; MULT_CLAUSES; binom], sufficient2;
+      end;
+      forall k.
+          (n * FACT n + FACT n) * FACT k * binom (SUC (n + k),k) =
+          (n + k) * FACT (n + k) + FACT (n + k) [sufficient] by INDUCT_TAC, base2, step2;
+    qed by REWRITE_TAC [FACT; ADD_CLAUSES; MULT_CLAUSES; BINOM_REFL], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let BINOMIAL_THEOREM = prove
+let BINOMIAL_THEOREM = Miz3_inline.prove
  (`!n. (x + y) EXP n = nsum(0..n) (\k. binom(n,k) * x EXP k * y EXP (n - k))`,
-  INDUCT_TAC THEN ASM_REWRITE_TAC[EXP] THEN
-  REWRITE_TAC[NSUM_SING_NUMSEG; binom; SUB_REFL; EXP; MULT_CLAUSES] THEN
-  SIMP_TAC[NSUM_CLAUSES_LEFT; ADD1; ARITH_RULE `0 <= n + 1`; NSUM_OFFSET] THEN
-  ASM_REWRITE_TAC[EXP; binom; GSYM ADD1; GSYM NSUM_LMUL] THEN
-  REWRITE_TAC[RIGHT_ADD_DISTRIB; NSUM_ADD_NUMSEG; MULT_CLAUSES; SUB_0] THEN
-  MATCH_MP_TAC(ARITH_RULE `a = e /\ b = c + d ==> a + b = c + d + e`) THEN
-  CONJ_TAC THENL [REWRITE_TAC[MULT_AC; SUB_SUC]; REWRITE_TAC[GSYM EXP]] THEN
-  SIMP_TAC[ADD1; SYM(REWRITE_CONV[NSUM_OFFSET]`nsum(m+1..n+1) (\i. f i)`)] THEN
-  REWRITE_TAC[NSUM_CLAUSES_NUMSEG; GSYM ADD1; LE_SUC; LE_0] THEN
-  SIMP_TAC[NSUM_CLAUSES_LEFT; LE_0] THEN
-  SIMP_TAC[BINOM_LT; LT; MULT_CLAUSES; ADD_CLAUSES; SUB_0; EXP; binom] THEN
-  SIMP_TAC[ARITH; ARITH_RULE `k <= n ==> SUC n - k = SUC(n - k)`; EXP] THEN
-  REWRITE_TAC[MULT_AC]);;
+  ("@binding:Tutorial/all.ml:497:4:BINOMIAL_THEOREM:0", {miz|parameter x y be num;
+!n. ((x + y) EXP n = nsum (0..n) (\k. binom (n,k) * x EXP k * y EXP (n - k)))
+proof
+  (x + y) EXP 0 = nsum (0..0) (\k. binom (0,k) * x EXP k * y EXP (0 - k)) [base] by (ASM_REWRITE_TAC [EXP] THEN REWRITE_TAC [NSUM_SING_NUMSEG; binom; SUB_REFL; EXP; MULT_CLAUSES]);
+  now [step]
+    let n be num;
+    assume (x + y) EXP n = nsum (0..n) (\k. binom (n,k) * x EXP k * y EXP (n - k)) [hyp];
+    thus (x + y) EXP SUC n =
+    nsum (0..SUC n) (\k. binom (SUC n,k) * x EXP k * y EXP (SUC n - k))
+    proof
+      nsum (0..n) (\x'. x * binom (n,x') * x EXP x' * y EXP (n - x')) =
+      nsum (0..n) (\i. binom (n,i) * (x * x EXP i) * y EXP (SUC n - SUC i)) /\
+      nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+      y EXP SUC n +
+      nsum (0..n)
+      (\i. binom (n,SUC i) * (x * x EXP i) * y EXP (SUC n - SUC i)) [sufficient5]
+      proof
+        thus nsum (0..n) (\x'. x * binom (n,x') * x EXP x' * y EXP (n - x')) =
+        nsum (0..n) (\i. binom (n,i) * (x * x EXP i) * y EXP (SUC n - SUC i)) by REWRITE_TAC [MULT_AC; SUB_SUC];
+        thus nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+        y EXP SUC n +
+        nsum (0..n)
+        (\i. binom (n,SUC i) * (x * x EXP i) * y EXP (SUC n - SUC i))
+        proof
+          y * y EXP n +
+          nsum (1..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+          y * y EXP n +
+          nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) [sufficient10] by (SIMP_TAC
+            [ARITH; ARITH_RULE `k <= n ==> SUC n - k = SUC(n - k)`; EXP] THEN REWRITE_TAC [MULT_AC]), hyp;
+          y * binom (n,0) * x EXP 0 * y EXP (n - 0) +
+          nsum (0 + 1..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+          y EXP SUC n +
+          nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) +
+          binom (n,SUC n) * x EXP SUC n * y EXP (SUC n - SUC n) [sufficient9] by SIMP_TAC [BINOM_LT; LT; MULT_CLAUSES; ADD_CLAUSES; SUB_0; EXP; binom], hyp, sufficient10;
+          nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+          y EXP SUC n +
+          nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) +
+          binom (n,SUC n) * x EXP SUC n * y EXP (SUC n - SUC n) [sufficient8] by SIMP_TAC [NSUM_CLAUSES_LEFT; LE_0], hyp, sufficient9;
+          nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+          y EXP (n + 1) +
+          nsum (0 + 1..n + 1) (\i. binom (n,i) * x EXP i * y EXP ((n + 1) - i)) [sufficient7] by REWRITE_TAC [NSUM_CLAUSES_NUMSEG; GSYM ADD1; LE_SUC; LE_0], sufficient8;
+          nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+          y EXP SUC n +
+          nsum (0..n) (\i. binom (n,SUC i) * x EXP SUC i * y EXP (SUC n - SUC i)) [sufficient6] by SIMP_TAC
+            [ADD1;
+            SYM (REWRITE_CONV [NSUM_OFFSET] `nsum(m+1..n+1) (\i. f i)`)], hyp, sufficient7;
+        qed by REWRITE_TAC [GSYM EXP], sufficient6;
+      end;
+      nsum (0..n) (\x'. x * binom (n,x') * x EXP x' * y EXP (n - x')) +
+      nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+      y EXP SUC n +
+      nsum (0..n)
+      (\i. binom (n,SUC i) * (x * x EXP i) * y EXP (SUC n - SUC i)) +
+      nsum (0..n) (\i. binom (n,i) * (x * x EXP i) * y EXP (SUC n - SUC i)) [sufficient4] by MATCH_MP_TAC
+        (ARITH_RULE
+           `(a:num) = (e:num) /\ (b:num) = (c:num) + (d:num)
+      ==> (a:num) + (b:num) = (c:num) + (d:num) + (e:num)`), sufficient5;
+      nsum (0..n) (\x'. (x + y) * binom (n,x') * x EXP x' * y EXP (n - x')) =
+      1 * 1 * y EXP (SUC n - 0) +
+      nsum (0..n)
+      (\i.
+           (binom (n,SUC i) + binom (n,i)) *
+           (x * x EXP i) *
+           y EXP (SUC n - SUC i)) [sufficient3] by REWRITE_TAC [RIGHT_ADD_DISTRIB; NSUM_ADD_NUMSEG; MULT_CLAUSES; SUB_0], sufficient4;
+      (x + y) * nsum (0..n) (\k. binom (n,k) * x EXP k * y EXP (n - k)) =
+      binom (n + 1,0) * x EXP 0 * y EXP ((n + 1) - 0) +
+      nsum (0..n)
+      (\i. binom (n + 1,i + 1) * x EXP (i + 1) * y EXP ((n + 1) - (i + 1))) [sufficient2] by ASM_REWRITE_TAC [EXP; binom; GSYM ADD1; GSYM NSUM_LMUL], hyp, sufficient3;
+      (x + y) * nsum (0..n) (\k. binom (n,k) * x EXP k * y EXP (n - k)) =
+      nsum (0..SUC n) (\k. binom (SUC n,k) * x EXP k * y EXP (SUC n - k)) [sufficient] by SIMP_TAC
+        [NSUM_CLAUSES_LEFT;
+        ADD1;
+        ARITH_RULE `0 <= n + 1`;
+        NSUM_OFFSET], hyp, sufficient2;
+    qed by ASM_REWRITE_TAC [EXP], hyp, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
 (* ========================================================================= *)
 (* Sets and functions                                                        *)
 (* ========================================================================= *)
 
-let SURJECTIVE_IFF_RIGHT_INVERSE = prove
+let SURJECTIVE_IFF_RIGHT_INVERSE = Miz3_inline.prove
  (`(!y. ?x. g x = y) <=> (?f. g o f = I)`,
-  REWRITE_TAC[FUN_EQ_THM; o_DEF; I_DEF] THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:517:4:SURJECTIVE_IFF_RIGHT_INVERSE:0", {miz|parameter g be ?234559->?234572;
+(forall y. exists x. g x = y) <=> (exists f. g o f = I) by (REWRITE_TAC [FUN_EQ_THM; o_DEF; I_DEF] THEN MESON_TAC []);
+|miz}));;
 
-let INJECTIVE_IFF_LEFT_INVERSE = prove
+let INJECTIVE_IFF_LEFT_INVERSE = Miz3_inline.prove
  (`(!x y. f x = f y ==> x = y) <=> (?g. g o f = I)`,
-  let lemma = MESON[]
-   `(!x x'. f x = f x' ==> x = x') <=> (!y:B. ?u:A. !x. f x = y ==> u = x)` in
-  REWRITE_TAC[lemma; FUN_EQ_THM; o_DEF; I_DEF] THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:521:4:INJECTIVE_IFF_LEFT_INVERSE:0", {miz|parameter f be ?234648->?234628;
+(forall x y. f x = f y ==> x = y) <=> (exists g. g o f = I)
+proof
+  (forall y. exists u. forall x. f x = y ==> u = x) <=>
+  (exists g. forall x. g (f x) = x) [sufficient] by MESON_TAC [];
+qed by exec_tactic "let lemma =\n  MESON []\n    (parse_term\n       \"(!x x'. f x = f x' ==> x = x') <=> (!y:B. ?u:A. !x. f x = y ==> u = x)\") in\nREWRITE_TAC [lemma; FUN_EQ_THM; o_DEF; I_DEF]", sufficient;
+|miz}));;
 
 let cantor = new_definition
  `cantor(x,y) = ((x + y) EXP 2 + 3 * x + y) DIV 2`;;
@@ -537,33 +1094,89 @@ let CANTOR_LEMMA = prove
 
 ****)
 
-let CANTOR_LEMMA_LEMMA = prove
+let CANTOR_LEMMA_LEMMA = Miz3_inline.prove
  (`x + y < x' + y' ==> cantor(x,y) < cantor(x',y')`,
-  REWRITE_TAC[ARITH_RULE `x + y < z <=> x + y + 1 <= z`] THEN DISCH_TAC THEN
-  REWRITE_TAC[cantor; ARITH_RULE `3 * x + y = (x + y) + 2 * x`] THEN
-  MATCH_MP_TAC(ARITH_RULE `x + 2 <= y ==> x DIV 2 < y DIV 2`) THEN
-  MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `(x + y + 1) EXP 2 + (x + y + 1)` THEN
-  CONJ_TAC THENL [ARITH_TAC; ALL_TAC] THEN
-  MATCH_MP_TAC(ARITH_RULE `a:num <= b /\ c <= d ==> a + c <= b + d + e`) THEN
-  ASM_SIMP_TAC[EXP_2; LE_MULT2]);;
+  ("@binding:Tutorial/all.ml:540:4:CANTOR_LEMMA_LEMMA:0", {miz|parameter x y x' y' be num;
+x + y < x' + y' ==> cantor (x,y) < cantor (x',y')
+proof
+  x + y + 1 <= x' + y' ==> cantor (x,y) < cantor (x',y') [sufficient]
+  proof
+    assume x + y + 1 <= x' + y' [hyp];
+    exists n.
+        ((x + y) EXP 2 + (x + y) + 2 * x) + 2 <= n /\
+        n <= (x' + y') EXP 2 + (x' + y') + 2 * x' [sufficient4]
+    proof
+      take (x + y + 1) EXP 2 + x + y + 1;
+      thus ((x + y) EXP 2 + (x + y) + 2 * x) + 2 <= (x + y + 1) EXP 2 + x + y + 1 by ARITH_TAC, hyp;
+      thus (x + y + 1) EXP 2 + x + y + 1 <= (x' + y') EXP 2 + (x' + y') + 2 * x'
+      proof
+        (x + y + 1) EXP 2 <= (x' + y') EXP 2 /\ x + y + 1 <= x' + y' [sufficient5] by ASM_SIMP_TAC [EXP_2; LE_MULT2], hyp;
+      qed by MATCH_MP_TAC
+        (ARITH_RULE `a:num <= b /\ c <= d ==> a + c <= b + d + e`), sufficient5;
+    end;
+    ((x + y) EXP 2 + (x + y) + 2 * x) + 2 <=
+    (x' + y') EXP 2 + (x' + y') + 2 * x' [sufficient3] by MATCH_MP_TAC LE_TRANS, sufficient4;
+    ((x + y) EXP 2 + (x + y) + 2 * x) DIV 2 <
+    ((x' + y') EXP 2 + (x' + y') + 2 * x') DIV 2 [sufficient2] by MATCH_MP_TAC (ARITH_RULE `x + 2 <= y ==> x DIV 2 < y DIV 2`), sufficient3;
+  qed by REWRITE_TAC [cantor; ARITH_RULE `3 * x + y = (x + y) + 2 * x`], sufficient2;
+qed by REWRITE_TAC [ARITH_RULE `x + y < z <=> x + y + 1 <= z`], sufficient;
+|miz}));;
 
-let CANTOR_LEMMA = prove
+let CANTOR_LEMMA = Miz3_inline.prove
  (`cantor(x,y) = cantor(x',y') ==> x + y = x' + y'`,
-  MESON_TAC[LT_CASES; LT_REFL; CANTOR_LEMMA_LEMMA]);;
+  ("@binding:Tutorial/all.ml:550:4:CANTOR_LEMMA:0", {miz|parameter x y x' y' be num;
+cantor (x,y) = cantor (x',y') ==> x + y = x' + y' by MESON_TAC [LT_CASES; LT_REFL; CANTOR_LEMMA_LEMMA];
+|miz}));;
 
-let CANTOR_INJ = prove
+let CANTOR_INJ = Miz3_inline.prove
  (`!w z. cantor w = cantor z ==> w = z`,
-  REWRITE_TAC[FORALL_PAIR_THM; PAIR_EQ] THEN REPEAT GEN_TAC THEN
-  DISCH_THEN(fun th -> MP_TAC th THEN ASSUME_TAC(MATCH_MP CANTOR_LEMMA th)) THEN
-  ASM_REWRITE_TAC[cantor; ARITH_RULE `3 * x + y = (x + y) + 2 * x`] THEN
-  REWRITE_TAC[ARITH_RULE `(a + b + 2 * x) DIV 2 = (a + b) DIV 2 + x`] THEN
-  POP_ASSUM MP_TAC THEN ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:554:4:CANTOR_INJ:0", {miz|forall w z. cantor w = cantor z ==> w = z
+proof
+  forall p1 p2 p1' p2'.
+      cantor (p1,p2) = cantor (p1',p2') ==> p1 = p1' /\ p2 = p2' [sufficient]
+  proof
+    let p1 p2 p1' p2' be num;
+    now [sufficient2]
+      assume p1 + p2 = p1' + p2' [hyp];
+      thus cantor (p1,p2) = cantor (p1',p2') ==> p1 = p1' /\ p2 = p2'
+      proof
+        p1 + p2 = p1' + p2'
+        ==> ((p1' + p2') EXP 2 + p1' + p2') DIV 2 + p1 =
+            ((p1' + p2') EXP 2 + p1' + p2') DIV 2 + p1'
+        ==> p1 = p1' /\ p2 = p2' [sufficient5] by ARITH_TAC;
+        ((p1' + p2') EXP 2 + p1' + p2') DIV 2 + p1 =
+        ((p1' + p2') EXP 2 + p1' + p2') DIV 2 + p1'
+        ==> p1 = p1' /\ p2 = p2' [sufficient4] by MATCH_MP_TAC, sufficient5, hyp;
+        ((p1' + p2') EXP 2 + (p1' + p2') + 2 * p1) DIV 2 =
+        ((p1' + p2') EXP 2 + (p1' + p2') + 2 * p1') DIV 2
+        ==> p1 = p1' /\ p2 = p2' [sufficient3] by REWRITE_TAC
+          [ARITH_RULE `(a + b + 2 * x) DIV 2 = (a + b) DIV 2 + x`], sufficient4;
+      qed by ASM_REWRITE_TAC
+        [cantor; ARITH_RULE `3 * x + y = (x + y) + 2 * x`], hyp, sufficient3;
+    end;
+  qed by DISCH_THEN
+    (fun th -> then_ (MP_TAC th) (ASSUME_TAC (MATCH_MP CANTOR_LEMMA th))), sufficient2;
+qed by REWRITE_TAC [FORALL_PAIR_THM; PAIR_EQ], sufficient;
+|miz}));;
 
-let CANTOR_THM = prove
+let CANTOR_THM = Miz3_inline.prove
  (`~(?f:(A->bool)->A. (!x y. f(x) = f(y) ==> x = y))`,
-  REWRITE_TAC[INJECTIVE_IFF_LEFT_INVERSE; FUN_EQ_THM; I_DEF; o_DEF] THEN
-  STRIP_TAC THEN FIRST_ASSUM(MP_TAC o SPEC `\x:A. ~(g x x)`) THEN
-  MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:562:4:CANTOR_THM:0", {miz|~(exists (f :(A->bool)->A).
+      forall x y. (f :(A->bool)->A) x = (f :(A->bool)->A) y ==> x = y)
+proof
+  now [sufficient2]
+    let g be A->A->bool;
+    let f be (A->bool)->A;
+    assume forall x x'. g (f x) x' <=> x x' [hyp];
+    thus false
+    proof
+      forall x. g (f (\x. ~g x x)) x <=> ~g x x [fact] by SPEC `\x:A. ~(g x x)`, hyp;
+    qed by MESON_TAC, fact;
+  end;
+  ~(exists f (g :A->A->bool).
+        forall x x'. (g :A->A->bool) (f x) x' <=> x x') [sufficient] by STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [INJECTIVE_IFF_LEFT_INVERSE; FUN_EQ_THM; I_DEF; o_DEF], sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* Inductive datatypes                                                       *)
@@ -593,34 +1206,173 @@ let ON = new_definition
  (mk_eq(`((ON):point->line->bool) p l`,
         list_mk_disj(map fano_clause fano_incidence)));;
 
-let ON_CLAUSES = prove
+let ON_CLAUSES = Miz3_inline.prove
  (list_mk_conj(allpairs
     (fun i j -> mk_eq(mk_comb(mk_comb(`(ON)`,fano_point i),fano_line j),
                       if mem (i,j) fano_incidence then `T` else `F`))
     (1--7) (1--7)),
-  REWRITE_TAC[ON; distinctness "line"; distinctness "point"]);;
+  ("@binding:Tutorial/all.ml:596:4:ON_CLAUSES:0", {miz|(Point_1 ON Line_1 <=> true) /\
+(Point_1 ON Line_2 <=> true) /\
+(Point_1 ON Line_3 <=> true) /\
+(Point_1 ON Line_4 <=> false) /\
+(Point_1 ON Line_5 <=> false) /\
+(Point_1 ON Line_6 <=> false) /\
+(Point_1 ON Line_7 <=> false) /\
+(Point_2 ON Line_1 <=> true) /\
+(Point_2 ON Line_2 <=> false) /\
+(Point_2 ON Line_3 <=> false) /\
+(Point_2 ON Line_4 <=> true) /\
+(Point_2 ON Line_5 <=> true) /\
+(Point_2 ON Line_6 <=> false) /\
+(Point_2 ON Line_7 <=> false) /\
+(Point_3 ON Line_1 <=> true) /\
+(Point_3 ON Line_2 <=> false) /\
+(Point_3 ON Line_3 <=> false) /\
+(Point_3 ON Line_4 <=> false) /\
+(Point_3 ON Line_5 <=> false) /\
+(Point_3 ON Line_6 <=> true) /\
+(Point_3 ON Line_7 <=> true) /\
+(Point_4 ON Line_1 <=> false) /\
+(Point_4 ON Line_2 <=> true) /\
+(Point_4 ON Line_3 <=> false) /\
+(Point_4 ON Line_4 <=> true) /\
+(Point_4 ON Line_5 <=> false) /\
+(Point_4 ON Line_6 <=> true) /\
+(Point_4 ON Line_7 <=> false) /\
+(Point_5 ON Line_1 <=> false) /\
+(Point_5 ON Line_2 <=> true) /\
+(Point_5 ON Line_3 <=> false) /\
+(Point_5 ON Line_4 <=> false) /\
+(Point_5 ON Line_5 <=> true) /\
+(Point_5 ON Line_6 <=> false) /\
+(Point_5 ON Line_7 <=> true) /\
+(Point_6 ON Line_1 <=> false) /\
+(Point_6 ON Line_2 <=> false) /\
+(Point_6 ON Line_3 <=> true) /\
+(Point_6 ON Line_4 <=> true) /\
+(Point_6 ON Line_5 <=> false) /\
+(Point_6 ON Line_6 <=> false) /\
+(Point_6 ON Line_7 <=> true) /\
+(Point_7 ON Line_1 <=> false) /\
+(Point_7 ON Line_2 <=> false) /\
+(Point_7 ON Line_3 <=> true) /\
+(Point_7 ON Line_4 <=> false) /\
+(Point_7 ON Line_5 <=> true) /\
+(Point_7 ON Line_6 <=> true) /\
+(Point_7 ON Line_7 <=> false) by REWRITE_TAC [ON; distinctness "line"; distinctness "point"];
+|miz}));;
 
-let FORALL_POINT = prove
+let FORALL_POINT = Miz3_inline.prove
  (`(!p. P p) <=> P Point_1 /\ P Point_2 /\ P Point_3 /\ P Point_4 /\
                  P Point_5 /\ P Point_6 /\ P Point_7`,
-  EQ_TAC THENL [SIMP_TAC[]; REWRITE_TAC[point_INDUCT]]);;
+  ("@binding:Tutorial/all.ml:603:4:FORALL_POINT:0", {miz|parameter P be point->bool;
+(forall p. P p) <=>
+P Point_1 /\
+P Point_2 /\
+P Point_3 /\
+P Point_4 /\
+P Point_5 /\
+P Point_6 /\
+P Point_7
+proof
+  (forall p. P p)
+  ==> P Point_1 /\
+      P Point_2 /\
+      P Point_3 /\
+      P Point_4 /\
+      P Point_5 /\
+      P Point_6 /\
+      P Point_7 [forward] by SIMP_TAC [];
+  P Point_1 /\
+  P Point_2 /\
+  P Point_3 /\
+  P Point_4 /\
+  P Point_5 /\
+  P Point_6 /\
+  P Point_7
+  ==> (forall p. P p) [backward] by REWRITE_TAC [point_INDUCT];
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let FORALL_LINE = prove
+let FORALL_LINE = Miz3_inline.prove
  (`(!p. P p) <=> P Line_1 /\ P Line_2 /\ P Line_3 /\ P Line_4 /\
                  P Line_5 /\ P Line_6 /\ P Line_7`,
-  EQ_TAC THENL [SIMP_TAC[]; REWRITE_TAC[line_INDUCT]]);;
+  ("@binding:Tutorial/all.ml:608:4:FORALL_LINE:0", {miz|parameter P be line->bool;
+(forall p. P p) <=>
+P Line_1 /\
+P Line_2 /\
+P Line_3 /\
+P Line_4 /\
+P Line_5 /\
+P Line_6 /\
+P Line_7
+proof
+  (forall p. P p)
+  ==> P Line_1 /\
+      P Line_2 /\
+      P Line_3 /\
+      P Line_4 /\
+      P Line_5 /\
+      P Line_6 /\
+      P Line_7 [forward] by SIMP_TAC [];
+  P Line_1 /\
+  P Line_2 /\
+  P Line_3 /\
+  P Line_4 /\
+  P Line_5 /\
+  P Line_6 /\
+  P Line_7
+  ==> (forall p. P p) [backward] by REWRITE_TAC [line_INDUCT];
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let EXISTS_POINT = prove
+let EXISTS_POINT = Miz3_inline.prove
  (`(?p. P p) <=> P Point_1 \/ P Point_2 \/ P Point_3 \/ P Point_4 \/
                  P Point_5 \/ P Point_6 \/ P Point_7`,
-  MATCH_MP_TAC(TAUT `(~p <=> ~q) ==> (p <=> q)`) THEN
-  REWRITE_TAC[DE_MORGAN_THM; NOT_EXISTS_THM; FORALL_POINT]);;
+  ("@binding:Tutorial/all.ml:613:4:EXISTS_POINT:0", {miz|parameter P be point->bool;
+(exists p. P p) <=>
+P Point_1 \/
+P Point_2 \/
+P Point_3 \/
+P Point_4 \/
+P Point_5 \/
+P Point_6 \/
+P Point_7
+proof
+  ~(exists p. P p) <=>
+  ~(P Point_1 \/
+    P Point_2 \/
+    P Point_3 \/
+    P Point_4 \/
+    P Point_5 \/
+    P Point_6 \/
+    P Point_7) [sufficient] by REWRITE_TAC [DE_MORGAN_THM; NOT_EXISTS_THM; FORALL_POINT];
+qed by MATCH_MP_TAC (TAUT `(~p <=> ~q) ==> (p <=> q)`), sufficient;
+|miz}));;
 
-let EXISTS_LINE = prove
+let EXISTS_LINE = Miz3_inline.prove
  (`(?p. P p) <=> P Line_1 \/ P Line_2 \/ P Line_3 \/ P Line_4 \/
                  P Line_5 \/ P Line_6 \/ P Line_7`,
-  MATCH_MP_TAC(TAUT `(~p <=> ~q) ==> (p <=> q)`) THEN
-  REWRITE_TAC[DE_MORGAN_THM; NOT_EXISTS_THM; FORALL_LINE]);;
+  ("@binding:Tutorial/all.ml:619:4:EXISTS_LINE:0", {miz|parameter P be line->bool;
+(exists p. P p) <=>
+P Line_1 \/
+P Line_2 \/
+P Line_3 \/
+P Line_4 \/
+P Line_5 \/
+P Line_6 \/
+P Line_7
+proof
+  ~(exists p. P p) <=>
+  ~(P Line_1 \/
+    P Line_2 \/
+    P Line_3 \/
+    P Line_4 \/
+    P Line_5 \/
+    P Line_6 \/
+    P Line_7) [sufficient] by REWRITE_TAC [DE_MORGAN_THM; NOT_EXISTS_THM; FORALL_LINE];
+qed by MATCH_MP_TAC (TAUT `(~p <=> ~q) ==> (p <=> q)`), sufficient;
+|miz}));;
 
 let FANO_TAC =
   GEN_REWRITE_TAC DEPTH_CONV
@@ -631,20 +1383,31 @@ let FANO_TAC =
 
 let FANO_RULE tm = prove(tm,FANO_TAC);;
 
-let AXIOM_1 = FANO_RULE
-`!p p'. ~(p = p') ==> ?l. p ON l /\ p' ON l /\
-                          !l'. p ON l' /\ p' ON l' ==> l' = l`;;
+let AXIOM_1 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:634:4:AXIOM_1:0" {miz|!p p'. (~(p = p')
+==> (exists l.
+         p ON l /\
+         p' ON l /\
+         (forall l'. p ON l' /\ p' ON l' ==> l' = l))) by FANO_RULE;
+|miz});;
 
-let AXIOM_2 = FANO_RULE
- `!l l'. ?p. p ON l /\ p ON l'`;;
+let AXIOM_2 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:638:4:AXIOM_2:0" {miz|forall l l'. exists p. p ON l /\ p ON l' by FANO_RULE;
+|miz});;
 
-let AXIOM_3 = FANO_RULE
- `?p p' p''. ~(p = p') /\ ~(p' = p'') /\ ~(p = p'') /\
-             ~(?l. p ON l /\ p' ON l /\ p'' ON l)`;;
+let AXIOM_3 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:641:4:AXIOM_3:0" {miz|exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    ~(exists l. p ON l /\ p' ON l /\ p'' ON l) by FANO_RULE;
+|miz});;
 
-let AXIOM_4 = FANO_RULE
-  `!l. ?p p' p''. ~(p = p') /\ ~(p' = p'') /\ ~(p = p'') /\
-                  p ON l /\ p' ON l /\ p'' ON l`;;
+let AXIOM_4 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:645:4:AXIOM_4:0" {miz|!l. (exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    p ON l /\
+    p' ON l /\
+    p'' ON l) by FANO_RULE;
+|miz});;
 
 (* ========================================================================= *)
 (* Semantics of programming languages                                        *)
@@ -694,13 +1457,251 @@ let sem_RULES,sem_INDUCT,sem_CASES = new_inductive_definition
                             else ?s''. sem c s s'' /\ sem(While e c) s'' s'`;;
 ****)
 
-let DETERMINISM = prove
+let DETERMINISM = Miz3_inline.prove
  (`!c s s' s''. sem c s s' /\ sem c s s'' ==> (s' = s'')`,
-  REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-  MATCH_MP_TAC sem_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
-  DISCH_TAC THEN ONCE_REWRITE_TAC[sem_CASES] THEN
-  REWRITE_TAC[distinctness "command"; injectivity "command"] THEN
-  REWRITE_TAC[FUN_EQ_THM] THEN ASM_MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:697:4:DETERMINISM:0", {miz|forall c s s' s''. sem c s s' /\ sem c s s'' ==> s' = s''
+proof
+  forall x e s s'.
+      s' x = value e s /\ (forall y. ~(y = x) ==> s' y = s y)
+      ==> (forall s''. sem (x := e) s s'' ==> s' = s'') [branch]
+  proof
+    let x be (char)list;
+    let e be expression;
+    let s s' be (char)list->num;
+    assume s' x = value e s /\ (forall y. ~(y = x) ==> s' y = s y) [hyp];
+    forall s''.
+        (exists x' e'.
+             (x = x' /\ e = e') /\
+             s'' x' = value e' s /\
+             (forall y. ~(y = x') ==> s'' y = s y))
+        ==> s' = s'' [sufficient4] by (REWRITE_TAC [FUN_EQ_THM] THEN ASM_MESON_TAC []), hyp;
+    forall s''.
+        (exists x' e'.
+             x := e = x' := e' /\
+             s'' x' = value e' s /\
+             (forall y. ~(y = x') ==> s'' y = s y)) \/
+        (exists c1 c2 s'.
+             x := e = c1 ;; c2 /\ sem c1 s s' /\ sem c2 s' s'') \/
+        (exists e' c1 c2.
+             x := e = If e' c1 c2 /\ ~(value e' s = 0) /\ sem c1 s s'') \/
+        (exists e' c1 c2.
+             x := e = If e' c1 c2 /\ value e' s = 0 /\ sem c2 s s'') \/
+        (exists e' c. x := e = While e' c /\ s'' = s /\ value e' s = 0) \/
+        (exists e' c s'.
+             x := e = While e' c /\
+             ~(value e' s = 0) /\
+             sem c s s' /\
+             sem (While e' c) s' s'')
+        ==> s' = s'' [sufficient3] by REWRITE_TAC [distinctness "command"; injectivity "command"], sufficient4;
+  qed by ONCE_REWRITE_TAC [sem_CASES], sufficient3;
+  forall c1 c2 s s' s''.
+      (forall s''. sem c1 s s'' ==> s' = s'') /\
+      (forall s'''. sem c2 s' s''' ==> s'' = s''')
+      ==> (forall s'''. sem (c1 ;; c2) s s''' ==> s'' = s''') [branch2]
+  proof
+    let c1 c2 be command;
+    let s s' s'' be (char)list->num;
+    assume (forall s''. sem c1 s s'' ==> s' = s'') /\
+    (forall s'''. sem c2 s' s''' ==> s'' = s''') [hyp2];
+    forall s'''.
+        (exists c1' c2' s'.
+             (c1 = c1' /\ c2 = c2') /\ sem c1' s s' /\ sem c2' s' s''')
+        ==> s'' = s''' [sufficient6] by (REWRITE_TAC [FUN_EQ_THM] THEN ASM_MESON_TAC []), hyp2;
+    forall s'''.
+        (exists x e.
+             c1 ;; c2 = x := e /\
+             s''' x = value e s /\
+             (forall y. ~(y = x) ==> s''' y = s y)) \/
+        (exists c1' c2' s'.
+             c1 ;; c2 = c1' ;; c2' /\ sem c1' s s' /\ sem c2' s' s''') \/
+        (exists e c1' c2'.
+             c1 ;; c2 = If e c1' c2' /\ ~(value e s = 0) /\ sem c1' s s''') \/
+        (exists e c1' c2'.
+             c1 ;; c2 = If e c1' c2' /\ value e s = 0 /\ sem c2' s s''') \/
+        (exists e c. c1 ;; c2 = While e c /\ s''' = s /\ value e s = 0) \/
+        (exists e c s'.
+             c1 ;; c2 = While e c /\
+             ~(value e s = 0) /\
+             sem c s s' /\
+             sem (While e c) s' s''')
+        ==> s'' = s''' [sufficient5] by REWRITE_TAC [distinctness "command"; injectivity "command"], sufficient6;
+  qed by ONCE_REWRITE_TAC [sem_CASES], sufficient5;
+  forall e c1 c2 s s'.
+      ~(value e s = 0) /\ (forall s''. sem c1 s s'' ==> s' = s'')
+      ==> (forall s''. sem (If e c1 c2) s s'' ==> s' = s'') [branch3]
+  proof
+    let e be expression;
+    let c1 c2 be command;
+    let s s' be (char)list->num;
+    assume ~(value e s = 0) /\ (forall s''. sem c1 s s'' ==> s' = s'') [hyp3];
+    forall s''.
+        (exists e' c1' c2'.
+             (e = e' /\ c1 = c1' /\ c2 = c2') /\
+             ~(value e' s = 0) /\
+             sem c1' s s'') \/
+        (exists e' c1' c2'.
+             (e = e' /\ c1 = c1' /\ c2 = c2') /\
+             value e' s = 0 /\
+             sem c2' s s'')
+        ==> s' = s'' [sufficient8] by (REWRITE_TAC [FUN_EQ_THM] THEN ASM_MESON_TAC []), hyp3;
+    forall s''.
+        (exists x e'.
+             If e c1 c2 = x := e' /\
+             s'' x = value e' s /\
+             (forall y. ~(y = x) ==> s'' y = s y)) \/
+        (exists c1' c2' s'.
+             If e c1 c2 = c1' ;; c2' /\ sem c1' s s' /\ sem c2' s' s'') \/
+        (exists e' c1' c2'.
+             If e c1 c2 = If e' c1' c2' /\
+             ~(value e' s = 0) /\
+             sem c1' s s'') \/
+        (exists e' c1' c2'.
+             If e c1 c2 = If e' c1' c2' /\ value e' s = 0 /\ sem c2' s s'') \/
+        (exists e' c. If e c1 c2 = While e' c /\ s'' = s /\ value e' s = 0) \/
+        (exists e' c s'.
+             If e c1 c2 = While e' c /\
+             ~(value e' s = 0) /\
+             sem c s s' /\
+             sem (While e' c) s' s'')
+        ==> s' = s'' [sufficient7] by REWRITE_TAC [distinctness "command"; injectivity "command"], sufficient8;
+  qed by ONCE_REWRITE_TAC [sem_CASES], sufficient7;
+  forall e c1 c2 s s'.
+      value e s = 0 /\ (forall s''. sem c2 s s'' ==> s' = s'')
+      ==> (forall s''. sem (If e c1 c2) s s'' ==> s' = s'') [branch4]
+  proof
+    let e be expression;
+    let c1 c2 be command;
+    let s s' be (char)list->num;
+    assume value e s = 0 /\ (forall s''. sem c2 s s'' ==> s' = s'') [hyp4];
+    forall s''.
+        (exists e' c1' c2'.
+             (e = e' /\ c1 = c1' /\ c2 = c2') /\
+             ~(value e' s = 0) /\
+             sem c1' s s'') \/
+        (exists e' c1' c2'.
+             (e = e' /\ c1 = c1' /\ c2 = c2') /\
+             value e' s = 0 /\
+             sem c2' s s'')
+        ==> s' = s'' [sufficient10] by (REWRITE_TAC [FUN_EQ_THM] THEN ASM_MESON_TAC []), hyp4;
+    forall s''.
+        (exists x e'.
+             If e c1 c2 = x := e' /\
+             s'' x = value e' s /\
+             (forall y. ~(y = x) ==> s'' y = s y)) \/
+        (exists c1' c2' s'.
+             If e c1 c2 = c1' ;; c2' /\ sem c1' s s' /\ sem c2' s' s'') \/
+        (exists e' c1' c2'.
+             If e c1 c2 = If e' c1' c2' /\
+             ~(value e' s = 0) /\
+             sem c1' s s'') \/
+        (exists e' c1' c2'.
+             If e c1 c2 = If e' c1' c2' /\ value e' s = 0 /\ sem c2' s s'') \/
+        (exists e' c. If e c1 c2 = While e' c /\ s'' = s /\ value e' s = 0) \/
+        (exists e' c s'.
+             If e c1 c2 = While e' c /\
+             ~(value e' s = 0) /\
+             sem c s s' /\
+             sem (While e' c) s' s'')
+        ==> s' = s'' [sufficient9] by REWRITE_TAC [distinctness "command"; injectivity "command"], sufficient10;
+  qed by ONCE_REWRITE_TAC [sem_CASES], sufficient9;
+  forall e c s.
+      value e s = 0 ==> (forall s''. sem (While e c) s s'' ==> s = s'') [branch5]
+  proof
+    let e be expression;
+    let c be command;
+    let s be (char)list->num;
+    assume value e s = 0 [hyp5];
+    forall s''.
+        (exists e' c'. (e = e' /\ c = c') /\ s'' = s /\ value e' s = 0) \/
+        (exists e' c' s'.
+             (e = e' /\ c = c') /\
+             ~(value e' s = 0) /\
+             sem c' s s' /\
+             sem (While e' c') s' s'')
+        ==> s = s'' [sufficient12] by (REWRITE_TAC [FUN_EQ_THM] THEN ASM_MESON_TAC []), hyp5;
+    forall s''.
+        (exists x e'.
+             While e c = x := e' /\
+             s'' x = value e' s /\
+             (forall y. ~(y = x) ==> s'' y = s y)) \/
+        (exists c1 c2 s'.
+             While e c = c1 ;; c2 /\ sem c1 s s' /\ sem c2 s' s'') \/
+        (exists e' c1 c2.
+             While e c = If e' c1 c2 /\ ~(value e' s = 0) /\ sem c1 s s'') \/
+        (exists e' c1 c2.
+             While e c = If e' c1 c2 /\ value e' s = 0 /\ sem c2 s s'') \/
+        (exists e' c'.
+             While e c = While e' c' /\ s'' = s /\ value e' s = 0) \/
+        (exists e' c' s'.
+             While e c = While e' c' /\
+             ~(value e' s = 0) /\
+             sem c' s s' /\
+             sem (While e' c') s' s'')
+        ==> s = s'' [sufficient11] by REWRITE_TAC [distinctness "command"; injectivity "command"], sufficient12;
+  qed by ONCE_REWRITE_TAC [sem_CASES], sufficient11;
+  forall e c s s' s''.
+      ~(value e s = 0) /\
+      (forall s''. sem c s s'' ==> s' = s'') /\
+      (forall s'''. sem (While e c) s' s''' ==> s'' = s''')
+      ==> (forall s'''. sem (While e c) s s''' ==> s'' = s''') [branch6]
+  proof
+    let e be expression;
+    let c be command;
+    let s s' s'' be (char)list->num;
+    assume ~(value e s = 0) /\
+    (forall s''. sem c s s'' ==> s' = s'') /\
+    (forall s'''. sem (While e c) s' s''' ==> s'' = s''') [hyp6];
+    forall s'''.
+        (exists e' c'. (e = e' /\ c = c') /\ s''' = s /\ value e' s = 0) \/
+        (exists e' c' s'.
+             (e = e' /\ c = c') /\
+             ~(value e' s = 0) /\
+             sem c' s s' /\
+             sem (While e' c') s' s''')
+        ==> s'' = s''' [sufficient14] by (REWRITE_TAC [FUN_EQ_THM] THEN ASM_MESON_TAC []), hyp6;
+    forall s'''.
+        (exists x e'.
+             While e c = x := e' /\
+             s''' x = value e' s /\
+             (forall y. ~(y = x) ==> s''' y = s y)) \/
+        (exists c1 c2 s'.
+             While e c = c1 ;; c2 /\ sem c1 s s' /\ sem c2 s' s''') \/
+        (exists e' c1 c2.
+             While e c = If e' c1 c2 /\ ~(value e' s = 0) /\ sem c1 s s''') \/
+        (exists e' c1 c2.
+             While e c = If e' c1 c2 /\ value e' s = 0 /\ sem c2 s s''') \/
+        (exists e' c'.
+             While e c = While e' c' /\ s''' = s /\ value e' s = 0) \/
+        (exists e' c' s'.
+             While e c = While e' c' /\
+             ~(value e' s = 0) /\
+             sem c' s s' /\
+             sem (While e' c') s' s''')
+        ==> s'' = s''' [sufficient13] by REWRITE_TAC [distinctness "command"; injectivity "command"], sufficient14;
+  qed by ONCE_REWRITE_TAC [sem_CASES], sufficient13;
+  (forall x e s s'.
+       s' x = value e s /\ (forall y. ~(y = x) ==> s' y = s y)
+       ==> (forall s''. sem (x := e) s s'' ==> s' = s'')) /\
+  (forall c1 c2 s s' s''.
+       (forall s''. sem c1 s s'' ==> s' = s'') /\
+       (forall s'''. sem c2 s' s''' ==> s'' = s''')
+       ==> (forall s'''. sem (c1 ;; c2) s s''' ==> s'' = s''')) /\
+  (forall e c1 c2 s s'.
+       ~(value e s = 0) /\ (forall s''. sem c1 s s'' ==> s' = s'')
+       ==> (forall s''. sem (If e c1 c2) s s'' ==> s' = s'')) /\
+  (forall e c1 c2 s s'.
+       value e s = 0 /\ (forall s''. sem c2 s s'' ==> s' = s'')
+       ==> (forall s''. sem (If e c1 c2) s s'' ==> s' = s'')) /\
+  (forall e c s.
+       value e s = 0 ==> (forall s''. sem (While e c) s s'' ==> s = s'')) /\
+  (forall e c s s' s''.
+       ~(value e s = 0) /\
+       (forall s''. sem c s s'' ==> s' = s'') /\
+       (forall s'''. sem (While e c) s' s''' ==> s'' = s''')
+       ==> (forall s'''. sem (While e c) s s''' ==> s'' = s''')) [sufficient2] by REPEAT CONJ_TAC, branch, branch2, branch3, branch4, branch5, branch6;
+  forall c s s'. sem c s s' ==> (forall s''. sem c s s'' ==> s' = s'') [sufficient] by MATCH_MP_TAC sem_INDUCT, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
 let wlp = new_definition
  `wlp c q s <=> !s'. sem c s s' ==> q s'`;;
@@ -711,42 +1712,113 @@ let terminates = new_definition
 let wp = new_definition
  `wp c q s <=> terminates c s /\ wlp c q s`;;
 
-let WP_TOTAL = prove
+let WP_TOTAL = Miz3_inline.prove
  (`!c. (wp c EMPTY = EMPTY)`,
-  REWRITE_TAC[FUN_EQ_THM; wp; wlp; terminates; EMPTY] THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:714:4:WP_TOTAL:0", {miz|forall c. wp c {} = {} by (REWRITE_TAC [FUN_EQ_THM; wp; wlp; terminates; EMPTY] THEN MESON_TAC []);
+|miz}));;
 
-let WP_MONOTONIC = prove
+let WP_MONOTONIC = Miz3_inline.prove
  (`q SUBSET r ==> wp c q SUBSET wp c r`,
-  REWRITE_TAC[SUBSET; IN; wp; wlp; terminates] THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:718:4:WP_MONOTONIC:0", {miz|parameter q r be ((char)list->num)->bool;
+parameter c be command;
+q SUBSET r ==> wp c q SUBSET wp c r by (REWRITE_TAC [SUBSET; IN; wp; wlp; terminates] THEN MESON_TAC []);
+|miz}));;
 
-let WP_DISJUNCTIVE = prove
+let WP_DISJUNCTIVE = Miz3_inline.prove
  (`(wp c p) UNION (wp c q) = wp c (p UNION q)`,
-  REWRITE_TAC[FUN_EQ_THM; IN; wp; wlp; IN_ELIM_THM; UNION; terminates] THEN
-  MESON_TAC[DETERMINISM]);;
+  ("@binding:Tutorial/all.ml:722:4:WP_DISJUNCTIVE:0", {miz|parameter c be command;
+parameter p q be ((char)list->num)->bool;
+wp c p UNION wp c q = wp c (p UNION q) by (REWRITE_TAC [FUN_EQ_THM; IN; wp; wlp; IN_ELIM_THM; UNION; terminates] THEN MESON_TAC [DETERMINISM]);
+|miz}));;
 
-let WP_SEQ = prove
+let WP_SEQ = Miz3_inline.prove
  (`!c1 c2 q. wp (c1 ;; c2) = wp c1 o wp c2`,
-  REWRITE_TAC[wp; wlp; terminates; FUN_EQ_THM; o_THM] THEN REPEAT GEN_TAC THEN
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [sem_CASES] THEN
-  REWRITE_TAC[injectivity "command"; distinctness "command"] THEN
-  MESON_TAC[DETERMINISM]);;
+  ("@binding:Tutorial/all.ml:727:4:WP_SEQ:0", {miz|!c1 c2 (q:?235732). (wp (c1 ;; c2) = wp c1 o wp c2)
+proof
+  now [sufficient2]
+    let c1 c2 be command;
+    let x' be (char)list->num;
+    let x be ((char)list->num)->bool;
+    thus (exists s'. sem (c1 ;; c2) x' s') /\
+    (forall s'. sem (c1 ;; c2) x' s' ==> x s') <=>
+    (exists s'. sem c1 x' s') /\
+    (forall s'.
+         sem c1 x' s'
+         ==> (exists s''. sem c2 s' s'') /\
+             (forall s''. sem c2 s' s'' ==> x s''))
+    proof
+      (exists s'.
+           (exists x e.
+                c1 ;; c2 = x := e /\
+                s' x = value e x' /\
+                (forall y. ~(y = x) ==> s' y = x' y)) \/
+           (exists c1' c2' s''.
+                c1 ;; c2 = c1' ;; c2' /\ sem c1' x' s'' /\ sem c2' s'' s') \/
+           (exists e c1' c2'.
+                c1 ;; c2 = If e c1' c2' /\ ~(value e x' = 0) /\ sem c1' x' s') \/
+           (exists e c1' c2'.
+                c1 ;; c2 = If e c1' c2' /\ value e x' = 0 /\ sem c2' x' s') \/
+           (exists e c. c1 ;; c2 = While e c /\ s' = x' /\ value e x' = 0) \/
+           (exists e c s''.
+                c1 ;; c2 = While e c /\
+                ~(value e x' = 0) /\
+                sem c x' s'' /\
+                sem (While e c) s'' s')) /\
+      (forall s'.
+           (exists x e.
+                c1 ;; c2 = x := e /\
+                s' x = value e x' /\
+                (forall y. ~(y = x) ==> s' y = x' y)) \/
+           (exists c1' c2' s''.
+                c1 ;; c2 = c1' ;; c2' /\ sem c1' x' s'' /\ sem c2' s'' s') \/
+           (exists e c1' c2'.
+                c1 ;; c2 = If e c1' c2' /\ ~(value e x' = 0) /\ sem c1' x' s') \/
+           (exists e c1' c2'.
+                c1 ;; c2 = If e c1' c2' /\ value e x' = 0 /\ sem c2' x' s') \/
+           (exists e c. c1 ;; c2 = While e c /\ s' = x' /\ value e x' = 0) \/
+           (exists e c s''.
+                c1 ;; c2 = While e c /\
+                ~(value e x' = 0) /\
+                sem c x' s'' /\
+                sem (While e c) s'' s')
+           ==> x s') <=>
+      (exists s'. sem c1 x' s') /\
+      (forall s'.
+           sem c1 x' s'
+           ==> (exists s''. sem c2 s' s'') /\
+               (forall s''. sem c2 s' s'' ==> x s'')) [sufficient3] by (REWRITE_TAC [injectivity "command"; distinctness "command"] THEN MESON_TAC [DETERMINISM]);
+    qed by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [sem_CASES], sufficient3;
+  end;
+  forall c1 c2 x x'.
+      (exists s'. sem (c1 ;; c2) x' s') /\
+      (forall s'. sem (c1 ;; c2) x' s' ==> x s') <=>
+      (exists s'. sem c1 x' s') /\
+      (forall s'.
+           sem c1 x' s'
+           ==> (exists s''. sem c2 s' s'') /\
+               (forall s''. sem c2 s' s'' ==> x s'')) [sufficient] by REPEAT GEN_TAC, sufficient2;
+qed by REWRITE_TAC [wp; wlp; terminates; FUN_EQ_THM; o_THM], sufficient;
+|miz}));;
 
 let correct = new_definition
  `correct p c q <=> p SUBSET (wp c q)`;;
 
-let CORRECT_PRESTRENGTH = prove
+let CORRECT_PRESTRENGTH = Miz3_inline.prove
  (`!p p' c q. p SUBSET p' /\ correct p' c q ==> correct p c q`,
-  REWRITE_TAC[correct; SUBSET_TRANS]);;
+  ("@binding:Tutorial/all.ml:737:4:CORRECT_PRESTRENGTH:0", {miz|forall p p' c q. p SUBSET p' /\ correct p' c q ==> correct p c q by REWRITE_TAC [correct; SUBSET_TRANS];
+|miz}));;
 
-let CORRECT_POSTWEAK = prove
+let CORRECT_POSTWEAK = Miz3_inline.prove
  (`!p c q q'. correct p c q' /\ q' SUBSET q ==> correct p c q`,
-  REWRITE_TAC[correct] THEN MESON_TAC[WP_MONOTONIC; SUBSET_TRANS]);;
+  ("@binding:Tutorial/all.ml:741:4:CORRECT_POSTWEAK:0", {miz|forall p c q q'. correct p c q' /\ q' SUBSET q ==> correct p c q by (REWRITE_TAC [correct] THEN MESON_TAC [WP_MONOTONIC; SUBSET_TRANS]);
+|miz}));;
 
-let CORRECT_SEQ = prove
+let CORRECT_SEQ = Miz3_inline.prove
  (`!p q r c1 c2.
         correct p c1 r /\ correct r c2 q ==> correct p (c1 ;; c2) q`,
-  REWRITE_TAC[correct; WP_SEQ; o_THM] THEN
-  MESON_TAC[WP_MONOTONIC; SUBSET_TRANS]);;
+  ("@binding:Tutorial/all.ml:745:4:CORRECT_SEQ:0", {miz|forall p q r c1 c2.
+    correct p c1 r /\ correct r c2 q ==> correct p (c1 ;; c2) q by (REWRITE_TAC [correct; WP_SEQ; o_THM] THEN MESON_TAC [WP_MONOTONIC; SUBSET_TRANS]);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Need a fresh HOL session here; now doing shallow embedding.               *)
@@ -777,79 +1849,182 @@ let while_def = new_definition
 let monotonic = new_definition
  `monotonic c <=> !q q'. q SUBSET q' ==> (c q) SUBSET (c q')`;;
 
-let MONOTONIC_ASSIGN = prove
+let MONOTONIC_ASSIGN = Miz3_inline.prove
  (`monotonic (Assign f)`,
-  SIMP_TAC[monotonic; assign; SUBSET; o_THM; IN]);;
+  ("@binding:Tutorial/all.ml:780:4:MONOTONIC_ASSIGN:0", {miz|parameter f be ?143103->?143103;
+monotonic (Assign f) by SIMP_TAC [monotonic; assign; SUBSET; o_THM; IN];
+|miz}));;
 
-let MONOTONIC_IF = prove
+let MONOTONIC_IF = Miz3_inline.prove
  (`monotonic c ==> monotonic (If e c)`,
-  REWRITE_TAC[monotonic; if_def] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:784:4:MONOTONIC_IF:0", {miz|parameter e be ?143109->bool;
+parameter c be (?143109->bool)->?143109->bool;
+monotonic c ==> monotonic (If e c) by (REWRITE_TAC [monotonic; if_def] THEN SET_TAC []);
+|miz}));;
 
-let MONOTONIC_ITE = prove
+let MONOTONIC_ITE = Miz3_inline.prove
  (`monotonic c1 /\ monotonic c2 ==> monotonic (Ite e c1 c2)`,
-  REWRITE_TAC[monotonic; ite_def] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:788:4:MONOTONIC_ITE:0", {miz|parameter e be ?143126->bool;
+parameter c1 c2 be (?143126->bool)->?143126->bool;
+monotonic c1 /\ monotonic c2 ==> monotonic (Ite e c1 c2) by (REWRITE_TAC [monotonic; ite_def] THEN SET_TAC []);
+|miz}));;
 
-let MONOTONIC_SEQ = prove
+let MONOTONIC_SEQ = Miz3_inline.prove
  (`monotonic c1 /\ monotonic c2 ==> monotonic (c1 ;; c2)`,
-  REWRITE_TAC[monotonic; sequence; o_THM] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:792:4:MONOTONIC_SEQ:0", {miz|parameter c1 c2 be (?143144->bool)->?143144->bool;
+monotonic c1 /\ monotonic c2 ==> monotonic (c1 ;; c2) by (REWRITE_TAC [monotonic; sequence; o_THM] THEN SET_TAC []);
+|miz}));;
 
-let MONOTONIC_WHILE = prove
+let MONOTONIC_WHILE = Miz3_inline.prove
  (`monotonic c ==> monotonic(While e c)`,
-  REWRITE_TAC[monotonic; while_def] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:796:4:MONOTONIC_WHILE:0", {miz|parameter e be ?143156->bool;
+parameter c be (?143156->bool)->?143156->bool;
+monotonic c ==> monotonic (While e c) by (REWRITE_TAC [monotonic; while_def] THEN SET_TAC []);
+|miz}));;
 
-let WHILE_THM = prove
+let WHILE_THM = Miz3_inline.prove
  (`!e c q:S->bool.
     monotonic c
     ==> (!s. If e (c ;; While e c) q s ==> While e c q s) /\
         (!w'. (!s. If e (c ;; (\q. w')) q s ==> w' s)
               ==> (!a. While e c q a ==> w' a)) /\
         (!s. While e c q s <=> If e (c ;; While e c) q s)`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  (MP_TAC o GEN_ALL o DISCH_ALL o derive_nonschematic_inductive_relations)
-   `!s:S. (if e s then c w s else q s) ==> w s` THEN
-  REWRITE_TAC[if_def; sequence; o_THM; IN_ELIM_THM; IMP_IMP] THEN
-  DISCH_THEN MATCH_MP_TAC THEN
-  REWRITE_TAC[FUN_EQ_THM; while_def; IN_ELIM_THM] THEN
-  POP_ASSUM MP_TAC THEN REWRITE_TAC[monotonic] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:800:4:WHILE_THM:0", {miz|!(e:S->bool) c q. (monotonic c
+==> (forall s. If e (c ;; While e c) q s ==> While e c q s) /\
+    (forall w'.
+         (forall s. If e (c ;; (\q. w')) q s ==> w' s)
+         ==> (forall a. While e c q a ==> w' a)) /\
+    (forall s. While e c q s <=> If e (c ;; While e c) q s))
+proof
+  let e be S->bool;
+  let c be (S->bool)->S->bool;
+  let q be S->bool;
+  assume monotonic c [hyp];
+  monotonic c
+  ==> (forall w w'.
+           (forall s. w s ==> w' s)
+           ==> (forall s.
+                    (if e s then c w s else q s)
+                    ==> (if e s then c w' s else q s))) [sufficient5] by (REWRITE_TAC [monotonic] THEN SET_TAC []);
+  forall w w'.
+      (forall s. w s ==> w' s)
+      ==> (forall s.
+               (if e s then c w s else q s)
+               ==> (if e s then c w' s else q s)) [sufficient4] by MATCH_MP_TAC, sufficient5, hyp;
+  While e c q =
+  (\s.
+       forall w'.
+           (forall a. (if e a then c w' a else q a) ==> w' a) ==> w' s) /\
+  (forall w w'.
+       (forall s. w s ==> w' s)
+       ==> (forall s.
+                (if e s then c w s else q s)
+                ==> (if e s then c w' s else q s))) [sufficient3] by REWRITE_TAC [FUN_EQ_THM; while_def; IN_ELIM_THM], sufficient4;
+  (forall e c (w :S->bool) q.
+       (w :S->bool) =
+       (\a.
+            forall w'.
+                (forall a. (if e a then c w' a else q a) ==> w' a)
+                ==> w' a) /\
+       (forall (w :S->bool) w'.
+            (forall a. (w :S->bool) a ==> w' a)
+            ==> (forall a.
+                     (if e a then c (w :S->bool) a else q a)
+                     ==> (if e a then c w' a else q a)))
+       ==> (forall s.
+                (if e s then c (w :S->bool) s else q s)
+                ==> (w :S->bool) s) /\
+           (forall w'.
+                (forall s. (if e s then c w' s else q s) ==> w' s)
+                ==> (forall a. (w :S->bool) a ==> w' a)) /\
+           (forall a.
+                (w :S->bool) a <=>
+                (if e a then c (w :S->bool) a else q a)))
+  ==> (forall s.
+           (if e s then c (While e c q) s else q s) ==> While e c q s) /\
+      (forall w'.
+           (forall s. (if e s then c w' s else q s) ==> w' s)
+           ==> (forall a. While e c q a ==> w' a)) /\
+      (forall s.
+           While e c q s <=> (if e s then c (While e c q) s else q s)) [sufficient2] by DISCH_THEN MATCH_MP_TAC, hyp, sufficient3;
+  (forall e c (w :S->bool) q.
+       (w :S->bool) =
+       (\a.
+            forall w'.
+                (forall a. (if e a then c w' a else q a) ==> w' a)
+                ==> w' a)
+       ==> (forall (w :S->bool) w'.
+                (forall a. (w :S->bool) a ==> w' a)
+                ==> (forall a.
+                         (if e a then c (w :S->bool) a else q a)
+                         ==> (if e a then c w' a else q a)))
+       ==> (forall s.
+                (if e s then c (w :S->bool) s else q s)
+                ==> (w :S->bool) s) /\
+           (forall w'.
+                (forall s. (if e s then c w' s else q s) ==> w' s)
+                ==> (forall a. (w :S->bool) a ==> w' a)) /\
+           (forall a.
+                (w :S->bool) a <=>
+                (if e a then c (w :S->bool) a else q a)))
+  ==> (forall s. If e (c ;; While e c) q s ==> While e c q s) /\
+      (forall w'.
+           (forall s. If e (c ;; (\q. w')) q s ==> w' s)
+           ==> (forall a. While e c q a ==> w' a)) /\
+      (forall s. While e c q s <=> If e (c ;; While e c) q s) [sufficient] by REWRITE_TAC [if_def; sequence; o_THM; IN_ELIM_THM; IMP_IMP], sufficient2;
+qed by (o) ((o) ((o) MP_TAC GEN_ALL) DISCH_ALL)
+  derive_nonschematic_inductive_relations
+  `!s:S. (if e s then c w s else q s) ==> w s`, hyp, sufficient;
+|miz}));;
 
-let WHILE_FIX = prove
+let WHILE_FIX = Miz3_inline.prove
  (`!e c. monotonic c ==> (While e c = If e (c ;; While e c))`,
-  REWRITE_TAC[FUN_EQ_THM] THEN MESON_TAC[WHILE_THM]);;
+  ("@binding:Tutorial/all.ml:815:4:WHILE_FIX:0", {miz|!(e:?143308->bool) c. (monotonic c ==> While e c = If e (c ;; While e c)) by (REWRITE_TAC [FUN_EQ_THM] THEN MESON_TAC [WHILE_THM]);
+|miz}));;
 
 let correct = new_definition
  `correct p c q <=> p SUBSET (c q)`;;
 
-let CORRECT_PRESTRENGTH = prove
+let CORRECT_PRESTRENGTH = Miz3_inline.prove
  (`!p p' c q. p SUBSET p' /\ correct p' c q ==> correct p c q`,
-  REWRITE_TAC[correct; SUBSET_TRANS]);;
+  ("@binding:Tutorial/all.ml:822:4:CORRECT_PRESTRENGTH:0", {miz|!p p' (c:?143343->?143342->bool) q. (p SUBSET p' /\ correct p' c q ==> correct p c q) by REWRITE_TAC [correct; SUBSET_TRANS];
+|miz}));;
 
-let CORRECT_POSTWEAK = prove
+let CORRECT_POSTWEAK = Miz3_inline.prove
  (`!p c q q'. monotonic c /\ correct p c q' /\ q' SUBSET q ==> correct p c q`,
-  REWRITE_TAC[correct; monotonic] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:826:4:CORRECT_POSTWEAK:0", {miz|!p (c:(?143375->bool)->?143376->bool) q q'. (monotonic c /\ correct p c q' /\ q' SUBSET q ==> correct p c q) by (REWRITE_TAC [correct; monotonic] THEN SET_TAC []);
+|miz}));;
 
-let CORRECT_ASSIGN = prove
+let CORRECT_ASSIGN = Miz3_inline.prove
  (`!p f q. (p SUBSET (q o f)) ==> correct p (Assign f) q`,
-  REWRITE_TAC[correct; assign]);;
+  ("@binding:Tutorial/all.ml:830:4:CORRECT_ASSIGN:0", {miz|!(p:?143412->bool) f q. (p SUBSET q o f ==> correct p (Assign f) q) by REWRITE_TAC [correct; assign];
+|miz}));;
 
-let CORRECT_SEQ = prove
+let CORRECT_SEQ = Miz3_inline.prove
  (`!p q r c1 c2.
         monotonic c1 /\ correct p c1 r /\ correct r c2 q
         ==> correct p (c1 ;; c2) q`,
-  REWRITE_TAC[correct; sequence; monotonic; o_THM] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:834:4:CORRECT_SEQ:0", {miz|!(p:?143448->bool) q r c1 c2. (monotonic c1 /\ correct p c1 r /\ correct r c2 q
+==> correct p (c1 ;; c2) q) by (REWRITE_TAC [correct; sequence; monotonic; o_THM] THEN SET_TAC []);
+|miz}));;
 
-let CORRECT_ITE = prove
+let CORRECT_ITE = Miz3_inline.prove
  (`!p e c1 c2 q.
        correct (p INTER e) c1 q /\ correct (p INTER (UNIV DIFF e)) c2 q
        ==> correct p (Ite e c1 c2) q`,
-  REWRITE_TAC[correct; ite_def] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:840:4:CORRECT_ITE:0", {miz|!p e c1 c2 q. (correct (p INTER e) c1 q /\ correct (p INTER ((:?143523) DIFF e)) c2 q
+==> correct p (Ite e c1 c2) q) by (REWRITE_TAC [correct; ite_def] THEN SET_TAC []);
+|miz}));;
 
-let CORRECT_IF = prove
+let CORRECT_IF = Miz3_inline.prove
  (`!p e c q.
        correct (p INTER e) c q /\ p INTER (UNIV DIFF e) SUBSET q
        ==> correct p (If e c) q`,
-  REWRITE_TAC[correct; if_def] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:846:4:CORRECT_IF:0", {miz|!p e c q. (correct (p INTER e) c q /\ p INTER ((:?143570) DIFF e) SUBSET q
+==> correct p (If e c) q) by (REWRITE_TAC [correct; if_def] THEN SET_TAC []);
+|miz}));;
 
-let CORRECT_WHILE = prove
+let CORRECT_WHILE = Miz3_inline.prove
  (`!(<<) p c q e invariant.
       monotonic c /\
       WF(<<) /\
@@ -858,19 +2033,79 @@ let CORRECT_WHILE = prove
       (!X:S. correct (invariant INTER e INTER (\s. X = s)) c
                      (invariant INTER (\s. s << X)))
       ==> correct p (While e c) q`,
-  REWRITE_TAC[correct; SUBSET; IN_INTER; IN_UNIV; IN_DIFF; IN] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `!s:S. invariant s ==> While e c q s` MP_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[]] THEN
-  FIRST_ASSUM(MATCH_MP_TAC o REWRITE_RULE[WF_IND]) THEN
-  X_GEN_TAC `s:S` THEN REPEAT DISCH_TAC THEN
-  FIRST_ASSUM(fun th -> ONCE_REWRITE_TAC[MATCH_MP WHILE_FIX th]) THEN
-  REWRITE_TAC[if_def; sequence; o_THM; IN_ELIM_THM] THEN
-  COND_CASES_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`s:S`; `s:S`]) THEN ASM_REWRITE_TAC[] THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [monotonic]) THEN
-  REWRITE_TAC[SUBSET; IN; RIGHT_IMP_FORALL_THM] THEN
-  DISCH_THEN MATCH_MP_TAC THEN ASM_SIMP_TAC[INTER; IN_ELIM_THM; IN]);;
+  ("@binding:Tutorial/all.ml:852:4:CORRECT_WHILE:0", {miz|!v p c q e invariant. (monotonic c /\
+WF v /\
+p SUBSET invariant /\
+((:S) DIFF e) INTER invariant SUBSET q /\
+(forall X.
+     correct (invariant INTER e INTER (\s. X = s)) c
+     (invariant INTER (\s. v s X)))
+==> correct p (While e c) q)
+proof
+  forall v p (c :(S->bool)->S->bool) q e invariant.
+      monotonic (c :(S->bool)->S->bool) /\
+      WF v /\
+      (forall x. p x ==> invariant x) /\
+      (forall x. ~e x /\ invariant x ==> q x) /\
+      (forall X x.
+           invariant x /\ e x /\ X = x
+           ==> (c :(S->bool)->S->bool) (invariant INTER (\s. v s X)) x)
+      ==> (forall x. p x ==> While e (c :(S->bool)->S->bool) q x) [sufficient]
+  proof
+    let << be S->S->bool;
+    let p be S->bool;
+    let c be (S->bool)->S->bool;
+    let q e invariant be S->bool;
+    assume monotonic c /\
+    WF (<<) /\
+    (forall x. p x ==> invariant x) /\
+    (forall x. ~e x /\ invariant x ==> q x) /\
+    (forall X x.
+         invariant x /\ e x /\ X = x ==> c (invariant INTER (\s. s << X)) x) [hyp];
+    monotonic c [part] by MESON_TAC, hyp;
+    WF (<<) [part2] by MESON_TAC, hyp;
+    forall x. p x ==> invariant x [part3] by MESON_TAC, hyp;
+    forall x. ~e x /\ invariant x ==> q x [part4] by MESON_TAC, hyp;
+    forall X x.
+        invariant x /\ e x /\ X = x ==> c (invariant INTER (\s. s << X)) x [part5] by MESON_TAC, hyp;
+    forall s. invariant s ==> While e c q s [first]
+    proof
+      forall s.
+          (forall y. y << s ==> invariant y ==> While e c q y)
+          ==> invariant s
+          ==> While e c q s [sufficient2]
+      proof
+        let s be S;
+        assume forall y. y << s ==> invariant y ==> While e c q y [hyp2];
+        assume invariant s [hyp3];
+        if e s then c (While e c q) s else q s [sufficient4]
+        proof
+          cases;
+          suppose e s [case_hyp];
+            invariant s /\ e s /\ s = s ==> c (invariant INTER (\s'. s' << s)) s [fact] by SPECL [`s:S`; `s:S`], part5;
+            (forall q q' x. (forall x. q x ==> q' x) ==> c q x ==> c q' x)
+            ==> c (invariant INTER (\s'. s' << s)) s
+            ==> c (While e c q) s [sufficient8] by (DISCH_THEN MATCH_MP_TAC THEN ASM_SIMP_TAC [INTER; IN_ELIM_THM; IN]), part2, part3, part4, hyp2, hyp3, case_hyp;
+            (forall q q'. q SUBSET q' ==> c q SUBSET c q')
+            ==> c (invariant INTER (\s'. s' << s)) s
+            ==> c (While e c q) s [sufficient7] by REWRITE_TAC [SUBSET; IN; RIGHT_IMP_FORALL_THM], sufficient8;
+            c (invariant INTER (\s'. s' << s)) s ==> c (While e c q) s [sufficient6] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [monotonic])), part, part2, part3, part4, hyp2, hyp3, case_hyp, sufficient7;
+            (invariant s /\ e s /\ s = s ==> c (invariant INTER (\s'. s' << s)) s)
+            ==> c (While e c q) s [sufficient5] by ASM_REWRITE_TAC [], part, part2, part3, part4, hyp2, hyp3, case_hyp, sufficient6;
+            c (While e c q) s [reduced] by MATCH_MP_TAC, sufficient5, fact;
+          qed by REWRITE_TAC, case_hyp, reduced;
+          suppose ~e s [case_hyp2];
+            q s [reduced2] by ASM_MESON_TAC [], part, part2, part3, part4, part5, hyp2, hyp3, case_hyp2;
+          qed by REWRITE_TAC, case_hyp2, reduced2;
+        end;
+        If e (c ;; While e c) q s [sufficient3] by REWRITE_TAC [if_def; sequence; o_THM; IN_ELIM_THM], sufficient4;
+      qed by FIRST_ASSUM (fun th -> ONCE_REWRITE_TAC [MATCH_MP WHILE_FIX th]), part, part2, part3, part4, part5, hyp2, hyp3, sufficient3;
+    qed by FIRST_ASSUM ((o) MATCH_MP_TAC (REWRITE_RULE [WF_IND])), part, part2, part3, part4, part5, sufficient2;
+    (forall s. invariant s ==> While e c q s)
+    ==> (forall x. p x ==> While e c q x) [second] by ASM_MESON_TAC [], part, part2, part3, part4, part5;
+  qed by SUBGOAL_THEN `!s:S. invariant s ==> While e c q s` MP_TAC, part, part2, part3, part4, part5, first, second;
+qed by REWRITE_TAC [correct; SUBSET; IN_INTER; IN_UNIV; IN_DIFF; IN], sufficient;
+|miz}));;
 
 let assert_def = new_definition
  `assert (p:S->bool) (q:S->bool) = q`;;
@@ -878,13 +2113,15 @@ let assert_def = new_definition
 let variant_def = new_definition
  `variant ((<<):S->S->bool) (q:S->bool) = q`;;
 
-let CORRECT_SEQ_VC = prove
+let CORRECT_SEQ_VC = Miz3_inline.prove
  (`!p q r c1 c2.
         monotonic c1 /\ correct p c1 r /\ correct r c2 q
         ==> correct p (c1 ;; assert r ;; c2) q`,
-  REWRITE_TAC[correct; sequence; monotonic; assert_def; o_THM] THEN SET_TAC[]);;
+  ("@binding:Tutorial/all.ml:881:4:CORRECT_SEQ_VC:0", {miz|!(p:?143739->bool) q r c1 c2. (monotonic c1 /\ correct p c1 r /\ correct r c2 q
+==> correct p (c1 ;; assert r ;; c2) q) by (REWRITE_TAC [correct; sequence; monotonic; assert_def; o_THM] THEN SET_TAC []);
+|miz}));;
 
-let CORRECT_WHILE_VC = prove
+let CORRECT_WHILE_VC = Miz3_inline.prove
  (`!(<<) p c q e invariant.
       monotonic c /\
       WF(<<) /\
@@ -893,17 +2130,40 @@ let CORRECT_WHILE_VC = prove
       (!X:S. correct (invariant INTER e INTER (\s. X = s)) c
                      (invariant INTER (\s. s << X)))
       ==> correct p (While e (assert invariant ;; variant(<<) ;; c)) q`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[sequence; variant_def; assert_def; o_DEF; ETA_AX] THEN
-  ASM_MESON_TAC[CORRECT_WHILE]);;
+  ("@binding:Tutorial/all.ml:887:4:CORRECT_WHILE_VC:0", {miz|!v p c q e invariant. (monotonic c /\
+WF v /\
+p SUBSET invariant /\
+((:S) DIFF e) INTER invariant SUBSET q /\
+(forall X.
+     correct (invariant INTER e INTER (\s. X = s)) c
+     (invariant INTER (\s. v s X)))
+==> correct p (While e (assert invariant ;; variant v ;; c)) q)
+proof
+  let << be S->S->bool;
+  let p be S->bool;
+  let c be (S->bool)->S->bool;
+  let q e invariant be S->bool;
+  assume monotonic c /\
+  WF (<<) /\
+  p SUBSET invariant /\
+  ((:S) DIFF e) INTER invariant SUBSET q /\
+  (forall X.
+       correct (invariant INTER e INTER (\s. X = s)) c
+       (invariant INTER (\s. s << X))) [hyp];
+qed by (REWRITE_TAC [sequence; variant_def; assert_def; o_DEF; ETA_AX] THEN ASM_MESON_TAC [CORRECT_WHILE]), hyp;
+|miz}));;
 
-let MONOTONIC_ASSERT = prove
+let MONOTONIC_ASSERT = Miz3_inline.prove
  (`monotonic (assert p)`,
-  REWRITE_TAC[assert_def; monotonic]);;
+  ("@binding:Tutorial/all.ml:900:4:MONOTONIC_ASSERT:0", {miz|parameter p be ?143843->bool;
+monotonic (assert p) by REWRITE_TAC [assert_def; monotonic];
+|miz}));;
 
-let MONOTONIC_VARIANT = prove
+let MONOTONIC_VARIANT = Miz3_inline.prove
  (`monotonic (variant p)`,
-  REWRITE_TAC[variant_def; monotonic]);;
+  ("@binding:Tutorial/all.ml:904:4:MONOTONIC_VARIANT:0", {miz|parameter p be ?143849->?143849->bool;
+monotonic (variant p) by REWRITE_TAC [variant_def; monotonic];
+|miz}));;
 
 let MONO_TAC =
   REPEAT(MATCH_MP_TAC MONOTONIC_WHILE ORELSE
@@ -969,29 +2229,41 @@ parse_as_infix("refines",(12,"right"));;
 let refines = new_definition
  `c2 refines c1 <=> !q. c1(q) SUBSET c2(q)`;;
 
-let REFINES_REFL = prove
+let REFINES_REFL = Miz3_inline.prove
  (`!c. c refines c`,
-  REWRITE_TAC[refines; SUBSET_REFL]);;
+  ("@binding:Tutorial/all.ml:972:4:REFINES_REFL:0", {miz|!(c:?158206->?158207->bool). (c refines c) by REWRITE_TAC [refines; SUBSET_REFL];
+|miz}));;
 
-let REFINES_TRANS = prove
+let REFINES_TRANS = Miz3_inline.prove
  (`!c1 c2 c3. c3 refines c2 /\ c2 refines c1 ==> c3 refines c1`,
-  REWRITE_TAC[refines] THEN MESON_TAC[SUBSET_TRANS]);;
+  ("@binding:Tutorial/all.ml:976:4:REFINES_TRANS:0", {miz|!(c1:?158227->?158228->bool) c2 c3. (c3 refines c2 /\ c2 refines c1 ==> c3 refines c1) by (REWRITE_TAC [refines] THEN MESON_TAC [SUBSET_TRANS]);
+|miz}));;
 
-let REFINES_CORRECT = prove
+let REFINES_CORRECT = Miz3_inline.prove
  (`correct p c1 q /\ c2 refines c1 ==> correct p c2 q`,
-  REWRITE_TAC[correct; refines] THEN MESON_TAC[SUBSET_TRANS]);;
+  ("@binding:Tutorial/all.ml:980:4:REFINES_CORRECT:0", {miz|parameter c1 c2 be ?158242->?158245->bool;
+parameter p be ?158245->bool;
+parameter q be ?158242;
+correct p c1 q /\ c2 refines c1 ==> correct p c2 q by (REWRITE_TAC [correct; refines] THEN MESON_TAC [SUBSET_TRANS]);
+|miz}));;
 
-let REFINES_WHILE = prove
+let REFINES_WHILE = Miz3_inline.prove
  (`c' refines c ==> While e c' refines While e c`,
-  REWRITE_TAC[refines; while_def; SUBSET; IN_ELIM_THM; IN] THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:984:4:REFINES_WHILE:0", {miz|parameter c' c be (?158272->bool)->?158272->bool;
+parameter e be ?158272->bool;
+c' refines c ==> While e c' refines While e c by (REWRITE_TAC [refines; while_def; SUBSET; IN_ELIM_THM; IN] THEN MESON_TAC []);
+|miz}));;
 
 let specification = new_definition
  `specification(p,q) r = if q SUBSET r then p else {}`;;
 
-let REFINES_SPECIFICATION = prove
+let REFINES_SPECIFICATION = Miz3_inline.prove
  (`c refines specification(p,q) ==> correct p c q`,
-  REWRITE_TAC[specification; correct; refines] THEN
-  MESON_TAC[SUBSET_REFL; SUBSET_EMPTY]);;
+  ("@binding:Tutorial/all.ml:991:4:REFINES_SPECIFICATION:0", {miz|parameter p be ?158300->bool;
+parameter c be (?158299->bool)->?158300->bool;
+parameter q be ?158299->bool;
+c refines specification (p,q) ==> correct p c q by (REWRITE_TAC [specification; correct; refines] THEN MESON_TAC [SUBSET_REFL; SUBSET_EMPTY]);
+|miz}));;
 
 (* ========================================================================= *)
 (* Number theory                                                             *)
@@ -1007,101 +2279,262 @@ let FERMAT_PRIME_CONV n =
   let tm = subst [mk_small_numeral n,`x:num`] `prime(2 EXP (2 EXP x) + 1)` in
   (RAND_CONV NUM_REDUCE_CONV THENC PRIME_CONV) tm;;
 
-FERMAT_PRIME_CONV 0;;
-FERMAT_PRIME_CONV 1;;
-FERMAT_PRIME_CONV 2;;
-FERMAT_PRIME_CONV 3;;
-FERMAT_PRIME_CONV 4;;
-FERMAT_PRIME_CONV 5;;
-FERMAT_PRIME_CONV 6;;
-FERMAT_PRIME_CONV 7;;
-FERMAT_PRIME_CONV 8;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1010:0:__miz3_expression_1010_0:0" {miz|prime (2 EXP (2 EXP 0) + 1) = T [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 0);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1011:0:__miz3_expression_1011_0:0" {miz|prime (2 EXP (2 EXP 1) + 1) = T [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 1);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1012:0:__miz3_expression_1012_0:0" {miz|prime (2 EXP (2 EXP 2) + 1) = T [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 2);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1013:0:__miz3_expression_1013_0:0" {miz|prime (2 EXP (2 EXP 3) + 1) = T [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 3);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1014:0:__miz3_expression_1014_0:0" {miz|prime (2 EXP (2 EXP 4) + 1) = T [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 4);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1015:0:__miz3_expression_1015_0:0" {miz|prime (2 EXP (2 EXP 5) + 1) = F [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 5);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1016:0:__miz3_expression_1016_0:0" {miz|prime (2 EXP (2 EXP 6) + 1) = F [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 6);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1017:0:__miz3_expression_1017_0:0" {miz|prime (2 EXP (2 EXP 7) + 1) = F [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 7);
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1018:0:__miz3_expression_1018_0:0" {miz|prime (2 EXP (2 EXP 8) + 1) = F [1] by ACCEPT_TAC (FERMAT_PRIME_CONV 8);
+|miz});;
 
-let CONG_TRIVIAL = prove
+let CONG_TRIVIAL = Miz3_inline.prove
  (`!x y. n divides x /\ n divides y ==> (x == y) (mod n)`,
-  MESON_TAC[CONG_0; CONG_SYM; CONG_TRANS]);;
+  ("@binding:Tutorial/all.ml:1020:4:CONG_TRIVIAL:0", {miz|parameter n be num;
+forall x y. n divides x /\ n divides y ==> (x == y) (mod n) by MESON_TAC [CONG_0; CONG_SYM; CONG_TRANS];
+|miz}));;
 
 let LITTLE_CHECK_CONV tm =
   EQT_ELIM((RATOR_CONV(LAND_CONV NUM_EXP_CONV) THENC CONG_CONV) tm);;
 
-LITTLE_CHECK_CONV `(9 EXP 8 == 9) (mod 3)`;;
-LITTLE_CHECK_CONV `(9 EXP 3 == 9) (mod 3)`;;
-LITTLE_CHECK_CONV `(10 EXP 7 == 10) (mod 7)`;;
-LITTLE_CHECK_CONV `(2 EXP 7 == 2) (mod 7)`;;
-LITTLE_CHECK_CONV `(777 EXP 13 == 777) (mod 13)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1027:0:__miz3_expression_1027_0:0" {miz|(9 EXP 8 == 9) (mod 3) by LITTLE_CHECK_CONV;
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1028:0:__miz3_expression_1028_0:0" {miz|(9 EXP 3 == 9) (mod 3) by LITTLE_CHECK_CONV;
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1029:0:__miz3_expression_1029_0:0" {miz|(10 EXP 7 == 10) (mod 7) by LITTLE_CHECK_CONV;
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1030:0:__miz3_expression_1030_0:0" {miz|(2 EXP 7 == 2) (mod 7) by LITTLE_CHECK_CONV;
+|miz});;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1031:0:__miz3_expression_1031_0:0" {miz|(777 EXP 13 == 777) (mod 13) by LITTLE_CHECK_CONV;
+|miz});;
 
-let DIVIDES_FACT_PRIME = prove
+let DIVIDES_FACT_PRIME = Miz3_inline.prove
  (`!p. prime p ==> !n. p divides (FACT n) <=> p <= n`,
-  GEN_TAC THEN DISCH_TAC THEN INDUCT_TAC THEN REWRITE_TAC[FACT; LE] THENL
-   [ASM_MESON_TAC[DIVIDES_ONE; PRIME_0; PRIME_1];
-    ASM_MESON_TAC[PRIME_DIVPROD_EQ; DIVIDES_LE; NOT_SUC; DIVIDES_REFL;
-                  ARITH_RULE `~(p <= n) /\ p <= SUC n ==> p = SUC n`]]);;
+  ("@binding:Tutorial/all.ml:1033:4:DIVIDES_FACT_PRIME:0", {miz|forall p. prime p ==> (forall n. p divides FACT n <=> p <= n)
+proof
+  let p be num;
+  assume prime p [hyp];
+  p divides FACT 0 <=> p <= 0 [base] by (REWRITE_TAC [FACT; LE] THEN ASM_MESON_TAC [DIVIDES_ONE; PRIME_0; PRIME_1]), hyp;
+  now [step]
+    let n be num;
+    assume p divides FACT n <=> p <= n [hyp2];
+    thus p divides FACT (SUC n) <=> p <= SUC n
+    proof
+      p divides SUC n * FACT n <=> p = SUC n \/ p <= n [sufficient] by ASM_MESON_TAC
+        [PRIME_DIVPROD_EQ;
+        DIVIDES_LE;
+        NOT_SUC;
+        DIVIDES_REFL;
+        ARITH_RULE `~(p <= n) /\ p <= SUC n ==> p = SUC n`], hyp, hyp2;
+    qed by REWRITE_TAC [FACT; LE], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let DIVIDES_BINOM_PRIME = prove
+let DIVIDES_BINOM_PRIME = Miz3_inline.prove
  (`!n p. prime p /\ 0 < n /\ n < p ==> p divides binom(p,n)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(AP_TERM `(divides) p` (SPECL [`p - n`; `n:num`] BINOM_FACT)) THEN
-  ASM_SIMP_TAC[DIVIDES_FACT_PRIME; PRIME_DIVPROD_EQ; SUB_ADD; LT_IMP_LE] THEN
-  ASM_REWRITE_TAC[GSYM NOT_LT; LT_REFL] THEN
-  ASM_SIMP_TAC[ARITH_RULE `0 < n /\ n < p ==> p - n < p`]);;
+  ("@binding:Tutorial/all.ml:1040:4:DIVIDES_BINOM_PRIME:0", {miz|forall n p. prime p /\ 0 < n /\ n < p ==> p divides binom (p,n)
+proof
+  let n p be num;
+  assume prime p /\ 0 < n /\ n < p [hyp];
+  (p <= p - n \/ p <= n \/ p divides binom (p,n) <=> p <= p)
+  ==> p divides binom (p,n) [sufficient2] by (ASM_REWRITE_TAC [GSYM NOT_LT; LT_REFL] THEN ASM_SIMP_TAC [ARITH_RULE `0 < n /\ n < p ==> p - n < p`]), hyp;
+  (p divides FACT (p - n) * FACT n * binom (p - n + n,n) <=>
+   p divides FACT (p - n + n))
+  ==> p divides binom (p,n) [sufficient] by ASM_SIMP_TAC [DIVIDES_FACT_PRIME; PRIME_DIVPROD_EQ; SUB_ADD; LT_IMP_LE], hyp, sufficient2;
+qed by MP_TAC
+  (AP_TERM `(divides) p`
+     (SPECL [`(p:num) - (n:num)`; `n:num`] BINOM_FACT)), hyp, sufficient;
+|miz}));;
 
-let DIVIDES_NSUM = prove
+let DIVIDES_NSUM = Miz3_inline.prove
  (`!m n. (!i. m <= i /\ i <= n ==> p divides f(i)) ==> p divides nsum(m..n) f`,
-  GEN_TAC THEN INDUCT_TAC THEN ASM_REWRITE_TAC[NSUM_CLAUSES_NUMSEG] THEN
-  ASM_MESON_TAC[LE; LE_TRANS; DIVIDES_0; DIVIDES_ADD; LE_REFL]);;
+  ("@binding:Tutorial/all.ml:1048:4:DIVIDES_NSUM:0", {miz|parameter p be num;
+parameter f be num->num;
+!m n. ((forall i. m <= i /\ i <= n ==> p divides f i)
+==> p divides nsum (m..n) f)
+proof
+  let m be num;
+  (forall i. m <= i /\ i <= 0 ==> p divides f i)
+  ==> p divides nsum (m..0) f [base] by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ASM_MESON_TAC [LE; LE_TRANS; DIVIDES_0; DIVIDES_ADD; LE_REFL]);
+  now [step]
+    let n be num;
+    assume (forall i. m <= i /\ i <= n ==> p divides f i)
+    ==> p divides nsum (m..n) f [hyp];
+    thus (forall i. m <= i /\ i <= SUC n ==> p divides f i)
+    ==> p divides nsum (m..SUC n) f by (ASM_REWRITE_TAC [NSUM_CLAUSES_NUMSEG] THEN ASM_MESON_TAC [LE; LE_TRANS; DIVIDES_0; DIVIDES_ADD; LE_REFL]), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let FLT_LEMMA = prove
+let FLT_LEMMA = Miz3_inline.prove
  (`!p a b. prime p ==> ((a + b) EXP p == a EXP p + b EXP p) (mod p)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[BINOMIAL_THEOREM] THEN
-  SUBGOAL_THEN `1 <= p /\ 0 < p` STRIP_ASSUME_TAC THENL
-   [FIRST_ASSUM(MP_TAC o MATCH_MP PRIME_IMP_NZ) THEN ARITH_TAC; ALL_TAC] THEN
-  ASM_SIMP_TAC[NSUM_CLAUSES_LEFT; LE_0; ARITH; NSUM_CLAUSES_RIGHT] THEN
-  REWRITE_TAC[SUB_0; SUB_REFL; EXP; binom; BINOM_REFL; MULT_CLAUSES] THEN
-  GEN_REWRITE_TAC LAND_CONV [ARITH_RULE `a + b = (b + 0) + a`] THEN
-  REPEAT(MATCH_MP_TAC CONG_ADD THEN REWRITE_TAC[CONG_REFL]) THEN
-  REWRITE_TAC[CONG_0] THEN MATCH_MP_TAC DIVIDES_NSUM THEN
-  ASM_MESON_TAC[DIVIDES_RMUL; DIVIDES_BINOM_PRIME; ARITH_RULE
-   `0 < p /\ 1 <= i /\ i <= p - 1 ==> 0 < i /\ i < p`]);;
+  ("@binding:Tutorial/all.ml:1053:4:FLT_LEMMA:0", {miz|forall p a b. prime p ==> ((a + b) EXP p == a EXP p + b EXP p) (mod p)
+proof
+  let p a b be num;
+  assume prime p [hyp];
+  1 <= p /\ 0 < p [first]
+  proof
+    ~(p = 0) [fact] by MATCH_MP PRIME_IMP_NZ, hyp;
+    ~(p = 0) ==> 1 <= p /\ 0 < p [sufficient2] by ARITH_TAC, hyp;
+  qed by MATCH_MP_TAC, sufficient2, fact;
+  now [second]
+    assume 1 <= p [hyp2];
+    assume 0 < p [hyp3];
+    thus (nsum (0..p) (\k. binom (p,k) * a EXP k * b EXP (p - k)) ==
+     a EXP p + b EXP p)
+    (mod p)
+    proof
+      forall i.
+          1 <= i /\ i <= p - 1
+          ==> p divides (\k. binom (p,k) * a EXP k * b EXP (p - k)) i [sufficient8] by ASM_MESON_TAC
+        [DIVIDES_RMUL;
+        DIVIDES_BINOM_PRIME;
+        ARITH_RULE
+          `0 < p /\ 1 <= i /\ i <= p - 1 ==> 0 < i /\ i < p`], hyp, hyp2, hyp3;
+      p divides nsum (1..p - 1) (\k. binom (p,k) * a EXP k * b EXP (p - k)) [sufficient7] by MATCH_MP_TAC DIVIDES_NSUM, sufficient8;
+      (nsum (1..p - 1) (\k. binom (p,k) * a EXP k * b EXP (p - k)) == 0)
+      (mod p) [sufficient6] by REWRITE_TAC [CONG_0], sufficient7;
+      ((b EXP p +
+        nsum (1..p - 1) (\k. binom (p,k) * a EXP k * b EXP (p - k))) +
+       a EXP p ==
+       (b EXP p + 0) + a EXP p)
+      (mod p) [sufficient5] by REPEAT (then_ (MATCH_MP_TAC CONG_ADD) (REWRITE_TAC [CONG_REFL])), hyp, hyp2, hyp3, sufficient6;
+      ((b EXP p +
+        nsum (1..p - 1) (\k. binom (p,k) * a EXP k * b EXP (p - k))) +
+       a EXP p ==
+       a EXP p + b EXP p)
+      (mod p) [sufficient4] by GEN_REWRITE_TAC LAND_CONV [ARITH_RULE `a + b = (b + 0) + a`], hyp, hyp2, hyp3, sufficient5;
+      ((binom (p,0) * a EXP 0 * b EXP (p - 0) +
+        nsum (1..p - 1) (\k. binom (p,k) * a EXP k * b EXP (p - k))) +
+       binom (p,p) * a EXP p * b EXP (p - p) ==
+       a EXP p + b EXP p)
+      (mod p) [sufficient3] by REWRITE_TAC [SUB_0; SUB_REFL; EXP; binom; BINOM_REFL; MULT_CLAUSES], sufficient4;
+    qed by ASM_SIMP_TAC [NSUM_CLAUSES_LEFT; LE_0; ARITH; NSUM_CLAUSES_RIGHT], hyp, hyp2, hyp3, sufficient3;
+  end;
+  (nsum (0..p) (\k. binom (p,k) * a EXP k * b EXP (p - k)) ==
+   a EXP p + b EXP p)
+  (mod p) [sufficient] by SUBGOAL_THEN `1 <= p /\ 0 < p` STRIP_ASSUME_TAC, hyp, first, second;
+qed by REWRITE_TAC [BINOMIAL_THEOREM], sufficient;
+|miz}));;
 
-let FERMAT_LITTLE = prove
+let FERMAT_LITTLE = Miz3_inline.prove
  (`!p a. prime p ==> (a EXP p == a) (mod p)`,
-  GEN_TAC THEN REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN DISCH_TAC THEN
-  INDUCT_TAC THENL
-   [ASM_MESON_TAC[EXP_EQ_0; CONG_REFL; PRIME_0];
-    ASM_MESON_TAC[ADD1; FLT_LEMMA; EXP_ONE; CONG_ADD; CONG_TRANS; CONG_REFL]]);;
+  ("@binding:Tutorial/all.ml:1066:4:FERMAT_LITTLE:0", {miz|forall p a. prime p ==> (a EXP p == a) (mod p)
+proof
+  let p be num;
+  prime p ==> (forall a. (a EXP p == a) (mod p)) [sufficient]
+  proof
+    assume prime p [hyp];
+    (0 EXP p == 0) (mod p) [base] by ASM_MESON_TAC [EXP_EQ_0; CONG_REFL; PRIME_0], hyp;
+    now [step]
+      let a be num;
+      assume (a EXP p == a) (mod p) [hyp2];
+      thus (SUC a EXP p == SUC a) (mod p) by ASM_MESON_TAC [ADD1; FLT_LEMMA; EXP_ONE; CONG_ADD; CONG_TRANS; CONG_REFL], hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let FERMAT_LITTLE_COPRIME = prove
+let FERMAT_LITTLE_COPRIME = Miz3_inline.prove
  (`!p a. prime p /\ coprime(a,p) ==> (a EXP (p - 1) == 1) (mod p)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC CONG_MULT_LCANCEL THEN
-  EXISTS_TAC `a:num` THEN ASM_REWRITE_TAC[GSYM(CONJUNCT2 EXP)] THEN
-  ASM_SIMP_TAC[PRIME_IMP_NZ; ARITH_RULE `~(p = 0) ==> SUC(p - 1) = p`] THEN
-  ASM_SIMP_TAC[FERMAT_LITTLE; MULT_CLAUSES]);;
+  ("@binding:Tutorial/all.ml:1073:4:FERMAT_LITTLE_COPRIME:0", {miz|forall p a. prime p /\ coprime (a,p) ==> (a EXP (p - 1) == 1) (mod p)
+proof
+  let p a be num;
+  assume prime p /\ coprime (a,p) [hyp];
+  exists a'. coprime (a',p) /\ (a' * a EXP (p - 1) == a' * 1) (mod p) [sufficient]
+  proof
+    take a;
+    (a EXP SUC (p - 1) == a * 1) (mod p) [sufficient2] by ASM_SIMP_TAC [PRIME_IMP_NZ; ARITH_RULE `~(p = 0) ==> SUC(p - 1) = p`; FERMAT_LITTLE; MULT_CLAUSES], hyp;
+  qed by ASM_REWRITE_TAC [GSYM (CONJUNCT2 EXP)], hyp, sufficient2;
+qed by MATCH_MP_TAC CONG_MULT_LCANCEL, sufficient;
+|miz}));;
 
-let FERMAT_LITTLE_VARIANT = prove
+let FERMAT_LITTLE_VARIANT = Miz3_inline.prove
  (`!p a. prime p ==> (a EXP (1 + m * (p - 1)) == a) (mod p)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(DISJ_CASES_TAC o SPEC `a:num` o MATCH_MP PRIME_COPRIME_STRONG)
-  THENL [ASM_MESON_TAC[CONG_TRIVIAL; ADD_AC; ADD1; DIVIDES_REXP_SUC];
-         ALL_TAC] THEN
-  GEN_REWRITE_TAC LAND_CONV [ARITH_RULE `a = a * 1`] THEN
-  REWRITE_TAC[EXP_ADD; EXP_1] THEN MATCH_MP_TAC CONG_MULT THEN
-  REWRITE_TAC[GSYM EXP_EXP; CONG_REFL] THEN
-  ASM_MESON_TAC[COPRIME_SYM; COPRIME_EXP; PHI_PRIME; FERMAT_LITTLE_COPRIME]);;
+  ("@binding:Tutorial/all.ml:1080:4:FERMAT_LITTLE_VARIANT:0", {miz|parameter m be num;
+forall p a. prime p ==> (a EXP (1 + m * (p - 1)) == a) (mod p)
+proof
+  let p a be num;
+  assume prime p [hyp];
+  now [first]
+    assume p divides a [hyp2];
+    thus (a EXP (1 + m * (p - 1)) == a) (mod p) by ASM_MESON_TAC [CONG_TRIVIAL; ADD_AC; ADD1; DIVIDES_REXP_SUC], hyp, hyp2;
+  end;
+  now [second]
+    assume coprime (p,a) [hyp3];
+    thus (a EXP (1 + m * (p - 1)) == a) (mod p)
+    proof
+      (a == a) (mod p) /\ (a EXP (m * (p - 1)) == 1) (mod p) [sufficient3] by (REWRITE_TAC [GSYM EXP_EXP; CONG_REFL] THEN ASM_MESON_TAC [COPRIME_SYM; COPRIME_EXP; PHI_PRIME; FERMAT_LITTLE_COPRIME]), hyp, hyp3;
+      (a * a EXP (m * (p - 1)) == a * 1) (mod p) [sufficient2] by MATCH_MP_TAC CONG_MULT, sufficient3;
+      (a EXP (1 + m * (p - 1)) == a * 1) (mod p) [sufficient] by REWRITE_TAC [EXP_ADD; EXP_1], sufficient2;
+    qed by GEN_REWRITE_TAC LAND_CONV [ARITH_RULE `a = a * 1`], hyp, hyp3, sufficient;
+  end;
+qed by FIRST_ASSUM
+  ((o) ((o) DISJ_CASES_TAC (SPEC `a:num`))
+     (MATCH_MP PRIME_COPRIME_STRONG)), hyp, first, second;
+|miz}));;
 
-let RSA = prove
+let RSA = Miz3_inline.prove
  (`prime p /\ prime q /\ ~(p = q) /\
    (d * e == 1) (mod ((p - 1) * (q - 1))) /\
    plaintext < p * q /\ (ciphertext = (plaintext EXP e) MOD (p * q))
    ==> (plaintext = (ciphertext EXP d) MOD (p * q))`,
-  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_SIMP_TAC[MOD_EXP_MOD; MULT_EQ_0; PRIME_IMP_NZ; EXP_EXP] THEN
-  SUBGOAL_THEN `(plaintext == plaintext EXP (e * d)) (mod (p * q))` MP_TAC THENL
-   [ALL_TAC; ASM_SIMP_TAC[CONG; MULT_EQ_0; PRIME_IMP_NZ; MOD_LT]] THEN
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [MULT_SYM] THEN
-  FIRST_X_ASSUM(DISJ_CASES_TAC o GEN_REWRITE_RULE I [CONG_TO_1]) THENL
-   [ASM_MESON_TAC[MULT_EQ_1; ARITH_RULE `p - 1 = 1 <=> p = 2`]; ALL_TAC] THEN
-  MATCH_MP_TAC CONG_CHINESE THEN ASM_SIMP_TAC[DISTINCT_PRIME_COPRIME] THEN
-  ASM_MESON_TAC[FERMAT_LITTLE_VARIANT; MULT_AC; CONG_SYM]);;
+  ("@binding:Tutorial/all.ml:1091:4:RSA:0", {miz|parameter e plaintext ciphertext d p q be num;
+prime p /\
+prime q /\
+~(p = q) /\
+(d * e == 1) (mod ((p - 1) * (q - 1))) /\
+plaintext < p * q /\
+ciphertext = plaintext EXP e MOD (p * q)
+==> plaintext = ciphertext EXP d MOD (p * q)
+proof
+  assume prime p /\
+  prime q /\
+  ~(p = q) /\
+  (d * e == 1) (mod ((p - 1) * (q - 1))) /\
+  plaintext < p * q /\
+  ciphertext = plaintext EXP e MOD (p * q) [hyp];
+  prime p [part] by MESON_TAC, hyp;
+  prime q [part2] by MESON_TAC, hyp;
+  ~(p = q) [part3] by MESON_TAC, hyp;
+  (d * e == 1) (mod ((p - 1) * (q - 1))) [part4] by MESON_TAC, hyp;
+  plaintext < p * q [part5] by MESON_TAC, hyp;
+  ciphertext = plaintext EXP e MOD (p * q) [part6] by MESON_TAC, hyp;
+  (plaintext == plaintext EXP (e * d)) (mod (p * q)) [first]
+  proof
+    now [first2]
+      assume d * e = 0 /\ (p - 1) * (q - 1) = 1 [hyp2];
+      thus (plaintext == plaintext EXP (d * e)) (mod (p * q)) by ASM_MESON_TAC [MULT_EQ_1; ARITH_RULE `p - 1 = 1 <=> p = 2`], part, part2, part3, part5, part6, hyp2;
+    end;
+    now [second]
+      assume exists m. d * e = 1 + m * (p - 1) * (q - 1) [hyp3];
+      thus (plaintext == plaintext EXP (d * e)) (mod (p * q))
+      proof
+        coprime (p,q) /\
+        (plaintext == plaintext EXP (d * e)) (mod p) /\
+        (plaintext == plaintext EXP (d * e)) (mod q) [sufficient4] by (ASM_SIMP_TAC [DISTINCT_PRIME_COPRIME] THEN ASM_MESON_TAC [FERMAT_LITTLE_VARIANT; MULT_AC; CONG_SYM]), part, part2, part3, part5, part6, hyp3;
+      qed by MATCH_MP_TAC CONG_CHINESE, sufficient4;
+    end;
+    (plaintext == plaintext EXP (d * e)) (mod (p * q)) [sufficient3] by FIRST_X_ASSUM ((o) DISJ_CASES_TAC (GEN_REWRITE_RULE I [CONG_TO_1])), part, part2, part3, part4, part5, part6, first2, second;
+  qed by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [MULT_SYM], part, part2, part3, part4, part5, part6, sufficient3;
+  (plaintext == plaintext EXP (e * d)) (mod (p * q))
+  ==> plaintext = plaintext EXP (e * d) MOD (p * q) [second2] by part, part2, part3, part4, part5, part6 from ASM_SIMP_TAC [CONG; MULT_EQ_0; PRIME_IMP_NZ; MOD_LT];
+  plaintext = plaintext EXP (e * d) MOD (p * q) [sufficient2] by SUBGOAL_THEN
+    `(plaintext == plaintext EXP (e * d)) (mod (p * q))` MP_TAC, part, part2, part3, part4, part5, part6, first, second2;
+  plaintext = (plaintext EXP e MOD (p * q)) EXP d MOD (p * q) [sufficient] by ASM_SIMP_TAC [MOD_EXP_MOD; MULT_EQ_0; PRIME_IMP_NZ; EXP_EXP], part, part2, part3, part4, part5, part6, sufficient2;
+qed by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* Real analysis                                                             *)
@@ -1115,26 +2548,58 @@ let cheb = define
   (!x. cheb 1 x = x) /\
   (!n x. cheb (n + 2) x = &2 * x * cheb (n + 1) x - cheb n x)`;;
 
-let CHEB_INDUCT = prove
+let CHEB_INDUCT = Miz3_inline.prove
  (`!P. P 0 /\ P 1 /\ (!n. P n /\ P(n + 1) ==> P(n + 2)) ==> !n. P n`,
-  GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `!n. P n /\ P(n + 1)` (fun th -> MESON_TAC[th]) THEN
-  INDUCT_TAC THEN ASM_SIMP_TAC[ADD1; GSYM ADD_ASSOC] THEN
-  ASM_SIMP_TAC[ARITH]);;
+  ("@binding:Tutorial/all.ml:1118:4:CHEB_INDUCT:0", {miz|!P. (P 0 /\ P 1 /\ (forall n. P n /\ P (n + 1) ==> P (n + 2))
+==> (forall n. P n))
+proof
+  let P be num->bool;
+  assume P 0 /\ P 1 /\ (forall n. P n /\ P (n + 1) ==> P (n + 2)) [hyp];
+  P 0 /\ P (0 + 1) [base] by ASM_SIMP_TAC [ADD1; GSYM ADD_ASSOC; ARITH], hyp;
+  now [step]
+    let n be num;
+    assume P n /\ P (n + 1) [hyp2];
+    thus P (SUC n) /\ P (SUC n + 1) by (ASM_SIMP_TAC [ADD1; GSYM ADD_ASSOC] THEN ASM_SIMP_TAC [ARITH]), hyp, hyp2;
+  end;
+  forall n. P n /\ P (n + 1) [sufficient] by INDUCT_TAC, base, step;
+qed by SUBGOAL_THEN `!n. P n /\ P(n + 1)` (fun th -> MESON_TAC [th]), hyp, sufficient;
+|miz}));;
 
-let CHEB_COS = prove
+let CHEB_COS = Miz3_inline.prove
  (`!n x. cheb n (cos x) = cos(&n * x)`,
-  MATCH_MP_TAC CHEB_INDUCT THEN
-  REWRITE_TAC[cheb; REAL_MUL_LZERO; REAL_MUL_LID; COS_0] THEN
-  REPEAT STRIP_TAC THEN
-  ASM_REWRITE_TAC[GSYM REAL_OF_NUM_ADD; REAL_MUL_LID; REAL_ADD_RDISTRIB] THEN
-  REWRITE_TAC[COS_ADD; COS_DOUBLE; SIN_DOUBLE] THEN
-  MP_TAC(SPEC `x:real` SIN_CIRCLE) THEN CONV_TAC REAL_RING);;
+  ("@binding:Tutorial/all.ml:1125:4:CHEB_COS:0", {miz|forall n x. cheb n (cos x) = cos (&n * x)
+proof
+  forall n.
+      (forall x. cheb n (cos x) = cos (&n * x)) /\
+      (forall x. cheb (n + 1) (cos x) = cos (&(n + 1) * x))
+      ==> (forall x.
+               &2 * cos x * cheb (n + 1) (cos x) - cheb n (cos x) =
+               cos (&(n + 2) * x)) [sufficient2]
+  proof
+    let n be num;
+    assume (forall x. cheb n (cos x) = cos (&n * x)) /\
+    (forall x. cheb (n + 1) (cos x) = cos (&(n + 1) * x)) [hyp];
+    let x be real;
+    &2 * cos x * (cos (&n * x) * cos x - sin (&n * x) * sin x) -
+    cos (&n * x) =
+    cos (&n * x) * (cos x pow 2 - sin x pow 2) -
+    sin (&n * x) * &2 * sin x * cos x [sufficient4] by (MP_TAC (SPEC `x:real` SIN_CIRCLE) THEN CONV_TAC REAL_RING), hyp;
+    &2 * cos x * cos (&n * x + x) - cos (&n * x) = cos (&n * x + &2 * x) [sufficient3] by REWRITE_TAC [COS_ADD; COS_DOUBLE; SIN_DOUBLE], sufficient4;
+  qed by ASM_REWRITE_TAC [GSYM REAL_OF_NUM_ADD; REAL_MUL_LID; REAL_ADD_RDISTRIB], hyp, sufficient3;
+  (forall x. cheb 0 (cos x) = cos (&0 * x)) /\
+  (forall x. cheb 1 (cos x) = cos (&1 * x)) /\
+  (forall n.
+       (forall x. cheb n (cos x) = cos (&n * x)) /\
+       (forall x. cheb (n + 1) (cos x) = cos (&(n + 1) * x))
+       ==> (forall x. cheb (n + 2) (cos x) = cos (&(n + 2) * x))) [sufficient] by REWRITE_TAC [cheb; REAL_MUL_LZERO; REAL_MUL_LID; COS_0], sufficient2;
+qed by MATCH_MP_TAC CHEB_INDUCT, sufficient;
+|miz}));;
 
-let CHEB_RIPPLE = prove
+let CHEB_RIPPLE = Miz3_inline.prove
  (`!x. abs(x) <= &1 ==> abs(cheb n x) <= &1`,
-  REWRITE_TAC[GSYM REAL_BOUNDS_LE] THEN
-  MESON_TAC[CHEB_COS; ACS_COS; COS_BOUNDS]);;
+  ("@binding:Tutorial/all.ml:1134:4:CHEB_RIPPLE:0", {miz|parameter n be num;
+forall x. abs x <= &1 ==> abs (cheb n x) <= &1 by (REWRITE_TAC [GSYM REAL_BOUNDS_LE] THEN MESON_TAC [CHEB_COS; ACS_COS; COS_BOUNDS]);
+|miz}));;
 
 let NUM_ADD2_CONV =
   let add_tm = `(+):num->num->num`
@@ -1156,7 +2621,14 @@ let CHEB_CONV =
      REAL_POLY_CONV)) tm in
   conv;;
 
-CHEB_CONV `cheb 8 x`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:1159:0:__miz3_expression_1159_0:0" {miz|parameter x be real;
+cheb 8 x =
+&128 * x pow 8 +
+-- &256 * x pow 6 +
+&160 * x pow 4 +
+-- &32 * x pow 2 +
+&1 by CHEB_CONV `cheb 8 x`;
+|miz});;
 
 let CHEB_2N1 = prove
  (`!n x. ((x - &1) * (cheb (2 * n + 1) x - &1) =
@@ -1174,24 +2646,75 @@ let CHEB_2N1 = prove
                 cheb])) THEN
   CONV_TAC REAL_RING);;
 
-let IVT_LEMMA1 = prove
+let IVT_LEMMA1 = Miz3_inline.prove
  (`!f. (!x. f contl x)
        ==> !x y. f(x) <= &0 /\ &0 <= f(y) ==> ?x. f(x) = &0`,
-  ASM_MESON_TAC[IVT; IVT2; REAL_LE_TOTAL]);;
+  ("@binding:Tutorial/all.ml:1177:4:IVT_LEMMA1:0", {miz|forall f.
+    (forall x. f contl x)
+    ==> (forall x y. f x <= &0 /\ &0 <= f y ==> (exists x. f x = &0)) by ASM_MESON_TAC [IVT; IVT2; REAL_LE_TOTAL];
+|miz}));;
 
-let IVT_LEMMA2 = prove
+let IVT_LEMMA2 = Miz3_inline.prove
  (`!f. (!x. f contl x) /\ (?x. f(x) <= x) /\ (?y. y <= f(y)) ==> ?x. f(x) = x`,
-  REPEAT STRIP_TAC THEN MP_TAC(SPEC `\x. f x - x` IVT_LEMMA1) THEN
-  ASM_SIMP_TAC[CONT_SUB; CONT_X] THEN
-  SIMP_TAC[REAL_LE_SUB_LADD; REAL_LE_SUB_RADD; REAL_SUB_0; REAL_ADD_LID] THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:1182:4:IVT_LEMMA2:0", {miz|!f. ((forall x. f contl x) /\ (exists x. f x <= x) /\ (exists y. y <= f y)
+==> (exists x. f x = x))
+proof
+  now [sufficient]
+    let y x be real;
+    let f be real->real;
+    assume forall x. f contl x [hyp];
+    assume f x <= x [hyp2];
+    assume y <= f y [hyp3];
+    thus exists x. f x = x
+    proof
+      (forall x y.
+           f x - x <= &0 /\ &0 <= f y - y ==> (exists x. f x - x = &0))
+      ==> (exists x. f x = x) [sufficient3] by (SIMP_TAC [REAL_LE_SUB_LADD; REAL_LE_SUB_RADD; REAL_SUB_0; REAL_ADD_LID] THEN ASM_MESON_TAC []), hyp, hyp2, hyp3;
+      ((forall x. (\x. f x - x) contl x)
+       ==> (forall x y.
+                (\x. f x - x) x <= &0 /\ &0 <= (\x. f x - x) y
+                ==> (exists x. (\x. f x - x) x = &0)))
+      ==> (exists x. f x = x) [sufficient2] by ASM_SIMP_TAC [CONT_SUB; CONT_X], hyp, hyp2, hyp3, sufficient3;
+    qed by MP_TAC (SPEC `\x. f x - x` IVT_LEMMA1), hyp, hyp2, hyp3, sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, sufficient;
+|miz}));;
 
-let SARKOVSKII_TRIVIAL = prove
+let SARKOVSKII_TRIVIAL = Miz3_inline.prove
  (`!f:real->real. (!x. f contl x) /\ (?x. f(f(f(x))) = x) ==> ?x. f(x) = x`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC IVT_LEMMA2 THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THEN MATCH_MP_TAC
-   (MESON[] `P x \/ P (f x) \/ P (f(f x)) ==> ?x:real. P x`) THEN
-  FIRST_ASSUM(UNDISCH_TAC o check is_eq o concl) THEN REAL_ARITH_TAC);;
+  ("@binding:Tutorial/all.ml:1189:4:SARKOVSKII_TRIVIAL:0", {miz|forall f.
+    (forall x. f contl x) /\ (exists x. f (f (f x)) = x)
+    ==> (exists x. f x = x)
+proof
+  now [sufficient]
+    let x be real;
+    let f be real->real;
+    assume forall x. f contl x [hyp];
+    assume f (f (f x)) = x [hyp2];
+    thus exists x. f x = x
+    proof
+      (exists x. f x <= x) /\ (exists y. y <= f y) [sufficient3]
+      proof
+        thus exists x. f x <= x
+        proof
+          f (f (f x)) = x
+          ==> f x <= x \/ f (f x) <= f x \/ f (f (f x)) <= f (f x) [sufficient7] by REAL_ARITH_TAC, hyp;
+          f x <= x \/ f (f x) <= f x \/ f (f (f x)) <= f (f x) [sufficient6] by MATCH_MP_TAC, sufficient7, hyp2;
+        qed by MATCH_MP_TAC
+          (MESON [] `P x \/ P (f x) \/ P (f(f x)) ==> ?x:real. P x`), sufficient6;
+        thus exists y. y <= f y
+        proof
+          f (f (f x)) = x
+          ==> x <= f x \/ f x <= f (f x) \/ f (f x) <= f (f (f x)) [sufficient5] by REAL_ARITH_TAC, hyp;
+          x <= f x \/ f x <= f (f x) \/ f (f x) <= f (f (f x)) [sufficient4] by MATCH_MP_TAC, sufficient5, hyp2;
+        qed by MATCH_MP_TAC
+          (MESON [] `P x \/ P (f x) \/ P (f(f x)) ==> ?x:real. P x`), sufficient4;
+      end;
+      (forall x. f contl x) /\ (exists x. f x <= x) /\ (exists y. y <= f y) [sufficient2] by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
+    qed by MATCH_MP_TAC IVT_LEMMA2, sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* Embedding of logics                                                       *)
@@ -1260,59 +2783,372 @@ let MODAL_TAC =
 
 let MODAL_RULE tm = prove(tm,MODAL_TAC);;
 
-let TAUT_1 = MODAL_RULE `L |= Box True`;;
-let TAUT_2 = MODAL_RULE `L |= Box(A --> B) --> Box A --> Box B`;;
-let TAUT_3 = MODAL_RULE `L |= Diamond(A --> B) --> Box A --> Diamond B`;;
-let TAUT_4 = MODAL_RULE `L |= Box(A --> B) --> Diamond A --> Diamond B`;;
-let TAUT_5 = MODAL_RULE `L |= Box(A && B) --> Box A && Box B`;;
-let TAUT_6 = MODAL_RULE `L |= Diamond(A || B) --> Diamond A || Diamond B`;;
+let TAUT_1 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1263:4:TAUT_1:0" {miz|parameter L be (?194988->bool)#(?194988->?194988->bool)->bool;
+L |= Box True by MODAL_RULE;
+|miz});;
+let TAUT_2 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1264:4:TAUT_2:0" {miz|parameter L be (?194993->bool)#(?194993->?194993->bool)->bool;
+parameter A B be form;
+L |= Box (A --> B) --> Box A --> Box B by MODAL_RULE;
+|miz});;
+let TAUT_3 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1265:4:TAUT_3:0" {miz|parameter L be (?195006->bool)#(?195006->?195006->bool)->bool;
+parameter A B be form;
+L |= Diamond (A --> B) --> Box A --> Diamond B by MODAL_RULE;
+|miz});;
+let TAUT_4 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1266:4:TAUT_4:0" {miz|parameter L be (?195019->bool)#(?195019->?195019->bool)->bool;
+parameter A B be form;
+L |= Box (A --> B) --> Diamond A --> Diamond B by MODAL_RULE;
+|miz});;
+let TAUT_5 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1267:4:TAUT_5:0" {miz|parameter L be (?195032->bool)#(?195032->?195032->bool)->bool;
+parameter A B be form;
+L |= Box (A && B) --> Box A && Box B by MODAL_RULE;
+|miz});;
+let TAUT_6 = (Miz3_inline.theorem "@binding:Tutorial/all.ml:1268:4:TAUT_6:0" {miz|parameter L be (?195045->bool)#(?195045->?195045->bool)->bool;
+parameter A B be form;
+L |= Diamond (A || B) --> Diamond A || Diamond B by MODAL_RULE;
+|miz});;
 
-let HOLDS_FORALL_LEMMA = prove
+let HOLDS_FORALL_LEMMA = Miz3_inline.prove
  (`!W R P. (!A V. P(holds (W,R) V A)) <=> (!p:W->bool. P p)`,
-  REPEAT GEN_TAC THEN EQ_TAC THENL [DISCH_TAC THEN GEN_TAC; SIMP_TAC[]] THEN
-  POP_ASSUM(MP_TAC o SPECL [`Atom a`; `\a:string. (p:W->bool)`]) THEN
-  GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM ETA_AX] THEN
-  REWRITE_TAC[holds] THEN REWRITE_TAC[ETA_AX]);;
+  ("@binding:Tutorial/all.ml:1270:4:HOLDS_FORALL_LEMMA:0", {miz|!W R (P :(W->bool)->bool).
+    (!A V. (P :(W->bool)->bool) (holds (W,R) V A)) =
+    (!p. (P :(W->bool)->bool) p) [1]
+proof
+  let W be W->bool;
+  let R be W->W->bool;
+  let P be (W->bool)->bool;
+  (!A V. P (holds (W,R) V A)) ==> (!p. P p) [2]
+  proof
+    assume !A V. P (holds (W,R) V A) [3];
+    !p. P p [4]
+    proof
+      let p be W->bool;
+      !a. P (holds (W,R) (\a. p) (Atom a)) ==> P p [5]
+      proof
+        let a be (char)list;
+        P (\x. p x) ==> P p [6] from REWRITE_TAC [ETA_AX];
+        P (\x. holds (W,R) (\a. p) (Atom a) x) ==> P p [7]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [holds]),6;
+      qed
+        by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX]),7;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  ((o) MP_TAC
+     (SPECL [parse_term "Atom a"; parse_term "\\a:string. (p:W->bool)"]))),3,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (GEN_TAC),3,4;
+  (!p. P p) ==> (!A V. P (holds (W,R) V A)) [8] from SIMP_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,8;
+|miz}));;
 
 let MODAL_SCHEMA_TAC =
   REWRITE_TAC[holds_in; holds] THEN MP_TAC HOLDS_FORALL_LEMMA THEN
   REPEAT(MATCH_MP_TAC MONO_FORALL THEN GEN_TAC) THEN
   DISCH_THEN(fun th -> REWRITE_TAC[th]);;
 
-let MODAL_REFL = prove
+let MODAL_REFL = Miz3_inline.prove
  (`!W R. (!w:W. w IN W ==> R w w) <=> !A. holds_in (W,R) (Box A --> A)`,
-  MODAL_SCHEMA_TAC THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:1282:4:MODAL_REFL:0", {miz|!(W:W->bool) R. ((forall w. w IN W ==> R w w) <=>
+(forall A. holds_in (W,R) (Box A --> A)))
+proof
+  now [sufficient]
+    let W be W->bool;
+    let R be W->W->bool;
+    thus (forall w. w IN W ==> R w w) <=>
+    (forall p w.
+         w IN W ==> (forall w'. w' IN W /\ R w w' ==> p w') ==> p w) by MESON_TAC [];
+  end;
+qed by MODAL_SCHEMA_TAC, sufficient;
+|miz}));;
 
-let MODAL_TRANS = prove
+let MODAL_TRANS = Miz3_inline.prove
  (`!W R. (!w w' w'':W. w IN W /\ w' IN W /\ w'' IN W /\
                        R w w' /\ R w' w'' ==> R w w'') <=>
          (!A. holds_in (W,R) (Box A --> Box(Box A)))`,
-  MODAL_SCHEMA_TAC THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:1286:4:MODAL_TRANS:0", {miz|!(W:W->bool) R. ((forall w w' w''.
+     w IN W /\ w' IN W /\ w'' IN W /\ R w w' /\ R w' w'' ==> R w w'') <=>
+(forall A. holds_in (W,R) (Box A --> Box Box A)))
+proof
+  now [sufficient]
+    let W be W->bool;
+    let R be W->W->bool;
+    thus (forall w w' w''.
+         w IN W /\ w' IN W /\ w'' IN W /\ R w w' /\ R w' w'' ==> R w w'') <=>
+    (forall p w.
+         w IN W
+         ==> (forall w'. w' IN W /\ R w w' ==> p w')
+         ==> (forall w'.
+                  w' IN W /\ R w w'
+                  ==> (forall w''. w'' IN W /\ R w' w'' ==> p w''))) by MESON_TAC [];
+  end;
+qed by MODAL_SCHEMA_TAC, sufficient;
+|miz}));;
 
-let MODAL_SERIAL = prove
+let MODAL_SERIAL = Miz3_inline.prove
  (`!W R. (!w:W. w IN W ==> ?w'. w' IN W /\ R w w') <=>
          (!A. holds_in (W,R) (Box A --> Diamond A))`,
-  MODAL_SCHEMA_TAC THEN MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:1292:4:MODAL_SERIAL:0", {miz|!(W:W->bool) R. ((forall w. w IN W ==> (exists w'. w' IN W /\ R w w')) <=>
+(forall A. holds_in (W,R) (Box A --> Diamond A)))
+proof
+  now [sufficient]
+    let W be W->bool;
+    let R be W->W->bool;
+    thus (forall w. w IN W ==> (exists w'. w' IN W /\ R w w')) <=>
+    (forall p w.
+         w IN W
+         ==> (forall w'. w' IN W /\ R w w' ==> p w')
+         ==> (exists w'. w' IN W /\ R w w' /\ p w')) by MESON_TAC [];
+  end;
+qed by MODAL_SCHEMA_TAC, sufficient;
+|miz}));;
 
-let MODAL_SYM = prove
+let MODAL_SYM = Miz3_inline.prove
  (`!W R. (!w w':W. w IN W /\ w' IN W /\ R w w' ==> R w' w) <=>
          (!A. holds_in (W,R) (A --> Box(Diamond A)))`,
-  MODAL_SCHEMA_TAC THEN EQ_TAC THENL [MESON_TAC[]; REPEAT STRIP_TAC] THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`\v:W. v = w`; `w:W`]) THEN ASM_MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:1297:4:MODAL_SYM:0", {miz|!(W:W->bool) R. ((forall w w'. w IN W /\ w' IN W /\ R w w' ==> R w' w) <=>
+(forall A. holds_in (W,R) (A --> Box Diamond A)))
+proof
+  now [sufficient]
+    let W be W->bool;
+    let R be W->W->bool;
+    thus (forall w w'. w IN W /\ w' IN W /\ R w w' ==> R w' w) <=>
+    (forall p w.
+         w IN W
+         ==> p w
+         ==> (forall w'.
+                  w' IN W /\ R w w'
+                  ==> (exists w''. w'' IN W /\ R w' w'' /\ p w'')))
+    proof
+      (forall w w'. w IN W /\ w' IN W /\ R w w' ==> R w' w)
+      ==> (forall p w.
+               w IN W
+               ==> p w
+               ==> (forall w'.
+                        w' IN W /\ R w w'
+                        ==> (exists w''. w'' IN W /\ R w' w'' /\ p w''))) [forward] by MESON_TAC [];
+      now [backward]
+        assume forall p w.
+            w IN W
+            ==> p w
+            ==> (forall w'.
+                     w' IN W /\ R w w'
+                     ==> (exists w''. w'' IN W /\ R w' w'' /\ p w'')) [hyp];
+        let w w' be W;
+        assume w IN W /\ w' IN W /\ R w w' [hyp2];
+        thus R w' w
+        proof
+          w IN W
+          ==> (\v. v = w) w
+          ==> (forall w''.
+                   w'' IN W /\ R w w''
+                   ==> (exists w'''. w''' IN W /\ R w'' w''' /\ (\v. v = w) w''')) [fact] by SPECL [`\v:W. v = w`; `w:W`], hyp;
+          (w IN W
+           ==> (\v. v = w) w
+           ==> (forall w''.
+                    w'' IN W /\ R w w''
+                    ==> (exists w'''.
+                             w''' IN W /\ R w'' w''' /\ (\v. v = w) w''')))
+          ==> R w' w [sufficient2] by ASM_MESON_TAC [], hyp2;
+        qed by MATCH_MP_TAC, sufficient2, fact;
+      end;
+    qed by EQ_TAC, forward, backward;
+  end;
+qed by MODAL_SCHEMA_TAC, sufficient;
+|miz}));;
 
-let MODAL_WFTRANS = prove
+let MODAL_WFTRANS = Miz3_inline.prove
  (`!W R. (!x y z:W. x IN W /\ y IN W /\ z IN W /\ R x y /\ R y z ==> R x z) /\
          WF(\x y. x IN W /\ y IN W /\ R y x) <=>
          (!A. holds_in (W,R) (Box(Box A --> A) --> Box A))`,
-  MODAL_SCHEMA_TAC THEN REWRITE_TAC[WF_IND] THEN EQ_TAC THEN
-  STRIP_TAC THEN REPEAT CONJ_TAC THENL
-   [REPEAT GEN_TAC THEN REPEAT DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC;
-    X_GEN_TAC `w:W` THEN FIRST_X_ASSUM(MP_TAC o SPECL
-     [`\v:W. v IN W /\ R w v /\ !w''. w'' IN W /\ R v w'' ==> R w w''`; `w:W`]);
-    X_GEN_TAC `P:W->bool` THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `\x:W. !w:W. x IN W /\ R w x ==> P x`) THEN
-    MATCH_MP_TAC MONO_FORALL] THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:Tutorial/all.ml:1303:4:MODAL_WFTRANS:0", {miz|!W R.
+    ((!(x :W) y z.
+          (x :W) IN W /\ y IN W /\ z IN W /\ R (x :W) y /\ R y z
+          ==> R (x :W) z) /\
+     WF (\(x :W) y. (x :W) IN W /\ y IN W /\ R y (x :W))) =
+    (!A. holds_in (W,R) (Box (Box A --> A) --> Box A)) [1]
+proof
+  !W R.
+      ((!(x :W) y z.
+            (x :W) IN W /\ y IN W /\ z IN W /\ R (x :W) y /\ R y z
+            ==> R (x :W) z) /\
+       WF (\(x :W) y. (x :W) IN W /\ y IN W /\ R y (x :W))) =
+      (!p w.
+           w IN W
+           ==> (!w'.
+                    w' IN W /\ R w w'
+                    ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+                    ==> p w')
+           ==> (!w'. w' IN W /\ R w w' ==> p w')) [2]
+  proof
+    let W be W->bool;
+    let R be W->W->bool;
+    (!P. (!x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x) ==> (!x. P x))
+    ==> (!x y z. x IN W /\ y IN W /\ z IN W /\ R x y /\ R y z ==> R x z)
+    ==> (!p w.
+    w IN W
+    ==> (!w'.
+            w' IN W /\ R w w'
+            ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+            ==> p w')
+    ==> (!w'. w' IN W /\ R w w' ==> p w')) [3]
+    proof
+      assume !P.
+                 (!x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x)
+                 ==> (!x. P x) [4];
+      assume !x y z.
+                 x IN W /\ y IN W /\ z IN W /\ R x y /\ R y z ==> R x z [5];
+      !w p.
+          w IN W
+          ==> (!w'.
+                   w' IN W /\ R w w'
+                   ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+                   ==> p w')
+          ==> (!w'. w' IN W /\ R w w' ==> p w') [6]
+      proof
+        let w be W;
+        let p be W->bool;
+        (!w'.
+             w' IN W /\ R w w'
+             ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+             ==> p w')
+        ==> w IN W
+        ==> (!w'. w' IN W /\ R w w' ==> p w') [7]
+        proof
+          assume !w'.
+                     w' IN W /\ R w w'
+                     ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+                     ==> p w' [8];
+          assume w IN W [9];
+          !w'.
+              (!y.
+                   y IN W /\ w' IN W /\ R w' y
+                   ==> y IN W /\ R w y
+                   ==> p y)
+              ==> w' IN W /\ R w w'
+              ==> p w' [10]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),5,9,8;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),5,4,9,8,10;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT DISCH_TAC),5,4,7;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT GEN_TAC),5,4,6;
+    (!x y z. x IN W /\ y IN W /\ z IN W /\ R x y /\ R y z ==> R x z) /\
+    (!P. (!x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x) ==> (!x. P x))
+    ==> (!p w.
+    w IN W
+    ==> (!w'.
+            w' IN W /\ R w w'
+            ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+            ==> p w')
+    ==> (!w'. w' IN W /\ R w w' ==> p w')) [11]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+    (!p w.
+    w IN W
+    ==> (!w'.
+        w' IN W /\ R w w'
+        ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+        ==> p w')
+    ==> (!w'. w' IN W /\ R w w' ==> p w'))
+    ==> (!x y z. x IN W /\ y IN W /\ z IN W /\ R x y /\ R y z ==> R x z) /\
+    (!P. (!x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x) ==> (!x. P x)) [12]
+    proof
+      assume !p w.
+                 w IN W
+                 ==> (!w'.
+                          w' IN W /\ R w w'
+                          ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+                          ==> p w')
+                 ==> (!w'. w' IN W /\ R w w' ==> p w') [13];
+      !w y z. w IN W /\ y IN W /\ z IN W /\ R w y /\ R y z ==> R w z [14]
+      proof
+        let w be W;
+        (w IN W
+         ==> (!w''.
+                  w'' IN W /\ R w w''
+                  ==> (!w'''.
+                           w''' IN W /\ R w'' w'''
+                           ==> (\v.
+                                    v IN W /\
+                                    R w v /\
+                                    (!w''.
+                                         w'' IN W /\ R v w''
+                                         ==> R w w''))
+                               w''')
+                  ==> (\v.
+                           v IN W /\
+                           R w v /\
+                           (!w''. w'' IN W /\ R v w'' ==> R w w''))
+                      w'')
+         ==> (!w''.
+                  w'' IN W /\ R w w''
+                  ==> (\v.
+                           v IN W /\
+                           R w v /\
+                           (!w''. w'' IN W /\ R v w'' ==> R w w''))
+                      w''))
+        ==> (!y z.
+                 w IN W /\ y IN W /\ z IN W /\ R w y /\ R y z ==> R w z) [15]
+          from MIZ3_HOL_RAW (fun () -> (fun _ -> (ASM_MESON_TAC [])));
+      qed by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (SPECL
+        [parse_term
+           "\\v:W. v IN W /\\ R w v /\\ !w''. w'' IN W /\\ R v w'' ==> R w w''";
+        parse_term "w:W"]))),13,15;
+      !x y z. x IN W /\ y IN W /\ z IN W /\ R x y /\ R y z ==> R x z [16]
+        by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "w:W")),13,14;
+      !P.
+          (!x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x)
+          ==> (!x. P x) [17]
+      proof
+        let P be W->bool;
+        (!x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x)
+        ==> (!x. P x) [18]
+        proof
+          assume !x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x [19];
+          !w.
+              (w IN W
+               ==> (!w'.
+                        w' IN W /\ R w w'
+                        ==> (!w''.
+                                 w'' IN W /\ R w' w''
+                                 ==> (\x. !w. x IN W /\ R w x ==> P x)
+                                     w'')
+                        ==> (\x. !w. x IN W /\ R w x ==> P x) w')
+               ==> (!w'.
+                        w' IN W /\ R w w'
+                        ==> (\x. !w. x IN W /\ R w x ==> P x) w'))
+              ==> P w [20]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [])),19;
+          (!w.
+               w IN W
+               ==> (!w'.
+                        w' IN W /\ R w w'
+                        ==> (!w''.
+                                 w'' IN W /\ R w' w''
+                                 ==> (\x. !w. x IN W /\ R w x ==> P x)
+                                     w'')
+                        ==> (\x. !w. x IN W /\ R w x ==> P x) w')
+               ==> (!w'.
+                        w' IN W /\ R w w'
+                        ==> (\x. !w. x IN W /\ R w x ==> P x) w'))
+          ==> (!x. P x) [21]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_FORALL)),19,20;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "\\x:W. !w:W. x IN W /\\ R w x ==> P x")))),13,19,21;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),13,18;
+    qed by MIZ3_HOL_BRANCHES [""] 2 (REPEAT CONJ_TAC),13,16,17;
+    ((!x y z. x IN W /\ y IN W /\ z IN W /\ R x y /\ R y z ==> R x z) /\
+    (!P. (!x. (!y. y IN W /\ x IN W /\ R x y ==> P y) ==> P x) ==> (!x. P x))) =
+    (!p w.
+    w IN W
+    ==> (!w'.
+        w' IN W /\ R w w'
+        ==> (!w''. w'' IN W /\ R w' w'' ==> p w'')
+        ==> p w')
+    ==> (!w'. w' IN W /\ R w w' ==> p w')) [22]
+      by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),11,12;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WF_IND]),22;
+qed by MIZ3_HOL_BRANCHES [] 1 (MODAL_SCHEMA_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Need a fresh HOL session here: doing shallow embedding.                   *)
@@ -2166,11 +4002,21 @@ let FACTOR_CONV tm =
   let tm' = hol_of_string(maximas s) in
   REAL_RING(mk_eq(tm,tm'));;
 
-FACTOR_CONV `&1234567890`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2169:0:__miz3_expression_2169_0:0" {miz|&1234567890 = &2 * &3 pow 2 * &5 * &3607 * &3803 by FACTOR_CONV `&1234567890`;
+|miz});;
 
-FACTOR_CONV `x pow 6 - &1`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2171:0:__miz3_expression_2171_0:0" {miz|parameter x be real;
+x pow 6 - &1 =
+(x - &1) * (x + &1) * (x pow 2 - x + &1) * (x pow 2 + x + &1) by FACTOR_CONV `x pow 6 - &1`;
+|miz});;
 
-FACTOR_CONV `r * (r * x * (&1 - x)) * (&1 - r * x * (&1 - x)) - x`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2173:0:__miz3_expression_2173_0:0" {miz|parameter x r be real;
+r * (r * x * (&1 - x)) * (&1 - r * x * (&1 - x)) - x =
+--(x *
+   (r * x - r + &1) *
+   (r pow 2 * x pow 2 - r pow 2 * x - r * x + r + &1)) by FACTOR_CONV
+  `r * (r * x * (&1 - x)) * (&1 - r * x * (&1 - x)) - x`;
+|miz});;
 
 let ANTIDERIV_CONV tm =
   let x,bod = dest_abs tm in
@@ -2181,15 +4027,19 @@ let ANTIDERIV_CONV tm =
   let th2 = REAL_RING(mk_eq(lhand(concl th1),bod)) in
   GEN x (GEN_REWRITE_RULE LAND_CONV [th2] th1);;
 
-ANTIDERIV_CONV `\x. (x + &5) pow 2 + &77 * x`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2184:0:__miz3_expression_2184_0:0" {miz|!x. (((\x. x pow 3 / &3 + (&87 * x pow 2) / &2 + &25 * x) diffl
+ (x + &5) pow 2 + &77 * x)
+x) by ANTIDERIV_CONV `\x. (x + &5) pow 2 + &77 * x`;
+|miz});;
 
-ANTIDERIV_CONV `\x. sin(x) + x pow 11`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2186:0:__miz3_expression_2186_0:0" {miz|forall x. ((\x. x pow 12 / &12 - cos x) diffl sin x + x pow 11) x by ANTIDERIV_CONV `\x. sin(x) + x pow 11`;
+|miz});;
 
 (**** This one fails
 ANTIDERIV_CONV `\x. sin(x) pow 3`;;
  ****)
 
-let SIN_N_CLAUSES = prove
+let SIN_N_CLAUSES = Miz3_inline.prove
  (`(sin(&(NUMERAL(BIT0 n)) * x) =
     &2 * sin(&(NUMERAL n) * x) * cos(&(NUMERAL n) * x)) /\
    (sin(&(NUMERAL(BIT1 n)) * x) =
@@ -2200,11 +4050,49 @@ let SIN_N_CLAUSES = prove
    (cos(&(NUMERAL(BIT1 n)) * x) =
         cos(&(NUMERAL(BIT0 n)) * x) * cos(x) -
         sin(x) * sin(&(NUMERAL(BIT0 n)) * x))`,
-  REWRITE_TAC[REAL_MUL_2; REAL_POW_2] THEN
-  REWRITE_TAC[NUMERAL; BIT0; BIT1] THEN
-  REWRITE_TAC[ADD1; GSYM REAL_OF_NUM_ADD] THEN
-  REWRITE_TAC[REAL_ADD_RDISTRIB; SIN_ADD; COS_ADD; REAL_MUL_LID] THEN
-  CONV_TAC REAL_RING);;
+  ("@binding:Tutorial/all.ml:2192:4:SIN_N_CLAUSES:0", {miz|parameter n be num;
+parameter x be real;
+sin (&(NUMERAL (BIT0 n)) * x) =
+&2 * sin (&(NUMERAL n) * x) * cos (&(NUMERAL n) * x) /\
+sin (&(NUMERAL (BIT1 n)) * x) =
+sin (&(NUMERAL (BIT0 n)) * x) * cos x +
+sin x * cos (&(NUMERAL (BIT0 n)) * x) /\
+cos (&(NUMERAL (BIT0 n)) * x) =
+cos (&(NUMERAL n) * x) pow 2 - sin (&(NUMERAL n) * x) pow 2 /\
+cos (&(NUMERAL (BIT1 n)) * x) =
+cos (&(NUMERAL (BIT0 n)) * x) * cos x -
+sin x * sin (&(NUMERAL (BIT0 n)) * x)
+proof
+  sin ((&n + &n) * x) =
+  sin (&n * x) * cos (&n * x) + sin (&n * x) * cos (&n * x) /\
+  sin (((&n + &n) + &1) * x) =
+  sin ((&n + &n) * x) * cos x + sin x * cos ((&n + &n) * x) /\
+  cos ((&n + &n) * x) =
+  cos (&n * x) * cos (&n * x) - sin (&n * x) * sin (&n * x) /\
+  cos (((&n + &n) + &1) * x) =
+  cos ((&n + &n) * x) * cos x - sin x * sin ((&n + &n) * x) [sufficient3] by (REWRITE_TAC [REAL_ADD_RDISTRIB; SIN_ADD; COS_ADD; REAL_MUL_LID] THEN CONV_TAC REAL_RING);
+  sin (&(n + n) * x) =
+  sin (&n * x) * cos (&n * x) + sin (&n * x) * cos (&n * x) /\
+  sin (&(SUC (n + n)) * x) =
+  sin (&(n + n) * x) * cos x + sin x * cos (&(n + n) * x) /\
+  cos (&(n + n) * x) =
+  cos (&n * x) * cos (&n * x) - sin (&n * x) * sin (&n * x) /\
+  cos (&(SUC (n + n)) * x) =
+  cos (&(n + n) * x) * cos x - sin x * sin (&(n + n) * x) [sufficient2] by REWRITE_TAC [ADD1; GSYM REAL_OF_NUM_ADD], sufficient3;
+  sin (&(NUMERAL (BIT0 n)) * x) =
+  sin (&(NUMERAL n) * x) * cos (&(NUMERAL n) * x) +
+  sin (&(NUMERAL n) * x) * cos (&(NUMERAL n) * x) /\
+  sin (&(NUMERAL (BIT1 n)) * x) =
+  sin (&(NUMERAL (BIT0 n)) * x) * cos x +
+  sin x * cos (&(NUMERAL (BIT0 n)) * x) /\
+  cos (&(NUMERAL (BIT0 n)) * x) =
+  cos (&(NUMERAL n) * x) * cos (&(NUMERAL n) * x) -
+  sin (&(NUMERAL n) * x) * sin (&(NUMERAL n) * x) /\
+  cos (&(NUMERAL (BIT1 n)) * x) =
+  cos (&(NUMERAL (BIT0 n)) * x) * cos x -
+  sin x * sin (&(NUMERAL (BIT0 n)) * x) [sufficient] by REWRITE_TAC [NUMERAL; BIT0; BIT1], sufficient2;
+qed by REWRITE_TAC [REAL_MUL_2; REAL_POW_2], sufficient;
+|miz}));;
 
 let TRIG_IDENT_TAC x =
   REWRITE_TAC[SIN_N_CLAUSES; SIN_ADD; COS_ADD] THEN
@@ -2220,13 +4108,26 @@ let ANTIDERIV_CONV tm =
   let th2 = prove(mk_eq(lhand(concl th1),bod),TRIG_IDENT_TAC x) in
   GEN x (GEN_REWRITE_RULE LAND_CONV [th2] th1);;
 
-time ANTIDERIV_CONV `\x. sin(x) pow 3`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2223:0:__miz3_expression_2223_0:0" {miz|forall x. ((\x. cos x pow 3 / &3 - cos x) diffl sin x pow 3) x by ANTIDERIV_CONV `\x. sin(x) pow 3`;
+|miz});;
 
-time ANTIDERIV_CONV `\x. sin(x) * sin(x) pow 5 * cos(x) pow 4 + cos(x)`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2225:0:__miz3_expression_2225_0:0" {miz|!x. (((\x.
+      sin (&8 * x) / &2048 -
+      sin (&4 * x) / &256 -
+      sin (&2 * x) pow 5 / &320 +
+      sin x +
+      (&3 * x) / &256) diffl
+ sin x * sin x pow 5 * cos x pow 4 + cos x)
+x) by ANTIDERIV_CONV
+  `\x. sin(x) * sin(x) pow 5 * cos(x) pow 4 + cos(x)`;
+|miz});;
 
-let FCT1_WEAK = prove
+let FCT1_WEAK = Miz3_inline.prove
  (`(!x. (f diffl f'(x)) x) ==> !x. &0 <= x ==> defint(&0,x) f' (f x - f(&0))`,
-  MESON_TAC[FTC1]);;
+  ("@binding:Tutorial/all.ml:2227:4:FCT1_WEAK:0", {miz|parameter f' f be real->real;
+(forall x. (f diffl f' x) x)
+==> (forall x. &0 <= x ==> defint (&0,x) f' (f x - f (&0))) by MESON_TAC [FTC1];
+|miz}));;
 
 let INTEGRAL_CONV tm =
   let th1 = MATCH_MP FCT1_WEAK (ANTIDERIV_CONV tm) in
@@ -2234,4 +4135,11 @@ let INTEGRAL_CONV tm =
    REWRITE_RULE[SIN_0; COS_0; REAL_MUL_LZERO; REAL_MUL_RZERO] o
    CONV_RULE REAL_RAT_REDUCE_CONV o BETA_RULE) th1;;
 
-INTEGRAL_CONV `\x. sin(x) pow 13`;;
+(Miz3_inline.theorem "@binding:Tutorial/all.ml:2237:0:__miz3_expression_2237_0:0" {miz|!x. (&0 <= x
+==> defint (&0,x) (\x. sin x pow 13)
+    ((--(cos x pow 13 / &13) +
+      (&6 * cos x pow 11) / &11 - (&5 * cos x pow 9) / &3 +
+      (&20 * cos x pow 7) / &7 - &3 * cos x pow 5 +
+      &2 * cos x pow 3 - cos x) -
+     -- &1024 / &3003)) by INTEGRAL_CONV `\x. sin(x) pow 13`;
+|miz});;

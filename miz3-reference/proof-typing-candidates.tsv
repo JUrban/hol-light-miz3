@@ -2203,6 +2203,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:30414:4:CARD_EQ_FSIGM
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3063:4:EVENTUALLY_AT_INFINITY:0	0	19	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0	0	19	
 Tutorial/Semantics_of_programming_languages_shallow.ml	@binding:Tutorial/Semantics_of_programming_languages_shallow.ml:46:4:WHILE_THM:0	0	19	
+Tutorial/all.ml	@binding:Tutorial/all.ml:800:4:WHILE_THM:0	0	19	
 iterate.ml	@binding:iterate.ml:1228:4:IPRODUCT_CLAUSES:0	0	19	
 iterate.ml	@binding:iterate.ml:1250:4:PRODUCT_CLAUSES:0	0	19	
 iterate.ml	@binding:iterate.ml:1272:4:ISUM_CLAUSES:0	0	19	
@@ -2433,6 +2434,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:8309:4:CONNECTED_SCALING:0	0	13	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:8339:4:COMPACT_SCALING:0	0	13	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9397:4:OPEN_INTERVAL_MIDPOINT:0	0	13	
+Tutorial/all.ml	@binding:Tutorial/all.ml:1303:4:MODAL_WFTRANS:0	0	13	
 100/transcendence.ml	@binding:100/transcendence.ml:1742:4:num_in_subring:0	0	12	
 100/transcendence.ml	@binding:100/transcendence.ml:851:4:image_permutes_o_functions_perm:0	0	12	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2234:4:CFUN_SUM_CLAUSES:0	0	12	

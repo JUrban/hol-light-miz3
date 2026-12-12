@@ -1,0 +1,19 @@
+{
+  "files": {
+    "Tutorial/all.ml": "28cb57fc9720faaaa9c4290f0cbf3aaa633e47983c22fa5ce9b0866545aa9000"
+  },
+  "loads": [
+    "Library/transc.ml",
+    "Tutorial/all.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_window": {
+    "file": "Tutorial/all.ml",
+    "original_range": [
+      77781,
+      83342
+    ],
+    "original_window_sha256": "ddd78ab38ec580cd75047265d7954edcbb5aa08e03dfaf89d8b181a6bc5124d5",
+    "rewritten_window_sha256": "28cb57fc9720faaaa9c4290f0cbf3aaa633e47983c22fa5ce9b0866545aa9000"
+  }
+}

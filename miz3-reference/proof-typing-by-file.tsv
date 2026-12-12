@@ -295,6 +295,7 @@ IsabelleLight/meta_rules.ml	17	93	8
 Boyer_Moore/environment.ml	1	90	5
 Examples/bdd_examples.ml	3	90	12
 Tutorial/Recursive_definitions.ml	5	84	4
+Tutorial/all.ml	143	76	17
 Minisat/sat_script.ml	12	72	6
 IsabelleLight/make.ml	6	69	5
 Formal_ineqs/list/list_conversions.hl	30	67	9
@@ -597,7 +598,6 @@ Tutorial/Inductive_datatypes.ml	9	0	0
 Tutorial/Linking_external_tools.ml	10	0	0
 Tutorial/Real_analysis.ml	8	0	0
 Tutorial/Wellfounded_induction.ml	1	0	0
-Tutorial/all.ml	0	0	0
 UnitTests/printer_tests.ml	0	0	0
 Unity/make.ml	0	0	0
 Unity/mk_unity_prog.ml	0	0	0

@@ -6,7 +6,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 37,746 independently checked proofs across 388 original files and has 347 complete-file receipts. It adds 27 proofs. The original loading contexts returned the rewritten files after checking 27 embedded sequents in `Multivariate/wlog_examples.ml`. [Download the 37,746-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37746).
+The latest source edition embeds 37,889 independently checked proofs across 389 original files and has 347 complete-file receipts. It adds 143 proofs. Original fresh HOL sessions returned the rewritten ranges with 143 sequents matched in `Tutorial/all.ml`. [Download the 37,889-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37889).
+
+The prior source edition embeds 37,746 independently checked proofs across 388 original files and has 347 complete-file receipts. It adds 27 proofs. The original loading contexts returned the rewritten files after checking 27 embedded sequents in `Multivariate/wlog_examples.ml`. [Download the 37,746-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37746).
 
 The prior source edition embeds 37,719 independently checked proofs across 387 original files and has 346 complete-file receipts. It adds 10 proofs. The original loading contexts returned the rewritten files after checking 59 embedded sequents in `Multivariate/lpspaces.ml`. [Download the 37,719-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37719).
 
