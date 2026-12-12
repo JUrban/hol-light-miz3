@@ -7,6 +7,7 @@ from hashlib import md5, sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -55,8 +56,17 @@ def verified_importer(state, stock, reference, pin):
     if state is None:
         return None
     snapshot = state / 'verified-release-importer'
+    pointer = state / 'verified-release-importer.json'
+    has_pointer = pointer.is_file()
+    if has_pointer:
+        commit = json.loads(pointer.read_text())['importer_commit']
+        if not re.fullmatch('[a-f0-9]{40}', commit):
+            raise ValueError('Invalid verified importer revision')
+        snapshot = state / 'release-importer-attestations' / commit
     metadata = snapshot / 'receipt.json'
     if not metadata.is_file():
+        if has_pointer:
+            raise ValueError('The selected verified importer has no regression receipt')
         return None
     data = json.loads(metadata.read_text())
     runtime = snapshot / 'miz3'

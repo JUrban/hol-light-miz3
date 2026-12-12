@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Jordan/tactics_ext2.ml": "30076d07ff747bdf223887e74ffc3765c357b025ea0526e973630695ddb7624a"
+  },
+  "loads": [
+    "Jordan/tactics_ext2.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver": "Jordan/make.ml",
+  "original_driver_prefix_sha256": "136b9a880ceee2984777a63aa77be9d8fd335835d67ddf047cd9d9bca0645433",
+  "original_source_sha256": "19669349aa294e1d64bdf4a38fc553d7440404296c8da4a39b93c18cc2574954"
+}

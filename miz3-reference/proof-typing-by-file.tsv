@@ -314,6 +314,7 @@ Permutation/nummax.ml	12	210	4
 EC/weierstrass.ml	13	183	3
 Jordan/real_ext_geom_series.ml	2	180	14
 QBF/qbf.ml	8	179	7
+Jordan/tactics_ext2.ml	105	174	10
 Tutorial/Abstractions_and_quantifiers.ml	6	172	11
 100/pythagoras.ml	2	166	11
 RichterHilbertAxiomGeometry/readable.ml	7	160	13
@@ -322,7 +323,6 @@ Formal_ineqs/trig/exp_eval.hl	9	154	9
 calc_int.ml	24	152	15
 Examples/solovay.ml	19	147	20
 IEEE/ieee_thms.hl	32	132	22
-Jordan/tactics_ext2.ml	74	125	10
 EC/montgomery.ml	15	122	4
 Tutorial/Changing_proof_style.ml	1	121	4
 UnitTests/basic_tests.ml	9	114	12

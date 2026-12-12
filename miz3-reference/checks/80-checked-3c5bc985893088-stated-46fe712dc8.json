@@ -1,7 +1,6 @@
 {
   "files": {
-    "Jordan/num_ext_gcd.ml": "9620a141afd4478e4423c1fb9a0ccc35f830bbecac15175d168d80f270ce1829",
-    "Jordan/tactics_ext2.ml": "bf590f69682eee05201ac542592ac719c1f1a26c86e8bbd6b0f33fa99d28e0f9"
+    "Jordan/num_ext_gcd.ml": "9620a141afd4478e4423c1fb9a0ccc35f830bbecac15175d168d80f270ce1829"
   },
   "loads": [
     "Jordan/make.ml"

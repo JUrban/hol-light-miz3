@@ -1,5 +1,5 @@
 symbol	count
-x	559346
+x	559373
 real_of_num	215855
 n	198618
 y	178832
@@ -41,7 +41,7 @@ _0	26384
 int_of_num	26217
 NUMERAL	26122
 top	25368
-P	25305
+P	25321
 closed_interval	24834
 w	23617
 dimindex	23582
@@ -226,9 +226,9 @@ used	2886
 Var	2878
 r3	2869
 interp	2849
+Q	2814
 int_pow	2812
 |--	2810
-Q	2808
 pts1	2800
 span	2796
 LEADSTO	2795

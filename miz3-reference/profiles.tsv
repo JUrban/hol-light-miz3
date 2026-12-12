@@ -165,7 +165,7 @@ Examples/digit_serial_methods	selected bindings checked	Examples/digit_serial_me
 Multivariate/geom	selected bindings partial	Multivariate/geom.ml	runs/repair-wave-264-parameterized-theorem-rules/b66a354765c31c6e69bc/
 100/isosceles	selected bindings checked	100/isosceles.ml	runs/isosceles-original-context/d791ab785f4168a49037/
 Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
-100/morley	selected bindings checked	100/morley.ml	runs/morley-original-postload-independent-restores-compact-plain-ocaml/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first-typed-values/original-direct-restores/
+100/morley	selected bindings checked	100/morley.ml	runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first-typed-values/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml/original-direct-restores/
 Multivariate/lpspaces	selected bindings checked	Multivariate/lpspaces.ml	runs/lpspaces-dominated-convergence-repair/lspace-dominated-convergence/|runs/lpspaces-original-retry/a830ea5f5be121f6b703/|runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/
 Functionspaces/make	selected bindings partial	Functionspaces/make.ml	runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/|runs/functionspaces-resumed-edition-inputs/source-position/
 Autoformalization/sarkovskii	selected bindings checked	Autoformalization/sarkovskii.ml	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/|runs/sarkovskii-original-context/cbb9cda859fd68010eba/
@@ -414,7 +414,7 @@ source/Logic/givensem.ml	loaded as dependency	Logic/givensem.ml
 source/Quaternions/quaternion.hl	loaded as dependency	Quaternions/quaternion.hl	
 source/GL/completeness.ml	loaded as dependency	GL/completeness.ml	
 source/Logic/fol.ml	source load observed; binding coverage pending	Logic/fol.ml	
-source/Jordan/tactics_ext2.ml	selected bindings partial	Jordan/tactics_ext2.ml	runs/jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/0d0389b97c4258bd5c66/
+source/Jordan/tactics_ext2.ml	selected bindings partial	Jordan/tactics_ext2.ml	runs/jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/0d0389b97c4258bd5c66/|runs/jordan-original-tactics-ext2-retained-selectors-local-provers-compact/00d78890afc24dc50f8e/
 source/Logic/fole.ml	loaded as dependency	Logic/fole.ml	
 source/Model/semantics.ml	loaded as dependency	Model/semantics.ml	
 source/IsabelleLight/meta_rules.ml	loaded as dependency	IsabelleLight/meta_rules.ml	

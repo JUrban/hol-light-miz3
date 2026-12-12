@@ -224,7 +224,7 @@ Jordan/num_ext_gcd.ml	9	7	6	21	740	14448
 Jordan/num_ext_nabs.ml	8	5	2	21	1324	3104
 Jordan/real_ext.ml	77	0	0	0	200	460
 Jordan/real_ext_geom_series.ml	2	1	1	2	103	6524
-Jordan/tactics_ext2.ml	74	0	0	0	118	463
+Jordan/tactics_ext2.ml	105	0	0	0	112	463
 LP_arith/make.ml	4	0	0	0	303	1465
 Library/agm.ml	7	3	2	89	385	80216
 Library/analysis.ml	483	53	41	1657	533	189418

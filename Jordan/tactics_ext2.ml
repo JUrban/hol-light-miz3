@@ -653,8 +653,8 @@ let quant_left_CONV  =
   Miz3_inline.prove(`!P:A->B->bool. (!x. TAGB(! y. P x y)) <=> (!y x. P x y)`,
     ("@binding:Jordan/tactics_ext2.ml:641:2:__miz3_local_20189:0", {miz|!(P:A->B->bool). ((forall x. TAGB (forall y. P x y)) <=> (forall y x. P x y)) by REWRITE_TAC [SWAP_FORALL_THM; tagb];
 |miz})) in
- let SWAP_EXISTS_THM = iprove
-  `!P:A->B->bool. (?x. TAGB (?y. P x y)) <=> (?y x. P x y)` in
+ let SWAP_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:643:23:__miz3_local_20319:0" {miz|!(P:A->B->bool). ((exists x. TAGB (exists y. P x y)) <=> (exists y x. P x y)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
  (* ! /\ ! -> ! /\ *)
  let AND_FORALL_TAG = Miz3_inline.prove(`!P Q. (TAGB (!x. P x) /\ TAGB (!x. Q x) <=>
    (!x. P x /\ Q x))`,("@binding:Jordan/tactics_ext2.ml:646:22:__miz3_local_20433:0", {miz|!(P:?207193->bool) (Q:?207193->bool). (TAGB (forall x. P x) /\ TAGB (forall x. Q x) <=> (forall x. P x /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
@@ -678,24 +678,27 @@ let quant_left_CONV  =
  (`!P Q. (P ==> TAGB (!x:A. Q x)) <=> (!x. P ==> Q x)`,
   ("@binding:Jordan/tactics_ext2.ml:655:28:__miz3_local_20951:0", {miz|!(P:bool) (Q:A->bool). (P ==> TAGB (forall x. Q x) <=> (forall x. P ==> Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
 |miz})) in
- let OR_EXISTS_THM = iprove
-  `!P Q. TAGB (?x. P x) \/ TAGB (?x. Q x) <=> (?x:A. P x \/ Q x)` in
- let LEFT_OR_EXISTS_THM = iprove
- `!P Q. TAGB (?x. P x) \/ Q <=> (?x:A. P x \/ Q)` in
- let RIGHT_OR_EXISTS_THM = iprove
- `!P Q. P \/ TAGB (?x. Q x) <=> (?x:A. P \/ Q x)` in
- let LEFT_AND_EXISTS_THM = iprove
- `!P Q. TAGB (?x:A. P x) /\ Q <=> (?x:A. P x /\ Q)` in
- let RIGHT_AND_EXISTS_THM = iprove
- `!P Q. P /\ TAGB (?x:A. Q x) <=> (?x:A. P /\ Q x)` in
- let TRIV_AND_EXISTS_THM = iprove
- `!P Q. TAGB (?x:A. P) /\ TAGB (?x:A. Q) <=> (?x:A. P /\ Q)` in
- let LEFT_IMP_EXISTS_THM = iprove
- `!P Q. (TAGB (?x:A. P x) ==> Q) <=> (!x. P x ==> Q)` in
- let TRIV_FORALL_IMP_THM = iprove
- `!P Q. (TAGB (?x:A. P) ==> TAGB (!x:A. Q)) <=> (!x:A. P ==> Q) ` in
- let TRIV_EXISTS_IMP_THM = iprove
- `!P Q. (TAGB(!x:A. P) ==> TAGB (?x:A. Q)) <=> (?x:A. P ==> Q) ` in
+ let OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:658:21:__miz3_local_21073:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) \/ TAGB (exists x. Q x) <=> (exists x. P x \/ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let LEFT_OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:660:26:__miz3_local_21175:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) \/ Q <=> (exists x. P x \/ Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let RIGHT_OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:662:27:__miz3_local_21262:0" {miz|!P (Q:A->bool). (P \/ TAGB (exists x. Q x) <=> (exists x. P \/ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let LEFT_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:664:27:__miz3_local_21349:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) /\ Q <=> (exists x. P x /\ Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let RIGHT_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:666:28:__miz3_local_21439:0" {miz|!P (Q:A->bool). (P /\ TAGB (exists x. Q x) <=> (exists x. P /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let TRIV_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:668:27:__miz3_local_21528:0" {miz|!P Q. (TAGB (exists (x :A). P) /\ TAGB (exists (x :A). Q) <=>
+(exists (x :A). P /\ Q)) by REWRITE_TAC [tagb];
+|miz}) in
+ let LEFT_IMP_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:670:27:__miz3_local_21626:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) ==> Q <=> (forall x. P x ==> Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let TRIV_FORALL_IMP_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:672:27:__miz3_local_21717:0" {miz|!P Q. (TAGB (exists (x :A). P) ==> TAGB (forall (x :A). Q) <=>
+(forall (x :A). P ==> Q)) by REWRITE_TAC [tagb];
+|miz}) in
+ let TRIV_EXISTS_IMP_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:674:27:__miz3_local_21820:0" {miz|!P Q. (TAGB (forall (x :A). P) ==> TAGB (exists (x :A). Q) <=>
+(exists (x :A). P ==> Q)) by REWRITE_TAC [tagb];
+|miz}) in
  let NOT_EXISTS_TAG = Miz3_inline.prove(
  `!P. ~(TAGB(?x:A. P x)) <=> (!x. ~(P x))`,
  ("@binding:Jordan/tactics_ext2.ml:676:22:__miz3_local_21917:0", {miz|!(P:A->bool). (~TAGB (exists x. P x) <=> (forall x. ~P x)) by REWRITE_TAC [tagb; NOT_EXISTS_THM];
@@ -755,8 +758,8 @@ let quant_left_noswap_CONV  =
   Miz3_inline.prove(`!P:A->B->bool. (!x. TAGB(! y. P x y)) <=> (!y x. P x y)`,
     ("@binding:Jordan/tactics_ext2.ml:724:2:__miz3_local_23883:0", {miz|!(P:A->B->bool). ((forall x. TAGB (forall y. P x y)) <=> (forall y x. P x y)) by REWRITE_TAC [SWAP_FORALL_THM; tagb];
 |miz})) in
- let SWAP_EXISTS_THM = iprove
-  `!P:A->B->bool. (?x. TAGB (?y. P x y)) <=> (?y x. P x y)` in
+ let SWAP_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:726:23:__miz3_local_24013:0" {miz|!(P:A->B->bool). ((exists x. TAGB (exists y. P x y)) <=> (exists y x. P x y)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
  (* ! /\ ! -> ! /\ *)
  let AND_FORALL_TAG = Miz3_inline.prove(`!P Q. (TAGB (!x. P x) /\ TAGB (!x. Q x) <=>
    (!x. P x /\ Q x))`,("@binding:Jordan/tactics_ext2.ml:729:22:__miz3_local_24127:0", {miz|!(P:?207841->bool) (Q:?207841->bool). (TAGB (forall x. P x) /\ TAGB (forall x. Q x) <=> (forall x. P x /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
@@ -780,24 +783,27 @@ let quant_left_noswap_CONV  =
  (`!P Q. (P ==> TAGB (!x:A. Q x)) <=> (!x. P ==> Q x)`,
   ("@binding:Jordan/tactics_ext2.ml:738:28:__miz3_local_24645:0", {miz|!(P:bool) (Q:A->bool). (P ==> TAGB (forall x. Q x) <=> (forall x. P ==> Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
 |miz})) in
- let OR_EXISTS_THM = iprove
-  `!P Q. TAGB (?x. P x) \/ TAGB (?x. Q x) <=> (?x:A. P x \/ Q x)` in
- let LEFT_OR_EXISTS_THM = iprove
- `!P Q. TAGB (?x. P x) \/ Q <=> (?x:A. P x \/ Q)` in
- let RIGHT_OR_EXISTS_THM = iprove
- `!P Q. P \/ TAGB (?x. Q x) <=> (?x:A. P \/ Q x)` in
- let LEFT_AND_EXISTS_THM = iprove
- `!P Q. TAGB (?x:A. P x) /\ Q <=> (?x:A. P x /\ Q)` in
- let RIGHT_AND_EXISTS_THM = iprove
- `!P Q. P /\ TAGB (?x:A. Q x) <=> (?x:A. P /\ Q x)` in
- let TRIV_AND_EXISTS_THM = iprove
- `!P Q. TAGB (?x:A. P) /\ TAGB (?x:A. Q) <=> (?x:A. P /\ Q)` in
- let LEFT_IMP_EXISTS_THM = iprove
- `!P Q. (TAGB (?x:A. P x) ==> Q) <=> (!x. P x ==> Q)` in
- let TRIV_FORALL_IMP_THM = iprove
- `!P Q. (TAGB (?x:A. P) ==> TAGB (!x:A. Q)) <=> (!x:A. P ==> Q) ` in
- let TRIV_EXISTS_IMP_THM = iprove
- `!P Q. (TAGB(!x:A. P) ==> TAGB (?x:A. Q)) <=> (?x:A. P ==> Q) ` in
+ let OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:741:21:__miz3_local_24767:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) \/ TAGB (exists x. Q x) <=> (exists x. P x \/ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let LEFT_OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:743:26:__miz3_local_24869:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) \/ Q <=> (exists x. P x \/ Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let RIGHT_OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:745:27:__miz3_local_24956:0" {miz|!P (Q:A->bool). (P \/ TAGB (exists x. Q x) <=> (exists x. P \/ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let LEFT_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:747:27:__miz3_local_25043:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) /\ Q <=> (exists x. P x /\ Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let RIGHT_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:749:28:__miz3_local_25133:0" {miz|!P (Q:A->bool). (P /\ TAGB (exists x. Q x) <=> (exists x. P /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let TRIV_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:751:27:__miz3_local_25222:0" {miz|!P Q. (TAGB (exists (x :A). P) /\ TAGB (exists (x :A). Q) <=>
+(exists (x :A). P /\ Q)) by REWRITE_TAC [tagb];
+|miz}) in
+ let LEFT_IMP_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:753:27:__miz3_local_25320:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x) ==> Q <=> (forall x. P x ==> Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let TRIV_FORALL_IMP_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:755:27:__miz3_local_25411:0" {miz|!P Q. (TAGB (exists (x :A). P) ==> TAGB (forall (x :A). Q) <=>
+(forall (x :A). P ==> Q)) by REWRITE_TAC [tagb];
+|miz}) in
+ let TRIV_EXISTS_IMP_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:757:27:__miz3_local_25514:0" {miz|!P Q. (TAGB (forall (x :A). P) ==> TAGB (exists (x :A). Q) <=>
+(exists (x :A). P ==> Q)) by REWRITE_TAC [tagb];
+|miz}) in
  let NOT_EXISTS_TAG = Miz3_inline.prove(
  `!P. ~(TAGB(?x:A. P x)) <=> (!x. ~(P x))`,
  ("@binding:Jordan/tactics_ext2.ml:759:22:__miz3_local_25611:0", {miz|!(P:A->bool). (~TAGB (exists x. P x) <=> (forall x. ~P x)) by REWRITE_TAC [tagb; NOT_EXISTS_THM];
@@ -858,11 +864,11 @@ let quant_right_CONV  =
   Miz3_inline.prove(`!P:A->B->bool.  TAGB(!y x. P x y) <=> (!x. (! y. P x y))`,
     ("@binding:Jordan/tactics_ext2.ml:808:2:__miz3_local_27536:0", {miz|!(P:A->B->bool). (TAGB (forall y x. P x y) <=> (forall x y. P x y)) by REWRITE_TAC [GSYM SWAP_FORALL_THM; tagb];
 |miz})) in
- let SWAP_EXISTS_THM = iprove
-  `!P:A->B->bool.  TAGB (?y x. P x y) <=> (?x. (?y. P x y))` in
+ let SWAP_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:810:23:__miz3_local_27672:0" {miz|!(P:A->B->bool). (TAGB (exists y x. P x y) <=> (exists x y. P x y)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
  (* ! /\ ! -> ! /\ *)
- let AND_FORALL_TAG = iprove`!P Q. TAGB(!x. P x /\ Q x) <=>
-   ((!x. P x) /\ (!x. Q x))` in
+ let AND_FORALL_TAG = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:813:22:__miz3_local_27787:0" {miz|!(P:?208488->bool) Q. (TAGB (forall x. P x /\ Q x) <=> (forall x. P x) /\ (forall x. Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
  let LEFT_AND_FORALL_TAG = Miz3_inline.prove(`!P Q.
    TAGB(!x. P x /\ Q ) <=> ((!x. P x) /\  Q)`,
    ("@binding:Jordan/tactics_ext2.ml:815:27:__miz3_local_27884:0", {miz|!(P:?208514->bool) (Q:bool). (TAGB (forall x. P x /\ Q) <=> (forall x. P x) /\ Q) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
@@ -885,24 +891,27 @@ let quant_right_CONV  =
  (`!P Q. TAGB (!x. P ==> Q x) <=> (P ==>  (!x:A. Q x)) `,
   ("@binding:Jordan/tactics_ext2.ml:824:28:__miz3_local_28268:0", {miz|!(P:bool) (Q:A->bool). (TAGB (forall x. P ==> Q x) <=> P ==> (forall x. Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
 |miz})) in
- let OR_EXISTS_THM = iprove
-  `!P Q.  TAGB(?x:A. P x \/ Q x) <=> (?x. P x) \/ (?x. Q x) ` in
- let LEFT_OR_EXISTS_THM = iprove
- `!P Q. TAGB (?x:A. P x \/ Q) <=>  (?x. P x) \/ Q ` in
- let RIGHT_OR_EXISTS_THM = iprove
- `!P Q.TAGB (?x:A. P \/ Q x) <=>  P \/ (?x. Q x)` in
- let LEFT_AND_EXISTS_THM = iprove
- `!P Q.TAGB (?x:A. P x /\ Q) <=>  (?x:A. P x) /\ Q` in
- let RIGHT_AND_EXISTS_THM = iprove
- `!P Q. TAGB (?x:A. P /\ Q x) <=>  P /\ (?x:A. Q x) ` in
- let TRIV_AND_EXISTS_THM = iprove
- `!P Q. TAGB(?x:A. P /\ Q) <=>  (?x:A. P) /\  (?x:A. Q) ` in (* *)
- let LEFT_IMP_EXISTS_THM = iprove
- `!P Q. TAGB(!x. P x ==> Q) <=> ( (?x:A. P x) ==> Q) ` in (* *)
- let TRIV_FORALL_IMP_THM = iprove
- `!P Q. TAGB(!x:A. P ==> Q)  <=> ( (?x:A. P) ==>  (!x:A. Q)) ` in
- let TRIV_EXISTS_IMP_THM = iprove
- `!P Q. TAGB(?x:A. P ==> Q)  <=> ((!x:A. P) ==>  (?x:A. Q)) ` in
+ let OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:827:21:__miz3_local_28392:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x \/ Q x) <=> (exists x. P x) \/ (exists x. Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let LEFT_OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:829:26:__miz3_local_28490:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x \/ Q) <=> (exists x. P x) \/ Q) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let RIGHT_OR_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:831:27:__miz3_local_28579:0" {miz|!P (Q:A->bool). (TAGB (exists x. P \/ Q x) <=> P \/ (exists x. Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let LEFT_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:833:27:__miz3_local_28666:0" {miz|!(P:A->bool) Q. (TAGB (exists x. P x /\ Q) <=> (exists x. P x) /\ Q) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let RIGHT_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:835:28:__miz3_local_28756:0" {miz|!P (Q:A->bool). (TAGB (exists x. P /\ Q x) <=> P /\ (exists x. Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in
+ let TRIV_AND_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:837:27:__miz3_local_28847:0" {miz|!P Q. (TAGB (exists (x :A). P /\ Q) <=>
+(exists (x :A). P) /\ (exists (x :A). Q)) by REWRITE_TAC [tagb];
+|miz}) in (* *)
+ let LEFT_IMP_EXISTS_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:839:27:__miz3_local_28948:0" {miz|!(P:A->bool) Q. (TAGB (forall x. P x ==> Q) <=> (exists x. P x) ==> Q) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz}) in (* *)
+ let TRIV_FORALL_IMP_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:841:27:__miz3_local_29046:0" {miz|!P Q. (TAGB (forall (x :A). P ==> Q) <=>
+(exists (x :A). P) ==> (forall (x :A). Q)) by REWRITE_TAC [tagb];
+|miz}) in
+ let TRIV_EXISTS_IMP_THM = (Miz3_inline.theorem "@binding:Jordan/tactics_ext2.ml:843:27:__miz3_local_29146:0" {miz|!P Q. (TAGB (exists (x :A). P ==> Q) <=>
+(forall (x :A). P) ==> (exists (x :A). Q)) by REWRITE_TAC [tagb];
+|miz}) in
  let NOT_EXISTS_TAG = Miz3_inline.prove(
  `!P. TAGB(!x. ~(P x)) <=> ~((?x:A. P x)) `,
  ("@binding:Jordan/tactics_ext2.ml:845:22:__miz3_local_29240:0", {miz|!(P:A->bool). (TAGB (forall x. ~P x) <=> ~(exists x. P x)) by REWRITE_TAC [tagb; NOT_EXISTS_THM];
