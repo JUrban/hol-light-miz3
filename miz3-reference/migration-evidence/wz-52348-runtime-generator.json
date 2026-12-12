@@ -1,0 +1,23 @@
+{
+  "archive": "wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/archives/3a4b65671548947c64db.zip",
+  "archive_sha256": "c7d28e088348dffa56ae4b85c2953ef54b6b1840cf9d736cbf3501e0b6aa3665",
+  "corpus_transcript": "runs/wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/3a4b65671548947c64db/original.log",
+  "enclosing_binding": "SUPPORT_RULE/cth",
+  "file": "WZ/wz.ml",
+  "literal_call": "prove(support_containment ntm tm,SUPPORT_CONTAINMENT_TAC)",
+  "ordinary_signature": "val SUPPORT_RULE : term -> term -> thm * thm * thm = <fun>",
+  "original_range": [
+    52348,
+    52405
+  ],
+  "original_sha256": "9278603829d9397ddbd4f2dd56c72b57e6a0122947d8c873c28bd37d86fc1b70",
+  "reason": "The supplied index and function term determine the support-containment statement proved at this call.",
+  "reproduction_phrases": [
+    "needs \"WZ/wz.ml\";;",
+    "SUPPORT_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 596,
+  "transcript_member": "original.log",
+  "transcript_sha256": "02935377b8e7f85e2ee74b8225669c92ed49a22d80747b7122314bad8131212b"
+}

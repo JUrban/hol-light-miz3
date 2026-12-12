@@ -7944,7 +7944,7 @@ Examples/apery.ml	227396	227439	supp_rules/mk_supp	original call retained		544d3
 Examples/apery.ml	228277	228334	bdry_cl_inst/preth	original call retained		eabe525b4d2c459a43f2ed2d39b942322755881f0d928cfd450e5d5100834562
 Examples/apery.ml	228522	228668	prove_bdry_gen_zero2	original call retained		2e3558e69c47ff62ed7169c2ae32c1c4c6ad8ed8b3674770a18c1afa4f326301
 Examples/apery.ml	229960	230083	bdry_cert_eq	original call retained		98b61617bd146463cb04a423d5014b5c9e7211b3ff1197dc79e8ff2b6a21c56c
-Examples/apery.ml	230110	230316	BDRY_TARGET_ZERO	original call retained		841b28805984abcc0f571fb865fc9ac8ec1c3d3852ff8287badec1e03b575372
+Examples/apery.ml	230110	230316	BDRY_TARGET_ZERO	checked call	@binding:Examples/apery.ml:2117:4:BDRY_TARGET_ZERO:0	841b28805984abcc0f571fb865fc9ac8ec1c3d3852ff8287badec1e03b575372
 Examples/apery.ml	230391	230765	BSUM_EXPAND	original call retained		79917e2b528a39fffd83f3187706976dddc930c49bea67e667d9ba7cb8982635
 Examples/apery.ml	230867	231075	prove_pnz	original call retained		d857f0db64bfc117b34838910f3b5e1cbbbf6b6fb33c7ff432536cb5314db9f2
 Examples/apery.ml	231290	231938	BDRY_CONNECT	original call retained		a9b1c9e66e33845fdbc419cf34518a733f3f0b9019239508ad0bd0bcbb54f84a

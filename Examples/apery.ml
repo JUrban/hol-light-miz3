@@ -17455,12 +17455,19 @@ let bdry_cert_eq =
   prove(mk_eq(bdry_target_tm, cert_rhs),
     CONV_TAC(LAND_CONV REAL_POLY_CONV THENC RAND_CONV REAL_POLY_CONV) THEN REFL_TAC);;
 
-let BDRY_TARGET_ZERO = prove
+let BDRY_TARGET_ZERO = Miz3_inline.prove_block
  (mk_imp(`1 <= p`, mk_eq(bdry_target_tm, `&0`)),
-  DISCH_TAC THEN
-  GEN_REWRITE_TAC LAND_CONV [bdry_cert_eq] THEN
-  ASM_SIMP_TAC bdry_gz THEN
-  REWRITE_TAC[REAL_MUL_RZERO; REAL_ADD_RID; REAL_ADD_LID]);;
+  ("@binding:Examples/apery.ml:2117:4:BDRY_TARGET_ZERO:0", {miz|proof
+qed by (ACCEPT_TAC (let condition = `1 <= p` in
+let premise = ASSUME condition in
+let product_zero coefficient generator =
+  let zeroed = MP generator premise in
+  TRANS (AP_TERM (mk_comb(mul_tm,coefficient)) zeroed) (SPEC coefficient REAL_MUL_RZERO) in
+let sum_zero left right =
+  TRANS (MK_COMB (AP_TERM add_tm left,right)) (SPEC `&0` REAL_ADD_LID) in
+let sum = end_itlist sum_zero (map2 product_zero cof_tms bdry_gz) in
+DISCH condition (TRANS bdry_cert_eq sum)));
+|miz}));;
 
 (* boundary sum expansion (no v-rec substitution) *)
 let BSUM_EXPAND = prove

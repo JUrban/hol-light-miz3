@@ -119,8 +119,8 @@ selector	producer	independent_checker	run	detail
 @binding:EC/nistp521.ml:122:4:GROUP_ELEMENT_ORDER_G521:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	timeout		runs/ec-structural-driver-prefix/3418b702d3329fbfa483/	240s
 @binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
-@binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	source_failed		runs/apery-original-through-sigma/9bd467b7987e441117c9/	Failure("Miz3 HOL input compilation: Failure(\"typechecking error (cannot infer type of variables): =, GEN%PVAR%9493, UNION, GEN%PVAR%9494, Q, GSPEC, ?, SETSPEC, GEN%PVAR%9495, P, R, x\")")
 @binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("Miz3 HOL input compilation: Failure(\"typechecking error (cannot infer type of variables): =, GEN%PVAR%9493, UNION, GEN%PVAR%9494, Q, GSPEC, ?, SETSPEC, GEN%PVAR%9495, P, R, x\")")
+@binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	source_failed		runs/apery-original-through-sigma/9bd467b7987e441117c9/	Failure("Miz3 HOL input compilation: Failure(\"typechecking error (cannot infer type of variables): =, GEN%PVAR%9493, UNION, GEN%PVAR%9494, Q, GSPEC, ?, SETSPEC, GEN%PVAR%9495, P, R, x\")")
 @binding:Examples/apery.ml:1201:4:V_SN2:0	timeout		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	240s
 @binding:Examples/apery.ml:1237:4:V_SN2_CL:0	timeout		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	240s
 @binding:Examples/apery.ml:1372:4:hyp_thm:0	source_failed		runs/apery-original-boundary-prefix-refreshed-observer/623871201fc3b594e250/	Failure("unsupported HOL theorem expression: ASSUME")

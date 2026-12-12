@@ -1,0 +1,23 @@
+{
+  "archive": "wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/archives/3a4b65671548947c64db.zip",
+  "archive_sha256": "c7d28e088348dffa56ae4b85c2953ef54b6b1840cf9d736cbf3501e0b6aa3665",
+  "corpus_transcript": "runs/wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/3a4b65671548947c64db/original.log",
+  "enclosing_binding": "WZ_PROVE/th'",
+  "file": "WZ/wz.ml",
+  "literal_call": "prove\n     (rand(concl th),\n      MAP_EVERY\n       (fun a ->\n          ASM_CASES_TAC a THENL\n           [ALL_TAC; ASM_REWRITE_TAC[] THEN NO_TAC])\n       atms THEN\n      MATCH_MP_TAC th THEN\n      SIDECOND_TAC)",
+  "ordinary_signature": "val WZ_PROVE : term -> term -> term -> term list -> term list -> thm = <fun>",
+  "original_range": [
+    76377,
+    76586
+  ],
+  "original_sha256": "9278603829d9397ddbd4f2dd56c72b57e6a0122947d8c873c28bd37d86fc1b70",
+  "reason": "The proof generator gets the target by specializing the Wilf-Zeilberger theorem with the supplied functions and coefficients.",
+  "reproduction_phrases": [
+    "needs \"WZ/wz.ml\";;",
+    "WZ_PROVE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 755,
+  "transcript_member": "original.log",
+  "transcript_sha256": "02935377b8e7f85e2ee74b8225669c92ed49a22d80747b7122314bad8131212b"
+}
