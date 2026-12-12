@@ -1,0 +1,26 @@
+{
+  "archive": "work/repair-wave-193-mizarlight-original-source-inventory/archives/4b1c52408ea731853684.zip",
+  "archive_sha256": "9862525921549551bded66dac24e12c0b7ddc29b30811b24678211ead241f118",
+  "corpus_transcript": "runs/repair-wave-193-mizarlight-original-source-inventory/4b1c52408ea731853684/original.log",
+  "enclosing_binding": "",
+  "file": "Mizarlight/miz2a.ml",
+  "literal_call": "prove(t g,steps stpl)",
+  "ordinary_signature": "val theorem' : (goal -> term) -> step list -> thm = <fun>",
+  "original_range": [
+    3129,
+    3150
+  ],
+  "original_sha256": "9dfb845f19efdfb38aea975960d32be2b7b193e830ed1fcdff919285b0842ffd",
+  "reason": "The step list and goal-building function are supplied by the caller of theorem'.",
+  "reproduction_phrases": [
+    "needs \"Mizarlight/make.ml\";;",
+    "theorem';;"
+  ],
+  "reproduction_setup": [
+    "make -C Mizarlight"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 1686,
+  "transcript_member": "original.log",
+  "transcript_sha256": "980bdac02affe73a4984f5a65e0b82cbfa71e963c8b2b167ed11ed19bad10a84"
+}

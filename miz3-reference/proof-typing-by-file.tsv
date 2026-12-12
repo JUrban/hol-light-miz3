@@ -180,6 +180,7 @@ Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
 Examples/padics.ml	61	2609	32
+Multivariate/flyspeck.ml	279	2591	64
 calc_rat.ml	30	2535	31
 Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61
@@ -531,7 +532,6 @@ Mizarlight/miz2a.ml	0	0	0
 Mizarlight/pa_f.ml	0	0	0
 Model/make.ml	0	0	0
 Multivariate/complex_database.ml	0	0	0
-Multivariate/flyspeck.ml	0	0	0
 Multivariate/make.ml	0	0	0
 Multivariate/make_complex.ml	0	0	0
 Multivariate/multivariate_database.ml	0	0	0

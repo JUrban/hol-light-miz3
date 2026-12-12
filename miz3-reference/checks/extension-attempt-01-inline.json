@@ -1,0 +1,21 @@
+{
+  "files": {
+    "Multivariate/flyspeck.ml": "069fb5f3bbe83e3e203ccf21e032b0dbd4914aa674bc8e0c254e40248a0f3b40"
+  },
+  "loads": [
+    "Multivariate/flyspeck.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/paths.ml",
+    "Multivariate/polytope.ml"
+  ],
+  "original_source_sha256": "fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555",
+  "rejected_embeds": [
+    {
+      "selector": "@binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0",
+      "proof_sha256": "f15a7031183ff791c72c56a2f31b1a2150e61c8f4ed6d35170d6e1c98899c864",
+      "diagnostic": "@binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0\nException:\nMizar_error\n (`;\n  !(f:real^?1850492->real^?1850459) s. (linear f /\\ (forall x y. f x = f y ==> x = y)\n  ==> conv0 (IMAGE f s) = IMAGE f (conv0 s))\n  proof\n    let f be real^?1850492->real^?1850459;\n    let s be real^?1850492->bool;\n    assume linear f /\\ (forall x y. f x = f y ==> x = y) [hyp];\n    forall sgn s t (v :?1843629).\n        IMAGE f (affsign sgn s t) = affsign sgn (IMAGE f s) (IMAGE f t) [fact] by (FIRST_ASSUM\n      ((o) ((o) ASSUME_TAC GSYM) (MATCH_MP AFFSIGN_INJECTIVE_LINEAR_IMAGE)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;\n  ::                                                                                                         #1\n  :: 1: inference error\n  qed by ASM_REWRITE_TAC [conv0; IMAGE_CLAUSES], fact;\n  `,\n (0, 1, 0))."
+    }
+  ]
+}
