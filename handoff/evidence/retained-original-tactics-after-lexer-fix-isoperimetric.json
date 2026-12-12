@@ -1,0 +1,62 @@
+{
+  "checkpoint": "native-191.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47658",
+  "original_contexts": {
+    "100/isoperimetric.ml": {
+      "archives": [
+        "100-isoperimetric-original-prerequisites-retained-tactics-after-lexer-fix/archives/532225d6e429ff2f7a44.zip"
+      ],
+      "matched": 12,
+      "original_replay": {
+        "files": {
+          "100/isoperimetric.ml": "8aa024a6ba069f8a922d8dc2f1500fecbb176d9de388861f0f2f118ec08146ac"
+        },
+        "loads": [
+          "100/isoperimetric.ml"
+        ],
+        "original_source_sha256": "ac4823128eb53db23d90e624ba27630b587247b01322ef74d87bbb5e820bb246",
+        "shared_needs_in_order": [
+          "Multivariate/cauchy.ml",
+          "Multivariate/lpspaces.ml",
+          "100/green.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0": {
+          "archive": "100-isoperimetric-original-prerequisites-retained-tactics-after-lexer-fix/archives/532225d6e429ff2f7a44.zip",
+          "original_sequent_sha256": "74df5f5cb8b412638310e49443e7ecbf869e9bb5bc2fe54177a8f3f72450b5b4",
+          "presentation": "readable-direct",
+          "proof_sha256": "a407f89f618778aad9c284d06ea8993358fb108cdf15fef3d5281b08d171fb75"
+        },
+        "@binding:100/isoperimetric.ml:1730:4:STEP_LEMMA:0": {
+          "archive": "100-isoperimetric-original-prerequisites-retained-tactics-after-lexer-fix/archives/532225d6e429ff2f7a44.zip",
+          "original_sequent_sha256": "b2f4fda7c7ffd989babb341b7e24061c68f0b0ab4d88e97e34697fe746fe0a6d",
+          "presentation": "readable-direct",
+          "proof_sha256": "018e5622f26014a26cc92df8fef22de776540ac57a48fc44a68e6e3493b8ba04"
+        },
+        "@binding:100/isoperimetric.ml:2535:4:ISOPERIMETRIC_CONVEXIFICATION:0": {
+          "archive": "100-isoperimetric-original-prerequisites-retained-tactics-after-lexer-fix/archives/532225d6e429ff2f7a44.zip",
+          "original_sequent_sha256": "ce3cccb6c4bf461dbcf3ba179a6f1080f6a574b22775bf51981f08f4e5e374cd",
+          "presentation": "readable-direct",
+          "proof_sha256": "91757531bd34c970efe4e6b57dbfddca0e9981bd1a625e097d2610ceabd94446"
+        },
+        "@binding:100/isoperimetric.ml:80:4:WIRTINGER_INEQUALITY:0": {
+          "archive": "100-isoperimetric-original-prerequisites-retained-tactics-after-lexer-fix/archives/532225d6e429ff2f7a44.zip",
+          "original_sequent_sha256": "efcd601347be353684cb7cf97029e76fad69a62322215edec83349bab065858d",
+          "presentation": "readable-direct",
+          "proof_sha256": "045f2d7c36313786a964d8b60e18a67954ae078cb5d63826995ef41dd7008a8e"
+        },
+        "@binding:100/isoperimetric.ml:990:4:SCALED_WIRTINGER_INEQUALITY:0": {
+          "archive": "100-isoperimetric-original-prerequisites-retained-tactics-after-lexer-fix/archives/532225d6e429ff2f7a44.zip",
+          "original_sequent_sha256": "425bc767713a21c0cee29aaa68955ac56e894a5fe9da8225dfa9824cf7ff8f1b",
+          "presentation": "readable-direct",
+          "proof_sha256": "9cc2bf31187216e92d3a38541d8d9b42ec77d7a634c91adcfc79f14736be0d68"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 5
+      }
+    }
+  }
+}
