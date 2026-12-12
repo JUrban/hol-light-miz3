@@ -1,0 +1,35 @@
+{
+  "checkpoint": "native-135.zip",
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47406",
+  "replays": [
+    {
+      "archive": "multivariate-paths-original-prerequisites-fixed-local-proofs-after-timeout-retry/archives/ba5bf07ff3d3b60c7868.zip",
+      "loads": [
+        "Multivariate/paths.ml"
+      ],
+      "matched_sequents": 1058,
+      "new_automatic_proofs": 20,
+      "original_context": [
+        "Multivariate/homology.ml",
+        "Multivariate/convex.ml"
+      ],
+      "rewritten_sha256": "7a8bd025f69902f5a53d94aac8fb84b06fe726ce38e19fffc25fcc7339cbaf50",
+      "source": "Multivariate/paths.ml"
+    },
+    {
+      "archive": "canon-original-bootstrap-retained-local-proofs-coherent-runtime/archives/d440e4d330719dd873dd.zip",
+      "loads": [
+        "canon.ml"
+      ],
+      "matched_sequents": 7,
+      "new_automatic_proofs": 3,
+      "original_context": {
+        "original_hol_lib_prefix_sha256": "1ff1567bfb32b20a2feb22208f22e59fc5cbe69cda03b026eb9acc443329f326",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "rewritten_sha256": "7b5c7b144d5678596695e77e7ac22f8b88352cb86eb40a3f98cb4b68cc79e7d2",
+      "source": "canon.ml"
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
