@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-136.zip` preserves automatic Geometry, complex arithmetic, and Quaternion proofs. The [replay records](handoff/evidence/core-geometry-complexes-quaternion-replays.json) also link five complete rechecks at their original bootstrap positions.
+
 Checkpoint part `native-135.zip` preserves 20 Paths proofs and three Canon initializer proofs. The [replay records](handoff/evidence/paths-and-canon-replays.json) identify the exact original dependencies and the complete revised source returns.
 
 Checkpoint part `native-134.zip` preserves 18 automatic Apéry suffix exports and their exact ordinary sequents along with the Edwards448 reader timeout. The [Apéry source replay](handoff/evidence/apery-automatic-suffix-replay.json) checks every selected suffix position at its original boundary.

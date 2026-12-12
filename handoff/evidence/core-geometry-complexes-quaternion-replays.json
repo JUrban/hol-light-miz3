@@ -1,0 +1,203 @@
+{
+  "checkpoint": "native-136.zip",
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47430",
+  "replays": [
+    {
+      "file": "arith.ml",
+      "loads": [
+        "arith.ml"
+      ],
+      "matched_sequents": 249,
+      "new_automatic_proofs": 0,
+      "original_bootstrap": {
+        "following_original_loads": [],
+        "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "c3e0567d50ac59d3990cdbecb6838c0deaa2f9c5fec316be6ce5482fd2968c51",
+      "shared_needs_in_order": null
+    },
+    {
+      "file": "wf.ml",
+      "loads": [
+        "wf.ml"
+      ],
+      "matched_sequents": 29,
+      "new_automatic_proofs": 0,
+      "original_bootstrap": {
+        "following_original_loads": [
+          "arith.ml"
+        ],
+        "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "e44e22574cef7fbf9832bfe7dabad6c1e471150aefbff718c9538463a101c083",
+      "shared_needs_in_order": null
+    },
+    {
+      "file": "calc_num.ml",
+      "loads": [
+        "calc_num.ml"
+      ],
+      "matched_sequents": 26,
+      "new_automatic_proofs": 0,
+      "original_bootstrap": {
+        "following_original_loads": [
+          "arith.ml",
+          "wf.ml"
+        ],
+        "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "2041b2050169eff166a74a4080dfc49ddcbdc426f18b6edb23d762f93f1af9b6",
+      "shared_needs_in_order": null
+    },
+    {
+      "file": "normalizer.ml",
+      "loads": [
+        "normalizer.ml"
+      ],
+      "matched_sequents": 2,
+      "new_automatic_proofs": 0,
+      "original_bootstrap": {
+        "following_original_loads": [
+          "arith.ml",
+          "wf.ml",
+          "calc_num.ml"
+        ],
+        "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "44b11d82d8399e667519e7b35ca8a612f3bca305f25439e89b3062356851b472",
+      "shared_needs_in_order": null
+    },
+    {
+      "file": "grobner.ml",
+      "loads": [
+        "grobner.ml"
+      ],
+      "matched_sequents": 4,
+      "new_automatic_proofs": 0,
+      "original_bootstrap": {
+        "following_original_loads": [
+          "arith.ml",
+          "wf.ml",
+          "calc_num.ml",
+          "normalizer.ml"
+        ],
+        "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+        "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff"
+      },
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "322cdd260e40214680cbf9f6cc0b3748040aa3b72f3d7032f678fe840e44e6b0",
+      "shared_needs_in_order": null
+    },
+    {
+      "archive": "geom-original-retained-proofs/archives/21ffe19303657c11de72.zip",
+      "file": "Multivariate/geom.ml",
+      "loads": [
+        "Multivariate/geom.ml"
+      ],
+      "matched_sequents": 104,
+      "new_automatic_proofs": 7,
+      "original_bootstrap": null,
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "62b9a15b1c000b4101c801cc1dbb35b8a9ca4b96102c2abed55a5cc370f21b83",
+      "shared_needs_in_order": [
+        "Multivariate/realanalysis.ml"
+      ]
+    },
+    {
+      "archive": "complex-complexnumbers-original-prerequisites-retained-complex-ring-initializers/archives/d6d1f35d4cccda55ba2b.zip",
+      "file": "Complex/complexnumbers.ml",
+      "loads": [
+        "Complex/complexnumbers.ml"
+      ],
+      "matched_sequents": 127,
+      "new_automatic_proofs": 2,
+      "original_bootstrap": null,
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "e2d9341fd0f3c4cafa85842587b9ee9a4cfc8ba69736eb41c67b22f8f1c3a365",
+      "shared_needs_in_order": [
+        "Library/transc.ml"
+      ]
+    },
+    {
+      "archive": "multivariate-complexes-original-prerequisites-retained-complex-ring-initializers/archives/2809aedb8009ffa1308d.zip",
+      "file": "Multivariate/complexes.ml",
+      "loads": [
+        "Multivariate/complexes.ml"
+      ],
+      "matched_sequents": 310,
+      "new_automatic_proofs": 3,
+      "original_bootstrap": null,
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "a4bbc816b473809d0768b7fb0f5571456be093f1ef937bf7af6c967593d53e25",
+      "shared_needs_in_order": [
+        "Multivariate/convex.ml"
+      ]
+    },
+    {
+      "archive": "quaternion-original-driver-final-lemma/archives/8cc6ae6e49d4a5ded7da.zip",
+      "file": "Quaternions/quaternion.hl",
+      "loads": [
+        "Quaternions/quaternion.hl"
+      ],
+      "matched_sequents": 193,
+      "new_automatic_proofs": 1,
+      "original_bootstrap": null,
+      "original_driver_prefix_sha256": "03230f387752a7a61102b37689ae5c513f735c7cdeba17bde9335d6c80f5fb26",
+      "original_loading_driver": "Quaternions/make.ml",
+      "rewritten_sha256": "b0b8be60dddc0353e86fd1ddbfdb054aa0d1864ccc2a4433519cf600d382ed1b",
+      "shared_needs_in_order": [
+        "Multivariate/derivatives.ml",
+        "Multivariate/complexes.ml"
+      ]
+    },
+    {
+      "file": "Examples/apery.ml",
+      "loads": [
+        "Examples/apery.ml"
+      ],
+      "matched_sequents": 104,
+      "new_automatic_proofs": 0,
+      "original_bootstrap": null,
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "67b938fd5218e8a1ab917851afb80f91a3aef7a6265741dff541230abb5b3c1e",
+      "shared_needs_in_order": [
+        "100/pnt.ml"
+      ]
+    },
+    {
+      "archive": "platonic-compact-cramer-complete/archives/checked-original-tactic.zip",
+      "file": "100/platonic.ml",
+      "loads": [
+        "100/platonic.ml"
+      ],
+      "matched_sequents": 70,
+      "new_automatic_proofs": 11,
+      "original_bootstrap": null,
+      "original_driver_prefix_sha256": null,
+      "original_loading_driver": null,
+      "rewritten_sha256": "12569d064f0c8d880771986facc6a9e038045ef579d43c64d2023ff347634cec",
+      "shared_needs_in_order": [
+        "100/polyhedron.ml",
+        "Multivariate/cross.ml"
+      ]
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
