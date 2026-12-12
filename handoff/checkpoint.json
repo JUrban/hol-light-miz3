@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1176,
-  "member_count": 11989,
+  "raw_archives": 1180,
+  "member_count": 11993,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -501,6 +501,11 @@
       "file": "native-092.zip",
       "bytes": 504435,
       "sha256": "d0426eb151950c1818053177a125ad4a9175fff4b91664e404cdee42cd5b8d6a"
+    },
+    {
+      "file": "native-093.zip",
+      "bytes": 244464,
+      "sha256": "81e562a9ec7782f3a53de8c99008e72c8869d6df53ed8220554d329063b32740"
     }
   ],
   "migration_checkpoint": {
@@ -1922,6 +1927,19 @@
         "source/Multivariate/cauchy.ml": {
           "archives": 1,
           "independently_checked_positions": 46
+        },
+        "Autoformalization/fifteen_theorem": {
+          "archives": 1,
+          "independently_checked_positions": 48
+        }
+      }
+    },
+    {
+      "part": "native-093.zip",
+      "native_runs": {
+        "source/Multivariate/degree.ml": {
+          "archives": 3,
+          "independently_checked_positions": 141
         },
         "Autoformalization/fifteen_theorem": {
           "archives": 1,

@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-093.zip` preserves 141 more independently checked Degree proofs and 48 more independently checked Fifteen Theorem proofs with their original HOL sequents.
+
 Checkpoint part `native-092.zip` preserves 44 independently checked Degree proofs, 46 additional Cauchy proofs, and 48 additional Fifteen Theorem proofs. The Degree batch used the original prerequisites from the rebuilt DMTCP stage.
 
 Checkpoint part `native-091.zip` adds 294 independently checked Jordan proofs, 47 Cauchy proofs, and 46 Fifteen Theorem proofs. It also retains the checked declarative proof of `POLYTOPE_LINEAR_IMAGE_EQ`. The Jordan archive includes the full original binding inventory and results for the remaining proof attempts.
