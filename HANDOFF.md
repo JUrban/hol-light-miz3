@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-127.zip` preserves the eight Metric proofs recovered from timeouts and the automatic Cardinality re-export, plus the split Sylvester proof in Topology. The [replay records](handoff/evidence/metric-and-card-original-replays.json) give the complete original-file checks, proof counts, provenance, and typing changes.
+
 Checkpoint part `native-126.zip` preserves six automatic Taylor initializer proofs and seven independent Topology printer checks. It also retains the interrupted complete Topology and Homology replays and the expanded-stack original Apéry control. The [replay records](handoff/evidence/eager-taylor-and-replay-diagnostics.json) identify the exact proof and source receipts.
 
 Checkpoint part `native-125.zip` preserves the two automatic Taylor exports, the comparison of the two local-site batch behaviors, six retained Taylor proof-generator records, and the original Apéry control run. The [replay records](handoff/evidence/taylor-theorem-expression-and-local-batch-replay.json) give the original source receipts, provenance, and diagnostic outcomes.
