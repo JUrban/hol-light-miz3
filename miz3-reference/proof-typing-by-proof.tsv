@@ -7542,6 +7542,7 @@ Rqe/rqe_real.ml	@binding:Rqe/rqe_real.ml:176:4:REAL_ARCH_SIMPLE_LT:0	41	7
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:341:4:COMP_UNITY_cor5:0	41	9
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:351:4:COMP_UNITY_cor6:0	41	9
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1578:4:LEADSTO_thm30_lemma06:0	41	12
+100/cubedissection.ml	@binding:100/cubedissection.ml:1242:4:VALLEY_FACE_EXISTS_ANOTHER:0	40	6
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:356:4:subspec:0	40	17
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:25:4:term_INJ:0	40	8
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53930:4:SINC_REP_EQUALITY:0	40	9
@@ -7763,6 +7764,7 @@ RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeo
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:1023:4:ConnectedDisjointUnionsOpenUnique:0	37	10
 Rqe/asym.ml	@binding:Rqe/asym.ml:1054:4:NONCONSTANT_DIFF_NIL:0	37	6
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:925:4:IMPLY_WEAK_lemma:0	37	6
+100/cubedissection.ml	@binding:100/cubedissection.ml:177:4:SQUARE_DISSECTION_NONEDGE:0	36	2
 100/desargues.ml	@binding:100/desargues.ml:101:4:PERPDIR_WELLDEF:0	36	6
 100/friendship.ml	@binding:100/friendship.ml:453:4:SHIFTABLE_TRANS:0	36	6
 100/pascal.ml	@binding:100/pascal.ml:101:4:PERPDIR_WELLDEF:0	36	6
@@ -9143,6 +9145,7 @@ int.ml	@binding:int.ml:570:4:INT_SGNS_EQ:0	22	6
 int.ml	@binding:int.ml:571:4:INT_SGNS_EQ_ALT:0	22	6
 int.ml	@binding:int.ml:949:13:__miz3_local_42762:0	22	4
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:310:4:CAYLEY_HAMILTON:0	21	3
+100/cubedissection.ml	@binding:100/cubedissection.ml:526:4:DIVISION_FACE_LOWERBOUND:0	21	8
 100/fta.ml	@binding:100/fta.ml:56:4:NPRODUCT_EQ_GEN:0	21	7
 100/transcendence.ml	@binding:100/transcendence.ml:15990:4:transcendence_Hv_zero_k0:0	21	2
 100/transcendence.ml	@binding:100/transcendence.ml:19060:4:elementary_sympoly_range_o_permutes:0	21	7
@@ -10339,6 +10342,7 @@ theorems.ml	@binding:theorems.ml:149:4:OR_CLAUSES:0	16	3
 theorems.ml	@binding:theorems.ml:154:4:IMP_CLAUSES:0	16	3
 theorems.ml	@binding:theorems.ml:212:4:UNWIND_THM2:0	16	3
 theorems.ml	@binding:theorems.ml:224:4:FORALL_UNWIND_THM1:0	16	3
+100/cubedissection.ml	@binding:100/cubedissection.ml:55:4:INTERVAL_LENGTH_CUBE_COMPONENT:0	15	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2556:4:Pm_eqn4_lhs.JUNE_LEMMA:0	15	9
 100/four_squares.ml	@binding:100/four_squares.ml:63:4:INVOLUTION_ODD:0	15	7
 100/reciprocity.ml	@binding:100/reciprocity.ml:15:4:IN_NUMSEG_1:0	15	2
@@ -11641,6 +11645,7 @@ theorems.ml	@binding:theorems.ml:51:4:ABS_SIMP:0	12	3
 100/ballot.ml	@binding:100/ballot.ml:114:4:ADD1_NOT_IN_NUMSEG:0	11	2
 100/buffon.ml	@binding:100/buffon.ml:60:4:UNIFORM_RV_CDF_MID:0	11	1
 100/buffon.ml	@binding:100/buffon.ml:71:4:UNIFORM_RV_CDF_HIGH:0	11	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:1333:4:VALLEY_DESCENT:0	11	1
 100/four_squares.ml	@binding:100/four_squares.ml:25:4:INVOLUTION_STEPDOWN:0	11	4
 100/four_squares.ml	@binding:100/four_squares.ml:29:4:INVOLUTION_NOFIXES:0	11	4
 100/green.ml	@binding:100/green.ml:1132:4:CAUCHY_KERNEL_WEIGHTED_MEASURABLE:0	11	3
@@ -12578,6 +12583,7 @@ theorems.ml	@binding:theorems.ml:329:4:RIGHT_FORALL_IMP_THM:0	10	3
 theorems.ml	@binding:theorems.ml:333:4:LEFT_IMP_EXISTS_THM:0	10	3
 theorems.ml	@binding:theorems.ml:337:4:LEFT_FORALL_IMP_THM:0	10	3
 100/ballot.ml	@binding:100/ballot.ml:69:4:FINITE_FUNSPACE:0	9	3
+100/cubedissection.ml	@binding:100/cubedissection.ml:1540:4:VALLEY_IMPOSSIBLE:0	9	4
 100/desargues.ml	@binding:100/desargues.ml:66:4:DIRECTION_AXIOM_3:0	9	1
 100/four_squares.ml	@binding:100/four_squares.ml:17:4:INVOLUTION_IMAGE:0	9	4
 100/green.ml	@binding:100/green.ml:158:4:JACOBIAN_CNJ:0	9	2
@@ -14279,6 +14285,8 @@ lists.ml	@binding:lists.ml:319:4:LENGTH_REPLICATE:0	7	1
 lists.ml	@binding:lists.ml:576:4:EL_CONS:0	7	1
 realax.ml	@binding:realax.ml:1301:5:HREAL_LE_ADD:0	7	4
 100/buffon.ml	@binding:100/buffon.ml:102:4:UNIFORM_ZERO_CDF_RANGE:0	6	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:393:4:VALLEY_INITIAL:0	6	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:98:4:POINT_IN_MULTIPLE_DIVISION_OF_GEN:0	6	3
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2466:4:Pm_eqn4_lhs.PLANET_MATH_beta:0	6	2
 100/euler.ml	@binding:100/euler.ml:49:4:INDEX_ODDPART_DECOMPOSITION:0	6	3
 100/fourier.ml	@binding:100/fourier.ml:1590:4:RIEMANN_LEBESGUE:0	6	2
@@ -15794,6 +15802,7 @@ sets.ml	@binding:sets.ml:4684:4:LE_C:0	5	3
 100/buffon.ml	@binding:100/buffon.ml:278:4:UNIFORM_RECT_PROB:0	4	3
 100/buffon.ml	@binding:100/buffon.ml:306:4:PROB_FINITE_ADDITIVE:0	4	2
 100/cosine.ml	@binding:100/cosine.ml:159:4:TRIANGLE_ANGLE_SUM_LEMMA:0	4	2
+100/cubedissection.ml	@binding:100/cubedissection.ml:310:4:FINITE_PAIRWISE_MINIMUM:0	4	1
 100/four_squares.ml	@binding:100/four_squares.ml:232:4:PIGEONHOLE_LEMMA:0	4	4
 100/green.ml	@binding:100/green.ml:1084:4:CAUCHY_KERNEL_NORM_TRUNC_CONVERGES:0	4	1
 100/green.ml	@binding:100/green.ml:2500:4:POLAR_POINT_NORM_BOUND:0	4	2
@@ -16832,6 +16841,9 @@ wf.ml	@binding:wf.ml:359:4:WF_REC_TAIL_GENERAL:0	4	2
 100/circle.ml	@binding:100/circle.ml:93:4:AREA_BALL:0	3	2
 100/combinations.ml	@binding:100/combinations.ml:11:4:NUMBER_OF_COMBINATIONS:0	3	3
 100/constructible.ml	@binding:100/constructible.ml:889:4:TRISECT_60_DEGREES:0	3	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:25:4:CUBE_IMP_NONEMPTY_INTERIOR:0	3	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:374:4:DIVISION_WHOLE_IS_SINGLETON:0	3	2
+100/cubedissection.ml	@binding:100/cubedissection.ml:70:4:VECTOR2_CUBE:0	3	2
 100/desargues.ml	@binding:100/desargues.ml:118:1:__miz3_local_5036:0	3	3
 100/dirichlet.ml	@binding:100/dirichlet.ml:770:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT:0	3	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:271:4:Pm_lemma1.NUMSEG_LENGTH_POLYDIFF_LEMMA:0	3	1
@@ -21048,6 +21060,13 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/cosine.ml	@binding:100/cosine.ml:91:4:SIN_ANGLE_POS:0	1	1
 100/cosine.ml	@binding:100/cosine.ml:95:4:ANGLE:0	1	1
 100/cosine.ml	@binding:100/cosine.ml:99:4:ANGLE_REFL:0	1	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:150:4:POINT_IN_MULTIPLE_DIVISION_OF:0	1	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:1588:4:ONLY_TRIVIAL_CUBE_DISSECTION_CUBE:0	1	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:1606:4:ONLY_TRIVIAL_CUBE_DISSECTION:0	1	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:162:4:CUBE_EXISTS_FORM:0	1	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:31:4:CUBE_IMP_NONEMPTY:0	1	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:44:4:INTERVAL_LENGTH_CUBE:0	1	1
+100/cubedissection.ml	@binding:100/cubedissection.ml:66:4:INTERVAL_LENGTH_CUBE_POS:0	1	1
 100/cubic.ml	@binding:100/cubic.ml:61:4:CUBIC:0	1	1
 100/derangements.ml	@binding:100/derangements.ml:104:4:CONVERSE_CONVERSE:0	1	1
 100/derangements.ml	@binding:100/derangements.ml:112:4:PAIRSUP_EXPLICIT:0	1	1
@@ -33441,6 +33460,8 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/constructible.ml	@binding:100/constructible.ml:859:4:COS_PI3:0	0	0
 100/constructible.ml	@binding:100/constructible.ml:868:4:TRISECT_60_DEGREES_ALGEBRA:0	0	0
 100/constructible.ml	@binding:100/constructible.ml:91:4:RADICAL_RULES:0	0	0
+100/cubedissection.ml	@binding:100/cubedissection.ml:1085:4:VALLEY_DESCENT_CONTAINMENT:0	0	0
+100/cubedissection.ml	@binding:100/cubedissection.ml:951:4:REAL_OPEN_INTERVAL_AVOID_FINITE:0	0	0
 100/cubic.ml	@binding:100/cubic.ml:16:4:CCBRT:0	0	0
 100/cubic.ml	@binding:100/cubic.ml:28:4:CUBIC_REDUCTION:0	0	0
 100/cubic.ml	@binding:100/cubic.ml:41:4:CUBIC_BASIC:0	0	0

@@ -297,14 +297,14 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
                 member = md5(selector.encode()).hexdigest() + '.sequent'
                 current = sequents[member]
                 if selector in earlier:
-                    previous = original_sequents[member]
+                    previous_sequent = original_sequents[member]
                     previous_row = earlier[selector]
                     prior_digests = set(previous_row.get('prior_original_sequent_digests', ()))
-                    if previous != current:
+                    if previous_sequent != current:
                         if (file in window_files or previous_row.get('kernel_rule') or row.get('kernel_rule') or
-                                not same_sequent_up_to_invented_types(previous, current)):
+                                not same_sequent_up_to_invented_types(previous_sequent, current)):
                             raise ValueError(f'Original sequent differs at {selector}')
-                        prior_digests.add(sha256(previous).hexdigest())
+                        prior_digests.add(sha256(previous_sequent).hexdigest())
                     prior_digests.discard(sha256(current).hexdigest())
                     if prior_digests:
                         row['prior_original_sequent_digests'] = sorted(prior_digests)

@@ -327,6 +327,7 @@ Formal_ineqs/taylor/m_taylor.hl	32	178	23
 Jordan/tactics_ext2.ml	105	174	10
 Tutorial/Abstractions_and_quantifiers.ml	6	172	11
 100/pythagoras.ml	2	166	11
+100/cubedissection.ml	21	164	18
 RichterHilbertAxiomGeometry/readable.ml	7	160	13
 Multivariate/tarski.ml	11	159	12
 Formal_ineqs/trig/exp_eval.hl	9	154	9
@@ -411,7 +412,6 @@ Tutorial/HOLs_number_systems.ml	15	1	1
 Tutorial/Semantics_of_programming_languages_deep.ml	8	1	1
 bool.ml	1	1	1
 100/arithmetic_geometric_mean.ml	5	0	0
-100/cubedissection.ml	0	0	0
 100/primerecip.ml	7	0	0
 Arithmetic/make.ml	0	0	0
 Arithmetic/pa.ml	1	0	0

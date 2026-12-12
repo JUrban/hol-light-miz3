@@ -1,4 +1,5 @@
 selector	producer	independent_checker	run	detail
+@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	timeout		runs/cubedissection-checker-first-integration/selected-original-proofs/	420s
 @binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	timeout		runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/	400s
 @binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	worker_failed		runs/100-dirichlet-original-prerequisites-character-signal-retry/ece0ca128c490e40a6ed/	worker received OCaml signal -10
 @binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	worker_failed		runs/100-dirichlet-original-prerequisites-finite-characters/617ab60170972ab4771d/	worker received OCaml signal -10

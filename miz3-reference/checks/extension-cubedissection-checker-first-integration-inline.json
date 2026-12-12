@@ -1,0 +1,13 @@
+{
+  "files": {
+    "100/cubedissection.ml": "3abbd74696686c3adf82b1dd8e0fcf27ce96e009d087c1917d608909eaf362c1"
+  },
+  "loads": [
+    "100/cubedissection.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/integration.ml"
+  ],
+  "original_source_sha256": "c04a0ce85556b71fe81f8efc836546dcc7120436edc6106f941f94dcec07d662"
+}
