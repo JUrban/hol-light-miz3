@@ -1146,7 +1146,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/piseries.ml	104678	105543	TAN_POWSER	checked call	@binding:100/piseries.ml:2187:4:TAN_POWSER:0	7b0e684c6f4d6893dbbf49b823ed0e5c5295b3f5cf62ef8a5dfe9ff3623f0a3b
 100/piseries.ml	105797	106132	th	checked call	@binding:100/piseries.ml:2211:9:__miz3_local_105797:0	86a4f2fde556e5a7665f7b0ff74c874b9cb8cf78181afd2506e3313ee261cf89
 100/piseries.ml	106420	107342	DIFF_CHAIN_TAN	checked call	@binding:100/piseries.ml:2225:4:DIFF_CHAIN_TAN:0	aec7e4bf02d1355eb30efe9c8a41bc43918d0d5f3dab2a10b1d5ef0bbb4bd2f2
-100/piseries.ml	108729	108849	POLY_0_THM	original call retained		0e728723322c1c0bd7cd499fd685b808acb0c6ff1c257e74af06519ea9570d1d
+100/piseries.ml	108729	108849	POLY_0_THM	checked call	@binding:100/piseries.ml:2284:19:__miz3_local_108729:0	0e728723322c1c0bd7cd499fd685b808acb0c6ff1c257e74af06519ea9570d1d
 100/piseries.ml	109764	109918	DIFF_CHAIN_TAN_TANPOLYS	checked call	@binding:100/piseries.ml:2309:4:DIFF_CHAIN_TAN_TANPOLYS:0	7b9c94ff70cb504814af66730b883ffa9e15a562760d793c4d1a2e2671bc3fe4
 100/piseries.ml	109931	110353	th	checked call	@binding:100/piseries.ml:2315:9:__miz3_local_109931:0	d265bc084b7133ceb97d4b71cd221e61d6074274f7aca455d0e93c848a1e6208
 100/piseries.ml	110639	112231	TERMDIFF_ALT	checked call	@binding:100/piseries.ml:2331:4:TERMDIFF_ALT:0	877eddad40587b90cd95177d6f6ce044202304efcf735bb71945fcc9b3ddb890

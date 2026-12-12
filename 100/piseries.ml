@@ -41859,10 +41859,14 @@ let tannumber = new_definition
   `tannumber n = poly (tanpoly n) (&0)`;;
 
 let TANNUMBERS_RULE,TANNUMBER_CONV =
-  let POLY_0_THM = prove
+  let POLY_0_THM = Miz3_inline.prove
    (`(poly [] (&0) = &0) /\
      (poly (CONS h t) (&0) = h)`,
-    REWRITE_TAC[poly; REAL_MUL_LZERO; REAL_ADD_RID]) in
+    ("@binding:100/piseries.ml:2284:19:__miz3_local_108729:0", {miz|parameter h be real;
+parameter t be real list;
+poly [] (&0) = &0 /\ poly (CONS h t) (&0) = h
+  by REWRITE_TAC [poly; REAL_MUL_LZERO; REAL_ADD_RID];
+|miz})) in
   let poly_tm = `poly`
   and zero_tm = `&0`
   and tannumber_tm = `tannumber`

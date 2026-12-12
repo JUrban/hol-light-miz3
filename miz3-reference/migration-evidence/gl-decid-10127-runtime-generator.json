@@ -1,0 +1,23 @@
+{
+  "archive": "work/corpus-main/archives/63852ef5d1180f787139.zip",
+  "archive_sha256": "2b3ec4bc5a50ca7732816fef53db7dde622879576c363dd7582ab7df4b50bd09",
+  "corpus_transcript": "runs/corpus-main/63852ef5d1180f787139/original.log",
+  "enclosing_binding": "GL_RULE",
+  "file": "GL/decid.ml",
+  "literal_call": "prove(tm,GL_TAC)",
+  "ordinary_signature": "val GL_RULE : term -> thm = <fun>",
+  "original_range": [
+    10127,
+    10143
+  ],
+  "original_sha256": "5b3e370dc761ebf867aa0a1d0d7d4a8c270a491e31b7a5d06cb6008513028360",
+  "reason": "The original proof goal is the term passed to this theorem-producing function.",
+  "reproduction_phrases": [
+    "needs \"GL/make.ml\";;",
+    "GL_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 7469,
+  "transcript_member": "original.log",
+  "transcript_sha256": "6d61d6e2b4e649fe619c2c801c1538c62c93126c58bba3933c81382589216d01"
+}

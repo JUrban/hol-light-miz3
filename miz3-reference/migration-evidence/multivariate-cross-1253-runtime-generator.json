@@ -1,0 +1,23 @@
+{
+  "archive": "cross-and-complexes/archives/401ae495245538a40aa7.zip",
+  "archive_sha256": "354014cc30fa00529891642f5d1f9aaa67b5bcb953d0b9676d0c386e218cf1e1",
+  "corpus_transcript": "runs/cross-and-complexes/401ae495245538a40aa7/original.log",
+  "enclosing_binding": "VEC3_RULE",
+  "file": "Multivariate/cross.ml",
+  "literal_call": "prove(tm,VEC3_TAC)",
+  "ordinary_signature": "val VEC3_RULE : term -> thm = <fun>",
+  "original_range": [
+    1253,
+    1271
+  ],
+  "original_sha256": "e5851f22f3d76aff5491dd22cd6057cdbe43ec62ab24cd0b0a9a39b18e4b13f6",
+  "reason": "The original proof goal is the term passed to this theorem-producing function.",
+  "reproduction_phrases": [
+    "needs \"Multivariate/cross.ml\";;",
+    "VEC3_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 156,
+  "transcript_member": "original.log",
+  "transcript_sha256": "14a31d6dd18fb42798b285d33cb25e00dae085f03c1db666095634eca6238f33"
+}

@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-157-remaining-tutorial/archives/0fee539ca652021988d7.zip",
+  "archive_sha256": "5d41c5955c9012ec95dfe76f87ab75b52017af6205ea0d3c4258aeb83df87155",
+  "corpus_transcript": "runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/original.log",
+  "enclosing_binding": "PARTITION_LINE_CONV",
+  "file": "Rqe/defs.ml",
+  "literal_call": "prove(tm,REWRITE_TAC [partition_line;APPEND;COND_CLAUSES;NOT_CONS_NIL;TL;HD])",
+  "ordinary_signature": "val PARTITION_LINE_CONV : term -> thm = <fun>",
+  "original_range": [
+    5404,
+    5481
+  ],
+  "original_sha256": "c744058960195f783ead95a6c3d31f5e2a66fc93841fb4cda4e91dca654b02eb",
+  "reason": "The original proof goal is the term passed to this theorem-producing function.",
+  "reproduction_phrases": [
+    "needs \"Rqe/make.ml\";;",
+    "PARTITION_LINE_CONV;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 23344,
+  "transcript_member": "original.log",
+  "transcript_sha256": "4669b5b647703dd8571938c65b2d8f6593e414a86ec27902d71b69d3b0c4988a"
+}

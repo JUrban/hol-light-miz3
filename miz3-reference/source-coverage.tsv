@@ -46,7 +46,7 @@ file	checked_proof_bindings	observed_declarations	observed_unresolved_bindings	s
 100/pascal.ml	44	19	2	runs/cross-archives/c076288c82f78b8db20e/load-trace.tsv|runs/cross-archives/c076288c82f78b8db20e/loaded.tsv	100/pascal=selected bindings partial
 100/perfect.ml	16	2	0	runs/corpus-main/bb7ca735b7f17dd9c761/loaded.tsv	100/perfect=checked
 100/pick.ml	40	2	3	runs/geometry-polytope/cff38ffc196c8d9f2c71/load-trace.tsv|runs/geometry-polytope/cff38ffc196c8d9f2c71/loaded.tsv	100/pick=selected bindings partial
-100/piseries.ml	84	3	0	runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/loaded.tsv|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/loaded.tsv	100/piseries=checked
+100/piseries.ml	85	3	0	runs/piseries-polynomial-zero-original-context/piseries-poly-zero/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/loaded.tsv|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/loaded.tsv	100/piseries=checked
 100/platonic.ml	0	0	0		100/platonic=pending
 100/pnt.ml	0	0	0		100/pnt=pending
 100/polyhedron.ml	53	5	0	runs/geometry-polytope/469ffc473820c1cc626e/load-trace.tsv|runs/geometry-polytope/469ffc473820c1cc626e/loaded.tsv	100/polyhedron=selected bindings checked

@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-122-transcendental-examples/archives/41dda1c5708d0f5b8879.zip",
+  "archive_sha256": "baf7ed5baf1b55369a2ae5a0850ccfea8c041074be0e054536b58ad9b45049b5",
+  "corpus_transcript": "runs/repair-wave-122-transcendental-examples/41dda1c5708d0f5b8879/original.log",
+  "enclosing_binding": "REL_RULE",
+  "file": "100/derangements.ml",
+  "literal_call": "prove(tm,REL_TAC)",
+  "ordinary_signature": "val REL_RULE : term -> thm = <fun>",
+  "original_range": [
+    4011,
+    4028
+  ],
+  "original_sha256": "37c460acbc2863cdcd154bc3d4620080b3da23116c353d4bb77d89d99534a322",
+  "reason": "The original proof goal is the term passed to this theorem-producing function.",
+  "reproduction_phrases": [
+    "needs \"100/derangements.ml\";;",
+    "REL_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 1247,
+  "transcript_member": "original.log",
+  "transcript_sha256": "689f0779e1f85e57d7226a211cc6201495bb919656344c76ff537fdb2e91ee3f"
+}

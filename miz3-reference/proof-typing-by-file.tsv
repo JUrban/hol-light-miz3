@@ -15,7 +15,7 @@ Multivariate/realanalysis.ml	1351	89504	247
 Library/transc.ml	312	86615	122
 Library/words.ml	810	83938	192
 Jordan/jordan_curve_theorem.ml	671	81620	178
-100/piseries.ml	84	80415	89
+100/piseries.ml	85	80415	89
 Library/grouptheory.ml	1207	79794	205
 Library/fieldtheory.ml	344	76390	187
 Multivariate/misc.ml	180	73717	170

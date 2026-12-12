@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-69-frozen-shared-analysis/archives/2f6fa637a08db711881c.zip",
+  "archive_sha256": "a17bfc11c948dcbb239bb0f072cbcac6b639496c72d22b8aeaeb051f3e06592e",
+  "corpus_transcript": "runs/repair-wave-69-frozen-shared-analysis/2f6fa637a08db711881c/original.log",
+  "enclosing_binding": "SIMPLE_COMPLEX_ARITH",
+  "file": "Complex/cpoly.ml",
+  "literal_call": "prove(tm,SIMPLE_COMPLEX_ARITH_TAC)",
+  "ordinary_signature": "val SIMPLE_COMPLEX_ARITH : term -> thm = <fun>",
+  "original_range": [
+    945,
+    979
+  ],
+  "original_sha256": "4f63e759351e0eb39e807b3e2f665bbea53ccb1535e59726fa1390ceb56e6a3a",
+  "reason": "The original proof goal is the term passed to this theorem-producing function.",
+  "reproduction_phrases": [
+    "needs \"Complex/make.ml\";;",
+    "SIMPLE_COMPLEX_ARITH;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 2287,
+  "transcript_member": "original.log",
+  "transcript_sha256": "8a8bb359af46abffc210904925c88c95459a53965856a9631ca4103155d0ab12"
+}

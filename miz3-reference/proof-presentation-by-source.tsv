@@ -40,7 +40,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/pascal.ml	44	8	1	78	315	693317
 100/perfect.ml	16	14	13	199	3490	43009
 100/pick.ml	40	5	5	455	4652	896930
-100/piseries.ml	84	75	65	2482	14179	608627
+100/piseries.ml	85	75	65	2482	14179	608627
 100/polyhedron.ml	53	8	8	1223	832	1420440
 100/primerecip.ml	7	0	0	0	2488	25171
 100/ptolemy.ml	3	0	0	0	3184	6880
