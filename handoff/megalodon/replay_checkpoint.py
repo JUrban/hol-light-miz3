@@ -9,12 +9,13 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+from tempfile import TemporaryDirectory
 from threading import Event, Thread
 import time
 
 from render_edition import PIN, digest, jsonl, read_lines, revision, write
 from replay_archive import freeze_reader, link_inputs, ml_string
-from run_hol_miz3 import source_simplifier_setup
+from run_hol_miz3 import source_simplifier_setup, stage_prefixes
 from miz3_dmtcp import await_file, original_identity, request_loop, send_file
 from warm_replay import measure
 
@@ -31,7 +32,51 @@ def export_profile(args, record):
     ]
 
 
-def setup(args, record, runtime):
+def stage_compatibility(repair, out, root, pin, load_files, source_files):
+    receipt = out / "source-compatibility.json"
+    if repair is None:
+        if receipt.exists():
+            raise ValueError("use separate outputs for original and compatibility contexts")
+        return None
+    evidence = repair.read_bytes()
+    record = json.loads(evidence)
+    file = record["file"]
+    if file not in load_files or file not in source_files or record["source_commit"] != pin:
+        raise ValueError("compatibility repair does not identify a selected pinned source load")
+    original = (root / file).read_bytes()
+    if sha256(original).hexdigest() != record["original_sha256"]:
+        raise ValueError("compatibility repair does not match the original source bytes")
+    repaired = bytearray(original)
+    end = 0
+    for edit in record["edits"]:
+        lo, hi = edit["range"]
+        before, after = edit["original"].encode(), edit["replacement"].encode()
+        if not (end <= lo < hi <= len(original) and original[lo:hi] == before
+                and len(after) == len(before) and after.count(b"\n") == before.count(b"\n")):
+            raise ValueError(f"compatibility repair changes original source offsets at byte {lo}")
+        repaired[lo:hi] = after
+        end = hi
+    if sha256(repaired).hexdigest() != record["repaired_sha256"]:
+        raise ValueError("compatibility repair digest mismatch")
+    if receipt.is_file() and receipt.read_bytes() != evidence:
+        raise ValueError("output already records different compatibility edits")
+    shadow = out / "compatibility-source"
+    if shadow.exists():
+        if (shadow / file).read_bytes() != repaired:
+            raise ValueError("staged compatibility source differs from its receipt")
+    else:
+        with TemporaryDirectory(dir=out, prefix="compatibility-") as temporary:
+            pending = Path(temporary) / "source"
+            pending.mkdir()
+            for entry in root.iterdir():
+                (pending / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
+            stage_prefixes(pending, {file: bytes(repaired)})
+            pending.rename(shadow)
+    write(receipt, evidence)
+    return shadow
+
+
+def setup(args, record, runtime, source_root=None):
     reader, _ = runtime
     source = record["entry"]
     inputs = args.input / "inputs"
@@ -54,7 +99,12 @@ def setup(args, record, runtime):
     sites = ";".join(f"({ml_string(r['file'])},{r['original'][0]})" for r in rows if r["kind"] == "local proof")
     scratch = args.out / "scratch"
     scratch.mkdir(exist_ok=True)
-    statements = [
+    statements = []
+    if source_root is not None:
+        location = ml_string(source_root)
+        statements += [f"Sys.chdir {location};;", f"hol_dir := {location};;",
+                       f"Unix.putenv \"HOLLIGHT_DIR\" {location};;"]
+    statements += [
         "use_file_raise_failure := true;;",
         f"temp_path := {ml_string(scratch)};;",
         f"Unix.putenv \"TMPDIR\" {ml_string(scratch)};;",
@@ -220,7 +270,9 @@ def run(args):
     else:
         runtime = freeze_reader(args.out)
         reader = str(runtime[0])
-        script = setup(args, record, runtime)
+        shadow = stage_compatibility(args.compatibility_repairs, args.out, root, pin,
+                                     args.load or [source], args.source_file or [source])
+        script = setup(args, record, runtime, shadow)
     write(args.out / "borrowed-checkpoint.json", (json.dumps(dict(
         path=str(args.checkpoint), receipt_sha256=digest(receipt), driver_sha256=driver_hash,
         needs=record["needs"], source_files=args.source_file or [source], additional_loads=args.load,
@@ -305,6 +357,7 @@ def main():
     p.add_argument("--skeleton", action="store_true")
     p.add_argument("--skeleton-batch", type=int, default=1, help="maximum skeleton statements per isolated worker")
     p.add_argument("--capture-partial", action="store_true", help="capture source scopes already observed when a later original load fails")
+    p.add_argument("--compatibility-repairs", type=Path, help="replay archived compatibility edits in a private source overlay")
     p.add_argument("--export-loaded", action="store_true", help="export the context saved in the checkpoint")
     args = p.parse_args()
     if min(args.jobs, args.proof_seconds, args.seconds, args.skeleton_batch) < 1:
@@ -313,9 +366,11 @@ def main():
         p.error("--export-loaded requires --hol2mg")
     if args.export_loaded and args.capture_partial:
         p.error("--capture-partial requires native replay")
+    if args.export_loaded and args.compatibility_repairs:
+        p.error("--compatibility-repairs requires native replay")
     if not args.export_loaded and not args.input:
         p.error("native replay requires --input")
-    for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg", "selectors"):
+    for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg", "selectors", "compatibility_repairs"):
         value = getattr(args, field)
         if value is not None:
             setattr(args, field, value.resolve())

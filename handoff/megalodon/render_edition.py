@@ -417,7 +417,7 @@ def run(args):
     for folder in args.input:
         evidence = {name: digest(folder / name) for name in (
             "borrowed-checkpoint.json", "replay.ml", "source-failed", "source-first-error.txt",
-            "source-returned", "resource-stop.json")
+            "source-returned", "resource-stop.json", "source-compatibility.json")
                     if (folder / name).is_file()}
         if evidence:
             source_evidence[str(folder)] = evidence

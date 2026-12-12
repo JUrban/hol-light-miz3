@@ -90,7 +90,7 @@ def run(inputs, output, source_runs):
             index = folder / "inputs.jsonl"
             provenance = {name: digest(folder / name) for name in (
                 "context-membership.jsonl", "borrowed-checkpoint.json", "resource-stop.json",
-                "source-failed", "source-first-error.txt", "source-returned")
+                "source-failed", "source-first-error.txt", "source-returned", "source-compatibility.json")
                           if (folder / name).is_file()}
             source_meta.append({"run": str(folder.resolve()), "input_index_sha256": digest(index), "provenance": provenance})
             interrupted = folder / "resource-stop.json"
