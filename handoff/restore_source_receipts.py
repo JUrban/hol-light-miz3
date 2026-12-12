@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recover portable whole-file receipts from a published source ZIP."""
+"""Recover portable original-context receipts from a published source ZIP."""
 import argparse
 from collections import defaultdict
 import csv
@@ -20,9 +20,11 @@ def restore(archive, output):
     pin = archive.read(REFERENCE + 'revision.txt').decode().strip()
     receipts = defaultdict(dict)
     expected = defaultdict(set)
+    positions = defaultdict(list)
     for line in archive.read(REFERENCE + 'correspondence.jsonl').splitlines():
         row = json.loads(line)
         expected[row['file']].add(row['selector'])
+        positions[row['file']].append(row)
     for row in table(archive, 'sources.tsv'):
         file = row['file']
         runs = row['complete_inline_runs']
@@ -35,6 +37,18 @@ def restore(archive, output):
             if Path(run).name != run or run in ('', '.', '..'):
                 raise ValueError(f'Invalid receipt name {run!r}')
             receipts[run][file] = digest
+
+    windows = {}
+    member = REFERENCE + 'source-window-checks.jsonl'
+    if member in archive.NameToInfo:
+        for line in archive.read(member).splitlines():
+            spec = json.loads(line)
+            run = spec.pop('run')
+            file = spec['file']
+            if Path(run).name != run or run in ('', '.', '..') or run in receipts:
+                raise ValueError(f'Invalid source window receipt name {run!r}')
+            receipts[run][file] = spec['rewritten_window_sha256']
+            windows[run] = spec
 
     returns = defaultdict(dict)
     if REFERENCE + 'returned-files.tsv' in archive.NameToInfo:
@@ -54,7 +68,17 @@ def restore(archive, output):
         spec['files'] = files
         data = archive.read(prefix + '.tsv')
         checked = dict(line.split('\t', 1) for line in data.decode().splitlines())
-        if any(checked.get(selector) != 'checked' for file in files for selector in expected[file]):
+        if window := windows.get(run):
+            file = window['file']
+            start, stop = window['original_range']
+            required = {row['selector'] for row in positions[file]
+                        if start <= row['original'][0] and row['original'][1] <= stop}
+            runtime = prefix + '-runtime.tsv'
+            if spec.get('source_window') != window or runtime not in archive.NameToInfo or not required:
+                raise ValueError(f'Published source window differs for {run}')
+        else:
+            required = {selector for file in files for selector in expected[file]}
+        if any(checked.get(selector) != 'checked' for selector in required):
             raise ValueError(f'Published proof receipts are incomplete for {run}')
 
         returned = returns[run]
@@ -68,7 +92,8 @@ def restore(archive, output):
         folder.mkdir()
         (folder / 'verification.json').write_text(json.dumps(spec, indent=2) + '\n')
         (folder / 'embedded.tsv').write_bytes(data)
-        (folder / 'returned-files.tsv').write_text(''.join(f'{file}\t{files[file]}\n' for file in sorted(returned)))
+        returned_files = files if window else returned
+        (folder / 'returned-files.tsv').write_text(''.join(f'{file}\t{files[file]}\n' for file in sorted(returned_files)))
         if not statuses or statuses == {'completed'} or files.keys() - returned.keys():
             if statuses == {'file returned before driver completion'}:
                 if 'interrupted_driver' not in spec:

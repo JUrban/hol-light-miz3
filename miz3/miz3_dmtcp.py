@@ -66,7 +66,8 @@ class DmtcpHOL:
         # A change in the checkpoint bootstrap also invalidates older images.
         identity['bootstrap_version'] = 1
         key = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
-        self.context = cache / f'{Path(needs[-1]).stem}-{key}'
+        stage = Path(needs[-1]).stem if needs else 'core'
+        self.context = cache / f'{stage}-{key}'
         self.context.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.lock = (self.context / 'context.lock').open('a')
         fcntl.flock(self.lock, fcntl.LOCK_EX)

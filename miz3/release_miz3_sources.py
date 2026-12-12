@@ -16,7 +16,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from miz3_proof_sites import read_scan, compare_sites
 from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
-from verify_miz3_sources import returned_source_files
+from verify_miz3_sources import checked_window_selectors, returned_source_files
 
 RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_of_hol_input.ml miz3_binding_log.ml miz3_private_modules.ml '
            'miz3_source_inventory.ml miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
@@ -135,12 +135,34 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
     receipts={}
     failed_runs=[]
     file_returns=[]
+    window_returns=[]
+    window_selectors=defaultdict(set)
+
+    def retain_receipt(path, spec, lines):
+        if path.name in receipts and receipts[path.name][2] != path:
+            raise ValueError(f'Source receipt name {path.name!r} used by {receipts[path.name][2]} and {path}')
+        receipts[path.name]=(spec,lines,path)
+
     for path in checks:
         # A check directory identifies the exact tree it loaded. Only transfer
         # a whole-file result when all selected proof bindings and bytes match.
         spec=json.loads((path/'verification.json').read_text())
         complete=(path/'verified.ok').exists()
         returned=returned_source_files(path,spec['files'])
+        if window := spec.get('source_window'):
+            file=window['file']
+            if not complete or file not in returned or file not in files:
+                continue
+            if spec['source_commit'] != pin or file not in tracked:
+                raise ValueError(f'Original source window receipt differs in {path}')
+            lines=(path/'embedded.tsv').read_text().splitlines()
+            checked=dict(line.split('\t',1) for line in lines)
+            original=subprocess.check_output(['git','-C',root,'show',pin+':'+file])
+            chosen=checked_window_selectors(spec,original,(tree/file).read_bytes(),files[file],checked)
+            window_selectors[file].update(chosen)
+            window_returns.append(dict(**window,run=path.name))
+            retain_receipt(path,spec,lines)
+            continue
         if not complete:
             reports=[path/name for name in ('verify.log','inline.log','verified.log')]
             logs=[candidate for log in reports for candidate in (log,log.with_suffix('.log.gz')) if candidate.is_file()]
@@ -171,9 +193,10 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
                     file_returns.append((f,path.name,'|'.join(spec['loads']),digest,'completed' if driver_complete else 'file returned before driver completion'))
                 relevant=True
         if relevant:
-            if path.name in receipts and receipts[path.name][2] != path:
-                raise ValueError(f'Whole-file receipt name {path.name!r} used by {receipts[path.name][2]} and {path}')
-            receipts[path.name]=(spec,run,path)
+            retain_receipt(path,spec,run)
+    for file, chosen in window_selectors.items():
+        if not checks_by_file[file] and chosen != {row['selector'] for row in files[file]}:
+            raise ValueError(f'Rewritten source windows omit checked proofs in {file}')
     bootstrap=reference/'bootstrap.zip'
     inventory=[]
     coverage_rows=[]
@@ -277,6 +300,9 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
         add('miz3-reference/sources.tsv','file\tembedded\tcomplete_inline_runs\toriginal_sha256\treleased_sha256\n'+''.join('\t'.join(map(str,x))+'\n' for x in inventory))
         if file_returns:
             add('miz3-reference/returned-files.tsv','file\trun\tload_files\treleased_sha256\trun_status\n'+''.join('\t'.join(r)+'\n' for r in sorted(file_returns)))
+        if window_returns:
+            ordered_windows=sorted(window_returns,key=lambda row:(row['file'],row['original_range'],row['run']))
+            add('miz3-reference/source-window-checks.jsonl',''.join(json.dumps(row,sort_keys=True)+'\n' for row in ordered_windows))
         add('miz3-reference/source-load-failures.tsv','file\trun\tload_files\tfailing_selector_if_reported\n'+''.join('\t'.join(row)+'\n' for row in sorted(failed_runs)))
         for name,(spec,lines,folder) in receipts.items():
             add('miz3-reference/checks/'+name+'.json',json.dumps(spec,indent=2))
@@ -327,6 +353,11 @@ See `miz3/HOL_IMPORT.md` for proof generation and corpus checking.
 """
         if corpus is not None:
             guide+='\nThe full file inventory is in `miz3-reference/source-coverage.tsv`. Each row gives the proof counts, observed declarations, outstanding bindings, and available load evidence. The run paths refer to the matching native corpus ZIP. `miz3-reference/profiles.tsv` lists upstream entry points and their status. `miz3-reference/outstanding-profile-sequents.tsv` identifies exact original sequents still awaiting a successful check.\n'
+        if window_returns:
+            guide+=(f"\nFresh-session checks cover {sum(map(len,window_selectors.values())):,} embedded proofs. "
+                    "`miz3-reference/source-window-checks.jsonl` records the original byte ranges, "
+                    "their verified rewritten hashes and the check receipts. Use `--source-window START STOP` "
+                    "with the original ordered loads from the corresponding verification receipt to repeat a check.\n")
         if proof_calls:
             counts=Counter(r[4] for r in site_rows)
             guide+=f"\nThe source parser located {len(site_rows):,} literal calls to `prove` or `time prove`, including local lemmas. Of these, {counts['checked call']:,} have directly checked Miz3 bodies, {counts['within a checked replacement']:,} lie inside a checked replacement and {counts['original call retained']:,} remain in original code. {counts['overlaps a checked replacement']:,} intersect a replacement boundary. A call inside a replaced outer expression has no separate proof count. The byte ranges, original call hashes, enclosing bindings and replacement selectors are in `miz3-reference/proof-sites.tsv`. File-specific parse results and diagnostics are in `miz3-reference/proof-site-files.tsv`. Higher-order calls and other proof constructors are outside this syntax scan.\n"

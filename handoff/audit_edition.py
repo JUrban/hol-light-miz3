@@ -18,6 +18,7 @@ from miz3_proof_sites import compare_sites
 from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
 from release_miz3_sources import (RUNTIME, audit_preservation, original_file_coverage, proof_text,
                                   typing_candidate, typing_report)
+from verify_miz3_sources import checked_window_selectors
 
 
 REFERENCE = 'hol-light/miz3-reference/'
@@ -54,6 +55,14 @@ def audit(stock, source, corpus):
     placements = defaultdict(list)
     for row in rows:
         placements[row['file']].append(row)
+    window_checks = defaultdict(list)
+    window_member = REFERENCE + 'source-window-checks.jsonl'
+    if window_member in source.NameToInfo:
+        windows = [json.loads(line) for line in source.read(window_member).splitlines()]
+        for run, window in by_key(windows, 'run').items():
+            require(Path(run).name == run and run not in ('', '.', '..'), f'Invalid window receipt {run}')
+            window_checks[window['file']].append(window)
+        require(window_checks.keys() <= placements.keys(), 'Source window receipt has no rewritten proof positions')
     typing_member = REFERENCE + 'proof-typing-candidates.tsv'
     typing_available = typing_member in source.NameToInfo
     typing_candidates = []
@@ -76,6 +85,7 @@ def audit(stock, source, corpus):
 
     seen = set()
     receipts = 0
+    window_positions = 0
     original_inventories = 0
     original_call_digests = 0
     args = ['git', '-C', str(stock), 'archive', '--format=tar', pin]
@@ -125,6 +135,21 @@ def audit(stock, source, corpus):
                     require(spec['source_commit'] == pin and spec['files'][file] == file_row['released_sha256'], file)
                     report = pairs(source, REFERENCE + 'checks/' + run + '.tsv')
                     require(all(report.get(row['selector']) == 'checked' for row in changes), file)
+                chosen = set()
+                for window in window_checks.get(file, ()):
+                    run = window['run']
+                    check = REFERENCE + 'checks/' + run
+                    spec = json.loads(source.read(check + '.json'))
+                    expected = {key: value for key, value in window.items() if key != 'run'}
+                    require(run not in runs and spec['source_commit'] == pin
+                            and spec.get('source_window') == expected and check + '-runtime.tsv' in source.NameToInfo,
+                            f'Source window receipt differs for {file}')
+                    chosen.update(checked_window_selectors(spec, original, released, changes,
+                                                           pairs(source, check + '.tsv')))
+                if chosen and not runs:
+                    require(chosen == {row['selector'] for row in changes},
+                            f'Rewritten source windows omit checked proofs in {file}')
+                window_positions += len(chosen)
                 receipts += bool(runs)
                 for row in changes:
                     selector = row['selector']
@@ -164,7 +189,8 @@ def audit(stock, source, corpus):
         require(current_files == seen, 'Typing history and current edition list different source files')
     return dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
                 complete_file_receipts=receipts, positions_with_original_inventory=original_inventories,
-                original_call_digests=original_call_digests)
+                original_call_digests=original_call_digests,
+                positions_with_source_window_checks=window_positions)
 
 
 if __name__ == '__main__':

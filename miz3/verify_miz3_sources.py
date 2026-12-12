@@ -4,12 +4,14 @@ import argparse
 import gzip
 from hashlib import md5, sha256
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 from zipfile import ZipFile
 
-from run_hol_miz3 import session, ml_string
+from run_hol_miz3 import session, ml_string, source_window
 from miz3_native_positions import TIMED_SAMPLES, ml_limits, timing_setup
 
 def bootstrap(tree, temporary):
@@ -31,11 +33,69 @@ def bootstrap(tree, temporary):
                     (target/entry.name).symlink_to(entry,target_is_directory=entry.is_dir())
     return host
 
-def verification_meta(tree, reference, work, loads, expected):
+def verification_meta(tree, reference, work, loads, expected, *, window=None):
     targets=sorted(set(expected if expected is not None else loads))
     meta=dict(files={f:sha256((tree/f).read_bytes()).hexdigest() for f in targets},
               loads=loads,source_commit=(reference/'revision.txt').read_text().strip())
+    if window is not None:
+        meta['source_window'] = window
     (work/'verification.json').write_text(json.dumps(meta,indent=2)+'\n')
+
+def rewritten_source_window(file, original, rewritten, rows, start, stop):
+    """Use the original session boundaries in a file with variable-length proofs."""
+    original_window = source_window(original, start, stop)
+    edits = sorted({(*row['original'], *row['rewritten']) for row in rows})
+
+    def translate(offset):
+        shift = 0
+        for first, last, new_first, new_last in edits:
+            if first < offset < last:
+                raise ValueError(f'Session boundary {offset} cuts a proof in {file}')
+            if last <= offset:
+                shift += (new_last - new_first) - (last - first)
+        return offset + shift
+
+    first, last = translate(start), translate(stop)
+    window = original_window[:start] + rewritten[first:last]
+    selected = [row for row in rows if start <= row['original'][0] and row['original'][1] <= stop]
+    return window, selected, dict(file=file, original_range=[start, stop],
+        original_window_sha256=sha256(original_window).hexdigest(), rewritten_window_sha256=sha256(window).hexdigest())
+
+def checked_window_selectors(spec, original, rewritten, rows, checked):
+    """Match a fresh-session receipt to the exact bytes and selected positions."""
+    window = spec['source_window']
+    file = window['file']
+    _, selected, expected = rewritten_source_window(file, original, rewritten, rows, *window['original_range'])
+    selectors = {row['selector'] for row in selected}
+    if (window != expected or spec['files'] != {file: window['rewritten_window_sha256']}
+            or not spec['loads'] or spec['loads'][-1] != file or not selectors
+            or any(checked.get(selector) != 'checked' for selector in selectors)):
+        raise ValueError(f'Incomplete or different rewritten source window in {file}')
+    return selectors
+
+def stage_verification_window(tree, stock, work, file, start, stop):
+    if Path(file).is_absolute() or '..' in Path(file).parts:
+        raise ValueError(f'Invalid source window path {file}')
+    reference = tree/'miz3-reference'
+    pin = (reference/'revision.txt').read_text().strip()
+    original = subprocess.check_output(['git', 'show', pin + ':' + file], cwd=stock)
+    if (stock/file).read_bytes() != original:
+        raise ValueError(f'Source window differs from the original checkout: {file}')
+    rows = [row for line in (reference/'correspondence.jsonl').read_text().splitlines()
+            if (row := json.loads(line))['file'] == file]
+    window, selected, receipt = rewritten_source_window(file, original, (tree/file).read_bytes(), rows, start, stop)
+    stage = work/'source-window'
+    target = stage/file
+    target.parent.mkdir(parents=True)
+    target.write_bytes(window)
+    staged_reference = stage/'miz3-reference'
+    staged_reference.mkdir()
+    for member in ('revision.txt', 'original-sequents.zip', 'prerequisites'):
+        source = reference/member
+        if source.exists():
+            (staged_reference/member).symlink_to(source, target_is_directory=source.is_dir())
+    (staged_reference/'correspondence.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in selected))
+    return stage, receipt
 
 def track_file_returns(tree, work, targets):
     """Retain proof checks from a source whose loader returned before a later interruption."""
@@ -212,18 +272,36 @@ if __name__=='__main__':
     p.add_argument('--load',action='append',required=True)
     p.add_argument('--step-seconds',type=int,help='Miz3 time budget for a source justification')
     p.add_argument('--expect',action='append',help='source files whose embedded bindings must all run')
+    p.add_argument('--source-window',nargs=2,type=int,metavar=('START','STOP'),
+                   help='check the final source in one fresh-session byte range from the original file')
     args=p.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     if any(args.out.iterdir()):p.error('choose an empty output directory')
     tree=args.tree.resolve(); work=args.out.resolve()
-    code=verify_script(tree,tree/'miz3-reference',work,args.load,args.expect,
+    window = None
+    expected = args.expect
+    if args.source_window:
+        if args.host is None or args.expect not in (None, args.load[-1:]):
+            p.error('--source-window requires a pinned --host and checks only the last --load')
+        expected = args.load[-1:]
+        tree, window = stage_verification_window(tree, args.host.resolve(), work, expected[0], *args.source_window)
+    code=verify_script(tree,tree/'miz3-reference',work,args.load,expected,
                        stock=args.host.resolve() if args.host else None,
                        runtime=args.runtime.resolve() if args.runtime else None,
                        step_seconds=args.step_seconds)
-    verification_meta(tree,tree/'miz3-reference',work,args.load,args.expect)
-    with tempfile.TemporaryDirectory(prefix='miz3-core-') as tmp:
-        host=args.host.resolve() if args.host else bootstrap(tree,tmp)
-        if not (host/'ocaml-hol').is_file(): p.error('build the checkout with make or provide --host')
-        session(host,'use_file_raise_failure := true;;\n'+code,work/'inline.log','MIZ3_INLINE_COMPLETE')
+    verification_meta(tree,tree/'miz3-reference',work,args.load,expected,window=window)
+    if window and os.environ.get('MIZ3_DMTCP_CACHE'):
+        from hol_miz3_worker import WarmHOL
+        server = WarmHOL(args.host.resolve(), work, False, checkpoint_preparation='')
+        try:
+            if not server.wait(server.start(work, code, 'verified')):
+                raise SystemExit('The rewritten source window did not return after checking its proofs')
+        finally:
+            server.close()
+    else:
+        with tempfile.TemporaryDirectory(prefix='miz3-core-') as tmp:
+            host=args.host.resolve() if args.host else bootstrap(tree,tmp)
+            if not (host/'ocaml-hol').is_file(): p.error('build the checkout with make or provide --host')
+            session(host,'use_file_raise_failure := true;;\n'+code,work/'inline.log','MIZ3_INLINE_COMPLETE')
     (work/'verified.ok').touch()
     print(f'{len((work/"embedded.tsv").read_text().splitlines())} embedded proof evaluations matched their original sequents')

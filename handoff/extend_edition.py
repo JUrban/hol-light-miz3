@@ -8,6 +8,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -19,6 +20,7 @@ from miz3_typing_stats import HISTORY_MEMBER
 from package_hol_miz3_corpus import pack
 from release_miz3_sources import collect_typing_stats, release
 from restore_source_receipts import REFERENCE, restore
+from verify_miz3_sources import checked_window_selectors, returned_source_files
 
 
 SOURCE = 'hol-light-miz3-source-release.zip'
@@ -107,7 +109,8 @@ def index_additional_checked_proofs(corpus, reference, placed):
     path.write_text(''.join(f'{selector}\t{reason}\n' for selector, reason in reasons.items()))
 
 
-def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None, typing_baselines=()):
+def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None, typing_baselines=(),
+           window_updates=()):
     output.mkdir(parents=True, exist_ok=False)
     receipts = output / 'checks'
     receipts.mkdir()
@@ -117,8 +120,23 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
     updates_by_file = {}
     candidates = {}
     checks = {}
+    window_files = {file for file, _, _ in window_updates}
+    updates = [*updates, *window_updates]
+    changed = {file for file, _, _ in updates}
+
+    def retain_receipt(receipt):
+        destination = receipts / f'extension-{receipt.parent.name}-{receipt.name}'
+        destination.mkdir()
+        for name in ('verification.json', 'embedded.tsv', 'returned-files.tsv', 'runtime.tsv', 'verified.ok'):
+            if (receipt / name).is_file():
+                shutil.copyfile(receipt / name, destination / name)
+
     with ZipFile(previous / SOURCE) as published:
         restore(published, receipts)
+        for spec in receipts.glob('*/verification.json'):
+            window = json.loads(spec.read_text()).get('source_window')
+            if window and window['file'] in changed:
+                shutil.rmtree(spec.parent)
         old = correspondence(published.read(REFERENCE + 'correspondence.jsonl'))
         original_sequents = read_sequents(published.read(REFERENCE + 'original-sequents.zip'))
         pin = published.read(REFERENCE + 'revision.txt')
@@ -149,19 +167,14 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
                     raise ValueError(f'Original revision differs in {generated}')
                 candidates[generated] = (correspondence((index / 'correspondence.jsonl').read_bytes()),
                                          read_sequents((index / 'original-sequents.zip').read_bytes()))
-            if receipt not in checks:
+            if file not in window_files and receipt not in checks:
                 spec = json.loads((receipt / 'verification.json').read_text())
                 if spec['source_commit'] != pin.decode().strip():
                     raise ValueError(f'Original revision differs in {receipt}')
                 returned = dict(line.split('\t', 1) for line in (receipt / 'returned-files.tsv').read_text().splitlines())
                 checked = dict(line.split('\t', 1) for line in (receipt / 'embedded.tsv').read_text().splitlines())
-                destination = receipts / f'extension-{receipt.parent.name}-{receipt.name}'
-                destination.mkdir()
-                for name in ('verification.json', 'embedded.tsv', 'returned-files.tsv', 'runtime.tsv', 'verified.ok'):
-                    if (receipt / name).is_file():
-                        shutil.copyfile(receipt / name, destination / name)
+                retain_receipt(receipt)
                 checks[receipt] = spec, returned, checked
-            spec, returned, checked = checks[receipt]
             index_rows, sequents = candidates[generated]
             rows = index_rows.get(file, ())
             selectors = proof_keys(rows)
@@ -169,10 +182,27 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
             if not rows or len(selectors) != len(rows) or not earlier <= selectors:
                 raise ValueError(f'Update drops an existing checked source position in {file}')
             data = (generated / file).read_bytes()
-            if returned.get(file) != sha256(data).hexdigest() or returned[file] != spec['files'].get(file):
-                raise ValueError(f'No byte-exact original-context return for {file}')
-            if any(checked.get(selector) != 'checked' for selector in selectors):
-                raise ValueError(f'Missing rewritten source proof check in {file}')
+            if file in window_files:
+                original = subprocess.check_output(['git', 'show', pin.decode().strip() + ':' + file], cwd=stock)
+                covered = set()
+                for spec_file in sorted(receipt.rglob('verification.json')):
+                    spec = json.loads(spec_file.read_text())
+                    run = spec_file.parent
+                    if spec.get('source_window', {}).get('file') != file or not (run/'verified.ok').is_file():
+                        continue
+                    if spec['source_commit'] != pin.decode().strip() or file not in returned_source_files(run, spec['files']):
+                        raise ValueError(f'No byte-exact original-context window return in {run}')
+                    checked = dict(line.split('\t', 1) for line in (run/'embedded.tsv').read_text().splitlines())
+                    covered.update(checked_window_selectors(spec, original, data, rows, checked))
+                    retain_receipt(run)
+                if covered != selectors:
+                    raise ValueError(f'Missing rewritten source window proof check in {file}')
+            else:
+                spec, returned, checked = checks[receipt]
+                if returned.get(file) != sha256(data).hexdigest() or returned[file] != spec['files'].get(file):
+                    raise ValueError(f'No byte-exact original-context return for {file}')
+                if any(checked.get(selector) != 'checked' for selector in selectors):
+                    raise ValueError(f'Missing rewritten source proof check in {file}')
             for selector in selectors:
                 member = md5(selector.encode()).hexdigest() + '.sequent'
                 if selector in earlier and original_sequents[member] != sequents[member]:
@@ -238,10 +268,14 @@ if __name__ == '__main__':
     parser.add_argument('--proof-calls', required=True, type=Path)
     parser.add_argument('--state', type=Path, help='restored runtime modules and generator evidence')
     parser.add_argument('--update', action='append', nargs=3, default=[], metavar=('FILE', 'CANDIDATE', 'RECEIPT'))
+    parser.add_argument('--update-window', action='append', nargs=3, default=[],
+                        metavar=('FILE', 'CANDIDATE', 'RECEIPTS'),
+                        help='update a file whose original fresh sessions have separate byte-range receipts')
     parser.add_argument('--native', action='append', default=[], type=Path)
     parser.add_argument('--typing-baseline', action='append', default=[], type=Path,
                         help='backfill the file-level typing history from an earlier source ZIP')
     args = parser.parse_args()
     updated = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update]
+    windows = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update_window]
     print(extend(args.stock, args.previous, args.out, updated, args.native, args.spans, args.proof_calls,
-                 args.state, args.typing_baseline))
+                 args.state, args.typing_baseline, windows))

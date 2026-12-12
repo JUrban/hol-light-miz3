@@ -548,8 +548,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     tail=list(getattr(args,'additional_shared_need',[]))
     if tail and (not shared or follow or any(f not in tracked for f in tail)):
         raise ValueError('Additional shared needs require tracked sources and a direct shared first need')
-    if common_parent and (not shared or not entry_only):
-        raise ValueError('A common ordinary parent requires entry-only profiles and a shared first need')
+    if common_parent and (not entry_only or core_files):
+        raise ValueError('A common ordinary parent requires entry-only profiles outside the core bootstrap')
     private_sources=sorted(set(getattr(args,'private_module_source',())))
     if set(private_sources)-root_files-extra_sources:
         raise ValueError('Private module sources must be entries or belong to an included binding directory')
@@ -580,7 +580,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         producer=WarmHOL(root,out,not common_parent,
                          preparation=preparation('ordinary-parent' if common_parent else 'observed'),runtime=fixed_runtime,
                          core_files=core_files,local_sites=bootstrap_sites,prefixes=prefixes,
-                         shared_needs=[shared, *tail] if common_parent else (),
+                         shared_needs=[shared, *tail] if common_parent and shared else (),
                          checkpoint_preparation=preparation('ordinary-parent', checkpoint=True) if common_parent else None)
         if common_parent:
             # WarmHOL.start always forks. The untouched ordinary parent never
@@ -961,7 +961,7 @@ if __name__=='__main__':
     p.add_argument('--include-binding-directory',action='append',default=[],metavar='DIR',
                    help='also export observed bindings in this tracked directory during entry-only runs')
     p.add_argument('--ordinary-shared-parent',action='store_true',
-                   help='load a shared prerequisite once in stock HOL and observe only a separate entry fork')
+                   help='fork the producer and checker from the same ordinary core or shared prerequisite')
     p.add_argument('--additional-shared-need',action='append',default=[],metavar='FILE',
                    help='extend the shared prefix by one immediately consecutive literal needs command')
     p.add_argument('--shared-first-need',help='fork after the identical first needs command in the first source of each profile')

@@ -45,7 +45,7 @@ class WarmHOL:
         args += ["-init", str(self.root/"hol.ml")]
         self.dmtcp = None
         cache = os.getenv('MIZ3_DMTCP_CACHE')
-        if cache and checkpoint_preparation and shared_needs and not observed:
+        if cache and checkpoint_preparation is not None and not observed:
             try:
                 for module in ('miz3_shared_context.ml', 'miz3_source_expression.ml'):
                     if (root/'miz3'/module).read_bytes() != (self.root/'miz3'/module).read_bytes():

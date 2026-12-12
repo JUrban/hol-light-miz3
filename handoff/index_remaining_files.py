@@ -148,6 +148,15 @@ def evidence_rows(source, corpus, state=None):
                     raise ValueError(f'Original proof generator call does not match at {file}:{start}')
                 generators[file].append(dict(record, reproduction_source=probe, ordinary_transcript=transcript))
     whole_file_errors = group(table(source, REFERENCE + 'source-load-failures.tsv'), lambda row: row['file'])
+    window_receipts = defaultdict(list)
+    window_checks = REFERENCE + 'source-window-checks.jsonl'
+    if window_checks in source.NameToInfo:
+        for line in source.read(window_checks).splitlines():
+            window = json.loads(line)
+            check = REFERENCE + 'checks/' + window['run']
+            spec = json.loads(source.read(check + '.json'))
+            window_receipts[window['file']].append(dict(window, load_files=spec['loads'],
+                                                       proof_receipt=check + '.tsv'))
     site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
     retained_calls = group((row for row in table(source, REFERENCE + 'proof-sites.tsv')
                             if row['placement'] == 'original call retained'), lambda row: row['file'])
@@ -174,7 +183,7 @@ def evidence_rows(source, corpus, state=None):
             profiles[file].append(context)
 
     evidence_groups = (failures, gaps, unplaced, source_errors, generators, original_native, whole_file_errors, retained_calls,
-                       typing_candidates)
+                       typing_candidates, window_receipts)
     for evidence in evidence_groups:
         if missing := evidence.keys() - coverage.keys():
             raise ValueError(f'Archived evidence names a source outside the release: {min(missing)}')
@@ -209,6 +218,7 @@ def evidence_rows(source, corpus, state=None):
                    proof_typing_candidates=typing_candidates[file],
                    parser_source_role=parser_source_role(source, file, scan),
                    complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],
+                   source_window_receipts=window_receipts[file],
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
                    outstanding_attempts=failures[file], outstanding_original_sequents=gaps[file],
                    source_exceptions=source_errors[file], source_load_failures=whole_file_errors[file],
