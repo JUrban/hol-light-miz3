@@ -134,7 +134,16 @@ module Miz3_source_expression = struct
         all_list named_rewrite rules
     | ("ASM_CASES_TAC" | "EXISTS_TAC"),[goal] -> quotation goal
     | "MAP_EVERY",[each;goals] -> call each []=("EXISTS_TAC",[]) && all_list quotation goals
-    | _ -> false
+    | ("REPEAT" | "TRY"),[body] -> tactic body
+    | "W",[{pexp_desc=(Pexp_fun _ | Pexp_function _);_}] -> true
+    | _ -> (match expr.pexp_desc with
+        | Pexp_let(Asttypes.Nonrecursive,bindings,body) ->
+            let immediate binding = match binding.pvb_pat.ppat_desc,binding.pvb_expr.pexp_desc with
+              | Ppat_var _,(Pexp_fun _ | Pexp_function _) -> true
+              | Ppat_var _,_ -> quotation binding.pvb_expr
+              | _ -> false in
+            List.for_all immediate bindings && tactic_composition body
+        | _ -> false)
 
   let record_closed_tactic scope after pattern value =
     let record name =

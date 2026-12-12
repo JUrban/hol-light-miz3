@@ -627,6 +627,14 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let solve = REWRITE_TAC[arbitrary_initializer ()] THEN REFL_TAC in let fact = prove (`T`,solve) in fun () -> fact;;" <> []
   then failwith "accepted an arbitrary rewrite-rule initializer";
+  (match initializer_dependencies
+     "let test = let solve = let goal = `T` in let helper _ = goal in REPEAT GEN_TAC THEN W (fun g -> ACCEPT_TAC (prove (helper g, REWRITE_TAC[]))) in let fact = prove (`T`,solve) in fun () -> fact;;"
+   with
+   | [["solve",Miz3_source_expression.Closed_expression _]] -> ()
+   | _ -> failwith "missing closed tactic with a deferred local helper");
+  if initializer_dependencies
+     "let test = let solve = let goal = arbitrary_initializer () in REPEAT GEN_TAC THEN W (fun _ -> EXISTS_TAC goal) in let fact = prove (`T`,solve) in fun () -> fact;;" <> []
+  then failwith "accepted a closed tactic with an eager computation";
   let deferred_initializers source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     let eager _ _ _ _ = failwith "treated a deferred proof as eager" in
