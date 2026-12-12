@@ -1,0 +1,13 @@
+{
+  "files": {
+    "define.ml": "d743fd20c4a7796df207cbe3552eb19e8fa878d2d90a1bdc75c55f5f0e029a0a"
+  },
+  "loads": [
+    "define.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "277b6a7f8b0400e876760448aa17b9e7fc4a31bb0593fd021723baab3a5ac092"
+  }
+}

@@ -1885,3 +1885,4 @@ source/WZ/wz.ml	@binding:WZ/wz.ml:528:4:RATPOLYFUN_MUL:0	d58fe2f142bbc2e3bf8a784
 source/WZ/wz.ml	@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0	d4ddecc982c20ee2827d6702b8a789bd
 core/lists.ml	@binding:lists.ml:881:16:char_RECURSION:0	c974d8b72025cd1950e90c9b82342318
 core/lists.ml	@binding:lists.ml:881:4:char_INDUCT:0	9d3a4812f68750bece417de669143b30
+core/define.ml	@binding:define.ml:501:6:__miz3_local_22604:0	98aa9b7598cf9dc6cfb046e76b7819b6

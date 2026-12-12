@@ -10396,6 +10396,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:157:4:LEADSTO_thm3c_lemma01:0	1
 calc_rat.ml	@binding:calc_rat.ml:145:12:__miz3_local_6418:0	18	8
 calc_rat.ml	@binding:calc_rat.ml:657:4:REAL_SHRINK_LE:0	18	7
 calc_rat.ml	@binding:calc_rat.ml:677:4:REAL_GROW_SHRINK:0	18	6
+define.ml	@binding:define.ml:554:18:__miz3_local_25135:0	18	5
 int.ml	@binding:int.ml:1104:12:__miz3_local_48805:0	18	7
 int.ml	@binding:int.ml:335:4:INT_ABS_CIRCLE:0	18	7
 int.ml	@binding:int.ml:352:4:INT_ADD2_SUB2:0	18	6
@@ -32806,6 +32807,7 @@ class.ml	@binding:class.ml:418:4:SKOLEM_THM:0	1	1
 class.ml	@binding:class.ml:426:4:SKOLEM_THM_GEN:0	1	1
 class.ml	@binding:class.ml:434:4:UNIQUE_SKOLEM_ALT:0	1	1
 class.ml	@binding:class.ml:484:4:bool_RECURSION:0	1	1
+define.ml	@binding:define.ml:905:23:__miz3_local_41760:0	1	1
 ind_types.ml	@binding:ind_types.ml:1049:4:option_DISTINCT:0	1	1
 ind_types.ml	@binding:ind_types.ml:1053:4:option_INJ:0	1	1
 ind_types.ml	@binding:ind_types.ml:106:4:INJF_INJ:0	1	1
@@ -46302,6 +46304,11 @@ class.ml	@binding:class.ml:470:21:__miz3_local_19430:0	0	0
 class.ml	@binding:class.ml:479:4:bool_INDUCT:0	0	0
 class.ml	@binding:class.ml:74:12:__miz3_local_3024:0	0	0
 class.ml	@binding:class.ml:85:12:__miz3_local_3358:0	0	0
+define.ml	@binding:define.ml:478:20:__miz3_local_21616:0	0	0
+define.ml	@binding:define.ml:532:14:__miz3_local_24107:0	0	0
+define.ml	@binding:define.ml:550:18:__miz3_local_24955:0	0	0
+define.ml	@binding:define.ml:897:22:__miz3_local_41428:0	0	0
+define.ml	@binding:define.ml:920:22:__miz3_local_42461:0	0	0
 impconv.ml	@binding:impconv.ml:1346:26:__miz3_local_47076:0	0	0
 impconv.ml	@binding:impconv.ml:140:27:__miz3_local_4794:0	0	0
 impconv.ml	@binding:impconv.ml:167:34:__miz3_local_5869:0	0	0

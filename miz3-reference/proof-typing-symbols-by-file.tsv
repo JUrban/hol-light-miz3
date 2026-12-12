@@ -21217,7 +21217,7 @@ class.ml	F	2
 class.ml	T	2
 class.ml	R	1
 class.ml	a	1
-define.ml	a	2749
+define.ml	a	2750
 define.ml	f	2573
 define.ml	x	1281
 define.ml	g	1253
@@ -21226,7 +21226,7 @@ define.ml	s	668
 define.ml	y	668
 define.ml	p	598
 define.ml	f'	570
-define.ml	t	550
+define.ml	t	553
 define.ml	P	491
 define.ml	G	328
 define.ml	e	283
@@ -21239,9 +21239,9 @@ define.ml	p2	118
 define.ml	z'	116
 define.ml	h	112
 define.ml	x'	104
+define.ml	c	102
 define.ml	p1	100
 define.ml	q	97
-define.ml	c	96
 define.ml	g'	95
 define.ml	clauses	94
 define.ml	P1	90
@@ -21264,8 +21264,8 @@ define.ml	u	39
 define.ml	ALL	38
 define.ml	l	36
 define.ml	T	35
+define.ml	b	35
 define.ml	s'	34
-define.ml	b	32
 define.ml	c1	31
 define.ml	t'	30
 define.ml	GEQ	26
@@ -21293,6 +21293,7 @@ define.ml	a0	8
 define.ml	CONS	7
 define.ml	fixed	7
 define.ml	?	6
+define.ml	d	6
 define.ml	f''	6
 define.ml	P'''	5
 define.ml	_GUARDED_PATTERN	5

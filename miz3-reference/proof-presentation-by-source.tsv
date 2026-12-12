@@ -420,7 +420,7 @@ calc_rat.ml	30	16	6	93	1022	10145
 canon.ml	4	0	0	0	138	290
 cart.ml	92	10	2	49	175	18192
 class.ml	44	1	1	21	235	9308
-define.ml	33	26	16	120	4992	92694
+define.ml	40	26	16	120	3226	92694
 grobner.ml	4	4	1	20	1346	6488
 impconv.ml	21	0	0	0	83	115
 ind_defs.ml	1	1	1	5	1089	1089

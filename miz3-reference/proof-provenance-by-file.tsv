@@ -588,7 +588,7 @@ cart.ml	92	0	74	0	0	0	18	0
 class.ml	44	0	39	0	0	0	5	0
 compute.ml	0	0	0	0	0	0	0	0
 database.ml	0	0	0	0	0	0	0	0
-define.ml	33	0	0	0	0	0	33	0
+define.ml	40	7	0	0	0	0	33	0
 drule.ml	0	0	0	0	0	0	0	0
 equal.ml	0	0	0	0	0	0	0	0
 firstorder.ml	0	0	0	0	0	0	0	0

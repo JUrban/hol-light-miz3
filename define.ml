@@ -8508,16 +8508,35 @@ let instantiate_casewise_recursion,
   let SIMPLIFY_WELLDEFINEDNESS_CONV =
     let LSYM =
       GEN_ALL o CONV_RULE(LAND_CONV(ONCE_DEPTH_CONV SYM_CONV)) o SPEC_ALL
-    and evensimps = prove
+    and evensimps = Miz3_inline.prove
      (`((2 * m + 2 = 2 * n + 1) <=> F) /\
        ((2 * m + 1 = 2 * n + 2) <=> F) /\
        ((2 * m = 2 * n + 1) <=> F) /\
        ((2 * m + 1 = 2 * n) <=> F) /\
        ((2 * m = SUC(2 * n)) <=> F) /\
        ((SUC(2 * m) = 2 * n) <=> F)`,
-      REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN
-      DISCH_THEN(MP_TAC o AP_TERM `EVEN`) THEN
-      REWRITE_TAC[EVEN_MULT; EVEN_ADD; ARITH; EVEN]) in
+      ("@binding:define.ml:478:20:__miz3_local_21616:0", {miz|parameter m n be num;
+(2 * m + 2 = 2 * n + 1 <=> false) /\
+(2 * m + 1 = 2 * n + 2 <=> false) /\
+(2 * m = 2 * n + 1 <=> false) /\
+(2 * m + 1 = 2 * n <=> false) /\
+(2 * m = SUC (2 * n) <=> false) /\
+(SUC (2 * m) = 2 * n <=> false)
+proof
+  ~(2 * m + 2 = 2 * n + 1) [branch] by (DISCH_THEN ((o) MP_TAC (AP_TERM `EVEN`)) THEN REWRITE_TAC [EVEN_MULT; EVEN_ADD; ARITH; EVEN]);
+  ~(2 * m + 1 = 2 * n + 2) [branch2] by (DISCH_THEN ((o) MP_TAC (AP_TERM `EVEN`)) THEN REWRITE_TAC [EVEN_MULT; EVEN_ADD; ARITH; EVEN]);
+  ~(2 * m = 2 * n + 1) [branch3] by (DISCH_THEN ((o) MP_TAC (AP_TERM `EVEN`)) THEN REWRITE_TAC [EVEN_MULT; EVEN_ADD; ARITH; EVEN]);
+  ~(2 * m + 1 = 2 * n) [branch4] by (DISCH_THEN ((o) MP_TAC (AP_TERM `EVEN`)) THEN REWRITE_TAC [EVEN_MULT; EVEN_ADD; ARITH; EVEN]);
+  ~(2 * m = SUC (2 * n)) [branch5] by (DISCH_THEN ((o) MP_TAC (AP_TERM `EVEN`)) THEN REWRITE_TAC [EVEN_MULT; EVEN_ADD; ARITH; EVEN]);
+  ~(SUC (2 * m) = 2 * n) [branch6] by (DISCH_THEN ((o) MP_TAC (AP_TERM `EVEN`)) THEN REWRITE_TAC [EVEN_MULT; EVEN_ADD; ARITH; EVEN]);
+  ~(2 * m + 2 = 2 * n + 1) /\
+  ~(2 * m + 1 = 2 * n + 2) /\
+  ~(2 * m = 2 * n + 1) /\
+  ~(2 * m + 1 = 2 * n) /\
+  ~(2 * m = SUC (2 * n)) /\
+  ~(SUC (2 * m) = 2 * n) [sufficient] by REPEAT CONJ_TAC, branch, branch2, branch3, branch4, branch5, branch6;
+qed by REWRITE_TAC [], sufficient;
+|miz})) in
     let allsimps = itlist (mk_rewrites false)
      [EQ_ADD_RCANCEL; EQ_ADD_LCANCEL;
       EQ_ADD_RCANCEL_0; EQ_ADD_LCANCEL_0;
@@ -8562,11 +8581,15 @@ let instantiate_casewise_recursion,
 (* ------------------------------------------------------------------------- *)
 
   let EXISTS_PAT_CONV =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`((?y. _UNGUARDED_PATTERN (GEQ s t) (GEQ z y)) <=> s = t) /\
        ((?y. _GUARDED_PATTERN (GEQ s t) g (GEQ z y)) <=> g /\ s = t)`,
-      REWRITE_TAC[_UNGUARDED_PATTERN; _GUARDED_PATTERN; GEQ_DEF] THEN
-      MESON_TAC[]) in
+      ("@binding:define.ml:532:14:__miz3_local_24107:0", {miz|parameter z be ?142414;
+parameter g be bool;
+parameter s t be ?142419;
+((exists y. _UNGUARDED_PATTERN (GEQ s t) (GEQ z y)) <=> s = t) /\
+((exists y. _GUARDED_PATTERN (GEQ s t) g (GEQ z y)) <=> g /\ s = t) by (REWRITE_TAC [_UNGUARDED_PATTERN; _GUARDED_PATTERN; GEQ_DEF] THEN MESON_TAC []);
+|miz})) in
     let basecnv = GEN_REWRITE_CONV I [pth]
     and pushcnv = GEN_REWRITE_CONV I [SWAP_EXISTS_THM] in
     let rec EXISTS_PAT_CONV tm =
@@ -8580,21 +8603,99 @@ let instantiate_casewise_recursion,
 (* ------------------------------------------------------------------------- *)
 
   let HACK_PROFORMA,EACK_PROFORMA =
-    let elemma0 = prove
+    let elemma0 = Miz3_inline.prove
      (`((!z. GEQ (f z) (g z)) <=> (!x y. GEQ (f(x,y)) (g(x,y)))) /\
        ((\p. P p) = (\(x,y). P(x,y)))`,
-      REWRITE_TAC[FUN_EQ_THM; FORALL_PAIR_THM])
-    and elemma1 = prove
+      ("@binding:define.ml:550:18:__miz3_local_24955:0", {miz|parameter f g be ?142454#?142453->?142444;
+parameter P be ?142471#?142470->?142463;
+((forall z. GEQ (f z) (g z)) <=> (forall x y. GEQ (f (x,y)) (g (x,y)))) /\
+(\p. P p) = (\(x,y). P (x,y)) by REWRITE_TAC [FUN_EQ_THM; FORALL_PAIR_THM];
+|miz}))
+    and elemma1 = Miz3_inline.prove
      (`(!P. (!t:A->B->C#D->E. P t) <=> (!t. P (\a b (c,d). t a b d c))) /\
        (!P. (!t:B->C#D->E. P t) <=> (!t. P (\b (c,d). t b d c))) /\
        (!P. (!t:C#D->E. P t) <=> (!t. P (\(c,d). t d c)))`,
-      REPEAT STRIP_TAC THEN EQ_TAC THEN REPEAT STRIP_TAC THEN
-      ASM_REWRITE_TAC[] THENL
-       [FIRST_X_ASSUM(MP_TAC o SPEC `\a b d c. (t:A->B->C#D->E) a b (c,d)`);
-        FIRST_X_ASSUM(MP_TAC o SPEC `\b d c. (t:B->C#D->E) b (c,d)`);
-        FIRST_X_ASSUM(MP_TAC o SPEC `\d c. (t:C#D->E) (c,d)`)] THEN
-      MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
-      REWRITE_TAC[FUN_EQ_THM; FORALL_PAIR_THM]) in
+      ("@binding:define.ml:554:18:__miz3_local_25135:0", {miz|(forall P.
+     (forall t. P t) <=>
+     (forall t.
+          P
+          (\(a :A).
+           (\(b :B). \((c :C),(d :D)). (t a b (d :D) (c :C) :E))))) /\
+(forall P.
+     (forall t. P t) <=>
+     (forall t. P (\(b :B). \((c :C),(d :D)). (t b (d :D) (c :C) :E)))) /\
+(forall P.
+     (forall t. P t) <=>
+     (forall t. P (\((c :C),(d :D)). (t (d :D) (c :C) :E))))
+proof
+  now [branch]
+    let P be (A->B->C#D->E)->bool;
+    thus (forall t. P t) <=> (forall t. P (\a b (c,d). t a b d c))
+    proof
+      now [forward]
+        assume forall t. P t [hyp];
+        let t be A->B->D->C->E;
+        thus P (\a b (c,d). t a b d c) by ASM_REWRITE_TAC [], hyp;
+      end;
+      now [backward]
+        assume forall t. P (\a b (c,d). t a b d c) [hyp2];
+        let t be A->B->C#D->E;
+        thus P t
+        proof
+          P (\a b (c,d). (\a b d c. t a b (c,d)) a b d c) [fact] by SPEC `\a b d c. (t:A->B->C#D->E) a b (c,d)`, hyp2;
+          (\a b (c,d). (\a b d c. t a b (c,d)) a b d c) = t [sufficient3] by REWRITE_TAC [FUN_EQ_THM; FORALL_PAIR_THM];
+          P (\a b (c,d). (\a b d c. t a b (c,d)) a b d c) <=> P t [sufficient2] by AP_TERM_TAC, sufficient3;
+          P (\a b (c,d). (\a b d c. t a b (c,d)) a b d c) ==> P t [sufficient] by MATCH_MP_TAC EQ_IMP, sufficient2;
+        qed by MATCH_MP_TAC, sufficient, fact;
+      end;
+    qed by EQ_TAC, forward, backward;
+  end;
+  now [branch2]
+    let P be (B->C#D->E)->bool;
+    thus (forall t. P t) <=> (forall t. P (\b (c,d). t b d c))
+    proof
+      now [forward2]
+        assume forall t. P t [hyp3];
+        let t be B->D->C->E;
+        thus P (\b (c,d). t b d c) by ASM_REWRITE_TAC [], hyp3;
+      end;
+      now [backward2]
+        assume forall t. P (\b (c,d). t b d c) [hyp4];
+        let t be B->C#D->E;
+        thus P t
+        proof
+          P (\b (c,d). (\b d c. t b (c,d)) b d c) [fact2] by SPEC `\b d c. (t:B->C#D->E) b (c,d)`, hyp4;
+          (\b (c,d). (\b d c. t b (c,d)) b d c) = t [sufficient6] by REWRITE_TAC [FUN_EQ_THM; FORALL_PAIR_THM];
+          P (\b (c,d). (\b d c. t b (c,d)) b d c) <=> P t [sufficient5] by AP_TERM_TAC, sufficient6;
+          P (\b (c,d). (\b d c. t b (c,d)) b d c) ==> P t [sufficient4] by MATCH_MP_TAC EQ_IMP, sufficient5;
+        qed by MATCH_MP_TAC, sufficient4, fact2;
+      end;
+    qed by EQ_TAC, forward2, backward2;
+  end;
+  now [branch3]
+    let P be (C#D->E)->bool;
+    thus (forall t. P t) <=> (forall t. P (\(c,d). t d c))
+    proof
+      now [forward3]
+        assume forall t. P t [hyp5];
+        let t be D->C->E;
+        thus P (\(c,d). t d c) by ASM_REWRITE_TAC [], hyp5;
+      end;
+      now [backward3]
+        assume forall t. P (\(c,d). t d c) [hyp6];
+        let t be C#D->E;
+        thus P t
+        proof
+          P (\(c,d). (\d c. t (c,d)) d c) [fact3] by SPEC `\d c. (t:C#D->E) (c,d)`, hyp6;
+          (\(c,d). (\d c. t (c,d)) d c) = t [sufficient9] by REWRITE_TAC [FUN_EQ_THM; FORALL_PAIR_THM];
+          P (\(c,d). (\d c. t (c,d)) d c) <=> P t [sufficient8] by AP_TERM_TAC, sufficient9;
+          P (\(c,d). (\d c. t (c,d)) d c) ==> P t [sufficient7] by MATCH_MP_TAC EQ_IMP, sufficient8;
+        qed by MATCH_MP_TAC, sufficient7, fact3;
+      end;
+    qed by EQ_TAC, forward3, backward3;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3;
+|miz})) in
     let HACK_PROFORMA n th =
       if n <= 1 then th else
       let mkname i = "_P"^string_of_int i in
@@ -8927,32 +9028,78 @@ let instantiate_casewise_recursion,
       (EXISTS_TAC `\n. n + 1` THEN tac) ORELSE
       (INDUCTIVE_MEASURE_THEN tac) ORELSE
       CONSTANT_MEASURE_THEN tac in
-    let pth_lexleft = prove
+    let pth_lexleft = Miz3_inline.prove
      (`(?r. WF(r) /\
             ?s. WF(s) /\
                 P(\(x1,y1) (x2,y2). r x1 x2 \/ (x1 = x2) /\ s y1 y2))
        ==> ?t:A#B->A#B->bool. WF(t) /\ P t`,
-      REPEAT STRIP_TAC THEN EXISTS_TAC
-       `\(x1:A,y1:B) (x2:A,y2:B). r x1 x2 \/ (x1 = x2) /\ s y1 y2` THEN
-      ASM_SIMP_TAC[WF_LEX]) in
-    let pth_lexright = prove
+      ("@binding:define.ml:897:22:__miz3_local_41428:0", {miz|parameter P be (A#B->A#B->bool)->bool;
+(exists r.
+     WF r /\
+     (exists s.
+          WF s /\ P (\(x1,y1) (x2,y2). r x1 x2 \/ x1 = x2 /\ s y1 y2)))
+==> (exists t. WF t /\ P t)
+proof
+  now [sufficient]
+    let s be B->B->bool;
+    let r be A->A->bool;
+    assume WF r [hyp];
+    assume WF s [hyp2];
+    assume P (\(x1,y1) (x2,y2). r x1 x2 \/ x1 = x2 /\ s y1 y2) [hyp3];
+    thus exists t. WF t /\ P t
+    proof
+      take \(x1,y1) (x2,y2). r x1 x2 \/ x1 = x2 /\ s y1 y2;
+    qed by ASM_SIMP_TAC [WF_LEX], hyp, hyp2, hyp3;
+  end;
+qed by REPEAT STRIP_TAC, sufficient;
+|miz})) in
+    let pth_lexright = Miz3_inline.prove
      (`(?r. WF(r) /\
             ?s. WF(s) /\
                 P(\(x1,y1) (x2,y2). r y1 y2 \/ (y1 = y2) /\ s x1 x2))
        ==> ?t:A#B->A#B->bool. WF(t) /\ P t`,
-      REPEAT STRIP_TAC THEN
-      EXISTS_TAC `\u:A#B v:A#B.
-                    (\(x1:B,y1:A) (x2:B,y2:A). r x1 x2 \/ (x1 = x2) /\ s y1 y2)
-                     ((\(a,b). b,a) u) ((\(a,b). b,a) v)` THEN
-      ASM_SIMP_TAC[WF_LEX; ETA_AX;
-       ISPECL [`R:A#B->A#B->bool`; `\(b:B,a:A). a,b`] WF_MEASURE_GEN] THEN
-      FIRST_X_ASSUM(fun th -> MP_TAC th THEN
-                              MATCH_MP_TAC EQ_IMP THEN
-                              AP_TERM_TAC) THEN
-      REWRITE_TAC[FUN_EQ_THM; FORALL_PAIR_THM]) in
-    let pth_measure = prove
+      ("@binding:define.ml:905:23:__miz3_local_41760:0", {miz|parameter P be (A#B->A#B->bool)->bool;
+(exists r.
+     WF r /\
+     (exists s.
+          WF s /\ P (\(x1,y1) (x2,y2). r y1 y2 \/ y1 = y2 /\ s x1 x2)))
+==> (exists t. WF t /\ P t)
+proof
+  now [sufficient]
+    let s be A->A->bool;
+    let r be B->B->bool;
+    assume WF r [hyp];
+    assume WF s [hyp2];
+    assume P (\(x1,y1) (x2,y2). r y1 y2 \/ y1 = y2 /\ s x1 x2) [hyp3];
+    thus exists t. WF t /\ P t
+    proof
+      take \u v.
+          (\(x1,y1) (x2,y2). r x1 x2 \/ x1 = x2 /\ s y1 y2) ((\(a,b). b,a) u)
+          ((\(a,b). b,a) v);
+      (\(x1,y1) (x2,y2). r y1 y2 \/ y1 = y2 /\ s x1 x2) =
+      (\u v.
+           (\(x1,y1) (x2,y2). r x1 x2 \/ x1 = x2 /\ s y1 y2)
+           ((\(a,b). b,a) u)
+           ((\(a,b). b,a) v)) [sufficient3] by REWRITE_TAC [FUN_EQ_THM; FORALL_PAIR_THM];
+      P
+      (\u v.
+           (\(x1,y1) (x2,y2). r x1 x2 \/ x1 = x2 /\ s y1 y2)
+           ((\(a,b). b,a) u)
+           ((\(a,b). b,a) v)) [sufficient2] by FIRST_X_ASSUM
+        (fun th -> then_ (then_ (MP_TAC th) (MATCH_MP_TAC EQ_IMP)) AP_TERM_TAC), hyp, hyp2, hyp3, sufficient3;
+    qed by ASM_SIMP_TAC
+      [WF_LEX;
+      ETA_AX;
+      ISPECL [`R:A#B->A#B->bool`; `\(b:B,a:A). a,b`]
+        WF_MEASURE_GEN], hyp, hyp2, hyp3, sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, sufficient;
+|miz})) in
+    let pth_measure = Miz3_inline.prove
      (`(?m:A->num. P(MEASURE m)) ==> ?r:A->A->bool. WF(r) /\ P r`,
-      MESON_TAC[WF_MEASURE]) in
+      ("@binding:define.ml:920:22:__miz3_local_42461:0", {miz|parameter P be (A->A->bool)->bool;
+(exists m. P (MEASURE m)) ==> (exists r. WF r /\ P r) by MESON_TAC [WF_MEASURE];
+|miz})) in
     let rec GUESS_WF_THEN tac (asl,w) =
      ((MATCH_MP_TAC pth_lexleft THEN GUESS_WF_THEN (GUESS_WF_THEN tac)) ORELSE
       (MATCH_MP_TAC pth_lexright THEN GUESS_WF_THEN (GUESS_WF_THEN tac)) ORELSE

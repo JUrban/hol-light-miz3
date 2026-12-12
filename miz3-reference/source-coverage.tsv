@@ -588,7 +588,7 @@ cart.ml	92	17	0	runs/repair-wave-110-bootstrap-presentations/53d2429864752a9416a
 class.ml	44	3	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/loaded.tsv	core/class.ml=checked
 compute.ml	0	0	0		
 database.ml	0	0	0		
-define.ml	33	4	0	runs/define-bootstrap-recursion-repair/recursion-superadmissible/load-trace.tsv|runs/repair-wave-164-core-original-inventory/82e3584fe3bc1ff95282/loaded.tsv	core/define.ml=checked
+define.ml	40	4	0	runs/define-bootstrap-recursion-repair/recursion-superadmissible/load-trace.tsv|runs/original-core-fixed-local-proof-retry/ed0ae476c5fb8b1c583e/load-trace.tsv|runs/original-core-fixed-local-proof-retry/ed0ae476c5fb8b1c583e/loaded.tsv|runs/repair-wave-164-core-original-inventory/82e3584fe3bc1ff95282/loaded.tsv	core/define.ml=partial
 drule.ml	0	0	0		
 equal.ml	0	0	0		
 firstorder.ml	0	0	0		
@@ -601,9 +601,9 @@ hol_lib_use_module.ml	0	0	0
 hol_loader.ml	0	0	0		
 impconv.ml	21	0	0	runs/repair-wave-167-core-bootstrap-loads/706d738aac83bf852946/load-trace.tsv|runs/repair-wave-167-core-bootstrap-loads/706d738aac83bf852946/loaded.tsv	core/impconv.ml=checked
 ind_defs.ml	1	0	0		
-ind_types.ml	24	26	0	runs/repair-wave-124-historical-quoted-bootstrap/3ff2f0cff5deed56ee6d/loaded.tsv	core/ind_types.ml=checked
+ind_types.ml	30	26	0	runs/original-core-fixed-local-proof-retry/0f363a47d657941a7fe0/load-trace.tsv|runs/original-core-fixed-local-proof-retry/0f363a47d657941a7fe0/loaded.tsv|runs/repair-wave-124-historical-quoted-bootstrap/3ff2f0cff5deed56ee6d/loaded.tsv	core/ind_types.ml=checked
 inline_load.ml	0	0	0		
-int.ml	495	32	0	runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/loaded.tsv|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/load-trace.tsv|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-91-multiple-cases/multiple-cases/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/int.ml=checked
+int.ml	497	32	0	runs/original-core-fixed-local-proof-retry/e2d65d0be3d41119b688/load-trace.tsv|runs/original-core-fixed-local-proof-retry/e2d65d0be3d41119b688/loaded.tsv|runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/loaded.tsv|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/load-trace.tsv|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-91-multiple-cases/multiple-cases/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/int.ml=checked
 itab.ml	0	0	0		
 iterate.ml	319	13	0	runs/repair-wave-124-historical-quoted-bootstrap/3eeacbdaee3cbb2fe466/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-91-multiple-cases/multiple-cases/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/iterate.ml=checked
 lib.ml	0	0	0		

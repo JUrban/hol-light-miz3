@@ -68,7 +68,7 @@ Logic/canon.ml	28	17704	115
 Arithmetic/fol.ml	53	17521	79
 Library/calc_real.ml	66	17346	45
 Probability/clt.ml	223	17054	105
-define.ml	33	16633	88
+define.ml	40	16652	89
 100/stirling.ml	33	16492	54
 100/pick.ml	40	16273	127
 GL/completeness.ml	48	16250	106
