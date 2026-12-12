@@ -133,13 +133,16 @@ module Miz3_source_expression = struct
          | _ -> None)
     | _ -> None
 
-  (* A type definition executes its last argument before introducing the new
-     type. Only the proof argument has a standalone theorem and source span. *)
-  let type_witness e = match e.pexp_desc with
+  (* Definitions with an existence witness evaluate the proof before
+     installing the new constant or type. Record only the proof argument. *)
+  let definition_witness e = match e.pexp_desc with
     | Pexp_apply(({pexp_desc=Pexp_ident {txt=Longident.Lident
             ("new_type_definition" | "new_basic_type_definition");_};_} as fn),
             [a;b;(Asttypes.Nolabel,proof)])
-        when direct_proof proof -> Some(fn,a,b,proof)
+        when direct_proof proof -> Some(fn,[a;b],proof)
+    | Pexp_apply(({pexp_desc=Pexp_ident {txt=Longident.Lident "new_specification";_};_} as fn),
+            [names;(Asttypes.Nolabel,proof)])
+        when direct_proof proof -> Some(fn,[names],proof)
     | _ -> None
 
   let rewrite_list_argument = function
@@ -165,13 +168,19 @@ module Miz3_source_expression = struct
       | "o",[_;prover;_] -> call prover []=("prove",[])
       | _ -> false in
     let rec walk scope e = match e.pexp_desc with
-      | Pexp_apply _ when Option.is_some(type_witness e) ->
-          let fn,a,b,proof=Option.get(type_witness e) in
+      | Pexp_apply _ when Option.is_some(definition_witness e) ->
+          let fn,args,proof=Option.get(definition_witness e) in
           (match local_dependencies scope proof with
            | Some deps ->
                let loc=proof.pexp_loc in
-               {e with pexp_desc=Pexp_apply(fn,[a;b;Asttypes.Nolabel,transform (local_name loc) loc deps proof])}
+               {e with pexp_desc=Pexp_apply(fn,args @ [Asttypes.Nolabel,transform (local_name loc) loc deps proof])}
            | None -> e)
+      | Pexp_apply (fn,[Asttypes.Nolabel,argument]) when call fn []=("CONJ_PAIR",[]) ->
+          (match proof_initializer scope argument with
+           | Some(loc,deps,proof) ->
+               let checked=transform (local_name loc) loc deps proof in
+               {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,checked])}
+           | None -> finish scope e)
       | Pexp_apply (fn,args) ->
           (match List.rev args with
            | (Asttypes.Nolabel,({pexp_desc=Pexp_tuple [goal;
@@ -280,7 +289,7 @@ module Miz3_source_expression = struct
     match pattern_shape outer.pvb_pat with
     | Ppat_var _ | Ppat_construct({txt=Longident.Lident "::";_},_) ->
         {outer with pvb_expr=initial_expression_proofs ?terminal ?source_form transform outer.pvb_expr}
-    | Ppat_tuple _ when Option.is_some(type_witness outer.pvb_expr) ->
+    | Ppat_tuple _ when Option.is_some(definition_witness outer.pvb_expr) ->
         {outer with pvb_expr=initial_expression_proofs ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ ->
         let rhs=initial_expression_proofs ?terminal ?source_form transform outer.pvb_expr in

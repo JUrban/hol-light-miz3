@@ -76,7 +76,7 @@ def included(name, interrupted=False):
     if name.startswith(('ordinary-declarations/', 'prior-originals/')) and name.endswith('.sequent'):
         return True
     if name.startswith('stock-comparison/') or name in {
-            'generator-evidence.tsv','comparison.tsv','source-comparisons.tsv','declaration-comparison.tsv','interruption.json','reader-interruption.json','original-loaded.ok','independent-loaded.ok',
+            'generator-evidence.tsv','comparison.tsv','source-comparisons.tsv','declaration-comparison.tsv','interruption.json','reader-interruption.json','original-loaded.ok','independent-loaded.ok','original-source-failure.json',
             'candidate-inventory.tsv','candidate-results.tsv','previous-bodies.tsv','first-reader.tsv',
             'matched-originals.tsv','recovery.json'}:
         return True

@@ -86,6 +86,48 @@ def archived_profile_attempt(archive, prefix):
     return result
 
 
+def archived_original_source_failures(source, corpus, pin, coverage, stock):
+    results = defaultdict(list)
+    for member in sorted(corpus.NameToInfo):
+        if not (member.startswith('runs/') and member.endswith('/original-source-failure.json')):
+            continue
+        prefix = member.removesuffix('original-source-failure.json')
+        record = json.loads(corpus.read(member))
+        file = record['file']
+        profile = json.loads(corpus.read(prefix + 'profile.json'))
+        if (profile.get('source_commit') != pin or profile.get('roots') != [file]
+                or not profile.get('ordinary_reproduction')
+                or record['original_source_sha256'] != coverage[file]['original_sha256']
+                or profile.get('original_source_sha256') != record['original_source_sha256']
+                or record['driver'] != 'stock hol.ml; loadt ' + file):
+            raise ValueError(f'Original source failure has an inconsistent loading context for {file}')
+        line = record['line']
+        transcripts = []
+        for role in ('original', 'independent'):
+            status = json.loads(corpus.read(f'{prefix}{role}.exit.json'))
+            transcript = next(name for name in (f'{prefix}{role}.log', f'{prefix}{role}.log.gz')
+                              if name in corpus.NameToInfo)
+            data = corpus.read(transcript)
+            if transcript.endswith('.gz'):
+                data = gzip.decompress(data)
+            location = rf'(?m)^File "[^"\n]*{re.escape(file)}", line {line},'.encode()
+            if (status['source_loaded'] or not re.search(location, data)
+                    or record['description'].encode() not in data.splitlines()):
+                raise ValueError(f'Original {role} loader did not reproduce the archived failure in {file}')
+            transcripts.append(transcript)
+        original = (stock / file).read_bytes() if stock is not None else source.read('hol-light/' + file)
+        if sha256(original).hexdigest() != record['original_source_sha256']:
+            continue
+        lines = original.splitlines(keepends=True)
+        if not 1 <= line <= len(lines):
+            raise ValueError(f'Original source failure is outside the pinned file {file}')
+        first_unreached = sum(map(len, lines[:line]))
+        results[file].append(dict(record, evidence=member, transcripts=transcripts,
+                                  first_unreached_byte=first_unreached,
+                                  reproduction_phrases=[f'loadt "{file}";;']))
+    return results
+
+
 def unobserved_local_calls(source, corpus, coverage, retained_calls, prefixes, stock):
     results = defaultdict(list)
 
@@ -231,6 +273,26 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
         probe = corpus.read(record['reproduction_source'])
         if sha256(probe).hexdigest() != record['reproduction_source_sha256']:
             raise ValueError(f'Compiler source probe differs in {file}')
+    if repaired := record.get('repaired_original_source'):
+        run = record['corpus_transcript'].rsplit('/', 1)[0] + '/'
+        compatibility = json.loads(corpus.read(run + 'source-compatibility.json'))
+        if (repaired != run + 'source-compatibility.json' or compatibility['source_commit'] != pin
+                or compatibility['pinned_source_sha256'] != record['original_sha256']
+                or not compatibility['checked_boundary'] or not compatibility['source_returned']
+                or compatibility['raised'] or run + 'original-loaded.ok' not in corpus.NameToInfo):
+            raise ValueError(f'Archived repaired source did not return in {file}')
+        prefix_data = corpus.read(run + 'driver-prefix.ml')
+        staged = corpus.read(run + 'native-replay-source.ml')
+        _, replaced_end = compatibility['replacement_range']
+        suffix_size = int(coverage[file]['original_bytes']) - replaced_end
+        if not 0 < suffix_size <= len(staged) or not replaced_end <= start < end:
+            raise ValueError(f'Retained generator is outside the preserved suffix in {file}')
+        suffix = staged[-suffix_size:]
+        if (sha256(prefix_data).hexdigest() != compatibility['original_prefix_sha256']
+                or sha256(staged).hexdigest() != compatibility['staged_loader_sha256']
+                or sha256(suffix).hexdigest() != compatibility['original_suffix_sha256']
+                or suffix[start - replaced_end:end - replaced_end] != record['literal_call'].encode()):
+            raise ValueError(f'Retained generator differs in the repaired source replay in {file}')
     context = record.get('original_driver_prefix')
     prefix = None
     if context:
@@ -278,6 +340,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None):
     failures = group(cases(corpus, state), lambda row: selector_file(row['selector']))
     gaps = group(table(corpus, 'outstanding-profile-sequents.tsv'), lambda row: selector_file(row['selector']))
     source_errors = group(optional(corpus, 'source-exceptions.tsv'), lambda row: row['file'])
+    ordinary_failures = archived_original_source_failures(source, corpus, pin, coverage, stock)
     generators = group(optional(corpus, 'proof-generators.tsv'), lambda row: row['file'])
     original_native = group(optional(corpus, 'native-original-source-checks.tsv'), lambda row: row['file'])
     evidence_path = REFERENCE + 'migration-evidence/'
@@ -366,7 +429,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None):
                 profiles[file].append(context)
 
     local_attempts = unobserved_local_calls(source, corpus, coverage, retained_calls, listed_attempts, stock)
-    evidence_groups = (failures, gaps, unplaced, source_errors, generators, original_native, whole_file_errors, retained_calls,
+    evidence_groups = (failures, gaps, unplaced, source_errors, ordinary_failures, generators, original_native, whole_file_errors, retained_calls,
                        typing_candidates, window_receipts)
     for evidence in evidence_groups:
         if missing := evidence.keys() - coverage.keys():
@@ -411,6 +474,10 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None):
                 call['original_binding_positions'] = bindings
             if missed := local_attempts.get((file, start)):
                 call['unobserved_local_attempts'] = missed
+            blocked = [receipt['evidence'] for receipt in ordinary_failures[file]
+                       if start >= receipt['first_unreached_byte']]
+            if blocked:
+                call['earlier_original_load_failures'] = blocked
             outer_name = site['enclosing_bindings'].split('/', 1)[0]
             outer = [dict(binding_evidence(line, column, name), original_binding_range=[first, last])
                      for first, last, line, column, name in sorted(enclosing.get((file, outer_name), ()))
@@ -435,6 +502,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None):
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
                    outstanding_attempts=failures[file], outstanding_original_sequents=gaps[file],
                    source_exceptions=source_errors[file], source_load_failures=whole_file_errors[file],
+                   original_source_failures=ordinary_failures[file],
                    original_native_source_checks=original_native[file],
                    proof_generators=generators[file], retained_literal_calls=calls)
 
