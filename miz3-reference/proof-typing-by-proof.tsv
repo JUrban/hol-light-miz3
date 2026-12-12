@@ -41905,6 +41905,10 @@ WZ/wz.ml	@binding:WZ/wz.ml:1296:4:pth_up:0	0	0
 WZ/wz.ml	@binding:WZ/wz.ml:1309:4:pth_down:0	0	0
 WZ/wz.ml	@binding:WZ/wz.ml:1329:4:pth_top_down:0	0	0
 WZ/wz.ml	@binding:WZ/wz.ml:1335:4:pth_both_down:0	0	0
+WZ/wz.ml	@binding:WZ/wz.ml:1341:16:pth_top_up:0	0	0
+WZ/wz.ml	@binding:WZ/wz.ml:1341:27:pth_bottom_up:0	0	0
+WZ/wz.ml	@binding:WZ/wz.ml:1341:41:pth_bottom_down:0	0	0
+WZ/wz.ml	@binding:WZ/wz.ml:1341:4:pth_both_up:0	0	0
 WZ/wz.ml	@binding:WZ/wz.ml:134:4:RBINOM_STEP_BOTH_DOWN:0	0	0
 WZ/wz.ml	@binding:WZ/wz.ml:1419:4:pth_zero:0	0	0
 WZ/wz.ml	@binding:WZ/wz.ml:1423:4:pth_rfact:0	0	0

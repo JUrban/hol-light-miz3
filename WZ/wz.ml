@@ -4831,45 +4831,1113 @@ parameter n k be real;
 |miz}));;
 
 let pth_both_up,pth_top_up,pth_bottom_up,pth_bottom_down =
-  let ths = (CONJUNCTS o prove)
- (`(~ratty e (n,k)
-    ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
-        ~(!n k. p n k + &1 = &0) /\ ~(!n k. q n k + &1 = &0)
-        ==> rbinom(p n k + &1,q n k + &1) =
-            (p n k + &1) / (q n k + &1) * rbinom(p n k,q n k)) /\
-   (~ratty e (n,k)
-    ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
-        (~(!n k. p n k + &1 = &0) /\ ~(!n k. p n k + &1 = q n k))
-        ==> rbinom(p n k + &1,q n k) =
-            (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)) /\
-   (~ratty e (n,k)
-    ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
-        ~(!n k. q n k + &1 = &0)
-        ==> rbinom(p n k,q n k + &1) =
-            (p n k - q n k) / (q n k + &1) * rbinom(p n k,q n k)) /\
-   (~ratty e (n,k)
-    ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
-        ~(!n k. p n k + &1 = q n k)
-        ==> rbinom(p n k,q n k - &1) =
-            q n k / (p n k - q n k + &1) * rbinom(p n k,q n k))`,
-  REPEAT STRIP_TAC THENL
-   [MATCH_MP_TAC RBINOM_STEP_BOTH_UP;
-    MATCH_MP_TAC RBINOM_TOP_STEP;
-    MATCH_MP_TAC RBINOM_BOTTOM_STEP;
-    MATCH_MP_TAC RBINOM_BOTTOM_STEP_DOWN] THEN
-  REPEAT CONJ_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [ratty]) THEN
-  REWRITE_TAC[NOT_EXISTS_THM] THEN
-  GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM REAL_SUB_0] THEN
-  DISCH_THEN(fun th -> W(fun (asl,w) ->
-    MP_TAC(SPEC (mk_gabs(`(n:real,k:real)`,lhand(rand w))) th))) THEN
-  REWRITE_TAC[] THEN
-  MATCH_MP_TAC(TAUT `p /\ ~r ==> ~(p /\ q /\ ~r) ==> ~q`) THEN
-  ASM_REWRITE_TAC[FORALL_PAIR_THM] THEN
-  ASM_SIMP_TAC[RATPOLYFUN_SUB; RATPOLYFUN_ADD; RATPOLYFUN_CONST;
-               RATIONAL_CLOSED; REAL_SUB_RZERO] THEN
-  ASM_REWRITE_TAC[REAL_SUB_0]) in
-  el 0 ths,el 1 ths,el 2 ths,el 3 ths;;
+  ((Miz3_inline.theorem "@binding:WZ/wz.ml:1341:4:pth_both_up:0" {miz|parameter e be real->bool;
+parameter p q be real->real->real;
+parameter n k be real;
+~ratty e (n,k)
+==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+    ~(forall n k. p n k + &1 = &0) /\
+    ~(forall n k. q n k + &1 = &0)
+==> rbinom (p n k + &1,q n k + &1) =
+    (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)
+proof
+  now [branch]
+    assume ~ratty e (n,k) [hyp];
+    assume ratpolyfun e (\(n,k). p n k) [hyp2];
+    assume ratpolyfun e (\(n,k). q n k) [hyp3];
+    assume ~(forall n k. p n k + &1 = &0) [hyp4];
+    assume ~(forall n k. q n k + &1 = &0) [hyp5];
+    thus rbinom (p n k + &1,q n k + &1) =
+    (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(q n k + &1 = &0) /\ ~(p n k + &1 = &0) [sufficient2]
+      proof
+        thus ~(q n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient16] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp3, hyp5;
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient15] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient16;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (q n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient14] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient15;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient13] by REWRITE_TAC [], sufficient14;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient12] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient13;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(q n k + &1 = &0) [sufficient11] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient12;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(q n k + &1 = &0) [sufficient10] by REWRITE_TAC [NOT_EXISTS_THM], sufficient11;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient10;
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient9] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp2, hyp4;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient8] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient9;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient7] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient8;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient6] by REWRITE_TAC [], sufficient7;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient5] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient6;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient4] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient5;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient3] by REWRITE_TAC [NOT_EXISTS_THM], sufficient4;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient3;
+      end;
+    qed by MATCH_MP_TAC RBINOM_STEP_BOTH_UP, sufficient2;
+  end;
+  now [branch2]
+    assume ~ratty e (n,k) [hyp6];
+    assume ratpolyfun e (\(n,k). p n k) [hyp7];
+    assume ratpolyfun e (\(n,k). q n k) [hyp8];
+    assume ~(forall n k. p n k + &1 = &0) [hyp9];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp10];
+    thus rbinom (p n k + &1,q n k) =
+    (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(p n k + &1 = &0) /\ ~(p n k + &1 = q n k) [sufficient17]
+      proof
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient32] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp9;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient31] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient32;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient30] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient31;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient29] by REWRITE_TAC [], sufficient30;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient28] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient29;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient27] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient28;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient26] by REWRITE_TAC [NOT_EXISTS_THM], sufficient27;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient26;
+        thus ~(p n k + &1 = q n k)
+        proof
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient25] by ASM_REWRITE_TAC [REAL_SUB_0], hyp10;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient24] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp8, hyp9, hyp10, sufficient25;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient23] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient24;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (p n k + &1) - q n k = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient22] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient23;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient21] by REWRITE_TAC [], sufficient22;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient20] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient21;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = q n k) [sufficient19] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient20;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = q n k) [sufficient18] by REWRITE_TAC [NOT_EXISTS_THM], sufficient19;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient18;
+      end;
+    qed by MATCH_MP_TAC RBINOM_TOP_STEP, sufficient17;
+  end;
+  now [branch3]
+    assume ~ratty e (n,k) [hyp11];
+    assume ratpolyfun e (\(n,k). p n k) [hyp12];
+    assume ratpolyfun e (\(n,k). q n k) [hyp13];
+    assume ~(forall n k. q n k + &1 = &0) [hyp14];
+    thus rbinom (p n k,q n k + &1) =
+    (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient40] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp13, hyp14;
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient39] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp12, hyp13, hyp14, sufficient40;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (q n k + &1) - &0 = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient38] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient39;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient37] by REWRITE_TAC [], sufficient38;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient36] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp12, hyp13, hyp14, sufficient37;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(q n k + &1 = &0) [sufficient35] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp12, hyp13, hyp14, sufficient36;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(q n k + &1 = &0) [sufficient34] by REWRITE_TAC [NOT_EXISTS_THM], sufficient35;
+      ~(q n k + &1 = &0) [sufficient33] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp11, hyp12, hyp13, hyp14, sufficient34;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP, sufficient33;
+  end;
+  now [branch4]
+    assume ~ratty e (n,k) [hyp15];
+    assume ratpolyfun e (\(n,k). p n k) [hyp16];
+    assume ratpolyfun e (\(n,k). q n k) [hyp17];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp18];
+    thus rbinom (p n k,q n k - &1) =
+    q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient49] by ASM_REWRITE_TAC [REAL_SUB_0], hyp18;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient48] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp16, hyp17, hyp18, sufficient49;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient47] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp16, hyp17, hyp18, sufficient48;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (p n k + &1) - q n k = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient46] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient47;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient45] by REWRITE_TAC [], sufficient46;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient44] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp16, hyp17, hyp18, sufficient45;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(p n k + &1 = q n k) [sufficient43] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp16, hyp17, hyp18, sufficient44;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(p n k + &1 = q n k) [sufficient42] by REWRITE_TAC [NOT_EXISTS_THM], sufficient43;
+      ~(p n k + &1 = q n k) [sufficient41] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp15, hyp16, hyp17, hyp18, sufficient42;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP_DOWN, sufficient41;
+  end;
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k + &1,q n k + &1) =
+       (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k + &1,q n k) =
+       (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k,q n k + &1) =
+       (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k,q n k - &1) =
+       q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3, branch4;
+qed by (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 0)), sufficient;
+|miz}),(Miz3_inline.theorem "@binding:WZ/wz.ml:1341:16:pth_top_up:0" {miz|parameter e be real->bool;
+parameter p q be real->real->real;
+parameter n k be real;
+~ratty e (n,k)
+==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+    ~(forall n k. p n k + &1 = &0) /\
+    ~(forall n k. p n k + &1 = q n k)
+==> rbinom (p n k + &1,q n k) =
+    (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)
+proof
+  now [branch]
+    assume ~ratty e (n,k) [hyp];
+    assume ratpolyfun e (\(n,k). p n k) [hyp2];
+    assume ratpolyfun e (\(n,k). q n k) [hyp3];
+    assume ~(forall n k. p n k + &1 = &0) [hyp4];
+    assume ~(forall n k. q n k + &1 = &0) [hyp5];
+    thus rbinom (p n k + &1,q n k + &1) =
+    (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(q n k + &1 = &0) /\ ~(p n k + &1 = &0) [sufficient2]
+      proof
+        thus ~(q n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient16] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp3, hyp5;
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient15] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient16;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (q n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient14] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient15;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient13] by REWRITE_TAC [], sufficient14;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient12] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient13;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(q n k + &1 = &0) [sufficient11] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient12;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(q n k + &1 = &0) [sufficient10] by REWRITE_TAC [NOT_EXISTS_THM], sufficient11;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient10;
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient9] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp2, hyp4;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient8] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient9;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient7] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient8;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient6] by REWRITE_TAC [], sufficient7;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient5] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient6;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient4] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient5;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient3] by REWRITE_TAC [NOT_EXISTS_THM], sufficient4;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient3;
+      end;
+    qed by MATCH_MP_TAC RBINOM_STEP_BOTH_UP, sufficient2;
+  end;
+  now [branch2]
+    assume ~ratty e (n,k) [hyp6];
+    assume ratpolyfun e (\(n,k). p n k) [hyp7];
+    assume ratpolyfun e (\(n,k). q n k) [hyp8];
+    assume ~(forall n k. p n k + &1 = &0) [hyp9];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp10];
+    thus rbinom (p n k + &1,q n k) =
+    (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(p n k + &1 = &0) /\ ~(p n k + &1 = q n k) [sufficient17]
+      proof
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient32] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp9;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient31] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient32;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient30] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient31;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient29] by REWRITE_TAC [], sufficient30;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient28] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient29;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient27] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient28;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient26] by REWRITE_TAC [NOT_EXISTS_THM], sufficient27;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient26;
+        thus ~(p n k + &1 = q n k)
+        proof
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient25] by ASM_REWRITE_TAC [REAL_SUB_0], hyp10;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient24] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp8, hyp9, hyp10, sufficient25;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient23] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient24;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (p n k + &1) - q n k = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient22] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient23;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient21] by REWRITE_TAC [], sufficient22;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient20] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient21;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = q n k) [sufficient19] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient20;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = q n k) [sufficient18] by REWRITE_TAC [NOT_EXISTS_THM], sufficient19;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient18;
+      end;
+    qed by MATCH_MP_TAC RBINOM_TOP_STEP, sufficient17;
+  end;
+  now [branch3]
+    assume ~ratty e (n,k) [hyp11];
+    assume ratpolyfun e (\(n,k). p n k) [hyp12];
+    assume ratpolyfun e (\(n,k). q n k) [hyp13];
+    assume ~(forall n k. q n k + &1 = &0) [hyp14];
+    thus rbinom (p n k,q n k + &1) =
+    (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient40] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp13, hyp14;
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient39] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp12, hyp13, hyp14, sufficient40;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (q n k + &1) - &0 = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient38] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient39;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient37] by REWRITE_TAC [], sufficient38;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient36] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp12, hyp13, hyp14, sufficient37;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(q n k + &1 = &0) [sufficient35] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp12, hyp13, hyp14, sufficient36;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(q n k + &1 = &0) [sufficient34] by REWRITE_TAC [NOT_EXISTS_THM], sufficient35;
+      ~(q n k + &1 = &0) [sufficient33] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp11, hyp12, hyp13, hyp14, sufficient34;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP, sufficient33;
+  end;
+  now [branch4]
+    assume ~ratty e (n,k) [hyp15];
+    assume ratpolyfun e (\(n,k). p n k) [hyp16];
+    assume ratpolyfun e (\(n,k). q n k) [hyp17];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp18];
+    thus rbinom (p n k,q n k - &1) =
+    q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient49] by ASM_REWRITE_TAC [REAL_SUB_0], hyp18;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient48] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp16, hyp17, hyp18, sufficient49;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient47] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp16, hyp17, hyp18, sufficient48;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (p n k + &1) - q n k = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient46] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient47;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient45] by REWRITE_TAC [], sufficient46;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient44] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp16, hyp17, hyp18, sufficient45;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(p n k + &1 = q n k) [sufficient43] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp16, hyp17, hyp18, sufficient44;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(p n k + &1 = q n k) [sufficient42] by REWRITE_TAC [NOT_EXISTS_THM], sufficient43;
+      ~(p n k + &1 = q n k) [sufficient41] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp15, hyp16, hyp17, hyp18, sufficient42;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP_DOWN, sufficient41;
+  end;
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k + &1,q n k + &1) =
+       (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k + &1,q n k) =
+       (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k,q n k + &1) =
+       (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k,q n k - &1) =
+       q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3, branch4;
+qed by (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 1)), sufficient;
+|miz}),(Miz3_inline.theorem "@binding:WZ/wz.ml:1341:27:pth_bottom_up:0" {miz|parameter e be real->bool;
+parameter p q be real->real->real;
+parameter n k be real;
+~ratty e (n,k)
+==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+    ~(forall n k. q n k + &1 = &0)
+==> rbinom (p n k,q n k + &1) =
+    (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)
+proof
+  now [branch]
+    assume ~ratty e (n,k) [hyp];
+    assume ratpolyfun e (\(n,k). p n k) [hyp2];
+    assume ratpolyfun e (\(n,k). q n k) [hyp3];
+    assume ~(forall n k. p n k + &1 = &0) [hyp4];
+    assume ~(forall n k. q n k + &1 = &0) [hyp5];
+    thus rbinom (p n k + &1,q n k + &1) =
+    (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(q n k + &1 = &0) /\ ~(p n k + &1 = &0) [sufficient2]
+      proof
+        thus ~(q n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient16] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp3, hyp5;
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient15] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient16;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (q n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient14] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient15;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient13] by REWRITE_TAC [], sufficient14;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient12] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient13;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(q n k + &1 = &0) [sufficient11] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient12;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(q n k + &1 = &0) [sufficient10] by REWRITE_TAC [NOT_EXISTS_THM], sufficient11;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient10;
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient9] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp2, hyp4;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient8] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient9;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient7] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient8;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient6] by REWRITE_TAC [], sufficient7;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient5] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient6;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient4] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient5;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient3] by REWRITE_TAC [NOT_EXISTS_THM], sufficient4;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient3;
+      end;
+    qed by MATCH_MP_TAC RBINOM_STEP_BOTH_UP, sufficient2;
+  end;
+  now [branch2]
+    assume ~ratty e (n,k) [hyp6];
+    assume ratpolyfun e (\(n,k). p n k) [hyp7];
+    assume ratpolyfun e (\(n,k). q n k) [hyp8];
+    assume ~(forall n k. p n k + &1 = &0) [hyp9];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp10];
+    thus rbinom (p n k + &1,q n k) =
+    (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(p n k + &1 = &0) /\ ~(p n k + &1 = q n k) [sufficient17]
+      proof
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient32] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp9;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient31] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient32;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient30] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient31;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient29] by REWRITE_TAC [], sufficient30;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient28] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient29;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient27] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient28;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient26] by REWRITE_TAC [NOT_EXISTS_THM], sufficient27;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient26;
+        thus ~(p n k + &1 = q n k)
+        proof
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient25] by ASM_REWRITE_TAC [REAL_SUB_0], hyp10;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient24] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp8, hyp9, hyp10, sufficient25;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient23] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient24;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (p n k + &1) - q n k = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient22] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient23;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient21] by REWRITE_TAC [], sufficient22;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient20] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient21;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = q n k) [sufficient19] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient20;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = q n k) [sufficient18] by REWRITE_TAC [NOT_EXISTS_THM], sufficient19;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient18;
+      end;
+    qed by MATCH_MP_TAC RBINOM_TOP_STEP, sufficient17;
+  end;
+  now [branch3]
+    assume ~ratty e (n,k) [hyp11];
+    assume ratpolyfun e (\(n,k). p n k) [hyp12];
+    assume ratpolyfun e (\(n,k). q n k) [hyp13];
+    assume ~(forall n k. q n k + &1 = &0) [hyp14];
+    thus rbinom (p n k,q n k + &1) =
+    (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient40] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp13, hyp14;
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient39] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp12, hyp13, hyp14, sufficient40;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (q n k + &1) - &0 = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient38] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient39;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient37] by REWRITE_TAC [], sufficient38;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient36] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp12, hyp13, hyp14, sufficient37;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(q n k + &1 = &0) [sufficient35] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp12, hyp13, hyp14, sufficient36;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(q n k + &1 = &0) [sufficient34] by REWRITE_TAC [NOT_EXISTS_THM], sufficient35;
+      ~(q n k + &1 = &0) [sufficient33] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp11, hyp12, hyp13, hyp14, sufficient34;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP, sufficient33;
+  end;
+  now [branch4]
+    assume ~ratty e (n,k) [hyp15];
+    assume ratpolyfun e (\(n,k). p n k) [hyp16];
+    assume ratpolyfun e (\(n,k). q n k) [hyp17];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp18];
+    thus rbinom (p n k,q n k - &1) =
+    q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient49] by ASM_REWRITE_TAC [REAL_SUB_0], hyp18;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient48] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp16, hyp17, hyp18, sufficient49;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient47] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp16, hyp17, hyp18, sufficient48;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (p n k + &1) - q n k = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient46] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient47;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient45] by REWRITE_TAC [], sufficient46;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient44] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp16, hyp17, hyp18, sufficient45;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(p n k + &1 = q n k) [sufficient43] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp16, hyp17, hyp18, sufficient44;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(p n k + &1 = q n k) [sufficient42] by REWRITE_TAC [NOT_EXISTS_THM], sufficient43;
+      ~(p n k + &1 = q n k) [sufficient41] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp15, hyp16, hyp17, hyp18, sufficient42;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP_DOWN, sufficient41;
+  end;
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k + &1,q n k + &1) =
+       (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k + &1,q n k) =
+       (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k,q n k + &1) =
+       (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k,q n k - &1) =
+       q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3, branch4;
+qed by (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 2)), sufficient;
+|miz}),(Miz3_inline.theorem "@binding:WZ/wz.ml:1341:41:pth_bottom_down:0" {miz|parameter e be real->bool;
+parameter p q be real->real->real;
+parameter n k be real;
+~ratty e (n,k)
+==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+    ~(forall n k. p n k + &1 = q n k)
+==> rbinom (p n k,q n k - &1) =
+    q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)
+proof
+  now [branch]
+    assume ~ratty e (n,k) [hyp];
+    assume ratpolyfun e (\(n,k). p n k) [hyp2];
+    assume ratpolyfun e (\(n,k). q n k) [hyp3];
+    assume ~(forall n k. p n k + &1 = &0) [hyp4];
+    assume ~(forall n k. q n k + &1 = &0) [hyp5];
+    thus rbinom (p n k + &1,q n k + &1) =
+    (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(q n k + &1 = &0) /\ ~(p n k + &1 = &0) [sufficient2]
+      proof
+        thus ~(q n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient16] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp3, hyp5;
+          ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient15] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient16;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (q n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient14] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient15;
+          ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+            (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient13] by REWRITE_TAC [], sufficient14;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((q n k + &1) - &0 = &0) [sufficient12] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient13;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(q n k + &1 = &0) [sufficient11] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient12;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(q n k + &1 = &0) [sufficient10] by REWRITE_TAC [NOT_EXISTS_THM], sufficient11;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient10;
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient9] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp2, hyp4;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient8] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp2, hyp3, hyp4, hyp5, sufficient9;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient7] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient8;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient6] by REWRITE_TAC [], sufficient7;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient5] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp2, hyp3, hyp4, hyp5, sufficient6;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient4] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp2, hyp3, hyp4, hyp5, sufficient5;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient3] by REWRITE_TAC [NOT_EXISTS_THM], sufficient4;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient3;
+      end;
+    qed by MATCH_MP_TAC RBINOM_STEP_BOTH_UP, sufficient2;
+  end;
+  now [branch2]
+    assume ~ratty e (n,k) [hyp6];
+    assume ratpolyfun e (\(n,k). p n k) [hyp7];
+    assume ratpolyfun e (\(n,k). q n k) [hyp8];
+    assume ~(forall n k. p n k + &1 = &0) [hyp9];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp10];
+    thus rbinom (p n k + &1,q n k) =
+    (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(p n k + &1 = &0) /\ ~(p n k + &1 = q n k) [sufficient17]
+      proof
+        thus ~(p n k + &1 = &0)
+        proof
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - &0 = &0) [sufficient32] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp9;
+          ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+          ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0) [sufficient31] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient32;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (p n k + &1) - &0 = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient30] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient31;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - &0) /\
+            (\(n,k). (p n k + &1) - &0) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - &0) w = &0))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient29] by REWRITE_TAC [], sufficient30;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - &0 = &0) [sufficient28] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient29;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = &0) [sufficient27] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient28;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = &0) [sufficient26] by REWRITE_TAC [NOT_EXISTS_THM], sufficient27;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient26;
+        thus ~(p n k + &1 = q n k)
+        proof
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient25] by ASM_REWRITE_TAC [REAL_SUB_0], hyp10;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient24] by ASM_SIMP_TAC
+            [RATPOLYFUN_SUB;
+            RATPOLYFUN_ADD;
+            RATPOLYFUN_CONST;
+            RATIONAL_CLOSED;
+            REAL_SUB_RZERO], hyp7, hyp8, hyp9, hyp10, sufficient25;
+          ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+          ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient23] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp7, hyp8, hyp9, hyp10, sufficient24;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (p n k + &1) - q n k = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient22] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient23;
+          ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+            (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+            ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient21] by REWRITE_TAC [], sufficient22;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~((p n k + &1) - q n k = &0) [sufficient20] by DISCH_THEN
+            (fun th ->
+               W
+                 (fun (asl, w) ->
+                    MP_TAC
+                      (SPEC
+                         (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                         th))), hyp7, hyp8, hyp9, hyp10, sufficient21;
+          (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+          ==> ~(p n k + &1 = q n k) [sufficient19] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp7, hyp8, hyp9, hyp10, sufficient20;
+          ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+          ==> ~(p n k + &1 = q n k) [sufficient18] by REWRITE_TAC [NOT_EXISTS_THM], sufficient19;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp6, hyp7, hyp8, hyp9, hyp10, sufficient18;
+      end;
+    qed by MATCH_MP_TAC RBINOM_TOP_STEP, sufficient17;
+  end;
+  now [branch3]
+    assume ~ratty e (n,k) [hyp11];
+    assume ratpolyfun e (\(n,k). p n k) [hyp12];
+    assume ratpolyfun e (\(n,k). q n k) [hyp13];
+    assume ~(forall n k. q n k + &1 = &0) [hyp14];
+    thus rbinom (p n k,q n k + &1) =
+    (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall p1 p2. (q p1 p2 + &1) - &0 = &0) [sufficient40] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp13, hyp14;
+      ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+      ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0) [sufficient39] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp12, hyp13, hyp14, sufficient40;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (q n k + &1) - &0 = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient38] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient39;
+      ~(ratpolyfun e (\(n,k). (q n k + &1) - &0) /\
+        (\(n,k). (q n k + &1) - &0) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (q n k + &1) - &0) w = &0))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient37] by REWRITE_TAC [], sufficient38;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((q n k + &1) - &0 = &0) [sufficient36] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp12, hyp13, hyp14, sufficient37;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(q n k + &1 = &0) [sufficient35] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp12, hyp13, hyp14, sufficient36;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(q n k + &1 = &0) [sufficient34] by REWRITE_TAC [NOT_EXISTS_THM], sufficient35;
+      ~(q n k + &1 = &0) [sufficient33] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp11, hyp12, hyp13, hyp14, sufficient34;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP, sufficient33;
+  end;
+  now [branch4]
+    assume ~ratty e (n,k) [hyp15];
+    assume ratpolyfun e (\(n,k). p n k) [hyp16];
+    assume ratpolyfun e (\(n,k). q n k) [hyp17];
+    assume ~(forall n k. p n k + &1 = q n k) [hyp18];
+    thus rbinom (p n k,q n k - &1) =
+    q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)
+    proof
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient49] by ASM_REWRITE_TAC [REAL_SUB_0], hyp18;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall p1 p2. (p p1 p2 + &1) - q p1 p2 = &0) [sufficient48] by ASM_SIMP_TAC
+        [RATPOLYFUN_SUB;
+        RATPOLYFUN_ADD;
+        RATPOLYFUN_CONST;
+        RATIONAL_CLOSED;
+        REAL_SUB_RZERO], hyp16, hyp17, hyp18, sufficient49;
+      ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+      ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0) [sufficient47] by ASM_REWRITE_TAC [FORALL_PAIR_THM], hyp16, hyp17, hyp18, sufficient48;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (p n k + &1) - q n k = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient46] by MATCH_MP_TAC (TAUT (parse_term "p /\\ ~r ==> ~(p /\\ q /\\ ~r) ==> ~q")), sufficient47;
+      ~(ratpolyfun e (\(n,k). (p n k + &1) - q n k) /\
+        (\(n,k). (p n k + &1) - q n k) (n,k) = &0 /\
+        ~(forall w. (\(n,k). (p n k + &1) - q n k) w = &0))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient45] by REWRITE_TAC [], sufficient46;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~((p n k + &1) - q n k = &0) [sufficient44] by DISCH_THEN
+        (fun th ->
+           W
+             (fun (asl, w) ->
+                MP_TAC
+                  (SPEC
+                     (mk_gabs ((parse_term "(n:real,k:real)"), (lhand (rand w))))
+                     th))), hyp16, hyp17, hyp18, sufficient45;
+      (forall p. ~(ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0)))
+      ==> ~(p n k + &1 = q n k) [sufficient43] by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_SUB_0], hyp16, hyp17, hyp18, sufficient44;
+      ~(exists p. ratpolyfun e p /\ p (n,k) = &0 /\ ~(forall w. p w = &0))
+      ==> ~(p n k + &1 = q n k) [sufficient42] by REWRITE_TAC [NOT_EXISTS_THM], sufficient43;
+      ~(p n k + &1 = q n k) [sufficient41] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [ratty])), hyp15, hyp16, hyp17, hyp18, sufficient42;
+    qed by MATCH_MP_TAC RBINOM_BOTTOM_STEP_DOWN, sufficient41;
+  end;
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k + &1,q n k + &1) =
+       (p n k + &1) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = &0) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k + &1,q n k) =
+       (p n k + &1) / (p n k - q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. q n k + &1 = &0)
+   ==> rbinom (p n k,q n k + &1) =
+       (p n k - q n k) / (q n k + &1) * rbinom (p n k,q n k)) /\
+  (~ratty e (n,k)
+   ==> (ratpolyfun e (\(n,k). p n k) /\ ratpolyfun e (\(n,k). q n k)) /\
+       ~(forall n k. p n k + &1 = q n k)
+   ==> rbinom (p n k,q n k - &1) =
+       q n k / (p n k - q n k + &1) * rbinom (p n k,q n k)) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3, branch4;
+qed by (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) 3)), sufficient;
+|miz}));;
 
 let RBINOM_STEP_CONV nrth =
   let ths =
