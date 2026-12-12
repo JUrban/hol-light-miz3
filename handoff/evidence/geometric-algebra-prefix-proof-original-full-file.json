@@ -1,0 +1,35 @@
+{
+  "checkpoint": "native-154.zip",
+  "exact_whole_file_sequents": 220,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47553",
+  "independent_archive": "geometric_algebra-geometricalgebra-original-prerequisites-original-structured-proof-by-exact-prefix/archives/09e0b8629882db20cdac.zip",
+  "original_replay": {
+    "files": {
+      "Geometric_Algebra/geometricalgebra.ml": "299692897874efdbe215f5cf00cb6bc771f0249304cc4319cf8435363a723f27"
+    },
+    "loads": [
+      "Geometric_Algebra/geometricalgebra.ml"
+    ],
+    "original_source_sha256": "27701e92204be18dab829c527a94011ca663c8408eb852cdd9048d0f329073df",
+    "shared_needs_in_order": [
+      "Multivariate/clifford.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "readability_comparison": {
+    "full_context_diagnostic_bytes": 36661,
+    "full_context_diagnostic_typed_symbols": 1024,
+    "original_sequent_sha256": "2c70b9bd1e93a709d86a8520933b1a05f95385a3f23cdf5d7a9b90ea10ba1e7d",
+    "prefix_proof_bytes": 8652,
+    "prefix_proof_typed_symbols": 117,
+    "proof_sha256": "0a6e71ae13624dee317b6b1a18ef26dc788ae95949816dff5e045f06e8938c47",
+    "source_position": "@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0"
+  },
+  "source_prefix": {
+    "Geometric_Algebra/geometricalgebra.ml": {
+      "bytes": 6380,
+      "original_sha256": "27701e92204be18dab829c527a94011ca663c8408eb852cdd9048d0f329073df",
+      "prefix_sha256": "dcf69a87a95943fc85940da674f3ef3a1b772a7af94f30a116f53bc973c4b600"
+    }
+  }
+}
