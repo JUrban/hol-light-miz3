@@ -130,12 +130,16 @@ module Miz3_hol_history = struct
       match previous with
       | None -> failwith ("Missing earlier local proof " ^ short ^ " for " ^ entry.id)
       | Some e ->
-          Miz3_import_facts.register e.id e.theorem;
-          let getter=Ast_helper.Exp.ident (Location.mknoloc
-            (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
+          let value,used = match original_definition e.theorem with
+            | Some lookup -> lookup,used
+            | None ->
+                Miz3_import_facts.register e.id e.theorem;
+                let getter=Ast_helper.Exp.ident (Location.mknoloc
+                  (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
+                call getter [str e.id],e.id::used in
           let pat=Ast_helper.Pat.var (Location.mknoloc name) in
-          let binding=Ast_helper.Vb.mk pat (call getter [str e.id]) in
-          Ast_helper.Exp.let_ Asttypes.Nonrecursive [binding] body,e.id::used in
+          let binding=Ast_helper.Vb.mk pat value in
+          Ast_helper.Exp.let_ Asttypes.Nonrecursive [binding] body,used in
     List.fold_right bind dependencies (rhs,[])
 
   (* Reuse the theorem values evaluated by the outer prove's eager tactic

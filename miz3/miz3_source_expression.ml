@@ -125,6 +125,16 @@ module Miz3_source_expression = struct
     | Pexp_ident _ -> true
     | _ -> (match call expr [] with "GSYM",[rule] -> named_rewrite rule | _ -> false)
 
+  let applied_rewrite_conversion expr =
+    let rec conversion expr = match call expr [] with
+      | "thenc_",[first;second] -> conversion first && conversion second
+      | ("REWRITE_CONV" | "PURE_REWRITE_CONV" | "ONCE_REWRITE_CONV" | "PURE_ONCE_REWRITE_CONV"),[rules] ->
+          all_list named_rewrite rules
+      | _ -> false in
+    match call expr [] with
+    | "thenc_",[first;second;_] -> conversion first && conversion second
+    | _ -> false
+
   let rec tactic_composition expr =
     let tactic expr = match expr.pexp_desc with Pexp_ident _ -> true | _ -> tactic_composition expr in
     match call expr [] with
@@ -207,13 +217,20 @@ module Miz3_source_expression = struct
   let rec initial_expression_proofs ?terminal ?deferred ?argument_proofs ?(source_form=false)
       ?(outer_scope=Names.empty) transform expr =
     let proof_initializer scope rhs =
-      let local_body = match call rhs [] with
-        | "MESON",[_;goal] when quotation goal -> Some rhs
-        | _ -> local_proof_body scope rhs in
-      match local_body with
-      | Some proof -> Option.map (fun deps -> proof.pexp_loc,deps,rhs) (local_dependencies scope rhs)
-      | None -> Option.map (fun proof -> rhs.pexp_loc,[],if source_form then proof else rhs)
-          (literal_prover_application scope rhs) in
+      match call rhs [] with
+      | ("new_definition" | "new_basic_definition" as name),[_] when not(Names.mem name scope) ->
+          (* Observe the returned definition. Export can cite its exact
+             registry theorem without evaluating the initializer again. *)
+          Some(rhs.pexp_loc,[],rhs)
+      | head,args ->
+          let local_body = match head,args with
+            | "MESON",[_;goal] when quotation goal -> Some rhs
+            | _ when applied_rewrite_conversion rhs -> Some rhs
+            | _ -> local_proof_body scope rhs in
+          match local_body with
+          | Some proof -> Option.map (fun deps -> proof.pexp_loc,deps,rhs) (local_dependencies scope rhs)
+          | None -> Option.map (fun proof -> rhs.pexp_loc,[],if source_form then proof else rhs)
+              (literal_prover_application scope rhs) in
     let consumes_proof_tactic e = direct_proof e ||
       match call e [] with
       | "o",[_;prover;_] -> call prover []=("prove",[])

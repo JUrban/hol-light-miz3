@@ -635,6 +635,14 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let solve = let goal = arbitrary_initializer () in REPEAT GEN_TAC THEN W (fun _ -> EXISTS_TAC goal) in let fact = prove (`T`,solve) in fun () -> fact;;" <> []
   then failwith "accepted a closed tactic with an eager computation";
+  (match initializer_dependencies
+     "let test = let goal = `review_definition = T` in let def = new_definition goal in let eq = (REWRITE_CONV [def] THENC PURE_REWRITE_CONV []) `review_definition` in let fact = prove (`review_definition`,REWRITE_TAC[eq]) in fun () -> fact;;"
+   with
+   | [["eq",Miz3_source_expression.Proof _];["def",Miz3_source_expression.Proof _];[]] -> ()
+   | _ -> failwith "missing the lexical definition and applied rewrite conversion");
+  if initializer_dependencies
+     "let test = let cv = REWRITE_CONV [] THENC REWRITE_CONV [] in fun goal -> cv goal;;" <> []
+  then failwith "treated an unapplied conversion as a theorem";
   let deferred_initializers source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     let eager _ _ _ _ = failwith "treated a deferred proof as eager" in

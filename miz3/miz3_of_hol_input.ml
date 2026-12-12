@@ -1538,6 +1538,7 @@ module Miz3_hol_input = struct
     | ("CVECTOR_MAP_PROPERTY"|"VECTOR_MAP_PROPERTY"),goal::_
         when b.layout=Single && fst(arguments goal [])="parse_term" ->
         rule "pointwise theorem lifting" rhs
+    | _ when Miz3_source_expression.applied_rewrite_conversion body -> rule "composed rewrite conversion" rhs
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
