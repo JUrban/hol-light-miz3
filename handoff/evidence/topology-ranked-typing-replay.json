@@ -1,0 +1,126 @@
+{
+  "after_edition": "miz3-migration-47184-topology-ranked-typing-current-direct",
+  "before_edition": "miz3-migration-47184",
+  "candidate_archive": "multivariate-topology-original-prerequisites-ranked-typing-current-exporter/archives/335a9a4b488d47926ca4.zip",
+  "candidate_checkpoint": "native-123.zip",
+  "candidates": [
+    {
+      "automatic_candidate": {
+        "bytes": 19174,
+        "explicit_typed_symbols": 45,
+        "sha256": "5fa2b436ba6448fb477213e2dd301fdaa705f627d97bd31c68244668e82ad141"
+      },
+      "before": {
+        "bytes": 48544,
+        "explicit_typed_symbols": 1497,
+        "sha256": "a538c5907751b1af0642dcccd71768aa89c775561f5e206fe76765a963628890"
+      },
+      "selected": true,
+      "selector": "@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0",
+      "sequent_sha256": "2d37af751c40b7e3ff94144db8e353a4a46db84ad26d56daff7cae47bb18add0"
+    },
+    {
+      "automatic_candidate": {
+        "bytes": 18908,
+        "explicit_typed_symbols": 10,
+        "sha256": "ea80e1dd497b4943e23021ce86f27c74193f2822bd76b518a778ee90dbdc3f4d"
+      },
+      "before": {
+        "bytes": 53889,
+        "explicit_typed_symbols": 1502,
+        "sha256": "4ef86bdf5b4fd0014fd29f173753ad0ef6f25a53a025e1875b0288a13e4084f2"
+      },
+      "selected": true,
+      "selector": "@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0",
+      "sequent_sha256": "9b89a62bdb2755f88075fecc09638697913aaf8a5a25cdacad535f755339e004"
+    },
+    {
+      "automatic_candidate": {
+        "bytes": 29131,
+        "explicit_typed_symbols": 9,
+        "sha256": "ddad6870c08ffd3e3a10de99bea654a9ab067ed2eccb290c848d9dda7637b760"
+      },
+      "before": {
+        "bytes": 60485,
+        "explicit_typed_symbols": 1599,
+        "sha256": "743439607016091278cb9b98b6589286f1ce18f322fa14aae7d86322d1e1e1fc"
+      },
+      "selected": true,
+      "selector": "@binding:Multivariate/topology.ml:19975:4:SELF_ADJOINT_HAS_EIGENVECTOR_IN_SUBSPACE:0",
+      "sequent_sha256": "8cce2e3e7475a8fd0139074ca7b9e9a5374a473ae180ee5f92334ad91f0669a2"
+    },
+    {
+      "automatic_candidate": {
+        "bytes": 26351,
+        "explicit_typed_symbols": 10,
+        "sha256": "d5b4fe3e9a08b1f066e97247b077b074b0f190ea3139579aff32db6f08ff84c2"
+      },
+      "before": {
+        "bytes": 68232,
+        "explicit_typed_symbols": 1786,
+        "sha256": "66b247c536e32f11f009e8a4d5a9b2e44c902abaed7ad0601a775b372a4c43de"
+      },
+      "selected": true,
+      "selector": "@binding:Multivariate/topology.ml:20950:4:COMMUTING_WITH_SQUARE_ROOT_MATRIX:0",
+      "sequent_sha256": "860772416f98a62059057b2fb6491fd9eebfe7b83a924e88c31f363eb9ba9878"
+    },
+    {
+      "automatic_candidate": {
+        "bytes": 27946,
+        "explicit_typed_symbols": 20,
+        "sha256": "dbc9e9ca3ddceb67648b68e830774803f9cbdb1a3573251d12a80cd07a36d5e1"
+      },
+      "before": {
+        "bytes": 61265,
+        "explicit_typed_symbols": 1525,
+        "sha256": "88f9615cdfe918426f8b885777672d06877fb732480fb04446b9c53eb468fabb"
+      },
+      "selected": true,
+      "selector": "@binding:Multivariate/topology.ml:24024:4:DINI:0",
+      "sequent_sha256": "09bfd4d589434e0ddaeae56900dc95a8a429bddbfe4e533dae72afc6d296dcc9"
+    },
+    {
+      "automatic_candidate": {
+        "bytes": 25154,
+        "explicit_typed_symbols": 34,
+        "sha256": "5038d10c39326ddf549b4ed26afb2306382ac97d0c444e49076cc369e3eba1b6"
+      },
+      "before": {
+        "bytes": 57632,
+        "explicit_typed_symbols": 1800,
+        "sha256": "751b48e474bf19582c1639d0865eda6fd1d4cdc813d6e7105710519a30b91826"
+      },
+      "selected": true,
+      "selector": "@binding:Multivariate/topology.ml:6890:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY:0",
+      "sequent_sha256": "f9a3a5582db9c1ff52d04d0b244e364f0b9be8e2352e6e5e04a319780fd2049f"
+    },
+    {
+      "automatic_candidate": {
+        "bytes": 11014,
+        "explicit_typed_symbols": 35,
+        "sha256": "3893a9eacac6cd6a95e7539683a36370f044187d6d28a528d60a1bd4a4d2be8e"
+      },
+      "before": {
+        "bytes": 3274,
+        "explicit_typed_symbols": 1,
+        "sha256": "c6552fde1855bd1a9dc026026582aecdf4f92b67ad9cfb8a00a5f17617040ed5"
+      },
+      "selected": false,
+      "selector": "@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0",
+      "sequent_sha256": "6d90a173eb3f2efdf297e1c6896d7688cc744c54b16c4ea62f6aaad1c3a518ab"
+    }
+  ],
+  "explicit_typed_symbols": {
+    "after": 104847,
+    "before": 114428
+  },
+  "file": "Multivariate/topology.ml",
+  "matched_sequents": 2443,
+  "original_dependencies": [
+    "Library/card.ml",
+    "Library/iter.ml",
+    "Multivariate/metric.ml",
+    "Multivariate/determinants.ml"
+  ],
+  "source_sha256": "3de001a3c711312c9499d71a4355d2607cedf77301c786509fdb6b60fa6151c1"
+}
