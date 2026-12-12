@@ -1,0 +1,38 @@
+{
+  "checkpoint": "native-190.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47653",
+  "original_contexts": {
+    "100/pick.ml": {
+      "archives": [
+        "100-pick-original-prerequisites-retained-tactics-after-lexer-fix/archives/a92de18769b8ce812931.zip"
+      ],
+      "matched": 44,
+      "original_replay": {
+        "files": {
+          "100/pick.ml": "b04f68e4f56519b397928f04a46ca6b98dfcfca437d1a804eff3469b0ad76d6b"
+        },
+        "loads": [
+          "100/pick.ml"
+        ],
+        "original_source_sha256": "2b9d45cc0ad88eb7d09c5b70cab39b559089f25d412f4c7bd3d23874cecd6c72",
+        "shared_needs_in_order": [
+          "Multivariate/polytope.ml",
+          "Multivariate/measure.ml",
+          "Multivariate/moretop.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0": {
+          "archive": "100-pick-original-prerequisites-retained-tactics-after-lexer-fix/archives/a92de18769b8ce812931.zip",
+          "original_sequent_sha256": "8b36347a50901262a6061c2cad1e3c04b7a2f92e9d7419d80242f77696856ad4",
+          "presentation": "readable-direct",
+          "proof_sha256": "52fe3680c09507b2abc4f1e56933cb04be687ae42cbbb1b3f2348fc6e7dc04a3"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 1
+      }
+    }
+  }
+}
