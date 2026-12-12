@@ -193,11 +193,20 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
     changed = {file for file, _, _ in updates}
 
     def retain_receipt(receipt):
+        names = ('verification.json', 'embedded.tsv', 'returned-files.tsv', 'runtime.tsv', 'verified.ok')
+        files = {name: (receipt / name).read_bytes() for name in names if (receipt / name).is_file()}
         destination = receipts / f'extension-{receipt.parent.name}-{receipt.name}'
+        if destination.exists():
+            if {path.name: path.read_bytes() for path in destination.iterdir()} == files:
+                return
+            manifest = {name: sha256(data).hexdigest() for name, data in files.items()}
+            digest = sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()[:16]
+            destination = destination.with_name(f'{destination.name}-{digest}')
+            if destination.exists() and {path.name: path.read_bytes() for path in destination.iterdir()} == files:
+                return
         destination.mkdir()
-        for name in ('verification.json', 'embedded.tsv', 'returned-files.tsv', 'runtime.tsv', 'verified.ok'):
-            if (receipt / name).is_file():
-                shutil.copyfile(receipt / name, destination / name)
+        for name, data in files.items():
+            (destination / name).write_bytes(data)
 
     with ZipFile(previous / SOURCE) as published:
         runtime_receipt = REFERENCE + 'importer-runtime.json'

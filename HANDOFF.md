@@ -98,7 +98,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,207 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 7 proofs. The original loading contexts returned the rewritten files after checking 40 embedded sequents in `define.ml`. [Download the 47,207-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47207).
+The latest source edition embeds 47,207 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 5 embedded sequents in `Examples/polylog.ml`, 66 embedded sequents in `Library/calc_real.ml`. [Download the 47,207-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47207-real-transcendental-original-ranked-typing).
+
+The prior source edition embeds 47,207 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 7 proofs. The original loading contexts returned the rewritten files after checking 40 embedded sequents in `define.ml`. [Download the 47,207-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47207).
 
 The prior source edition embeds 47,200 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 286 embedded sequents in `Library/card.ml`. [Download the 47,200-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47200-library-card-original-prerequisites-unknown-provenance-replay).
 

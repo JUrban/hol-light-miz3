@@ -1,0 +1,28 @@
+{
+  "files": {
+    "Examples/polylog.ml": "4e78dfcc2dd8797c0bb5eaf8bbd873b02a48059b0d2cd051a11f79f6d2a42a17",
+    "Library/calc_real.ml": "da92b27aff3a66a550c0d8d9d0dfa751847158487b5b7fd43bdac3e3f9b7503b"
+  },
+  "loads": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Library/calc_real.ml",
+    "Examples/machin.ml",
+    "Examples/polylog.ml",
+    "Library/poly.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_profile": "Library/analysis-transc",
+  "shared_needs_in_order": [
+    "Library/analysis.ml",
+    "Library/transc.ml"
+  ],
+  "original_source_sha256s": {
+    "Library/analysis.ml": "05f84f09e9df15cc28537786308110f9848f8e806209de89e557fa74a58cff88",
+    "Library/transc.ml": "57d2682d32be0c38848efac7230c96b0d7018b51b19c9ed97aede1cc1e8092e8",
+    "Library/calc_real.ml": "53e9bf9a126419fbf5d3c24e8408b72d712fac10b6a04d160ea0bd9fad9a5385",
+    "Examples/machin.ml": "e7312065ea5b4a6b152163cde256add90bac87c728ee6add7496af2e90fcb33c",
+    "Examples/polylog.ml": "4a1b28de26bd3908a2009bf3f81491f42cd1df440438f041c546fe08aa1a9b3c",
+    "Library/poly.ml": "228b10e49ce5f2f2f0126ee42bf4e8b3734412e15a07b92c1d1d1eca5e03b1db"
+  }
+}

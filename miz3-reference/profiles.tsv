@@ -103,7 +103,7 @@ Examples/pseudoprime	checked	Examples/pseudoprime.ml	runs/repair-wave-129-mathem
 100/triangular	checked	100/triangular.ml	runs/corpus-main/a1405cf4ef4aae42d3ee/
 100/derangements	checked	100/derangements.ml	runs/repair-wave-122-transcendental-examples/41dda1c5708d0f5b8879/|runs/repair-wave-141-100-derangement-count/adec946e579d0e21623c/
 Examples/pell	checked	Examples/pell.ml	runs/automatic-local-examples-pell-provenance-inferred-specification-witness/111592a2d93c26d86056/|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/
-Library/analysis-transc	checked	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	runs/repair-wave-115-large-presentations/8a50ed75862643da3189/|runs/repair-wave-27-analytic/01f80553f17c9449bbad/
+Library/analysis-transc	partial	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	runs/repair-wave-115-large-presentations/8a50ed75862643da3189/|runs/repair-wave-27-analytic/01f80553f17c9449bbad/|runs/real-transcendental-original-ranked-typing/13ef11c533e36b48a582/
 Complex/make	partial	Complex/make.ml	runs/complex-conversion-lemma-original-driver/f3bb001a4a71bf97e722/|runs/repair-wave-69-frozen-shared-analysis/2f6fa637a08db711881c/|runs/repair-wave-81-complex-early-checker/cc0f8dd18f9676ae1e32/|runs/repair-wave-88-complex-transc-prefix/complex-transc-source/
 100/piseries	checked	100/piseries.ml	runs/piseries-polynomial-zero-original-context/piseries-poly-zero/|runs/repair-wave-58-shared-analysis/f83379527f140227141e/|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/
 100/pythagoras	checked	100/pythagoras.ml	runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/|runs/repair-wave-93-current-presentations/4641328a8a3bfdc1e2c6/
@@ -606,6 +606,9 @@ source/Probability/clt.ml	loaded as dependency	Probability/clt.ml
 source/Probability/distributions.ml	loaded as dependency	Probability/distributions.ml	
 source/Probability/ergodic.ml	loaded as dependency	Probability/ergodic.ml	
 core/theorems.ml	selected bindings checked	theorems.ml	runs/core-rule/3165a44a66735ee226c4/
+core/ind_types.ml	checked	ind_types.ml	runs/original-core-fixed-local-proof-retry/0f363a47d657941a7fe0/|runs/repair-wave-124-historical-quoted-bootstrap/3ff2f0cff5deed56ee6d/
+core/int.ml	checked	int.ml	runs/original-core-fixed-local-proof-retry/e2d65d0be3d41119b688/|runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/
+core/define.ml	partial	define.ml	runs/original-core-fixed-local-proof-retry/ed0ae476c5fb8b1c583e/|runs/repair-wave-164-core-original-inventory/82e3584fe3bc1ff95282/
 core/arith.ml	checked	arith.ml	runs/repair-wave-110-bootstrap-presentations/1e21308615a85a0e2728/
 core/wf.ml	checked	wf.ml	runs/repair-wave-110-bootstrap-presentations/286395f6d4a1570e6632/|runs/repair-wave-120-quoted-bootstrap/9f18b263ca987ad06dca/
 core/cart.ml	checked	cart.ml	runs/repair-wave-110-bootstrap-presentations/53d2429864752a9416a3/|runs/repair-wave-358-selected-core-sites/dbeabf041178476ebed2/
@@ -614,19 +617,16 @@ core/nums.ml	checked	nums.ml	runs/repair-wave-110-bootstrap-presentations/cc6710
 core/calc_num.ml	checked	calc_num.ml	runs/repair-wave-124-historical-quoted-bootstrap/0e07da8947ff87fd0b32/
 core/real.ml	checked	real.ml	runs/repair-wave-124-historical-quoted-bootstrap/29ee1ffb7ae1ff614050/
 core/iterate.ml	checked	iterate.ml	runs/repair-wave-124-historical-quoted-bootstrap/3eeacbdaee3cbb2fe466/
-core/ind_types.ml	checked	ind_types.ml	runs/repair-wave-124-historical-quoted-bootstrap/3ff2f0cff5deed56ee6d/|runs/original-core-fixed-local-proof-retry/0f363a47d657941a7fe0/
 core/trivia.ml	checked	trivia.ml	runs/repair-wave-124-historical-quoted-bootstrap/5031d92fa9011a7f31f7/
 core/realarith.ml	checked	realarith.ml	runs/repair-wave-124-historical-quoted-bootstrap/666c0f8f202004ebee58/
 core/sets.ml	checked	sets.ml	runs/repair-wave-124-historical-quoted-bootstrap/84b153d2219419257fac/|runs/repair-wave-124-historical-quoted-bootstrap/b42fcef58466fec9b836/
 core/realax.ml	checked	realax.ml	runs/repair-wave-124-historical-quoted-bootstrap/aa1b123df759eaf7bac9/
 core/class.ml	checked	class.ml	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/
 core/bool.ml	checked	bool.ml	runs/repair-wave-124-historical-quoted-bootstrap/ae2da8ef54de456277d7/
-core/int.ml	checked	int.ml	runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/|runs/repair-wave-358-selected-core-sites/c7e7d03d753adf1be483/|runs/original-core-fixed-local-proof-retry/e2d65d0be3d41119b688/
 core/calc_int.ml	checked	calc_int.ml	runs/repair-wave-124-historical-quoted-bootstrap/d1942ba262b0f9d06406/
 core/lists.ml	partial	lists.ml	runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/
 core/grobner.ml	checked	grobner.ml	runs/repair-wave-164-core-original-inventory/5dbea156474469d31c3c/
 core/recursion.ml	checked	recursion.ml	runs/repair-wave-164-core-original-inventory/672f3a9a378e32c4cb9d/|runs/repair-wave-167-core-bootstrap-loads/672f3a9a378e32c4cb9d/
-core/define.ml	partial	define.ml	runs/repair-wave-164-core-original-inventory/82e3584fe3bc1ff95282/|runs/original-core-fixed-local-proof-retry/ed0ae476c5fb8b1c583e/
 core/normalizer.ml	checked	normalizer.ml	runs/repair-wave-164-core-original-inventory/9dcd18fd21f3f0241802/
 core/canon.ml	checked	canon.ml	runs/repair-wave-164-core-original-inventory/a8d0afa33a5abe9f850d/
 core/quot.ml	checked	quot.ml	runs/repair-wave-164-core-original-inventory/bd0e2a9135855ba6a13b/

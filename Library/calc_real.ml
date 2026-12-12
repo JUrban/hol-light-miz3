@@ -1323,3757 +1323,1944 @@ let REALCALC_INV_LEMMA = Miz3_inline.prove
    ==> abs(b - &2 pow n * inv(x)) < &1`,
   ("@binding:Library/calc_real.ml:191:4:REALCALC_INV_LEMMA:0", {miz|parameter e k n be num;
 parameter a b x be real;
-(?(m:num).
-     (b:real) = (real_of_num:num->real)(m:num) \/
-     (b:real) = (real_neg:real->real) ((real_of_num:num->real)(m:num))) /\
-(?(m:num).
-     (a:real) = (real_of_num:num->real)(m:num) \/
-     (a:real) = (real_neg:real->real) ((real_of_num:num->real)(m:num))) /\
-(SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num) /\
-(real_le:real->real->bool)
-((real_pow:real->num->real) ((real_of_num:num->real)2) (e:num))
-((real_abs:real->real) (a:real)) /\
-(real_lt:real->real->bool)
-((real_abs:real->real)
-((real_sub:real->real->real) (a:real)
-((real_mul:real->real->real)
- ((real_pow:real->num->real) ((real_of_num:num->real)2) (k:num))
-(x:real))))
-((real_of_num:num->real)1) /\
-(real_le:real->real->bool)
-((real_mul:real->real->real) ((real_of_num:num->real)2)
-((real_abs:real->real)
-((real_sub:real->real->real)
- ((real_mul:real->real->real) (a:real) (b:real))
-((real_pow:real->num->real) ((real_of_num:num->real)2)
-((n:num) + (k:num))))))
-((real_abs:real->real) (a:real))
-==> (real_lt:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real) (b:real)
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_inv:real->real) (x:real)))))
-    ((real_of_num:num->real)1) [1]
+(?m. b = (real_of_num m) \/ b = real_neg (real_of_num m)) /\
+(?m. a = (real_of_num m) \/ a = real_neg (real_of_num m)) /\
+SUC (n + k) <= 2 * e /\
+real_le (real_pow (real_of_num 2) e) (real_abs a) /\
+real_lt
+(real_abs (real_sub a (real_mul (real_pow (real_of_num 2) k) x)))
+(real_of_num 1) /\
+real_le
+(real_mul (real_of_num 2)
+(real_abs (real_sub (real_mul a b) (real_pow (real_of_num 2) (n + k)))))
+(real_abs a)
+==> real_lt
+    (real_abs
+    (real_sub b (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+    (real_of_num 1) [1]
 proof
-  (real_le:real->real->bool)
-  ((real_mul:real->real->real) ((real_of_num:num->real)2)
-  ((real_abs:real->real)
-  ((real_sub:real->real->real)
-   ((real_mul:real->real->real) (a:real) (b:real))
-  ((real_pow:real->num->real) ((real_of_num:num->real)2)
-  ((n:num) + (k:num))))))
-  ((real_abs:real->real) (a:real))
-  ==> (real_lt:real->real->bool)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real) (a:real)
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (k:num))
-      (x:real))))
-      ((real_of_num:num->real)1)
-  ==> (real_le:real->real->bool)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (e:num))
-      ((real_abs:real->real) (a:real))
-  ==> (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num)
-  ==> (?(m:num).
-           (a:real) = (real_of_num:num->real)(m:num) \/
-           (a:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(m:num)))
-  ==> (?(m:num).
-           (b:real) = (real_of_num:num->real)(m:num) \/
-           (b:real) =
-           (real_neg:real->real) ((real_of_num:num->real)(m:num)))
-  ==> (real_lt:real->real->bool)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real) (b:real)
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_inv:real->real) (x:real)))))
-      ((real_of_num:num->real)1) [2]
+  real_le
+  (real_mul (real_of_num 2)
+  (real_abs
+  (real_sub (real_mul a b) (real_pow (real_of_num 2) (n + k)))))
+  (real_abs a)
+  ==> real_lt
+      (real_abs (real_sub a (real_mul (real_pow (real_of_num 2) k) x)))
+      (real_of_num 1)
+  ==> real_le (real_pow (real_of_num 2) e) (real_abs a)
+  ==> SUC (n + k) <= 2 * e
+  ==> (?m. a = (real_of_num m) \/ a = real_neg (real_of_num m))
+  ==> (?m. b = (real_of_num m) \/ b = real_neg (real_of_num m))
+  ==> real_lt
+      (real_abs
+      (real_sub b (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+      (real_of_num 1) [2]
   proof
-    assume (real_le:real->real->bool)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real)
-           ((real_sub:real->real->real)
-            ((real_mul:real->real->real) (a:real) (b:real))
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           ((n:num) + (k:num))))))
-           ((real_abs:real->real) (a:real)) [3];
-    assume (real_lt:real->real->bool)
-           ((real_abs:real->real)
-           ((real_sub:real->real->real) (a:real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           (x:real))))
-           ((real_of_num:num->real)1) [4];
-    assume (real_le:real->real->bool)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (e:num))
-           ((real_abs:real->real) (a:real)) [5];
-    assume (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num) [6];
-    assume ?(m:num).
-               (a:real) = (real_of_num:num->real)(m:num) \/
-               (a:real) =
-               (real_neg:real->real) ((real_of_num:num->real)(m:num)) [7];
-    assume ?(m:num).
-               (b:real) = (real_of_num:num->real)(m:num) \/
-               (b:real) =
-               (real_neg:real->real) ((real_of_num:num->real)(m:num)) [8];
-    (real_le:real->real->bool)
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real)
-     ((real_mul:real->real->real) ((real_of_num:num->real)0) (b:real))
-    ((real_pow:real->num->real) ((real_of_num:num->real)2)
-    ((n:num) + (k:num))))))
-    ((real_abs:real->real) ((real_of_num:num->real)0))
-    ==> (real_lt:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) ((real_of_num:num->real)0)
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (k:num))
-        (x:real))))
-        ((real_of_num:num->real)1)
-    ==> (real_le:real->real->bool)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (e:num))
-        ((real_abs:real->real) ((real_of_num:num->real)0))
-    ==> (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num)
-    ==> (?(m:num).
-             (real_of_num:num->real)0 = (real_of_num:num->real)(m:num) \/
-             (real_of_num:num->real)0 =
-             (real_neg:real->real) ((real_of_num:num->real)(m:num)))
-    ==> (F:bool) [9]
+    assume real_le
+           (real_mul (real_of_num 2)
+           (real_abs
+           (real_sub (real_mul a b) (real_pow (real_of_num 2) (n + k)))))
+           (real_abs a) [3];
+    assume real_lt
+           (real_abs
+           (real_sub a (real_mul (real_pow (real_of_num 2) k) x)))
+           (real_of_num 1) [4];
+    assume real_le (real_pow (real_of_num 2) e) (real_abs a) [5];
+    assume SUC (n + k) <= 2 * e [6];
+    assume ?m. a = (real_of_num m) \/ a = real_neg (real_of_num m) [7];
+    assume ?m. b = (real_of_num m) \/ b = real_neg (real_of_num m) [8];
+    real_le
+    (real_mul (real_of_num 2)
+    (real_abs
+    (real_sub (real_mul (real_of_num 0) b) (real_pow (real_of_num 2) (n + k)))))
+    (real_abs (real_of_num 0))
+    ==> real_lt
+    (real_abs
+    (real_sub (real_of_num 0) (real_mul (real_pow (real_of_num 2) k) x)))
+    (real_of_num 1)
+    ==> real_le (real_pow (real_of_num 2) e) (real_abs (real_of_num 0))
+    ==> SUC (n + k) <= 2 * e
+    ==> (?m.
+    (real_of_num 0) = (real_of_num m) \/
+    (real_of_num 0) = real_neg (real_of_num m))
+    ==> F [9]
     proof
-      assume (real_le:real->real->bool)
-             ((real_mul:real->real->real) ((real_of_num:num->real)2)
-             ((real_abs:real->real)
-             ((real_sub:real->real->real)
-              ((real_mul:real->real->real) ((real_of_num:num->real)0)
-              (b:real))
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             ((n:num) + (k:num))))))
-             ((real_abs:real->real) ((real_of_num:num->real)0)) [10];
-      assume (real_lt:real->real->bool)
-             ((real_abs:real->real)
-             ((real_sub:real->real->real) ((real_of_num:num->real)0)
-             ((real_mul:real->real->real)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (k:num))
-             (x:real))))
-             ((real_of_num:num->real)1) [11];
-      assume (real_le:real->real->bool)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (e:num))
-             ((real_abs:real->real) ((real_of_num:num->real)0)) [12];
-      assume (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num) [13];
-      assume ?(m:num).
-                 (real_of_num:num->real)0 =
-                 (real_of_num:num->real)(m:num) \/
-                 (real_of_num:num->real)0 =
-                 (real_neg:real->real) ((real_of_num:num->real)(m:num)) [14];
-      (real_le:real->real->bool)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (e:num))
-      ((real_abs:real->real) ((real_of_num:num->real)0))
-      ==> (F:bool) [15]
+      assume real_le
+             (real_mul (real_of_num 2)
+             (real_abs
+             (real_sub (real_mul (real_of_num 0) b)
+             (real_pow (real_of_num 2) (n + k)))))
+             (real_abs (real_of_num 0)) [10];
+      assume real_lt
+             (real_abs
+             (real_sub (real_of_num 0)
+             (real_mul (real_pow (real_of_num 2) k) x)))
+             (real_of_num 1) [11];
+      assume real_le (real_pow (real_of_num 2) e)
+             (real_abs (real_of_num 0)) [12];
+      assume SUC (n + k) <= 2 * e [13];
+      assume ?m.
+                 (real_of_num 0) = (real_of_num m) \/
+                 (real_of_num 0) = real_neg (real_of_num m) [14];
+      real_le (real_pow (real_of_num 2) e) (real_abs (real_of_num 0))
+      ==> F [15]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REWRITE_TAC [REAL_ABS_0; GSYM REAL_NOT_LT; REAL_LT_POW2]),8,14,13,11,10;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&2 pow e <= abs(&0)")),8,14,13,12,11,10,15;
-    ~((a:real) = (real_of_num:num->real)0) [16]
+    ~(a = (real_of_num 0)) [16]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),8,7,6,5,4,3,9;
-    ~((a:real) = (real_of_num:num->real)0)
-    ==> (real_lt:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (b:real)
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (n:num))
-        ((real_inv:real->real) (x:real)))))
-        ((real_of_num:num->real)1) [17]
+    ~(a = (real_of_num 0))
+    ==> real_lt
+    (real_abs
+    (real_sub b (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+    (real_of_num 1) [17]
     proof
-      assume ~((a:real) = (real_of_num:num->real)0) [18];
-      ~((a:real) = (real_of_num:num->real)0)
-      ==> (real_le:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real) (a:real) (b:real))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          ((n:num) + (k:num))))))
-          ((real_abs:real->real) (a:real))
-      ==> (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) (a:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_of_num:num->real)0))))
-          ((real_of_num:num->real)1)
-      ==> (F:bool) [19]
+      assume ~(a = (real_of_num 0)) [18];
+      ~(a = (real_of_num 0))
+      ==> real_le
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_sub (real_mul a b) (real_pow (real_of_num 2) (n + k)))))
+          (real_abs a)
+      ==> real_lt
+          (real_abs
+          (real_sub a
+          (real_mul (real_pow (real_of_num 2) k) (real_of_num 0))))
+          (real_of_num 1)
+      ==> F [19]
       proof
-        assume ~((a:real) = (real_of_num:num->real)0) [20];
-        assume (real_le:real->real->bool)
-               ((real_mul:real->real->real) ((real_of_num:num->real)2)
-               ((real_abs:real->real)
-               ((real_sub:real->real->real)
-                ((real_mul:real->real->real) (a:real) (b:real))
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((n:num) + (k:num))))))
-               ((real_abs:real->real) (a:real)) [21];
-        assume (real_lt:real->real->bool)
-               ((real_abs:real->real)
-               ((real_sub:real->real->real) (a:real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_of_num:num->real)0))))
-               ((real_of_num:num->real)1) [22];
-        (real_le:real->real->bool) ((real_of_num:num->real)1)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (e:num)) /\
-        (real_le:real->real->bool)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (e:num))
-        ((real_abs:real->real) (a:real)) [23]
+        assume ~(a = (real_of_num 0)) [20];
+        assume real_le
+               (real_mul (real_of_num 2)
+               (real_abs
+               (real_sub (real_mul a b)
+               (real_pow (real_of_num 2) (n + k)))))
+               (real_abs a) [21];
+        assume real_lt
+               (real_abs
+               (real_sub a
+               (real_mul (real_pow (real_of_num 2) k) (real_of_num 0))))
+               (real_of_num 1) [22];
+        real_le (real_of_num 1) (real_pow (real_of_num 2) e) /\
+        real_le (real_pow (real_of_num 2) e) (real_abs a) [23]
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LE_POW2]),8,7,6,5,21,20;
-        ?(y:real).
-            (real_le:real->real->bool) ((real_of_num:num->real)1)
-            (y:real) /\
-            (real_le:real->real->bool) (y:real)
-            ((real_abs:real->real) (a:real)) [24]
+        ?y. real_le (real_of_num 1) y /\ real_le y (real_abs a) [24]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow e")),8,7,6,5,21,20,23;
-        (real_le:real->real->bool) ((real_of_num:num->real)1)
-        ((real_abs:real->real) (a:real)) [25]
+        real_le (real_of_num 1) (real_abs a) [25]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,7,6,5,21,20,24;
-        (real_lt:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (a:real)
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (k:num))
-        ((real_of_num:num->real)0))))
-        ((real_of_num:num->real)1)
-        ==> (F:bool) [26]
+        real_lt
+        (real_abs
+        (real_sub a
+        (real_mul (real_pow (real_of_num 2) k) (real_of_num 0))))
+        (real_of_num 1)
+        ==> F [26]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RZERO; REAL_SUB_RZERO; REAL_NOT_LT]),8,7,6,5,21,20,25;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "abs(a - &2 pow k * &0) < &1")),8,7,6,5,22,21,20,26;
-      ~((x:real) = (real_of_num:num->real)0) [27]
+      ~(x = (real_of_num 0)) [27]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),8,7,6,5,4,3,18,19;
-      ~((x:real) = (real_of_num:num->real)0)
-      ==> (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) (b:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_inv:real->real) (x:real)))))
-          ((real_of_num:num->real)1) [28]
+      ~(x = (real_of_num 0))
+      ==> real_lt
+          (real_abs
+          (real_sub b
+          (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+          (real_of_num 1) [28]
       proof
-        assume ~((x:real) = (real_of_num:num->real)0) [29];
-        !(m:num).
-            ~((x:real) = (real_of_num:num->real)0)
-            ==> ~((real_of_num:num->real)(m:num) =
-                  (real_of_num:num->real)0)
-            ==> (real_le:real->real->bool)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_mul:real->real->real)
-                  ((real_of_num:num->real)(m:num))
-                 (b:real))
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((n:num) + (k:num))))))
-                ((real_abs:real->real)
-                ((real_of_num:num->real)(m:num)))
-            ==> (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_of_num:num->real)(m:num))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                (x:real))))
-                ((real_of_num:num->real)1)
-            ==> (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (e:num))
-                ((real_abs:real->real)
-                ((real_of_num:num->real)(m:num)))
-            ==> (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num)
-            ==> (?(m':num).
-                     (real_of_num:num->real)(m:num) =
-                     (real_of_num:num->real)(m':num) \/
-                     (real_of_num:num->real)(m:num) =
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m':num)))
-            ==> (real_le:real->real->bool)
-                ((real_add:real->real->real)
-                 ((real_of_num:num->real)(2 EXP (e:num)))
-                ((real_of_num:num->real)1))
-                ((real_abs:real->real)
-                ((real_of_num:num->real)(m:num))) \/
-                (real_of_num:num->real)(2 EXP (e:num)) =
-                (real_abs:real->real) ((real_of_num:num->real)(m:num)) [30]
+        assume ~(x = (real_of_num 0)) [29];
+        !m.
+            ~(x = (real_of_num 0))
+            ==> ~((real_of_num m) = (real_of_num 0))
+            ==> real_le
+                (real_mul (real_of_num 2)
+                (real_abs
+                (real_sub (real_mul (real_of_num m) b)
+                (real_pow (real_of_num 2) (n + k)))))
+                (real_abs (real_of_num m))
+            ==> real_lt
+                (real_abs
+                (real_sub (real_of_num m)
+                (real_mul (real_pow (real_of_num 2) k) x)))
+                (real_of_num 1)
+            ==> real_le (real_pow (real_of_num 2) e)
+                (real_abs (real_of_num m))
+            ==> SUC (n + k) <= 2 * e
+            ==> (?m'.
+                     (real_of_num m) = (real_of_num m') \/
+                     (real_of_num m) = real_neg (real_of_num m'))
+            ==> real_le
+                (real_add (real_of_num (2 EXP e)) (real_of_num 1))
+                (real_abs (real_of_num m)) \/
+                (real_of_num (2 EXP e)) = real_abs (real_of_num m) [30]
         proof
           let m be num;
-          assume ~((x:real) = (real_of_num:num->real)0) [31];
-          assume ~((real_of_num:num->real)(m:num) =
-                   (real_of_num:num->real)0) [32];
-          assume (real_le:real->real->bool)
-                 ((real_mul:real->real->real)
-                  ((real_of_num:num->real)2)
-                 ((real_abs:real->real)
-                 ((real_sub:real->real->real)
-                  ((real_mul:real->real->real)
-                   ((real_of_num:num->real)(m:num))
-                  (b:real))
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 ((n:num) + (k:num))))))
-                 ((real_abs:real->real)
-                 ((real_of_num:num->real)(m:num))) [33];
-          assume (real_lt:real->real->bool)
-                 ((real_abs:real->real)
-                 ((real_sub:real->real->real)
-                  ((real_of_num:num->real)(m:num))
-                 ((real_mul:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (k:num))
-                 (x:real))))
-                 ((real_of_num:num->real)1) [34];
-          assume (real_le:real->real->bool)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (e:num))
-                 ((real_abs:real->real)
-                 ((real_of_num:num->real)(m:num))) [35];
-          assume (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num) [36];
-          assume ?(m':num).
-                     (real_of_num:num->real)(m:num) =
-                     (real_of_num:num->real)(m':num) \/
-                     (real_of_num:num->real)(m:num) =
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m':num)) [37];
-          ~((x:real) = (real_of_num:num->real)0)
-          ==> ~((real_of_num:num->real)(m:num) =
-                (real_of_num:num->real)0)
-          ==> (real_le:real->real->bool)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_of_num:num->real)(m:num))
-               (b:real))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((n:num) + (k:num))))))
-              ((real_of_num:num->real)(m:num))
-          ==> (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_of_num:num->real)(m:num))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))))
-              ((real_of_num:num->real)1)
-          ==> (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_of_num:num->real)(m:num))
-          ==> (real_le:real->real->bool)
-              ((real_add:real->real->real)
-               ((real_of_num:num->real)(2 EXP (e:num)))
-              ((real_of_num:num->real)1))
-              ((real_of_num:num->real)(m:num)) \/
-              (real_of_num:num->real)(2 EXP (e:num)) =
-              (real_of_num:num->real)(m:num) [38]
+          assume ~(x = (real_of_num 0)) [31];
+          assume ~((real_of_num m) = (real_of_num 0)) [32];
+          assume real_le
+                 (real_mul (real_of_num 2)
+                 (real_abs
+                 (real_sub (real_mul (real_of_num m) b)
+                 (real_pow (real_of_num 2) (n + k)))))
+                 (real_abs (real_of_num m)) [33];
+          assume real_lt
+                 (real_abs
+                 (real_sub (real_of_num m)
+                 (real_mul (real_pow (real_of_num 2) k) x)))
+                 (real_of_num 1) [34];
+          assume real_le (real_pow (real_of_num 2) e)
+                 (real_abs (real_of_num m)) [35];
+          assume SUC (n + k) <= 2 * e [36];
+          assume ?m'.
+                     (real_of_num m) = (real_of_num m') \/
+                     (real_of_num m) = real_neg (real_of_num m') [37];
+          ~(x = (real_of_num 0))
+          ==> ~((real_of_num m) = (real_of_num 0))
+          ==> real_le
+              (real_mul (real_of_num 2)
+              (real_abs
+              (real_sub (real_mul (real_of_num m) b)
+              (real_pow (real_of_num 2) (n + k)))))
+              (real_of_num m)
+          ==> real_lt
+              (real_abs
+              (real_sub (real_of_num m)
+              (real_mul (real_pow (real_of_num 2) k) x)))
+              (real_of_num 1)
+          ==> real_le (real_pow (real_of_num 2) e) (real_of_num m)
+          ==> real_le
+              (real_add (real_of_num (2 EXP e)) (real_of_num 1))
+              (real_of_num m) \/
+              (real_of_num (2 EXP e)) = (real_of_num m) [38]
           proof
-            assume ~((x:real) = (real_of_num:num->real)0) [39];
-            assume ~((real_of_num:num->real)(m:num) =
-                     (real_of_num:num->real)0) [40];
-            assume (real_le:real->real->bool)
-                   ((real_mul:real->real->real)
-                    ((real_of_num:num->real)2)
-                   ((real_abs:real->real)
-                   ((real_sub:real->real->real)
-                    ((real_mul:real->real->real)
-                     ((real_of_num:num->real)(m:num))
-                    (b:real))
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   ((n:num) + (k:num))))))
-                   ((real_of_num:num->real)(m:num)) [41];
-            assume (real_lt:real->real->bool)
-                   ((real_abs:real->real)
-                   ((real_sub:real->real->real)
-                    ((real_of_num:num->real)(m:num))
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   (x:real))))
-                   ((real_of_num:num->real)1) [42];
-            assume (real_le:real->real->bool)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (e:num))
-                   ((real_of_num:num->real)(m:num)) [43];
-            2 EXP (e:num) <= (m:num) [44]
+            assume ~(x = (real_of_num 0)) [39];
+            assume ~((real_of_num m) = (real_of_num 0)) [40];
+            assume real_le
+                   (real_mul (real_of_num 2)
+                   (real_abs
+                   (real_sub (real_mul (real_of_num m) b)
+                   (real_pow (real_of_num 2) (n + k)))))
+                   (real_of_num m) [41];
+            assume real_lt
+                   (real_abs
+                   (real_sub (real_of_num m)
+                   (real_mul (real_pow (real_of_num 2) k) x)))
+                   (real_of_num 1) [42];
+            assume real_le (real_pow (real_of_num 2) e) (real_of_num m) [43];
+            2 EXP e <= m [44]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_POW]),8,37,36,43,42,41,40,39;
-            2 EXP (e:num) + 1 <= (m:num) \/ 2 EXP (e:num) = (m:num) [45]
+            2 EXP e + 1 <= m \/ 2 EXP e = m [45]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM ADD1; LE_SUC_LT; GSYM LE_LT]),8,37,36,43,42,41,40,39,44;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_LE; REAL_OF_NUM_EQ]),8,37,36,43,42,41,40,39,45;
-          (real_le:real->real->bool)
-          ((real_add:real->real->real)
-           ((real_of_num:num->real)(2 EXP (e:num)))
-          ((real_of_num:num->real)1))
-          ((real_of_num:num->real)(m:num)) \/
-          (real_of_num:num->real)(2 EXP (e:num)) =
-          (real_of_num:num->real)(m:num) [46]
+          real_le (real_add (real_of_num (2 EXP e)) (real_of_num 1))
+          (real_of_num m) \/
+          (real_of_num (2 EXP e)) = (real_of_num m) [46]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_ABS_NEG; REAL_ABS_NUM])),8,37,36,35,34,33,32,31,38;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),8,37,36,35,34,33,32,31,46;
-        !(m:num).
-            ~((x:real) = (real_of_num:num->real)0)
-            ==> ~((real_neg:real->real)
-                  ((real_of_num:num->real)(m:num)) =
-                  (real_of_num:num->real)0)
-            ==> (real_le:real->real->bool)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_mul:real->real->real)
-                  ((real_neg:real->real)
-                  ((real_of_num:num->real)(m:num)))
-                 (b:real))
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((n:num) + (k:num))))))
-                ((real_abs:real->real)
-                ((real_neg:real->real)
-                ((real_of_num:num->real)(m:num))))
-            ==> (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_neg:real->real)
-                 ((real_of_num:num->real)(m:num)))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                (x:real))))
-                ((real_of_num:num->real)1)
-            ==> (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (e:num))
-                ((real_abs:real->real)
-                ((real_neg:real->real)
-                ((real_of_num:num->real)(m:num))))
-            ==> (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num)
-            ==> (?(m':num).
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m:num)) =
-                     (real_of_num:num->real)(m':num) \/
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m:num)) =
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m':num)))
-            ==> (real_le:real->real->bool)
-                ((real_add:real->real->real)
-                 ((real_of_num:num->real)(2 EXP (e:num)))
-                ((real_of_num:num->real)1))
-                ((real_abs:real->real)
-                ((real_neg:real->real)
-                ((real_of_num:num->real)(m:num)))) \/
-                (real_of_num:num->real)(2 EXP (e:num)) =
-                (real_abs:real->real)
-                ((real_neg:real->real)
-                ((real_of_num:num->real)(m:num))) [47]
+        !m.
+            ~(x = (real_of_num 0))
+            ==> ~(real_neg (real_of_num m) = (real_of_num 0))
+            ==> real_le
+                (real_mul (real_of_num 2)
+                (real_abs
+                (real_sub (real_mul (real_neg (real_of_num m)) b)
+                (real_pow (real_of_num 2) (n + k)))))
+                (real_abs (real_neg (real_of_num m)))
+            ==> real_lt
+                (real_abs
+                (real_sub (real_neg (real_of_num m))
+                (real_mul (real_pow (real_of_num 2) k) x)))
+                (real_of_num 1)
+            ==> real_le (real_pow (real_of_num 2) e)
+                (real_abs (real_neg (real_of_num m)))
+            ==> SUC (n + k) <= 2 * e
+            ==> (?m'.
+                     real_neg (real_of_num m) = (real_of_num m') \/
+                     real_neg (real_of_num m) =
+                     real_neg (real_of_num m'))
+            ==> real_le
+                (real_add (real_of_num (2 EXP e)) (real_of_num 1))
+                (real_abs (real_neg (real_of_num m))) \/
+                (real_of_num (2 EXP e)) =
+                real_abs (real_neg (real_of_num m)) [47]
         proof
           let m be num;
-          assume ~((x:real) = (real_of_num:num->real)0) [48];
-          assume ~((real_neg:real->real)
-                   ((real_of_num:num->real)(m:num)) =
-                   (real_of_num:num->real)0) [49];
-          assume (real_le:real->real->bool)
-                 ((real_mul:real->real->real)
-                  ((real_of_num:num->real)2)
-                 ((real_abs:real->real)
-                 ((real_sub:real->real->real)
-                  ((real_mul:real->real->real)
-                   ((real_neg:real->real)
-                   ((real_of_num:num->real)(m:num)))
-                  (b:real))
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 ((n:num) + (k:num))))))
-                 ((real_abs:real->real)
-                 ((real_neg:real->real)
-                 ((real_of_num:num->real)(m:num)))) [50];
-          assume (real_lt:real->real->bool)
-                 ((real_abs:real->real)
-                 ((real_sub:real->real->real)
-                  ((real_neg:real->real)
-                  ((real_of_num:num->real)(m:num)))
-                 ((real_mul:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (k:num))
-                 (x:real))))
-                 ((real_of_num:num->real)1) [51];
-          assume (real_le:real->real->bool)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (e:num))
-                 ((real_abs:real->real)
-                 ((real_neg:real->real)
-                 ((real_of_num:num->real)(m:num)))) [52];
-          assume (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num) [53];
-          assume ?(m':num).
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m:num)) =
-                     (real_of_num:num->real)(m':num) \/
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m:num)) =
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(m':num)) [54];
-          ~((x:real) = (real_of_num:num->real)0)
-          ==> ~((real_neg:real->real) ((real_of_num:num->real)(m:num)) =
-                (real_of_num:num->real)0)
-          ==> (real_le:real->real->bool)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_neg:real->real)
-                ((real_of_num:num->real)(m:num)))
-               (b:real))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((n:num) + (k:num))))))
-              ((real_of_num:num->real)(m:num))
-          ==> (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_neg:real->real) ((real_of_num:num->real)(m:num)))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))))
-              ((real_of_num:num->real)1)
-          ==> (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_of_num:num->real)(m:num))
-          ==> (real_le:real->real->bool)
-              ((real_add:real->real->real)
-               ((real_of_num:num->real)(2 EXP (e:num)))
-              ((real_of_num:num->real)1))
-              ((real_of_num:num->real)(m:num)) \/
-              (real_of_num:num->real)(2 EXP (e:num)) =
-              (real_of_num:num->real)(m:num) [55]
+          assume ~(x = (real_of_num 0)) [48];
+          assume ~(real_neg (real_of_num m) = (real_of_num 0)) [49];
+          assume real_le
+                 (real_mul (real_of_num 2)
+                 (real_abs
+                 (real_sub (real_mul (real_neg (real_of_num m)) b)
+                 (real_pow (real_of_num 2) (n + k)))))
+                 (real_abs (real_neg (real_of_num m))) [50];
+          assume real_lt
+                 (real_abs
+                 (real_sub (real_neg (real_of_num m))
+                 (real_mul (real_pow (real_of_num 2) k) x)))
+                 (real_of_num 1) [51];
+          assume real_le (real_pow (real_of_num 2) e)
+                 (real_abs (real_neg (real_of_num m))) [52];
+          assume SUC (n + k) <= 2 * e [53];
+          assume ?m'.
+                     real_neg (real_of_num m) = (real_of_num m') \/
+                     real_neg (real_of_num m) =
+                     real_neg (real_of_num m') [54];
+          ~(x = (real_of_num 0))
+          ==> ~(real_neg (real_of_num m) = (real_of_num 0))
+          ==> real_le
+              (real_mul (real_of_num 2)
+              (real_abs
+              (real_sub (real_mul (real_neg (real_of_num m)) b)
+              (real_pow (real_of_num 2) (n + k)))))
+              (real_of_num m)
+          ==> real_lt
+              (real_abs
+              (real_sub (real_neg (real_of_num m))
+              (real_mul (real_pow (real_of_num 2) k) x)))
+              (real_of_num 1)
+          ==> real_le (real_pow (real_of_num 2) e) (real_of_num m)
+          ==> real_le
+              (real_add (real_of_num (2 EXP e)) (real_of_num 1))
+              (real_of_num m) \/
+              (real_of_num (2 EXP e)) = (real_of_num m) [55]
           proof
-            assume ~((x:real) = (real_of_num:num->real)0) [56];
-            assume ~((real_neg:real->real)
-                     ((real_of_num:num->real)(m:num)) =
-                     (real_of_num:num->real)0) [57];
-            assume (real_le:real->real->bool)
-                   ((real_mul:real->real->real)
-                    ((real_of_num:num->real)2)
-                   ((real_abs:real->real)
-                   ((real_sub:real->real->real)
-                    ((real_mul:real->real->real)
-                     ((real_neg:real->real)
-                     ((real_of_num:num->real)(m:num)))
-                    (b:real))
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   ((n:num) + (k:num))))))
-                   ((real_of_num:num->real)(m:num)) [58];
-            assume (real_lt:real->real->bool)
-                   ((real_abs:real->real)
-                   ((real_sub:real->real->real)
-                    ((real_neg:real->real)
-                    ((real_of_num:num->real)(m:num)))
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   (x:real))))
-                   ((real_of_num:num->real)1) [59];
-            assume (real_le:real->real->bool)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (e:num))
-                   ((real_of_num:num->real)(m:num)) [60];
-            2 EXP (e:num) <= (m:num) [61]
+            assume ~(x = (real_of_num 0)) [56];
+            assume ~(real_neg (real_of_num m) = (real_of_num 0)) [57];
+            assume real_le
+                   (real_mul (real_of_num 2)
+                   (real_abs
+                   (real_sub (real_mul (real_neg (real_of_num m)) b)
+                   (real_pow (real_of_num 2) (n + k)))))
+                   (real_of_num m) [58];
+            assume real_lt
+                   (real_abs
+                   (real_sub (real_neg (real_of_num m))
+                   (real_mul (real_pow (real_of_num 2) k) x)))
+                   (real_of_num 1) [59];
+            assume real_le (real_pow (real_of_num 2) e) (real_of_num m) [60];
+            2 EXP e <= m [61]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_POW]),8,54,53,60,59,58,57,56;
-            2 EXP (e:num) + 1 <= (m:num) \/ 2 EXP (e:num) = (m:num) [62]
+            2 EXP e + 1 <= m \/ 2 EXP e = m [62]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM ADD1; LE_SUC_LT; GSYM LE_LT]),8,54,53,60,59,58,57,56,61;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_LE; REAL_OF_NUM_EQ]),8,54,53,60,59,58,57,56,62;
-          (real_le:real->real->bool)
-          ((real_add:real->real->real)
-           ((real_of_num:num->real)(2 EXP (e:num)))
-          ((real_of_num:num->real)1))
-          ((real_of_num:num->real)(m:num)) \/
-          (real_of_num:num->real)(2 EXP (e:num)) =
-          (real_of_num:num->real)(m:num) [63]
+          real_le (real_add (real_of_num (2 EXP e)) (real_of_num 1))
+          (real_of_num m) \/
+          (real_of_num (2 EXP e)) = (real_of_num m) [63]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_ABS_NEG; REAL_ABS_NUM])),8,54,53,52,51,50,49,48,55;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),8,54,53,52,51,50,49,48,63;
-        (real_le:real->real->bool)
-        ((real_add:real->real->real)
-         ((real_of_num:num->real)(2 EXP (e:num)))
-        ((real_of_num:num->real)1))
-        ((real_abs:real->real) (a:real)) \/
-        (real_of_num:num->real)(2 EXP (e:num)) =
-        (real_abs:real->real) (a:real) [64]
+        real_le (real_add (real_of_num (2 EXP e)) (real_of_num 1))
+        (real_abs a) \/
+        (real_of_num (2 EXP e)) = real_abs a [64]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (FIRST_ASSUM (CHOOSE_THEN (DISJ_CASES_THEN SUBST_ALL_TAC))),8,7,6,5,4,3,18,29,30,47;
-        (real_le:real->real->bool)
-        ((real_add:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (e:num))
-        ((real_of_num:num->real)1))
-        ((real_abs:real->real) (a:real)) \/
-        (real_pow:real->num->real) ((real_of_num:num->real)2) (e:num) =
-        (real_abs:real->real) (a:real) [65]
+        real_le (real_add (real_pow (real_of_num 2) e) (real_of_num 1))
+        (real_abs a) \/
+        real_pow (real_of_num 2) e = real_abs a [65]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_POW]),8,7,6,5,4,3,18,29,64;
-        (real_le:real->real->bool)
-        ((real_add:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (e:num))
-        ((real_of_num:num->real)1))
-        ((real_abs:real->real) (a:real))
-        ==> (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) (b:real)
-            ((real_mul:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (n:num))
-            ((real_inv:real->real) (x:real)))))
-            ((real_of_num:num->real)1) [66]
+        real_le (real_add (real_pow (real_of_num 2) e) (real_of_num 1))
+        (real_abs a)
+        ==> real_lt
+            (real_abs
+            (real_sub b
+            (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+            (real_of_num 1) [66]
         proof
-          assume (real_le:real->real->bool)
-                 ((real_add:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (e:num))
-                 ((real_of_num:num->real)1))
-                 ((real_abs:real->real) (a:real)) [67];
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_of_num:num->real)2) [68]
+          assume real_le
+                 (real_add (real_pow (real_of_num 2) e)
+                 (real_of_num 1))
+                 (real_abs a) [67];
+          real_lt (real_of_num 0) (real_of_num 2) [68]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,7,6,4,3,18,29,67;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_of_num:num->real)2) /\
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_abs:real->real) (a:real)) [69]
+          real_lt (real_of_num 0) (real_of_num 2) /\
+          real_lt (real_of_num 0) (real_abs a) [69]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ]),8,7,6,4,3,18,29,67,68;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real) (a:real))) [70]
+          real_lt (real_of_num 0)
+          (real_mul (real_of_num 2) (real_abs a)) [70]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_MUL),8,7,6,4,3,18,29,67,69;
-          ~((F:bool) /\ ~((n:num) = 0)) [71]
+          ~(F /\ ~(n = 0)) [71]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC []),8,7,6,4,3,18,29,67;
-          ~((real_of_num:num->real)2 = (real_of_num:num->real)0 /\
-            ~((n:num) = 0)) [72]
+          ~((real_of_num 2) = (real_of_num 0) /\ ~(n = 0)) [72]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (RAND_CONV (LAND_CONV REAL_INT_EQ_CONV))),8,7,6,4,3,18,29,67,71;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_abs:real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))) [73]
+          real_lt (real_of_num 0)
+          (real_abs (real_pow (real_of_num 2) n)) [73]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_ABS_NZ; REAL_POW_EQ_0]),8,7,6,4,3,18,29,67,72;
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)1)
-           (a:real))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          (x:real))))
-          ((real_of_num:num->real)1) [74]
+          real_lt
+          (real_abs
+          (real_sub (real_mul (real_of_num 1) a)
+          (real_mul (real_pow (real_of_num 2) k) x)))
+          (real_of_num 1) [74]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_MUL_LID]),8,7,6,4,3,18,29,67;
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_mul:real->real->real) (x:real)
-            ((real_inv:real->real) (x:real)))
-           (a:real))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          (x:real))))
-          ((real_of_num:num->real)1) [75]
+          real_lt
+          (real_abs
+          (real_sub (real_mul (real_mul x (real_inv x)) a)
+          (real_mul (real_pow (real_of_num 2) k) x)))
+          (real_of_num 1) [75]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_RINV th])),8,7,6,4,3,18,29,67,74;
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real) (x:real)
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          (x:real))))
-          ((real_of_num:num->real)1) [76]
+          real_lt
+          (real_abs
+          (real_sub (real_mul x (real_mul (real_inv x) a))
+          (real_mul (real_pow (real_of_num 2) k) x)))
+          (real_of_num 1) [76]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),8,7,6,4,3,18,29,67,75;
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_mul:real->real->real)
-             ((real_inv:real->real) (x:real))
-            (a:real))
-           (x:real))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          (x:real))))
-          ((real_of_num:num->real)1) [77]
+          real_lt
+          (real_abs
+          (real_sub (real_mul (real_mul (real_inv x) a) x)
+          (real_mul (real_pow (real_of_num 2) k) x)))
+          (real_of_num 1) [77]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) LAND_CONV RAND_CONV) LAND_CONV) [REAL_MUL_SYM]),8,7,6,4,3,18,29,67,76;
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           (x:real))
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real))
-          (x:real))))
-          ((real_of_num:num->real)1) [78]
+          real_lt
+          (real_abs
+          (real_sub (real_mul (real_pow (real_of_num 2) k) x)
+          (real_mul (real_mul (real_inv x) a) x)))
+          (real_of_num 1) [78]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ABS_SUB]),8,7,6,4,3,18,29,67,77;
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          (x:real)))
-          ((real_of_num:num->real)1) [79]
+          real_lt
+          (real_abs
+          (real_mul
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a))
+          x))
+          (real_of_num 1) [79]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_SUB_RDISTRIB]),8,7,6,4,3,18,29,67,78;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_abs:real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))) /\
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          (x:real)))
-          ((real_of_num:num->real)1) [80]
+          real_lt (real_of_num 0)
+          (real_abs (real_pow (real_of_num 2) n)) /\
+          real_lt
+          (real_abs
+          (real_mul
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a))
+          x))
+          (real_of_num 1) [80]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,67,73,79;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          (x:real))))
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)1)) [81]
+          real_lt
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_abs
+          (real_mul
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a))
+          x)))
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_of_num 1)) [81]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LMUL),8,7,6,4,3,18,29,67,80;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_of_num:num->real)2) /\
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          (x:real))))
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)1)) [82]
+          real_lt (real_of_num 0) (real_of_num 2) /\
+          real_lt
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_abs
+          (real_mul
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a))
+          x)))
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_of_num 1)) [82]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,67,68,81;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          (x:real)))))
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)1))) [83]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_abs
+          (real_mul
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a))
+          x))))
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_of_num 1))) [83]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LMUL),8,7,6,4,3,18,29,67,82;
-          (SUC:num->num) ((n:num) + (k:num)) <= (e:num) + (e:num) [84]
+          SUC (n + k) <= e + e [84]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM MULT_2]),8,7,6,4,3,18,29,67;
-          (real_le:real->real->bool)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          ((SUC:num->num) ((n:num) + (k:num))))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          ((e:num) + (e:num))) [85]
+          real_le (real_pow (real_of_num 2) (SUC (n + k)))
+          (real_pow (real_of_num 2) (e + e)) [85]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MONO_POW2),8,7,6,4,3,18,29,67,84;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (k:num))))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (e:num))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num))) [86]
+          real_le
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num 2) n)
+          (real_pow (real_of_num 2) k)))
+          (real_mul (real_pow (real_of_num 2) e)
+          (real_pow (real_of_num 2) e)) [86]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_POW_ADD; GSYM (CONJUNCT2 real_pow)]),8,7,6,4,3,18,29,67,85;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)2))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (e:num))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num))) [87]
+          real_le
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) k)
+           (real_pow (real_of_num 2) n))
+          (real_of_num 2))
+          (real_mul (real_pow (real_of_num 2) e)
+          (real_pow (real_of_num 2) e)) [87]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [AC REAL_MUL_AC (parse_term "(a * b) * c = c * b * a")]),8,7,6,4,3,18,29,67,86;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num)) [88]
+          real_lt (real_of_num 0) (real_pow (real_of_num 2) e) [88]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_LT_POW2]),8,7,6,4,3,18,29,67;
-          (real_le:real->real->bool) ((real_of_num:num->real)0)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num)) [89]
+          real_le (real_of_num 0) (real_pow (real_of_num 2) e) [89]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_LE),8,7,6,4,3,18,29,67,88;
-          (real_le:real->real->bool)
-          ((real_add:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (e:num))
-          ((real_of_num:num->real)1))
-          ((real_abs:real->real) (a:real)) /\
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) (a:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          (x:real))))
-          ((real_of_num:num->real)1) [90]
+          real_le
+          (real_add (real_pow (real_of_num 2) e) (real_of_num 1))
+          (real_abs a) /\
+          real_lt
+          (real_abs
+          (real_sub a (real_mul (real_pow (real_of_num 2) k) x)))
+          (real_of_num 1) [90]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,67;
-          ?(z:real).
-              (real_le:real->real->bool)
-              ((real_add:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (e:num))
-              ((real_of_num:num->real)1))
-              ((real_abs:real->real) (z:real)) /\
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (z:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))))
-              ((real_of_num:num->real)1) [91]
+          ?z.
+              real_le
+              (real_add (real_pow (real_of_num 2) e) (real_of_num 1))
+              (real_abs z) /\
+              real_lt
+              (real_abs
+              (real_sub z (real_mul (real_pow (real_of_num 2) k) x)))
+              (real_of_num 1) [91]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:real")),8,7,6,4,3,18,29,67,90;
-          (real_le:real->real->bool)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          (x:real))) [92]
+          real_le (real_pow (real_of_num 2) e)
+          (real_abs (real_mul (real_pow (real_of_num 2) k) x)) [92]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma2 =\n  REAL_ARITH\n    (parse_term\n       \"!x y z. x + &1 <= abs(z) /\\\\ abs(z - y) < &1 ==> x <= abs(y)\") in\nMATCH_MP_TAC lemma2"),8,7,6,4,3,18,29,67,91;
-          (real_le:real->real->bool)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_abs:real->real) (x:real))) [93]
+          real_le (real_pow (real_of_num 2) e)
+          (real_mul (real_pow (real_of_num 2) k) (real_abs x)) [93]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_LEMMA]),8,7,6,4,3,18,29,67,92;
-          (real_le:real->real->bool) ((real_of_num:num->real)0)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num)) /\
-          (real_le:real->real->bool)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_abs:real->real) (x:real))) /\
-          (real_le:real->real->bool) ((real_of_num:num->real)0)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num)) /\
-          (real_le:real->real->bool)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num))
-          ((real_abs:real->real) (a:real)) [94]
+          real_le (real_of_num 0) (real_pow (real_of_num 2) e) /\
+          real_le (real_pow (real_of_num 2) e)
+          (real_mul (real_pow (real_of_num 2) k) (real_abs x)) /\
+          real_le (real_of_num 0) (real_pow (real_of_num 2) e) /\
+          real_le (real_pow (real_of_num 2) e) (real_abs a) [94]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),8,7,6,4,3,18,29,67,89,93,89,5;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (e:num))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num)))
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_abs:real->real) (x:real)))
-          ((real_abs:real->real) (a:real))) [95]
+          real_le
+          (real_mul (real_pow (real_of_num 2) e)
+          (real_pow (real_of_num 2) e))
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) k) (real_abs x))
+          (real_abs a)) [95]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL2),8,7,6,4,3,18,29,67,94;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)2))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (e:num))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num))) /\
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (e:num))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (e:num)))
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_abs:real->real) (x:real)))
-          ((real_abs:real->real) (a:real))) [96]
+          real_le
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) k)
+           (real_pow (real_of_num 2) n))
+          (real_of_num 2))
+          (real_mul (real_pow (real_of_num 2) e)
+          (real_pow (real_of_num 2) e)) /\
+          real_le
+          (real_mul (real_pow (real_of_num 2) e)
+          (real_pow (real_of_num 2) e))
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) k) (real_abs x))
+          (real_abs a)) [96]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,67,87,95;
-          ?(y:real).
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_of_num:num->real)2))
-              (y:real) /\
-              (real_le:real->real->bool) (y:real)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_abs:real->real) (x:real)))
-              ((real_abs:real->real) (a:real))) [97]
+          ?y.
+              real_le
+              (real_mul
+               (real_mul (real_pow (real_of_num 2) k)
+               (real_pow (real_of_num 2) n))
+              (real_of_num 2))
+              y /\
+              real_le y
+              (real_mul
+               (real_mul (real_pow (real_of_num 2) k) (real_abs x))
+              (real_abs a)) [97]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow e * &2 pow e")),8,7,6,4,3,18,29,67,96;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)2))
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_abs:real->real) (x:real)))
-          ((real_abs:real->real) (a:real))) [98]
+          real_le
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) k)
+           (real_pow (real_of_num 2) n))
+          (real_of_num 2))
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) k) (real_abs x))
+          (real_abs a)) [98]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,7,6,4,3,18,29,67,97;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))))
-          ((real_of_num:num->real)2))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           (x:real))
-          (a:real))) [99]
+          real_le
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) k)
+           (real_abs (real_pow (real_of_num 2) n)))
+          (real_of_num 2))
+          (real_abs
+          (real_mul (real_mul (real_pow (real_of_num 2) k) x) a)) [99]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_MUL; REAL_ABS_POW; REAL_ABS_NUM]),8,7,6,4,3,18,29,67,98;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num)))))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_mul:real->real->real) (a:real) (x:real)))) [100]
+          real_le
+          (real_mul (real_pow (real_of_num 2) k)
+          (real_mul (real_of_num 2)
+          (real_abs (real_pow (real_of_num 2) n))))
+          (real_abs
+          (real_mul (real_pow (real_of_num 2) k) (real_mul a x))) [100]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [AC REAL_MUL_AC (parse_term "a * b * c = (a * c) * b")]),8,7,6,4,3,18,29,67,99;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (k:num)) /\
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)1))))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real) (a:real) (x:real)))) [101]
+          real_lt (real_of_num 0) (real_pow (real_of_num 2) k) /\
+          real_le
+          (real_mul (real_pow (real_of_num 2) k)
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_of_num 1))))
+          (real_mul (real_pow (real_of_num 2) k)
+          (real_abs (real_mul a x))) [101]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_POW2; REAL_MUL_RID; REAL_ABS_LEMMA]),8,7,6,4,3,18,29,67,100;
-          ?(x':real).
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              (x':real) /\
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real) (x':real)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_of_num:num->real)1))))
-              ((real_mul:real->real->real) (x':real)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (a:real) (x:real)))) [102]
+          ?x'.
+              real_lt (real_of_num 0) x' /\
+              real_le
+              (real_mul x'
+              (real_mul (real_of_num 2)
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_of_num 1))))
+              (real_mul x' (real_abs (real_mul a x))) [102]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow k")),8,7,6,4,3,18,29,67,101;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)1)))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real) (a:real) (x:real))) [103]
+          real_le
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_of_num 1)))
+          (real_abs (real_mul a x)) [103]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,67,102;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          (x:real)))))
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)1))) /\
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_of_num:num->real)1)))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real) (a:real) (x:real))) [104]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_abs
+          (real_mul
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a))
+          x))))
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_of_num 1))) /\
+          real_le
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_of_num 1)))
+          (real_abs (real_mul a x)) [104]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,67,83,103;
-          ?(y:real).
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_sub:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_mul:real->real->real)
-                ((real_inv:real->real) (x:real))
-               (a:real)))
-              (x:real)))))
-              (y:real) /\
-              (real_le:real->real->bool) (y:real)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (a:real) (x:real))) [105]
+          ?y.
+              real_lt
+              (real_mul (real_of_num 2)
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_mul
+               (real_sub (real_pow (real_of_num 2) k)
+               (real_mul (real_inv x) a))
+              x))))
+              y /\
+              real_le y (real_abs (real_mul a x)) [105]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 * abs(&2 pow n) * &1")),8,7,6,4,3,18,29,67,104;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real)))
-          (x:real)))))
-          ((real_abs:real->real)
-          ((real_mul:real->real->real) (a:real) (x:real))) [106]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_abs
+          (real_mul
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a))
+          x))))
+          (real_abs (real_mul a x)) [106]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LTE_TRANS),8,7,6,4,3,18,29,67,105;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real))))
-          ((real_abs:real->real) (x:real)))))
-          ((real_mul:real->real->real) ((real_abs:real->real) (a:real))
-          ((real_abs:real->real) (x:real))) [107]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_mul
+           (real_abs
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a)))
+          (real_abs x))))
+          (real_mul (real_abs a) (real_abs x)) [107]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_ABS_MUL]),8,7,6,4,3,18,29,67,106;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_mul:real->real->real)
-            ((real_abs:real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num)))
-           ((real_abs:real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real))))))
-          ((real_abs:real->real) (x:real)))
-          ((real_mul:real->real->real) ((real_abs:real->real) (a:real))
-          ((real_abs:real->real) (x:real))) [108]
+          real_lt
+          (real_mul
+           (real_mul (real_of_num 2)
+           (real_mul (real_abs (real_pow (real_of_num 2) n))
+           (real_abs
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a)))))
+          (real_abs x))
+          (real_mul (real_abs a) (real_abs x)) [108]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_MUL_ASSOC]),8,7,6,4,3,18,29,67,107;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_abs:real->real) (x:real)) /\
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_mul:real->real->real)
-            ((real_abs:real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num)))
-           ((real_abs:real->real)
-           ((real_sub:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (k:num))
-           ((real_mul:real->real->real)
-            ((real_inv:real->real) (x:real))
-           (a:real))))))
-          ((real_abs:real->real) (x:real)))
-          ((real_mul:real->real->real) ((real_abs:real->real) (a:real))
-          ((real_abs:real->real) (x:real))) [109]
+          real_lt (real_of_num 0) (real_abs x) /\
+          real_lt
+          (real_mul
+           (real_mul (real_of_num 2)
+           (real_mul (real_abs (real_pow (real_of_num 2) n))
+           (real_abs
+           (real_sub (real_pow (real_of_num 2) k)
+           (real_mul (real_inv x) a)))))
+          (real_abs x))
+          (real_mul (real_abs a) (real_abs x)) [109]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ]),8,7,6,4,3,18,29,67,108;
-          ?(z:real).
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              (z:real) /\
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) ((real_of_num:num->real)2)
-               ((real_mul:real->real->real)
-                ((real_abs:real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (n:num)))
-               ((real_abs:real->real)
-               ((real_sub:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_mul:real->real->real)
-                ((real_inv:real->real) (x:real))
-               (a:real))))))
-              (z:real))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              (z:real)) [110]
+          ?z.
+              real_lt (real_of_num 0) z /\
+              real_lt
+              (real_mul
+               (real_mul (real_of_num 2)
+               (real_mul (real_abs (real_pow (real_of_num 2) n))
+               (real_abs
+               (real_sub (real_pow (real_of_num 2) k)
+               (real_mul (real_inv x) a)))))
+              z)
+              (real_mul (real_abs a) z) [110]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(x)")),8,7,6,4,3,18,29,67,109;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real)
-           ((real_abs:real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num)))
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num))
-          ((real_mul:real->real->real) ((real_inv:real->real) (x:real))
-          (a:real))))))
-          ((real_abs:real->real) (a:real)) [111]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs (real_pow (real_of_num 2) n))
+          (real_abs
+          (real_sub (real_pow (real_of_num 2) k)
+          (real_mul (real_inv x) a)))))
+          (real_abs a) [111]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_RCANCEL_IMP),8,7,6,4,3,18,29,67,110;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num))
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (k:num)))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_mul:real->real->real) ((real_inv:real->real) (x:real))
-          (a:real))))))
-          ((real_abs:real->real) (a:real)) [112]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_sub
+           (real_mul (real_pow (real_of_num 2) n)
+           (real_pow (real_of_num 2) k))
+          (real_mul (real_pow (real_of_num 2) n)
+          (real_mul (real_inv x) a)))))
+          (real_abs a) [112]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_SUB_LDISTRIB; REAL_ABS_MUL]),8,7,6,4,3,18,29,67,111;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           ((n:num) + (k:num)))
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num))
-           ((real_inv:real->real) (x:real)))
-          (a:real)))))
-          ((real_abs:real->real) (a:real)) [113]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_sub (real_pow (real_of_num 2) (n + k))
+          (real_mul
+           (real_mul (real_pow (real_of_num 2) n) (real_inv x))
+          a))))
+          (real_abs a) [113]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_ADD; GSYM REAL_MUL_ASSOC]),8,7,6,4,3,18,29,67,112;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           ((n:num) + (k:num)))
-          ((real_mul:real->real->real) (a:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_inv:real->real) (x:real)))))))
-          ((real_abs:real->real) (a:real)) [114]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_sub (real_pow (real_of_num 2) (n + k))
+          (real_mul a
+          (real_mul (real_pow (real_of_num 2) n) (real_inv x))))))
+          (real_abs a) [114]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV (funpow 3 RAND_CONV)) [REAL_MUL_SYM]),8,7,6,4,3,18,29,67,113;
-          (real_le:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real) (a:real) (b:real))
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          ((n:num) + (k:num))))))
-          ((real_abs:real->real) (a:real)) /\
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           ((n:num) + (k:num)))
-          ((real_mul:real->real->real) (a:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_inv:real->real) (x:real)))))))
-          ((real_abs:real->real) (a:real)) [115]
+          real_le
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_sub (real_mul a b) (real_pow (real_of_num 2) (n + k)))))
+          (real_abs a) /\
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_sub (real_pow (real_of_num 2) (n + k))
+          (real_mul a
+          (real_mul (real_pow (real_of_num 2) n) (real_inv x))))))
+          (real_abs a) [115]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,67,114;
-          ?(y:real).
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real) (a:real) (b:real))
-              (y:real))))
-              ((real_abs:real->real) (a:real)) /\
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (y:real)
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))))))
-              ((real_abs:real->real) (a:real)) [116]
+          ?y.
+              real_le
+              (real_mul (real_of_num 2)
+              (real_abs (real_sub (real_mul a b) y)))
+              (real_abs a) /\
+              real_lt
+              (real_mul (real_of_num 2)
+              (real_abs
+              (real_sub y
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))))))
+              (real_abs a) [116]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow (n + k)")),8,7,6,4,3,18,29,67,115;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real)
-           ((real_mul:real->real->real) (a:real) (b:real))
-          ((real_mul:real->real->real) (a:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_inv:real->real) (x:real)))))))
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real) (a:real))) [117]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_sub (real_mul a b)
+          (real_mul a
+          (real_mul (real_pow (real_of_num 2) n) (real_inv x))))))
+          (real_mul (real_of_num 2) (real_abs a)) [117]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  REAL_ARITH\n    (parse_term\n       \"!x y z b. &2 * abs(x - y) <= b /\\\\ &2 * abs(y - z) < b\\n              ==> &2 * abs(x - z) < &2 * b\") in\nMATCH_MP_TAC lemma1"),8,7,6,4,3,18,29,67,116;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real)
-          ((real_mul:real->real->real) (a:real)
-          ((real_sub:real->real->real) (b:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_inv:real->real) (x:real)))))))
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_mul:real->real->real) ((real_abs:real->real) (a:real))
-          ((real_of_num:num->real)1))) [118]
+          real_lt
+          (real_mul (real_of_num 2)
+          (real_abs
+          (real_mul a
+          (real_sub b
+          (real_mul (real_pow (real_of_num 2) n) (real_inv x))))))
+          (real_mul (real_of_num 2)
+          (real_mul (real_abs a) (real_of_num 1))) [118]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_SUB_LDISTRIB; REAL_MUL_RID]),8,7,6,4,3,18,29,67,117;
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real) (a:real)))
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) (b:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_inv:real->real) (x:real))))))
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real) (a:real)))
-          ((real_of_num:num->real)1)) [119]
+          real_lt
+          (real_mul (real_mul (real_of_num 2) (real_abs a))
+          (real_abs
+          (real_sub b
+          (real_mul (real_pow (real_of_num 2) n) (real_inv x)))))
+          (real_mul (real_mul (real_of_num 2) (real_abs a))
+          (real_of_num 1)) [119]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_MUL_ASSOC; GSYM REAL_ABS_MUL]),8,7,6,4,3,18,29,67,118;
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          ((real_abs:real->real) (a:real))) /\
-          (real_lt:real->real->bool)
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real) (a:real)))
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) (b:real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_inv:real->real) (x:real))))))
-          ((real_mul:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real) (a:real)))
-          ((real_of_num:num->real)1)) [120]
+          real_lt (real_of_num 0)
+          (real_mul (real_of_num 2) (real_abs a)) /\
+          real_lt
+          (real_mul (real_mul (real_of_num 2) (real_abs a))
+          (real_abs
+          (real_sub b
+          (real_mul (real_pow (real_of_num 2) n) (real_inv x)))))
+          (real_mul (real_mul (real_of_num 2) (real_abs a))
+          (real_of_num 1)) [120]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,67,70,119;
-          ?(x':real).
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              (x':real) /\
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real) (x':real)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))))
-              ((real_mul:real->real->real) (x':real)
-              ((real_of_num:num->real)1)) [121]
+          ?x'.
+              real_lt (real_of_num 0) x' /\
+              real_lt
+              (real_mul x'
+              (real_abs
+              (real_sub b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))))
+              (real_mul x' (real_of_num 1)) [121]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 * abs(a)")),8,7,6,4,3,18,29,67,120;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),8,7,6,4,3,18,29,67,121;
-        (real_pow:real->num->real) ((real_of_num:num->real)2) (e:num) =
-        (real_abs:real->real) (a:real)
-        ==> (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) (b:real)
-            ((real_mul:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (n:num))
-            ((real_inv:real->real) (x:real)))))
-            ((real_of_num:num->real)1) [122]
+        real_pow (real_of_num 2) e = real_abs a
+        ==> real_lt
+            (real_abs
+            (real_sub b
+            (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+            (real_of_num 1) [122]
         proof
-          assume (real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (e:num) =
-                 (real_abs:real->real) (a:real) [123];
-          (e:num) <= (n:num) + (k:num)
-          ==> (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))))
-              ((real_of_num:num->real)1) [124]
+          assume real_pow (real_of_num 2) e = real_abs a [123];
+          e <= n + k
+          ==> real_lt
+              (real_abs
+              (real_sub b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+              (real_of_num 1) [124]
           proof
-            assume (e:num) <= (n:num) + (k:num) [125];
-            (e:num) <= (n:num) + (k:num) /\
-            (?(k:num).
-                 (b:real) = (real_of_num:num->real)(k:num) \/
-                 (b:real) =
-                 (real_neg:real->real) ((real_of_num:num->real)(k:num))) /\
-            (real_abs:real->real) (a:real) =
-            (real_pow:real->num->real) ((real_of_num:num->real)2)
-            (e:num) /\
-            (real_le:real->real->bool)
-            ((real_mul:real->real->real) ((real_of_num:num->real)2)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real)
-             ((real_mul:real->real->real) (a:real) (b:real))
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            ((n:num) + (k:num))))))
-            ((real_abs:real->real) (a:real)) [126]
+            assume e <= n + k [125];
+            e <= n + k /\
+            (?k. b = (real_of_num k) \/ b = real_neg (real_of_num k)) /\
+            real_abs a = real_pow (real_of_num 2) e /\
+            real_le
+            (real_mul (real_of_num 2)
+            (real_abs
+            (real_sub (real_mul a b)
+            (real_pow (real_of_num 2) (n + k)))))
+            (real_abs a) [126]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,125;
-            ?(m:num).
-                (m:num) <= (n:num) + (k:num) /\
-                (?(k:num).
-                     (b:real) = (real_of_num:num->real)(k:num) \/
-                     (b:real) =
-                     (real_neg:real->real)
-                     ((real_of_num:num->real)(k:num))) /\
-                (real_abs:real->real) (a:real) =
-                (real_pow:real->num->real) ((real_of_num:num->real)2)
-                (m:num) /\
-                (real_le:real->real->bool)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_mul:real->real->real) (a:real) (b:real))
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((n:num) + (k:num))))))
-                ((real_abs:real->real) (a:real)) [127]
+            ?m.
+                m <= n + k /\
+                (?k.
+                     b = (real_of_num k) \/
+                     b = real_neg (real_of_num k)) /\
+                real_abs a = real_pow (real_of_num 2) m /\
+                real_le
+                (real_mul (real_of_num 2)
+                (real_abs
+                (real_sub (real_mul a b)
+                (real_pow (real_of_num 2) (n + k)))))
+                (real_abs a) [127]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "e:num")),8,7,6,4,3,18,29,123,125,126;
-            (real_mul:real->real->real) (a:real) (b:real) =
-            (real_pow:real->num->real) ((real_of_num:num->real)2)
-            ((n:num) + (k:num)) [128]
+            real_mul a b = real_pow (real_of_num 2) (n + k) [128]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_NDIV_LEMMA3),8,7,6,4,3,18,29,123,125,127;
-            (real_mul:real->real->real) (a:real) (b:real) =
-            (real_pow:real->num->real) ((real_of_num:num->real)2)
-            ((n:num) + (k:num))
-            ==> (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real) (b:real)
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (n:num))
-                ((real_inv:real->real) (x:real)))))
-                ((real_of_num:num->real)1) [129]
+            real_mul a b = real_pow (real_of_num 2) (n + k)
+            ==> real_lt
+                (real_abs
+                (real_sub b
+                (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+                (real_of_num 1) [129]
             proof
-              assume (real_mul:real->real->real) (a:real) (b:real) =
-                     (real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                     ((n:num) + (k:num)) [130];
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (n:num)) /\
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real) (a:real)
-               ((real_of_num:num->real)1))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))))
-              ((real_of_num:num->real)1) [131]
+              assume real_mul a b = real_pow (real_of_num 2) (n + k) [130];
+              real_lt (real_of_num 0) (real_pow (real_of_num 2) n) /\
+              real_lt
+              (real_abs
+              (real_sub (real_mul a (real_of_num 1))
+              (real_mul (real_pow (real_of_num 2) k) x)))
+              (real_of_num 1) [131]
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_POW2; REAL_MUL_RID]),8,7,6,4,3,18,29,123,125,130;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real) (a:real)
-               ((real_of_num:num->real)1))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_of_num:num->real)1)) [132]
+              real_lt
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_abs
+              (real_sub (real_mul a (real_of_num 1))
+              (real_mul (real_pow (real_of_num 2) k) x))))
+              (real_mul (real_pow (real_of_num 2) n) (real_of_num 1)) [132]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LMUL),8,7,6,4,3,18,29,123,125,130,131;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real) (a:real)
-               ((real_of_num:num->real)1))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_of_num:num->real)1)) [133]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_sub (real_mul a (real_of_num 1))
+              (real_mul (real_pow (real_of_num 2) k) x))))
+              (real_mul (real_pow (real_of_num 2) n) (real_of_num 1)) [133]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_POW; REAL_ABS_NUM]),8,7,6,4,3,18,29,123,125,130,132;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (2 * (e:num))) [134]
+              real_le (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_pow (real_of_num 2) (2 * e)) [134]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MONO_POW2),8,7,6,4,3,18,29,123,125,130,6;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num))))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (2 * (e:num))) [135]
+              real_le
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_pow (real_of_num 2) (SUC k)))
+              (real_pow (real_of_num 2) (2 * e)) [135]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_POW_ADD; ADD_CLAUSES]),8,7,6,4,3,18,29,123,125,130,134;
-              (SUC:num->num) ((n:num) + (k:num)) <= 2 * 0
-              ==> (?(d:num). 0 = (SUC:num->num) (d:num)) [136]
+              SUC (n + k) <= 2 * 0 ==> (?d. 0 = SUC d) [136]
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [MULT_CLAUSES; ADD_CLAUSES; LE; NOT_SUC]),8,7,4,3,18,29,123,125,130;
-              !(e':num).
-                  ((SUC:num->num) ((n:num) + (k:num)) <= 2 * (e':num)
-                   ==> (?(d:num). (e':num) = (SUC:num->num) (d:num)))
-                  ==> (SUC:num->num) ((n:num) + (k:num)) <=
-                      2 * (SUC:num->num) (e':num)
-                  ==> (?(d:num).
-                           (SUC:num->num) (e':num) =
-                           (SUC:num->num) (d:num)) [137]
+              !e'.
+                  (SUC (n + k) <= 2 * e' ==> (?d. e' = SUC d))
+                  ==> SUC (n + k) <= 2 * SUC e'
+                  ==> (?d. SUC e' = SUC d) [137]
               proof
                 let e' be num;
-                assume (SUC:num->num) ((n:num) + (k:num)) <=
-                       2 * (e':num)
-                       ==> (?(d:num).
-                                (e':num) = (SUC:num->num) (d:num)) [138];
-                (SUC:num->num) ((n:num) + (k:num)) <= 2 + 2 * (e':num)
-                ==> (?(d:num).
-                         (SUC:num->num) (e':num) =
-                         (SUC:num->num) (d:num)) [139]
+                assume SUC (n + k) <= 2 * e' ==> (?d. e' = SUC d) [138];
+                SUC (n + k) <= 2 + 2 * e' ==> (?d. SUC e' = SUC d) [139]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [SUC_INJ; GSYM EXISTS_REFL]),8,7,4,3,18,29,123,125,130,138;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MULT_CLAUSES; ADD_CLAUSES; LE; NOT_SUC]),8,7,4,3,18,29,123,125,130,138,139;
-              !(e:num).
-                  (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num)
-                  ==> (?(d:num). (e:num) = (SUC:num->num) (d:num)) [140]
+              !e. SUC (n + k) <= 2 * e ==> (?d. e = SUC d) [140]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (INDUCT_TAC),8,7,4,3,18,29,123,125,130,136,137;
-              (SUC:num->num) ((n:num) + (k:num)) <= 2 * (e:num)
-              ==> (?(d:num). (e:num) = (SUC:num->num) (d:num)) [141]
+              SUC (n + k) <= 2 * e ==> (?d. e = SUC d) [141]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "e:num"), (parse_term "e:num"))),8,7,4,3,18,29,123,125,130,140;
-              ?(d:num). (e:num) = (SUC:num->num) (d:num) [142]
+              ?d. e = SUC d [142]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "SUC (n + k) <= (2 * e)")),8,7,6,4,3,18,29,123,125,130,141;
-              !(d:num).
-                  (real_mul:real->real->real) (a:real) (b:real) =
-                  (real_pow:real->num->real) ((real_of_num:num->real)2)
-                  ((n:num) + (k:num))
-                  ==> (SUC:num->num) (d:num) <= (n:num) + (k:num)
-                  ==> (real_pow:real->num->real)
-                      ((real_of_num:num->real)2)
-                      ((SUC:num->num) (d:num)) =
-                      (real_abs:real->real) (a:real)
-                  ==> ~((x:real) = (real_of_num:num->real)0)
-                  ==> ~((a:real) = (real_of_num:num->real)0)
-                  ==> (real_le:real->real->bool)
-                      ((real_mul:real->real->real)
-                       ((real_of_num:num->real)2)
-                      ((real_abs:real->real)
-                      ((real_sub:real->real->real)
-                       ((real_mul:real->real->real) (a:real) (b:real))
-                      ((real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                      ((n:num) + (k:num))))))
-                      ((real_abs:real->real) (a:real))
-                  ==> (real_lt:real->real->bool)
-                      ((real_abs:real->real)
-                      ((real_sub:real->real->real) (a:real)
-                      ((real_mul:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_of_num:num->real)2)
-                       (k:num))
-                      (x:real))))
-                      ((real_of_num:num->real)1)
-                  ==> (SUC:num->num) ((n:num) + (k:num)) <=
-                      2 * (SUC:num->num) (d:num)
-                  ==> (real_le:real->real->bool)
-                      ((real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                      ((SUC:num->num) (d:num)))
-                      ((real_mul:real->real->real)
-                       ((real_mul:real->real->real)
-                        ((real_of_num:num->real)2)
-                       ((real_pow:real->num->real)
-                        ((real_of_num:num->real)2)
-                       (k:num)))
-                      ((real_abs:real->real) (x:real))) [143]
+              !d.
+                  real_mul a b = real_pow (real_of_num 2) (n + k)
+                  ==> SUC d <= n + k
+                  ==> real_pow (real_of_num 2) (SUC d) = real_abs a
+                  ==> ~(x = (real_of_num 0))
+                  ==> ~(a = (real_of_num 0))
+                  ==> real_le
+                      (real_mul (real_of_num 2)
+                      (real_abs
+                      (real_sub (real_mul a b)
+                      (real_pow (real_of_num 2) (n + k)))))
+                      (real_abs a)
+                  ==> real_lt
+                      (real_abs
+                      (real_sub a
+                      (real_mul (real_pow (real_of_num 2) k) x)))
+                      (real_of_num 1)
+                  ==> SUC (n + k) <= 2 * SUC d
+                  ==> real_le (real_pow (real_of_num 2) (SUC d))
+                      (real_mul
+                       (real_mul (real_of_num 2)
+                       (real_pow (real_of_num 2) k))
+                      (real_abs x)) [143]
               proof
                 let d be num;
-                assume (real_mul:real->real->real) (a:real) (b:real) =
-                       (real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                       ((n:num) + (k:num)) [144];
-                assume (SUC:num->num) (d:num) <= (n:num) + (k:num) [145];
-                assume (real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                       ((SUC:num->num) (d:num)) =
-                       (real_abs:real->real) (a:real) [146];
-                assume ~((x:real) = (real_of_num:num->real)0) [147];
-                assume ~((a:real) = (real_of_num:num->real)0) [148];
-                assume (real_le:real->real->bool)
-                       ((real_mul:real->real->real)
-                        ((real_of_num:num->real)2)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((real_mul:real->real->real) (a:real) (b:real))
-                       ((real_pow:real->num->real)
-                        ((real_of_num:num->real)2)
-                       ((n:num) + (k:num))))))
-                       ((real_abs:real->real) (a:real)) [149];
-                assume (real_lt:real->real->bool)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real) (a:real)
-                       ((real_mul:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_of_num:num->real)2)
-                        (k:num))
-                       (x:real))))
-                       ((real_of_num:num->real)1) [150];
-                assume (SUC:num->num) ((n:num) + (k:num)) <=
-                       2 * (SUC:num->num) (d:num) [151];
-                (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_abs:real->real) (a:real))
-                ((real_abs:real->real)
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                (x:real)))))
-                ((real_of_num:num->real)1) [152]
+                assume real_mul a b = real_pow (real_of_num 2) (n + k) [144];
+                assume SUC d <= n + k [145];
+                assume real_pow (real_of_num 2) (SUC d) = real_abs a [146];
+                assume ~(x = (real_of_num 0)) [147];
+                assume ~(a = (real_of_num 0)) [148];
+                assume real_le
+                       (real_mul (real_of_num 2)
+                       (real_abs
+                       (real_sub (real_mul a b)
+                       (real_pow (real_of_num 2) (n + k)))))
+                       (real_abs a) [149];
+                assume real_lt
+                       (real_abs
+                       (real_sub a
+                       (real_mul (real_pow (real_of_num 2) k) x)))
+                       (real_of_num 1) [150];
+                assume SUC (n + k) <= 2 * SUC d [151];
+                real_lt
+                (real_abs
+                (real_sub (real_abs a)
+                (real_abs (real_mul (real_pow (real_of_num 2) k) x))))
+                (real_of_num 1) [152]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_LET_IMP REAL_ABS_SUB_ABS)),8,7,151,150,149,148,147,146,145,144,150;
-                (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_abs:real->real) (a:real))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                ((real_abs:real->real) (x:real)))))
-                ((real_of_num:num->real)1) [153]
+                real_lt
+                (real_abs
+                (real_sub (real_abs a)
+                (real_mul (real_pow (real_of_num 2) k) (real_abs x))))
+                (real_of_num 1) [153]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_LEMMA]),8,7,151,150,149,148,147,146,145,144,152;
-                (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_abs:real->real) (a:real))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                ((real_abs:real->real) (x:real)))))
-                ((real_of_num:num->real)1)
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real) (a:real))
-                    ((real_add:real->real->real)
-                     ((real_mul:real->real->real)
-                      ((real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                      (k:num))
-                     ((real_abs:real->real) (x:real)))
-                    ((real_of_num:num->real)1)) [154]
+                real_lt
+                (real_abs
+                (real_sub (real_abs a)
+                (real_mul (real_pow (real_of_num 2) k) (real_abs x))))
+                (real_of_num 1)
+                ==> real_le (real_abs a)
+                    (real_add
+                     (real_mul (real_pow (real_of_num 2) k)
+                     (real_abs x))
+                    (real_of_num 1)) [154]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,7,151,150,149,148,147,146,145,144;
-                (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_abs:real->real) (a:real))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                ((real_abs:real->real) (x:real)))))
-                ((real_of_num:num->real)1)
-                ==> (real_le:real->real->bool)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((SUC:num->num) (d:num)))
-                    ((real_add:real->real->real)
-                     ((real_mul:real->real->real)
-                      ((real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                      (k:num))
-                     ((real_abs:real->real) (x:real)))
-                    ((real_of_num:num->real)1)) [155]
+                real_lt
+                (real_abs
+                (real_sub (real_abs a)
+                (real_mul (real_pow (real_of_num 2) k) (real_abs x))))
+                (real_of_num 1)
+                ==> real_le (real_pow (real_of_num 2) (SUC d))
+                    (real_add
+                     (real_mul (real_pow (real_of_num 2) k)
+                     (real_abs x))
+                    (real_of_num 1)) [155]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,151,150,149,148,147,146,145,144,154;
-                (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((SUC:num->num) (d:num)))
-                ((real_add:real->real->real)
-                 ((real_mul:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (k:num))
-                 ((real_abs:real->real) (x:real)))
-                ((real_of_num:num->real)1)) [156]
+                real_le (real_pow (real_of_num 2) (SUC d))
+                (real_add
+                 (real_mul (real_pow (real_of_num 2) k) (real_abs x))
+                (real_of_num 1)) [156]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(abs a - &2 pow k * abs(x)) < &1") MP_TAC),8,7,151,150,149,148,147,146,145,144,153,155;
-                (real_le:real->real->bool)
-                ((real_add:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (d:num))
-                ((real_of_num:num->real)1))
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((SUC:num->num) (d:num))) /\
-                (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((SUC:num->num) (d:num)))
-                ((real_add:real->real->real)
-                 ((real_mul:real->real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (k:num))
-                 ((real_abs:real->real) (x:real)))
-                ((real_of_num:num->real)1)) [157]
+                real_le
+                (real_add (real_pow (real_of_num 2) d) (real_of_num 1))
+                (real_pow (real_of_num 2) (SUC d)) /\
+                real_le (real_pow (real_of_num 2) (SUC d))
+                (real_add
+                 (real_mul (real_pow (real_of_num 2) k) (real_abs x))
+                (real_of_num 1)) [157]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_SUC_POW2]),8,7,151,150,149,148,147,146,145,144,156;
-                (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (d:num))
-                ((real_sub:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 ((SUC:num->num) (d:num)))
-                ((real_of_num:num->real)1)) /\
-                (real_le:real->real->bool)
-                ((real_sub:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 ((SUC:num->num) (d:num)))
-                ((real_of_num:num->real)1))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                ((real_abs:real->real) (x:real))) [158]
+                real_le (real_pow (real_of_num 2) d)
+                (real_sub (real_pow (real_of_num 2) (SUC d))
+                (real_of_num 1)) /\
+                real_le
+                (real_sub (real_pow (real_of_num 2) (SUC d))
+                (real_of_num 1))
+                (real_mul (real_pow (real_of_num 2) k) (real_abs x)) [158]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_SUB_RADD; REAL_LE_SUB_LADD]),8,7,151,150,149,148,147,146,145,144,157;
-                ?(y:real).
-                    (real_le:real->real->bool)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (d:num))
-                    (y:real) /\
-                    (real_le:real->real->bool) (y:real)
-                    ((real_mul:real->real->real)
-                     ((real_pow:real->num->real)
-                      ((real_of_num:num->real)2)
-                     (k:num))
-                    ((real_abs:real->real) (x:real))) [159]
+                ?y.
+                    real_le (real_pow (real_of_num 2) d) y /\
+                    real_le y
+                    (real_mul (real_pow (real_of_num 2) k)
+                    (real_abs x)) [159]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow (SUC d) - &1")),8,7,151,150,149,148,147,146,145,144,158;
-                (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (d:num))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                ((real_abs:real->real) (x:real))) [160]
+                real_le (real_pow (real_of_num 2) d)
+                (real_mul (real_pow (real_of_num 2) k) (real_abs x)) [160]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,7,151,150,149,148,147,146,145,144,159;
-                (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_of_num:num->real)2) /\
-                (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (d:num))
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                ((real_abs:real->real) (x:real))) [161]
+                real_le (real_of_num 0) (real_of_num 2) /\
+                real_le (real_pow (real_of_num 2) d)
+                (real_mul (real_pow (real_of_num 2) k) (real_abs x)) [161]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POS]),8,7,151,150,149,148,147,146,145,144,160;
-                (real_le:real->real->bool)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (d:num)))
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (k:num))
-                ((real_abs:real->real) (x:real)))) [162]
+                real_le
+                (real_mul (real_of_num 2) (real_pow (real_of_num 2) d))
+                (real_mul (real_of_num 2)
+                (real_mul (real_pow (real_of_num 2) k) (real_abs x))) [162]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),8,7,151,150,149,148,147,146,145,144,161;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_pow; GSYM REAL_MUL_ASSOC]),8,7,151,150,149,148,147,146,145,144,162;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) ((real_of_num:num->real)2)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num)))
-              ((real_abs:real->real) (x:real))) [163]
+              real_le (real_pow (real_of_num 2) e)
+              (real_mul
+               (real_mul (real_of_num 2) (real_pow (real_of_num 2) k))
+              (real_abs x)) [163]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?d. e = SUC d") (CHOOSE_THEN SUBST_ALL_TAC)),8,7,6,4,3,18,29,123,125,130,142,143;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((SUC:num->num) (k:num)))
-              ((real_abs:real->real) (x:real))) [164]
+              real_le (real_pow (real_of_num 2) e)
+              (real_mul (real_pow (real_of_num 2) (SUC k))
+              (real_abs x)) [164]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_pow]),8,7,6,4,3,18,29,123,125,130,163;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num)))) [165]
+              real_le (real_pow (real_of_num 2) e)
+              (real_mul (real_abs x)
+              (real_pow (real_of_num 2) (SUC k))) [165]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_MUL_SYM]),8,7,6,4,3,18,29,123,125,130,164;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num)) /\
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num)))) [166]
+              real_le (real_of_num 0) (real_pow (real_of_num 2) e) /\
+              real_le (real_pow (real_of_num 2) e)
+              (real_mul (real_abs x)
+              (real_pow (real_of_num 2) (SUC k))) [166]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MATCH_MP REAL_LT_IMP_LE (SPEC_ALL REAL_LT_POW2)]),8,7,6,4,3,18,29,123,125,130,165;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (e:num))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num)))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (e:num))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num))))) [167]
+              real_le
+              (real_mul (real_pow (real_of_num 2) e)
+              (real_pow (real_of_num 2) e))
+              (real_mul (real_pow (real_of_num 2) e)
+              (real_mul (real_abs x)
+              (real_pow (real_of_num 2) (SUC k)))) [167]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),8,7,6,4,3,18,29,123,125,130,166;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (2 * (e:num)))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (e:num))
-               ((real_abs:real->real) (x:real)))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num)))) [168]
+              real_le (real_pow (real_of_num 2) (2 * e))
+              (real_mul
+               (real_mul (real_pow (real_of_num 2) e) (real_abs x))
+              (real_pow (real_of_num 2) (SUC k))) [168]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MULT_2; REAL_POW_ADD; GSYM REAL_MUL_ASSOC]),8,7,6,4,3,18,29,123,125,130,167;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (2 * (e:num)))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_abs:real->real) (a:real))
-               ((real_abs:real->real) (x:real)))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num)))) [169]
+              real_le (real_pow (real_of_num 2) (2 * e))
+              (real_mul (real_mul (real_abs a) (real_abs x))
+              (real_pow (real_of_num 2) (SUC k))) [169]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBST1_TAC (SYM (ASSUME (parse_term "&2 pow e = abs(a)")))),8,7,6,4,3,18,29,123,125,130,168;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num))))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (2 * (e:num))) /\
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (2 * (e:num)))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_abs:real->real) (a:real))
-               ((real_abs:real->real) (x:real)))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num)))) [170]
+              real_le
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_pow (real_of_num 2) (SUC k)))
+              (real_pow (real_of_num 2) (2 * e)) /\
+              real_le (real_pow (real_of_num 2) (2 * e))
+              (real_mul (real_mul (real_abs a) (real_abs x))
+              (real_pow (real_of_num 2) (SUC k))) [170]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,125,130,135,169;
-              ?(y:real).
-                  (real_le:real->real->bool)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (n:num))
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  ((SUC:num->num) (k:num))))
-                  (y:real) /\
-                  (real_le:real->real->bool) (y:real)
-                  ((real_mul:real->real->real)
-                   ((real_mul:real->real->real)
-                    ((real_abs:real->real) (a:real))
-                   ((real_abs:real->real) (x:real)))
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  ((SUC:num->num) (k:num)))) [171]
+              ?y.
+                  real_le
+                  (real_mul (real_pow (real_of_num 2) n)
+                  (real_pow (real_of_num 2) (SUC k)))
+                  y /\
+                  real_le y
+                  (real_mul (real_mul (real_abs a) (real_abs x))
+                  (real_pow (real_of_num 2) (SUC k))) [171]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow (2 * e)")),8,7,6,4,3,18,29,123,125,130,170;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num))))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_abs:real->real) (a:real))
-               ((real_abs:real->real) (x:real)))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num)))) [172]
+              real_le
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_pow (real_of_num 2) (SUC k)))
+              (real_mul (real_mul (real_abs a) (real_abs x))
+              (real_pow (real_of_num 2) (SUC k))) [172]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,7,6,4,3,18,29,123,125,130,171;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num))) /\
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (n:num))
-               ((real_of_num:num->real)1))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num))))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_abs:real->real) (a:real))
-               ((real_abs:real->real) (x:real)))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) (k:num)))) [173]
+              real_lt (real_of_num 0)
+              (real_pow (real_of_num 2) (SUC k)) /\
+              real_le
+              (real_mul
+               (real_mul (real_pow (real_of_num 2) n) (real_of_num 1))
+              (real_pow (real_of_num 2) (SUC k)))
+              (real_mul (real_mul (real_abs a) (real_abs x))
+              (real_pow (real_of_num 2) (SUC k))) [173]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RID; REAL_LT_POW2]),8,7,6,4,3,18,29,123,125,130,172;
-              ?(z:real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (z:real) /\
-                  (real_le:real->real->bool)
-                  ((real_mul:real->real->real)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (n:num))
-                   ((real_of_num:num->real)1))
-                  (z:real))
-                  ((real_mul:real->real->real)
-                   ((real_mul:real->real->real)
-                    ((real_abs:real->real) (a:real))
-                   ((real_abs:real->real) (x:real)))
-                  (z:real)) [174]
+              ?z.
+                  real_lt (real_of_num 0) z /\
+                  real_le
+                  (real_mul
+                   (real_mul (real_pow (real_of_num 2) n)
+                   (real_of_num 1))
+                  z)
+                  (real_mul (real_mul (real_abs a) (real_abs x)) z) [174]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow (SUC k)")),8,7,6,4,3,18,29,123,125,130,173;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_of_num:num->real)1))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [175]
+              real_le
+              (real_mul (real_pow (real_of_num 2) n) (real_of_num 1))
+              (real_mul (real_abs a) (real_abs x)) [175]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_RCANCEL_IMP),8,7,6,4,3,18,29,123,125,130,174;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real) (a:real)
-               ((real_of_num:num->real)1))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_of_num:num->real)1)) /\
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_of_num:num->real)1))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [176]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_sub (real_mul a (real_of_num 1))
+              (real_mul (real_pow (real_of_num 2) k) x))))
+              (real_mul (real_pow (real_of_num 2) n) (real_of_num 1)) /\
+              real_le
+              (real_mul (real_pow (real_of_num 2) n) (real_of_num 1))
+              (real_mul (real_abs a) (real_abs x)) [176]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,125,130,133,175;
-              ?(y:real).
-                  (real_lt:real->real->bool)
-                  ((real_mul:real->real->real)
-                   ((real_abs:real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (n:num)))
-                  ((real_abs:real->real)
-                  ((real_sub:real->real->real)
-                   ((real_mul:real->real->real) (a:real)
-                   ((real_of_num:num->real)1))
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (k:num))
-                  (x:real)))))
-                  (y:real) /\
-                  (real_le:real->real->bool) (y:real)
-                  ((real_mul:real->real->real)
-                   ((real_abs:real->real) (a:real))
-                  ((real_abs:real->real) (x:real))) [177]
+              ?y.
+                  real_lt
+                  (real_mul (real_abs (real_pow (real_of_num 2) n))
+                  (real_abs
+                  (real_sub (real_mul a (real_of_num 1))
+                  (real_mul (real_pow (real_of_num 2) k) x))))
+                  y /\
+                  real_le y (real_mul (real_abs a) (real_abs x)) [177]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow n * &1")),8,7,6,4,3,18,29,123,125,130,176;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real) (a:real)
-               ((real_of_num:num->real)1))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [178]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_sub (real_mul a (real_of_num 1))
+              (real_mul (real_pow (real_of_num 2) k) x))))
+              (real_mul (real_abs a) (real_abs x)) [178]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LTE_TRANS),8,7,6,4,3,18,29,123,125,130,177;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real))
-              ((real_mul:real->real->real) (a:real)
-              ((real_of_num:num->real)1)))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [179]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_sub (real_mul (real_pow (real_of_num 2) k) x)
+              (real_mul a (real_of_num 1)))))
+              (real_mul (real_abs a) (real_abs x)) [179]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ABS_SUB]),8,7,6,4,3,18,29,123,125,130,178;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real))
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_inv:real->real) (x:real))
-              (x:real))))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [180]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_sub (real_mul (real_pow (real_of_num 2) k) x)
+              (real_mul a (real_mul (real_inv x) x)))))
+              (real_mul (real_abs a) (real_abs x)) [180]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MATCH_MP REAL_MUL_LINV (ASSUME (parse_term "~(x = &0)"))]),8,7,6,4,3,18,29,123,125,130,179;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_sub:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_mul:real->real->real) (a:real)
-               ((real_inv:real->real) (x:real))))
-              (x:real))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [181]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_mul
+               (real_sub (real_pow (real_of_num 2) k)
+               (real_mul a (real_inv x)))
+              x)))
+              (real_mul (real_abs a) (real_abs x)) [181]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_SUB_RDISTRIB; GSYM REAL_MUL_ASSOC]),8,7,6,4,3,18,29,123,125,130,180;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_sub:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_mul:real->real->real) (a:real)
-               ((real_inv:real->real) (x:real)))))
-              ((real_abs:real->real) (x:real))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [182]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_mul
+               (real_abs
+               (real_sub (real_pow (real_of_num 2) k)
+               (real_mul a (real_inv x))))
+              (real_abs x)))
+              (real_mul (real_abs a) (real_abs x)) [182]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM REAL_ABS_MUL]),8,7,6,4,3,18,29,123,125,130,181;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_abs:real->real) (x:real)) /\
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_abs:real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (n:num)))
-               ((real_abs:real->real)
-               ((real_sub:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_mul:real->real->real) (a:real)
-               ((real_inv:real->real) (x:real))))))
-              ((real_abs:real->real) (x:real)))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (x:real))) [183]
+              real_lt (real_of_num 0) (real_abs x) /\
+              real_lt
+              (real_mul
+               (real_mul (real_abs (real_pow (real_of_num 2) n))
+               (real_abs
+               (real_sub (real_pow (real_of_num 2) k)
+               (real_mul a (real_inv x)))))
+              (real_abs x))
+              (real_mul (real_abs a) (real_abs x)) [183]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; GSYM REAL_MUL_ASSOC]),8,7,6,4,3,18,29,123,125,130,182;
-              ?(z:real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (z:real) /\
-                  (real_lt:real->real->bool)
-                  ((real_mul:real->real->real)
-                   ((real_mul:real->real->real)
-                    ((real_abs:real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (n:num)))
-                   ((real_abs:real->real)
-                   ((real_sub:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   ((real_mul:real->real->real) (a:real)
-                   ((real_inv:real->real) (x:real))))))
-                  (z:real))
-                  ((real_mul:real->real->real)
-                   ((real_abs:real->real) (a:real))
-                  (z:real)) [184]
+              ?z.
+                  real_lt (real_of_num 0) z /\
+                  real_lt
+                  (real_mul
+                   (real_mul (real_abs (real_pow (real_of_num 2) n))
+                   (real_abs
+                   (real_sub (real_pow (real_of_num 2) k)
+                   (real_mul a (real_inv x)))))
+                  z)
+                  (real_mul (real_abs a) z) [184]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(x)")),8,7,6,4,3,18,29,123,125,130,183;
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num)))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_mul:real->real->real) (a:real)
-              ((real_inv:real->real) (x:real))))))
-              ((real_abs:real->real) (a:real)) [185]
+              real_lt
+              (real_mul (real_abs (real_pow (real_of_num 2) n))
+              (real_abs
+              (real_sub (real_pow (real_of_num 2) k)
+              (real_mul a (real_inv x)))))
+              (real_abs a) [185]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_RCANCEL_IMP),8,7,6,4,3,18,29,123,125,130,184;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_sub:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_mul:real->real->real) (a:real)
-              ((real_inv:real->real) (x:real))))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_of_num:num->real)1)) [186]
+              real_lt
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_sub (real_pow (real_of_num 2) k)
+              (real_mul a (real_inv x)))))
+              (real_mul (real_abs a) (real_of_num 1)) [186]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_MUL; REAL_MUL_RID]),8,7,6,4,3,18,29,123,125,130,185;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((n:num) + (k:num)))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_mul:real->real->real) (a:real)
-              ((real_inv:real->real) (x:real))))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_of_num:num->real)1)) [187]
+              real_lt
+              (real_abs
+              (real_sub (real_pow (real_of_num 2) (n + k))
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_mul a (real_inv x)))))
+              (real_mul (real_abs a) (real_of_num 1)) [187]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_ADD; GSYM REAL_SUB_LDISTRIB]),8,7,6,4,3,18,29,123,125,130,186;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((n:num) + (k:num)))
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_of_num:num->real)1)) [188]
+              real_lt
+              (real_abs
+              (real_sub (real_pow (real_of_num 2) (n + k))
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))))
+              (real_mul (real_abs a) (real_of_num 1)) [188]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [AC REAL_MUL_AC (parse_term "a * b * c = b * a * c")]),8,7,6,4,3,18,29,123,125,130,187;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (a:real)
-              ((real_sub:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_of_num:num->real)1)) [189]
+              real_lt
+              (real_abs
+              (real_mul a
+              (real_sub b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))))
+              (real_mul (real_abs a) (real_of_num 1)) [189]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_SUB_LDISTRIB]),8,7,6,4,3,18,29,123,125,130,188;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_abs:real->real) (a:real)) /\
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_of_num:num->real)1)) [190]
+              real_lt (real_of_num 0) (real_abs a) /\
+              real_lt
+              (real_mul (real_abs a)
+              (real_abs
+              (real_sub b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))))
+              (real_mul (real_abs a) (real_of_num 1)) [190]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; GSYM REAL_ABS_MUL]),8,7,6,4,3,18,29,123,125,130,189;
-              ?(x':real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (x':real) /\
-                  (real_lt:real->real->bool)
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_abs:real->real)
-                  ((real_sub:real->real->real) (b:real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (n:num))
-                  ((real_inv:real->real) (x:real))))))
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_of_num:num->real)1)) [191]
+              ?x'.
+                  real_lt (real_of_num 0) x' /\
+                  real_lt
+                  (real_mul x'
+                  (real_abs
+                  (real_sub b
+                  (real_mul (real_pow (real_of_num 2) n) (real_inv x)))))
+                  (real_mul x' (real_of_num 1)) [191]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(a)")),8,7,6,4,3,18,29,123,125,130,190;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))))
-              ((real_of_num:num->real)1) [192]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),8,7,6,4,3,18,29,123,125,130,191;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),8,7,6,4,3,18,29,123,125,130,192;
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),8,7,6,4,3,18,29,123,125,130,191;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "a * b = &2 pow (n + k)") ASSUME_TAC),8,7,6,4,3,18,29,123,125,128,129;
-          (n:num) + (k:num) < (e:num)
-          ==> (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))))
-              ((real_of_num:num->real)1) [193]
+          n + k < e
+          ==> real_lt
+              (real_abs
+              (real_sub b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+              (real_of_num 1) [192]
           proof
-            assume (n:num) + (k:num) < (e:num) [194];
-            (b:real) = (real_of_num:num->real)0
-            ==> (real_le:real->real->bool)
-                ((real_abs:real->real) (b:real))
-                ((real_of_num:num->real)1) /\
-                (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) (a:real) (b:real)) [195]
+            assume n + k < e [193];
+            b = (real_of_num 0)
+            ==> real_le (real_abs b) (real_of_num 1) /\
+                real_le (real_of_num 0) (real_mul a b) [194]
             proof
-              assume (b:real) = (real_of_num:num->real)0 [196];
+              assume b = (real_of_num 0) [195];
             qed
-              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ABS_0; REAL_MUL_RZERO; REAL_POS]),8,7,6,4,3,18,29,123,194,196;
-            ~((b:real) = (real_of_num:num->real)0)
-            ==> (real_le:real->real->bool)
-                ((real_abs:real->real) (b:real))
-                ((real_of_num:num->real)1) /\
-                (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) (a:real) (b:real)) [197]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ABS_0; REAL_MUL_RZERO; REAL_POS]),8,7,6,4,3,18,29,123,193,195;
+            ~(b = (real_of_num 0))
+            ==> real_le (real_abs b) (real_of_num 1) /\
+                real_le (real_of_num 0) (real_mul a b) [196]
             proof
-              assume ~((b:real) = (real_of_num:num->real)0) [198];
-              !(p:num).
-                  (b:real) = (real_of_num:num->real)(p:num)
-                  ==> (?(q:num).
-                           (real_abs:real->real) (b:real) =
-                           (real_of_num:num->real)(q:num)) [199]
+              assume ~(b = (real_of_num 0)) [197];
+              !p.
+                  b = (real_of_num p)
+                  ==> (?q. real_abs b = (real_of_num q)) [198]
               proof
                 let p be num;
-                assume (b:real) = (real_of_num:num->real)(p:num) [200];
-                (real_abs:real->real) (b:real) =
-                (real_of_num:num->real)(p:num) [201]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),7,6,4,3,18,29,123,194,198,200;
+                assume b = (real_of_num p) [199];
+                real_abs b = (real_of_num p) [200]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),7,6,4,3,18,29,123,193,197,199;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p:num")),7,6,4,3,18,29,123,194,198,200,201;
-              !(p:num).
-                  (b:real) =
-                  (real_neg:real->real)
-                  ((real_of_num:num->real)(p:num))
-                  ==> (?(q:num).
-                           (real_abs:real->real) (b:real) =
-                           (real_of_num:num->real)(q:num)) [202]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p:num")),7,6,4,3,18,29,123,193,197,199,200;
+              !p.
+                  b = real_neg (real_of_num p)
+                  ==> (?q. real_abs b = (real_of_num q)) [201]
               proof
                 let p be num;
-                assume (b:real) =
-                       (real_neg:real->real)
-                       ((real_of_num:num->real)(p:num)) [203];
-                (real_abs:real->real) (b:real) =
-                (real_of_num:num->real)(p:num) [204]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),7,6,4,3,18,29,123,194,198,203;
+                assume b = real_neg (real_of_num p) [202];
+                real_abs b = (real_of_num p) [203]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),7,6,4,3,18,29,123,193,197,202;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p:num")),7,6,4,3,18,29,123,194,198,203,204;
-              (?(m:num).
-                   (b:real) = (real_of_num:num->real)(m:num) \/
-                   (b:real) =
-                   (real_neg:real->real)
-                   ((real_of_num:num->real)(m:num)))
-              ==> (?(q:num).
-                       (real_abs:real->real) (b:real) =
-                       (real_of_num:num->real)(q:num)) [205]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (X_CHOOSE_THEN (parse_term "p:num") DISJ_CASES_TAC)),7,6,4,3,18,29,123,194,198,199,202;
-              ?(q:num).
-                  (real_abs:real->real) (b:real) =
-                  (real_of_num:num->real)(q:num) [206]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "?m. (b = &m) \\/ (b = --(&m))")),8,7,6,4,3,18,29,123,194,198,205;
-              !(q:num).
-                  (real_abs:real->real) (b:real) =
-                  (real_of_num:num->real)(q:num)
-                  ==> (real_le:real->real->bool)
-                      ((real_abs:real->real)
-                      ((real_of_num:num->real)1))
-                      ((real_abs:real->real) (b:real)) [207]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p:num")),7,6,4,3,18,29,123,193,197,202,203;
+              (?m. b = (real_of_num m) \/ b = real_neg (real_of_num m))
+              ==> (?q. real_abs b = (real_of_num q)) [204]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (X_CHOOSE_THEN (parse_term "p:num") DISJ_CASES_TAC)),7,6,4,3,18,29,123,193,197,198,201;
+              ?q. real_abs b = (real_of_num q) [205]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "?m. (b = &m) \\/ (b = --(&m))")),8,7,6,4,3,18,29,123,193,197,204;
+              !q.
+                  real_abs b = (real_of_num q)
+                  ==> real_le (real_abs (real_of_num 1)) (real_abs b) [206]
               proof
                 let q be num;
-                assume (real_abs:real->real) (b:real) =
-                       (real_of_num:num->real)(q:num) [208];
-                0 < (q:num) ==> (SUC:num->num) 0 <= (q:num) [209]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [LE_SUC_LT]),8,7,6,4,3,18,29,123,194,208;
-                0 < (q:num) ==> 1 <= (q:num) [210]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SYM (REWRITE_CONV [ARITH_SUC] (parse_term "SUC 0"))]),8,7,6,4,3,18,29,123,194,208,209;
-                (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                ((real_of_num:num->real)(q:num))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real) ((real_of_num:num->real)1))
-                    ((real_of_num:num->real)(q:num)) [211]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_NUM; REAL_OF_NUM_LE; REAL_OF_NUM_LT]),8,7,6,4,3,18,29,123,194,208,210;
-                ~((b:real) = (real_of_num:num->real)0)
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real) ((real_of_num:num->real)1))
-                    ((real_abs:real->real) (b:real)) [212]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ABS_NZ]),8,7,6,4,3,18,29,123,194,208,211;
+                assume real_abs b = (real_of_num q) [207];
+                0 < q ==> SUC 0 <= q [208]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [LE_SUC_LT]),8,7,6,4,3,18,29,123,193,207;
+                0 < q ==> 1 <= q [209]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SYM (REWRITE_CONV [ARITH_SUC] (parse_term "SUC 0"))]),8,7,6,4,3,18,29,123,193,207,208;
+                real_lt (real_of_num 0) (real_of_num q)
+                ==> real_le (real_abs (real_of_num 1)) (real_of_num q) [210]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_NUM; REAL_OF_NUM_LE; REAL_OF_NUM_LT]),8,7,6,4,3,18,29,123,193,207,209;
+                ~(b = (real_of_num 0))
+                ==> real_le (real_abs (real_of_num 1)) (real_abs b) [211]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ABS_NZ]),8,7,6,4,3,18,29,123,193,207,210;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(b = &0)")),8,7,6,4,3,18,29,123,194,198,208,212;
-              (real_le:real->real->bool)
-              ((real_abs:real->real) ((real_of_num:num->real)1))
-              ((real_abs:real->real) (b:real)) [213]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?q. abs(b) = &q") CHOOSE_TAC),8,7,6,4,3,18,29,123,194,198,206,207;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_abs:real->real) (a:real)) /\
-              (real_le:real->real->bool)
-              ((real_abs:real->real) ((real_of_num:num->real)1))
-              ((real_abs:real->real) (b:real)) [214]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_POS]),8,7,6,4,3,18,29,123,194,198,213;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) ((real_of_num:num->real)1)))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real) (b:real))) [215]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),8,7,6,4,3,18,29,123,194,198,214;
-              (real_le:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (a:real)
-              ((real_of_num:num->real)1)))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (a:real) (b:real))) [216]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_MUL]),8,7,6,4,3,18,29,123,194,198,215;
-              (real_le:real->real->bool)
-              ((real_abs:real->real) (a:real))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (a:real) (b:real))) [217]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM REAL_MUL_RID]),8,7,6,4,3,18,29,123,194,198,216;
-              (real_le:real->real->bool)
-              ((real_abs:real->real) (a:real))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (a:real) (b:real)))
-              ==> (real_le:real->real->bool)
-                  ((real_abs:real->real) (b:real))
-                  ((real_of_num:num->real)1) /\
-                  (real_le:real->real->bool) ((real_of_num:num->real)0)
-                  ((real_mul:real->real->real) (a:real) (b:real)) [218]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(b = &0)")),8,7,6,4,3,18,29,123,193,197,207,211;
+              real_le (real_abs (real_of_num 1)) (real_abs b) [212]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?q. abs(b) = &q") CHOOSE_TAC),8,7,6,4,3,18,29,123,193,197,205,206;
+              real_le (real_of_num 0) (real_abs a) /\
+              real_le (real_abs (real_of_num 1)) (real_abs b) [213]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_POS]),8,7,6,4,3,18,29,123,193,197,212;
+              real_le
+              (real_mul (real_abs a) (real_abs (real_of_num 1)))
+              (real_mul (real_abs a) (real_abs b)) [214]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),8,7,6,4,3,18,29,123,193,197,213;
+              real_le (real_abs (real_mul a (real_of_num 1)))
+              (real_abs (real_mul a b)) [215]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_MUL]),8,7,6,4,3,18,29,123,193,197,214;
+              real_le (real_abs a) (real_abs (real_mul a b)) [216]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM REAL_MUL_RID]),8,7,6,4,3,18,29,123,193,197,215;
+              real_le (real_abs a) (real_abs (real_mul a b))
+              ==> real_le (real_abs b) (real_of_num 1) /\
+                  real_le (real_of_num 0) (real_mul a b) [217]
               proof
-                assume (real_le:real->real->bool)
-                       ((real_abs:real->real) (a:real))
-                       ((real_abs:real->real)
-                       ((real_mul:real->real->real) (a:real) (b:real))) [219];
-                ~((real_mul:real->real->real) (a:real) (b:real) =
-                  (real_of_num:num->real)0) [220]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ENTIRE]),8,7,6,4,18,29,123,194,198;
-                (SUC:num->num) ((n:num) + (k:num)) <= (e:num) [221]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [LE_SUC_LT]),8,7,6,4,18,29,123,194,198;
-                (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((SUC:num->num) ((n:num) + (k:num))))
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (e:num)) [222]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MONO_POW2),8,7,6,4,18,29,123,194,198,221;
-                (real_le:real->real->bool)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((SUC:num->num) ((n:num) + (k:num))))
-                ((real_abs:real->real) (a:real)) [223]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th])),8,7,6,4,18,29,123,194,198,222;
-                (real_le:real->real->bool)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((n:num) + (k:num))))
-                ((real_abs:real->real) (a:real)) [224]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM (CONJUNCT2 real_pow)]),8,7,6,4,18,29,123,194,198,223;
-                (real_le:real->real->bool)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((n:num) + (k:num))))
-                ((real_abs:real->real) (a:real))
-                ==> ~((real_mul:real->real->real) (a:real) (b:real) =
-                      (real_of_num:num->real)0)
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real) (a:real))
-                    ((real_abs:real->real)
-                    ((real_mul:real->real->real) (a:real) (b:real)))
-                ==> (real_le:real->real->bool)
-                    ((real_mul:real->real->real)
-                     ((real_of_num:num->real)2)
-                    ((real_abs:real->real)
-                    ((real_sub:real->real->real)
-                     ((real_mul:real->real->real) (a:real) (b:real))
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((n:num) + (k:num))))))
-                    ((real_abs:real->real) (a:real))
-                ==> (real_lt:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((n:num) + (k:num)))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real)
-                    ((real_mul:real->real->real) (a:real) (b:real)))
-                    ((real_abs:real->real) (a:real)) /\
-                    (real_le:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_mul:real->real->real) (a:real) (b:real)) [225]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,7,6,4,18,29,123,194,198;
-                ~((real_mul:real->real->real) (a:real) (b:real) =
-                  (real_of_num:num->real)0)
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real) (a:real))
-                    ((real_abs:real->real)
-                    ((real_mul:real->real->real) (a:real) (b:real)))
-                ==> (real_le:real->real->bool)
-                    ((real_mul:real->real->real)
-                     ((real_of_num:num->real)2)
-                    ((real_abs:real->real)
-                    ((real_sub:real->real->real)
-                     ((real_mul:real->real->real) (a:real) (b:real))
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((n:num) + (k:num))))))
-                    ((real_abs:real->real) (a:real))
-                ==> (real_lt:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((n:num) + (k:num)))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real)
-                    ((real_mul:real->real->real) (a:real) (b:real)))
-                    ((real_abs:real->real) (a:real)) /\
-                    (real_le:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_mul:real->real->real) (a:real) (b:real)) [226]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&2 * &2 pow (n + k) <= abs(a)") MP_TAC),8,7,6,4,18,29,123,194,198,224,225;
-                (real_le:real->real->bool)
-                ((real_abs:real->real) (a:real))
-                ((real_abs:real->real)
-                ((real_mul:real->real->real) (a:real) (b:real)))
-                ==> (real_le:real->real->bool)
-                    ((real_mul:real->real->real)
-                     ((real_of_num:num->real)2)
-                    ((real_abs:real->real)
-                    ((real_sub:real->real->real)
-                     ((real_mul:real->real->real) (a:real) (b:real))
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((n:num) + (k:num))))))
-                    ((real_abs:real->real) (a:real))
-                ==> (real_lt:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((n:num) + (k:num)))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real)
-                    ((real_mul:real->real->real) (a:real) (b:real)))
-                    ((real_abs:real->real) (a:real)) /\
-                    (real_le:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_mul:real->real->real) (a:real) (b:real)) [227]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(a * b = &0)") MP_TAC),8,7,6,4,18,29,123,194,198,220,226;
-                (real_le:real->real->bool)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real)
-                 ((real_mul:real->real->real) (a:real) (b:real))
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((n:num) + (k:num))))))
-                ((real_abs:real->real) (a:real))
-                ==> (real_lt:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    ((n:num) + (k:num)))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real)
-                    ((real_mul:real->real->real) (a:real) (b:real)))
-                    ((real_abs:real->real) (a:real)) /\
-                    (real_le:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_mul:real->real->real) (a:real) (b:real)) [228]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "abs(a) <= abs(a * b)")),8,7,6,4,18,29,123,194,198,219,227;
-                (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                ((n:num) + (k:num)))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real)
-                    ((real_mul:real->real->real) (a:real) (b:real)))
-                    ((real_abs:real->real) (a:real)) /\
-                    (real_le:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_mul:real->real->real) (a:real) (b:real)) [229]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&2 * abs(a * b - &2 pow (n + k)) <= abs a")),8,7,6,4,3,18,29,123,194,198,219,228;
-                (real_le:real->real->bool)
-                ((real_abs:real->real)
-                ((real_mul:real->real->real) (a:real) (b:real)))
-                ((real_abs:real->real) (a:real)) /\
-                (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) (a:real) (b:real)) [230]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "(n:num) + k") REAL_LT_POW2)),8,7,6,4,3,18,29,123,194,198,219,229;
-                (real_le:real->real->bool)
-                ((real_abs:real->real)
-                ((real_mul:real->real->real) (a:real) (b:real)))
-                ((real_abs:real->real) (a:real)) /\
-                (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) (a:real) (b:real))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real) (b:real))
-                    ((real_of_num:num->real)1) /\
-                    (real_le:real->real->bool)
-                    ((real_of_num:num->real)0)
-                    ((real_mul:real->real->real) (a:real) (b:real)) [231]
+                assume real_le (real_abs a) (real_abs (real_mul a b)) [218];
+                ~(real_mul a b = (real_of_num 0)) [219]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ENTIRE]),8,7,6,4,18,29,123,193,197;
+                SUC (n + k) <= e [220]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [LE_SUC_LT]),8,7,6,4,18,29,123,193,197;
+                real_le (real_pow (real_of_num 2) (SUC (n + k)))
+                (real_pow (real_of_num 2) e) [221]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MONO_POW2),8,7,6,4,18,29,123,193,197,220;
+                real_le (real_pow (real_of_num 2) (SUC (n + k)))
+                (real_abs a) [222]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th])),8,7,6,4,18,29,123,193,197,221;
+                real_le
+                (real_mul (real_of_num 2)
+                (real_pow (real_of_num 2) (n + k)))
+                (real_abs a) [223]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM (CONJUNCT2 real_pow)]),8,7,6,4,18,29,123,193,197,222;
+                real_le
+                (real_mul (real_of_num 2)
+                (real_pow (real_of_num 2) (n + k)))
+                (real_abs a)
+                ==> ~(real_mul a b = (real_of_num 0))
+                ==> real_le (real_abs a) (real_abs (real_mul a b))
+                ==> real_le
+                    (real_mul (real_of_num 2)
+                    (real_abs
+                    (real_sub (real_mul a b)
+                    (real_pow (real_of_num 2) (n + k)))))
+                    (real_abs a)
+                ==> real_lt (real_of_num 0)
+                    (real_pow (real_of_num 2) (n + k))
+                ==> real_le (real_abs (real_mul a b)) (real_abs a) /\
+                    real_le (real_of_num 0) (real_mul a b) [224]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,7,6,4,18,29,123,193,197;
+                ~(real_mul a b = (real_of_num 0))
+                ==> real_le (real_abs a) (real_abs (real_mul a b))
+                ==> real_le
+                    (real_mul (real_of_num 2)
+                    (real_abs
+                    (real_sub (real_mul a b)
+                    (real_pow (real_of_num 2) (n + k)))))
+                    (real_abs a)
+                ==> real_lt (real_of_num 0)
+                    (real_pow (real_of_num 2) (n + k))
+                ==> real_le (real_abs (real_mul a b)) (real_abs a) /\
+                    real_le (real_of_num 0) (real_mul a b) [225]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&2 * &2 pow (n + k) <= abs(a)") MP_TAC),8,7,6,4,18,29,123,193,197,223,224;
+                real_le (real_abs a) (real_abs (real_mul a b))
+                ==> real_le
+                    (real_mul (real_of_num 2)
+                    (real_abs
+                    (real_sub (real_mul a b)
+                    (real_pow (real_of_num 2) (n + k)))))
+                    (real_abs a)
+                ==> real_lt (real_of_num 0)
+                    (real_pow (real_of_num 2) (n + k))
+                ==> real_le (real_abs (real_mul a b)) (real_abs a) /\
+                    real_le (real_of_num 0) (real_mul a b) [226]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(a * b = &0)") MP_TAC),8,7,6,4,18,29,123,193,197,219,225;
+                real_le
+                (real_mul (real_of_num 2)
+                (real_abs
+                (real_sub (real_mul a b)
+                (real_pow (real_of_num 2) (n + k)))))
+                (real_abs a)
+                ==> real_lt (real_of_num 0)
+                    (real_pow (real_of_num 2) (n + k))
+                ==> real_le (real_abs (real_mul a b)) (real_abs a) /\
+                    real_le (real_of_num 0) (real_mul a b) [227]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "abs(a) <= abs(a * b)")),8,7,6,4,18,29,123,193,197,218,226;
+                real_lt (real_of_num 0)
+                (real_pow (real_of_num 2) (n + k))
+                ==> real_le (real_abs (real_mul a b)) (real_abs a) /\
+                    real_le (real_of_num 0) (real_mul a b) [228]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&2 * abs(a * b - &2 pow (n + k)) <= abs a")),8,7,6,4,3,18,29,123,193,197,218,227;
+                real_le (real_abs (real_mul a b)) (real_abs a) /\
+                real_le (real_of_num 0) (real_mul a b) [229]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "(n:num) + k") REAL_LT_POW2)),8,7,6,4,3,18,29,123,193,197,218,228;
+                real_le (real_abs (real_mul a b)) (real_abs a) /\
+                real_le (real_of_num 0) (real_mul a b)
+                ==> real_le (real_abs b) (real_of_num 1) /\
+                    real_le (real_of_num 0) (real_mul a b) [230]
                 proof
-                  assume (real_le:real->real->bool)
-                         ((real_abs:real->real)
-                         ((real_mul:real->real->real) (a:real)
-                         (b:real)))
-                         ((real_abs:real->real) (a:real)) /\
-                         (real_le:real->real->bool)
-                         ((real_of_num:num->real)0)
-                         ((real_mul:real->real->real) (a:real)
-                         (b:real)) [232];
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  ((real_abs:real->real) (a:real)) /\
-                  (real_le:real->real->bool)
-                  ((real_mul:real->real->real)
-                   ((real_abs:real->real) (a:real))
-                  ((real_abs:real->real) (b:real)))
-                  ((real_mul:real->real->real)
-                   ((real_abs:real->real) (a:real))
-                  ((real_of_num:num->real)1)) [233]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; GSYM REAL_ABS_MUL; REAL_MUL_RID]),8,7,6,4,3,18,29,123,194,198,219,232;
-                  ?(x:real).
-                      (real_lt:real->real->bool)
-                      ((real_of_num:num->real)0)
-                      (x:real) /\
-                      (real_le:real->real->bool)
-                      ((real_mul:real->real->real) (x:real)
-                      ((real_abs:real->real) (b:real)))
-                      ((real_mul:real->real->real) (x:real)
-                      ((real_of_num:num->real)1)) [234]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(a)")),8,7,6,4,3,18,29,123,194,198,219,232,233;
-                  (real_le:real->real->bool)
-                  ((real_abs:real->real) (b:real))
-                  ((real_of_num:num->real)1) [235]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,194,198,219,232,234;
+                  assume real_le (real_abs (real_mul a b)) (real_abs a) /\
+                         real_le (real_of_num 0) (real_mul a b) [231];
+                  real_lt (real_of_num 0) (real_abs a) /\
+                  real_le (real_mul (real_abs a) (real_abs b))
+                  (real_mul (real_abs a) (real_of_num 1)) [232]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; GSYM REAL_ABS_MUL; REAL_MUL_RID]),8,7,6,4,3,18,29,123,193,197,218,231;
+                  ?x.
+                      real_lt (real_of_num 0) x /\
+                      real_le (real_mul x (real_abs b))
+                      (real_mul x (real_of_num 1)) [233]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(a)")),8,7,6,4,3,18,29,123,193,197,218,231,232;
+                  real_le (real_abs b) (real_of_num 1) [234]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,193,197,218,231,233;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,194,198,219,232,235;
-                (real_le:real->real->bool)
-                ((real_abs:real->real) (b:real))
-                ((real_of_num:num->real)1) /\
-                (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) (a:real) (b:real)) [236]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(a * b) <= abs(a) /\\ &0 <= a * b") ASSUME_TAC),8,7,6,4,3,18,29,123,194,198,219,230,231;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,193,197,218,231,234;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),8,7,6,4,3,18,29,123,194,198,219,236;
-              (real_le:real->real->bool)
-              ((real_abs:real->real) (b:real))
-              ((real_of_num:num->real)1) /\
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (a:real) (b:real)) [237]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(a) <= abs(a * b)") ASSUME_TAC),8,7,6,4,3,18,29,123,194,198,217,218;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(a * b) <= abs(a) /\\ &0 <= a * b") ASSUME_TAC),8,7,6,4,3,18,29,123,193,197,218,229,230;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ABS_0; REAL_MUL_RZERO; REAL_POS]),8,7,6,4,3,18,29,123,194,198,237;
-            (real_le:real->real->bool) ((real_abs:real->real) (b:real))
-            ((real_of_num:num->real)1) /\
-            (real_le:real->real->bool) ((real_of_num:num->real)0)
-            ((real_mul:real->real->real) (a:real) (b:real)) [238]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "b = &0")),8,7,6,4,3,18,29,123,194,195,197;
-            (real_le:real->real->bool) ((real_of_num:num->real)0)
-            ((real_mul:real->real->real) (a:real) (b:real))
-            ==> (real_le:real->real->bool)
-                ((real_abs:real->real) (b:real))
-                ((real_of_num:num->real)1)
-            ==> (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real) (b:real)
-                ((real_mul:real->real->real)
-                 ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                 (n:num))
-                ((real_inv:real->real) (x:real)))))
-                ((real_of_num:num->real)1) [239]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(a) <= abs(a * b)") ASSUME_TAC),8,7,6,4,3,18,29,123,193,197,216,217;
+            real_le (real_abs b) (real_of_num 1) /\
+            real_le (real_of_num 0) (real_mul a b) [235]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "b = &0")),8,7,6,4,3,18,29,123,193,194,196;
+            real_le (real_of_num 0) (real_mul a b)
+            ==> real_le (real_abs b) (real_of_num 1)
+            ==> real_lt
+                (real_abs
+                (real_sub b
+                (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+                (real_of_num 1) [236]
             proof
-              assume (real_le:real->real->bool)
-                     ((real_of_num:num->real)0)
-                     ((real_mul:real->real->real) (a:real) (b:real)) [240];
-              assume (real_le:real->real->bool)
-                     ((real_abs:real->real) (b:real))
-                     ((real_of_num:num->real)1) [241];
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (n:num)) [242]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_LT_POW2]),8,7,6,4,3,18,29,123,194,241,240;
-              ~((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (n:num) =
-                (real_of_num:num->real)0) [243]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_NZ),8,7,6,4,3,18,29,123,194,241,240,242;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))) [244]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; REAL_ENTIRE; REAL_INV_EQ_0]),8,7,6,4,3,18,29,123,194,241,240,243;
-              (real_mul:real->real->real)
-              ((real_inv:real->real) (x:real))
-              (x:real) =
-              (real_of_num:num->real)1 [245]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MUL_LINV),8,7,6,4,3,18,29,123,194,241,240,29;
-              (SUC:num->num) ((n:num) + (k:num)) <= (e:num) [246]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [LE_SUC_LT]),8,7,6,4,3,18,29,123,194,241,240;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num)) [247]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MONO_POW2),8,7,6,4,3,18,29,123,194,241,240,246;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))))
-              ((real_of_num:num->real)1)
-              ==> (real_lt:real->real->bool)
-                  ((real_abs:real->real) (a:real))
-                  ((real_add:real->real->real)
-                   ((real_abs:real->real)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   (x:real)))
-                  ((real_of_num:num->real)1)) [248]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,7,6,3,18,29,123,194,241,240;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))))
-              ((real_of_num:num->real)1)
-              ==> (real_lt:real->real->bool)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (e:num))
-                  ((real_add:real->real->real)
-                   ((real_abs:real->real)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   (x:real)))
-                  ((real_of_num:num->real)1)) [249]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,3,18,29,123,194,241,240,248;
-              (real_lt:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real)))
-              ((real_of_num:num->real)1)) [250]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "abs(a - &2 pow k * x) < &1")),8,7,6,4,3,18,29,123,194,241,240,249;
-              (real_le:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num)) /\
-              (real_lt:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (e:num))
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real)))
-              ((real_of_num:num->real)1)) [251]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,194,241,240,247,250;
-              ?(y:real).
-                  (real_le:real->real->bool)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  ((SUC:num->num) ((n:num) + (k:num))))
-                  (y:real) /\
-                  (real_lt:real->real->bool) (y:real)
-                  ((real_add:real->real->real)
-                   ((real_abs:real->real)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   (x:real)))
-                  ((real_of_num:num->real)1)) [252]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow e")),8,7,6,4,3,18,29,123,194,241,240,251;
-              (real_lt:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real)))
-              ((real_of_num:num->real)1)) [253]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LET_TRANS),8,7,6,4,3,18,29,123,194,241,240,252;
-              (real_le:real->real->bool)
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((n:num) + (k:num))))
-              ((real_of_num:num->real)1))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num)))) /\
-              (real_lt:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real)))
-              ((real_of_num:num->real)1)) [254]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_SUC_POW2; REAL_ABS_POW; REAL_ABS_NUM]),8,7,6,4,3,18,29,123,194,241,240,253;
-              (real_le:real->real->bool)
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((k:num) + (n:num))))
-              ((real_of_num:num->real)1))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((k:num) + (n:num)))) /\
-              (real_lt:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((k:num) + (n:num))))
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real)))
-              ((real_of_num:num->real)1)) [255]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [ADD_SYM]),8,7,6,4,3,18,29,123,194,241,240,254;
-              (real_le:real->real->bool)
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))))
-              ((real_of_num:num->real)1))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((k:num) + (n:num)))) /\
-              (real_lt:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((k:num) + (n:num))))
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real)))
-              ((real_of_num:num->real)1)) [256]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_POW_ADD]),8,7,6,4,3,18,29,123,194,241,240,255;
-              (real_le:real->real->bool)
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))))
-              ((real_of_num:num->real)1))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num)))) /\
-              (real_lt:real->real->bool)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_add:real->real->real)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (k:num))
-               (x:real)))
-              ((real_of_num:num->real)1)) [257]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [ADD_SYM]),8,7,6,4,3,18,29,123,194,241,240,256;
-              (real_le:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (n:num))))
-              ((real_sub:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_of_num:num->real)1)) /\
-              (real_lt:real->real->bool)
-              ((real_sub:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               ((SUC:num->num) ((n:num) + (k:num))))
-              ((real_of_num:num->real)1))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))) [258]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_SUB_RADD; REAL_LE_SUB_LADD]),8,7,6,4,3,18,29,123,194,241,240,257;
-              ?(y:real).
-                  (real_le:real->real->bool)
-                  ((real_abs:real->real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (k:num))
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (n:num))))
-                  (y:real) /\
-                  (real_lt:real->real->bool) (y:real)
-                  ((real_abs:real->real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (k:num))
-                  (x:real))) [259]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow (SUC(n + k)) - &1")),8,7,6,4,3,18,29,123,194,241,240,258;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (n:num))))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))) [260]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LET_TRANS),8,7,6,4,3,18,29,123,194,241,240,259;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (k:num)) /\
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_abs:real->real)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (n:num))))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_abs:real->real) (x:real))) [261]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_POW2; REAL_ABS_LEMMA]),8,7,6,4,3,18,29,123,194,241,240,260;
-              ?(x':real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (x':real) /\
-                  (real_lt:real->real->bool)
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_abs:real->real)
-                  ((real_pow:real->num->real)
-                   ((real_of_num:num->real)2)
-                  (n:num))))
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_abs:real->real) (x:real))) [262]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow k")),8,7,6,4,3,18,29,123,194,241,240,261;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (n:num)))
-              ((real_abs:real->real) (x:real)) [263]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),8,7,6,4,3,18,29,123,194,241,240,262;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_of_num:num->real)1)))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_of_num:num->real)1)) [264]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RID]),8,7,6,4,3,18,29,123,194,241,240,263;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_mul:real->real->real)
-               ((real_inv:real->real) (x:real))
-              (x:real))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_of_num:num->real)1)) [265]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "inv(x) * x = &1") SUBST1_TAC),8,7,6,4,3,18,29,123,194,241,240,245,264;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real) (x:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_of_num:num->real)1)) [266]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [AC REAL_MUL_AC (parse_term "a * b * c = b * c * a")]),8,7,6,4,3,18,29,123,194,241,240,265;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_abs:real->real) (x:real)) /\
-              (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))))
-              ((real_mul:real->real->real)
-               ((real_abs:real->real) (x:real))
-              ((real_of_num:num->real)1)) [267]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; GSYM REAL_ABS_MUL]),8,7,6,4,3,18,29,123,194,241,240,266;
-              ?(x':real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (x':real) /\
-                  (real_lt:real->real->bool)
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_abs:real->real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (n:num))
-                  ((real_inv:real->real) (x:real)))))
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_of_num:num->real)1)) [268]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(x)")),8,7,6,4,3,18,29,123,194,241,240,267;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))
-              ((real_of_num:num->real)1) [269]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),8,7,6,4,3,18,29,123,194,241,240,268;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))) /\
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))
-              ((real_of_num:num->real)1) [270]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,194,241,240,244,269;
-              (real_le:real->real->bool)
-              ((real_abs:real->real) (b:real))
-              ((real_of_num:num->real)1) /\
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))) /\
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))
-              ((real_of_num:num->real)1) [271]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,194,241,240,270;
-              !(m:num).
-                  (real_le:real->real->bool) ((real_of_num:num->real)0)
-                  ((real_mul:real->real->real)
-                   ((real_of_num:num->real)(m:num))
-                  (b:real))
-                  ==> (real_le:real->real->bool)
-                      ((real_abs:real->real) (b:real))
-                      ((real_of_num:num->real)1)
-                  ==> (n:num) + (k:num) < (e:num)
-                  ==> (real_pow:real->num->real)
-                      ((real_of_num:num->real)2)
-                      (e:num) =
-                      (real_abs:real->real)
-                      ((real_of_num:num->real)(m:num))
-                  ==> ~((x:real) = (real_of_num:num->real)0)
-                  ==> ~((real_of_num:num->real)(m:num) =
-                        (real_of_num:num->real)0)
-                  ==> (real_le:real->real->bool)
-                      ((real_mul:real->real->real)
-                       ((real_of_num:num->real)2)
-                      ((real_abs:real->real)
-                      ((real_sub:real->real->real)
-                       ((real_mul:real->real->real)
-                        ((real_of_num:num->real)(m:num))
-                       (b:real))
-                      ((real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                      ((n:num) + (k:num))))))
-                      ((real_abs:real->real)
-                      ((real_of_num:num->real)(m:num)))
-                  ==> (real_lt:real->real->bool)
-                      ((real_abs:real->real)
-                      ((real_sub:real->real->real)
-                       ((real_of_num:num->real)(m:num))
-                      ((real_mul:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_of_num:num->real)2)
-                       (k:num))
-                      (x:real))))
-                      ((real_of_num:num->real)1)
-                  ==> (real_le:real->real->bool)
-                      ((real_of_num:num->real)1)
-                      ((real_abs:real->real)
-                      ((real_of_num:num->real)(m:num))) [272]
+              assume real_le (real_of_num 0) (real_mul a b) [237];
+              assume real_le (real_abs b) (real_of_num 1) [238];
+              real_lt (real_of_num 0) (real_pow (real_of_num 2) n) [239]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_LT_POW2]),8,7,6,4,3,18,29,123,193,238,237;
+              ~(real_pow (real_of_num 2) n = (real_of_num 0)) [240]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_NZ),8,7,6,4,3,18,29,123,193,238,237,239;
+              real_lt (real_of_num 0)
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))) [241]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; REAL_ENTIRE; REAL_INV_EQ_0]),8,7,6,4,3,18,29,123,193,238,237,240;
+              real_mul (real_inv x) x = (real_of_num 1) [242]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MUL_LINV),8,7,6,4,3,18,29,123,193,238,237,29;
+              SUC (n + k) <= e [243]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [LE_SUC_LT]),8,7,6,4,3,18,29,123,193,238,237;
+              real_le (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_pow (real_of_num 2) e) [244]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MONO_POW2),8,7,6,4,3,18,29,123,193,238,237,243;
+              real_lt
+              (real_abs
+              (real_sub a (real_mul (real_pow (real_of_num 2) k) x)))
+              (real_of_num 1)
+              ==> real_lt (real_abs a)
+                  (real_add
+                   (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+                  (real_of_num 1)) [245]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),8,7,6,3,18,29,123,193,238,237;
+              real_lt
+              (real_abs
+              (real_sub a (real_mul (real_pow (real_of_num 2) k) x)))
+              (real_of_num 1)
+              ==> real_lt (real_pow (real_of_num 2) e)
+                  (real_add
+                   (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+                  (real_of_num 1)) [246]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,3,18,29,123,193,238,237,245;
+              real_lt (real_pow (real_of_num 2) e)
+              (real_add
+               (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+              (real_of_num 1)) [247]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "abs(a - &2 pow k * x) < &1")),8,7,6,4,3,18,29,123,193,238,237,246;
+              real_le (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_pow (real_of_num 2) e) /\
+              real_lt (real_pow (real_of_num 2) e)
+              (real_add
+               (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+              (real_of_num 1)) [248]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,193,238,237,244,247;
+              ?y.
+                  real_le (real_pow (real_of_num 2) (SUC (n + k))) y /\
+                  real_lt y
+                  (real_add
+                   (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+                  (real_of_num 1)) [249]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow e")),8,7,6,4,3,18,29,123,193,238,237,248;
+              real_lt (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_add
+               (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+              (real_of_num 1)) [250]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LET_TRANS),8,7,6,4,3,18,29,123,193,238,237,249;
+              real_le
+              (real_add (real_abs (real_pow (real_of_num 2) (n + k)))
+              (real_of_num 1))
+              (real_pow (real_of_num 2) (SUC (n + k))) /\
+              real_lt (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_add
+               (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+              (real_of_num 1)) [251]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_SUC_POW2; REAL_ABS_POW; REAL_ABS_NUM]),8,7,6,4,3,18,29,123,193,238,237,250;
+              real_le
+              (real_add (real_abs (real_pow (real_of_num 2) (k + n)))
+              (real_of_num 1))
+              (real_pow (real_of_num 2) (SUC (k + n))) /\
+              real_lt (real_pow (real_of_num 2) (SUC (k + n)))
+              (real_add
+               (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+              (real_of_num 1)) [252]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [ADD_SYM]),8,7,6,4,3,18,29,123,193,238,237,251;
+              real_le
+              (real_add
+               (real_abs
+               (real_mul (real_pow (real_of_num 2) k)
+               (real_pow (real_of_num 2) n)))
+              (real_of_num 1))
+              (real_pow (real_of_num 2) (SUC (k + n))) /\
+              real_lt (real_pow (real_of_num 2) (SUC (k + n)))
+              (real_add
+               (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+              (real_of_num 1)) [253]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_POW_ADD]),8,7,6,4,3,18,29,123,193,238,237,252;
+              real_le
+              (real_add
+               (real_abs
+               (real_mul (real_pow (real_of_num 2) k)
+               (real_pow (real_of_num 2) n)))
+              (real_of_num 1))
+              (real_pow (real_of_num 2) (SUC (n + k))) /\
+              real_lt (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_add
+               (real_abs (real_mul (real_pow (real_of_num 2) k) x))
+              (real_of_num 1)) [254]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [ADD_SYM]),8,7,6,4,3,18,29,123,193,238,237,253;
+              real_le
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) k)
+              (real_pow (real_of_num 2) n)))
+              (real_sub (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_of_num 1)) /\
+              real_lt
+              (real_sub (real_pow (real_of_num 2) (SUC (n + k)))
+              (real_of_num 1))
+              (real_abs (real_mul (real_pow (real_of_num 2) k) x)) [255]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_SUB_RADD; REAL_LE_SUB_LADD]),8,7,6,4,3,18,29,123,193,238,237,254;
+              ?y.
+                  real_le
+                  (real_abs
+                  (real_mul (real_pow (real_of_num 2) k)
+                  (real_pow (real_of_num 2) n)))
+                  y /\
+                  real_lt y
+                  (real_abs (real_mul (real_pow (real_of_num 2) k) x)) [256]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow (SUC(n + k)) - &1")),8,7,6,4,3,18,29,123,193,238,237,255;
+              real_lt
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) k)
+              (real_pow (real_of_num 2) n)))
+              (real_abs (real_mul (real_pow (real_of_num 2) k) x)) [257]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LET_TRANS),8,7,6,4,3,18,29,123,193,238,237,256;
+              real_lt (real_of_num 0) (real_pow (real_of_num 2) k) /\
+              real_lt
+              (real_mul (real_pow (real_of_num 2) k)
+              (real_abs (real_pow (real_of_num 2) n)))
+              (real_mul (real_pow (real_of_num 2) k) (real_abs x)) [258]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_POW2; REAL_ABS_LEMMA]),8,7,6,4,3,18,29,123,193,238,237,257;
+              ?x'.
+                  real_lt (real_of_num 0) x' /\
+                  real_lt
+                  (real_mul x' (real_abs (real_pow (real_of_num 2) n)))
+                  (real_mul x' (real_abs x)) [259]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow k")),8,7,6,4,3,18,29,123,193,238,237,258;
+              real_lt (real_abs (real_pow (real_of_num 2) n))
+              (real_abs x) [260]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),8,7,6,4,3,18,29,123,193,238,237,259;
+              real_lt
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_of_num 1)))
+              (real_mul (real_abs x) (real_of_num 1)) [261]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RID]),8,7,6,4,3,18,29,123,193,238,237,260;
+              real_lt
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_mul (real_inv x) x)))
+              (real_mul (real_abs x) (real_of_num 1)) [262]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "inv(x) * x = &1") SUBST1_TAC),8,7,6,4,3,18,29,123,193,238,237,242,261;
+              real_lt
+              (real_abs
+              (real_mul x
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+              (real_mul (real_abs x) (real_of_num 1)) [263]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [AC REAL_MUL_AC (parse_term "a * b * c = b * c * a")]),8,7,6,4,3,18,29,123,193,238,237,262;
+              real_lt (real_of_num 0) (real_abs x) /\
+              real_lt
+              (real_mul (real_abs x)
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+              (real_mul (real_abs x) (real_of_num 1)) [264]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; GSYM REAL_ABS_MUL]),8,7,6,4,3,18,29,123,193,238,237,263;
+              ?x'.
+                  real_lt (real_of_num 0) x' /\
+                  real_lt
+                  (real_mul x'
+                  (real_abs
+                  (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+                  (real_mul x' (real_of_num 1)) [265]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(x)")),8,7,6,4,3,18,29,123,193,238,237,264;
+              real_lt
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))
+              (real_of_num 1) [266]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),8,7,6,4,3,18,29,123,193,238,237,265;
+              real_lt (real_of_num 0)
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))) /\
+              real_lt
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))
+              (real_of_num 1) [267]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,193,238,237,241,266;
+              real_le (real_abs b) (real_of_num 1) /\
+              real_lt (real_of_num 0)
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))) /\
+              real_lt
+              (real_abs
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))
+              (real_of_num 1) [268]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,193,238,237,267;
+              !m.
+                  real_le (real_of_num 0) (real_mul (real_of_num m) b)
+                  ==> real_le (real_abs b) (real_of_num 1)
+                  ==> n + k < e
+                  ==> real_pow (real_of_num 2) e =
+                      real_abs (real_of_num m)
+                  ==> ~(x = (real_of_num 0))
+                  ==> ~((real_of_num m) = (real_of_num 0))
+                  ==> real_le
+                      (real_mul (real_of_num 2)
+                      (real_abs
+                      (real_sub (real_mul (real_of_num m) b)
+                      (real_pow (real_of_num 2) (n + k)))))
+                      (real_abs (real_of_num m))
+                  ==> real_lt
+                      (real_abs
+                      (real_sub (real_of_num m)
+                      (real_mul (real_pow (real_of_num 2) k) x)))
+                      (real_of_num 1)
+                  ==> real_le (real_of_num 1)
+                      (real_abs (real_of_num m)) [269]
               proof
                 let m be num;
-                assume (real_le:real->real->bool)
-                       ((real_of_num:num->real)0)
-                       ((real_mul:real->real->real)
-                        ((real_of_num:num->real)(m:num))
-                       (b:real)) [273];
-                assume (real_le:real->real->bool)
-                       ((real_abs:real->real) (b:real))
-                       ((real_of_num:num->real)1) [274];
-                assume (n:num) + (k:num) < (e:num) [275];
-                assume (real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                       (e:num) =
-                       (real_abs:real->real)
-                       ((real_of_num:num->real)(m:num)) [276];
-                assume ~((x:real) = (real_of_num:num->real)0) [277];
-                assume ~((real_of_num:num->real)(m:num) =
-                         (real_of_num:num->real)0) [278];
-                assume (real_le:real->real->bool)
-                       ((real_mul:real->real->real)
-                        ((real_of_num:num->real)2)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((real_mul:real->real->real)
-                         ((real_of_num:num->real)(m:num))
-                        (b:real))
-                       ((real_pow:real->num->real)
-                        ((real_of_num:num->real)2)
-                       ((n:num) + (k:num))))))
-                       ((real_abs:real->real)
-                       ((real_of_num:num->real)(m:num))) [279];
-                assume (real_lt:real->real->bool)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((real_of_num:num->real)(m:num))
-                       ((real_mul:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_of_num:num->real)2)
-                        (k:num))
-                       (x:real))))
-                       ((real_of_num:num->real)1) [280];
-                ~(0 < (m:num)) ==> ~ ~((m:num) = 0) [281]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [NOT_LT; LE]),8,6,280,279,277,276,275,274,273;
-                ~((m:num) = 0) ==> 0 < (m:num) [282]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC CONTRAPOS_CONV),8,6,280,279,277,276,275,274,273,281;
-                ~((real_of_num:num->real)(m:num) =
-                  (real_of_num:num->real)0)
-                ==> 0 < (m:num) [283]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_EQ]),8,6,280,279,277,276,275,274,273,282;
-                0 < (m:num) [284]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(&m = &0)")),8,6,280,279,278,277,276,275,274,273,283;
-                (SUC:num->num) 0 <= (m:num) [285]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LE_SUC_LT]),8,6,280,279,278,277,276,275,274,273,284;
-                1 <= (m:num) [286]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SYM (REWRITE_CONV [ARITH_SUC] (parse_term "SUC 0"))]),8,6,280,279,278,277,276,275,274,273,285;
-                (real_le:real->real->bool) ((real_of_num:num->real)1)
-                ((real_of_num:num->real)(m:num)) [287]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LE]),8,6,280,279,278,277,276,275,274,273,286;
+                assume real_le (real_of_num 0)
+                       (real_mul (real_of_num m) b) [270];
+                assume real_le (real_abs b) (real_of_num 1) [271];
+                assume n + k < e [272];
+                assume real_pow (real_of_num 2) e =
+                       real_abs (real_of_num m) [273];
+                assume ~(x = (real_of_num 0)) [274];
+                assume ~((real_of_num m) = (real_of_num 0)) [275];
+                assume real_le
+                       (real_mul (real_of_num 2)
+                       (real_abs
+                       (real_sub (real_mul (real_of_num m) b)
+                       (real_pow (real_of_num 2) (n + k)))))
+                       (real_abs (real_of_num m)) [276];
+                assume real_lt
+                       (real_abs
+                       (real_sub (real_of_num m)
+                       (real_mul (real_pow (real_of_num 2) k) x)))
+                       (real_of_num 1) [277];
+                ~(0 < m) ==> ~ ~(m = 0) [278]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [NOT_LT; LE]),8,6,277,276,274,273,272,271,270;
+                ~(m = 0) ==> 0 < m [279]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC CONTRAPOS_CONV),8,6,277,276,274,273,272,271,270,278;
+                ~((real_of_num m) = (real_of_num 0)) ==> 0 < m [280]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_EQ]),8,6,277,276,274,273,272,271,270,279;
+                0 < m [281]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(&m = &0)")),8,6,277,276,275,274,273,272,271,270,280;
+                SUC 0 <= m [282]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LE_SUC_LT]),8,6,277,276,275,274,273,272,271,270,281;
+                1 <= m [283]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SYM (REWRITE_CONV [ARITH_SUC] (parse_term "SUC 0"))]),8,6,277,276,275,274,273,272,271,270,282;
+                real_le (real_of_num 1) (real_of_num m) [284]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LE]),8,6,277,276,275,274,273,272,271,270,283;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),8,6,280,279,278,277,276,275,274,273,287;
-              !(m:num).
-                  (real_le:real->real->bool) ((real_of_num:num->real)0)
-                  ((real_mul:real->real->real)
-                   ((real_neg:real->real)
-                   ((real_of_num:num->real)(m:num)))
-                  (b:real))
-                  ==> (real_le:real->real->bool)
-                      ((real_abs:real->real) (b:real))
-                      ((real_of_num:num->real)1)
-                  ==> (n:num) + (k:num) < (e:num)
-                  ==> (real_pow:real->num->real)
-                      ((real_of_num:num->real)2)
-                      (e:num) =
-                      (real_abs:real->real)
-                      ((real_neg:real->real)
-                      ((real_of_num:num->real)(m:num)))
-                  ==> ~((x:real) = (real_of_num:num->real)0)
-                  ==> ~((real_neg:real->real)
-                        ((real_of_num:num->real)(m:num)) =
-                        (real_of_num:num->real)0)
-                  ==> (real_le:real->real->bool)
-                      ((real_mul:real->real->real)
-                       ((real_of_num:num->real)2)
-                      ((real_abs:real->real)
-                      ((real_sub:real->real->real)
-                       ((real_mul:real->real->real)
-                        ((real_neg:real->real)
-                        ((real_of_num:num->real)(m:num)))
-                       (b:real))
-                      ((real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                      ((n:num) + (k:num))))))
-                      ((real_abs:real->real)
-                      ((real_neg:real->real)
-                      ((real_of_num:num->real)(m:num))))
-                  ==> (real_lt:real->real->bool)
-                      ((real_abs:real->real)
-                      ((real_sub:real->real->real)
-                       ((real_neg:real->real)
-                       ((real_of_num:num->real)(m:num)))
-                      ((real_mul:real->real->real)
-                       ((real_pow:real->num->real)
-                        ((real_of_num:num->real)2)
-                       (k:num))
-                      (x:real))))
-                      ((real_of_num:num->real)1)
-                  ==> (real_le:real->real->bool)
-                      ((real_of_num:num->real)1)
-                      ((real_abs:real->real)
-                      ((real_neg:real->real)
-                      ((real_of_num:num->real)(m:num)))) [288]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),8,6,277,276,275,274,273,272,271,270,284;
+              !m.
+                  real_le (real_of_num 0)
+                  (real_mul (real_neg (real_of_num m)) b)
+                  ==> real_le (real_abs b) (real_of_num 1)
+                  ==> n + k < e
+                  ==> real_pow (real_of_num 2) e =
+                      real_abs (real_neg (real_of_num m))
+                  ==> ~(x = (real_of_num 0))
+                  ==> ~(real_neg (real_of_num m) = (real_of_num 0))
+                  ==> real_le
+                      (real_mul (real_of_num 2)
+                      (real_abs
+                      (real_sub (real_mul (real_neg (real_of_num m)) b)
+                      (real_pow (real_of_num 2) (n + k)))))
+                      (real_abs (real_neg (real_of_num m)))
+                  ==> real_lt
+                      (real_abs
+                      (real_sub (real_neg (real_of_num m))
+                      (real_mul (real_pow (real_of_num 2) k) x)))
+                      (real_of_num 1)
+                  ==> real_le (real_of_num 1)
+                      (real_abs (real_neg (real_of_num m))) [285]
               proof
                 let m be num;
-                assume (real_le:real->real->bool)
-                       ((real_of_num:num->real)0)
-                       ((real_mul:real->real->real)
-                        ((real_neg:real->real)
-                        ((real_of_num:num->real)(m:num)))
-                       (b:real)) [289];
-                assume (real_le:real->real->bool)
-                       ((real_abs:real->real) (b:real))
-                       ((real_of_num:num->real)1) [290];
-                assume (n:num) + (k:num) < (e:num) [291];
-                assume (real_pow:real->num->real)
-                       ((real_of_num:num->real)2)
-                       (e:num) =
-                       (real_abs:real->real)
-                       ((real_neg:real->real)
-                       ((real_of_num:num->real)(m:num))) [292];
-                assume ~((x:real) = (real_of_num:num->real)0) [293];
-                assume ~((real_neg:real->real)
-                         ((real_of_num:num->real)(m:num)) =
-                         (real_of_num:num->real)0) [294];
-                assume (real_le:real->real->bool)
-                       ((real_mul:real->real->real)
-                        ((real_of_num:num->real)2)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((real_mul:real->real->real)
-                         ((real_neg:real->real)
-                         ((real_of_num:num->real)(m:num)))
-                        (b:real))
-                       ((real_pow:real->num->real)
-                        ((real_of_num:num->real)2)
-                       ((n:num) + (k:num))))))
-                       ((real_abs:real->real)
-                       ((real_neg:real->real)
-                       ((real_of_num:num->real)(m:num)))) [295];
-                assume (real_lt:real->real->bool)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((real_neg:real->real)
-                        ((real_of_num:num->real)(m:num)))
-                       ((real_mul:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_of_num:num->real)2)
-                        (k:num))
-                       (x:real))))
-                       ((real_of_num:num->real)1) [296];
-                (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real)
-                 ((real_neg:real->real)
-                 ((real_of_num:num->real)(m:num)))
-                (b:real))
-                ==> (real_le:real->real->bool)
-                    ((real_abs:real->real) (b:real))
-                    ((real_of_num:num->real)1)
-                ==> (n:num) + (k:num) < (e:num)
-                ==> (real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                    (e:num) =
-                    (real_abs:real->real)
-                    ((real_neg:real->real)
-                    ((real_of_num:num->real)(m:num)))
-                ==> ~((x:real) = (real_of_num:num->real)0)
-                ==> ~((real_of_num:num->real)(m:num) =
-                      (real_of_num:num->real)0)
-                ==> 0 < (m:num) [297]
+                assume real_le (real_of_num 0)
+                       (real_mul (real_neg (real_of_num m)) b) [286];
+                assume real_le (real_abs b) (real_of_num 1) [287];
+                assume n + k < e [288];
+                assume real_pow (real_of_num 2) e =
+                       real_abs (real_neg (real_of_num m)) [289];
+                assume ~(x = (real_of_num 0)) [290];
+                assume ~(real_neg (real_of_num m) = (real_of_num 0)) [291];
+                assume real_le
+                       (real_mul (real_of_num 2)
+                       (real_abs
+                       (real_sub
+                        (real_mul (real_neg (real_of_num m)) b)
+                       (real_pow (real_of_num 2) (n + k)))))
+                       (real_abs (real_neg (real_of_num m))) [292];
+                assume real_lt
+                       (real_abs
+                       (real_sub (real_neg (real_of_num m))
+                       (real_mul (real_pow (real_of_num 2) k) x)))
+                       (real_of_num 1) [293];
+                real_le (real_of_num 0)
+                (real_mul (real_neg (real_of_num m)) b)
+                ==> real_le (real_abs b) (real_of_num 1)
+                ==> n + k < e
+                ==> real_pow (real_of_num 2) e =
+                    real_abs (real_neg (real_of_num m))
+                ==> ~(x = (real_of_num 0))
+                ==> ~((real_of_num m) = (real_of_num 0))
+                ==> 0 < m [294]
                 proof
-                  assume (real_le:real->real->bool)
-                         ((real_of_num:num->real)0)
-                         ((real_mul:real->real->real)
-                          ((real_neg:real->real)
-                          ((real_of_num:num->real)(m:num)))
-                         (b:real)) [298];
-                  assume (real_le:real->real->bool)
-                         ((real_abs:real->real) (b:real))
-                         ((real_of_num:num->real)1) [299];
-                  assume (n:num) + (k:num) < (e:num) [300];
-                  assume (real_pow:real->num->real)
-                         ((real_of_num:num->real)2)
-                         (e:num) =
-                         (real_abs:real->real)
-                         ((real_neg:real->real)
-                         ((real_of_num:num->real)(m:num))) [301];
-                  assume ~((x:real) = (real_of_num:num->real)0) [302];
-                  assume ~((real_of_num:num->real)(m:num) =
-                           (real_of_num:num->real)0) [303];
-                  ~(0 < (m:num)) ==> ~ ~((m:num) = 0) [304]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [NOT_LT; LE]),8,6,296,295,302,301,300,299,298;
-                  ~((m:num) = 0) ==> 0 < (m:num) [305]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC CONTRAPOS_CONV),8,6,296,295,302,301,300,299,298,304;
-                  ~((real_of_num:num->real)(m:num) =
-                    (real_of_num:num->real)0)
-                  ==> 0 < (m:num) [306]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_EQ]),8,6,296,295,302,301,300,299,298,305;
+                  assume real_le (real_of_num 0)
+                         (real_mul (real_neg (real_of_num m)) b) [295];
+                  assume real_le (real_abs b) (real_of_num 1) [296];
+                  assume n + k < e [297];
+                  assume real_pow (real_of_num 2) e =
+                         real_abs (real_neg (real_of_num m)) [298];
+                  assume ~(x = (real_of_num 0)) [299];
+                  assume ~((real_of_num m) = (real_of_num 0)) [300];
+                  ~(0 < m) ==> ~ ~(m = 0) [301]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [NOT_LT; LE]),8,6,293,292,299,298,297,296,295;
+                  ~(m = 0) ==> 0 < m [302]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC CONTRAPOS_CONV),8,6,293,292,299,298,297,296,295,301;
+                  ~((real_of_num m) = (real_of_num 0)) ==> 0 < m [303]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_EQ]),8,6,293,292,299,298,297,296,295,302;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(&m = &0)")),8,6,296,295,303,302,301,300,299,298,306;
-                0 < (m:num) [307]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(&m = &0)")),8,6,293,292,300,299,298,297,296,295,303;
+                0 < m [304]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
-  (REWRITE_RULE [REAL_ARITH (parse_term "(--x = &0) = (x = &0)")])),8,6,296,295,294,293,292,291,290,289,297;
-                (SUC:num->num) 0 <= (m:num) [308]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LE_SUC_LT]),8,6,296,295,294,293,292,291,290,289,307;
-                1 <= (m:num) [309]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SYM (REWRITE_CONV [ARITH_SUC] (parse_term "SUC 0"))]),8,6,296,295,294,293,292,291,290,289,308;
-                (real_le:real->real->bool) ((real_of_num:num->real)1)
-                ((real_of_num:num->real)(m:num)) [310]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LE]),8,6,296,295,294,293,292,291,290,289,309;
+  (REWRITE_RULE [REAL_ARITH (parse_term "(--x = &0) = (x = &0)")])),8,6,293,292,291,290,289,288,287,286,294;
+                SUC 0 <= m [305]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LE_SUC_LT]),8,6,293,292,291,290,289,288,287,286,304;
+                1 <= m [306]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SYM (REWRITE_CONV [ARITH_SUC] (parse_term "SUC 0"))]),8,6,293,292,291,290,289,288,287,286,305;
+                real_le (real_of_num 1) (real_of_num m) [307]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LE]),8,6,293,292,291,290,289,288,287,286,306;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),8,6,296,295,294,293,292,291,290,289,310;
-              (?(m:num).
-                   (a:real) = (real_of_num:num->real)(m:num) \/
-                   (a:real) =
-                   (real_neg:real->real)
-                   ((real_of_num:num->real)(m:num)))
-              ==> (real_le:real->real->bool) ((real_of_num:num->real)1)
-                  ((real_abs:real->real) (a:real)) [311]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (CHOOSE_THEN (DISJ_CASES_THEN SUBST_ALL_TAC))),8,6,4,3,18,29,123,194,241,240,272,288;
-              (real_le:real->real->bool) ((real_of_num:num->real)1)
-              ((real_abs:real->real) (a:real)) [312]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "?m. (a = &m) \\/ (a = -- (&m))")),8,7,6,4,3,18,29,123,194,241,240,311;
-              (real_le:real->real->bool)
-              ((real_abs:real->real) (a:real))
-              ((real_add:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))) [313]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_LE_ADDR; REAL_ABS_POS]),8,7,6,4,3,18,29,123,194,241,240;
-              (real_le:real->real->bool) ((real_of_num:num->real)1)
-              ((real_abs:real->real) (a:real)) /\
-              (real_le:real->real->bool)
-              ((real_abs:real->real) (a:real))
-              ((real_add:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))) [314]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,194,241,240,312,313;
-              ?(y:real).
-                  (real_le:real->real->bool) ((real_of_num:num->real)1)
-                  (y:real) /\
-                  (real_le:real->real->bool) (y:real)
-                  ((real_add:real->real->real)
-                   ((real_abs:real->real) (a:real))
-                  ((real_abs:real->real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (k:num))
-                  (x:real)))) [315]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(a)")),8,7,6,4,3,18,29,123,194,241,240,314;
-              (real_le:real->real->bool) ((real_of_num:num->real)1)
-              ((real_add:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))) [316]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,7,6,4,3,18,29,123,194,241,240,315;
-              (real_le:real->real->bool) ((real_of_num:num->real)1)
-              ((real_add:real->real->real)
-               ((real_abs:real->real) (a:real))
-              ((real_abs:real->real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real)))) /\
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))))
-              ((real_of_num:num->real)1) [317]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,194,241,240,316;
-              ?(c:real).
-                  (real_le:real->real->bool) (c:real)
-                  ((real_add:real->real->real)
-                   ((real_abs:real->real) (a:real))
-                  ((real_abs:real->real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (k:num))
-                  (x:real)))) /\
-                  (real_lt:real->real->bool)
-                  ((real_abs:real->real)
-                  ((real_sub:real->real->real) (a:real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (k:num))
-                  (x:real))))
-                  (c:real) [318]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&1")),8,7,6,4,3,18,29,123,194,241,240,317;
-              ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-               (a:real)
-               ==> (real_le:real->real->bool)
-                   ((real_of_num:num->real)0)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   (x:real))) /\
-              ((real_lt:real->real->bool) (a:real)
-               ((real_of_num:num->real)0)
-               ==> (real_le:real->real->bool)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (k:num))
-                   (x:real))
-                   ((real_of_num:num->real)0)) [319]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma4 =\n  REAL_ARITH\n    (parse_term\n       \"!a b c. c <= abs(a) + abs(b) /\\\\ abs(a - b) < c ==>\\n             (&0 < a ==> &0 <= b) /\\\\ (a < &0 ==> b <= &0)\") in\nMATCH_MP_TAC lemma4"),8,7,6,4,3,18,29,123,194,241,240,318;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              (x:real))) [320]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_OPPSIGN]),8,7,6,4,3,18,29,123,194,241,240,319;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_mul:real->real->real) (a:real) (x:real))) [321]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [AC REAL_MUL_AC (parse_term "a * b * c = b * (a * c)")]),8,7,6,4,3,18,29,123,194,241,240,320;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (k:num)) /\
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_of_num:num->real)0))
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (k:num))
-              ((real_mul:real->real->real) ((real_of_num:num->real)1)
-              ((real_mul:real->real->real) (a:real) (x:real)))) [322]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_POW2; REAL_MUL_RZERO; REAL_MUL_LID]),8,7,6,4,3,18,29,123,194,241,240,321;
-              ?(x':real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (x':real) /\
-                  (real_le:real->real->bool)
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_of_num:num->real)0))
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_mul:real->real->real)
-                   ((real_of_num:num->real)1)
-                  ((real_mul:real->real->real) (a:real) (x:real)))) [323]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow k")),8,7,6,4,3,18,29,123,194,241,240,322;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) ((real_of_num:num->real)1)
-              ((real_mul:real->real->real) (a:real) (x:real))) [324]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,194,241,240,323;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_inv:real->real) (x:real))
-               (x:real))
-              ((real_mul:real->real->real) (a:real) (x:real))) [325]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM]),8,6,293,292,291,290,289,288,287,286,307;
+              (?m. a = (real_of_num m) \/ a = real_neg (real_of_num m))
+              ==> real_le (real_of_num 1) (real_abs a) [308]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (CHOOSE_THEN (DISJ_CASES_THEN SUBST_ALL_TAC))),8,6,4,3,18,29,123,193,238,237,269,285;
+              real_le (real_of_num 1) (real_abs a) [309]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "?m. (a = &m) \\/ (a = -- (&m))")),8,7,6,4,3,18,29,123,193,238,237,308;
+              real_le (real_abs a)
+              (real_add (real_abs a)
+              (real_abs (real_mul (real_pow (real_of_num 2) k) x))) [310]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_LE_ADDR; REAL_ABS_POS]),8,7,6,4,3,18,29,123,193,238,237;
+              real_le (real_of_num 1) (real_abs a) /\
+              real_le (real_abs a)
+              (real_add (real_abs a)
+              (real_abs (real_mul (real_pow (real_of_num 2) k) x))) [311]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,193,238,237,309,310;
+              ?y.
+                  real_le (real_of_num 1) y /\
+                  real_le y
+                  (real_add (real_abs a)
+                  (real_abs (real_mul (real_pow (real_of_num 2) k) x))) [312]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(a)")),8,7,6,4,3,18,29,123,193,238,237,311;
+              real_le (real_of_num 1)
+              (real_add (real_abs a)
+              (real_abs (real_mul (real_pow (real_of_num 2) k) x))) [313]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,7,6,4,3,18,29,123,193,238,237,312;
+              real_le (real_of_num 1)
+              (real_add (real_abs a)
+              (real_abs (real_mul (real_pow (real_of_num 2) k) x))) /\
+              real_lt
+              (real_abs
+              (real_sub a (real_mul (real_pow (real_of_num 2) k) x)))
+              (real_of_num 1) [314]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,193,238,237,313;
+              ?c.
+                  real_le c
+                  (real_add (real_abs a)
+                  (real_abs (real_mul (real_pow (real_of_num 2) k) x))) /\
+                  real_lt
+                  (real_abs
+                  (real_sub a
+                  (real_mul (real_pow (real_of_num 2) k) x)))
+                  c [315]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&1")),8,7,6,4,3,18,29,123,193,238,237,314;
+              (real_lt (real_of_num 0) a
+               ==> real_le (real_of_num 0)
+                   (real_mul (real_pow (real_of_num 2) k) x)) /\
+              (real_lt a (real_of_num 0)
+               ==> real_le (real_mul (real_pow (real_of_num 2) k) x)
+                   (real_of_num 0)) [316]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma4 =\n  REAL_ARITH\n    (parse_term\n       \"!a b c. c <= abs(a) + abs(b) /\\\\ abs(a - b) < c ==>\\n             (&0 < a ==> &0 <= b) /\\\\ (a < &0 ==> b <= &0)\") in\nMATCH_MP_TAC lemma4"),8,7,6,4,3,18,29,123,193,238,237,315;
+              real_le (real_of_num 0)
+              (real_mul a (real_mul (real_pow (real_of_num 2) k) x)) [317]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_OPPSIGN]),8,7,6,4,3,18,29,123,193,238,237,316;
+              real_le (real_of_num 0)
+              (real_mul (real_pow (real_of_num 2) k) (real_mul a x)) [318]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [AC REAL_MUL_AC (parse_term "a * b * c = b * (a * c)")]),8,7,6,4,3,18,29,123,193,238,237,317;
+              real_lt (real_of_num 0) (real_pow (real_of_num 2) k) /\
+              real_le
+              (real_mul (real_pow (real_of_num 2) k) (real_of_num 0))
+              (real_mul (real_pow (real_of_num 2) k)
+              (real_mul (real_of_num 1) (real_mul a x))) [319]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_POW2; REAL_MUL_RZERO; REAL_MUL_LID]),8,7,6,4,3,18,29,123,193,238,237,318;
+              ?x'.
+                  real_lt (real_of_num 0) x' /\
+                  real_le (real_mul x' (real_of_num 0))
+                  (real_mul x'
+                  (real_mul (real_of_num 1) (real_mul a x))) [320]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&2 pow k")),8,7,6,4,3,18,29,123,193,238,237,319;
+              real_le (real_of_num 0)
+              (real_mul (real_of_num 1) (real_mul a x)) [321]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,193,238,237,320;
+              real_le (real_of_num 0)
+              (real_mul (real_mul (real_inv x) x) (real_mul a x)) [322]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
   (fun th ->
-     GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [MATCH_MP REAL_MUL_LINV th])),8,7,6,4,3,18,29,123,194,241,240,324;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_pow:real->num->real) ((real_of_num:num->real)2)
-              (n:num)) /\
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_inv:real->real) (x:real))
-               (x:real))
-              ((real_mul:real->real->real) (a:real) (x:real))) [326]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MATCH_MP REAL_LT_IMP_LE (SPEC_ALL REAL_LT_POW2)]),8,7,6,4,3,18,29,123,194,241,240,325;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real)
-                ((real_inv:real->real) (x:real))
-               (x:real))
-              ((real_mul:real->real->real) (a:real) (x:real)))) [327]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),8,7,6,4,3,18,29,123,194,241,240,326;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (x:real) (x:real))
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))) [328]
+     GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [MATCH_MP REAL_MUL_LINV th])),8,7,6,4,3,18,29,123,193,238,237,321;
+              real_le (real_of_num 0) (real_pow (real_of_num 2) n) /\
+              real_le (real_of_num 0)
+              (real_mul (real_mul (real_inv x) x) (real_mul a x)) [323]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MATCH_MP REAL_LT_IMP_LE (SPEC_ALL REAL_LT_POW2)]),8,7,6,4,3,18,29,123,193,238,237,322;
+              real_le (real_of_num 0)
+              (real_mul (real_pow (real_of_num 2) n)
+              (real_mul (real_mul (real_inv x) x) (real_mul a x))) [324]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),8,7,6,4,3,18,29,123,193,238,237,323;
+              real_le (real_of_num 0)
+              (real_mul (real_mul x x)
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [325]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
-  [AC REAL_MUL_AC (parse_term "(a * b) * c * d * e = d * (e * a) * c * b")]),8,7,6,4,3,18,29,123,194,241,240,327;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (x:real) (x:real))
-              ((real_of_num:num->real)0))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (x:real) (x:real))
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))) [329]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RZERO]),8,7,6,4,3,18,29,123,194,241,240,328;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (x:real) (x:real)) /\
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (x:real) (x:real))
-              ((real_of_num:num->real)0))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (x:real) (x:real))
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))) [330]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_SQUARE]),8,7,6,4,3,18,29,123,194,241,240,329;
-              ?(x':real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (x':real) /\
-                  (real_le:real->real->bool)
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_of_num:num->real)0))
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_mul:real->real->real) (a:real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (n:num))
-                  ((real_inv:real->real) (x:real))))) [331]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "x * x")),8,7,6,4,3,18,29,123,194,241,240,330;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))) [332]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,194,241,240,331;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (a:real) (b:real)) /\
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))) [333]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,194,241,240,332;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (a:real) (b:real))
-              ((real_mul:real->real->real) (a:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))) [334]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),8,7,6,4,3,18,29,123,194,241,240,333;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (a:real) (a:real))
-              ((real_mul:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))) [335]
+  [AC REAL_MUL_AC (parse_term "(a * b) * c * d * e = d * (e * a) * c * b")]),8,7,6,4,3,18,29,123,193,238,237,324;
+              real_le (real_mul (real_mul x x) (real_of_num 0))
+              (real_mul (real_mul x x)
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [326]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RZERO]),8,7,6,4,3,18,29,123,193,238,237,325;
+              real_lt (real_of_num 0) (real_mul x x) /\
+              real_le (real_mul (real_mul x x) (real_of_num 0))
+              (real_mul (real_mul x x)
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [327]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_SQUARE]),8,7,6,4,3,18,29,123,193,238,237,326;
+              ?x'.
+                  real_lt (real_of_num 0) x' /\
+                  real_le (real_mul x' (real_of_num 0))
+                  (real_mul x'
+                  (real_mul a
+                  (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [328]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "x * x")),8,7,6,4,3,18,29,123,193,238,237,327;
+              real_le (real_of_num 0)
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))) [329]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,193,238,237,328;
+              real_le (real_of_num 0) (real_mul a b) /\
+              real_le (real_of_num 0)
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))) [330]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,4,3,18,29,123,193,238,237,329;
+              real_le (real_of_num 0)
+              (real_mul (real_mul a b)
+              (real_mul a
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [331]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),8,7,6,4,3,18,29,123,193,238,237,330;
+              real_le (real_of_num 0)
+              (real_mul (real_mul a a)
+              (real_mul b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [332]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
-  [AC REAL_MUL_AC (parse_term "(a * b) * c * d = (a * c) * (b * d)")]),8,7,6,4,3,18,29,123,194,241,240,334;
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (a:real) (a:real))
-              ((real_of_num:num->real)0))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (a:real) (a:real))
-              ((real_mul:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))) [336]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RZERO]),8,7,6,4,3,18,29,123,194,241,240,335;
-              (real_lt:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (a:real) (a:real)) /\
-              (real_le:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (a:real) (a:real))
-              ((real_of_num:num->real)0))
-              ((real_mul:real->real->real)
-               ((real_mul:real->real->real) (a:real) (a:real))
-              ((real_mul:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))) [337]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_SQUARE]),8,7,6,4,3,18,29,123,194,241,240,336;
-              ?(x':real).
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (x':real) /\
-                  (real_le:real->real->bool)
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_of_num:num->real)0))
-                  ((real_mul:real->real->real) (x':real)
-                  ((real_mul:real->real->real) (b:real)
-                  ((real_mul:real->real->real)
-                   ((real_pow:real->num->real)
-                    ((real_of_num:num->real)2)
-                   (n:num))
-                  ((real_inv:real->real) (x:real))))) [338]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a * a")),8,7,6,4,3,18,29,123,194,241,240,337;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))) [339]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,194,241,240,338;
-              (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real))))
-              ==> ((real_lt:real->real->bool)
-                   ((real_of_num:num->real)0)
-                   (b:real)
-                   ==> (real_le:real->real->bool)
-                       ((real_of_num:num->real)0)
-                       ((real_mul:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_of_num:num->real)2)
-                        (n:num))
-                       ((real_inv:real->real) (x:real)))) /\
-                  ((real_lt:real->real->bool) (b:real)
-                   ((real_of_num:num->real)0)
-                   ==> (real_le:real->real->bool)
-                       ((real_mul:real->real->real)
-                        ((real_pow:real->num->real)
-                         ((real_of_num:num->real)2)
-                        (n:num))
-                       ((real_inv:real->real) (x:real)))
-                       ((real_of_num:num->real)0)) [340]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_OPPSIGN]),8,7,6,4,3,18,29,123,194,241,240;
-              ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-               (b:real)
-               ==> (real_le:real->real->bool)
-                   ((real_of_num:num->real)0)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (n:num))
-                   ((real_inv:real->real) (x:real)))) /\
-              ((real_lt:real->real->bool) (b:real)
-               ((real_of_num:num->real)0)
-               ==> (real_le:real->real->bool)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (n:num))
-                   ((real_inv:real->real) (x:real)))
-                   ((real_of_num:num->real)0)) [341]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&0 <= b * (&2 pow n * inv x)") MP_TAC),8,7,6,4,3,18,29,123,194,241,240,339,340;
-              ((real_le:real->real->bool)
-               ((real_abs:real->real) (b:real))
-               ((real_of_num:num->real)1) /\
-               (real_lt:real->real->bool) ((real_of_num:num->real)0)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (n:num))
-               ((real_inv:real->real) (x:real)))) /\
-               (real_lt:real->real->bool)
-               ((real_abs:real->real)
-               ((real_mul:real->real->real)
-                ((real_pow:real->num->real) ((real_of_num:num->real)2)
-                (n:num))
-               ((real_inv:real->real) (x:real))))
-               ((real_of_num:num->real)1)) /\
-              ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-               (b:real)
-               ==> (real_le:real->real->bool)
-                   ((real_of_num:num->real)0)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (n:num))
-                   ((real_inv:real->real) (x:real)))) /\
-              ((real_lt:real->real->bool) (b:real)
-               ((real_of_num:num->real)0)
-               ==> (real_le:real->real->bool)
-                   ((real_mul:real->real->real)
-                    ((real_pow:real->num->real)
-                     ((real_of_num:num->real)2)
-                    (n:num))
-                   ((real_inv:real->real) (x:real)))
-                   ((real_of_num:num->real)0)) [342]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,194,241,240,271,341;
-              (real_lt:real->real->bool)
-              ((real_abs:real->real)
-              ((real_sub:real->real->real) (b:real)
-              ((real_mul:real->real->real)
-               ((real_pow:real->num->real) ((real_of_num:num->real)2)
-               (n:num))
-              ((real_inv:real->real) (x:real)))))
-              ((real_of_num:num->real)1) [343]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma3 =\n  REAL_ARITH\n    (parse_term\n       \"(abs(x) <= &1 /\\\\ &0 < abs(y) /\\\\ abs(y) < &1) /\\\\\\n     (&0 < x ==> &0 <= y) /\\\\ (x < &0 ==> y <= &0)\\n      ==> abs(x - y) < &1\") in\nMATCH_MP_TAC lemma3"),8,7,6,4,3,18,29,123,194,241,240,342;
+  [AC REAL_MUL_AC (parse_term "(a * b) * c * d = (a * c) * (b * d)")]),8,7,6,4,3,18,29,123,193,238,237,331;
+              real_le (real_mul (real_mul a a) (real_of_num 0))
+              (real_mul (real_mul a a)
+              (real_mul b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [333]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RZERO]),8,7,6,4,3,18,29,123,193,238,237,332;
+              real_lt (real_of_num 0) (real_mul a a) /\
+              real_le (real_mul (real_mul a a) (real_of_num 0))
+              (real_mul (real_mul a a)
+              (real_mul b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [334]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_SQUARE]),8,7,6,4,3,18,29,123,193,238,237,333;
+              ?x'.
+                  real_lt (real_of_num 0) x' /\
+                  real_le (real_mul x' (real_of_num 0))
+                  (real_mul x'
+                  (real_mul b
+                  (real_mul (real_pow (real_of_num 2) n) (real_inv x)))) [335]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a * a")),8,7,6,4,3,18,29,123,193,238,237,334;
+              real_le (real_of_num 0)
+              (real_mul b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x))) [336]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LCANCEL_IMP),8,7,6,4,3,18,29,123,193,238,237,335;
+              real_le (real_of_num 0)
+              (real_mul b
+              (real_mul (real_pow (real_of_num 2) n) (real_inv x)))
+              ==> (real_lt (real_of_num 0) b
+                   ==> real_le (real_of_num 0)
+                       (real_mul (real_pow (real_of_num 2) n)
+                       (real_inv x))) /\
+                  (real_lt b (real_of_num 0)
+                   ==> real_le
+                       (real_mul (real_pow (real_of_num 2) n)
+                       (real_inv x))
+                       (real_of_num 0)) [337]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_OPPSIGN]),8,7,6,4,3,18,29,123,193,238,237;
+              (real_lt (real_of_num 0) b
+               ==> real_le (real_of_num 0)
+                   (real_mul (real_pow (real_of_num 2) n) (real_inv x))) /\
+              (real_lt b (real_of_num 0)
+               ==> real_le
+                   (real_mul (real_pow (real_of_num 2) n) (real_inv x))
+                   (real_of_num 0)) [338]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&0 <= b * (&2 pow n * inv x)") MP_TAC),8,7,6,4,3,18,29,123,193,238,237,336,337;
+              (real_le (real_abs b) (real_of_num 1) /\
+               real_lt (real_of_num 0)
+               (real_abs
+               (real_mul (real_pow (real_of_num 2) n) (real_inv x))) /\
+               real_lt
+               (real_abs
+               (real_mul (real_pow (real_of_num 2) n) (real_inv x)))
+               (real_of_num 1)) /\
+              (real_lt (real_of_num 0) b
+               ==> real_le (real_of_num 0)
+                   (real_mul (real_pow (real_of_num 2) n) (real_inv x))) /\
+              (real_lt b (real_of_num 0)
+               ==> real_le
+                   (real_mul (real_pow (real_of_num 2) n) (real_inv x))
+                   (real_of_num 0)) [339]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,4,3,18,29,123,193,238,237,268,338;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),8,7,6,4,3,18,29,123,194,241,240,343;
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma3 =\n  REAL_ARITH\n    (parse_term\n       \"(abs(x) <= &1 /\\\\ &0 < abs(y) /\\\\ abs(y) < &1) /\\\\\\n     (&0 < x ==> &0 <= y) /\\\\ (x < &0 ==> y <= &0)\\n      ==> abs(x - y) < &1\") in\nMATCH_MP_TAC lemma3"),8,7,6,4,3,18,29,123,193,238,237,339;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(b) <= &1 /\\ &0 <= a * b") STRIP_ASSUME_TAC),8,7,6,4,3,18,29,123,194,238,239;
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "abs(b) <= &1 /\\ &0 <= a * b") STRIP_ASSUME_TAC),8,7,6,4,3,18,29,123,193,235,236;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (DISJ_CASES_TAC (SPECL [parse_term "e:num"; parse_term "n + k:num"] LET_CASES)),8,7,6,4,3,18,29,123,124,193;
-        (real_le:real->real->bool)
-        ((real_add:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (e:num))
-        ((real_of_num:num->real)1))
-        ((real_abs:real->real) (a:real)) \/
-        (real_pow:real->num->real) ((real_of_num:num->real)2) (e:num) =
-        (real_abs:real->real) (a:real)
-        ==> (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) (b:real)
-            ((real_mul:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (n:num))
-            ((real_inv:real->real) (x:real)))))
-            ((real_of_num:num->real)1) [344]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (DISJ_CASES_TAC (SPECL [parse_term "e:num"; parse_term "n + k:num"] LET_CASES)),8,7,6,4,3,18,29,123,124,192;
+        real_le (real_add (real_pow (real_of_num 2) e) (real_of_num 1))
+        (real_abs a) \/
+        real_pow (real_of_num 2) e = real_abs a
+        ==> real_lt
+            (real_abs
+            (real_sub b
+            (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+            (real_of_num 1) [340]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN MP_TAC)),8,7,6,4,3,18,29,66,122;
-        (real_le:real->real->bool)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (e:num))
-        ((real_abs:real->real) (a:real))
-        ==> (real_le:real->real->bool)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (e:num))
-            ((real_of_num:num->real)1))
-            ((real_abs:real->real) (a:real)) \/
-            (real_pow:real->num->real) ((real_of_num:num->real)2)
-            (e:num) =
-            (real_abs:real->real) (a:real)
-        ==> (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) (b:real)
-            ((real_mul:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (n:num))
-            ((real_inv:real->real) (x:real)))))
-            ((real_of_num:num->real)1) [345]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),8,7,6,4,3,18,29,344;
-        (real_lt:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (b:real)
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (n:num))
-        ((real_inv:real->real) (x:real)))))
-        ((real_of_num:num->real)1) [346] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(&2 pow e + &1 <= abs(a)) \\/ (&2 pow e = abs(a))")
-  MP_TAC),8,7,6,5,4,3,18,29,65,344;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),8,7,6,5,4,3,18,29,346;
-      (real_lt:real->real->bool)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real) (b:real)
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_inv:real->real) (x:real)))))
-      ((real_of_num:num->real)1) [347]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(x = &0)") ASSUME_TAC),8,7,6,5,4,3,18,27,28;
+        real_le (real_pow (real_of_num 2) e) (real_abs a)
+        ==> real_le
+            (real_add (real_pow (real_of_num 2) e) (real_of_num 1))
+            (real_abs a) \/
+            real_pow (real_of_num 2) e = real_abs a
+        ==> real_lt
+            (real_abs
+            (real_sub b
+            (real_mul (real_pow (real_of_num 2) n) (real_inv x))))
+            (real_of_num 1) [341]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),8,7,6,4,3,18,29,340;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(&2 pow e + &1 <= abs(a)) \\/ (&2 pow e = abs(a))")
+  MP_TAC),8,7,6,5,4,3,18,29,65,340;
     qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),8,7,6,5,4,3,18,347;
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(x = &0)") ASSUME_TAC),8,7,6,5,4,3,18,27,28;
   qed
     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(a = &0)") ASSUME_TAC),8,7,6,5,4,3,16,17;
 qed
@@ -10965,899 +9152,101 @@ let STEPS_EXP_4 = Miz3_inline.prove
   ("@binding:Library/calc_real.ml:1151:4:STEPS_EXP_4:0", {miz|parameter s x be real;
 parameter t be num->real;
 parameter n be num;
-(real_le:real->real->bool) ((real_abs:real->real) (x:real))
-((real_of_num:num->real)1) /\
-(real_lt:real->real->bool)
-((real_abs:real->real)
-((real_sub:real->real->real) (s:real)
-((real_mul:real->real->real)
- ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-(x:real))))
-((real_of_num:num->real)1) /\
-(t:num->real) 0 =
-(real_pow:real->num->real) ((real_of_num:num->real)2) (n:num) /\
-(!(k:num).
-     (SUC:num->num) (k:num) < 4
-     ==> (real_le:real->real->bool)
-         ((real_mul:real->real->real) ((real_of_num:num->real)2)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real)
-          ((real_mul:real->real->real)
-           ((t:num->real) ((SUC:num->num) (k:num)))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_of_num:num->real)((SUC:num->num) (k:num)))))
-         ((real_mul:real->real->real) (s:real) ((t:num->real) (k:num))))))
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_of_num:num->real)((SUC:num->num) (k:num)))))
-==> (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real)
-     ((psum:num#num->(num->real)->real) (0,4) (t:num->real))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((psum:num#num->(num->real)->real) (0,4)
-    (\(i:num).
-         (real_div:real->real->real)
-         ((real_pow:real->num->real) (x:real) (i:num))
-         ((real_of_num:num->real)((FACT:num->num) (i:num))))))))
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_of_num:num->real)4)) [1]
+abs x <= &1 /\
+abs (s - &2 pow n * x) < &1 /\
+t 0 = &2 pow n /\
+(forall k.
+     SUC k < 4
+     ==> &2 * abs (t (SUC k) * &2 pow n * &(SUC k) - s * t k) <=
+         &2 pow n * &(SUC k))
+==> abs (sum (0,4) t - &2 pow n * sum (0,4) (\i. x pow i / &(FACT i))) <=
+    &2 * &4
 proof
-  (real_le:real->real->bool)
-  ((real_mul:real->real->real) ((real_of_num:num->real)2)
-  ((real_abs:real->real)
-  ((real_sub:real->real->real)
-   ((real_mul:real->real->real) ((t:num->real) 3)
-   ((real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-   ((real_of_num:num->real)3)))
-  ((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
-  ((real_mul:real->real->real)
-   ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-  ((real_of_num:num->real)3))
-  ==> (real_le:real->real->bool)
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real)
-       ((real_mul:real->real->real) ((t:num->real) 2)
-       ((real_mul:real->real->real)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-       ((real_of_num:num->real)2)))
-      ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_of_num:num->real)2))
-  ==> (real_le:real->real->bool)
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real)
-       ((real_mul:real->real->real) ((t:num->real) 1)
-       ((real_mul:real->real->real)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-       ((real_of_num:num->real)1)))
-      ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_of_num:num->real)1))
-  ==> (t:num->real) 0 =
-      (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
-  ==> (real_lt:real->real->bool)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real) (s:real)
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      (x:real))))
-      ((real_of_num:num->real)1)
-  ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-      ((real_of_num:num->real)1)
-  ==> (real_le:real->real->bool)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real)
-       ((psum:num#num->(num->real)->real) (0,4) (t:num->real))
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((psum:num#num->(num->real)->real) (0,4)
-      (\(i:num).
-           (real_div:real->real->real)
-           ((real_pow:real->num->real) (x:real) (i:num))
-           ((real_of_num:num->real)((FACT:num->num) (i:num))))))))
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      ((real_of_num:num->real)4)) [2]
+  abs x <= &1 /\
+  abs (s - &2 pow n * x) < &1 /\
+  t 0 = &2 pow n /\
+  (&2 * abs (t 1 * &2 pow n * &1 - s * t 0) <= &2 pow n * &1 /\
+   &2 * abs (t 2 * &2 pow n * &2 - s * t 1) <= &2 pow n * &2) /\
+  &2 * abs (t 3 * &2 pow n * &3 - s * t 2) <= &2 pow n * &3
+  ==> abs (sum (0,4) t - &2 pow n * sum (0,4) (\i. x pow i / &(FACT i))) <=
+      &2 * &4 [sufficient2]
   proof
-    assume (real_le:real->real->bool)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real)
-           ((real_sub:real->real->real)
-            ((real_mul:real->real->real) ((t:num->real) 3)
-            ((real_mul:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (n:num))
-            ((real_of_num:num->real)3)))
-           ((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num))
-           ((real_of_num:num->real)3)) [3];
-    assume (real_le:real->real->bool)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real)
-           ((real_sub:real->real->real)
-            ((real_mul:real->real->real) ((t:num->real) 2)
-            ((real_mul:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (n:num))
-            ((real_of_num:num->real)2)))
-           ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num))
-           ((real_of_num:num->real)2)) [4];
-    assume (real_le:real->real->bool)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           ((real_abs:real->real)
-           ((real_sub:real->real->real)
-            ((real_mul:real->real->real) ((t:num->real) 1)
-            ((real_mul:real->real->real)
-             ((real_pow:real->num->real) ((real_of_num:num->real)2)
-             (n:num))
-            ((real_of_num:num->real)1)))
-           ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num))
-           ((real_of_num:num->real)1)) [5];
-    assume (t:num->real) 0 =
-           (real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num) [6];
-    assume (real_lt:real->real->bool)
-           ((real_abs:real->real)
-           ((real_sub:real->real->real) (s:real)
-           ((real_mul:real->real->real)
-            ((real_pow:real->num->real) ((real_of_num:num->real)2)
-            (n:num))
-           (x:real))))
-           ((real_of_num:num->real)1) [7];
-    assume (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-           ((real_of_num:num->real)1) [8];
-    ((real_le:real->real->bool) ((real_abs:real->real) (x:real))
-     ((real_of_num:num->real)1) /\
-     (real_lt:real->real->bool)
-     ((real_abs:real->real)
-     ((real_sub:real->real->real) (s:real)
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     (x:real))))
-     ((real_of_num:num->real)1) /\
-     (t:num->real) 0 =
-     (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
-     ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-         ((real_of_num:num->real)1) /\
-         (real_lt:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) (s:real)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         (x:real))))
-         ((real_of_num:num->real)1) /\
-         (real_le:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) ((t:num->real) 0)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) 0)
-         ((real_of_num:num->real)((FACT:num->num) 0))))))
-         ((real_of_num:num->real)0))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) ((t:num->real) 0)
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (n:num))
-        ((real_div:real->real->real)
-         ((real_pow:real->num->real) (x:real) 0)
-        ((real_of_num:num->real)((FACT:num->num) 0))))))
-        ((real_of_num:num->real)0) [9]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,3;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real) ((t:num->real) 0)
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) 0)
-    ((real_of_num:num->real)((FACT:num->num) 0))))))
-    ((real_of_num:num->real)0) [10]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (DISCH_ALL STEP_EXP_0)),8,7,6,5,4,3,9;
-    ((real_le:real->real->bool)
-     ((real_mul:real->real->real) ((real_of_num:num->real)2)
-     ((real_abs:real->real)
-     ((real_sub:real->real->real)
-      ((real_mul:real->real->real) ((t:num->real) 1)
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_of_num:num->real)1)))
-     ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_of_num:num->real)1))
-     ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-         ((real_of_num:num->real)1) /\
-         (real_lt:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) (s:real)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         (x:real))))
-         ((real_of_num:num->real)1) /\
-         (t:num->real) 0 =
-         (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
-     ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-         ((real_of_num:num->real)1) /\
-         (real_lt:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) (s:real)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         (x:real))))
-         ((real_of_num:num->real)1) /\
-         (real_le:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) ((t:num->real) 1)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) 1)
-         ((real_of_num:num->real)((FACT:num->num) 1))))))
-         ((real_div:real->real->real) ((real_of_num:num->real)3)
-         ((real_of_num:num->real)2)))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (n:num))
-        ((real_div:real->real->real)
-         ((real_pow:real->num->real) (x:real) (0 + 1))
-        ((real_of_num:num->real)((FACT:num->num) (0 + 1)))))))
-        ((real_div:real->real->real) ((real_of_num:num->real)3)
-        ((real_of_num:num->real)2)) [11]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ADD_CLAUSES]),8,7,6,5,4,3;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 1))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 1)))))))
-    ((real_div:real->real->real) ((real_of_num:num->real)3)
-    ((real_of_num:num->real)2)) [12]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (DISCH_ALL STEP_EXP_1)),8,7,6,5,4,3,11;
-    ((real_le:real->real->bool)
-     ((real_mul:real->real->real) ((real_of_num:num->real)2)
-     ((real_abs:real->real)
-     ((real_sub:real->real->real)
-      ((real_mul:real->real->real) ((t:num->real) 1)
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_of_num:num->real)1)))
-     ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_of_num:num->real)1))
-     ==> (real_le:real->real->bool)
-         ((real_mul:real->real->real) ((real_of_num:num->real)2)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real)
-          ((real_mul:real->real->real) ((t:num->real) 2)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_of_num:num->real)2)))
-         ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_of_num:num->real)2))
-     ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-         ((real_of_num:num->real)1) /\
-         (real_lt:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) (s:real)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         (x:real))))
-         ((real_of_num:num->real)1) /\
-         (t:num->real) 0 =
-         (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
-     ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-         ((real_of_num:num->real)1) /\
-         (real_lt:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) (s:real)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         (x:real))))
-         ((real_of_num:num->real)1) /\
-         (real_le:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) ((t:num->real) 2)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) 2)
-         ((real_of_num:num->real)((FACT:num->num) 2))))))
-         ((real_div:real->real->real) ((real_of_num:num->real)5)
-         ((real_of_num:num->real)2)))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (n:num))
-        ((real_div:real->real->real)
-         ((real_pow:real->num->real) (x:real) (0 + 2))
-        ((real_of_num:num->real)((FACT:num->num) (0 + 2)))))))
-        ((real_div:real->real->real) ((real_of_num:num->real)5)
-        ((real_of_num:num->real)2)) [13]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ADD_CLAUSES]),8,7,6,5,4,3;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 2))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 2)))))))
-    ((real_div:real->real->real) ((real_of_num:num->real)5)
-    ((real_of_num:num->real)2)) [14]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (DISCH_ALL STEP_EXP_2)),8,7,6,5,4,3,13;
-    ((real_le:real->real->bool)
-     ((real_mul:real->real->real) ((real_of_num:num->real)2)
-     ((real_abs:real->real)
-     ((real_sub:real->real->real)
-      ((real_mul:real->real->real) ((t:num->real) 3)
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_of_num:num->real)3)))
-     ((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_of_num:num->real)3))
-     ==> (real_le:real->real->bool)
-         ((real_mul:real->real->real) ((real_of_num:num->real)2)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real)
-          ((real_mul:real->real->real) ((t:num->real) 1)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_of_num:num->real)1)))
-         ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_of_num:num->real)1))
-     ==> (real_le:real->real->bool)
-         ((real_mul:real->real->real) ((real_of_num:num->real)2)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real)
-          ((real_mul:real->real->real) ((t:num->real) 2)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real) ((real_of_num:num->real)2)
-           (n:num))
-          ((real_of_num:num->real)2)))
-         ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_of_num:num->real)2))
-     ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-         ((real_of_num:num->real)1) /\
-         (real_lt:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) (s:real)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         (x:real))))
-         ((real_of_num:num->real)1) /\
-         (t:num->real) 0 =
-         (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
-     ==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-         ((real_of_num:num->real)1) /\
-         (real_lt:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) (s:real)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         (x:real))))
-         ((real_of_num:num->real)1) /\
-         (real_le:real->real->bool)
-         ((real_abs:real->real)
-         ((real_sub:real->real->real) ((t:num->real) 3)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) 3)
-         ((real_of_num:num->real)((FACT:num->num) 3))))))
-         ((real_div:real->real->real) ((real_of_num:num->real)7)
-         ((real_of_num:num->real)3)))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (n:num))
-        ((real_div:real->real->real)
-         ((real_pow:real->num->real) (x:real) (0 + 3))
-        ((real_of_num:num->real)((FACT:num->num) (0 + 3)))))))
-        ((real_div:real->real->real) ((real_of_num:num->real)7)
-        ((real_of_num:num->real)3)) [15]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ADD_CLAUSES]),8,7,6,5,4,3;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 3))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 3)))))))
-    ((real_div:real->real->real) ((real_of_num:num->real)7)
-    ((real_of_num:num->real)3)) [16]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (DISCH_ALL STEP_EXP_3)),8,7,6,5,4,3,15;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) 0)
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) 0)
-     ((real_of_num:num->real)((FACT:num->num) 0)))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 1))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 1))))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 2))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 2))))))
-    ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 3))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 3))))))))))
-    ((real_add:real->real->real) ((real_of_num:num->real)0)
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)3)
-     ((real_of_num:num->real)2))
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)5)
-     ((real_of_num:num->real)2))
-    ((real_div:real->real->real) ((real_of_num:num->real)7)
-    ((real_of_num:num->real)3))))) [17] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 4 (REPEAT
-  (then_
-     (then_
-        (MATCH_MP_TAC
-           (REAL_LE_IMP
-              (REAL_ARITH (parse_term "abs(a + b) <= abs(a) + abs(b)"))))
-        (MATCH_MP_TAC REAL_LE_ADD2)) CONJ_TAC)),8,7,6,5,4,3,10,12,14,16;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) 0)
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) 0)
-     ((real_of_num:num->real)((FACT:num->num) 0)))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 1))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 1))))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 2))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 2))))))
-    ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 3))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 3))))))))))
-    ((real_add:real->real->real) ((real_of_num:num->real)0)
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)3)
-     ((real_of_num:num->real)2))
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)5)
-     ((real_of_num:num->real)2))
-    ((real_div:real->real->real) ((real_of_num:num->real)7)
-    ((real_of_num:num->real)3))))) /\
-    (T:bool) [18]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),8,7,6,5,4,3,17;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) 0)
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) 0)
-     ((real_of_num:num->real)((FACT:num->num) 0)))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 1))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 1))))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 2))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 2))))))
-    ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 3))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 3))))))))))
-    ((real_add:real->real->real) ((real_of_num:num->real)0)
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)3)
-     ((real_of_num:num->real)2))
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)5)
-     ((real_of_num:num->real)2))
-    ((real_div:real->real->real) ((real_of_num:num->real)7)
-    ((real_of_num:num->real)3))))) /\
-    (real_le:real->real->bool)
-    ((real_add:real->real->real) ((real_of_num:num->real)0)
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)3)
-     ((real_of_num:num->real)2))
-    ((real_add:real->real->real)
-     ((real_div:real->real->real) ((real_of_num:num->real)5)
-     ((real_of_num:num->real)2))
-    ((real_div:real->real->real) ((real_of_num:num->real)7)
-    ((real_of_num:num->real)3)))))
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_of_num:num->real)4)) [19]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC (RAND_CONV REAL_RAT_REDUCE_CONV)),8,7,6,5,4,3,18;
-    ?(y:real).
-        (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_add:real->real->real)
-         ((real_sub:real->real->real) ((t:num->real) 0)
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) 0)
-         ((real_of_num:num->real)((FACT:num->num) 0)))))
-        ((real_add:real->real->real)
-         ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) (0 + 1))
-         ((real_of_num:num->real)((FACT:num->num) (0 + 1))))))
-        ((real_add:real->real->real)
-         ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-         ((real_mul:real->real->real)
-          ((real_pow:real->num->real) ((real_of_num:num->real)2)
-          (n:num))
-         ((real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) (0 + 2))
-         ((real_of_num:num->real)((FACT:num->num) (0 + 2))))))
-        ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-        ((real_mul:real->real->real)
-         ((real_pow:real->num->real) ((real_of_num:num->real)2)
-         (n:num))
-        ((real_div:real->real->real)
-         ((real_pow:real->num->real) (x:real) (0 + 3))
-        ((real_of_num:num->real)((FACT:num->num) (0 + 3))))))))))
-        (y:real) /\
-        (real_le:real->real->bool) (y:real)
-        ((real_mul:real->real->real) ((real_of_num:num->real)2)
-        ((real_of_num:num->real)4)) [20]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&0 + &3 / &2 + &5 / &2 + &7 / &3")),8,7,6,5,4,3,19;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) 0)
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) 0)
-     ((real_of_num:num->real)((FACT:num->num) 0)))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 1))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 1))))))
-    ((real_add:real->real->real)
-     ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 2))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 2))))))
-    ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 3))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 3))))))))))
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_of_num:num->real)4)) [21]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),8,7,6,5,4,3,20;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_add:real->real->real)
-     ((real_add:real->real->real)
-      ((real_add:real->real->real)
-       ((real_sub:real->real->real) ((t:num->real) 0)
-       ((real_mul:real->real->real)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-       ((real_div:real->real->real)
-        ((real_pow:real->num->real) (x:real) 0)
-       ((real_of_num:num->real)((FACT:num->num) 0)))))
-      ((real_sub:real->real->real) ((t:num->real) (0 + 1))
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_div:real->real->real)
-       ((real_pow:real->num->real) (x:real) (0 + 1))
-      ((real_of_num:num->real)((FACT:num->num) (0 + 1)))))))
-     ((real_sub:real->real->real) ((t:num->real) (0 + 2))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 2))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 2)))))))
-    ((real_sub:real->real->real) ((t:num->real) (0 + 3))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 3))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 3))))))))
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_of_num:num->real)4)) [22]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_ADD_ASSOC]),8,7,6,5,4,3,21;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real)
-     ((real_add:real->real->real)
-      ((real_add:real->real->real)
-       ((real_add:real->real->real) ((t:num->real) 0)
-       ((t:num->real) (0 + 1)))
-      ((t:num->real) (0 + 2)))
-     ((t:num->real) (0 + 3)))
-    ((real_add:real->real->real)
-     ((real_add:real->real->real)
-      ((real_add:real->real->real)
-       ((real_mul:real->real->real)
-        ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-       ((real_div:real->real->real)
-        ((real_pow:real->num->real) (x:real) 0)
-       ((real_of_num:num->real)((FACT:num->num) 0))))
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((real_div:real->real->real)
-       ((real_pow:real->num->real) (x:real) (0 + 1))
-      ((real_of_num:num->real)((FACT:num->num) (0 + 1))))))
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_div:real->real->real)
-      ((real_pow:real->num->real) (x:real) (0 + 2))
-     ((real_of_num:num->real)((FACT:num->num) (0 + 2))))))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_div:real->real->real)
-     ((real_pow:real->num->real) (x:real) (0 + 3))
-    ((real_of_num:num->real)((FACT:num->num) (0 + 3))))))))
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_of_num:num->real)4)) [23]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "(a + b) - (c + d) = (a - c) + (b - d)")]),8,7,6,5,4,3,22;
-    (real_le:real->real->bool)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real)
-     ((real_add:real->real->real)
-      ((real_add:real->real->real)
-       ((real_add:real->real->real) ((t:num->real) 0)
-       ((t:num->real) (0 + 1)))
-      ((t:num->real) (0 + 2)))
-     ((t:num->real) (0 + 3)))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_add:real->real->real)
-     ((real_add:real->real->real)
-      ((real_add:real->real->real)
-       ((\(i:num).
-             (real_div:real->real->real)
-             ((real_pow:real->num->real) (x:real) (i:num))
-             ((real_of_num:num->real)((FACT:num->num) (i:num))))
-       0)
-      ((\(i:num).
-            (real_div:real->real->real)
-            ((real_pow:real->num->real) (x:real) (i:num))
-            ((real_of_num:num->real)((FACT:num->num) (i:num))))
-      (0 + 1)))
-     ((\(i:num).
-           (real_div:real->real->real)
-           ((real_pow:real->num->real) (x:real) (i:num))
-           ((real_of_num:num->real)((FACT:num->num) (i:num))))
-     (0 + 2)))
-    ((\(i:num).
-          (real_div:real->real->real)
-          ((real_pow:real->num->real) (x:real) (i:num))
-          ((real_of_num:num->real)((FACT:num->num) (i:num))))
-    (0 + 3))))))
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_of_num:num->real)4)) [24]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ADD_LDISTRIB])),8,7,6,5,4,3,23;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV REAL_SUM_CONV)),8,7,6,5,4,3,24;
-  (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-  ((real_of_num:num->real)1) /\
-  (real_lt:real->real->bool)
-  ((real_abs:real->real)
-  ((real_sub:real->real->real) (s:real)
-  ((real_mul:real->real->real)
-   ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-  (x:real))))
-  ((real_of_num:num->real)1) /\
-  (t:num->real) 0 =
-  (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num) /\
-  ((real_le:real->real->bool)
-   ((real_mul:real->real->real) ((real_of_num:num->real)2)
-   ((real_abs:real->real)
-   ((real_sub:real->real->real)
-    ((real_mul:real->real->real) ((t:num->real) 1)
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_of_num:num->real)1)))
-   ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
-   ((real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-   ((real_of_num:num->real)1)) /\
-   (real_le:real->real->bool)
-   ((real_mul:real->real->real) ((real_of_num:num->real)2)
-   ((real_abs:real->real)
-   ((real_sub:real->real->real)
-    ((real_mul:real->real->real) ((t:num->real) 2)
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_of_num:num->real)2)))
-   ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
-   ((real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-   ((real_of_num:num->real)2))) /\
-  (real_le:real->real->bool)
-  ((real_mul:real->real->real) ((real_of_num:num->real)2)
-  ((real_abs:real->real)
-  ((real_sub:real->real->real)
-   ((real_mul:real->real->real) ((t:num->real) 3)
-   ((real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-   ((real_of_num:num->real)3)))
-  ((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
-  ((real_mul:real->real->real)
-   ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-  ((real_of_num:num->real)3))
-  ==> (real_le:real->real->bool)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real)
-       ((psum:num#num->(num->real)->real) (0,4) (t:num->real))
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((psum:num#num->(num->real)->real) (0,4)
-      (\(i:num).
-           (real_div:real->real->real)
-           ((real_pow:real->num->real) (x:real) (i:num))
-           ((real_of_num:num->real)((FACT:num->num) (i:num))))))))
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      ((real_of_num:num->real)4)) [25]
-    by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
-  (real_le:real->real->bool) ((real_abs:real->real) (x:real))
-  ((real_of_num:num->real)1) /\
-  (real_lt:real->real->bool)
-  ((real_abs:real->real)
-  ((real_sub:real->real->real) (s:real)
-  ((real_mul:real->real->real)
-   ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-  (x:real))))
-  ((real_of_num:num->real)1) /\
-  (t:num->real) 0 =
-  (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num) /\
-  (((T:bool) /\
-    (real_le:real->real->bool)
-    ((real_mul:real->real->real) ((real_of_num:num->real)2)
-    ((real_abs:real->real)
-    ((real_sub:real->real->real)
-     ((real_mul:real->real->real) ((t:num->real) 1)
-     ((real_mul:real->real->real)
-      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-     ((real_of_num:num->real)1)))
-    ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_of_num:num->real)1))) /\
-   (real_le:real->real->bool)
-   ((real_mul:real->real->real) ((real_of_num:num->real)2)
-   ((real_abs:real->real)
-   ((real_sub:real->real->real)
-    ((real_mul:real->real->real) ((t:num->real) 2)
-    ((real_mul:real->real->real)
-     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-    ((real_of_num:num->real)2)))
-   ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
-   ((real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-   ((real_of_num:num->real)2))) /\
-  (real_le:real->real->bool)
-  ((real_mul:real->real->real) ((real_of_num:num->real)2)
-  ((real_abs:real->real)
-  ((real_sub:real->real->real)
-   ((real_mul:real->real->real) ((t:num->real) 3)
-   ((real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-   ((real_of_num:num->real)3)))
-  ((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
-  ((real_mul:real->real->real)
-   ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-  ((real_of_num:num->real)3))
-  ==> (real_le:real->real->bool)
-      ((real_abs:real->real)
-      ((real_sub:real->real->real)
-       ((psum:num#num->(num->real)->real) (0,4) (t:num->real))
-      ((real_mul:real->real->real)
-       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
-      ((psum:num#num->(num->real)->real) (0,4)
-      (\(i:num).
-           (real_div:real->real->real)
-           ((real_pow:real->num->real) (x:real) (i:num))
-           ((real_of_num:num->real)((FACT:num->num) (i:num))))))))
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      ((real_of_num:num->real)4)) [26]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC []),25;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (ONCE_DEPTH_CONV EXPAND_RANGE_CONV)),26;
+    assume abs x <= &1 /\
+    abs (s - &2 pow n * x) < &1 /\
+    t 0 = &2 pow n /\
+    (&2 * abs (t 1 * &2 pow n * &1 - s * t 0) <= &2 pow n * &1 /\
+     &2 * abs (t 2 * &2 pow n * &2 - s * t 1) <= &2 pow n * &2) /\
+    &2 * abs (t 3 * &2 pow n * &3 - s * t 2) <= &2 pow n * &3 [hyp];
+    exists y.
+        abs
+        (t 0 - &2 pow n * x pow 0 / &(FACT 0) +
+         t (0 + 1) - &2 pow n * x pow (0 + 1) / &(FACT (0 + 1)) +
+         t (0 + 2) - &2 pow n * x pow (0 + 2) / &(FACT (0 + 2)) +
+         t (0 + 3) - &2 pow n * x pow (0 + 3) / &(FACT (0 + 3))) <=
+        y /\
+        y <= &2 * &4 [sufficient7]
+    proof
+      take &0 + &3 / &2 + &5 / &2 + &7 / &3;
+      abs (t 0 - &2 pow n * x pow 0 / &(FACT 0)) <= &0 [branch] by (MP_TAC (DISCH_ALL STEP_EXP_0) THEN ASM_REWRITE_TAC []), hyp;
+      abs (t (0 + 1) - &2 pow n * x pow (0 + 1) / &(FACT (0 + 1))) <= &3 / &2 [branch2] by (MP_TAC (DISCH_ALL STEP_EXP_1) THEN ASM_REWRITE_TAC [ADD_CLAUSES]), hyp;
+      abs (t (0 + 2) - &2 pow n * x pow (0 + 2) / &(FACT (0 + 2))) <= &5 / &2 [branch3] by (MP_TAC (DISCH_ALL STEP_EXP_2) THEN ASM_REWRITE_TAC [ADD_CLAUSES]), hyp;
+      abs (t (0 + 3) - &2 pow n * x pow (0 + 3) / &(FACT (0 + 3))) <= &7 / &3 [branch4] by (MP_TAC (DISCH_ALL STEP_EXP_3) THEN ASM_REWRITE_TAC [ADD_CLAUSES]), hyp;
+      abs
+      (t 0 - &2 pow n * x pow 0 / &(FACT 0) +
+       t (0 + 1) - &2 pow n * x pow (0 + 1) / &(FACT (0 + 1)) +
+       t (0 + 2) - &2 pow n * x pow (0 + 2) / &(FACT (0 + 2)) +
+       t (0 + 3) - &2 pow n * x pow (0 + 3) / &(FACT (0 + 3))) <=
+      &0 + &3 / &2 + &5 / &2 + &7 / &3 [sufficient9] by REPEAT
+        (then_
+           (then_
+              (MATCH_MP_TAC
+                 (REAL_LE_IMP
+                    (REAL_ARITH `abs(a + b) <= abs(a) + abs(b)`)))
+              (MATCH_MP_TAC REAL_LE_ADD2)) CONJ_TAC), hyp, branch, branch2, branch3, branch4;
+      abs
+      (t 0 - &2 pow n * x pow 0 / &(FACT 0) +
+       t (0 + 1) - &2 pow n * x pow (0 + 1) / &(FACT (0 + 1)) +
+       t (0 + 2) - &2 pow n * x pow (0 + 2) / &(FACT (0 + 2)) +
+       t (0 + 3) - &2 pow n * x pow (0 + 3) / &(FACT (0 + 3))) <=
+      &0 + &3 / &2 + &5 / &2 + &7 / &3 /\
+      true [sufficient8] by REWRITE_TAC [], sufficient9;
+    qed by CONV_TAC (RAND_CONV REAL_RAT_REDUCE_CONV), hyp, sufficient8;
+    abs
+    (t 0 - &2 pow n * x pow 0 / &(FACT 0) +
+     t (0 + 1) - &2 pow n * x pow (0 + 1) / &(FACT (0 + 1)) +
+     t (0 + 2) - &2 pow n * x pow (0 + 2) / &(FACT (0 + 2)) +
+     t (0 + 3) - &2 pow n * x pow (0 + 3) / &(FACT (0 + 3))) <=
+    &2 * &4 [sufficient6] by MATCH_MP_TAC REAL_LE_TRANS, sufficient7;
+    abs
+    (((t 0 - &2 pow n * x pow 0 / &(FACT 0) +
+       t (0 + 1) - &2 pow n * x pow (0 + 1) / &(FACT (0 + 1))) +
+      t (0 + 2) - &2 pow n * x pow (0 + 2) / &(FACT (0 + 2))) +
+     t (0 + 3) - &2 pow n * x pow (0 + 3) / &(FACT (0 + 3))) <=
+    &2 * &4 [sufficient5] by REWRITE_TAC [GSYM REAL_ADD_ASSOC], sufficient6;
+    abs
+    ((((t 0 + t (0 + 1)) + t (0 + 2)) + t (0 + 3)) -
+     (((&2 pow n * x pow 0 / &(FACT 0) +
+        &2 pow n * x pow (0 + 1) / &(FACT (0 + 1))) +
+       &2 pow n * x pow (0 + 2) / &(FACT (0 + 2))) +
+      &2 pow n * x pow (0 + 3) / &(FACT (0 + 3)))) <=
+    &2 * &4 [sufficient4] by REWRITE_TAC [REAL_ARITH `(a + b) - (c + d) = (a - c) + (b - d)`], sufficient5;
+    abs
+    ((((t 0 + t (0 + 1)) + t (0 + 2)) + t (0 + 3)) -
+     &2 pow n *
+     ((((\i. x pow i / &(FACT i)) 0 + (\i. x pow i / &(FACT i)) (0 + 1)) +
+       (\i. x pow i / &(FACT i)) (0 + 2)) +
+      (\i. x pow i / &(FACT i)) (0 + 3))) <=
+    &2 * &4 [sufficient3] by REWRITE_TAC [REAL_ADD_LDISTRIB], sufficient4;
+  qed by CONV_TAC (ONCE_DEPTH_CONV REAL_SUM_CONV), hyp, sufficient3;
+  abs x <= &1 /\
+  abs (s - &2 pow n * x) < &1 /\
+  t 0 = &2 pow n /\
+  ((true /\ &2 * abs (t 1 * &2 pow n * &1 - s * t 0) <= &2 pow n * &1) /\
+   &2 * abs (t 2 * &2 pow n * &2 - s * t 1) <= &2 pow n * &2) /\
+  &2 * abs (t 3 * &2 pow n * &3 - s * t 2) <= &2 pow n * &3
+  ==> abs (sum (0,4) t - &2 pow n * sum (0,4) (\i. x pow i / &(FACT i))) <=
+      &2 * &4 [sufficient] by REWRITE_TAC [], sufficient2;
+qed by CONV_TAC (ONCE_DEPTH_CONV EXPAND_RANGE_CONV), sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

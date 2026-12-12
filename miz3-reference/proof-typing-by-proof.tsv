@@ -16,7 +16,6 @@ Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7074:4:INFERPSIGN_ZERO_EVEN_LEM:0	183
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7379:4:INFERPSIGN_POS_ODD_POS_LEM:0	18374	47
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7680:4:INFERPSIGN_NEG_ODD_POS_LEM:0	18338	47
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7981:4:INFERPSIGN_ZERO_ODD_POS_LEM:0	18114	46
-Examples/polylog.ml	@binding:Examples/polylog.ml:427:4:POLYLOG_THM:0	16773	34
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	16098	78
@@ -84,7 +83,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:38387:4:CARD_GE_PERFECT_S
 EC/x25519.ml	@binding:EC/x25519.ml:358:4:PUREX25519_LADDER:0	8187	57
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0	8012	58
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0	7962	43
-Examples/polylog.ml	@binding:Examples/polylog.ml:247:4:POLYLOG_DERIVATIVE:0	7960	31
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:24459:4:M286_STEPS:0	7887	54
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4088:4:INFERISIGN_ZERO_ZERO_POS:0	7815	43
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:25542:4:KAPLANSKY_LEMMA:0	7788	49
@@ -182,7 +180,6 @@ Examples/lucas_lehmer.ml	@binding:Examples/lucas_lehmer.ml:81:4:LUCAS_LEHMER:0	5
 100/minkowski.ml	@binding:100/minkowski.ml:69:4:BLICHFELDT:0	5049	52
 100/transcendence.ml	@binding:100/transcendence.ml:16922:4:transcendence_pole_order_ne1:0	5042	29
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2487:4:HADAMARD_INEQUALITY_ROW:0	5011	70
-Library/calc_real.ml	@binding:Library/calc_real.ml:191:4:REALCALC_INV_LEMMA:0	4994	28
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18601:4:VECTOR_VARIATION_COMPOSE_INCREASING:0	4989	34
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:110:4:GFORM_CASES:0	4984	35
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18600:4:HAS_BOUNDED_VARIATION_COMPOSE_INCREASING:0	4980	34
@@ -1006,7 +1003,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:8205:4:MONOTONE
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17558:4:HOMOTOPIC_JOIN_LEMMA:0	1352	36
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29466:4:LOCALLY_COMPACT_CLOSED_UNION:0	1352	18
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:49515:4:AHAT_SCHWARTZ_DOM:0	1347	31
-Library/calc_real.ml	@binding:Library/calc_real.ml:1151:4:STEPS_EXP_4:0	1347	20
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17725:4:SUBSEQUENCE_DIAGONALIZATION_LEMMA:0	1347	17
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:14020:4:EQUIINTEGRABLE_ADD:0	1345	23
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27010:4:UNIV_SECOND_COUNTABLE:0	1341	31
@@ -2336,6 +2332,7 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:27063:4:CAR
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:46380:4:CARLESON_PERK_REGION_PARSEVAL:0	515	48
 Library/words.ml	@binding:Library/words.ml:5446:4:WORD_SX_ZX_GEN:0	515	20
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11691:4:DOMINATED_CONVERGENCE_INTEGRABLE:0	515	15
+Examples/polylog.ml	@binding:Examples/polylog.ml:247:4:POLYLOG_DERIVATIVE:0	514	15
 Logic/skolem.ml	@binding:Logic/skolem.ml:743:4:NUM_OF_FORM_INJ:0	514	10
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:651:4:SIMPLE_PATH_REVERSEPATH:0	514	13
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:203:4:ATOM_EQ_FALSE:0	513	21
@@ -37975,6 +37972,7 @@ Examples/pell.ml	@binding:Examples/pell.ml:108:11:__miz3_local_4915:0	0	0
 Examples/pell.ml	@binding:Examples/pell.ml:128:11:__miz3_local_5706:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:20:4:MAGIC_DERIVATIVE:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:222:4:POLYLOG_CONVERGES:0	0	0
+Examples/polylog.ml	@binding:Examples/polylog.ml:427:4:POLYLOG_THM:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:7:4:FACTOR_1X4_LEMMA:0	0	0
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:1035:4:MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME:0	0	0
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:163:4:CARMICHAEL_NUMBER_KORSELT:0	0	0
@@ -40576,6 +40574,7 @@ Library/bitmatch.ml	@binding:Library/bitmatch.ml:831:11:__miz3_local_34454:0	0	0
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:99:4:BIT0_WORD1:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:105:4:REAL_NDIV_LEMMA2:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1079:4:STEPS_EXP_0:0	0	0
+Library/calc_real.ml	@binding:Library/calc_real.ml:1151:4:STEPS_EXP_4:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1181:4:STEPS_EXP_LEMMA:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1214:4:STEPS_EXP:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1233:4:STEPS_LN:0	0	0
@@ -40592,6 +40591,7 @@ Library/calc_real.ml	@binding:Library/calc_real.ml:177:4:REALCALC_NEG:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:183:4:REALCALC_ABS:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1851:14:__miz3_local_87409:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1866:24:__miz3_local_87990:0	0	0
+Library/calc_real.ml	@binding:Library/calc_real.ml:191:4:REALCALC_INV_LEMMA:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1938:14:__miz3_local_91032:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:1958:24:__miz3_local_91879:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:19:4:REAL_ABS_LEMMA:0	0	0

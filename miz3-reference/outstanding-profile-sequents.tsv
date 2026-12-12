@@ -3,6 +3,14 @@ Examples/cooper	@binding:Examples/cooper.ml:471:4:__miz3_local_19611:0	13062298c
 Examples/cooper	@binding:Examples/cooper.ml:473:12:__miz3_local_19712:0	33814b7cf21cc7bc2c30d342f23e9285
 Examples/bitblast	@binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	f6188ca2e7408215b463f3ec3b11018e
 Examples/bitblast	@binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	3ef6632d1067a36e7a104782bea3128e
+Library/analysis-transc	@binding:Examples/machin.ml:632:12:__miz3_local_28801:0	b5a382308fafd83c6fcc9e6c9a4970e1
+Library/analysis-transc	@binding:Examples/machin.ml:693:12:__miz3_local_31079:0	a5da6d6056f9eac5d1298d4d747e8eff
+Library/analysis-transc	@binding:Examples/machin.ml:733:12:__miz3_local_32702:0	1820e7425c3ebe9ef160cc04b75a38c4
+Library/analysis-transc	@binding:Examples/machin.ml:788:12:__miz3_local_35448:0	8d189c32bfcc7d98adc60168f51aad69
+Library/analysis-transc	@binding:Examples/machin.ml:793:40:__miz3_local_35663:0	f202d5070d9a6b106d9cd394faf83f6b
+Library/analysis-transc	@binding:Library/analysis.ml:3163:4:NET_SUM:0	d3316dc72a4da9d73f6b2152c2357177
+Library/analysis-transc	@binding:Library/poly.ml:37:4:POLY_X:0	87f2d88a709f4389cd84f6a162ae487a
+Library/analysis-transc	@binding:Library/transc.ml:4439:4:INTEGRAL_LE:0	b88ecdc03c2a7eb66b2b815a0ad662f1
 Complex/make	@binding:Complex/fundamental.ml:434:4:constant:0	a1fb9f263457eb9d7a811fe40c32cf55
 Complex/make	@binding:Complex/quelim.ml:472:12:__miz3_local_21455:0	2235f2eaf8c27fc9e1f7c8a707b1fee0
 Complex/make	@binding:Complex/quelim.ml:875:14:__miz3_local_39869:0	2452a26acc12d06642852f50b65294f1
@@ -1883,6 +1891,6 @@ source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEO
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	4260b4356fc106ed5f191f656d39391c
 source/WZ/wz.ml	@binding:WZ/wz.ml:528:4:RATPOLYFUN_MUL:0	d58fe2f142bbc2e3bf8a784d36f0df81
 source/WZ/wz.ml	@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0	d4ddecc982c20ee2827d6702b8a789bd
+core/define.ml	@binding:define.ml:501:6:__miz3_local_22604:0	98aa9b7598cf9dc6cfb046e76b7819b6
 core/lists.ml	@binding:lists.ml:881:16:char_RECURSION:0	c974d8b72025cd1950e90c9b82342318
 core/lists.ml	@binding:lists.ml:881:4:char_INDUCT:0	9d3a4812f68750bece417de669143b30
-core/define.ml	@binding:define.ml:501:6:__miz3_local_22604:0	98aa9b7598cf9dc6cfb046e76b7819b6

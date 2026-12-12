@@ -1,0 +1,48 @@
+{
+  "tag": "miz3-migration-47207-real-transcendental-original-ranked-typing",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47207,
+  "files_with_proofs": 457,
+  "complete_file_receipts": 438,
+  "positions_with_original_inventory": 46425,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 245,
+  "proof_provenance": {
+    "proofs": 47207,
+    "exporter_recorded": 2735,
+    "archived_automatic": 31142,
+    "hand_edited": 12,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 13108,
+    "repaired_source_context": 390
+  },
+  "importer_runtime_commit": "c1c84809af8888c0c19b3d000180475b94a7aa10",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Examples/polylog.ml": 5,
+    "Library/calc_real.ml": 66
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 74654732,
+      "sha256": "5eb7448db27f91b4248ffff6453ad70cc15387ffa12a00d9373b31430b2ffd52"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 215243770,
+      "sha256": "e383575a46703ed921557783e5087a4c6e401c443fe9d393c20150c3078c6e28"
+    },
+    "hol-light-miz3-original-file-coverage-47207.csv": {
+      "bytes": 79392,
+      "sha256": "2bf22736e882ca2395bbd4109f2b4add3adba0ac8978040d7f60c39a53233fca"
+    },
+    "hol-light-miz3-file-evidence-47207.jsonl.gz": {
+      "bytes": 3300228,
+      "sha256": "36b74c93c1c8a840c83ab315f226107906f0bef2ddc645f853f52725d68ef7b8"
+    }
+  }
+}
