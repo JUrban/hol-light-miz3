@@ -293,10 +293,13 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
     if binding := record.get('typed_binding_range'):
         first, last = binding
         signature = record['ordinary_signature'].split('\t')
+        type_spelling = signature[5] if len(signature) == 6 else ''
+        proves_a_theorem = type_spelling.endswith(' -> thm')
+        produces_a_tactic = record.get('compiler_role') == 'tactic' and type_spelling == 'tactic'
         if (not 0 <= first <= start < end <= last <= int(coverage[file]['original_bytes'])
                 or len(signature) != 6 or signature[:2] != ['MIZ3_GENERATOR_TYPE', file]
                 or signature[3:5] != [str(first), str(last)]
-                or not signature[5].endswith(' -> thm')):
+                or not (proves_a_theorem or produces_a_tactic)):
             raise ValueError(f'Compiler evidence does not describe the retained generator in {file}')
         probe = corpus.read(record['reproduction_source'])
         if sha256(probe).hexdigest() != record['reproduction_source_sha256']:
