@@ -3131,103 +3131,1723 @@ let RATPOLYFUN_SUB = Miz3_inline.prove
     ==> ratpolyfun s (\(n,k). p n k - q n k) by SIMP_TAC [real_sub; RATPOLYFUN_ADD; RATPOLYFUN_NEG];
 |miz}));;
 
-let RATPOLYFUN_MUL = prove
+let RATPOLYFUN_MUL = Miz3_inline.prove
  (`!p q s. ratpolyfun s (\(n,k). p n k) /\ ratpolyfun s (\(n,k). q n k)
            ==> ratpolyfun s (\(n,k). p n k * q n k)`,
-  MAP_EVERY X_GEN_TAC
-   [`f:real->real->real`; `g:real->real->real`; `s:real->bool`] THEN
-  REWRITE_TAC[ratpolyfun] THEN DISCH_THEN(CONJUNCTS_THEN2
-   (X_CHOOSE_THEN `p:(num->num)->real` STRIP_ASSUME_TAC)
-   (X_CHOOSE_THEN `q:(num->num)->real` STRIP_ASSUME_TAC)) THEN
-  REPEAT(FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [FUN_EQ_THM])) THEN
-  SIMP_TAC[FUN_EQ_THM; FORALL_PAIR_THM] THEN REPEAT(DISCH_THEN(K ALL_TAC)) THEN
-  SUBGOAL_THEN
-   `?r. ratpoly r /\ !xs. poly_eval p xs * poly_eval q xs = poly_eval r xs`
-  MP_TAC THENL [ALL_TAC; MATCH_MP_TAC MONO_EXISTS THEN SIMP_TAC[]] THEN
-  EXISTS_TAC `\m. sum {(k,l) | (\i. k i + l i) = m}
-                      (\(k:num->num,l). p k * q l)` THEN
-  CONJ_TAC THENL
-   [REPEAT(POP_ASSUM MP_TAC) THEN REWRITE_TAC[ratpoly] THEN
-    REPEAT STRIP_TAC THENL
-     [MATCH_MP_TAC RATIONAL_SUM THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-      ASM_SIMP_TAC[RATIONAL_CLOSED];
-      MATCH_MP_TAC FINITE_SUBSET THEN
-      EXISTS_TAC `IMAGE (\(k:num->num,l) i. k i + l i)
-                        {k,l | ~(p k * q l = &0)}` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC FINITE_IMAGE THEN REWRITE_TAC[REAL_ENTIRE] THEN
-        REWRITE_TAC[SET_RULE
-         `{k,l | ~(P k \/ Q l)} =
-          {k,l | k IN {x | ~P x} /\ l IN {x | ~Q x}}`] THEN
-        MATCH_MP_TAC FINITE_PRODUCT_DEPENDENT THEN ASM_REWRITE_TAC[];
-        REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `m:num->num` THEN
-        DISCH_THEN(MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[GSYM CONTRAPOS_THM]
-          SUM_EQ_0)) THEN
-        REWRITE_TAC[FORALL_IN_GSPEC; IN_IMAGE; EXISTS_PAIR_THM] THEN
-        REWRITE_TAC[IN_ELIM_PAIR_THM] THEN SET_TAC[]];
-      FIRST_ASSUM(MP_TAC o MATCH_MP
-        (ONCE_REWRITE_RULE[GSYM CONTRAPOS_THM] SUM_EQ_0)) THEN
-      REWRITE_TAC[FORALL_IN_GSPEC] THEN
-      REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; LEFT_IMP_EXISTS_THM] THEN
-      MAP_EVERY X_GEN_TAC [`k:num->num`; `l:num->num`] THEN
-      REWRITE_TAC[DE_MORGAN_THM; REAL_ENTIRE] THEN
-      DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) STRIP_ASSUME_TAC) THEN
-      ASM_SIMP_TAC[ADD_EQ_0; FINITE_UNION; SET_RULE
-       `{x | ~(P x /\ Q x)} = {x | ~P x} UNION {x | ~Q x}`]];
-    GEN_TAC THEN REWRITE_TAC[poly_eval] THEN
-    GEN_REWRITE_TAC (LAND_CONV o BINOP_CONV) [GSYM SUM_SUPPORT] THEN
-    REWRITE_TAC[GSYM SUM_RMUL] THEN REWRITE_TAC[GSYM SUM_LMUL] THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) SUM_SUM_PRODUCT o lhand o snd) THEN
-    REWRITE_TAC[support; IN_UNIV; NEUTRAL_REAL_ADD; IN_ELIM_THM] THEN
-    ANTS_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[ratpoly]) THEN
-      REWRITE_TAC[REAL_ENTIRE; IN_UNIV; DE_MORGAN_THM] THEN
-      ONCE_REWRITE_TAC[SET_RULE
-       `{x | P x /\ Q x} = {x | x IN {y | P y} /\ Q x}`] THEN
-      ASM_SIMP_TAC[FINITE_RESTRICT];
-      DISCH_THEN SUBST1_TAC] THEN
-    MP_TAC(ISPECL
-     [`\(k:num->num,l) i. k i + l i`; `(:num->num)`]
-     (ONCE_REWRITE_RULE[MESON[]
-        `(!f g s t. P f g s t) <=> (!f t g s. P f g s t)`] SUM_GROUP)) THEN
-    DISCH_THEN(fun th ->
-     W(MP_TAC o PART_MATCH (rand o rand) th o lhand o snd)) THEN
-    REWRITE_TAC[SUBSET_UNIV] THEN ANTS_TAC THENL
-     [MATCH_MP_TAC(REWRITE_RULE[IN] FINITE_PRODUCT_DEPENDENT) THEN
-      REWRITE_TAC[REAL_ENTIRE; IN_UNIV; DE_MORGAN_THM] THEN
-      ONCE_REWRITE_TAC[SET_RULE
-       `(\x. P x /\ Q x) = {x | x IN {y | P y} /\ Q x}`] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[ratpoly]) THEN
-      ASM_SIMP_TAC[FINITE_RESTRICT];
-      DISCH_THEN(SUBST1_TAC o SYM)] THEN
-    MATCH_MP_TAC SUM_EQ THEN X_GEN_TAC `m:num->num` THEN
-    REWRITE_TAC[IN_UNIV] THEN GEN_REWRITE_TAC RAND_CONV [GSYM SUM_SUPPORT] THEN
-    REWRITE_TAC[support; IN_UNIV; NEUTRAL_REAL_ADD] THEN
-    REWRITE_TAC[SET_RULE `{x | x IN {a,b | P a b} /\ Q x} =
-      {a,b | P a b /\ Q(a,b)}`] THEN
-    MATCH_MP_TAC(MESON[SUM_EQ]
-     `s = t /\ (!x. x IN s ==> f x = g x) ==> sum s f = sum t g`) THEN
-    REWRITE_TAC[FORALL_IN_GSPEC] THEN CONJ_TAC THENL
-     [REWRITE_TAC[EXTENSION; FORALL_PAIR_THM; IN_ELIM_PAIR_THM] THEN
-      MAP_EVERY X_GEN_TAC [`m1:num->num`; `m2:num->num`] THEN
-      MATCH_MP_TAC(TAUT
-       `(r ==> (p <=> q)) ==> (p /\ r <=> r /\ q)`) THEN
-      DISCH_THEN(SUBST1_TAC o SYM) THEN
-      REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM] THEN
-      ASM_CASES_TAC `(p:(num->num)->real) m1 = &0` THEN ASM_REWRITE_TAC[] THEN
-      ASM_CASES_TAC `(q:(num->num)->real) m2 = &0` THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[GSYM DE_MORGAN_THM; GSYM REAL_ENTIRE; REAL_POW_ADD] THEN
-      AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN CONV_TAC SYM_CONV;
-      MAP_EVERY X_GEN_TAC [`m1:num->num`; `m2:num->num`] THEN
-      REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM] THEN STRIP_TAC THEN
-      MATCH_MP_TAC(REAL_RING
-       `z:real = x * y ==> (p * x) * q * y = (p * q) * z`) THEN
-      FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN REWRITE_TAC[REAL_POW_ADD]] THEN
-    MATCH_MP_TAC PRODUCT_MUL_GEN THEN
-    REWRITE_TAC[REAL_POW_EQ_1; SET_RULE
-     `{i | i IN UNIV /\ ~(p i \/ q i)} = {i | i IN {j | ~q j} /\ ~p i}`] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[ratpoly]) THEN
-    ASM_SIMP_TAC[FINITE_RESTRICT]]);;
+  ("@binding:WZ/wz.ml:528:4:RATPOLYFUN_MUL:0", {miz|!p q s.
+    ratpolyfun s (\(n,k). p n k) /\ ratpolyfun s (\(n,k). q n k)
+    ==> ratpolyfun s (\(n,k). real_mul (p n k) (q n k)) [1]
+proof
+  !s f g.
+      ratpolyfun s (\(n,k). f n k) /\ ratpolyfun s (\(n,k). g n k)
+      ==> ratpolyfun s (\(n,k). real_mul (f n k) (g n k)) [2]
+  proof
+    let s be real->bool;
+    let f g be real->real->real;
+    !q p.
+    (\(n,k). g n k) =
+    (\(x,y). poly_eval q (\i. EL i (CONS x (CONS y (list_of_set s)))))
+    ==> ratpoly q
+    ==> (\(n,k). f n k) =
+    (\(x,y). poly_eval p (\i. EL i (CONS x (CONS y (list_of_set s)))))
+    ==> ratpoly p
+    ==> (?p.
+       ratpoly p /\
+       (\(n,k). real_mul (f n k) (g n k)) =
+       (\(x,y).
+            poly_eval p (\i. EL i (CONS x (CONS y (list_of_set s)))))) [3]
+    proof
+      let q p be (num->num)->real;
+      assume (\(n,k). g n k) =
+             (\(x,y).
+                  poly_eval q
+                  (\i. EL i (CONS x (CONS y (list_of_set s))))) [4];
+      assume ratpoly q [5];
+      assume (\(n,k). f n k) =
+             (\(x,y).
+                  poly_eval p
+                  (\i. EL i (CONS x (CONS y (list_of_set s))))) [6];
+      assume ratpoly p [7];
+      !m.
+          (!m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+          ==> FINITE {m | ~(q m = (real_of_num 0))}
+          ==> (!m. rational (q m))
+          ==> (!m.
+                   ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+          ==> FINITE {m | ~(p m = (real_of_num 0))}
+          ==> (!m. rational (p m))
+          ==> rational
+              (sum {k,l | (\i. k i + l i) = m}
+              (\(k,l). real_mul (p k) (q l))) [8]
+      proof
+        let m be num->num;
+        assume !m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)} [9];
+        assume FINITE {m | ~(q m = (real_of_num 0))} [10];
+        assume !m. rational (q m) [11];
+        assume !m. ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)} [12];
+        assume FINITE {m | ~(p m = (real_of_num 0))} [13];
+        assume !m. rational (p m) [14];
+        !k l. (\i. k i + l i) = m ==> rational (real_mul (p k) (q l)) [15]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [RATIONAL_CLOSED]),14,13,12,11,10,9;
+        !i.
+            i IN {k,l | (\i. k i + l i) = m}
+            ==> rational ((\(k,l). real_mul (p k) (q l)) i) [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),14,13,12,11,10,9,15;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RATIONAL_SUM),14,13,12,11,10,9,16;
+      (!m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+      ==> FINITE {m | ~(q m = (real_of_num 0))}
+      ==> (!m. rational (q m))
+      ==> (!m. ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+      ==> FINITE {m | ~(p m = (real_of_num 0))}
+      ==> (!m. rational (p m))
+      ==> FINITE
+          {m | ~(sum {k,l | (\i. k i + l i) = m}
+                 (\(k,l). real_mul (p k) (q l)) =
+                 (real_of_num 0))} [17]
+      proof
+        assume !m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)} [18];
+        assume FINITE {m | ~(q m = (real_of_num 0))} [19];
+        assume !m. rational (q m) [20];
+        assume !m. ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)} [21];
+        assume FINITE {m | ~(p m = (real_of_num 0))} [22];
+        assume !m. rational (p m) [23];
+        FINITE {x | ~(p x = (real_of_num 0))} /\
+        (!k.
+             k IN {x | ~(p x = (real_of_num 0))}
+             ==> FINITE {x | ~(q x = (real_of_num 0))}) [24]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),23,22,21,20,19,18;
+        FINITE
+        {k,l | k IN {x | ~(p x = (real_of_num 0))} /\
+               l IN {x | ~(q x = (real_of_num 0))}} [25]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_PRODUCT_DEPENDENT),23,22,21,20,19,18,24;
+        FINITE
+        {k,l | ~(p k = (real_of_num 0) \/ q l = (real_of_num 0))} [26]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term
+        "{k,l | ~(P k \\/ Q l)} =\n          {k,l | k IN {x | ~P x} /\\ l IN {x | ~Q x}}")]),23,22,21,20,19,18,25;
+        FINITE {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))} [27]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ENTIRE]),23,22,21,20,19,18,26;
+        FINITE
+        (IMAGE (\(k,l) i. k i + l i)
+        {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))}) [28]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_IMAGE),23,22,21,20,19,18,27;
+        !m.
+            ~(sum {k,l | (\i. k i + l i) = m}
+              (\(k,l). real_mul (p k) (q l)) =
+              (real_of_num 0))
+            ==> m IN
+                IMAGE (\(k,l) i. k i + l i)
+                {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))} [29]
+        proof
+          let m be num->num;
+          ~(!k l.
+                (\i. k i + l i) = m
+                ==> real_mul (p k) (q l) = (real_of_num 0))
+          ==> (?p1 p2.
+                   m = (\i. p1 i + p2 i) /\
+                   ~(real_mul (p p1) (q p2) = (real_of_num 0))) [30]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (SET_TAC []),23,22,21,20,19,18;
+          ~(!k l.
+                (\i. k i + l i) = m
+                ==> real_mul (p k) (q l) = (real_of_num 0))
+          ==> (?p1 p2.
+                   m = (\i. p1 i + p2 i) /\
+                   p1,p2 IN
+                   {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))}) [31]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_PAIR_THM]),23,22,21,20,19,18,30;
+          ~(!x.
+                x IN {k,l | (\i. k i + l i) = m}
+                ==> (\(k,l). real_mul (p k) (q l)) x = (real_of_num 0))
+          ==> m IN
+              IMAGE (\(k,l) i. k i + l i)
+              {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))} [32]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC; IN_IMAGE; EXISTS_PAIR_THM]),23,22,21,20,19,18,31;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) MP_TAC (MATCH_MP (ONCE_REWRITE_RULE [GSYM CONTRAPOS_THM] SUM_EQ_0)))),23,22,21,20,19,18,32;
+        !x.
+            ~(sum {k,l | (\i. k i + l i) = x}
+              (\(k,l). real_mul (p k) (q l)) =
+              (real_of_num 0))
+            ==> x IN
+                IMAGE (\(k,l) i. k i + l i)
+                {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))} [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "m:num->num")),23,22,21,20,19,18,29;
+        {m | ~(sum {k,l | (\i. k i + l i) = m}
+               (\(k,l). real_mul (p k) (q l)) =
+               (real_of_num 0))} SUBSET
+        IMAGE (\(k,l) i. k i + l i)
+        {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))} [34]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_ELIM_THM]),23,22,21,20,19,18,33;
+        FINITE
+        (IMAGE (\(k,l) i. k i + l i)
+        {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))}) /\
+        {m | ~(sum {k,l | (\i. k i + l i) = m}
+               (\(k,l). real_mul (p k) (q l)) =
+               (real_of_num 0))} SUBSET
+        IMAGE (\(k,l) i. k i + l i)
+        {k,l | ~(real_mul (p k) (q l) = (real_of_num 0))} [35]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),23,22,21,20,19,18,28,34;
+        ?t.
+            FINITE t /\
+            {m | ~(sum {k,l | (\i. k i + l i) = m}
+                   (\(k,l). real_mul (p k) (q l)) =
+                   (real_of_num 0))} SUBSET
+            t [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "IMAGE (\\(k:num->num,l) i. k i + l i)\n                        {k,l | ~(p k * q l = &0)}")),23,22,21,20,19,18,35;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),23,22,21,20,19,18,36;
+      !m.
+          ~(sum {k,l | (\i. k i + l i) = m}
+            (\(k,l). real_mul (p k) (q l)) =
+            (real_of_num 0))
+          ==> (!m.
+                   ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+          ==> FINITE {m | ~(q m = (real_of_num 0))}
+          ==> (!m. rational (q m))
+          ==> (!m.
+                   ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+          ==> FINITE {m | ~(p m = (real_of_num 0))}
+          ==> (!m. rational (p m))
+          ==> FINITE {i | ~(m i = 0)} [37]
+      proof
+        let m be num->num;
+        assume ~(sum {k,l | (\i. k i + l i) = m}
+                 (\(k,l). real_mul (p k) (q l)) =
+                 (real_of_num 0)) [38];
+        assume !m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)} [39];
+        assume FINITE {m | ~(q m = (real_of_num 0))} [40];
+        assume !m. rational (q m) [41];
+        assume !m. ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)} [42];
+        assume FINITE {m | ~(p m = (real_of_num 0))} [43];
+        assume !m. rational (p m) [44];
+        !k l.
+            (\i. k i + l i) = m /\
+            ~(real_mul (p k) (q l) = (real_of_num 0))
+            ==> FINITE {i | ~(m i = 0)} [45]
+        proof
+          let k l be num->num;
+          ~(q l = (real_of_num 0))
+          ==> ~(p k = (real_of_num 0))
+          ==> FINITE {i | ~((\i. k i + l i) i = 0)} [46]
+          proof
+            assume ~(q l = (real_of_num 0)) [47];
+            assume ~(p k = (real_of_num 0)) [48];
+          qed
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC
+  [ADD_EQ_0;
+  FINITE_UNION;
+  SET_RULE (parse_term "{x | ~(P x /\\ Q x)} = {x | ~P x} UNION {x | ~Q x}")])),44,43,42,41,40,39,38,48,47;
+          (\i. k i + l i) = m /\
+          ~(p k = (real_of_num 0)) /\
+          ~(q l = (real_of_num 0))
+          ==> FINITE {i | ~(m i = 0)} [49]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ((o) SUBST1_TAC SYM) STRIP_ASSUME_TAC)),44,43,42,41,40,39,38,46;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DE_MORGAN_THM; REAL_ENTIRE]),44,43,42,41,40,39,38,49;
+        ~(!k l.
+              (\i. k i + l i) = m
+              ==> real_mul (p k) (q l) = (real_of_num 0))
+        ==> FINITE {i | ~(m i = 0)} [50]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_FORALL_THM; NOT_IMP; LEFT_IMP_EXISTS_THM]),44,43,42,41,40,39,38,45;
+        ~(!x.
+              x IN {k,l | (\i. k i + l i) = m}
+              ==> (\(k,l). real_mul (p k) (q l)) x = (real_of_num 0))
+        ==> FINITE {i | ~(m i = 0)} [51]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),44,43,42,41,40,39,38,50;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) MP_TAC (MATCH_MP (ONCE_REWRITE_RULE [GSYM CONTRAPOS_THM] SUM_EQ_0)))),44,43,42,41,40,39,38,51;
+      (!m. rational (p m)) /\
+      FINITE {m | ~(p m = (real_of_num 0))} /\
+      (!m. ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+      ==> (!m. rational (q m)) /\
+          FINITE {m | ~(q m = (real_of_num 0))} /\
+          (!m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+      ==> (!m.
+               rational
+               (sum {k,l | (\i. k i + l i) = m}
+               (\(k,l). real_mul (p k) (q l)))) /\
+          FINITE
+          {m | ~(sum {k,l | (\i. k i + l i) = m}
+                 (\(k,l). real_mul (p k) (q l)) =
+                 (real_of_num 0))} /\
+          (!m.
+               ~(sum {k,l | (\i. k i + l i) = m}
+                 (\(k,l). real_mul (p k) (q l)) =
+                 (real_of_num 0))
+               ==> FINITE {i | ~(m i = 0)}) [52]
+        by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),8,17,37;
+      ratpoly p
+      ==> ratpoly q
+      ==> ratpoly
+          (\m.
+               sum {k,l | (\i. k i + l i) = m}
+               (\(k,l). real_mul (p k) (q l))) [53]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ratpoly]),52;
+      ratpoly
+      (\m.
+           sum {k,l | (\i. k i + l i) = m}
+           (\(k,l). real_mul (p k) (q l))) [54]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),7,5,53;
+      !xs.
+          real_mul (poly_eval p xs) (poly_eval q xs) =
+          poly_eval
+          (\m.
+               sum {k,l | (\i. k i + l i) = m}
+               (\(k,l). real_mul (p k) (q l)))
+          xs [55]
+      proof
+        let xs be num->real;
+        (!m. rational (q m)) /\
+        FINITE {m | ~(q m = (real_of_num 0))} /\
+        (!m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+        ==> (!m. rational (p m)) /\
+            FINITE {m | ~(p m = (real_of_num 0))} /\
+            (!m. ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+        ==> FINITE
+            {x | ~(real_mul (p x)
+                   (product (:num) (\i. real_pow (xs i) (x i))) =
+                   (real_of_num 0))} /\
+            (!x.
+                 ~(real_mul (p x)
+                   (product (:num) (\i. real_pow (xs i) (x i))) =
+                   (real_of_num 0))
+                 ==> FINITE
+                     {x | ~(real_mul (q x)
+                            (product (:num)
+                            (\i. real_pow (xs i) (x i))) =
+                            (real_of_num 0))}) [56]
+        proof
+          assume (!m. rational (q m)) /\
+                 FINITE {m | ~(q m = (real_of_num 0))} /\
+                 (!m.
+                      ~(q m = (real_of_num 0))
+                      ==> FINITE {i | ~(m i = 0)}) [57];
+          assume (!m. rational (p m)) /\
+                 FINITE {m | ~(p m = (real_of_num 0))} /\
+                 (!m.
+                      ~(p m = (real_of_num 0))
+                      ==> FINITE {i | ~(m i = 0)}) [58];
+          FINITE
+          {x | x IN {y | ~(p y = (real_of_num 0))} /\
+               ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                 (real_of_num 0))} /\
+          (!x.
+               ~(p x = (real_of_num 0)) /\
+               ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                 (real_of_num 0))
+               ==> FINITE
+                   {x | x IN {y | ~(q y = (real_of_num 0))} /\
+                        ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                          (real_of_num 0))}) [59]
+            by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [FINITE_RESTRICT]),58,57;
+          FINITE
+          {x | ~(p x = (real_of_num 0)) /\
+               ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                 (real_of_num 0))} /\
+          (!x.
+               ~(p x = (real_of_num 0)) /\
+               ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                 (real_of_num 0))
+               ==> FINITE
+                   {x | ~(q x = (real_of_num 0)) /\
+                        ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                          (real_of_num 0))}) [60]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
+  [SET_RULE (parse_term "{x | P x /\\ Q x} = {x | x IN {y | P y} /\\ Q x}")]),58,57,59;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ENTIRE; IN_UNIV; DE_MORGAN_THM]),58,57,60;
+        FINITE
+        {x | ~(real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))) =
+               (real_of_num 0))} /\
+        (!x.
+             ~(real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))) =
+               (real_of_num 0))
+             ==> FINITE
+                 {x | ~(real_mul (q x)
+                        (product (:num) (\i. real_pow (xs i) (x i))) =
+                        (real_of_num 0))}) [61]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly])),7,5,56;
+        (!m. rational (q m)) /\
+        FINITE {m | ~(q m = (real_of_num 0))} /\
+        (!m. ~(q m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+        ==> (!m. rational (p m)) /\
+            FINITE {m | ~(p m = (real_of_num 0))} /\
+            (!m. ~(p m = (real_of_num 0)) ==> FINITE {i | ~(m i = 0)})
+        ==> FINITE
+            {x | x IN {y | ~(p y = (real_of_num 0))} /\
+                 ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                   (real_of_num 0))} /\
+            (!x.
+                 ~(p x = (real_of_num 0)) /\
+                 ~(product (:num) (\i. real_pow (xs i) (x i)) =
+                   (real_of_num 0))
+                 ==> FINITE
+                     {j | j IN {y | ~(q y = (real_of_num 0))} /\
+                          ~(product (:num) (\i. real_pow (xs i) (j i)) =
+                            (real_of_num 0))}) [62]
+        proof
+          assume (!m. rational (q m)) /\
+                 FINITE {m | ~(q m = (real_of_num 0))} /\
+                 (!m.
+                      ~(q m = (real_of_num 0))
+                      ==> FINITE {i | ~(m i = 0)}) [63];
+          assume (!m. rational (p m)) /\
+                 FINITE {m | ~(p m = (real_of_num 0))} /\
+                 (!m.
+                      ~(p m = (real_of_num 0))
+                      ==> FINITE {i | ~(m i = 0)}) [64];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [FINITE_RESTRICT]),64,63;
+        FINITE
+        {x | x IN {y | ~(p y = (real_of_num 0))} /\
+             ~(product (:num) (\i. real_pow (xs i) (x i)) =
+               (real_of_num 0))} /\
+        (!x.
+             ~(p x = (real_of_num 0)) /\
+             ~(product (:num) (\i. real_pow (xs i) (x i)) =
+               (real_of_num 0))
+             ==> FINITE
+                 {j | j IN {y | ~(q y = (real_of_num 0))} /\
+                      ~(product (:num) (\i. real_pow (xs i) (j i)) =
+                        (real_of_num 0))}) [65]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly])),7,5,62;
+        FINITE
+        (\x.
+             ~(p x = (real_of_num 0)) /\
+             ~(product (:num) (\i. real_pow (xs i) (x i)) =
+               (real_of_num 0))) /\
+        (!x.
+             ~(p x = (real_of_num 0)) /\
+             ~(product (:num) (\i. real_pow (xs i) (x i)) =
+               (real_of_num 0))
+             ==> FINITE
+                 (\j.
+                      ~(q j = (real_of_num 0)) /\
+                      ~(product (:num) (\i. real_pow (xs i) (j i)) =
+                        (real_of_num 0)))) [66]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
+  [SET_RULE (parse_term "(\\x. P x /\\ Q x) = {x | x IN {y | P y} /\\ Q x}")]),7,5,65;
+        FINITE
+        (\x.
+             ~(real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))) =
+               (real_of_num 0))) /\
+        (!x.
+             ~(real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))) =
+               (real_of_num 0))
+             ==> FINITE
+                 ((\x j.
+                       ~(real_mul (q j)
+                         (product (:num) (\i. real_pow (xs i) (j i))) =
+                         (real_of_num 0)))
+                 x)) [67]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ENTIRE; IN_UNIV; DE_MORGAN_THM])),7,5,66;
+        FINITE
+        {x,j | ~(real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))) =
+                 (real_of_num 0)) /\
+               ~(real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))) =
+                 (real_of_num 0))} [68]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IN] FINITE_PRODUCT_DEPENDENT)),7,5,67;
+        !m.
+            m IN (:num->num)
+            ==> (\y.
+                     sum
+                     {x | x IN
+                          {x,j | ~(real_mul (p x)
+                                   (product (:num)
+                                   (\i. real_pow (xs i) (x i))) =
+                                   (real_of_num 0)) /\
+                                 ~(real_mul (q j)
+                                   (product (:num)
+                                   (\i. real_pow (xs i) (j i))) =
+                                   (real_of_num 0))} /\
+                          (\(k,l) i. k i + l i) x = y}
+                     (\(x,j).
+                          real_mul
+                          (real_mul (p x)
+                          (product (:num) (\i. real_pow (xs i) (x i))))
+                          (real_mul (q j)
+                          (product (:num) (\i. real_pow (xs i) (j i))))))
+                m =
+                (\m.
+                     sum {k,l | (\i. k i + l i) = m}
+                     (\x.
+                          real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                          (product (:num) (\i. real_pow (xs i) (m i)))))
+                m [69]
+        proof
+          let m be num->num;
+          !m1 m2.
+              ((~(real_mul (p m1)
+                  (product (:num) (\i. real_pow (xs i) (m1 i))) =
+                  (real_of_num 0)) /\
+                ~(real_mul (q m2)
+                  (product (:num) (\i. real_pow (xs i) (m2 i))) =
+                  (real_of_num 0))) /\
+               (\i. m1 i + m2 i) = m) =
+              ((\i. m1 i + m2 i) = m /\
+               ~(real_mul (real_mul (p m1) (q m2))
+                 (product (:num) (\i. real_pow (xs i) (m i))) =
+                 (real_of_num 0))) [70]
+          proof
+            let m1 m2 be num->num;
+            p m1 = (real_of_num 0)
+            ==> ((~(p m1 = (real_of_num 0)) /\
+                  ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                    (real_of_num 0))) /\
+                 ~(q m2 = (real_of_num 0)) /\
+                 ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                   (real_of_num 0))) =
+                ((~(p m1 = (real_of_num 0)) /\
+                  ~(q m2 = (real_of_num 0))) /\
+                 ~(product (:num) (\i. real_pow (xs i) (m1 i + m2 i)) =
+                   (real_of_num 0))) [71]
+            proof
+              assume p m1 = (real_of_num 0) [72];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),7,5,72;
+            ~(p m1 = (real_of_num 0))
+            ==> ((~(p m1 = (real_of_num 0)) /\
+                  ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                    (real_of_num 0))) /\
+                 ~(q m2 = (real_of_num 0)) /\
+                 ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                   (real_of_num 0))) =
+                ((~(p m1 = (real_of_num 0)) /\
+                  ~(q m2 = (real_of_num 0))) /\
+                 ~(product (:num) (\i. real_pow (xs i) (m1 i + m2 i)) =
+                   (real_of_num 0))) [73]
+            proof
+              assume ~(p m1 = (real_of_num 0)) [74];
+              q m2 = (real_of_num 0)
+              ==> (~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                     (real_of_num 0)) /\
+                   ~(q m2 = (real_of_num 0)) /\
+                   ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                     (real_of_num 0))) =
+                  (~(q m2 = (real_of_num 0)) /\
+                   ~(product (:num) (\i. real_pow (xs i) (m1 i + m2 i)) =
+                     (real_of_num 0))) [75]
+              proof
+                assume q m2 = (real_of_num 0) [76];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC []),7,5,74,76;
+              ~(q m2 = (real_of_num 0))
+              ==> (~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                     (real_of_num 0)) /\
+                   ~(q m2 = (real_of_num 0)) /\
+                   ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                     (real_of_num 0))) =
+                  (~(q m2 = (real_of_num 0)) /\
+                   ~(product (:num) (\i. real_pow (xs i) (m1 i + m2 i)) =
+                     (real_of_num 0))) [77]
+              proof
+                assume ~(q m2 = (real_of_num 0)) [78];
+                ~(q m2 = (real_of_num 0))
+                ==> ~(p m1 = (real_of_num 0))
+                ==> (!m. rational (q m)) /\
+                    FINITE {m | ~(q m = (real_of_num 0))} /\
+                    (!m.
+                         ~(q m = (real_of_num 0))
+                         ==> FINITE {i | ~(m i = 0)})
+                ==> (!m. rational (p m)) /\
+                    FINITE {m | ~(p m = (real_of_num 0))} /\
+                    (!m.
+                         ~(p m = (real_of_num 0))
+                         ==> FINITE {i | ~(m i = 0)})
+                ==> FINITE
+                    {i | i IN {j | ~(m1 j = 0)} /\
+                         ~(real_abs (xs i) = (real_of_num 1) /\
+                           (real_lt (xs i) (real_of_num 0)
+                            ==> EVEN (m1 i)))} /\
+                    FINITE
+                    {i | i IN {j | ~(m2 j = 0)} /\
+                         ~(real_abs (xs i) = (real_of_num 1) /\
+                           (real_lt (xs i) (real_of_num 0)
+                            ==> EVEN (m2 i)))} [79]
+                proof
+                  assume ~(q m2 = (real_of_num 0)) [80];
+                  assume ~(p m1 = (real_of_num 0)) [81];
+                  assume (!m. rational (q m)) /\
+                         FINITE {m | ~(q m = (real_of_num 0))} /\
+                         (!m.
+                              ~(q m = (real_of_num 0))
+                              ==> FINITE {i | ~(m i = 0)}) [82];
+                  assume (!m. rational (p m)) /\
+                         FINITE {m | ~(p m = (real_of_num 0))} /\
+                         (!m.
+                              ~(p m = (real_of_num 0))
+                              ==> FINITE {i | ~(m i = 0)}) [83];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [FINITE_RESTRICT]),83,82,81,80;
+                FINITE
+                {i | i IN {j | ~(m1 j = 0)} /\
+                     ~(real_abs (xs i) = (real_of_num 1) /\
+                       (real_lt (xs i) (real_of_num 0) ==> EVEN (m1 i)))} /\
+                FINITE
+                {i | i IN {j | ~(m2 j = 0)} /\
+                     ~(real_abs (xs i) = (real_of_num 1) /\
+                       (real_lt (xs i) (real_of_num 0) ==> EVEN (m2 i)))} [84]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly])),7,5,74,78,79;
+                FINITE
+                {i | i IN (:num) /\
+                     ~(real_pow (xs i) (m1 i) = (real_of_num 1))} /\
+                FINITE
+                {i | i IN (:num) /\
+                     ~(real_pow (xs i) (m2 i) = (real_of_num 1))} [85]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_POW_EQ_1;
+  SET_RULE
+    (parse_term
+       "{i | i IN UNIV /\\ ~(p i \\/ q i)} = {i | i IN {j | ~q j} /\\ ~p i}")]),7,5,74,78,84;
+                product (:num)
+                (\i.
+                     real_mul (real_pow (xs i) (m1 i))
+                     (real_pow (xs i) (m2 i))) =
+                real_mul (product (:num) (\i. real_pow (xs i) (m1 i)))
+                (product (:num) (\i. real_pow (xs i) (m2 i))) [86]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC PRODUCT_MUL_GEN),7,5,74,78,85;
+                real_mul (product (:num) (\i. real_pow (xs i) (m1 i)))
+                (product (:num) (\i. real_pow (xs i) (m2 i))) =
+                product (:num)
+                (\i.
+                     real_mul (real_pow (xs i) (m1 i))
+                     (real_pow (xs i) (m2 i))) [87]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),7,5,74,78,86;
+                (=)
+                (real_mul (product (:num) (\i. real_pow (xs i) (m1 i)))
+                (product (:num) (\i. real_pow (xs i) (m2 i)))) =
+                (=)
+                (product (:num)
+                (\i.
+                     real_mul (real_pow (xs i) (m1 i))
+                     (real_pow (xs i) (m2 i)))) [88]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (AP_TERM_TAC),7,5,74,78,87;
+                (real_mul (product (:num) (\i. real_pow (xs i) (m1 i)))
+                 (product (:num) (\i. real_pow (xs i) (m2 i))) =
+                 (real_of_num 0)) =
+                product (:num)
+                (\i.
+                     real_mul (real_pow (xs i) (m1 i))
+                     (real_pow (xs i) (m2 i))) =
+                (real_of_num 0) [89]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (AP_THM_TAC),7,5,74,78,88;
+                ~(real_mul
+                  (product (:num) (\i. real_pow (xs i) (m1 i)))
+                  (product (:num) (\i. real_pow (xs i) (m2 i))) =
+                  (real_of_num 0)) =
+                ~(product (:num)
+                  (\i.
+                       real_mul (real_pow (xs i) (m1 i))
+                       (real_pow (xs i) (m2 i))) =
+                  (real_of_num 0)) [90]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (AP_TERM_TAC),7,5,74,78,89;
+                (~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                   (real_of_num 0)) /\
+                 ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                   (real_of_num 0))) =
+                ~(product (:num) (\i. real_pow (xs i) (m1 i + m2 i)) =
+                  (real_of_num 0)) [91]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM DE_MORGAN_THM; GSYM REAL_ENTIRE; REAL_POW_ADD]),7,5,74,78,90;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,5,74,78,91;
+              (~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                 (real_of_num 0)) /\
+               ~(q m2 = (real_of_num 0)) /\
+               ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                 (real_of_num 0))) =
+              (~(q m2 = (real_of_num 0)) /\
+               ~(product (:num) (\i. real_pow (xs i) (m1 i + m2 i)) =
+                 (real_of_num 0))) [92]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(q:(num->num)->real) m2 = &0")),7,5,74,75,77;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),7,5,74,92;
+            ((~(p m1 = (real_of_num 0)) /\
+              ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                (real_of_num 0))) /\
+             ~(q m2 = (real_of_num 0)) /\
+             ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+               (real_of_num 0))) =
+            ((~(p m1 = (real_of_num 0)) /\ ~(q m2 = (real_of_num 0))) /\
+             ~(product (:num) (\i. real_pow (xs i) (m1 i + m2 i)) =
+               (real_of_num 0))) [93]
+              by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "(p:(num->num)->real) m1 = &0")),7,5,71,73;
+            (~(real_mul (p m1)
+               (product (:num) (\i. real_pow (xs i) (m1 i))) =
+               (real_of_num 0)) /\
+             ~(real_mul (q m2)
+               (product (:num) (\i. real_pow (xs i) (m2 i))) =
+               (real_of_num 0))) =
+            ~(real_mul (real_mul (p m1) (q m2))
+              (product (:num)
+              (\i. real_pow (xs i) ((\i. m1 i + m2 i) i))) =
+              (real_of_num 0)) [94]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ENTIRE; DE_MORGAN_THM])),7,5,93;
+            (\i. m1 i + m2 i) = m
+            ==> (~(real_mul (p m1)
+                   (product (:num) (\i. real_pow (xs i) (m1 i))) =
+                   (real_of_num 0)) /\
+                 ~(real_mul (q m2)
+                   (product (:num) (\i. real_pow (xs i) (m2 i))) =
+                   (real_of_num 0))) =
+                ~(real_mul (real_mul (p m1) (q m2))
+                  (product (:num) (\i. real_pow (xs i) (m i))) =
+                  (real_of_num 0)) [95]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),7,5,94;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC
+  (TAUT (parse_term "(r ==> (p <=> q)) ==> (p /\\ r <=> r /\\ q)"))),7,5,95;
+          !p1 p2.
+              ((~(real_mul (p p1)
+                  (product (:num) (\i. real_pow (xs i) (p1 i))) =
+                  (real_of_num 0)) /\
+                ~(real_mul (q p2)
+                  (product (:num) (\i. real_pow (xs i) (p2 i))) =
+                  (real_of_num 0))) /\
+               (\i. p1 i + p2 i) = m) =
+              ((\i. p1 i + p2 i) = m /\
+               ~(real_mul (real_mul (p p1) (q p2))
+                 (product (:num) (\i. real_pow (xs i) (m i))) =
+                 (real_of_num 0))) [96]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "m1:num->num"; parse_term "m2:num->num"]),7,5,70;
+          {x,j | (~(real_mul (p x)
+                    (product (:num) (\i. real_pow (xs i) (x i))) =
+                    (real_of_num 0)) /\
+                  ~(real_mul (q j)
+                    (product (:num) (\i. real_pow (xs i) (j i))) =
+                    (real_of_num 0))) /\
+                 (\i. x i + j i) = m} =
+          {k,l | (\i. k i + l i) = m /\
+                 ~(real_mul (real_mul (p k) (q l))
+                   (product (:num) (\i. real_pow (xs i) (m i))) =
+                   (real_of_num 0))} [97]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; FORALL_PAIR_THM; IN_ELIM_PAIR_THM]),7,5,96;
+          !m1 m2.
+              (~(real_mul (p m1)
+                 (product (:num) (\i. real_pow (xs i) (m1 i))) =
+                 (real_of_num 0)) /\
+               ~(real_mul (q m2)
+                 (product (:num) (\i. real_pow (xs i) (m2 i))) =
+                 (real_of_num 0))) /\
+              (\i. m1 i + m2 i) = m
+              ==> real_mul
+                  (real_mul (p m1)
+                  (product (:num) (\i. real_pow (xs i) (m1 i))))
+                  (real_mul (q m2)
+                  (product (:num) (\i. real_pow (xs i) (m2 i)))) =
+                  real_mul (real_mul (p m1) (q m2))
+                  (product (:num) (\i. real_pow (xs i) (m i))) [98]
+          proof
+            let m1 m2 be num->num;
+            (\i. m1 i + m2 i) = m
+            ==> ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                  (real_of_num 0))
+            ==> ~(q m2 = (real_of_num 0))
+            ==> ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                  (real_of_num 0))
+            ==> ~(p m1 = (real_of_num 0))
+            ==> real_mul
+                (real_mul (p m1)
+                (product (:num) (\i. real_pow (xs i) (m1 i))))
+                (real_mul (q m2)
+                (product (:num) (\i. real_pow (xs i) (m2 i)))) =
+                real_mul (real_mul (p m1) (q m2))
+                (product (:num) (\i. real_pow (xs i) (m i))) [99]
+            proof
+              assume (\i. m1 i + m2 i) = m [100];
+              assume ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                       (real_of_num 0)) [101];
+              assume ~(q m2 = (real_of_num 0)) [102];
+              assume ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                       (real_of_num 0)) [103];
+              assume ~(p m1 = (real_of_num 0)) [104];
+              ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                (real_of_num 0))
+              ==> ~(q m2 = (real_of_num 0))
+              ==> ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                    (real_of_num 0))
+              ==> ~(p m1 = (real_of_num 0))
+              ==> (!m. rational (q m)) /\
+                  FINITE {m | ~(q m = (real_of_num 0))} /\
+                  (!m.
+                       ~(q m = (real_of_num 0))
+                       ==> FINITE {i | ~(m i = 0)})
+              ==> (!m. rational (p m)) /\
+                  FINITE {m | ~(p m = (real_of_num 0))} /\
+                  (!m.
+                       ~(p m = (real_of_num 0))
+                       ==> FINITE {i | ~(m i = 0)})
+              ==> FINITE
+                  {i | i IN {j | ~(m1 j = 0)} /\
+                       ~(real_abs (xs i) = (real_of_num 1) /\
+                         (real_lt (xs i) (real_of_num 0)
+                          ==> EVEN (m1 i)))} /\
+                  FINITE
+                  {i | i IN {j | ~(m2 j = 0)} /\
+                       ~(real_abs (xs i) = (real_of_num 1) /\
+                         (real_lt (xs i) (real_of_num 0)
+                          ==> EVEN (m2 i)))} [105]
+              proof
+                assume ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+                         (real_of_num 0)) [106];
+                assume ~(q m2 = (real_of_num 0)) [107];
+                assume ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                         (real_of_num 0)) [108];
+                assume ~(p m1 = (real_of_num 0)) [109];
+                assume (!m. rational (q m)) /\
+                       FINITE {m | ~(q m = (real_of_num 0))} /\
+                       (!m.
+                            ~(q m = (real_of_num 0))
+                            ==> FINITE {i | ~(m i = 0)}) [110];
+                assume (!m. rational (p m)) /\
+                       FINITE {m | ~(p m = (real_of_num 0))} /\
+                       (!m.
+                            ~(p m = (real_of_num 0))
+                            ==> FINITE {i | ~(m i = 0)}) [111];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [FINITE_RESTRICT]),111,110,109,108,107,106;
+              FINITE
+              {i | i IN {j | ~(m1 j = 0)} /\
+                   ~(real_abs (xs i) = (real_of_num 1) /\
+                     (real_lt (xs i) (real_of_num 0) ==> EVEN (m1 i)))} /\
+              FINITE
+              {i | i IN {j | ~(m2 j = 0)} /\
+                   ~(real_abs (xs i) = (real_of_num 1) /\
+                     (real_lt (xs i) (real_of_num 0) ==> EVEN (m2 i)))} [112]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly])),7,5,104,103,102,101,105;
+              FINITE
+              {i | i IN (:num) /\
+                   ~(real_pow (xs i) (m1 i) = (real_of_num 1))} /\
+              FINITE
+              {i | i IN (:num) /\
+                   ~(real_pow (xs i) (m2 i) = (real_of_num 1))} [113]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_POW_EQ_1;
+  SET_RULE
+    (parse_term
+       "{i | i IN UNIV /\\ ~(p i \\/ q i)} = {i | i IN {j | ~q j} /\\ ~p i}")]),7,5,104,103,102,101,112;
+              product (:num)
+              (\i.
+                   real_mul (real_pow (xs i) (m1 i))
+                   (real_pow (xs i) (m2 i))) =
+              real_mul (product (:num) (\i. real_pow (xs i) (m1 i)))
+              (product (:num) (\i. real_pow (xs i) (m2 i))) [114]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRODUCT_MUL_GEN),7,5,104,103,102,101,113;
+              product (:num)
+              (\i. real_pow (xs i) ((\i. m1 i + m2 i) i)) =
+              real_mul (product (:num) (\i. real_pow (xs i) (m1 i)))
+              (product (:num) (\i. real_pow (xs i) (m2 i))) [115]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_ADD])),7,5,104,103,102,101,114;
+              product (:num) (\i. real_pow (xs i) (m i)) =
+              real_mul (product (:num) (\i. real_pow (xs i) (m1 i)))
+              (product (:num) (\i. real_pow (xs i) (m2 i))) [116]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) SUBST1_TAC SYM)),7,5,104,103,102,101,100,115;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_RING (parse_term "z:real = x * y ==> (p * x) * q * y = (p * q) * z"))),7,5,104,103,102,101,100,116;
+            ((~(p m1 = (real_of_num 0)) /\
+              ~(product (:num) (\i. real_pow (xs i) (m1 i)) =
+                (real_of_num 0))) /\
+             ~(q m2 = (real_of_num 0)) /\
+             ~(product (:num) (\i. real_pow (xs i) (m2 i)) =
+               (real_of_num 0))) /\
+            (\i. m1 i + m2 i) = m
+            ==> real_mul
+                (real_mul (p m1)
+                (product (:num) (\i. real_pow (xs i) (m1 i))))
+                (real_mul (q m2)
+                (product (:num) (\i. real_pow (xs i) (m2 i)))) =
+                real_mul (real_mul (p m1) (q m2))
+                (product (:num) (\i. real_pow (xs i) (m i))) [117]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),7,5,99;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ENTIRE; DE_MORGAN_THM]),7,5,117;
+          !x j.
+              (~(real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))) =
+                 (real_of_num 0)) /\
+               ~(real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))) =
+                 (real_of_num 0))) /\
+              (\i. x i + j i) = m
+              ==> real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i)))) =
+                  real_mul (real_mul (p x) (q j))
+                  (product (:num) (\i. real_pow (xs i) (m i))) [118]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "m1:num->num"; parse_term "m2:num->num"]),7,5,98;
+          {x,j | (~(real_mul (p x)
+                    (product (:num) (\i. real_pow (xs i) (x i))) =
+                    (real_of_num 0)) /\
+                  ~(real_mul (q j)
+                    (product (:num) (\i. real_pow (xs i) (j i))) =
+                    (real_of_num 0))) /\
+                 (\i. x i + j i) = m} =
+          {k,l | (\i. k i + l i) = m /\
+                 ~(real_mul (real_mul (p k) (q l))
+                   (product (:num) (\i. real_pow (xs i) (m i))) =
+                   (real_of_num 0))} /\
+          (!x j.
+               (~(real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))) =
+                  (real_of_num 0)) /\
+                ~(real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i))) =
+                  (real_of_num 0))) /\
+               (\i. x i + j i) = m
+               ==> real_mul
+                   (real_mul (p x)
+                   (product (:num) (\i. real_pow (xs i) (x i))))
+                   (real_mul (q j)
+                   (product (:num) (\i. real_pow (xs i) (j i)))) =
+                   real_mul (real_mul (p x) (q j))
+                   (product (:num) (\i. real_pow (xs i) (m i)))) [119]
+            by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),7,5,97,118;
+          {x,j | (~(real_mul (p x)
+                    (product (:num) (\i. real_pow (xs i) (x i))) =
+                    (real_of_num 0)) /\
+                  ~(real_mul (q j)
+                    (product (:num) (\i. real_pow (xs i) (j i))) =
+                    (real_of_num 0))) /\
+                 (\i. x i + j i) = m} =
+          {k,l | (\i. k i + l i) = m /\
+                 ~(real_mul (real_mul (p k) (q l))
+                   (product (:num) (\i. real_pow (xs i) (m i))) =
+                   (real_of_num 0))} /\
+          (!x.
+               x IN
+               {x,j | (~(real_mul (p x)
+                         (product (:num) (\i. real_pow (xs i) (x i))) =
+                         (real_of_num 0)) /\
+                       ~(real_mul (q j)
+                         (product (:num) (\i. real_pow (xs i) (j i))) =
+                         (real_of_num 0))) /\
+                      (\i. x i + j i) = m}
+               ==> (\(x,j).
+                        real_mul
+                        (real_mul (p x)
+                        (product (:num) (\i. real_pow (xs i) (x i))))
+                        (real_mul (q j)
+                        (product (:num) (\i. real_pow (xs i) (j i)))))
+                   x =
+                   (\x.
+                        real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                        (product (:num) (\i. real_pow (xs i) (m i))))
+                   x) [120]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC])),7,5,119;
+          sum
+          {x,j | (~(real_mul (p x)
+                    (product (:num) (\i. real_pow (xs i) (x i))) =
+                    (real_of_num 0)) /\
+                  ~(real_mul (q j)
+                    (product (:num) (\i. real_pow (xs i) (j i))) =
+                    (real_of_num 0))) /\
+                 (\i. x i + j i) = m}
+          (\(x,j).
+               real_mul
+               (real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))))
+               (real_mul (q j)
+               (product (:num) (\i. real_pow (xs i) (j i))))) =
+          sum
+          {k,l | (\i. k i + l i) = m /\
+                 ~(real_mul (real_mul (p k) (q l))
+                   (product (:num) (\i. real_pow (xs i) (m i))) =
+                   (real_of_num 0))}
+          (\x.
+               real_mul ((\(k,l). real_mul (p k) (q l)) x)
+               (product (:num) (\i. real_pow (xs i) (m i)))) [121]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC
+  (MESON [SUM_EQ]
+     (parse_term "s = t /\\ (!x. x IN s ==> f x = g x) ==> sum s f = sum t g"))),7,5,120;
+          sum
+          {x | x IN
+               {x,j | ~(real_mul (p x)
+                        (product (:num) (\i. real_pow (xs i) (x i))) =
+                        (real_of_num 0)) /\
+                      ~(real_mul (q j)
+                        (product (:num) (\i. real_pow (xs i) (j i))) =
+                        (real_of_num 0))} /\
+               (\(k,l) i. k i + l i) x = m}
+          (\(x,j).
+               real_mul
+               (real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))))
+               (real_mul (q j)
+               (product (:num) (\i. real_pow (xs i) (j i))))) =
+          sum
+          {x | x IN {k,l | (\i. k i + l i) = m} /\
+               ~(real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                 (product (:num) (\i. real_pow (xs i) (m i))) =
+                 (real_of_num 0))}
+          (\x.
+               real_mul ((\(k,l). real_mul (p k) (q l)) x)
+               (product (:num) (\i. real_pow (xs i) (m i)))) [122]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term
+        "{x | x IN {a,b | P a b} /\\ Q x} =\n      {a,b | P a b /\\ Q(a,b)}")]),7,5,121;
+          sum
+          {x | x IN
+               {x,j | ~(real_mul (p x)
+                        (product (:num) (\i. real_pow (xs i) (x i))) =
+                        (real_of_num 0)) /\
+                      ~(real_mul (q j)
+                        (product (:num) (\i. real_pow (xs i) (j i))) =
+                        (real_of_num 0))} /\
+               (\(k,l) i. k i + l i) x = m}
+          (\(x,j).
+               real_mul
+               (real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))))
+               (real_mul (q j)
+               (product (:num) (\i. real_pow (xs i) (j i))))) =
+          sum
+          (support real_add
+           (\x.
+                real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                (product (:num) (\i. real_pow (xs i) (m i))))
+          {k,l | (\i. k i + l i) = m})
+          (\x.
+               real_mul ((\(k,l). real_mul (p k) (q l)) x)
+               (product (:num) (\i. real_pow (xs i) (m i)))) [123]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [support; IN_UNIV; NEUTRAL_REAL_ADD]),7,5,122;
+          sum
+          {x | x IN
+               {x,j | ~(real_mul (p x)
+                        (product (:num) (\i. real_pow (xs i) (x i))) =
+                        (real_of_num 0)) /\
+                      ~(real_mul (q j)
+                        (product (:num) (\i. real_pow (xs i) (j i))) =
+                        (real_of_num 0))} /\
+               (\(k,l) i. k i + l i) x = m}
+          (\(x,j).
+               real_mul
+               (real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))))
+               (real_mul (q j)
+               (product (:num) (\i. real_pow (xs i) (j i))))) =
+          sum {k,l | (\i. k i + l i) = m}
+          (\x.
+               real_mul ((\(k,l). real_mul (p k) (q l)) x)
+               (product (:num) (\i. real_pow (xs i) (m i)))) [124]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC RAND_CONV [GSYM SUM_SUPPORT]),7,5,123;
+        qed
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_UNIV])),7,5,124;
+        !x.
+            x IN (:num->num)
+            ==> (\y.
+                     sum
+                     {x | x IN
+                          {x,j | ~(real_mul (p x)
+                                   (product (:num)
+                                   (\i. real_pow (xs i) (x i))) =
+                                   (real_of_num 0)) /\
+                                 ~(real_mul (q j)
+                                   (product (:num)
+                                   (\i. real_pow (xs i) (j i))) =
+                                   (real_of_num 0))} /\
+                          (\(k,l) i. k i + l i) x = y}
+                     (\(x,j).
+                          real_mul
+                          (real_mul (p x)
+                          (product (:num) (\i. real_pow (xs i) (x i))))
+                          (real_mul (q j)
+                          (product (:num) (\i. real_pow (xs i) (j i))))))
+                x =
+                (\m.
+                     sum {k,l | (\i. k i + l i) = m}
+                     (\x.
+                          real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                          (product (:num) (\i. real_pow (xs i) (m i)))))
+                x [125]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "m:num->num"))),7,5,69;
+        sum (:num->num)
+        (\y.
+             sum
+             {x | x IN
+                  {x,j | ~(real_mul (p x)
+                           (product (:num) (\i. real_pow (xs i) (x i))) =
+                           (real_of_num 0)) /\
+                         ~(real_mul (q j)
+                           (product (:num) (\i. real_pow (xs i) (j i))) =
+                           (real_of_num 0))} /\
+                  (\(k,l) i. k i + l i) x = y}
+             (\(x,j).
+                  real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i)))))) =
+        sum (:num->num)
+        (\m.
+             sum {k,l | (\i. k i + l i) = m}
+             (\x.
+                  real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                  (product (:num) (\i. real_pow (xs i) (m i))))) [126]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SUM_EQ),7,5,125;
+        sum (:num->num)
+        (\y.
+             sum
+             {x | x IN
+                  {x,j | ~(real_mul (p x)
+                           (product (:num) (\i. real_pow (xs i) (x i))) =
+                           (real_of_num 0)) /\
+                         ~(real_mul (q j)
+                           (product (:num) (\i. real_pow (xs i) (j i))) =
+                           (real_of_num 0))} /\
+                  (\(k,l) i. k i + l i) x = y}
+             (\(x,j).
+                  real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i)))))) =
+        sum
+        {x,j | ~(real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))) =
+                 (real_of_num 0)) /\
+               ~(real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))) =
+                 (real_of_num 0))}
+        (\(x,j).
+             real_mul
+             (real_mul (p x)
+             (product (:num) (\i. real_pow (xs i) (x i))))
+             (real_mul (q j)
+             (product (:num) (\i. real_pow (xs i) (j i)))))
+        ==> sum
+            {x,j | ~(real_mul (p x)
+                     (product (:num) (\i. real_pow (xs i) (x i))) =
+                     (real_of_num 0)) /\
+                   ~(real_mul (q j)
+                     (product (:num) (\i. real_pow (xs i) (j i))) =
+                     (real_of_num 0))}
+            (\(x,j).
+                 real_mul
+                 (real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))))
+                 (real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))))) =
+            sum (:num->num)
+            (\m.
+                 sum {k,l | (\i. k i + l i) = m}
+                 (\x.
+                      real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                      (product (:num) (\i. real_pow (xs i) (m i))))) [127]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),7,5,126;
+        (FINITE
+         {x,j | ~(real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))) =
+                  (real_of_num 0)) /\
+                ~(real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i))) =
+                  (real_of_num 0))}
+         ==> sum (:num->num)
+             (\y.
+                  sum
+                  {x | x IN
+                       {x,j | ~(real_mul (p x)
+                                (product (:num)
+                                (\i. real_pow (xs i) (x i))) =
+                                (real_of_num 0)) /\
+                              ~(real_mul (q j)
+                                (product (:num)
+                                (\i. real_pow (xs i) (j i))) =
+                                (real_of_num 0))} /\
+                       (\(k,l) i. k i + l i) x = y}
+                  (\(x,j).
+                       real_mul
+                       (real_mul (p x)
+                       (product (:num) (\i. real_pow (xs i) (x i))))
+                       (real_mul (q j)
+                       (product (:num) (\i. real_pow (xs i) (j i)))))) =
+             sum
+             {x,j | ~(real_mul (p x)
+                      (product (:num) (\i. real_pow (xs i) (x i))) =
+                      (real_of_num 0)) /\
+                    ~(real_mul (q j)
+                      (product (:num) (\i. real_pow (xs i) (j i))) =
+                      (real_of_num 0))}
+             (\(x,j).
+                  real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i))))))
+        ==> sum
+            {x,j | ~(real_mul (p x)
+                     (product (:num) (\i. real_pow (xs i) (x i))) =
+                     (real_of_num 0)) /\
+                   ~(real_mul (q j)
+                     (product (:num) (\i. real_pow (xs i) (j i))) =
+                     (real_of_num 0))}
+            (\(x,j).
+                 real_mul
+                 (real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))))
+                 (real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))))) =
+            sum (:num->num)
+            (\m.
+                 sum {k,l | (\i. k i + l i) = m}
+                 (\x.
+                      real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                      (product (:num) (\i. real_pow (xs i) (m i))))) [128]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),7,5,68,127;
+        (FINITE
+         {x,j | ~(real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))) =
+                  (real_of_num 0)) /\
+                ~(real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i))) =
+                  (real_of_num 0))} /\
+         IMAGE (\(k,l) i. k i + l i)
+         {x,j | ~(real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))) =
+                  (real_of_num 0)) /\
+                ~(real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i))) =
+                  (real_of_num 0))} SUBSET
+         (:num->num)
+         ==> sum (:num->num)
+             (\y.
+                  sum
+                  {x | x IN
+                       {x,j | ~(real_mul (p x)
+                                (product (:num)
+                                (\i. real_pow (xs i) (x i))) =
+                                (real_of_num 0)) /\
+                              ~(real_mul (q j)
+                                (product (:num)
+                                (\i. real_pow (xs i) (j i))) =
+                                (real_of_num 0))} /\
+                       (\(k,l) i. k i + l i) x = y}
+                  (\(x,j).
+                       real_mul
+                       (real_mul (p x)
+                       (product (:num) (\i. real_pow (xs i) (x i))))
+                       (real_mul (q j)
+                       (product (:num) (\i. real_pow (xs i) (j i)))))) =
+             sum
+             {x,j | ~(real_mul (p x)
+                      (product (:num) (\i. real_pow (xs i) (x i))) =
+                      (real_of_num 0)) /\
+                    ~(real_mul (q j)
+                      (product (:num) (\i. real_pow (xs i) (j i))) =
+                      (real_of_num 0))}
+             (\(x,j).
+                  real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i))))))
+        ==> sum
+            {x,j | ~(real_mul (p x)
+                     (product (:num) (\i. real_pow (xs i) (x i))) =
+                     (real_of_num 0)) /\
+                   ~(real_mul (q j)
+                     (product (:num) (\i. real_pow (xs i) (j i))) =
+                     (real_of_num 0))}
+            (\(x,j).
+                 real_mul
+                 (real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))))
+                 (real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))))) =
+            sum (:num->num)
+            (\m.
+                 sum {k,l | (\i. k i + l i) = m}
+                 (\x.
+                      real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                      (product (:num) (\i. real_pow (xs i) (m i))))) [129]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET_UNIV]),7,5,128;
+        (!g s.
+             FINITE s /\
+             IMAGE (\(k,l) i. k i + l i) s SUBSET (:num->num)
+             ==> sum (:num->num)
+                 (\y.
+                      sum {x | x IN s /\ (\(k,l) i. k i + l i) x = y} g) =
+                 sum s g)
+        ==> sum
+            {x,j | ~(real_mul (p x)
+                     (product (:num) (\i. real_pow (xs i) (x i))) =
+                     (real_of_num 0)) /\
+                   ~(real_mul (q j)
+                     (product (:num) (\i. real_pow (xs i) (j i))) =
+                     (real_of_num 0))}
+            (\(x,j).
+                 real_mul
+                 (real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))))
+                 (real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))))) =
+            sum (:num->num)
+            (\m.
+                 sum {k,l | (\i. k i + l i) = m}
+                 (\x.
+                      real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                      (product (:num) (\i. real_pow (xs i) (m i))))) [130]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (fun th ->
+     W ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) th)) lhand) snd))),7,5,129;
+        sum
+        {x,j | ~(real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))) =
+                 (real_of_num 0)) /\
+               ~(real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))) =
+                 (real_of_num 0))}
+        (\(x,j).
+             real_mul
+             (real_mul (p x)
+             (product (:num) (\i. real_pow (xs i) (x i))))
+             (real_mul (q j)
+             (product (:num) (\i. real_pow (xs i) (j i))))) =
+        sum (:num->num)
+        (\m.
+             sum {k,l | (\i. k i + l i) = m}
+             (\x.
+                  real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                  (product (:num) (\i. real_pow (xs i) (m i))))) [131] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\(k:num->num,l) i. k i + l i"; parse_term "(:num->num)"]
+     (ONCE_REWRITE_RULE
+        [MESON []
+           (parse_term "(!f g s t. P f g s t) <=> (!f t g s. P f g s t)")]
+        SUM_GROUP))),7,5,130;
+        sum
+        {x | ~(real_mul (p x)
+               (product (:num) (\i. real_pow (xs i) (x i))) =
+               (real_of_num 0))}
+        (\x.
+             sum
+             {x | ~(real_mul (q x)
+                    (product (:num) (\i. real_pow (xs i) (x i))) =
+                    (real_of_num 0))}
+             (\x'.
+                  real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q x')
+                  (product (:num) (\i. real_pow (xs i) (x' i)))))) =
+        sum
+        {x,j | ~(real_mul (p x)
+                 (product (:num) (\i. real_pow (xs i) (x i))) =
+                 (real_of_num 0)) /\
+               ~(real_mul (q j)
+                 (product (:num) (\i. real_pow (xs i) (j i))) =
+                 (real_of_num 0))}
+        (\(x,j).
+             real_mul
+             (real_mul (p x)
+             (product (:num) (\i. real_pow (xs i) (x i))))
+             (real_mul (q j)
+             (product (:num) (\i. real_pow (xs i) (j i)))))
+        ==> sum
+            {x | ~(real_mul (p x)
+                   (product (:num) (\i. real_pow (xs i) (x i))) =
+                   (real_of_num 0))}
+            (\x.
+                 sum
+                 {x | ~(real_mul (q x)
+                        (product (:num) (\i. real_pow (xs i) (x i))) =
+                        (real_of_num 0))}
+                 (\x'.
+                      real_mul
+                      (real_mul (p x)
+                      (product (:num) (\i. real_pow (xs i) (x i))))
+                      (real_mul (q x')
+                      (product (:num) (\i. real_pow (xs i) (x' i)))))) =
+            sum (:num->num)
+            (\m.
+                 sum {k,l | (\i. k i + l i) = m}
+                 (\x.
+                      real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                      (product (:num) (\i. real_pow (xs i) (m i))))) [132]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN SUBST1_TAC),7,5,131;
+        (FINITE
+         {x | ~(real_mul (p x)
+                (product (:num) (\i. real_pow (xs i) (x i))) =
+                (real_of_num 0))} /\
+         (!x.
+              ~(real_mul (p x)
+                (product (:num) (\i. real_pow (xs i) (x i))) =
+                (real_of_num 0))
+              ==> FINITE
+                  {x | ~(real_mul (q x)
+                         (product (:num) (\i. real_pow (xs i) (x i))) =
+                         (real_of_num 0))})
+         ==> sum
+             {x | ~(real_mul (p x)
+                    (product (:num) (\i. real_pow (xs i) (x i))) =
+                    (real_of_num 0))}
+             (\x.
+                  sum
+                  {x | ~(real_mul (q x)
+                         (product (:num) (\i. real_pow (xs i) (x i))) =
+                         (real_of_num 0))}
+                  (\x'.
+                       real_mul
+                       (real_mul (p x)
+                       (product (:num) (\i. real_pow (xs i) (x i))))
+                       (real_mul (q x')
+                       (product (:num) (\i. real_pow (xs i) (x' i)))))) =
+             sum
+             {x,j | ~(real_mul (p x)
+                      (product (:num) (\i. real_pow (xs i) (x i))) =
+                      (real_of_num 0)) /\
+                    ~(real_mul (q j)
+                      (product (:num) (\i. real_pow (xs i) (j i))) =
+                      (real_of_num 0))}
+             (\(x,j).
+                  real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q j)
+                  (product (:num) (\i. real_pow (xs i) (j i))))))
+        ==> sum
+            {x | ~(real_mul (p x)
+                   (product (:num) (\i. real_pow (xs i) (x i))) =
+                   (real_of_num 0))}
+            (\x.
+                 sum
+                 {x | ~(real_mul (q x)
+                        (product (:num) (\i. real_pow (xs i) (x i))) =
+                        (real_of_num 0))}
+                 (\x'.
+                      real_mul
+                      (real_mul (p x)
+                      (product (:num) (\i. real_pow (xs i) (x i))))
+                      (real_mul (q x')
+                      (product (:num) (\i. real_pow (xs i) (x' i)))))) =
+            sum (:num->num)
+            (\m.
+                 sum {k,l | (\i. k i + l i) = m}
+                 (\x.
+                      real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                      (product (:num) (\i. real_pow (xs i) (m i))))) [133]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),7,5,61,132;
+        (FINITE
+         (support real_add
+          (\m.
+               real_mul (p m)
+               (product (:num) (\i. real_pow (xs i) (m i))))
+         (:num->num)) /\
+         (!x.
+              x IN
+              support real_add
+              (\m.
+                   real_mul (p m)
+                   (product (:num) (\i. real_pow (xs i) (m i))))
+              (:num->num)
+              ==> FINITE
+                  (support real_add
+                   (\m.
+                        real_mul (q m)
+                        (product (:num) (\i. real_pow (xs i) (m i))))
+                  (:num->num)))
+         ==> sum
+             (support real_add
+              (\m.
+                   real_mul (p m)
+                   (product (:num) (\i. real_pow (xs i) (m i))))
+             (:num->num))
+             (\x.
+                  sum
+                  (support real_add
+                   (\m.
+                        real_mul (q m)
+                        (product (:num) (\i. real_pow (xs i) (m i))))
+                  (:num->num))
+                  (\x'.
+                       real_mul
+                       (real_mul (p x)
+                       (product (:num) (\i. real_pow (xs i) (x i))))
+                       (real_mul (q x')
+                       (product (:num) (\i. real_pow (xs i) (x' i)))))) =
+             sum
+             {x,j | x IN
+                    support real_add
+                    (\m.
+                         real_mul (p m)
+                         (product (:num) (\i. real_pow (xs i) (m i))))
+                    (:num->num) /\
+                    j IN
+                    support real_add
+                    (\m.
+                         real_mul (q m)
+                         (product (:num) (\i. real_pow (xs i) (m i))))
+                    (:num->num)}
+             (\(x,j).
+                  (\x'.
+                       real_mul
+                       (real_mul (p x)
+                       (product (:num) (\i. real_pow (xs i) (x i))))
+                       (real_mul (q x')
+                       (product (:num) (\i. real_pow (xs i) (x' i)))))
+                  j))
+        ==> sum
+            (support real_add
+             (\m.
+                  real_mul (p m)
+                  (product (:num) (\i. real_pow (xs i) (m i))))
+            (:num->num))
+            (\x.
+                 sum
+                 (support real_add
+                  (\m.
+                       real_mul (q m)
+                       (product (:num) (\i. real_pow (xs i) (m i))))
+                 (:num->num))
+                 (\x'.
+                      real_mul
+                      (real_mul (p x)
+                      (product (:num) (\i. real_pow (xs i) (x i))))
+                      (real_mul (q x')
+                      (product (:num) (\i. real_pow (xs i) (x' i)))))) =
+            sum (:num->num)
+            (\m.
+                 sum {k,l | (\i. k i + l i) = m}
+                 (\x.
+                      real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                      (product (:num) (\i. real_pow (xs i) (m i))))) [134]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [support; IN_UNIV; NEUTRAL_REAL_ADD; IN_ELIM_THM])),7,5,133;
+        sum
+        (support real_add
+         (\m.
+              real_mul (p m)
+              (product (:num) (\i. real_pow (xs i) (m i))))
+        (:num->num))
+        (\x.
+             sum
+             (support real_add
+              (\m.
+                   real_mul (q m)
+                   (product (:num) (\i. real_pow (xs i) (m i))))
+             (:num->num))
+             (\x'.
+                  real_mul
+                  (real_mul (p x)
+                  (product (:num) (\i. real_pow (xs i) (x i))))
+                  (real_mul (q x')
+                  (product (:num) (\i. real_pow (xs i) (x' i)))))) =
+        sum (:num->num)
+        (\m.
+             sum {k,l | (\i. k i + l i) = m}
+             (\x.
+                  real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                  (product (:num) (\i. real_pow (xs i) (m i))))) [135] by MIZ3_HOL_BRANCHES [""; ""] 1 (W
+  ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) SUM_SUM_PRODUCT)) lhand)
+     snd)),7,5,134;
+        sum
+        (support real_add
+         (\m.
+              real_mul (p m)
+              (product (:num) (\i. real_pow (xs i) (m i))))
+        (:num->num))
+        (\x.
+             real_mul
+             (real_mul (p x)
+             (product (:num) (\i. real_pow (xs i) (x i))))
+             (sum
+              (support real_add
+               (\m.
+                    real_mul (q m)
+                    (product (:num) (\i. real_pow (xs i) (m i))))
+              (:num->num))
+             (\m.
+                  real_mul (q m)
+                  (product (:num) (\i. real_pow (xs i) (m i)))))) =
+        sum (:num->num)
+        (\m.
+             sum {k,l | (\i. k i + l i) = m}
+             (\x.
+                  real_mul ((\(k,l). real_mul (p k) (q l)) x)
+                  (product (:num) (\i. real_pow (xs i) (m i))))) [136]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM SUM_LMUL]),7,5,135;
+        real_mul
+        (sum
+         (support real_add
+          (\m.
+               real_mul (p m)
+               (product (:num) (\i. real_pow (xs i) (m i))))
+         (:num->num))
+        (\m.
+             real_mul (p m)
+             (product (:num) (\i. real_pow (xs i) (m i)))))
+        (sum
+         (support real_add
+          (\m.
+               real_mul (q m)
+               (product (:num) (\i. real_pow (xs i) (m i))))
+         (:num->num))
+        (\m.
+             real_mul (q m)
+             (product (:num) (\i. real_pow (xs i) (m i))))) =
+        sum (:num->num)
+        (\m.
+             real_mul
+             (sum {k,l | (\i. k i + l i) = m}
+             (\(k,l). real_mul (p k) (q l)))
+             (product (:num) (\i. real_pow (xs i) (m i)))) [137]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM SUM_RMUL]),7,5,136;
+        real_mul
+        (sum (:num->num)
+        (\m.
+             real_mul (p m)
+             (product (:num) (\i. real_pow (xs i) (m i)))))
+        (sum (:num->num)
+        (\m.
+             real_mul (q m)
+             (product (:num) (\i. real_pow (xs i) (m i))))) =
+        sum (:num->num)
+        (\m.
+             real_mul
+             (sum {k,l | (\i. k i + l i) = m}
+             (\(k,l). real_mul (p k) (q l)))
+             (product (:num) (\i. real_pow (xs i) (m i)))) [138]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV BINOP_CONV) [GSYM SUM_SUPPORT]),7,5,137;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [poly_eval]),7,5,138;
+      ratpoly
+      (\m.
+           sum {k,l | (\i. k i + l i) = m}
+           (\(k,l). real_mul (p k) (q l))) /\
+      (!xs.
+           real_mul (poly_eval p xs) (poly_eval q xs) =
+           poly_eval
+           (\m.
+                sum {k,l | (\i. k i + l i) = m}
+                (\(k,l). real_mul (p k) (q l)))
+           xs) [139]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),7,5,54,55;
+      ?r.
+          ratpoly r /\
+          (!xs.
+               real_mul (poly_eval p xs) (poly_eval q xs) =
+               poly_eval r xs) [140]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\m. sum {(k,l) | (\\i. k i + l i) = m}\n                      (\\(k:num->num,l). p k * q l)")),7,5,139;
+      !r.
+          ratpoly r /\
+          (!xs.
+               real_mul (poly_eval p xs) (poly_eval q xs) =
+               poly_eval r xs)
+          ==> ratpoly r /\
+              (!p1 p2.
+                   real_mul
+                   (poly_eval p
+                   (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))
+                   (poly_eval q
+                   (\i. EL i (CONS p1 (CONS p2 (list_of_set s))))) =
+                   poly_eval r
+                   (\i. EL i (CONS p1 (CONS p2 (list_of_set s))))) [141]
+        by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC []),7,5;
+      (?r.
+           ratpoly r /\
+           (!xs.
+                real_mul (poly_eval p xs) (poly_eval q xs) =
+                poly_eval r xs))
+      ==> (?p'.
+               ratpoly p' /\
+               (!p1 p2.
+                    real_mul
+                    (poly_eval p
+                    (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))
+                    (poly_eval q
+                    (\i. EL i (CONS p1 (CONS p2 (list_of_set s))))) =
+                    poly_eval p'
+                    (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))) [142]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),7,5,141;
+      ?p'.
+          ratpoly p' /\
+          (!p1 p2.
+               real_mul
+               (poly_eval p
+               (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))
+               (poly_eval q
+               (\i. EL i (CONS p1 (CONS p2 (list_of_set s))))) =
+               poly_eval p'
+               (\i. EL i (CONS p1 (CONS p2 (list_of_set s))))) [143] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?r. ratpoly r /\\ !xs. poly_eval p xs * poly_eval q xs = poly_eval r xs")
+  MP_TAC),7,5,140,142;
+      (!p1 p2.
+           f p1 p2 =
+           poly_eval p (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))
+      ==> (!p1 p2.
+               g p1 p2 =
+               poly_eval q
+               (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))
+      ==> (?p'.
+               ratpoly p' /\
+               (!p1 p2.
+                    real_mul
+                    (poly_eval p
+                    (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))
+                    (poly_eval q
+                    (\i. EL i (CONS p1 (CONS p2 (list_of_set s))))) =
+                    poly_eval p'
+                    (\i. EL i (CONS p1 (CONS p2 (list_of_set s)))))) [144]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (DISCH_THEN (K ALL_TAC))),7,5,143;
+      (!x.
+           (\(n,k). f n k) x =
+           (\(x,y).
+                poly_eval p
+                (\i. EL i (CONS x (CONS y (list_of_set s)))))
+           x)
+      ==> (!x.
+               (\(n,k). g n k) x =
+               (\(x,y).
+                    poly_eval q
+                    (\i. EL i (CONS x (CONS y (list_of_set s)))))
+               x)
+      ==> (?p.
+               ratpoly p /\
+               (\(n,k). real_mul (f n k) (g n k)) =
+               (\(x,y).
+                    poly_eval p
+                    (\i. EL i (CONS x (CONS y (list_of_set s)))))) [145]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [FUN_EQ_THM; FORALL_PAIR_THM]),7,5,144;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [FUN_EQ_THM])))),7,6,5,4,145;
+    (?p.
+    ratpoly p /\
+    (\(n,k). f n k) =
+    (\(x,y). poly_eval p (\i. EL i (CONS x (CONS y (list_of_set s)))))) /\
+    (?p.
+    ratpoly p /\
+    (\(n,k). g n k) =
+    (\(x,y). poly_eval p (\i. EL i (CONS x (CONS y (list_of_set s))))))
+    ==> (?p.
+    ratpoly p /\
+    (\(n,k). real_mul (f n k) (g n k)) =
+    (\(x,y). poly_eval p (\i. EL i (CONS x (CONS y (list_of_set s)))))) [146]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2
+     (X_CHOOSE_THEN (parse_term "p:(num->num)->real") STRIP_ASSUME_TAC)
+     (X_CHOOSE_THEN (parse_term "q:(num->num)->real") STRIP_ASSUME_TAC))),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ratpolyfun]),146;
+qed by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "f:real->real->real";
+  parse_term "g:real->real->real";
+  parse_term "s:real->bool"]),2;
+|miz}));;
 
 let RATPOLYFUN_POW = Miz3_inline.prove
  (`!p r s. ratpolyfun s (\(n,k). p n k)
@@ -3724,146 +5344,3319 @@ let ZEILBERGER_GEN = prove
                    p(n,k) / q(n,k) * ff(complex(n,k)))
         ==> !n. P n
                 ==> sum (:num) (\k. h n k) = --(p(&n,&0) / q(&n,&0) * f n 0)`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`(f ---> l) (at a within {a + z | z IN s}) <=>
      ((\w. f(a + w)) ---> l) (at (Cx(&0)) within s)`,
-    REWRITE_TAC[REALLIM_WITHIN] THEN
-    REWRITE_TAC[IMP_CONJ; FORALL_IN_GSPEC] THEN
-    REWRITE_TAC[dist; COMPLEX_SUB_RZERO; VECTOR_ARITH
-     `(a + z) - a:complex = z`]) in
-  REWRITE_TAC[lemma] THEN REPEAT STRIP_TAC THEN
-  REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `n:num`)) THEN
-  ASM_REWRITE_TAC[] THEN UNDISCH_THEN `(P:num->bool) n` (K ALL_TAC) THEN
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN
-   `?m.  ~(q(&n,&m + &1) = &0) /\
-          (!k. ~(f n k = &0) ==> k < m) /\
-          (!k. ~(h n k = &0) ==> k < m)`
-  STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN
-     `FINITE {k | ~((f:num->num->real) n k = &0)} /\
-      FINITE {k | ~((h:num->num->real) n k = &0)}`
-    MP_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `FINITE {k | (q:real#real->real)(&n,&k) = &0}`
-    MP_TAC THENL
-     [REWRITE_TAC[SET_RULE
-       `{k | (q:real#real->real)(&n,&k) = &0} =
-        {k | &k IN {x | (q:real#real->real)(&n,x) = &0}}`] THEN
-      MATCH_MP_TAC FINITE_IMAGE_INJ THEN REWRITE_TAC[REAL_OF_NUM_EQ] THEN
-      W(MP_TAC o PART_MATCH (lhs o rand)
-        POLYNOMIAL_FUNCTION_FINITE_ROOTS o snd) THEN
-      ANTS_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
-      UNDISCH_TAC `ratpolyfun e q` THEN
-      REWRITE_TAC[ratpolyfun; LEFT_IMP_EXISTS_THM] THEN
-      X_GEN_TAC `s:(num->num)->real` THEN STRIP_TAC THEN
-      ASM_SIMP_TAC[POLY_EVAL_RATPOLY] THEN
-      MATCH_MP_TAC POLYNOMIAL_FUNCTION_SUM THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[ratpoly]) THEN
-      ASM_REWRITE_TAC[IN_ELIM_THM; REAL_MUL_ASSOC] THEN
-      REPEAT STRIP_TAC THEN
-      MATCH_MP_TAC POLYNOMIAL_FUNCTION_MUL THEN
-      REWRITE_TAC[POLYNOMIAL_FUNCTION_CONST] THEN
-      MATCH_MP_TAC POLYNOMIAL_FUNCTION_PRODUCT THEN
-      ASM_SIMP_TAC[IN_ELIM_THM] THEN
-      X_GEN_TAC `i:num` THEN DISCH_TAC THEN
-      MATCH_MP_TAC POLYNOMIAL_FUNCTION_POW THEN
-      SPEC_TAC(`i:num`,`j:num`) THEN MATCH_MP_TAC num_INDUCTION THEN
-      REWRITE_TAC[EL; HD; POLYNOMIAL_FUNCTION_CONST] THEN
-      MATCH_MP_TAC num_INDUCTION THEN
-      REWRITE_TAC[EL; HD; POLYNOMIAL_FUNCTION_CONST; TL] THEN
-      REWRITE_TAC[POLYNOMIAL_FUNCTION_ID];
-      ALL_TAC] THEN
-    REWRITE_TAC[IMP_IMP; GSYM FINITE_UNION] THEN DISCH_THEN
-     (MP_TAC o SPEC `\i:num. i` o MATCH_MP UPPER_BOUND_FINITE_SET) THEN
-    REWRITE_TAC[FORALL_IN_UNION; IN_ELIM_THM] THEN
-    MATCH_MP_TAC(MESON[]
-     `(!a. P a ==> Q(a + 1)) ==> ((?a. P a) ==> (?b. Q b))`) THEN
-    SIMP_TAC[REAL_OF_NUM_ADD; ARITH_RULE `m < n + 1 <=> m <= n`] THEN
-    MESON_TAC[ARITH_RULE `~((a + 1) + 1 <= a)`];
-    ALL_TAC] THEN
-  MATCH_MP_TAC(ISPEC `at (Cx(&0)) within
-     ((s INTER {z | &0 < Re z}) INTER magical_set e)`
-        REALLIM_UNIQUE) THEN
-  EXISTS_TAC `\z. sum (0..m) (\k. hh(complex(&n,&k) + z))` THEN
-  ASM_SIMP_TAC[APPROACHABLE_WITHIN_AUGMENTED_MAGICAL_SET;
-               OPEN_INTER; REWRITE_RULE[real_gt] OPEN_HALFSPACE_RE_GT] THEN
-  CONJ_TAC THENL
-   [SUBGOAL_THEN
-     `sum (:num) (\k. (h:num->num->real) n k) =
-      sum (0..m) (\k. (h:num->num->real) n k)`
-    SUBST1_TAC THENL
-     [MATCH_MP_TAC SUM_SUPERSET THEN
-      REWRITE_TAC[SUBSET_UNIV; IN_UNIV; IN_NUMSEG; LE_0] THEN
-      ASM_MESON_TAC[LT_IMP_LE];
-      MATCH_MP_TAC REALLIM_SUM THEN
-      REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN X_GEN_TAC `k:num` THEN
-      STRIP_TAC THEN MATCH_MP_TAC REALLIM_WITHIN_SUBSET THEN
-      EXISTS_TAC `s:complex->bool` THEN ASM_REWRITE_TAC[] THEN SET_TAC[]];
-    MATCH_MP_TAC REALLIM_TRANSFORM_EVENTUALLY THEN
-    EXISTS_TAC
-     `\z. sum (0..m)
-              (\k. p(&n + Re z,(&k + &1) + Im z) /
-                   q(&n + Re z,(&k + &1) + Im z) *
-                   ff(complex (&n,&k + &1) + z) -
-                   p(&n + Re z,&k + Im z) /
-                   q(&n + Re z,&k + Im z) *
-                   ff(complex (&n,&k) + z))` THEN
-    REWRITE_TAC[] THEN CONJ_TAC THENL
-     [REWRITE_TAC[EVENTUALLY_WITHIN] THEN EXISTS_TAC `&1` THEN
-      REWRITE_TAC[REAL_LT_01; GSYM DIST_NZ] THEN X_GEN_TAC `w:complex` THEN
-      STRIP_TAC THEN REWRITE_TAC[complex_add; RE; IM] THEN
-      MATCH_MP_TAC SUM_EQ THEN REWRITE_TAC[FINITE_INTSEG] THEN
-      X_GEN_TAC `k:num` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
-      REWRITE_TAC[GSYM REAL_OF_NUM_ADD; REAL_ARITH
-       `(x + &1) + y = (x + y) + &1`] THEN
-      CONV_TAC SYM_CONV THEN FIRST_X_ASSUM MATCH_MP_TAC THEN CONJ_TAC THENL
-       [MATCH_MP_TAC IN_MAGICAL_SET_IMP_NOT_RATTY THEN
-        ASM_REWRITE_TAC[COMPLEX; INTEGER_CLOSED] THEN ASM SET_TAC[];
-        FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_INTER]) THEN
-        REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    REWRITE_TAC[REAL_OF_NUM_ADD; SUM_DIFFS_ALT; LE_0] THEN
-    SUBGOAL_THEN
-     `--(p (&n,&0) / q (&n,&0) * f n 0):real =
-      p(&n,&(m + 1)) / q(&n,&(m + 1)) * f n (m + 1) -
-      p(&n,&0) / q(&n,&0) * f n 0`
-    SUBST1_TAC THENL
-     [MATCH_MP_TAC(REAL_RING `b = &0 ==> --y = a * b - y`) THEN
-      ASM_MESON_TAC[ARITH_RULE `~(m + 1 < m)`];
-      ALL_TAC] THEN
-    MATCH_MP_TAC REALLIM_SUB THEN CONJ_TAC THEN
-    MATCH_MP_TAC REALLIM_MUL THEN
-    (CONJ_TAC THENL
-      [ALL_TAC;
-       MATCH_MP_TAC REALLIM_WITHIN_SUBSET THEN
-       EXISTS_TAC `s:complex->bool` THEN ASM_REWRITE_TAC[] THEN
-       ASM SET_TAC[]]) THEN
-    MATCH_MP_TAC(MESON[REAL_CONTINUOUS_AT_WITHIN; REAL_CONTINUOUS_WITHIN]
-     `f real_continuous at z /\ f z = l ==> (f ---> l) (at z within s)`) THEN
-    REWRITE_TAC[IM_CX; RE_CX; REAL_ADD_RID] THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_DIV_AT THEN
-    ASM_REWRITE_TAC[RE_CX; IM_CX; REAL_ADD_RID; GSYM REAL_OF_NUM_ADD] THEN
-    (CONJ_TAC THENL
-      [UNDISCH_TAC `ratpolyfun e p`; UNDISCH_TAC `ratpolyfun e q`]) THEN
-    REWRITE_TAC[ratpolyfun; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `s:(num->num)->real` THEN STRIP_TAC THEN
-    ASM_SIMP_TAC[POLY_EVAL_RATPOLY] THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_SUM THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[ratpoly]) THEN
-    ASM_REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_LMUL THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_PRODUCT THEN
-    ASM_SIMP_TAC[IN_ELIM_THM] THEN X_GEN_TAC `i:num` THEN
-    DISCH_TAC THEN MATCH_MP_TAC REAL_CONTINUOUS_POW THEN
-    SPEC_TAC(`i:num`,`j:num`) THEN
-    REPLICATE_TAC 2 (TRY(MATCH_MP_TAC num_INDUCTION THEN
-           REWRITE_TAC[EL; HD; TL] THEN CONJ_TAC)) THEN
-    REWRITE_TAC[REAL_CONTINUOUS_CONST] THEN
-    REPEAT(DISCH_THEN(K ALL_TAC)) THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_ADD THEN
-    REWRITE_TAC[REAL_CONTINUOUS_CONST] THEN
-    REWRITE_TAC[REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]]);;
+    ("@binding:WZ/wz.ml:757:14:__miz3_local_37413:0", {miz|parameter f be real^2->real;
+parameter a be real^2;
+parameter l be real;
+parameter s be real^2->bool;
+(f ---> l) (at a within {a + z | z IN s}) <=>
+((\w. f (a + w)) ---> l) (at (Cx (&0)) within s)
+proof
+  (forall e.
+       &0 < e
+       ==> (exists d.
+                &0 < d /\
+                (forall x.
+                     x IN {a + z | z IN s} /\
+                     &0 < dist (x,a) /\
+                     dist (x,a) < d
+                     ==> abs (f x - l) < e))) <=>
+  (forall e.
+       &0 < e
+       ==> (exists d.
+                &0 < d /\
+                (forall x.
+                     x IN s /\
+                     &0 < dist (x,Cx (&0)) /\
+                     dist (x,Cx (&0)) < d
+                     ==> abs (f (a + x) - l) < e))) [sufficient] by REWRITE_TAC [IMP_CONJ; FORALL_IN_GSPEC; dist; COMPLEX_SUB_RZERO; VECTOR_ARITH `(a + z) - a:complex = z`];
+qed by REWRITE_TAC [REALLIM_WITHIN], sufficient;
+|miz})) in
+  (Miz3_inline.tactic ("@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0", {miz|!P e f h ff hh p q s.
+    open s /\
+    Cx (real_of_num 0) limit_point_of
+    s INTER {z | real_lt (real_of_num 0) (Re z)} /\
+    ((!n. FINITE {k | ~(f n k = (real_of_num 0))}) /\
+     (!n. FINITE {k | ~(h n k = (real_of_num 0))})) /\
+    ((!n k.
+          P n
+          ==> (ff ---> f n k)
+              (at (complex ((real_of_num n),(real_of_num k))) within
+               {vector_add (complex ((real_of_num n),(real_of_num k)))
+                x | x IN s})) /\
+     (!n k.
+          P n
+          ==> (hh ---> h n k)
+              (at (complex ((real_of_num n),(real_of_num k))) within
+               {vector_add (complex ((real_of_num n),(real_of_num k)))
+                x | x IN s}))) /\
+    (ratpolyfun e p /\ ratpolyfun e q) /\
+    (!n.
+         P n
+         ==> ~(q ((real_of_num n),(real_of_num 0)) = (real_of_num 0))) /\
+    (!n k.
+         ~ratty e (n,k) /\ real_lt (real_of_num 0) n
+         ==> hh (complex (n,k)) =
+             real_sub
+             (real_mul
+              (real_div (p (n,real_add k (real_of_num 1)))
+              (q (n,real_add k (real_of_num 1))))
+             (ff (complex (n,real_add k (real_of_num 1)))))
+             (real_mul (real_div (p (n,k)) (q (n,k)))
+             (ff (complex (n,k)))))
+    ==> (!n.
+             P n
+             ==> sum (:num) (\k. h n k) =
+                 real_neg
+                 (real_mul
+                  (real_div (p ((real_of_num n),(real_of_num 0)))
+                  (q ((real_of_num n),(real_of_num 0))))
+                 (f n 0))) [1]
+proof
+  !e hh ff P s h f p q n.
+      P n
+      ==> (!n k.
+               ~ratty e (n,k) /\ real_lt (real_of_num 0) n
+               ==> hh (complex (n,k)) =
+                   real_sub
+                   (real_mul
+                    (real_div (p (n,real_add k (real_of_num 1)))
+                    (q (n,real_add k (real_of_num 1))))
+                   (ff (complex (n,real_add k (real_of_num 1)))))
+                   (real_mul (real_div (p (n,k)) (q (n,k)))
+                   (ff (complex (n,k)))))
+      ==> (!n.
+               P n
+               ==> ~(q ((real_of_num n),(real_of_num 0)) =
+                     (real_of_num 0)))
+      ==> ratpolyfun e q
+      ==> ratpolyfun e p
+      ==> (!n k.
+               P n
+               ==> ((\w.
+                         hh
+                         (vector_add
+                          (complex ((real_of_num n),(real_of_num k)))
+                         w)) --->
+                    h n k)
+                   (at (Cx (real_of_num 0)) within s))
+      ==> (!n k.
+               P n
+               ==> ((\w.
+                         ff
+                         (vector_add
+                          (complex ((real_of_num n),(real_of_num k)))
+                         w)) --->
+                    f n k)
+                   (at (Cx (real_of_num 0)) within s))
+      ==> (!n. FINITE {k | ~(h n k = (real_of_num 0))})
+      ==> (!n. FINITE {k | ~(f n k = (real_of_num 0))})
+      ==> Cx (real_of_num 0) limit_point_of
+          s INTER {z | real_lt (real_of_num 0) (Re z)}
+      ==> open s
+      ==> sum (:num) (\k. h n k) =
+          real_neg
+          (real_mul
+           (real_div (p ((real_of_num n),(real_of_num 0)))
+           (q ((real_of_num n),(real_of_num 0))))
+          (f n 0)) [2]
+  proof
+    let e be real->bool;
+    let hh ff be real^2->real;
+    let P be num->bool;
+    let s be real^2->bool;
+    let h f be num->num->real;
+    let p q be real#real->real;
+    let n be num;
+    assume P n [3];
+    assume !n k.
+               ~ratty e (n,k) /\ real_lt (real_of_num 0) n
+               ==> hh (complex (n,k)) =
+                   real_sub
+                   (real_mul
+                    (real_div (p (n,real_add k (real_of_num 1)))
+                    (q (n,real_add k (real_of_num 1))))
+                   (ff (complex (n,real_add k (real_of_num 1)))))
+                   (real_mul (real_div (p (n,k)) (q (n,k)))
+                   (ff (complex (n,k)))) [4];
+    assume !n.
+               P n
+               ==> ~(q ((real_of_num n),(real_of_num 0)) =
+                     (real_of_num 0)) [5];
+    assume ratpolyfun e q [6];
+    assume ratpolyfun e p [7];
+    assume !n k.
+               P n
+               ==> ((\w.
+                         hh
+                         (vector_add
+                          (complex ((real_of_num n),(real_of_num k)))
+                         w)) --->
+                    h n k)
+                   (at (Cx (real_of_num 0)) within s) [8];
+    assume !n k.
+               P n
+               ==> ((\w.
+                         ff
+                         (vector_add
+                          (complex ((real_of_num n),(real_of_num k)))
+                         w)) --->
+                    f n k)
+                   (at (Cx (real_of_num 0)) within s) [9];
+    assume !n. FINITE {k | ~(h n k = (real_of_num 0))} [10];
+    assume !n. FINITE {k | ~(f n k = (real_of_num 0))} [11];
+    assume Cx (real_of_num 0) limit_point_of
+           s INTER {z | real_lt (real_of_num 0) (Re z)} [12];
+    assume open s [13];
+    ~(q ((real_of_num n),(real_of_num 0)) = (real_of_num 0))
+    ==> (!k.
+    ((\w. hh (vector_add (complex ((real_of_num n),(real_of_num k))) w)) --->
+    h n k)
+    (at (Cx (real_of_num 0)) within s))
+    ==> (!k.
+    ((\w. ff (vector_add (complex ((real_of_num n),(real_of_num k))) w)) --->
+    f n k)
+    (at (Cx (real_of_num 0)) within s))
+    ==> FINITE {k | ~(h n k = (real_of_num 0))}
+    ==> FINITE {k | ~(f n k = (real_of_num 0))}
+    ==> sum (:num) (\k. h n k) =
+    real_neg
+    (real_mul
+    (real_div (p ((real_of_num n),(real_of_num 0)))
+    (q ((real_of_num n),(real_of_num 0))))
+    (f n 0)) [14]
+    proof
+      assume ~(q ((real_of_num n),(real_of_num 0)) = (real_of_num 0)) [15];
+      assume !k.
+                 ((\w.
+                       hh
+                       (vector_add
+                        (complex ((real_of_num n),(real_of_num k)))
+                       w)) --->
+                  h n k)
+                 (at (Cx (real_of_num 0)) within s) [16];
+      assume !k.
+                 ((\w.
+                       ff
+                       (vector_add
+                        (complex ((real_of_num n),(real_of_num k)))
+                       w)) --->
+                  f n k)
+                 (at (Cx (real_of_num 0)) within s) [17];
+      assume FINITE {k | ~(h n k = (real_of_num 0))} [18];
+      assume FINITE {k | ~(f n k = (real_of_num 0))} [19];
+      FINITE {k | ~(f n k = (real_of_num 0))} /\
+      FINITE {k | ~(h n k = (real_of_num 0))} [20]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),13,12,7,6,4,19,18,17,16,15;
+      !s.
+          ratpoly s /\
+          q =
+          (\(x,y).
+               poly_eval s (\i. EL i (CONS x (CONS y (list_of_set e)))))
+          ==> polynomial_function (\x. q ((real_of_num n),x)) [21]
+      proof
+        let s be (num->num)->real;
+        q =
+        (\(x,y).
+             poly_eval (s :(num->num)->real)
+             (\i. EL i (CONS x (CONS y (list_of_set e)))))
+        ==> ratpoly (s :(num->num)->real)
+        ==> polynomial_function (\x. q ((real_of_num n),x)) [22]
+        proof
+          assume q =
+                 (\(x,y).
+                      poly_eval (s :(num->num)->real)
+                      (\i. EL i (CONS x (CONS y (list_of_set e))))) [23];
+          assume ratpoly (s :(num->num)->real) [24];
+          q =
+          (\(x,y).
+               poly_eval (s :(num->num)->real)
+               (\i. EL i (CONS x (CONS y (list_of_set e)))))
+          ==> (!m. rational ((s :(num->num)->real) m)) /\
+              FINITE {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+              (!m.
+                   ~((s :(num->num)->real) m = (real_of_num 0))
+                   ==> FINITE {i | ~(m i = 0)})
+          ==> FINITE {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+              (!i.
+                   i IN
+                   {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                   ==> polynomial_function
+                       (\x.
+                            (\x'.
+                                 real_mul ((s :(num->num)->real) x')
+                                 (product {i | ~(x' i = 0)}
+                                 (\x''.
+                                      real_pow
+                                      (EL x''
+                                      (CONS (real_of_num n)
+                                      (CONS x (list_of_set e))))
+                                      (x' x''))))
+                            i)) [25]
+          proof
+            assume q =
+                   (\(x,y).
+                        poly_eval (s :(num->num)->real)
+                        (\i. EL i (CONS x (CONS y (list_of_set e))))) [26];
+            assume (!m. rational ((s :(num->num)->real) m)) /\
+                   FINITE
+                   {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                   (!m.
+                        ~((s :(num->num)->real) m = (real_of_num 0))
+                        ==> FINITE {i | ~(m i = 0)}) [27];
+            !i.
+                ~((s :(num->num)->real) i = (real_of_num 0))
+                ==> polynomial_function
+                    (\x.
+                         real_mul ((s :(num->num)->real) i)
+                         (product {i' | ~(i i' = 0)}
+                         (\x'.
+                              real_pow
+                              (EL x'
+                              (CONS (real_of_num n)
+                              (CONS x (list_of_set e))))
+                              (i x')))) [28]
+            proof
+              let i be num->num;
+              assume ~((s :(num->num)->real) i = (real_of_num 0)) [29];
+              !i'.
+                  ~(i i' = 0)
+                  ==> polynomial_function
+                      (\x.
+                           real_pow
+                           (EL i'
+                           (CONS (real_of_num n)
+                           (CONS x (list_of_set e))))
+                           (i i')) [30]
+              proof
+                let i be num;
+                ~((i :num->num) (i :num) = 0)
+                ==> polynomial_function
+                    (\x.
+                         real_pow
+                         (EL (i :num)
+                         (CONS (real_of_num n)
+                         (CONS x (list_of_set e))))
+                         ((i :num->num) (i :num))) [31]
+                proof
+                  assume ~((i :num->num) (i :num) = 0) [32];
+                  polynomial_function (\x. x) [33]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [POLYNOMIAL_FUNCTION_ID]),13,12,7,4,19,18,17,16,15,27,26,29,32;
+                  (polynomial_function
+                   (\x.
+                        EL 0
+                        (CONS (real_of_num n) (CONS x (list_of_set e))))
+                   ==> polynomial_function
+                       (\x.
+                            EL 0
+                            (TL
+                            (CONS (real_of_num n)
+                            (CONS x (list_of_set e)))))) /\
+                  (!j.
+                       (polynomial_function
+                        (\x.
+                             EL j
+                             (CONS (real_of_num n)
+                             (CONS x (list_of_set e))))
+                        ==> polynomial_function
+                            (\x.
+                                 EL j
+                                 (TL
+                                 (CONS (real_of_num n)
+                                 (CONS x (list_of_set e))))))
+                       ==> polynomial_function
+                           (\x.
+                                EL (SUC j)
+                                (CONS (real_of_num n)
+                                (CONS x (list_of_set e))))
+                       ==> polynomial_function
+                           (\x.
+                                EL (SUC j)
+                                (TL
+                                (CONS (real_of_num n)
+                                (CONS x (list_of_set e)))))) [34]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EL; HD; POLYNOMIAL_FUNCTION_CONST; TL]),13,12,7,4,19,18,17,16,15,27,26,29,32,33;
+                  !j.
+                      polynomial_function
+                      (\x.
+                           EL j
+                           (CONS (real_of_num n)
+                           (CONS x (list_of_set e))))
+                      ==> polynomial_function
+                          (\x.
+                               EL j
+                               (TL
+                               (CONS (real_of_num n)
+                               (CONS x (list_of_set e))))) [35]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC num_INDUCTION),13,12,7,4,19,18,17,16,15,27,26,29,32,34;
+                  polynomial_function
+                  (\x.
+                       EL 0
+                       (CONS (real_of_num n) (CONS x (list_of_set e)))) /\
+                  (!j.
+                       polynomial_function
+                       (\x.
+                            EL j
+                            (CONS (real_of_num n)
+                            (CONS x (list_of_set e))))
+                       ==> polynomial_function
+                           (\x.
+                                EL (SUC j)
+                                (CONS (real_of_num n)
+                                (CONS x (list_of_set e))))) [36]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EL; HD; POLYNOMIAL_FUNCTION_CONST]),13,12,7,4,19,18,17,16,15,27,26,29,32,35;
+                  !j.
+                      polynomial_function
+                      (\x.
+                           EL j
+                           (CONS (real_of_num n)
+                           (CONS x (list_of_set e)))) [37]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC num_INDUCTION),13,12,7,4,19,18,17,16,15,27,26,29,32,36;
+                  polynomial_function
+                  (\x.
+                       EL (i :num)
+                       (CONS (real_of_num n) (CONS x (list_of_set e)))) [38]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "i:num"), (parse_term "j:num"))),13,12,7,4,19,18,17,16,15,27,26,29,32,37;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC POLYNOMIAL_FUNCTION_POW),13,12,7,4,19,18,17,16,15,27,26,29,32,38;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,7,4,19,18,17,16,15,27,26,29,31;
+              FINITE {i' | ~(i i' = 0)} /\
+              (!i'.
+                   i' IN {i' | ~(i i' = 0)}
+                   ==> polynomial_function
+                       (\x.
+                            (\x'.
+                                 real_pow
+                                 (EL x'
+                                 (CONS (real_of_num n)
+                                 (CONS x (list_of_set e))))
+                                 (i x'))
+                            i')) [39]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_ELIM_THM])),13,12,7,4,19,18,17,16,15,27,26,29,30;
+              polynomial_function
+              (\x.
+                   product {i' | ~(i i' = 0)}
+                   (\x'.
+                        real_pow
+                        (EL x'
+                        (CONS (real_of_num n) (CONS x (list_of_set e))))
+                        (i x'))) [40]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC POLYNOMIAL_FUNCTION_PRODUCT),13,12,7,4,19,18,17,16,15,27,26,29,39;
+              polynomial_function (\x. (s :(num->num)->real) i) /\
+              polynomial_function
+              (\x.
+                   product {i' | ~(i i' = 0)}
+                   (\x'.
+                        real_pow
+                        (EL x'
+                        (CONS (real_of_num n) (CONS x (list_of_set e))))
+                        (i x'))) [41]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [POLYNOMIAL_FUNCTION_CONST]),13,12,7,4,19,18,17,16,15,27,26,29,40;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC POLYNOMIAL_FUNCTION_MUL),13,12,7,4,19,18,17,16,15,27,26,29,41;
+          qed
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM; REAL_MUL_ASSOC])),13,12,7,4,19,18,17,16,15,27,26,28;
+          FINITE {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+          (!i.
+               i IN {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+               ==> polynomial_function
+                   (\x.
+                        (\x'.
+                             real_mul ((s :(num->num)->real) x')
+                             (product {i | ~(x' i = 0)}
+                             (\x''.
+                                  real_pow
+                                  (EL x''
+                                  (CONS (real_of_num n)
+                                  (CONS x (list_of_set e))))
+                                  (x' x''))))
+                        i)) [42]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly]))),13,12,7,4,19,18,17,16,15,24,23,25;
+          polynomial_function
+          (\x.
+               sum {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+               (\x'.
+                    real_mul ((s :(num->num)->real) x')
+                    (product {i | ~(x' i = 0)}
+                    (\x''.
+                         real_pow
+                         (EL x''
+                         (CONS (real_of_num n)
+                         (CONS x (list_of_set e))))
+                         (x' x''))))) [43]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC POLYNOMIAL_FUNCTION_SUM),13,12,7,4,19,18,17,16,15,24,23,42;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [POLY_EVAL_RATPOLY]),13,12,7,4,19,18,17,16,15,24,23,43;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,7,4,19,18,17,16,15,22;
+      !p.
+          ratpoly p /\
+          q =
+          (\(x,y).
+               poly_eval p (\i. EL i (CONS x (CONS y (list_of_set e)))))
+          ==> polynomial_function (\x. q ((real_of_num n),x)) [44]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "s:(num->num)->real")),13,12,7,4,19,18,17,16,15,21;
+      ratpolyfun e q
+      ==> polynomial_function (\x. q ((real_of_num n),x)) [45]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ratpolyfun; LEFT_IMP_EXISTS_THM]),13,12,7,4,19,18,17,16,15,44;
+      polynomial_function (\x. q ((real_of_num n),x)) [46]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "ratpolyfun e q")),13,12,7,6,4,19,18,17,16,15,45;
+      FINITE {x | q ((real_of_num n),x) = (real_of_num 0)} =
+      ~(!x. q ((real_of_num n),x) = (real_of_num 0))
+      ==> FINITE {x | q ((real_of_num n),x) = (real_of_num 0)} [47]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),13,12,7,6,4,19,18,17,16,15;
+      (polynomial_function (\x. q ((real_of_num n),x))
+       ==> FINITE {x | q ((real_of_num n),x) = (real_of_num 0)} =
+           ~(!x. q ((real_of_num n),x) = (real_of_num 0)))
+      ==> FINITE {x | q ((real_of_num n),x) = (real_of_num 0)} [48]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),13,12,7,6,4,19,18,17,16,15,46,47;
+      FINITE {x | q ((real_of_num n),x) = (real_of_num 0)} [49] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o) MP_TAC (PART_MATCH ((o) lhs rand) POLYNOMIAL_FUNCTION_FINITE_ROOTS))
+     snd)),13,12,7,6,4,19,18,17,16,15,48;
+      (!k y. (real_of_num k) = (real_of_num y) ==> k = y) /\
+      FINITE {x | q ((real_of_num n),x) = (real_of_num 0)} [50]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_EQ]),13,12,7,6,4,19,18,17,16,15,49;
+      FINITE
+      {k | (real_of_num k) IN
+           {x | q ((real_of_num n),x) = (real_of_num 0)}} [51]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_IMAGE_INJ),13,12,7,6,4,19,18,17,16,15,50;
+      FINITE
+      {k | q ((real_of_num n),(real_of_num k)) = (real_of_num 0)} [52]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term
+        "{k | (q:real#real->real)(&n,&k) = &0} =\n        {k | &k IN {x | (q:real#real->real)(&n,x) = &0}}")]),13,12,7,6,4,19,18,17,16,15,51;
+      !a.
+          (!x.
+               q ((real_of_num n),(real_of_num x)) = (real_of_num 0)
+               ==> x <= a) /\
+          (!x. ~(f n x = (real_of_num 0)) ==> x <= a) /\
+          (!x. ~(h n x = (real_of_num 0)) ==> x <= a)
+          ==> ~(q ((real_of_num n),(real_of_num ((a + 1) + 1))) =
+                (real_of_num 0)) [53]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC [ARITH_RULE (parse_term "~((a + 1) + 1 <= a)")]),13,12,7,6,4,19,18,17,16,15;
+      !a.
+          (!x.
+               q ((real_of_num n),(real_of_num x)) = (real_of_num 0)
+               ==> x <= a) /\
+          (!x. ~(f n x = (real_of_num 0)) ==> x <= a) /\
+          (!x. ~(h n x = (real_of_num 0)) ==> x <= a)
+          ==> ~(q
+                ((real_of_num n),
+                 real_add (real_of_num (a + 1)) (real_of_num 1)) =
+                (real_of_num 0)) /\
+              (!k. ~(f n k = (real_of_num 0)) ==> k < a + 1) /\
+              (!k. ~(h n k = (real_of_num 0)) ==> k < a + 1) [54]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [REAL_OF_NUM_ADD; ARITH_RULE (parse_term "m < n + 1 <=> m <= n")]),13,12,7,6,4,19,18,17,16,15,53;
+      (?a.
+           (!x.
+                q ((real_of_num n),(real_of_num x)) = (real_of_num 0)
+                ==> x <= a) /\
+           (!x. ~(f n x = (real_of_num 0)) ==> x <= a) /\
+           (!x. ~(h n x = (real_of_num 0)) ==> x <= a))
+      ==> (?m.
+               ~(q
+                 ((real_of_num n),
+                  real_add (real_of_num m) (real_of_num 1)) =
+                 (real_of_num 0)) /\
+               (!k. ~(f n k = (real_of_num 0)) ==> k < m) /\
+               (!k. ~(h n k = (real_of_num 0)) ==> k < m)) [55]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term "(!a. P a ==> Q(a + 1)) ==> ((?a. P a) ==> (?b. Q b))"))),13,12,7,6,4,19,18,17,16,15,54;
+      (?a.
+           !x.
+               x IN
+               {k | q ((real_of_num n),(real_of_num k)) =
+                    (real_of_num 0)} UNION
+               {k | ~(f n k = (real_of_num 0))} UNION
+               {k | ~(h n k = (real_of_num 0))}
+               ==> (\i. i) x <= a)
+      ==> (?m.
+               ~(q
+                 ((real_of_num n),
+                  real_add (real_of_num m) (real_of_num 1)) =
+                 (real_of_num 0)) /\
+               (!k. ~(f n k = (real_of_num 0)) ==> k < m) /\
+               (!k. ~(h n k = (real_of_num 0)) ==> k < m)) [56]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_UNION; IN_ELIM_THM])),13,12,7,6,4,19,18,17,16,15,55;
+      FINITE
+      ({k | q ((real_of_num n),(real_of_num k)) = (real_of_num 0)} UNION
+       {k | ~(f n k = (real_of_num 0))} UNION
+       {k | ~(h n k = (real_of_num 0))})
+      ==> (?m.
+               ~(q
+                 ((real_of_num n),
+                  real_add (real_of_num m) (real_of_num 1)) =
+                 (real_of_num 0)) /\
+               (!k. ~(f n k = (real_of_num 0)) ==> k < m) /\
+               (!k. ~(h n k = (real_of_num 0)) ==> k < m)) [57] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (SPEC (parse_term "\\i:num. i")))
+     (MATCH_MP UPPER_BOUND_FINITE_SET))),13,12,7,6,4,19,18,17,16,15,56;
+      FINITE
+      {k | q ((real_of_num n),(real_of_num k)) = (real_of_num 0)}
+      ==> FINITE {k | ~(f n k = (real_of_num 0))} /\
+          FINITE {k | ~(h n k = (real_of_num 0))}
+      ==> (?m.
+               ~(q
+                 ((real_of_num n),
+                  real_add (real_of_num m) (real_of_num 1)) =
+                 (real_of_num 0)) /\
+               (!k. ~(f n k = (real_of_num 0)) ==> k < m) /\
+               (!k. ~(h n k = (real_of_num 0)) ==> k < m)) [58]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; GSYM FINITE_UNION]),13,12,7,6,4,19,18,17,16,15,57;
+      FINITE {k | ~(f n k = (real_of_num 0))} /\
+      FINITE {k | ~(h n k = (real_of_num 0))}
+      ==> (?m.
+               ~(q
+                 ((real_of_num n),
+                  real_add (real_of_num m) (real_of_num 1)) =
+                 (real_of_num 0)) /\
+               (!k. ~(f n k = (real_of_num 0)) ==> k < m) /\
+               (!k. ~(h n k = (real_of_num 0)) ==> k < m)) [59] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "FINITE {k | (q:real#real->real)(&n,&k) = &0}")
+  MP_TAC),13,12,7,6,4,19,18,17,16,15,52,58;
+      ?m.
+          ~(q
+            ((real_of_num n),real_add (real_of_num m) (real_of_num 1)) =
+            (real_of_num 0)) /\
+          (!k. ~(f n k = (real_of_num 0)) ==> k < m) /\
+          (!k. ~(h n k = (real_of_num 0)) ==> k < m) [60] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "FINITE {k | ~((f:num->num->real) n k = &0)} /\\\n      FINITE {k | ~((h:num->num->real) n k = &0)}")
+  MP_TAC),13,12,7,6,4,19,18,17,16,15,20,59;
+      !m.
+          (!k. ~(h n k = (real_of_num 0)) ==> k < m)
+          ==> (!k. ~(f n k = (real_of_num 0)) ==> k < m)
+          ==> ~(q
+                ((real_of_num n),
+                 real_add (real_of_num m) (real_of_num 1)) =
+                (real_of_num 0))
+          ==> sum (:num) (\k. h n k) =
+              real_neg
+              (real_mul
+               (real_div (p ((real_of_num n),(real_of_num 0)))
+               (q ((real_of_num n),(real_of_num 0))))
+              (f n 0)) [61]
+      proof
+        let m be num;
+        assume !k. ~(h n k = (real_of_num 0)) ==> k < m [62];
+        assume !k. ~(f n k = (real_of_num 0)) ==> k < m [63];
+        assume ~(q
+                 ((real_of_num n),
+                  real_add (real_of_num m) (real_of_num 1)) =
+                 (real_of_num 0)) [64];
+        !x. ~(x <= m) ==> h n x = (real_of_num 0) [65]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [LT_IMP_LE]),13,12,7,6,4,19,18,17,16,15,64,63,62;
+        0..m SUBSET (:num) /\
+        (!x.
+             x IN (:num) /\ ~(x IN 0..m)
+             ==> (\k. h n k) x = (real_of_num 0)) [66]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_UNIV; IN_UNIV; IN_NUMSEG; LE_0])),13,12,7,6,4,19,18,17,16,15,64,63,62,65;
+        sum (:num) (\k. h n k) = sum (0..m) (\k. h n k) [67]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_SUPERSET),13,12,7,6,4,19,18,17,16,15,64,63,62,66;
+        !k.
+            0 <= k /\ k <= m
+            ==> ((\z.
+                      hh
+                      (vector_add
+                       (complex ((real_of_num n),(real_of_num k)))
+                      z)) --->
+                 h n k)
+                (at (Cx (real_of_num 0)) within
+                 (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+                 magical_set e) [68]
+        proof
+          let k be num;
+          k <= m
+          ==> 0 <= k
+          ==> ((\z.
+                    hh
+                    (vector_add
+                     (complex ((real_of_num n),(real_of_num k)))
+                    z)) --->
+               h n k)
+              (at (Cx (real_of_num 0)) within
+               (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+               magical_set e) [69]
+          proof
+            assume k <= m [70];
+            assume 0 <= k [71];
+            (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+            magical_set e SUBSET
+            s [72]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),13,12,7,6,4,19,18,17,16,15,64,63,62,71,70;
+            ((\z.
+                  hh
+                  (vector_add
+                   (complex ((real_of_num n),(real_of_num k)))
+                  z)) --->
+             h n k)
+            (at (Cx (real_of_num 0)) within s) /\
+            (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+            magical_set e SUBSET
+            s [73]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),13,12,7,6,4,19,18,17,16,15,64,63,62,71,70,72;
+            ?s'.
+                ((\z.
+                      hh
+                      (vector_add
+                       (complex ((real_of_num n),(real_of_num k)))
+                      z)) --->
+                 h n k)
+                (at (Cx (real_of_num 0)) within s') /\
+                (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+                magical_set e SUBSET
+                s' [74]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "s:complex->bool")),13,12,7,6,4,19,18,17,16,15,64,63,62,71,70,73;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REALLIM_WITHIN_SUBSET),13,12,7,6,4,19,18,17,16,15,64,63,62,71,70,74;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,69;
+        FINITE (0..m) /\
+        (!k.
+             k IN 0..m
+             ==> ((\k z.
+                       hh
+                       (vector_add
+                        (complex ((real_of_num n),(real_of_num k)))
+                       z))
+                  k --->
+                  (\k. h n k) k)
+                 (at (Cx (real_of_num 0)) within
+                  (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+                  magical_set e)) [75]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_NUMSEG; IN_NUMSEG])),13,12,7,6,4,19,18,17,16,15,64,63,62,68;
+        ((\z.
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))) --->
+         sum (0..m) (\k. h n k))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [76]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REALLIM_SUM),13,12,7,6,4,19,18,17,16,15,64,63,62,75;
+        ((\z.
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))) --->
+         sum (:num) (\k. h n k))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [77] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "sum (:num) (\\k. (h:num->num->real) n k) =\n      sum (0..m) (\\k. (h:num->num->real) n k)")
+  SUBST1_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,67,76;
+        !w.
+            w IN
+            (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+            magical_set e /\
+            ~(w = Cx (real_of_num 0)) /\
+            real_lt (distance (w,Cx (real_of_num 0))) (real_of_num 1)
+            ==> sum (0..m)
+                (\k.
+                     real_sub
+                     (real_mul
+                      (real_div
+                       (p
+                       (real_add (real_of_num n) (Re w),
+                        real_add
+                        (real_add (real_of_num k) (real_of_num 1))
+                        (Im w)))
+                      (q
+                      (real_add (real_of_num n) (Re w),
+                       real_add
+                       (real_add (real_of_num k) (real_of_num 1))
+                       (Im w))))
+                     (ff
+                     (vector_add
+                      (complex
+                      ((real_of_num n),
+                       real_add (real_of_num k) (real_of_num 1)))
+                     w)))
+                     (real_mul
+                      (real_div
+                       (p
+                       (real_add (real_of_num n) (Re w),
+                        real_add (real_of_num k) (Im w)))
+                      (q
+                      (real_add (real_of_num n) (Re w),
+                       real_add (real_of_num k) (Im w))))
+                     (ff
+                     (vector_add
+                      (complex ((real_of_num n),(real_of_num k)))
+                     w)))) =
+                sum (0..m)
+                (\k.
+                     hh
+                     (vector_add
+                      (complex ((real_of_num n),(real_of_num k)))
+                     w)) [78]
+        proof
+          let w be real^2;
+          real_lt (distance (w,Cx (real_of_num 0))) (real_of_num 1)
+          ==> ~(w = Cx (real_of_num 0))
+          ==> w IN
+              (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+              magical_set e
+          ==> sum (0..m)
+              (\k.
+                   real_sub
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re w),
+                      real_add
+                      (real_add (real_of_num k) (real_of_num 1))
+                      (Im w)))
+                    (q
+                    (real_add (real_of_num n) (Re w),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im w))))
+                   (ff
+                   (vector_add
+                    (complex
+                    ((real_of_num n),
+                     real_add (real_of_num k) (real_of_num 1)))
+                   w)))
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re w),
+                      real_add (real_of_num k) (Im w)))
+                    (q
+                    (real_add (real_of_num n) (Re w),
+                     real_add (real_of_num k) (Im w))))
+                   (ff
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   w)))) =
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   w)) [79]
+          proof
+            assume real_lt (distance (w,Cx (real_of_num 0)))
+                   (real_of_num 1) [80];
+            assume ~(w = Cx (real_of_num 0)) [81];
+            assume w IN
+                   (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+                   magical_set e [82];
+            !k.
+                k IN 0..m
+                ==> real_sub
+                    (real_mul
+                     (real_div
+                      (p
+                      (real_add (real_of_num n) (Re w),
+                       real_add
+                       (real_add (real_of_num k) (real_of_num 1))
+                       (Im w)))
+                     (q
+                     (real_add (real_of_num n) (Re w),
+                      real_add
+                      (real_add (real_of_num k) (real_of_num 1))
+                      (Im w))))
+                    (ff
+                    (complex
+                    (real_add (real_of_num n) (Re w),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im w)))))
+                    (real_mul
+                     (real_div
+                      (p
+                      (real_add (real_of_num n) (Re w),
+                       real_add (real_of_num k) (Im w)))
+                     (q
+                     (real_add (real_of_num n) (Re w),
+                      real_add (real_of_num k) (Im w))))
+                    (ff
+                    (complex
+                    (real_add (real_of_num n) (Re w),
+                     real_add (real_of_num k) (Im w))))) =
+                    hh
+                    (complex
+                    (real_add (real_of_num n) (Re w),
+                     real_add (real_of_num k) (Im w))) [83]
+            proof
+              let k be num;
+              k IN 0..m
+              ==> real_sub
+                  (real_mul
+                   (real_div
+                    (p
+                    (real_add (real_of_num n) (Re w),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im w)))
+                   (q
+                   (real_add (real_of_num n) (Re w),
+                    real_add (real_add (real_of_num k) (real_of_num 1))
+                    (Im w))))
+                  (ff
+                  (complex
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_add (real_of_num k) (real_of_num 1))
+                   (Im w)))))
+                  (real_mul
+                   (real_div
+                    (p
+                    (real_add (real_of_num n) (Re w),
+                     real_add (real_of_num k) (Im w)))
+                   (q
+                   (real_add (real_of_num n) (Re w),
+                    real_add (real_of_num k) (Im w))))
+                  (ff
+                  (complex
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_of_num k) (Im w))))) =
+                  hh
+                  (complex
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_of_num k) (Im w))) [84]
+              proof
+                assume k IN 0..m [85];
+                w IN magical_set e [86]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),13,12,7,6,19,18,17,16,15,64,63,62,82,81,80,85;
+                integer (real_of_num k) /\
+                complex (Re w,Im w) IN magical_set e [87]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [COMPLEX; INTEGER_CLOSED]),13,12,7,6,19,18,17,16,15,64,63,62,82,81,80,85,86;
+                ~ratty e
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_of_num k) (Im w)) [88]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IN_MAGICAL_SET_IMP_NOT_RATTY),13,12,7,6,19,18,17,16,15,64,63,62,82,81,80,85,87;
+                (w IN s /\ real_lt (real_of_num 0) (Re w)) /\
+                w IN magical_set e
+                ==> real_lt (real_of_num 0)
+                    (real_add (real_of_num n) (Re w)) [89]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),13,12,7,6,19,18,17,16,15,64,63,62,81,80,85;
+                w IN s INTER {z | real_lt (real_of_num 0) (Re z)} /\
+                w IN magical_set e
+                ==> real_lt (real_of_num 0)
+                    (real_add (real_of_num n) (Re w)) [90]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER; IN_ELIM_THM]),13,12,7,6,19,18,17,16,15,64,63,62,81,80,85,89;
+                real_lt (real_of_num 0)
+                (real_add (real_of_num n) (Re w)) [91]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [IN_INTER]))),13,12,7,6,19,18,17,16,15,64,63,62,82,81,80,85,90;
+                ~ratty e
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_of_num k) (Im w)) /\
+                real_lt (real_of_num 0)
+                (real_add (real_of_num n) (Re w)) [92]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,7,6,19,18,17,16,15,64,63,62,82,81,80,85,88,91;
+                hh
+                (complex
+                (real_add (real_of_num n) (Re w),
+                 real_add (real_of_num k) (Im w))) =
+                real_sub
+                (real_mul
+                 (real_div
+                  (p
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_add (real_of_num k) (Im w))
+                   (real_of_num 1)))
+                 (q
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_add (real_of_num k) (Im w))
+                  (real_of_num 1))))
+                (ff
+                (complex
+                (real_add (real_of_num n) (Re w),
+                 real_add (real_add (real_of_num k) (Im w))
+                 (real_of_num 1)))))
+                (real_mul
+                 (real_div
+                  (p
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_of_num k) (Im w)))
+                 (q
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_of_num k) (Im w))))
+                (ff
+                (complex
+                (real_add (real_of_num n) (Re w),
+                 real_add (real_of_num k) (Im w))))) [93]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,85,92;
+                real_sub
+                (real_mul
+                 (real_div
+                  (p
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_add (real_of_num k) (Im w))
+                   (real_of_num 1)))
+                 (q
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_add (real_of_num k) (Im w))
+                  (real_of_num 1))))
+                (ff
+                (complex
+                (real_add (real_of_num n) (Re w),
+                 real_add (real_add (real_of_num k) (Im w))
+                 (real_of_num 1)))))
+                (real_mul
+                 (real_div
+                  (p
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_of_num k) (Im w)))
+                 (q
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_of_num k) (Im w))))
+                (ff
+                (complex
+                (real_add (real_of_num n) (Re w),
+                 real_add (real_of_num k) (Im w))))) =
+                hh
+                (complex
+                (real_add (real_of_num n) (Re w),
+                 real_add (real_of_num k) (Im w))) [94]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,85,93;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [GSYM REAL_OF_NUM_ADD;
+  REAL_ARITH (parse_term "(x + &1) + y = (x + y) + &1")]),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,85,94;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,84;
+            !x.
+                x IN 0..m
+                ==> real_sub
+                    (real_mul
+                     (real_div
+                      (p
+                      (real_add (real_of_num n) (Re w),
+                       real_add
+                       (real_add (real_of_num x) (real_of_num 1))
+                       (Im w)))
+                     (q
+                     (real_add (real_of_num n) (Re w),
+                      real_add
+                      (real_add (real_of_num x) (real_of_num 1))
+                      (Im w))))
+                    (ff
+                    (complex
+                    (real_add (real_of_num n) (Re w),
+                     real_add
+                     (real_add (real_of_num x) (real_of_num 1))
+                     (Im w)))))
+                    (real_mul
+                     (real_div
+                      (p
+                      (real_add (real_of_num n) (Re w),
+                       real_add (real_of_num x) (Im w)))
+                     (q
+                     (real_add (real_of_num n) (Re w),
+                      real_add (real_of_num x) (Im w))))
+                    (ff
+                    (complex
+                    (real_add (real_of_num n) (Re w),
+                     real_add (real_of_num x) (Im w))))) =
+                    hh
+                    (complex
+                    (real_add (real_of_num n) (Re w),
+                     real_add (real_of_num x) (Im w))) [95]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "k:num")),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,83;
+            !x.
+                x IN 0..m
+                ==> (\k.
+                         real_sub
+                         (real_mul
+                          (real_div
+                           (p
+                           (real_add (real_of_num n) (Re w),
+                            real_add
+                            (real_add (real_of_num k) (real_of_num 1))
+                            (Im w)))
+                          (q
+                          (real_add (real_of_num n) (Re w),
+                           real_add
+                           (real_add (real_of_num k) (real_of_num 1))
+                           (Im w))))
+                         (ff
+                         (complex
+                         (real_add (real_of_num n) (Re w),
+                          real_add
+                          (real_add (real_of_num k) (real_of_num 1))
+                          (Im w)))))
+                         (real_mul
+                          (real_div
+                           (p
+                           (real_add (real_of_num n) (Re w),
+                            real_add (real_of_num k) (Im w)))
+                          (q
+                          (real_add (real_of_num n) (Re w),
+                           real_add (real_of_num k) (Im w))))
+                         (ff
+                         (complex
+                         (real_add (real_of_num n) (Re w),
+                          real_add (real_of_num k) (Im w))))))
+                    x =
+                    (\k.
+                         hh
+                         (complex
+                         (real_add (real_of_num n) (Re w),
+                          real_add (real_of_num k) (Im w))))
+                    x [96]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_INTSEG])),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,95;
+            sum (0..m)
+            (\k.
+                 real_sub
+                 (real_mul
+                  (real_div
+                   (p
+                   (real_add (real_of_num n) (Re w),
+                    real_add (real_add (real_of_num k) (real_of_num 1))
+                    (Im w)))
+                  (q
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_add (real_of_num k) (real_of_num 1))
+                   (Im w))))
+                 (ff
+                 (complex
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_add (real_of_num k) (real_of_num 1))
+                  (Im w)))))
+                 (real_mul
+                  (real_div
+                   (p
+                   (real_add (real_of_num n) (Re w),
+                    real_add (real_of_num k) (Im w)))
+                  (q
+                  (real_add (real_of_num n) (Re w),
+                   real_add (real_of_num k) (Im w))))
+                 (ff
+                 (complex
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_of_num k) (Im w)))))) =
+            sum (0..m)
+            (\k.
+                 hh
+                 (complex
+                 (real_add (real_of_num n) (Re w),
+                  real_add (real_of_num k) (Im w)))) [97]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_EQ),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,96;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [complex_add; RE; IM]),13,12,7,6,4,19,18,17,16,15,64,63,62,82,81,80,97;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,79;
+        !x.
+            x IN
+            (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+            magical_set e /\
+            ~(x = Cx (real_of_num 0)) /\
+            real_lt (distance (x,Cx (real_of_num 0))) (real_of_num 1)
+            ==> sum (0..m)
+                (\k.
+                     real_sub
+                     (real_mul
+                      (real_div
+                       (p
+                       (real_add (real_of_num n) (Re x),
+                        real_add
+                        (real_add (real_of_num k) (real_of_num 1))
+                        (Im x)))
+                      (q
+                      (real_add (real_of_num n) (Re x),
+                       real_add
+                       (real_add (real_of_num k) (real_of_num 1))
+                       (Im x))))
+                     (ff
+                     (vector_add
+                      (complex
+                      ((real_of_num n),
+                       real_add (real_of_num k) (real_of_num 1)))
+                     x)))
+                     (real_mul
+                      (real_div
+                       (p
+                       (real_add (real_of_num n) (Re x),
+                        real_add (real_of_num k) (Im x)))
+                      (q
+                      (real_add (real_of_num n) (Re x),
+                       real_add (real_of_num k) (Im x))))
+                     (ff
+                     (vector_add
+                      (complex ((real_of_num n),(real_of_num k)))
+                     x)))) =
+                sum (0..m)
+                (\k.
+                     hh
+                     (vector_add
+                      (complex ((real_of_num n),(real_of_num k)))
+                     x)) [98]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:complex")),13,12,7,6,4,19,18,17,16,15,64,63,62,78;
+        real_lt (real_of_num 0) (real_of_num 1) /\
+        (!x.
+             x IN
+             (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+             magical_set e /\
+             real_lt (real_of_num 0) (distance (x,Cx (real_of_num 0))) /\
+             real_lt (distance (x,Cx (real_of_num 0))) (real_of_num 1)
+             ==> sum (0..m)
+                 (\k.
+                      real_sub
+                      (real_mul
+                       (real_div
+                        (p
+                        (real_add (real_of_num n) (Re x),
+                         real_add
+                         (real_add (real_of_num k) (real_of_num 1))
+                         (Im x)))
+                       (q
+                       (real_add (real_of_num n) (Re x),
+                        real_add
+                        (real_add (real_of_num k) (real_of_num 1))
+                        (Im x))))
+                      (ff
+                      (vector_add
+                       (complex
+                       ((real_of_num n),
+                        real_add (real_of_num k) (real_of_num 1)))
+                      x)))
+                      (real_mul
+                       (real_div
+                        (p
+                        (real_add (real_of_num n) (Re x),
+                         real_add (real_of_num k) (Im x)))
+                       (q
+                       (real_add (real_of_num n) (Re x),
+                        real_add (real_of_num k) (Im x))))
+                      (ff
+                      (vector_add
+                       (complex ((real_of_num n),(real_of_num k)))
+                      x)))) =
+                 sum (0..m)
+                 (\k.
+                      hh
+                      (vector_add
+                       (complex ((real_of_num n),(real_of_num k)))
+                      x))) [99]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_01; GSYM DIST_NZ]),13,12,7,6,4,19,18,17,16,15,64,63,62,98;
+        ?d.
+            real_lt (real_of_num 0) d /\
+            (!x.
+                 x IN
+                 (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+                 magical_set e /\
+                 real_lt (real_of_num 0)
+                 (distance (x,Cx (real_of_num 0))) /\
+                 real_lt (distance (x,Cx (real_of_num 0))) d
+                 ==> sum (0..m)
+                     (\k.
+                          real_sub
+                          (real_mul
+                           (real_div
+                            (p
+                            (real_add (real_of_num n) (Re x),
+                             real_add
+                             (real_add (real_of_num k) (real_of_num 1))
+                             (Im x)))
+                           (q
+                           (real_add (real_of_num n) (Re x),
+                            real_add
+                            (real_add (real_of_num k) (real_of_num 1))
+                            (Im x))))
+                          (ff
+                          (vector_add
+                           (complex
+                           ((real_of_num n),
+                            real_add (real_of_num k) (real_of_num 1)))
+                          x)))
+                          (real_mul
+                           (real_div
+                            (p
+                            (real_add (real_of_num n) (Re x),
+                             real_add (real_of_num k) (Im x)))
+                           (q
+                           (real_add (real_of_num n) (Re x),
+                            real_add (real_of_num k) (Im x))))
+                          (ff
+                          (vector_add
+                           (complex ((real_of_num n),(real_of_num k)))
+                          x)))) =
+                     sum (0..m)
+                     (\k.
+                          hh
+                          (vector_add
+                           (complex ((real_of_num n),(real_of_num k)))
+                          x))) [100]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&1")),13,12,7,6,4,19,18,17,16,15,64,63,62,99;
+        eventually
+        (\x.
+             sum (0..m)
+             (\k.
+                  real_sub
+                  (real_mul
+                   (real_div
+                    (p
+                    (real_add (real_of_num n) (Re x),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im x)))
+                   (q
+                   (real_add (real_of_num n) (Re x),
+                    real_add (real_add (real_of_num k) (real_of_num 1))
+                    (Im x))))
+                  (ff
+                  (vector_add
+                   (complex
+                   ((real_of_num n),
+                    real_add (real_of_num k) (real_of_num 1)))
+                  x)))
+                  (real_mul
+                   (real_div
+                    (p
+                    (real_add (real_of_num n) (Re x),
+                     real_add (real_of_num k) (Im x)))
+                   (q
+                   (real_add (real_of_num n) (Re x),
+                    real_add (real_of_num k) (Im x))))
+                  (ff
+                  (vector_add
+                   (complex ((real_of_num n),(real_of_num k)))
+                  x)))) =
+             sum (0..m)
+             (\k.
+                  hh
+                  (vector_add
+                   (complex ((real_of_num n),(real_of_num k)))
+                  x)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [101]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EVENTUALLY_WITHIN]),13,12,7,6,4,19,18,17,16,15,64,63,62,100;
+        f n (m + 1) = (real_of_num 0) [102]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ARITH_RULE (parse_term "~(m + 1 < m)")]),13,12,7,6,4,19,18,17,16,15,64,63,62;
+        real_neg
+        (real_mul
+         (real_div (p ((real_of_num n),(real_of_num 0)))
+         (q ((real_of_num n),(real_of_num 0))))
+        (f n 0)) =
+        real_sub
+        (real_mul
+         (real_div (p ((real_of_num n),(real_of_num (m + 1))))
+         (q ((real_of_num n),(real_of_num (m + 1)))))
+        (f n (m + 1)))
+        (real_mul
+         (real_div (p ((real_of_num n),(real_of_num 0)))
+         (q ((real_of_num n),(real_of_num 0))))
+        (f n 0)) [103]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_RING (parse_term "b = &0 ==> --y = a * b - y"))),13,12,7,6,4,19,18,17,16,15,64,63,62,102;
+        !s.
+            ratpoly s /\
+            p =
+            (\(x,y).
+                 poly_eval s
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     p
+                     (real_add (real_of_num n) (Re z),
+                      real_add
+                      (real_add (real_of_num m) (real_of_num 1))
+                      (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [104]
+        proof
+          let s be (num->num)->real;
+          p =
+          (\(x,y).
+               poly_eval (s :(num->num)->real)
+               (\i. EL i (CONS x (CONS y (list_of_set e)))))
+          ==> ratpoly (s :(num->num)->real)
+          ==> (\z.
+                   p
+                   (real_add (real_of_num n) (Re z),
+                    real_add (real_add (real_of_num m) (real_of_num 1))
+                    (Im z))) real_continuous
+              at (Cx (real_of_num 0)) [105]
+          proof
+            assume p =
+                   (\(x,y).
+                        poly_eval (s :(num->num)->real)
+                        (\i. EL i (CONS x (CONS y (list_of_set e))))) [106];
+            assume ratpoly (s :(num->num)->real) [107];
+            p =
+            (\(x,y).
+                 poly_eval (s :(num->num)->real)
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (!m. rational ((s :(num->num)->real) m)) /\
+                FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!m.
+                     ~((s :(num->num)->real) m = (real_of_num 0))
+                     ==> FINITE {i | ~(m i = 0)})
+            ==> FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!x.
+                     x IN
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                     ==> (\x z.
+                              real_mul ((s :(num->num)->real) x)
+                              (product {i | ~(x i = 0)}
+                              (\x'.
+                                   real_pow
+                                   (EL x'
+                                   (CONS
+                                    (real_add (real_of_num n) (Re z))
+                                   (CONS
+                                    (real_add
+                                     (real_add (real_of_num m)
+                                     (real_of_num 1))
+                                    (Im z))
+                                   (list_of_set e))))
+                                   (x x'))))
+                         x real_continuous
+                         at (Cx (real_of_num 0))) [108]
+            proof
+              assume p =
+                     (\(x,y).
+                          poly_eval (s :(num->num)->real)
+                          (\i. EL i (CONS x (CONS y (list_of_set e))))) [109];
+              assume (!m. rational ((s :(num->num)->real) m)) /\
+                     FINITE
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                     (!m.
+                          ~((s :(num->num)->real) m = (real_of_num 0))
+                          ==> FINITE {i | ~(m i = 0)}) [110];
+              !x.
+                  ~((s :(num->num)->real) x = (real_of_num 0))
+                  ==> (\z.
+                           real_mul ((s :(num->num)->real) x)
+                           (product {i | ~(x i = 0)}
+                           (\x'.
+                                real_pow
+                                (EL x'
+                                (CONS (real_add (real_of_num n) (Re z))
+                                (CONS
+                                 (real_add
+                                  (real_add (real_of_num m)
+                                  (real_of_num 1))
+                                 (Im z))
+                                (list_of_set e))))
+                                (x x')))) real_continuous
+                      at (Cx (real_of_num 0)) [111]
+              proof
+                let x be num->num;
+                assume ~((s :(num->num)->real) x = (real_of_num 0)) [112];
+                !i.
+                    ~(x i = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL i
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS
+                              (real_add
+                               (real_add (real_of_num m)
+                               (real_of_num 1))
+                              (Im z))
+                             (list_of_set e))))
+                             (x i)) real_continuous
+                        at (Cx (real_of_num 0)) [113]
+                proof
+                  let i be num;
+                  ~(x i = 0)
+                  ==> (\z.
+                           real_pow
+                           (EL i
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS
+                            (real_add
+                             (real_add (real_of_num m) (real_of_num 1))
+                            (Im z))
+                           (list_of_set e))))
+                           (x i)) real_continuous
+                      at (Cx (real_of_num 0)) [114]
+                  proof
+                    assume ~(x i = 0) [115];
+                    Re real_continuous at (Cx (real_of_num 0)) [116]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115;
+                    (\z. (real_of_num n)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Re real_continuous at (Cx (real_of_num 0)) [117]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,116;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0)) [118]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,117;
+                    Im real_continuous at (Cx (real_of_num 0)) [119]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115;
+                    (\z. real_add (real_of_num m) (real_of_num 1)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Im real_continuous at (Cx (real_of_num 0)) [120]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,119;
+                    (\z.
+                         real_add
+                         (real_add (real_of_num m) (real_of_num 1))
+                         (Im z)) real_continuous
+                    at (Cx (real_of_num 0)) [121]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,120;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0))
+                    ==> (\z.
+                             real_add
+                             (real_add (real_of_num m) (real_of_num 1))
+                             (Im z)) real_continuous
+                        at (Cx (real_of_num 0)) [122]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (K ALL_TAC))),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,121;
+                    !j.
+                        ((\z.
+                              EL j
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS
+                               (real_add
+                                (real_add (real_of_num m)
+                                (real_of_num 1))
+                               (Im z))
+                              (list_of_set e)))) real_continuous
+                         at (Cx (real_of_num 0))
+                         ==> (\z.
+                                  EL j
+                                  (CONS
+                                   (real_add
+                                    (real_add (real_of_num m)
+                                    (real_of_num 1))
+                                   (Im z))
+                                  (list_of_set e))) real_continuous
+                             at (Cx (real_of_num 0)))
+                        ==> (\z.
+                                 EL j
+                                 (CONS
+                                  (real_add
+                                   (real_add (real_of_num m)
+                                   (real_of_num 1))
+                                  (Im z))
+                                 (list_of_set e))) real_continuous
+                            at (Cx (real_of_num 0))
+                        ==> (\z. EL j (list_of_set e)) real_continuous
+                            at (Cx (real_of_num 0)) [123]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115;
+                    !j.
+                        (\z.
+                             EL j
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS
+                              (real_add
+                               (real_add (real_of_num m)
+                               (real_of_num 1))
+                              (Im z))
+                             (list_of_set e)))) real_continuous
+                        at (Cx (real_of_num 0)) [124]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPLICATE_TAC 2
+  (TRY
+     (then_ (then_ (MATCH_MP_TAC num_INDUCTION) (REWRITE_TAC [EL; HD; TL]))
+        CONJ_TAC))),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,118,122,123;
+                    (\z.
+                         EL i
+                         (CONS (real_add (real_of_num n) (Re z))
+                         (CONS
+                          (real_add
+                           (real_add (real_of_num m) (real_of_num 1))
+                          (Im z))
+                         (list_of_set e)))) real_continuous
+                    at (Cx (real_of_num 0)) [125]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "i:num"), (parse_term "j:num"))),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,124;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_POW),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,115,125;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,114;
+                !x'.
+                    ~(x x' = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL x'
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS
+                              (real_add
+                               (real_add (real_of_num m)
+                               (real_of_num 1))
+                              (Im z))
+                             (list_of_set e))))
+                             (x x')) real_continuous
+                        at (Cx (real_of_num 0)) [126]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "i:num")),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,113;
+                FINITE {i | ~(x i = 0)} /\
+                (!x'.
+                     x' IN {i | ~(x i = 0)}
+                     ==> (\x' z.
+                              real_pow
+                              (EL x'
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS
+                               (real_add
+                                (real_add (real_of_num m)
+                                (real_of_num 1))
+                               (Im z))
+                              (list_of_set e))))
+                              (x x'))
+                         x' real_continuous
+                         at (Cx (real_of_num 0))) [127]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_ELIM_THM])),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,126;
+                (\z.
+                     product {i | ~(x i = 0)}
+                     (\x'.
+                          real_pow
+                          (EL x'
+                          (CONS (real_add (real_of_num n) (Re z))
+                          (CONS
+                           (real_add
+                            (real_add (real_of_num m) (real_of_num 1))
+                           (Im z))
+                          (list_of_set e))))
+                          (x x'))) real_continuous
+                at (Cx (real_of_num 0)) [128]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_PRODUCT),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,127;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_LMUL),13,12,6,4,19,18,17,16,15,64,63,62,110,109,112,128;
+            qed
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM])),13,12,6,4,19,18,17,16,15,64,63,62,110,109,111;
+            FINITE {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+            (!x.
+                 x IN
+                 {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 ==> (\x z.
+                          real_mul ((s :(num->num)->real) x)
+                          (product {i | ~(x i = 0)}
+                          (\x'.
+                               real_pow
+                               (EL x'
+                               (CONS (real_add (real_of_num n) (Re z))
+                               (CONS
+                                (real_add
+                                 (real_add (real_of_num m)
+                                 (real_of_num 1))
+                                (Im z))
+                               (list_of_set e))))
+                               (x x'))))
+                     x real_continuous
+                     at (Cx (real_of_num 0))) [129]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly]))),13,12,6,4,19,18,17,16,15,64,63,62,107,106,108;
+            (\z.
+                 sum {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 (\x.
+                      real_mul ((s :(num->num)->real) x)
+                      (product {i | ~(x i = 0)}
+                      (\x'.
+                           real_pow
+                           (EL x'
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS
+                            (real_add
+                             (real_add (real_of_num m) (real_of_num 1))
+                            (Im z))
+                           (list_of_set e))))
+                           (x x'))))) real_continuous
+            at (Cx (real_of_num 0)) [130]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_SUM),13,12,6,4,19,18,17,16,15,64,63,62,107,106,129;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [POLY_EVAL_RATPOLY]),13,12,6,4,19,18,17,16,15,64,63,62,107,106,130;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,6,4,19,18,17,16,15,64,63,62,105;
+        !p'.
+            ratpoly p' /\
+            p =
+            (\(x,y).
+                 poly_eval p'
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     p
+                     (real_add (real_of_num n) (Re z),
+                      real_add
+                      (real_add (real_of_num m) (real_of_num 1))
+                      (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [131]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "s:(num->num)->real")),13,12,6,4,19,18,17,16,15,64,63,62,104;
+        ratpolyfun e p
+        ==> (\z.
+                 p
+                 (real_add (real_of_num n) (Re z),
+                  real_add (real_add (real_of_num m) (real_of_num 1))
+                  (Im z))) real_continuous
+            at (Cx (real_of_num 0)) [132]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ratpolyfun; LEFT_IMP_EXISTS_THM]),13,12,6,4,19,18,17,16,15,64,63,62,131;
+        !s.
+            ratpoly s /\
+            q =
+            (\(x,y).
+                 poly_eval s
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     q
+                     (real_add (real_of_num n) (Re z),
+                      real_add
+                      (real_add (real_of_num m) (real_of_num 1))
+                      (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [133]
+        proof
+          let s be (num->num)->real;
+          q =
+          (\(x,y).
+               poly_eval (s :(num->num)->real)
+               (\i. EL i (CONS x (CONS y (list_of_set e)))))
+          ==> ratpoly (s :(num->num)->real)
+          ==> (\z.
+                   q
+                   (real_add (real_of_num n) (Re z),
+                    real_add (real_add (real_of_num m) (real_of_num 1))
+                    (Im z))) real_continuous
+              at (Cx (real_of_num 0)) [134]
+          proof
+            assume q =
+                   (\(x,y).
+                        poly_eval (s :(num->num)->real)
+                        (\i. EL i (CONS x (CONS y (list_of_set e))))) [135];
+            assume ratpoly (s :(num->num)->real) [136];
+            q =
+            (\(x,y).
+                 poly_eval (s :(num->num)->real)
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (!m. rational ((s :(num->num)->real) m)) /\
+                FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!m.
+                     ~((s :(num->num)->real) m = (real_of_num 0))
+                     ==> FINITE {i | ~(m i = 0)})
+            ==> FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!x.
+                     x IN
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                     ==> (\x z.
+                              real_mul ((s :(num->num)->real) x)
+                              (product {i | ~(x i = 0)}
+                              (\x'.
+                                   real_pow
+                                   (EL x'
+                                   (CONS
+                                    (real_add (real_of_num n) (Re z))
+                                   (CONS
+                                    (real_add
+                                     (real_add (real_of_num m)
+                                     (real_of_num 1))
+                                    (Im z))
+                                   (list_of_set e))))
+                                   (x x'))))
+                         x real_continuous
+                         at (Cx (real_of_num 0))) [137]
+            proof
+              assume q =
+                     (\(x,y).
+                          poly_eval (s :(num->num)->real)
+                          (\i. EL i (CONS x (CONS y (list_of_set e))))) [138];
+              assume (!m. rational ((s :(num->num)->real) m)) /\
+                     FINITE
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                     (!m.
+                          ~((s :(num->num)->real) m = (real_of_num 0))
+                          ==> FINITE {i | ~(m i = 0)}) [139];
+              !x.
+                  ~((s :(num->num)->real) x = (real_of_num 0))
+                  ==> (\z.
+                           real_mul ((s :(num->num)->real) x)
+                           (product {i | ~(x i = 0)}
+                           (\x'.
+                                real_pow
+                                (EL x'
+                                (CONS (real_add (real_of_num n) (Re z))
+                                (CONS
+                                 (real_add
+                                  (real_add (real_of_num m)
+                                  (real_of_num 1))
+                                 (Im z))
+                                (list_of_set e))))
+                                (x x')))) real_continuous
+                      at (Cx (real_of_num 0)) [140]
+              proof
+                let x be num->num;
+                assume ~((s :(num->num)->real) x = (real_of_num 0)) [141];
+                !i.
+                    ~(x i = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL i
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS
+                              (real_add
+                               (real_add (real_of_num m)
+                               (real_of_num 1))
+                              (Im z))
+                             (list_of_set e))))
+                             (x i)) real_continuous
+                        at (Cx (real_of_num 0)) [142]
+                proof
+                  let i be num;
+                  ~(x i = 0)
+                  ==> (\z.
+                           real_pow
+                           (EL i
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS
+                            (real_add
+                             (real_add (real_of_num m) (real_of_num 1))
+                            (Im z))
+                           (list_of_set e))))
+                           (x i)) real_continuous
+                      at (Cx (real_of_num 0)) [143]
+                  proof
+                    assume ~(x i = 0) [144];
+                    Re real_continuous at (Cx (real_of_num 0)) [145]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144;
+                    (\z. (real_of_num n)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Re real_continuous at (Cx (real_of_num 0)) [146]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,145;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0)) [147]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,146;
+                    Im real_continuous at (Cx (real_of_num 0)) [148]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144;
+                    (\z. real_add (real_of_num m) (real_of_num 1)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Im real_continuous at (Cx (real_of_num 0)) [149]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,148;
+                    (\z.
+                         real_add
+                         (real_add (real_of_num m) (real_of_num 1))
+                         (Im z)) real_continuous
+                    at (Cx (real_of_num 0)) [150]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,149;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0))
+                    ==> (\z.
+                             real_add
+                             (real_add (real_of_num m) (real_of_num 1))
+                             (Im z)) real_continuous
+                        at (Cx (real_of_num 0)) [151]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (K ALL_TAC))),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,150;
+                    !j.
+                        ((\z.
+                              EL j
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS
+                               (real_add
+                                (real_add (real_of_num m)
+                                (real_of_num 1))
+                               (Im z))
+                              (list_of_set e)))) real_continuous
+                         at (Cx (real_of_num 0))
+                         ==> (\z.
+                                  EL j
+                                  (CONS
+                                   (real_add
+                                    (real_add (real_of_num m)
+                                    (real_of_num 1))
+                                   (Im z))
+                                  (list_of_set e))) real_continuous
+                             at (Cx (real_of_num 0)))
+                        ==> (\z.
+                                 EL j
+                                 (CONS
+                                  (real_add
+                                   (real_add (real_of_num m)
+                                   (real_of_num 1))
+                                  (Im z))
+                                 (list_of_set e))) real_continuous
+                            at (Cx (real_of_num 0))
+                        ==> (\z. EL j (list_of_set e)) real_continuous
+                            at (Cx (real_of_num 0)) [152]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144;
+                    !j.
+                        (\z.
+                             EL j
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS
+                              (real_add
+                               (real_add (real_of_num m)
+                               (real_of_num 1))
+                              (Im z))
+                             (list_of_set e)))) real_continuous
+                        at (Cx (real_of_num 0)) [153]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPLICATE_TAC 2
+  (TRY
+     (then_ (then_ (MATCH_MP_TAC num_INDUCTION) (REWRITE_TAC [EL; HD; TL]))
+        CONJ_TAC))),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,147,151,152;
+                    (\z.
+                         EL i
+                         (CONS (real_add (real_of_num n) (Re z))
+                         (CONS
+                          (real_add
+                           (real_add (real_of_num m) (real_of_num 1))
+                          (Im z))
+                         (list_of_set e)))) real_continuous
+                    at (Cx (real_of_num 0)) [154]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "i:num"), (parse_term "j:num"))),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,153;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_POW),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,144,154;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,143;
+                !x'.
+                    ~(x x' = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL x'
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS
+                              (real_add
+                               (real_add (real_of_num m)
+                               (real_of_num 1))
+                              (Im z))
+                             (list_of_set e))))
+                             (x x')) real_continuous
+                        at (Cx (real_of_num 0)) [155]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "i:num")),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,142;
+                FINITE {i | ~(x i = 0)} /\
+                (!x'.
+                     x' IN {i | ~(x i = 0)}
+                     ==> (\x' z.
+                              real_pow
+                              (EL x'
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS
+                               (real_add
+                                (real_add (real_of_num m)
+                                (real_of_num 1))
+                               (Im z))
+                              (list_of_set e))))
+                              (x x'))
+                         x' real_continuous
+                         at (Cx (real_of_num 0))) [156]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_ELIM_THM])),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,155;
+                (\z.
+                     product {i | ~(x i = 0)}
+                     (\x'.
+                          real_pow
+                          (EL x'
+                          (CONS (real_add (real_of_num n) (Re z))
+                          (CONS
+                           (real_add
+                            (real_add (real_of_num m) (real_of_num 1))
+                           (Im z))
+                          (list_of_set e))))
+                          (x x'))) real_continuous
+                at (Cx (real_of_num 0)) [157]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_PRODUCT),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,156;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_LMUL),13,12,7,4,19,18,17,16,15,64,63,62,139,138,141,157;
+            qed
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM])),13,12,7,4,19,18,17,16,15,64,63,62,139,138,140;
+            FINITE {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+            (!x.
+                 x IN
+                 {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 ==> (\x z.
+                          real_mul ((s :(num->num)->real) x)
+                          (product {i | ~(x i = 0)}
+                          (\x'.
+                               real_pow
+                               (EL x'
+                               (CONS (real_add (real_of_num n) (Re z))
+                               (CONS
+                                (real_add
+                                 (real_add (real_of_num m)
+                                 (real_of_num 1))
+                                (Im z))
+                               (list_of_set e))))
+                               (x x'))))
+                     x real_continuous
+                     at (Cx (real_of_num 0))) [158]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly]))),13,12,7,4,19,18,17,16,15,64,63,62,136,135,137;
+            (\z.
+                 sum {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 (\x.
+                      real_mul ((s :(num->num)->real) x)
+                      (product {i | ~(x i = 0)}
+                      (\x'.
+                           real_pow
+                           (EL x'
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS
+                            (real_add
+                             (real_add (real_of_num m) (real_of_num 1))
+                            (Im z))
+                           (list_of_set e))))
+                           (x x'))))) real_continuous
+            at (Cx (real_of_num 0)) [159]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_SUM),13,12,7,4,19,18,17,16,15,64,63,62,136,135,158;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [POLY_EVAL_RATPOLY]),13,12,7,4,19,18,17,16,15,64,63,62,136,135,159;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,7,4,19,18,17,16,15,64,63,62,134;
+        !p.
+            ratpoly p /\
+            q =
+            (\(x,y).
+                 poly_eval p
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     q
+                     (real_add (real_of_num n) (Re z),
+                      real_add
+                      (real_add (real_of_num m) (real_of_num 1))
+                      (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [160]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "s:(num->num)->real")),13,12,7,4,19,18,17,16,15,64,63,62,133;
+        ratpolyfun e q
+        ==> (\z.
+                 q
+                 (real_add (real_of_num n) (Re z),
+                  real_add (real_add (real_of_num m) (real_of_num 1))
+                  (Im z))) real_continuous
+            at (Cx (real_of_num 0)) [161]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ratpolyfun; LEFT_IMP_EXISTS_THM]),13,12,7,4,19,18,17,16,15,64,63,62,160;
+        (\z.
+             p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_add (real_of_num m) (real_of_num 1))
+              (Im z))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        (\z.
+             q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_add (real_of_num m) (real_of_num 1))
+              (Im z))) real_continuous
+        at (Cx (real_of_num 0)) [162]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (thenl_ CONJ_TAC
+  [UNDISCH_TAC (parse_term "ratpolyfun e p");
+  UNDISCH_TAC (parse_term "ratpolyfun e q")]),13,12,7,6,4,19,18,17,16,15,64,63,62,132,161;
+        (\z.
+             p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        (\z.
+             q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        ~(q
+          (real_add (real_of_num n) (Re (Cx (real_of_num 0))),
+           real_add (real_of_num (m + 1)) (Im (Cx (real_of_num 0)))) =
+          (real_of_num 0)) [163]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [RE_CX; IM_CX; REAL_ADD_RID; GSYM REAL_OF_NUM_ADD]),13,12,7,6,4,19,18,17,16,15,64,63,62,162;
+        (\z.
+             real_div
+             (p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z)))
+             (q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z)))) real_continuous
+        at (Cx (real_of_num 0)) [164]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_DIV_AT),13,12,7,6,4,19,18,17,16,15,64,63,62,163;
+        (\z.
+             real_div
+             (p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z)))
+             (q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z)))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        (\z.
+             real_div
+             (p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z)))
+             (q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num (m + 1)) (Im z))))
+        (Cx (real_of_num 0)) =
+        real_div (p ((real_of_num n),(real_of_num (m + 1))))
+        (q ((real_of_num n),(real_of_num (m + 1)))) [165]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IM_CX; RE_CX; REAL_ADD_RID])),13,12,7,6,4,19,18,17,16,15,64,63,62,164;
+        ((\z.
+              real_div
+              (p
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num (m + 1)) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num (m + 1)) (Im z)))) --->
+         real_div (p ((real_of_num n),(real_of_num (m + 1))))
+         (q ((real_of_num n),(real_of_num (m + 1)))))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [166]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON [REAL_CONTINUOUS_AT_WITHIN; REAL_CONTINUOUS_WITHIN]
+     (parse_term
+        "f real_continuous at z /\\ f z = l ==> (f ---> l) (at z within s)"))),13,12,7,6,4,19,18,17,16,15,64,63,62,165;
+        ((\z.
+              real_div
+              (p
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num (m + 1)) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num (m + 1)) (Im z)))) --->
+         real_div (p ((real_of_num n),(real_of_num (m + 1))))
+         (q ((real_of_num n),(real_of_num (m + 1)))))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) /\
+        ((\z.
+              ff
+              (vector_add
+               (complex ((real_of_num n),(real_of_num (m + 1))))
+              z)) --->
+         f n (m + 1))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [167] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC
+  [ALL_TAC;
+  then_
+    (then_
+       (then_ (MATCH_MP_TAC REALLIM_WITHIN_SUBSET)
+          (EXISTS_TAC (parse_term "s:complex->bool"))) (ASM_REWRITE_TAC []))
+    (ASM SET_TAC [])]),13,12,7,6,4,19,18,17,16,15,64,63,62,166;
+        ((\z.
+              real_mul
+              (real_div
+               (p
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num (m + 1)) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num (m + 1)) (Im z))))
+              (ff
+              (vector_add
+               (complex ((real_of_num n),(real_of_num (m + 1))))
+              z))) --->
+         real_mul
+         (real_div (p ((real_of_num n),(real_of_num (m + 1))))
+         (q ((real_of_num n),(real_of_num (m + 1)))))
+         (f n (m + 1)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [168]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REALLIM_MUL),13,12,7,6,4,19,18,17,16,15,64,63,62,167;
+        !s.
+            ratpoly s /\
+            p =
+            (\(x,y).
+                 poly_eval s
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     p
+                     (real_add (real_of_num n) (Re z),
+                      real_add (real_of_num 0) (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [169]
+        proof
+          let s be (num->num)->real;
+          p =
+          (\(x,y).
+               poly_eval (s :(num->num)->real)
+               (\i. EL i (CONS x (CONS y (list_of_set e)))))
+          ==> ratpoly (s :(num->num)->real)
+          ==> (\z.
+                   p
+                   (real_add (real_of_num n) (Re z),
+                    real_add (real_of_num 0) (Im z))) real_continuous
+              at (Cx (real_of_num 0)) [170]
+          proof
+            assume p =
+                   (\(x,y).
+                        poly_eval (s :(num->num)->real)
+                        (\i. EL i (CONS x (CONS y (list_of_set e))))) [171];
+            assume ratpoly (s :(num->num)->real) [172];
+            p =
+            (\(x,y).
+                 poly_eval (s :(num->num)->real)
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (!m. rational ((s :(num->num)->real) m)) /\
+                FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!m.
+                     ~((s :(num->num)->real) m = (real_of_num 0))
+                     ==> FINITE {i | ~(m i = 0)})
+            ==> FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!x.
+                     x IN
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                     ==> (\x z.
+                              real_mul ((s :(num->num)->real) x)
+                              (product {i | ~(x i = 0)}
+                              (\x'.
+                                   real_pow
+                                   (EL x'
+                                   (CONS
+                                    (real_add (real_of_num n) (Re z))
+                                   (CONS
+                                    (real_add (real_of_num 0) (Im z))
+                                   (list_of_set e))))
+                                   (x x'))))
+                         x real_continuous
+                         at (Cx (real_of_num 0))) [173]
+            proof
+              assume p =
+                     (\(x,y).
+                          poly_eval (s :(num->num)->real)
+                          (\i. EL i (CONS x (CONS y (list_of_set e))))) [174];
+              assume (!m. rational ((s :(num->num)->real) m)) /\
+                     FINITE
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                     (!m.
+                          ~((s :(num->num)->real) m = (real_of_num 0))
+                          ==> FINITE {i | ~(m i = 0)}) [175];
+              !x.
+                  ~((s :(num->num)->real) x = (real_of_num 0))
+                  ==> (\z.
+                           real_mul ((s :(num->num)->real) x)
+                           (product {i | ~(x i = 0)}
+                           (\x'.
+                                real_pow
+                                (EL x'
+                                (CONS (real_add (real_of_num n) (Re z))
+                                (CONS (real_add (real_of_num 0) (Im z))
+                                (list_of_set e))))
+                                (x x')))) real_continuous
+                      at (Cx (real_of_num 0)) [176]
+              proof
+                let x be num->num;
+                assume ~((s :(num->num)->real) x = (real_of_num 0)) [177];
+                !i.
+                    ~(x i = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL i
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS (real_add (real_of_num 0) (Im z))
+                             (list_of_set e))))
+                             (x i)) real_continuous
+                        at (Cx (real_of_num 0)) [178]
+                proof
+                  let i be num;
+                  ~(x i = 0)
+                  ==> (\z.
+                           real_pow
+                           (EL i
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS (real_add (real_of_num 0) (Im z))
+                           (list_of_set e))))
+                           (x i)) real_continuous
+                      at (Cx (real_of_num 0)) [179]
+                  proof
+                    assume ~(x i = 0) [180];
+                    Re real_continuous at (Cx (real_of_num 0)) [181]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180;
+                    (\z. (real_of_num n)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Re real_continuous at (Cx (real_of_num 0)) [182]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,181;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0)) [183]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,182;
+                    Im real_continuous at (Cx (real_of_num 0)) [184]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180;
+                    (\z. (real_of_num 0)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Im real_continuous at (Cx (real_of_num 0)) [185]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,184;
+                    (\z. real_add (real_of_num 0) (Im z)) real_continuous
+                    at (Cx (real_of_num 0)) [186]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,185;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0))
+                    ==> (\z. real_add (real_of_num 0) (Im z)) real_continuous
+                        at (Cx (real_of_num 0)) [187]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (K ALL_TAC))),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,186;
+                    !j.
+                        ((\z.
+                              EL j
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS (real_add (real_of_num 0) (Im z))
+                              (list_of_set e)))) real_continuous
+                         at (Cx (real_of_num 0))
+                         ==> (\z.
+                                  EL j
+                                  (CONS
+                                   (real_add (real_of_num 0) (Im z))
+                                  (list_of_set e))) real_continuous
+                             at (Cx (real_of_num 0)))
+                        ==> (\z.
+                                 EL j
+                                 (CONS
+                                  (real_add (real_of_num 0) (Im z))
+                                 (list_of_set e))) real_continuous
+                            at (Cx (real_of_num 0))
+                        ==> (\z. EL j (list_of_set e)) real_continuous
+                            at (Cx (real_of_num 0)) [188]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180;
+                    !j.
+                        (\z.
+                             EL j
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS (real_add (real_of_num 0) (Im z))
+                             (list_of_set e)))) real_continuous
+                        at (Cx (real_of_num 0)) [189]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPLICATE_TAC 2
+  (TRY
+     (then_ (then_ (MATCH_MP_TAC num_INDUCTION) (REWRITE_TAC [EL; HD; TL]))
+        CONJ_TAC))),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,183,187,188;
+                    (\z.
+                         EL i
+                         (CONS (real_add (real_of_num n) (Re z))
+                         (CONS (real_add (real_of_num 0) (Im z))
+                         (list_of_set e)))) real_continuous
+                    at (Cx (real_of_num 0)) [190]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "i:num"), (parse_term "j:num"))),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,189;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_POW),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,180,190;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,179;
+                !x'.
+                    ~(x x' = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL x'
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS (real_add (real_of_num 0) (Im z))
+                             (list_of_set e))))
+                             (x x')) real_continuous
+                        at (Cx (real_of_num 0)) [191]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "i:num")),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,178;
+                FINITE {i | ~(x i = 0)} /\
+                (!x'.
+                     x' IN {i | ~(x i = 0)}
+                     ==> (\x' z.
+                              real_pow
+                              (EL x'
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS (real_add (real_of_num 0) (Im z))
+                              (list_of_set e))))
+                              (x x'))
+                         x' real_continuous
+                         at (Cx (real_of_num 0))) [192]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_ELIM_THM])),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,191;
+                (\z.
+                     product {i | ~(x i = 0)}
+                     (\x'.
+                          real_pow
+                          (EL x'
+                          (CONS (real_add (real_of_num n) (Re z))
+                          (CONS (real_add (real_of_num 0) (Im z))
+                          (list_of_set e))))
+                          (x x'))) real_continuous
+                at (Cx (real_of_num 0)) [193]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_PRODUCT),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,192;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_LMUL),13,12,6,4,19,18,17,16,15,64,63,62,175,174,177,193;
+            qed
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM])),13,12,6,4,19,18,17,16,15,64,63,62,175,174,176;
+            FINITE {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+            (!x.
+                 x IN
+                 {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 ==> (\x z.
+                          real_mul ((s :(num->num)->real) x)
+                          (product {i | ~(x i = 0)}
+                          (\x'.
+                               real_pow
+                               (EL x'
+                               (CONS (real_add (real_of_num n) (Re z))
+                               (CONS (real_add (real_of_num 0) (Im z))
+                               (list_of_set e))))
+                               (x x'))))
+                     x real_continuous
+                     at (Cx (real_of_num 0))) [194]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly]))),13,12,6,4,19,18,17,16,15,64,63,62,172,171,173;
+            (\z.
+                 sum {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 (\x.
+                      real_mul ((s :(num->num)->real) x)
+                      (product {i | ~(x i = 0)}
+                      (\x'.
+                           real_pow
+                           (EL x'
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS (real_add (real_of_num 0) (Im z))
+                           (list_of_set e))))
+                           (x x'))))) real_continuous
+            at (Cx (real_of_num 0)) [195]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_SUM),13,12,6,4,19,18,17,16,15,64,63,62,172,171,194;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [POLY_EVAL_RATPOLY]),13,12,6,4,19,18,17,16,15,64,63,62,172,171,195;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,6,4,19,18,17,16,15,64,63,62,170;
+        !p'.
+            ratpoly p' /\
+            p =
+            (\(x,y).
+                 poly_eval p'
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     p
+                     (real_add (real_of_num n) (Re z),
+                      real_add (real_of_num 0) (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [196]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "s:(num->num)->real")),13,12,6,4,19,18,17,16,15,64,63,62,169;
+        ratpolyfun e p
+        ==> (\z.
+                 p
+                 (real_add (real_of_num n) (Re z),
+                  real_add (real_of_num 0) (Im z))) real_continuous
+            at (Cx (real_of_num 0)) [197]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ratpolyfun; LEFT_IMP_EXISTS_THM]),13,12,6,4,19,18,17,16,15,64,63,62,196;
+        !s.
+            ratpoly s /\
+            q =
+            (\(x,y).
+                 poly_eval s
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     q
+                     (real_add (real_of_num n) (Re z),
+                      real_add (real_of_num 0) (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [198]
+        proof
+          let s be (num->num)->real;
+          q =
+          (\(x,y).
+               poly_eval (s :(num->num)->real)
+               (\i. EL i (CONS x (CONS y (list_of_set e)))))
+          ==> ratpoly (s :(num->num)->real)
+          ==> (\z.
+                   q
+                   (real_add (real_of_num n) (Re z),
+                    real_add (real_of_num 0) (Im z))) real_continuous
+              at (Cx (real_of_num 0)) [199]
+          proof
+            assume q =
+                   (\(x,y).
+                        poly_eval (s :(num->num)->real)
+                        (\i. EL i (CONS x (CONS y (list_of_set e))))) [200];
+            assume ratpoly (s :(num->num)->real) [201];
+            q =
+            (\(x,y).
+                 poly_eval (s :(num->num)->real)
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (!m. rational ((s :(num->num)->real) m)) /\
+                FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!m.
+                     ~((s :(num->num)->real) m = (real_of_num 0))
+                     ==> FINITE {i | ~(m i = 0)})
+            ==> FINITE
+                {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                (!x.
+                     x IN
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                     ==> (\x z.
+                              real_mul ((s :(num->num)->real) x)
+                              (product {i | ~(x i = 0)}
+                              (\x'.
+                                   real_pow
+                                   (EL x'
+                                   (CONS
+                                    (real_add (real_of_num n) (Re z))
+                                   (CONS
+                                    (real_add (real_of_num 0) (Im z))
+                                   (list_of_set e))))
+                                   (x x'))))
+                         x real_continuous
+                         at (Cx (real_of_num 0))) [202]
+            proof
+              assume q =
+                     (\(x,y).
+                          poly_eval (s :(num->num)->real)
+                          (\i. EL i (CONS x (CONS y (list_of_set e))))) [203];
+              assume (!m. rational ((s :(num->num)->real) m)) /\
+                     FINITE
+                     {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+                     (!m.
+                          ~((s :(num->num)->real) m = (real_of_num 0))
+                          ==> FINITE {i | ~(m i = 0)}) [204];
+              !x.
+                  ~((s :(num->num)->real) x = (real_of_num 0))
+                  ==> (\z.
+                           real_mul ((s :(num->num)->real) x)
+                           (product {i | ~(x i = 0)}
+                           (\x'.
+                                real_pow
+                                (EL x'
+                                (CONS (real_add (real_of_num n) (Re z))
+                                (CONS (real_add (real_of_num 0) (Im z))
+                                (list_of_set e))))
+                                (x x')))) real_continuous
+                      at (Cx (real_of_num 0)) [205]
+              proof
+                let x be num->num;
+                assume ~((s :(num->num)->real) x = (real_of_num 0)) [206];
+                !i.
+                    ~(x i = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL i
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS (real_add (real_of_num 0) (Im z))
+                             (list_of_set e))))
+                             (x i)) real_continuous
+                        at (Cx (real_of_num 0)) [207]
+                proof
+                  let i be num;
+                  ~(x i = 0)
+                  ==> (\z.
+                           real_pow
+                           (EL i
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS (real_add (real_of_num 0) (Im z))
+                           (list_of_set e))))
+                           (x i)) real_continuous
+                      at (Cx (real_of_num 0)) [208]
+                  proof
+                    assume ~(x i = 0) [209];
+                    Re real_continuous at (Cx (real_of_num 0)) [210]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209;
+                    (\z. (real_of_num n)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Re real_continuous at (Cx (real_of_num 0)) [211]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,210;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0)) [212]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,211;
+                    Im real_continuous at (Cx (real_of_num 0)) [213]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT]),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209;
+                    (\z. (real_of_num 0)) real_continuous
+                    at (Cx (real_of_num 0)) /\
+                    Im real_continuous at (Cx (real_of_num 0)) [214]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,213;
+                    (\z. real_add (real_of_num 0) (Im z)) real_continuous
+                    at (Cx (real_of_num 0)) [215]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ADD),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,214;
+                    (\z. real_add (real_of_num n) (Re z)) real_continuous
+                    at (Cx (real_of_num 0))
+                    ==> (\z. real_add (real_of_num 0) (Im z)) real_continuous
+                        at (Cx (real_of_num 0)) [216]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (K ALL_TAC))),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,215;
+                    !j.
+                        ((\z.
+                              EL j
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS (real_add (real_of_num 0) (Im z))
+                              (list_of_set e)))) real_continuous
+                         at (Cx (real_of_num 0))
+                         ==> (\z.
+                                  EL j
+                                  (CONS
+                                   (real_add (real_of_num 0) (Im z))
+                                  (list_of_set e))) real_continuous
+                             at (Cx (real_of_num 0)))
+                        ==> (\z.
+                                 EL j
+                                 (CONS
+                                  (real_add (real_of_num 0) (Im z))
+                                 (list_of_set e))) real_continuous
+                            at (Cx (real_of_num 0))
+                        ==> (\z. EL j (list_of_set e)) real_continuous
+                            at (Cx (real_of_num 0)) [217]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CONTINUOUS_CONST]),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209;
+                    !j.
+                        (\z.
+                             EL j
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS (real_add (real_of_num 0) (Im z))
+                             (list_of_set e)))) real_continuous
+                        at (Cx (real_of_num 0)) [218]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPLICATE_TAC 2
+  (TRY
+     (then_ (then_ (MATCH_MP_TAC num_INDUCTION) (REWRITE_TAC [EL; HD; TL]))
+        CONJ_TAC))),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,212,216,217;
+                    (\z.
+                         EL i
+                         (CONS (real_add (real_of_num n) (Re z))
+                         (CONS (real_add (real_of_num 0) (Im z))
+                         (list_of_set e)))) real_continuous
+                    at (Cx (real_of_num 0)) [219]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "i:num"), (parse_term "j:num"))),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,218;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_POW),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,209,219;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,208;
+                !x'.
+                    ~(x x' = 0)
+                    ==> (\z.
+                             real_pow
+                             (EL x'
+                             (CONS (real_add (real_of_num n) (Re z))
+                             (CONS (real_add (real_of_num 0) (Im z))
+                             (list_of_set e))))
+                             (x x')) real_continuous
+                        at (Cx (real_of_num 0)) [220]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "i:num")),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,207;
+                FINITE {i | ~(x i = 0)} /\
+                (!x'.
+                     x' IN {i | ~(x i = 0)}
+                     ==> (\x' z.
+                              real_pow
+                              (EL x'
+                              (CONS (real_add (real_of_num n) (Re z))
+                              (CONS (real_add (real_of_num 0) (Im z))
+                              (list_of_set e))))
+                              (x x'))
+                         x' real_continuous
+                         at (Cx (real_of_num 0))) [221]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_ELIM_THM])),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,220;
+                (\z.
+                     product {i | ~(x i = 0)}
+                     (\x'.
+                          real_pow
+                          (EL x'
+                          (CONS (real_add (real_of_num n) (Re z))
+                          (CONS (real_add (real_of_num 0) (Im z))
+                          (list_of_set e))))
+                          (x x'))) real_continuous
+                at (Cx (real_of_num 0)) [222]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_PRODUCT),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,221;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_LMUL),13,12,7,4,19,18,17,16,15,64,63,62,204,203,206,222;
+            qed
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM])),13,12,7,4,19,18,17,16,15,64,63,62,204,203,205;
+            FINITE {m | ~((s :(num->num)->real) m = (real_of_num 0))} /\
+            (!x.
+                 x IN
+                 {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 ==> (\x z.
+                          real_mul ((s :(num->num)->real) x)
+                          (product {i | ~(x i = 0)}
+                          (\x'.
+                               real_pow
+                               (EL x'
+                               (CONS (real_add (real_of_num n) (Re z))
+                               (CONS (real_add (real_of_num 0) (Im z))
+                               (list_of_set e))))
+                               (x x'))))
+                     x real_continuous
+                     at (Cx (real_of_num 0))) [223]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ratpoly]))),13,12,7,4,19,18,17,16,15,64,63,62,201,200,202;
+            (\z.
+                 sum {m | ~((s :(num->num)->real) m = (real_of_num 0))}
+                 (\x.
+                      real_mul ((s :(num->num)->real) x)
+                      (product {i | ~(x i = 0)}
+                      (\x'.
+                           real_pow
+                           (EL x'
+                           (CONS (real_add (real_of_num n) (Re z))
+                           (CONS (real_add (real_of_num 0) (Im z))
+                           (list_of_set e))))
+                           (x x'))))) real_continuous
+            at (Cx (real_of_num 0)) [224]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_SUM),13,12,7,4,19,18,17,16,15,64,63,62,201,200,223;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [POLY_EVAL_RATPOLY]),13,12,7,4,19,18,17,16,15,64,63,62,201,200,224;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),13,12,7,4,19,18,17,16,15,64,63,62,199;
+        !p.
+            ratpoly p /\
+            q =
+            (\(x,y).
+                 poly_eval p
+                 (\i. EL i (CONS x (CONS y (list_of_set e)))))
+            ==> (\z.
+                     q
+                     (real_add (real_of_num n) (Re z),
+                      real_add (real_of_num 0) (Im z))) real_continuous
+                at (Cx (real_of_num 0)) [225]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "s:(num->num)->real")),13,12,7,4,19,18,17,16,15,64,63,62,198;
+        ratpolyfun e q
+        ==> (\z.
+                 q
+                 (real_add (real_of_num n) (Re z),
+                  real_add (real_of_num 0) (Im z))) real_continuous
+            at (Cx (real_of_num 0)) [226]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ratpolyfun; LEFT_IMP_EXISTS_THM]),13,12,7,4,19,18,17,16,15,64,63,62,225;
+        (\z.
+             p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        (\z.
+             q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z))) real_continuous
+        at (Cx (real_of_num 0)) [227]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (thenl_ CONJ_TAC
+  [UNDISCH_TAC (parse_term "ratpolyfun e p");
+  UNDISCH_TAC (parse_term "ratpolyfun e q")]),13,12,7,6,4,19,18,17,16,15,64,63,62,197,226;
+        (\z.
+             p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        (\z.
+             q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        ~(q
+          (real_add (real_of_num n) (Re (Cx (real_of_num 0))),
+           real_add (real_of_num 0) (Im (Cx (real_of_num 0)))) =
+          (real_of_num 0)) [228]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [RE_CX; IM_CX; REAL_ADD_RID; GSYM REAL_OF_NUM_ADD]),13,12,7,6,4,19,18,17,16,15,64,63,62,227;
+        (\z.
+             real_div
+             (p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z)))
+             (q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z)))) real_continuous
+        at (Cx (real_of_num 0)) [229]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_DIV_AT),13,12,7,6,4,19,18,17,16,15,64,63,62,228;
+        (\z.
+             real_div
+             (p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z)))
+             (q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z)))) real_continuous
+        at (Cx (real_of_num 0)) /\
+        (\z.
+             real_div
+             (p
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z)))
+             (q
+             (real_add (real_of_num n) (Re z),
+              real_add (real_of_num 0) (Im z))))
+        (Cx (real_of_num 0)) =
+        real_div (p ((real_of_num n),(real_of_num 0)))
+        (q ((real_of_num n),(real_of_num 0))) [230]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IM_CX; RE_CX; REAL_ADD_RID])),13,12,7,6,4,19,18,17,16,15,64,63,62,229;
+        ((\z.
+              real_div
+              (p
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num 0) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num 0) (Im z)))) --->
+         real_div (p ((real_of_num n),(real_of_num 0)))
+         (q ((real_of_num n),(real_of_num 0))))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [231]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON [REAL_CONTINUOUS_AT_WITHIN; REAL_CONTINUOUS_WITHIN]
+     (parse_term
+        "f real_continuous at z /\\ f z = l ==> (f ---> l) (at z within s)"))),13,12,7,6,4,19,18,17,16,15,64,63,62,230;
+        ((\z.
+              real_div
+              (p
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num 0) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num 0) (Im z)))) --->
+         real_div (p ((real_of_num n),(real_of_num 0)))
+         (q ((real_of_num n),(real_of_num 0))))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) /\
+        ((\z.
+              ff
+              (vector_add (complex ((real_of_num n),(real_of_num 0)))
+              z)) --->
+         f n 0)
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [232] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC
+  [ALL_TAC;
+  then_
+    (then_
+       (then_ (MATCH_MP_TAC REALLIM_WITHIN_SUBSET)
+          (EXISTS_TAC (parse_term "s:complex->bool"))) (ASM_REWRITE_TAC []))
+    (ASM SET_TAC [])]),13,12,7,6,4,19,18,17,16,15,64,63,62,231;
+        ((\z.
+              real_mul
+              (real_div
+               (p
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num 0) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num 0) (Im z))))
+              (ff
+              (vector_add (complex ((real_of_num n),(real_of_num 0)))
+              z))) --->
+         real_mul
+         (real_div (p ((real_of_num n),(real_of_num 0)))
+         (q ((real_of_num n),(real_of_num 0))))
+         (f n 0))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [233]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REALLIM_MUL),13,12,7,6,4,19,18,17,16,15,64,63,62,232;
+        ((\z.
+              real_mul
+              (real_div
+               (p
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num (m + 1)) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num (m + 1)) (Im z))))
+              (ff
+              (vector_add
+               (complex ((real_of_num n),(real_of_num (m + 1))))
+              z))) --->
+         real_mul
+         (real_div (p ((real_of_num n),(real_of_num (m + 1))))
+         (q ((real_of_num n),(real_of_num (m + 1)))))
+         (f n (m + 1)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) /\
+        ((\z.
+              real_mul
+              (real_div
+               (p
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num 0) (Im z)))
+              (q
+              (real_add (real_of_num n) (Re z),
+               real_add (real_of_num 0) (Im z))))
+              (ff
+              (vector_add (complex ((real_of_num n),(real_of_num 0)))
+              z))) --->
+         real_mul
+         (real_div (p ((real_of_num n),(real_of_num 0)))
+         (q ((real_of_num n),(real_of_num 0))))
+         (f n 0))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [234]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,168,233;
+        ((\z.
+              real_sub
+              (real_mul
+               (real_div
+                (p
+                (real_add (real_of_num n) (Re z),
+                 real_add (real_of_num (m + 1)) (Im z)))
+               (q
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num (m + 1)) (Im z))))
+              (ff
+              (vector_add
+               (complex ((real_of_num n),(real_of_num (m + 1))))
+              z)))
+              (real_mul
+               (real_div
+                (p
+                (real_add (real_of_num n) (Re z),
+                 real_add (real_of_num 0) (Im z)))
+               (q
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num 0) (Im z))))
+              (ff
+              (vector_add (complex ((real_of_num n),(real_of_num 0)))
+              z)))) --->
+         real_sub
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num (m + 1))))
+          (q ((real_of_num n),(real_of_num (m + 1)))))
+         (f n (m + 1)))
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [235]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REALLIM_SUB),13,12,7,6,4,19,18,17,16,15,64,63,62,234;
+        ((\z.
+              real_sub
+              (real_mul
+               (real_div
+                (p
+                (real_add (real_of_num n) (Re z),
+                 real_add (real_of_num (m + 1)) (Im z)))
+               (q
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num (m + 1)) (Im z))))
+              (ff
+              (vector_add
+               (complex ((real_of_num n),(real_of_num (m + 1))))
+              z)))
+              (real_mul
+               (real_div
+                (p
+                (real_add (real_of_num n) (Re z),
+                 real_add (real_of_num 0) (Im z)))
+               (q
+               (real_add (real_of_num n) (Re z),
+                real_add (real_of_num 0) (Im z))))
+              (ff
+              (vector_add (complex ((real_of_num n),(real_of_num 0)))
+              z)))) --->
+         real_neg
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [236] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "--(p (&n,&0) / q (&n,&0) * f n 0):real =\n      p(&n,&(m + 1)) / q(&n,&(m + 1)) * f n (m + 1) -\n      p(&n,&0) / q(&n,&0) * f n 0")
+  SUBST1_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,103,235;
+        ((\z.
+              sum (0..m)
+              (\k.
+                   real_sub
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re z),
+                      real_add
+                      (real_add (real_of_num k) (real_of_num 1))
+                      (Im z)))
+                    (q
+                    (real_add (real_of_num n) (Re z),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im z))))
+                   (ff
+                   (vector_add
+                    (complex
+                    ((real_of_num n),
+                     real_add (real_of_num k) (real_of_num 1)))
+                   z)))
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re z),
+                      real_add (real_of_num k) (Im z)))
+                    (q
+                    (real_add (real_of_num n) (Re z),
+                     real_add (real_of_num k) (Im z))))
+                   (ff
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))))) --->
+         real_neg
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [237]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_ADD; SUM_DIFFS_ALT; LE_0]),13,12,7,6,4,19,18,17,16,15,64,63,62,236;
+        eventually
+        (\x.
+             sum (0..m)
+             (\k.
+                  real_sub
+                  (real_mul
+                   (real_div
+                    (p
+                    (real_add (real_of_num n) (Re x),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im x)))
+                   (q
+                   (real_add (real_of_num n) (Re x),
+                    real_add (real_add (real_of_num k) (real_of_num 1))
+                    (Im x))))
+                  (ff
+                  (vector_add
+                   (complex
+                   ((real_of_num n),
+                    real_add (real_of_num k) (real_of_num 1)))
+                  x)))
+                  (real_mul
+                   (real_div
+                    (p
+                    (real_add (real_of_num n) (Re x),
+                     real_add (real_of_num k) (Im x)))
+                   (q
+                   (real_add (real_of_num n) (Re x),
+                    real_add (real_of_num k) (Im x))))
+                  (ff
+                  (vector_add
+                   (complex ((real_of_num n),(real_of_num k)))
+                  x)))) =
+             sum (0..m)
+             (\k.
+                  hh
+                  (vector_add
+                   (complex ((real_of_num n),(real_of_num k)))
+                  x)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) /\
+        ((\z.
+              sum (0..m)
+              (\k.
+                   real_sub
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re z),
+                      real_add
+                      (real_add (real_of_num k) (real_of_num 1))
+                      (Im z)))
+                    (q
+                    (real_add (real_of_num n) (Re z),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im z))))
+                   (ff
+                   (vector_add
+                    (complex
+                    ((real_of_num n),
+                     real_add (real_of_num k) (real_of_num 1)))
+                   z)))
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re z),
+                      real_add (real_of_num k) (Im z)))
+                    (q
+                    (real_add (real_of_num n) (Re z),
+                     real_add (real_of_num k) (Im z))))
+                   (ff
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))))) --->
+         real_neg
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [238]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,101,237;
+        eventually
+        (\x.
+             (\z.
+                  sum (0..m)
+                  (\k.
+                       real_sub
+                       (real_mul
+                        (real_div
+                         (p
+                         (real_add (real_of_num n) (Re z),
+                          real_add
+                          (real_add (real_of_num k) (real_of_num 1))
+                          (Im z)))
+                        (q
+                        (real_add (real_of_num n) (Re z),
+                         real_add
+                         (real_add (real_of_num k) (real_of_num 1))
+                         (Im z))))
+                       (ff
+                       (vector_add
+                        (complex
+                        ((real_of_num n),
+                         real_add (real_of_num k) (real_of_num 1)))
+                       z)))
+                       (real_mul
+                        (real_div
+                         (p
+                         (real_add (real_of_num n) (Re z),
+                          real_add (real_of_num k) (Im z)))
+                        (q
+                        (real_add (real_of_num n) (Re z),
+                         real_add (real_of_num k) (Im z))))
+                       (ff
+                       (vector_add
+                        (complex ((real_of_num n),(real_of_num k)))
+                       z)))))
+             x =
+             (\z.
+                  sum (0..m)
+                  (\k.
+                       hh
+                       (vector_add
+                        (complex ((real_of_num n),(real_of_num k)))
+                       z)))
+             x)
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) /\
+        ((\z.
+              sum (0..m)
+              (\k.
+                   real_sub
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re z),
+                      real_add
+                      (real_add (real_of_num k) (real_of_num 1))
+                      (Im z)))
+                    (q
+                    (real_add (real_of_num n) (Re z),
+                     real_add
+                     (real_add (real_of_num k) (real_of_num 1))
+                     (Im z))))
+                   (ff
+                   (vector_add
+                    (complex
+                    ((real_of_num n),
+                     real_add (real_of_num k) (real_of_num 1)))
+                   z)))
+                   (real_mul
+                    (real_div
+                     (p
+                     (real_add (real_of_num n) (Re z),
+                      real_add (real_of_num k) (Im z)))
+                    (q
+                    (real_add (real_of_num n) (Re z),
+                     real_add (real_of_num k) (Im z))))
+                   (ff
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))))) --->
+         real_neg
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [239]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),13,12,7,6,4,19,18,17,16,15,64,63,62,238;
+        ?f'.
+            eventually
+            (\x.
+                 f' x =
+                 (\z.
+                      sum (0..m)
+                      (\k.
+                           hh
+                           (vector_add
+                            (complex ((real_of_num n),(real_of_num k)))
+                           z)))
+                 x)
+            (at (Cx (real_of_num 0)) within
+             (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+             magical_set e) /\
+            (f' --->
+             real_neg
+             (real_mul
+              (real_div (p ((real_of_num n),(real_of_num 0)))
+              (q ((real_of_num n),(real_of_num 0))))
+             (f n 0)))
+            (at (Cx (real_of_num 0)) within
+             (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+             magical_set e) [240]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\z. sum (0..m)\n              (\\k. p(&n + Re z,(&k + &1) + Im z) /\n                   q(&n + Re z,(&k + &1) + Im z) *\n                   ff(complex (&n,&k + &1) + z) -\n                   p(&n + Re z,&k + Im z) /\n                   q(&n + Re z,&k + Im z) *\n                   ff(complex (&n,&k) + z))"))),13,12,7,6,4,19,18,17,16,15,64,63,62,239;
+        ((\z.
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))) --->
+         real_neg
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [241]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REALLIM_TRANSFORM_EVENTUALLY),13,12,7,6,4,19,18,17,16,15,64,63,62,240;
+        ((\z.
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))) --->
+         sum (:num) (\k. h n k))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) /\
+        ((\z.
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))) --->
+         real_neg
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [242]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,7,6,4,19,18,17,16,15,64,63,62,77,241;
+        ~trivial_limit
+         (at (Cx (real_of_num 0)) within
+          (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+          magical_set e) /\
+        ((\z.
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))) --->
+         sum (:num) (\k. h n k))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) /\
+        ((\z.
+              sum (0..m)
+              (\k.
+                   hh
+                   (vector_add
+                    (complex ((real_of_num n),(real_of_num k)))
+                   z))) --->
+         real_neg
+         (real_mul
+          (real_div (p ((real_of_num n),(real_of_num 0)))
+          (q ((real_of_num n),(real_of_num 0))))
+         (f n 0)))
+        (at (Cx (real_of_num 0)) within
+         (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+         magical_set e) [243]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [APPROACHABLE_WITHIN_AUGMENTED_MAGICAL_SET;
+  OPEN_INTER;
+  REWRITE_RULE [real_gt] OPEN_HALFSPACE_RE_GT]),13,12,7,6,4,19,18,17,16,15,64,63,62,242;
+        ?f'.
+            ~trivial_limit
+             (at (Cx (real_of_num 0)) within
+              (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+              magical_set e) /\
+            (f' ---> sum (:num) (\k. h n k))
+            (at (Cx (real_of_num 0)) within
+             (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+             magical_set e) /\
+            (f' --->
+             real_neg
+             (real_mul
+              (real_div (p ((real_of_num n),(real_of_num 0)))
+              (q ((real_of_num n),(real_of_num 0))))
+             (f n 0)))
+            (at (Cx (real_of_num 0)) within
+             (s INTER {z | real_lt (real_of_num 0) (Re z)}) INTER
+             magical_set e) [244]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\z. sum (0..m) (\\k. hh(complex(&n,&k) + z))")),13,12,7,6,4,19,18,17,16,15,64,63,62,243;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (ISPEC
+     (parse_term
+        "at (Cx(&0)) within\n     ((s INTER {z | &0 < Re z}) INTER magical_set e)")
+     REALLIM_UNIQUE)),13,12,7,6,4,19,18,17,16,15,64,63,62,244;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?m.  ~(q(&n,&m + &1) = &0) /\\\n          (!k. ~(f n k = &0) ==> k < m) /\\\n          (!k. ~(h n k = &0) ==> k < m)")
+  STRIP_ASSUME_TAC),13,12,7,6,4,19,18,17,16,15,60,61;
+    FINITE {k | ~(f n k = (real_of_num 0))}
+    ==> FINITE {k | ~(h n k = (real_of_num 0))}
+    ==> (!k.
+    ((\w. ff (vector_add (complex ((real_of_num n),(real_of_num k))) w)) --->
+    f n k)
+    (at (Cx (real_of_num 0)) within s))
+    ==> (!k.
+    ((\w. hh (vector_add (complex ((real_of_num n),(real_of_num k))) w)) --->
+    h n k)
+    (at (Cx (real_of_num 0)) within s))
+    ==> ~(q ((real_of_num n),(real_of_num 0)) = (real_of_num 0))
+    ==> sum (:num) (\k. h n k) =
+    real_neg
+    (real_mul
+    (real_div (p ((real_of_num n),(real_of_num 0)))
+    (q ((real_of_num n),(real_of_num 0))))
+    (f n 0)) [245]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),13,12,7,6,4,14;
+    FINITE {k | ~(f n k = (real_of_num 0))}
+    ==> FINITE {k | ~(h n k = (real_of_num 0))}
+    ==> (!k.
+    P n
+    ==> ((\w.
+             ff
+             (vector_add (complex ((real_of_num n),(real_of_num k))) w)) --->
+        f n k)
+       (at (Cx (real_of_num 0)) within s))
+    ==> (!k.
+    P n
+    ==> ((\w.
+             hh
+             (vector_add (complex ((real_of_num n),(real_of_num k))) w)) --->
+        h n k)
+       (at (Cx (real_of_num 0)) within s))
+    ==> (P n ==> ~(q ((real_of_num n),(real_of_num 0)) = (real_of_num 0)))
+    ==> sum (:num) (\k. h n k) =
+    real_neg
+    (real_mul
+    (real_div (p ((real_of_num n),(real_of_num 0)))
+    (q ((real_of_num n),(real_of_num 0))))
+    (f n 0)) [246]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),13,12,7,6,4,3,245;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n:num"))))),13,12,11,10,9,8,7,6,5,4,3,246;
+  !P e f h ff hh p q s.
+      open s /\
+      Cx (real_of_num 0) limit_point_of
+      s INTER {z | real_lt (real_of_num 0) (Re z)} /\
+      ((!n. FINITE {k | ~(f n k = (real_of_num 0))}) /\
+       (!n. FINITE {k | ~(h n k = (real_of_num 0))})) /\
+      ((!n k.
+            P n
+            ==> ((\w.
+                      ff
+                      (vector_add
+                       (complex ((real_of_num n),(real_of_num k)))
+                      w)) --->
+                 f n k)
+                (at (Cx (real_of_num 0)) within s)) /\
+       (!n k.
+            P n
+            ==> ((\w.
+                      hh
+                      (vector_add
+                       (complex ((real_of_num n),(real_of_num k)))
+                      w)) --->
+                 h n k)
+                (at (Cx (real_of_num 0)) within s))) /\
+      (ratpolyfun e p /\ ratpolyfun e q) /\
+      (!n.
+           P n
+           ==> ~(q ((real_of_num n),(real_of_num 0)) = (real_of_num 0))) /\
+      (!n k.
+           ~ratty e (n,k) /\ real_lt (real_of_num 0) n
+           ==> hh (complex (n,k)) =
+               real_sub
+               (real_mul
+                (real_div (p (n,real_add k (real_of_num 1)))
+                (q (n,real_add k (real_of_num 1))))
+               (ff (complex (n,real_add k (real_of_num 1)))))
+               (real_mul (real_div (p (n,k)) (q (n,k)))
+               (ff (complex (n,k)))))
+      ==> (!n.
+               P n
+               ==> sum (:num) (\k. h n k) =
+                   real_neg
+                   (real_mul
+                    (real_div (p ((real_of_num n),(real_of_num 0)))
+                    (q ((real_of_num n),(real_of_num 0))))
+                   (f n 0))) [247]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma =\n  Miz3_import_facts.get \"@binding:WZ/wz.ml:757:14:__miz3_local_37413:0\" in\nREWRITE_TAC [lemma]"),247;
+|miz})));;
 
 (* ------------------------------------------------------------------------- *)
 (* The basic case that we normally use.                                      *)

@@ -1,0 +1,13 @@
+{
+  "files": {
+    "WZ/wz.ml": "bf5f077303f15887630fd4dafda85e9cfd2994dd2c8ae9a60387f7e629474e8d"
+  },
+  "loads": [
+    "WZ/wz.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/gamma.ml"
+  ],
+  "original_source_sha256": "9278603829d9397ddbd4f2dd56c72b57e6a0122947d8c873c28bd37d86fc1b70"
+}

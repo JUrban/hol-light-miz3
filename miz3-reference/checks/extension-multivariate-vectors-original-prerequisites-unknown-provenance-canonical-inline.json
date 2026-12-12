@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/vectors.ml": "dd82bf6989f5a7f6376d4a2b3b7220d2c9c9a0ff2fb9c263b4f15549ee67cf5d"
+  },
+  "loads": [
+    "Multivariate/vectors.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/matroids.ml",
+    "Multivariate/misc.ml"
+  ],
+  "original_source_sha256": "2696d0ed9fd2baf73dd82d46768aff0e1b02268b2c9f89ad2eb870ed027a4408"
+}

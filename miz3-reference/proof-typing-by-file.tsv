@@ -6,7 +6,6 @@ Multivariate/paths.ml	1038	250797	274
 Library/ringtheory.ml	2062	237278	323
 Multivariate/integration.ml	863	224039	271
 Autoformalization/carleson.ml	1800	185795	481
-Multivariate/vectors.ml	1166	128843	246
 Multivariate/convex.ml	913	123515	224
 RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
 Multivariate/topology.ml	2445	104802	293
@@ -167,6 +166,7 @@ RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	3519	66
 Examples/machin.ml	36	3365	30
 Rqe/main_thms.ml	23	3356	20
 Formal_ineqs/verifier/m_verifier.hl	21	3316	35
+Multivariate/vectors.ml	1166	3311	109
 100/cayley_hamilton.ml	16	3272	65
 Permutation/morelist.ml	28	3261	42
 Complex/complex_transc.ml	34	3172	41
@@ -286,6 +286,7 @@ Library/bitmatch.ml	24	496	39
 Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
 Examples/safetyliveness.ml	3	454	17
+WZ/wz.ml	71	442	23
 Probability/martingales.ml	82	439	11
 Library/wo.ml	146	436	20
 Multivariate/msum.ml	83	392	41
@@ -300,7 +301,6 @@ pair.ml	34	332	29
 100/gcd.ml	3	327	9
 EC/exprojective.ml	17	326	4
 realarith.ml	37	322	17
-WZ/wz.ml	68	318	22
 Jordan/num_ext_nabs.ml	8	309	14
 Tutorial/Inductive_definitions.ml	5	306	24
 100/feuerbach.ml	4	300	7

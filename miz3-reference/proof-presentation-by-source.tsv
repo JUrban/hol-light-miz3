@@ -323,7 +323,7 @@ Multivariate/specialtopologies.ml	45	2	2	47	798	42736
 Multivariate/tarski.ml	11	3	3	107	1588	40539
 Multivariate/topology.ml	2445	190	166	5892	836	231959
 Multivariate/transcendentals.ml	718	46	35	921	384	67620
-Multivariate/vectors.ml	1166	718	348	4169	1060	154446
+Multivariate/vectors.ml	1166	99	96	1555	228	59746
 Multivariate/wlog.ml	19	0	0	0	972	16279
 Multivariate/wlog_examples.ml	27	2	2	204	320	166544
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
@@ -413,7 +413,7 @@ Unity/mk_gen_induct.ml	1	0	0	0	206	206
 Unity/mk_leadsto.ml	183	152	145	669	8166	341773
 Unity/mk_state_logic.ml	114	84	47	164	901	9195
 Unity/mk_unless.ml	54	51	39	280	4140	38767
-WZ/wz.ml	68	16	15	214	865	24565
+WZ/wz.ml	71	18	17	472	921	158148
 arith.ml	249	36	33	248	340	9050
 bool.ml	1	0	0	0	82	82
 calc_int.ml	24	1	0	7	155	2187
