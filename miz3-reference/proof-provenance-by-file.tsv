@@ -570,7 +570,7 @@ Unity/mk_leadsto.ml	183	0	181	0	0	0	2	0
 Unity/mk_state_logic.ml	114	0	0	0	0	0	114	0
 Unity/mk_unity_prog.ml	0	0	0	0	0	0	0	0
 Unity/mk_unless.ml	54	0	0	0	0	0	54	0
-WZ/examples.ml	0	0	0	0	0	0	0	0
+WZ/examples.ml	42	42	0	0	0	0	0	0
 WZ/make.ml	0	0	0	0	0	0	0	0
 WZ/maxima.ml	0	0	0	0	0	0	0	0
 WZ/nonexamples.ml	0	0	0	0	0	0	0	0

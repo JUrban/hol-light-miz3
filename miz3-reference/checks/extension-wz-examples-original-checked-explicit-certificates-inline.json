@@ -1,0 +1,36 @@
+{
+  "files": {
+    "WZ/examples.ml": "18ea56ba9b173f4d698b022f9ba8ebdaa3e3e08b73a10ad8fbc80deec419cdfb"
+  },
+  "loads": [
+    "WZ/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "WZ/make.ml",
+  "original_driver_sha256": "df8697b9109dc2fbef6185f8f1e49882c75402c7bf9a6e214777365ed5de9880",
+  "original_gamma_context": {
+    "ancestor_receipt": "/project/.git/miz3-recovery/dmtcp/derived/cauchy-original-dependencies/derived.json",
+    "ancestor_sha256": "cff74a7d4c492bd5128ac12e59b63a34dfd63239c8cbdfda2383f75d5a9a2754",
+    "root": "/project/.git/miz3-recovery/reserved-variable-stock",
+    "entry": "WZ/wz.ml",
+    "needs": [
+      "Multivariate/gamma.ml"
+    ],
+    "revision": "433477862bb90b328a593e012e09390e99b2439b",
+    "image": "ckpt_ocamlrun_d26a4555-40000-334043b09b9a8.dmtcp",
+    "bytes": 4185141248,
+    "preparation": "needs \"miz3/miz3_shared_context.ml\";;\nMiz3_shared_context.prepare ~then_needs:[] ~uncaptured:[\"WZ/wz.ml\"] [\"WZ/wz.ml\"] \"Multivariate/gamma.ml\" \"/project/.git/miz3-recovery/dmtcp/derived/gamma-original-postload-for-wz/shared-load.tsv\";;\n",
+    "own_dispatcher": true,
+    "load_seconds": 32.348835088079795,
+    "save_seconds": 4.735553306993097,
+    "original_initial_needs_chain": [
+      "Multivariate/gamma.ml",
+      "Multivariate/cauchy.ml"
+    ]
+  },
+  "solver": {
+    "package": "Ubuntu noble maxima 5.46.0-11build3",
+    "version": "Warning: SIMPLE-WARNING: Maxima is unable to set up the help system.\n(Details: CL-INFO::LOAD-PRIMARY-INDEX: Condition in CL-INFO::LOAD-PRIMARY-INDEX [or a callee]: INTERNAL-SIMPLE-FILE-ERROR: File error on #p\"/usr/share/doc/maxima/info/maxima-index.lisp\": File does not exist.)\n\nMaxima 5.46.0",
+    "wrapper_sha256": "bef7c6adf233662b89c09a547aaa80e49bedaf3c47cc738df08c71f98abfaec0"
+  }
+}

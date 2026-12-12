@@ -602,7 +602,7 @@ Tutorial/Wellfounded_induction.ml	1	0	0
 UnitTests/printer_tests.ml	0	0	0
 Unity/make.ml	0	0	0
 Unity/mk_unity_prog.ml	0	0	0
-WZ/examples.ml	0	0	0
+WZ/examples.ml	42	0	0
 WZ/make.ml	0	0	0
 WZ/maxima.ml	0	0	0
 WZ/nonexamples.ml	0	0	0

@@ -179,7 +179,7 @@ Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fi
 100/independence	selected bindings partial	100/independence.ml	runs/100-independence-original-prerequisites/6828bc977d434f5e77d5/|runs/cauchy-descendants-original-context/a6218768371f04c7beca/
 Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/
 Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/|runs/gamma-saved-exports-independent/independent-checks-of-saved-exports/|runs/multivariate-gamma-original-prerequisites-composed-proof-initializers/05f447e06f3b3cc3eb12/|runs/multivariate-gamma-original-prerequisites-fixed-local-proofs/ea3e307e7d89125e5ecf/|runs/multivariate-gamma-original-prerequisites-ranked-typing-current-exporter/0e1c2d750b517b0da589/
-WZ/make	selected bindings partial	WZ/make.ml	runs/wz-examples-original-maxima-driver-current-scanner/90f5644db7959671cd8b/
+WZ/make	selected bindings checked	WZ/make.ml	runs/wz-examples-original-maxima-driver-current-scanner/90f5644db7959671cd8b/|runs/wz-examples-original-checked-explicit-certificates/90f5644db7959671cd8b/
 100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
 100/pnt	selected bindings partial	100/pnt.ml	runs/100-pnt-original-prerequisites-ranked-typing-current-exporter/95485042123b6a456b7b/|runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/|runs/pnt-saved-exports-independent/independent-checks-of-saved-exports/
 100/isoperimetric	selected bindings partial	100/isoperimetric.ml	runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/
@@ -426,7 +426,7 @@ source/Jordan/misc_defs_and_lemmas.ml	selected bindings partial	Jordan/misc_defs
 source/Formal_ineqs/lib/ssrfun.hl	source load observed; binding coverage pending	Formal_ineqs/lib/ssrfun.hl	
 source/Proofrecording/diffs/proofobjects_coq.ml	HOL implementation or alternate kernel	Proofrecording/diffs/proofobjects_coq.ml	
 source/Logic/positive.ml	loaded as dependency	Logic/positive.ml	
-source/Formal_ineqs/arith/arith_num.hl	selected bindings partial	Formal_ineqs/arith/arith_num.hl	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/|runs/repair-wave-342-composed-tuple-proofs/5d4e70b6342c140c70d0/|runs/repair-wave-352-applied-definitions/b0d2453a66ada0a5e185/|runs/repair-wave-362-composed-conversions/2286d1cfe5c2dfa6b5d8/|runs/formal-inequalities-original-private-numeric-identity-standalone/897c6acccdc4256de0fb/
+source/Formal_ineqs/arith/arith_num.hl	selected bindings partial	Formal_ineqs/arith/arith_num.hl	runs/formal-inequalities-original-private-numeric-identity-standalone/897c6acccdc4256de0fb/|runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/|runs/repair-wave-342-composed-tuple-proofs/5d4e70b6342c140c70d0/|runs/repair-wave-352-applied-definitions/b0d2453a66ada0a5e185/|runs/repair-wave-362-composed-conversions/2286d1cfe5c2dfa6b5d8/
 source/pa_j/pa_j_3.1x_5.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_5.xx.ml	
 source/Formal_ineqs/arith/arith_cache.hl	loaded as dependency	Formal_ineqs/arith/arith_cache.hl	
 source/pa_j/pa_j_3.08.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.08.ml	
@@ -591,7 +591,7 @@ source/Multivariate/cauchy.ml	partial	Multivariate/cauchy.ml	runs/cauchy-prefix-
 source/Formal_ineqs/taylor/m_taylor.hl	loaded as dependency	Formal_ineqs/taylor/m_taylor.hl	
 source/WZ/wz.ml	selected bindings checked	WZ/wz.ml	runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/|runs/wz-original-context-projections/e63abb0a50c66e76a4d4/|runs/wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/3a4b65671548947c64db/
 source/WZ/maxima.ml	loaded as dependency	WZ/maxima.ml	
-source/WZ/examples.ml	source load observed; binding coverage pending	WZ/examples.ml	
+source/WZ/examples.ml	loaded as dependency	WZ/examples.ml	
 source/Formal_ineqs/verifier/m_verifier_build.hl	loaded as dependency	Formal_ineqs/verifier/m_verifier_build.hl	
 source/Formal_ineqs/informal/informal_search.hl	loaded as dependency	Formal_ineqs/informal/informal_search.hl	
 source/Formal_ineqs/verifier/m_verifier.hl	source load observed; binding coverage pending	Formal_ineqs/verifier/m_verifier.hl	
