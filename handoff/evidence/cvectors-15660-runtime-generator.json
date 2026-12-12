@@ -1,0 +1,23 @@
+{
+  "archive": "cvectors-retries/archives/04e2994f470517cf1f1e.zip",
+  "archive_sha256": "6340af0765b6cb60167b6fdd1f46935a0e113565adaa03c74c80d88e69894046",
+  "corpus_transcript": "runs/cvectors-retries/04e2994f470517cf1f1e/original.log",
+  "enclosing_binding": "VECTOR_MAP_PROPERTY",
+  "file": "Multivariate/cvectors.ml",
+  "literal_call": "prove(thm,VECTOR_MAP_PROPERTY_TAC f prop)",
+  "ordinary_signature": "val VECTOR_MAP_PROPERTY : term -> thm list -> thm -> thm = <fun>",
+  "original_range": [
+    15660,
+    15701
+  ],
+  "original_sha256": "ae29c1fe8d516291bee43ad283665aba860491438b29b9d8a0c1332637b1f762",
+  "reason": "The theorem statement is the function argument thm. Each invocation supplies its own HOL term.",
+  "reproduction_phrases": [
+    "needs \"Multivariate/cvectors.ml\";;",
+    "VECTOR_MAP_PROPERTY;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 756,
+  "transcript_member": "original.log",
+  "transcript_sha256": "d53a63759fd61a8c2a842e8c809091bf7ecdf4079e95862d9471b91d44b179e9"
+}

@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-154-first-tutorial-entries/archives/74f562152ddbec8343fb.zip",
+  "archive_sha256": "9ed858312773d8c5c242fe86533edbae5ca68ca2f0c2d15eda362a5e403d52ac",
+  "corpus_transcript": "runs/repair-wave-154-first-tutorial-entries/74f562152ddbec8343fb/original.log",
+  "enclosing_binding": "FANO_RULE",
+  "file": "Tutorial/Inductive_datatypes.ml",
+  "literal_call": "prove(tm,FANO_TAC)",
+  "ordinary_signature": "val FANO_RULE : term -> thm = <fun>",
+  "original_range": [
+    2242,
+    2260
+  ],
+  "original_sha256": "1d9156f4fc2457b6a2b96795a561e862f0e70b07989d02f88d019e31d958e49b",
+  "reason": "The theorem statement is the function argument tm. Each invocation supplies its own HOL term.",
+  "reproduction_phrases": [
+    "needs \"Tutorial/Inductive_datatypes.ml\";;",
+    "FANO_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 372,
+  "transcript_member": "original.log",
+  "transcript_sha256": "acb054f50f526e14a5a6fe9f91943525630470bce542c750cd86309228f14d8b"
+}

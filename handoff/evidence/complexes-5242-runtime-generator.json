@@ -1,0 +1,23 @@
+{
+  "archive": "cross-and-complexes/archives/c56c0732928be8c7235c.zip",
+  "archive_sha256": "1353ad6f748d9ab1c9bdeebaa64e4ca870acde04dac6804165bae898081c50d5",
+  "corpus_transcript": "runs/cross-and-complexes/c56c0732928be8c7235c/original.log",
+  "enclosing_binding": "SIMPLE_COMPLEX_ARITH",
+  "file": "Multivariate/complexes.ml",
+  "literal_call": "prove(tm,SIMPLE_COMPLEX_ARITH_TAC)",
+  "ordinary_signature": "val SIMPLE_COMPLEX_ARITH : term -> thm = <fun>",
+  "original_range": [
+    5242,
+    5276
+  ],
+  "original_sha256": "c5ac5f6880bfccd640eca5b7714b3481e7b25b6af69ff51681f667e1636c9a2a",
+  "reason": "The theorem statement is the function argument tm. Each invocation supplies its own HOL term.",
+  "reproduction_phrases": [
+    "needs \"Multivariate/complexes.ml\";;",
+    "SIMPLE_COMPLEX_ARITH;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 9700,
+  "transcript_member": "original.log",
+  "transcript_sha256": "e7031f9460177aaca48b1e6e4a5f0fe35dc386c075f193ea4ee9904271453772"
+}
