@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-116.zip` preserves 728 independently checked Probability proofs through the original driver boundary after `characteristic_functions.ml`. It contains 339 proofs in the martingale convergence file and 389 in the characteristic functions file. Their complete rewritten-file recheck is tracked separately.
+
 Checkpoint part `native-115.zip` preserves the earlier importer run on the same 31 Jordan proof positions, using the same original driver prefix. It also retains a Morley attempt that failed while compiling checker support in its restored process.
 
 Checkpoint part `native-114.zip` preserves 31 independently checked proofs from literal applications of a local proof function in `Jordan/tactics_ext2.ml`. Its driver prefix identifies the original loading context. It records the source range and ordinary HOL signature of the runtime `dropq_conv` proof that remains in the article. The [fixed-target comparison](handoff/evidence/jordan-local-prover-export-comparison.json) uses the runs from both checkpoints.
