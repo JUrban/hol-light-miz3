@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-096.zip` preserves 47 more independently checked Degree proofs. It also records the original source ranges, loader signatures, and reproduction commands for three proof generators in `Library/records.ml`.
+
 Checkpoint part `native-095.zip` preserves 47 more independently checked Cauchy proofs and 48 more independently checked Degree proofs with their original HOL sequents.
 
 Checkpoint part `native-094.zip` preserves a fresh independent check of `SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM` against its exact original sequent. It also preserves 46 newly checked Degree proofs.
