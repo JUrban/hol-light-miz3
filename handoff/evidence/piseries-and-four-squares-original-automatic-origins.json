@@ -1,0 +1,1271 @@
+{
+  "checkpoint": "native-188.zip",
+  "original_contexts": {
+    "four_squares": {
+      "archive": "100-four_squares-original-prerequisites-all-original-unclassified-origins/archives/b36ff96188425643c80a.zip",
+      "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47646-100-four-squares-original-prerequisites-all-original-unclassified-origins",
+      "selection": {
+        "file": "100/four_squares.ml",
+        "independently_checked": 34,
+        "requested": 34,
+        "selected": [
+          {
+            "bytes": 218,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "68ed444c63002d1c265bc927b88d4c11e1c450ae49e86da936c8ff1437bba894",
+            "prior_bytes": 523,
+            "prior_typed_symbols": 14,
+            "proof_sha256": "b622a70f571396a867f4adeb8701dc11366f9bc13064c8e5bdfab3c8caefab6a",
+            "selector": "@binding:100/four_squares.ml:102:4:IN_TRIPLE:0",
+            "sequent_sha256": "68ed444c63002d1c265bc927b88d4c11e1c450ae49e86da936c8ff1437bba894",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1499,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "e5d4217c628fdd983f97aadc5c493e510dc5e9e2e7cf9147b17c2f315b3a650a",
+            "prior_bytes": 952,
+            "prior_typed_symbols": 1,
+            "proof_sha256": "134bfd01074a2fd1d23f275b8e591f6718e5288210b8c66436cd5d180453979d",
+            "selector": "@binding:100/four_squares.ml:106:4:PRIME_SQUARE:0",
+            "sequent_sha256": "e5d4217c628fdd983f97aadc5c493e510dc5e9e2e7cf9147b17c2f315b3a650a",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1141,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "99f95c28846812e8909c6fd80c6deeba7642dc176bf730ac54e72d43179acfa5",
+            "prior_bytes": 1441,
+            "prior_typed_symbols": 35,
+            "proof_sha256": "236e1dadb98a99481007ee6ca5ee5955ffa1a9f4c56b956d3551381684bbd72d",
+            "selector": "@binding:100/four_squares.ml:117:4:PRIME_4X:0",
+            "sequent_sha256": "99f95c28846812e8909c6fd80c6deeba7642dc176bf730ac54e72d43179acfa5",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 784,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "de1c309d2656f998eead31a1b69029614fef00ae548ed80ad00e799e3564298f",
+            "prior_bytes": 1043,
+            "prior_typed_symbols": 30,
+            "proof_sha256": "b491c658b361838c07ddad41213bd188b97f25a51e514a4a545cb376c6d86fdd",
+            "selector": "@binding:100/four_squares.ml:125:4:PRIME_XYZ_NONZERO:0",
+            "sequent_sha256": "de1c309d2656f998eead31a1b69029614fef00ae548ed80ad00e799e3564298f",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 5055,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "fcdfcd05d20b3afb6752ef2966a649a2fab44cae4a9de79b58fb2effbf903d95",
+            "prior_bytes": 10760,
+            "prior_typed_symbols": 423,
+            "proof_sha256": "883a647270d105c2954de473da08792693cafbd41735113c269b465f74cefb07",
+            "selector": "@binding:100/four_squares.ml:132:4:ZAG_INVOLUTION:0",
+            "sequent_sha256": "fcdfcd05d20b3afb6752ef2966a649a2fab44cae4a9de79b58fb2effbf903d95",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 295,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "5dcc1554bc0c9624573e677b650ff78eb494a8fc8dc59723af90ebb84a251117",
+            "prior_bytes": 3297,
+            "prior_typed_symbols": 80,
+            "proof_sha256": "6fca4d2252b971dd9a409822d663c7189c755a524a1cbf73d8c4ebd8c2854253",
+            "selector": "@binding:100/four_squares.ml:147:4:TAG_INVOLUTION:0",
+            "sequent_sha256": "5dcc1554bc0c9624573e677b650ff78eb494a8fc8dc59723af90ebb84a251117",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1420,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "29cd3292747f80c9409a6fbe016ae00235bbc49a93b3c146fdf54e1fb75e3844",
+            "prior_bytes": 2403,
+            "prior_typed_symbols": 138,
+            "proof_sha256": "33b9c893d423e4f33fc42d6bacaf439c142069d076ae5b90db617ba40307ef01",
+            "selector": "@binding:100/four_squares.ml:152:4:ZAG_LEMMA:0",
+            "sequent_sha256": "29cd3292747f80c9409a6fbe016ae00235bbc49a93b3c146fdf54e1fb75e3844",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1617,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "0afe507c7f09fc1180ff14a1c2d66ad1de8054a46cc53fbc76d8d80025faf989",
+            "prior_bytes": 1826,
+            "prior_typed_symbols": 0,
+            "proof_sha256": "538170d7a4ed02bb96c50371b0d8ffda999110983d4da4721c6782b41fa5966a",
+            "selector": "@binding:100/four_squares.ml:158:4:ZSET_BOUND:0",
+            "sequent_sha256": "0afe507c7f09fc1180ff14a1c2d66ad1de8054a46cc53fbc76d8d80025faf989",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2737,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "c58aca8c2d100479a9146eb0f21d80aab82e15bef6337070bae507d72aad5347",
+            "prior_bytes": 17095,
+            "prior_typed_symbols": 349,
+            "proof_sha256": "b0f1b7ec584dfadd7c6dd4291d0449742830a65f8a2f7911f89258199c12fc36",
+            "selector": "@binding:100/four_squares.ml:170:4:ZSET_FINITE:0",
+            "sequent_sha256": "c58aca8c2d100479a9146eb0f21d80aab82e15bef6337070bae507d72aad5347",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 130,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "1ee619ec531e5d6d1a07bef2d55e0e148fa31572f13bff2dcdd9a728152cf938",
+            "prior_bytes": 341,
+            "prior_typed_symbols": 9,
+            "proof_sha256": "a399616a21f3905be826d1083636d776f039706aed9fbc2d79103e5e6ee90c2f",
+            "selector": "@binding:100/four_squares.ml:17:4:INVOLUTION_IMAGE:0",
+            "sequent_sha256": "1ee619ec531e5d6d1a07bef2d55e0e148fa31572f13bff2dcdd9a728152cf938",
+            "typed_symbols": 1
+          },
+          {
+            "bytes": 10552,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "31c9c9c117411f24c24c6196bb81b624b68ff3ba696038fe7ec109f8c5990e90",
+            "prior_bytes": 16580,
+            "prior_typed_symbols": 546,
+            "proof_sha256": "14323bb203a42ce3750459956d4a332201833088b2ee9a8439da2a0899a97379",
+            "selector": "@binding:100/four_squares.ml:187:4:SUM_OF_TWO_SQUARES:0",
+            "sequent_sha256": "31c9c9c117411f24c24c6196bb81b624b68ff3ba696038fe7ec109f8c5990e90",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 213,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "3c54972f7ff1f0df54d7469a2cbc4f83e668e098f940e54f8e30c5c3fef394b1",
+            "prior_bytes": 454,
+            "prior_typed_symbols": 12,
+            "proof_sha256": "0e349c6a1b5408e011186a7dce0517a494694d8f76d4bf7144c15a622ca80c9d",
+            "selector": "@binding:100/four_squares.ml:21:4:INVOLUTION_DELETE:0",
+            "sequent_sha256": "3c54972f7ff1f0df54d7469a2cbc4f83e668e098f940e54f8e30c5c3fef394b1",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 230,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "6b6c3d23d027a2a6ec2c06a6dbb5b4aa72f269c4346782c35bf869fb2613a8da",
+            "prior_bytes": 466,
+            "prior_typed_symbols": 11,
+            "proof_sha256": "0940dd809dd1b62054b4208781d534b8c493e3d45d5655ad9d863d77fbbbedae",
+            "selector": "@binding:100/four_squares.ml:25:4:INVOLUTION_STEPDOWN:0",
+            "sequent_sha256": "6b6c3d23d027a2a6ec2c06a6dbb5b4aa72f269c4346782c35bf869fb2613a8da",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2000,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9cbb9bd7c4158fa8392aed655c8661d41813b8dfa5508ac199dfa444c8257261",
+            "prior_bytes": 2271,
+            "prior_typed_symbols": 3,
+            "proof_sha256": "a88383554f8a5eb80fff5bd8dd2fa77aa21627f3684fc8a748764179f83e05c6",
+            "selector": "@binding:100/four_squares.ml:281:4:SQUAREMOD_INJ_LEMMA:0",
+            "sequent_sha256": "9cbb9bd7c4158fa8392aed655c8661d41813b8dfa5508ac199dfa444c8257261",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 5135,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "54bf1b12fcc470cae27dfc12063e5b1fc2a32d0156fa14bf914d468f69ec08bd",
+            "prior_bytes": 7857,
+            "prior_typed_symbols": 325,
+            "proof_sha256": "a4a8a03527d5f709fa891ac65f87f29ce44e6788d775f45ef4a5585ed1c5794f",
+            "selector": "@binding:100/four_squares.ml:295:4:SQUAREMOD_INJ:0",
+            "sequent_sha256": "54bf1b12fcc470cae27dfc12063e5b1fc2a32d0156fa14bf914d468f69ec08bd",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 184,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "4387f7d34c4a3200672dbb0fa999b6cba8a9176a8e3aa97a838ead2d2b5cd446",
+            "prior_bytes": 428,
+            "prior_typed_symbols": 11,
+            "proof_sha256": "7e4a27c9beb90c223e15d0ca358f96af14034a5658f974f831407409a915ce8f",
+            "selector": "@binding:100/four_squares.ml:29:4:INVOLUTION_NOFIXES:0",
+            "sequent_sha256": "4387f7d34c4a3200672dbb0fa999b6cba8a9176a8e3aa97a838ead2d2b5cd446",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 9205,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9a556b9b58911a1a5b84b325390a282faf5d7c1a1ff803af6fd7ab5083476716",
+            "prior_bytes": 17166,
+            "prior_typed_symbols": 715,
+            "proof_sha256": "f5f6786013c10a92eccfe858badb8b7d3e72277eb38df4231dc3a17e1bff6340",
+            "selector": "@binding:100/four_squares.ml:339:4:LAGRANGE_LEMMA_ODD:0",
+            "sequent_sha256": "9a556b9b58911a1a5b84b325390a282faf5d7c1a1ff803af6fd7ab5083476716",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 169,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "90e60b2748c87d8e84fc77333f6d0874847befba9471f50d4ce7f2083b370e83",
+            "prior_bytes": 490,
+            "prior_typed_symbols": 17,
+            "proof_sha256": "8d01e8872e95f8350438152db061166a33120235bc290025884cd4c31ea3c6d3",
+            "selector": "@binding:100/four_squares.ml:33:4:INVOLUTION_SUBSET:0",
+            "sequent_sha256": "90e60b2748c87d8e84fc77333f6d0874847befba9471f50d4ce7f2083b370e83",
+            "typed_symbols": 1
+          },
+          {
+            "bytes": 7146,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "e42c350a1a62691802c345377beaf30cfbf9afdfaf469924b1a90d27bc3d7b56",
+            "prior_bytes": 5377,
+            "prior_typed_symbols": 2,
+            "proof_sha256": "84cff7d04db395eb1b7efda58c87a5c0c4c041118e848a436aa5fedbe5630131",
+            "selector": "@binding:100/four_squares.ml:384:4:LAGRANGE_LEMMA:0",
+            "sequent_sha256": "e42c350a1a62691802c345377beaf30cfbf9afdfaf469924b1a90d27bc3d7b56",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 185,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "364dc4bc3df3026e05a3cbd0e9c8cd294eed263839889689af0c8f723ce05614",
+            "prior_bytes": 195,
+            "prior_typed_symbols": 1,
+            "proof_sha256": "31516e178dc91eea328f97fd0e6eeb27154a1931fb76f2a5e7b2d7e289fbece4",
+            "selector": "@binding:100/four_squares.ml:38:4:INVOLUTION_EVEN:0",
+            "sequent_sha256": "364dc4bc3df3026e05a3cbd0e9c8cd294eed263839889689af0c8f723ce05614",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 6220,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "80a617d637f5742b297c0c63a6377c7b12a3112777735d2624eb76d6e8f7210b",
+            "prior_bytes": 18259,
+            "prior_typed_symbols": 715,
+            "proof_sha256": "83a362c921e70c37e13783f245ca149760a798341234ded2935db12fe213bc86",
+            "selector": "@binding:100/four_squares.ml:416:4:REAL_INTEGER_CLOSURES:0",
+            "sequent_sha256": "80a617d637f5742b297c0c63a6377c7b12a3112777735d2624eb76d6e8f7210b",
+            "typed_symbols": 76
+          },
+          {
+            "bytes": 1941,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "f857c72bd60812f389daed0857a4b993da56f9c1e169f267d3992ead84376495",
+            "prior_bytes": 8323,
+            "prior_typed_symbols": 275,
+            "proof_sha256": "f283d387a0ca37e571b2aaed1029fc128c62a775489b45f72b22dc408384145c",
+            "selector": "@binding:100/four_squares.ml:455:4:REAL_POS_ABS_MIDDLE:0",
+            "sequent_sha256": "f857c72bd60812f389daed0857a4b993da56f9c1e169f267d3992ead84376495",
+            "typed_symbols": 10
+          },
+          {
+            "bytes": 341,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "2c75c0b3d6bde66fc7ff57f98153e1f42680bef0edf18c7359b4abbe328bafef",
+            "prior_bytes": 347,
+            "prior_typed_symbols": 3,
+            "proof_sha256": "542b90651503c59d5d12e7445cf80f65f54fed9266b25e75dcce89d2c57d7c6d",
+            "selector": "@binding:100/four_squares.ml:467:4:REAL_RAT_ABS_MIDDLE:0",
+            "sequent_sha256": "2c75c0b3d6bde66fc7ff57f98153e1f42680bef0edf18c7359b4abbe328bafef",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 195,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "37076440c7b47db1bcd172a948fd232e483ccabc60e4b5c6dc7e52f1e77e2312",
+            "prior_bytes": 462,
+            "prior_typed_symbols": 15,
+            "proof_sha256": "a0a97452062371930558a3e6e42508832d2dc9217a0b8ca04a92f02cc257ad63",
+            "selector": "@binding:100/four_squares.ml:63:4:INVOLUTION_ODD:0",
+            "sequent_sha256": "37076440c7b47db1bcd172a948fd232e483ccabc60e4b5c6dc7e52f1e77e2312",
+            "typed_symbols": 1
+          },
+          {
+            "bytes": 651,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "da00caac7d702765c7131e8c4fe67f3cabac8600bb45ec32039338d8604f480c",
+            "prior_bytes": 2365,
+            "prior_typed_symbols": 71,
+            "proof_sha256": "02126126f838481524704faa435fc640862be9cdbf58e0f1e5670ea3b869f501",
+            "selector": "@binding:100/four_squares.ml:72:4:INVOLUTION_FIX_FIX:0",
+            "sequent_sha256": "da00caac7d702765c7131e8c4fe67f3cabac8600bb45ec32039338d8604f480c",
+            "typed_symbols": 1
+          },
+          {
+            "bytes": 13463,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "8f5e9b1e2b1862e0c7a5c89aef65ec1f19fc24ad034ab3850e504845f310a9be",
+            "prior_bytes": 29257,
+            "prior_typed_symbols": 851,
+            "proof_sha256": "a83d87a59b8a4e2a908bcf19fd2e4fe5523057d76b206b9e9228457524b78927",
+            "selector": "@binding:100/four_squares.ml:762:4:AUBREY_THM_4:0",
+            "sequent_sha256": "8f5e9b1e2b1862e0c7a5c89aef65ec1f19fc24ad034ab3850e504845f310a9be",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 340,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "1196ca49ec4e5c9ebbc8fcc0ec8e5e7b3065502c96a345fefb3ef41ae80b87d3",
+            "prior_bytes": 4100,
+            "prior_typed_symbols": 90,
+            "proof_sha256": "8cc7be45ab1941c7da9d231e6acc323990d2c237f21b98fad6a41ea0dde66d70",
+            "selector": "@binding:100/four_squares.ml:779:4:LAGRANGE_IDENTITY:0",
+            "sequent_sha256": "1196ca49ec4e5c9ebbc8fcc0ec8e5e7b3065502c96a345fefb3ef41ae80b87d3",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 218,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "4569bc65da249f41181aaaf1fd82992861b1f813b02b01bd990e14a8356f54a0",
+            "prior_bytes": 233,
+            "prior_typed_symbols": 1,
+            "proof_sha256": "b19dd358a37be07b67c9b6f2ee9a38c2bea5b88eccd9104508f98b65cd103b42",
+            "selector": "@binding:100/four_squares.ml:889:4:LAGRANGE_NUM:0",
+            "sequent_sha256": "4569bc65da249f41181aaaf1fd82992861b1f813b02b01bd990e14a8356f54a0",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1478,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "37630b28922e254eb0d86e0dc6dcf0f38472184c1386bf8b54143ac433a4472b",
+            "prior_bytes": 4090,
+            "prior_typed_symbols": 82,
+            "proof_sha256": "7e6c8ea13ae41e92dad66f13f2de820bcc399320b5a6bbf4c3ba869d4263b386",
+            "selector": "@binding:100/four_squares.ml:900:4:LAGRANGE_INT:0",
+            "sequent_sha256": "37630b28922e254eb0d86e0dc6dcf0f38472184c1386bf8b54143ac433a4472b",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 10082,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "b059aa0306924909253b7af5694e0e3f9bf80f5a0828f595943cbeceb988927c",
+            "prior_bytes": 18081,
+            "prior_typed_symbols": 994,
+            "proof_sha256": "ccb80d73ce0bab7dc0ae69b233b37aaf915049494553c39e033bb9debcd4f737",
+            "selector": "@binding:100/four_squares.ml:95:4:ZAG_INVOLUTION_GENERAL:0",
+            "sequent_sha256": "b059aa0306924909253b7af5694e0e3f9bf80f5a0828f595943cbeceb988927c",
+            "typed_symbols": 0
+          }
+        ]
+      },
+      "verified_original_replay": {
+        "files": {
+          "100/four_squares.ml": "fe8dce6c8990fcbb8e679fa5fa413ad1ed842d39ca439189f82a744db3e0cdc0"
+        },
+        "loads": [
+          "100/four_squares.ml"
+        ],
+        "original_source_sha256": "db543a45a9432f562ee582169e9b8a3f808fdd4182ed5bc1154d2a053fa5a232",
+        "shared_needs_in_order": [
+          "Library/prime.ml",
+          "Library/analysis.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 37
+    },
+    "piseries": {
+      "archive": "100-piseries-original-prerequisites-all-original-unclassified-origins/archives/378109bdb1b9d9aecddf.zip",
+      "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47642-100-piseries-original-prerequisites-all-original-unclassified-origins",
+      "selection": {
+        "file": "100/piseries.ml",
+        "independently_checked": 80,
+        "requested": 80,
+        "selected": [
+          {
+            "bytes": 1652,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "973463f586053f0db78cde55febc0715722571b207f50b11a04ed592b6b6ef36",
+            "prior_bytes": 6351,
+            "prior_typed_symbols": 178,
+            "proof_sha256": "0bad7a2837534ab067756715b317653c77e824fbe719e4181a14f8a6a6762db5",
+            "selector": "@binding:100/piseries.ml:1002:4:SUMMABLE_INVERSE_POWERS:0",
+            "sequent_sha256": "973463f586053f0db78cde55febc0715722571b207f50b11a04ed592b6b6ef36",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 82,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9e737a3de6111d124b532793b95f559420126397c27a40007f2614fa497c5063",
+            "prior_bytes": 144,
+            "prior_typed_symbols": 5,
+            "proof_sha256": "e618773bce25f0b5a0ec29712fd1235f33142e9ef744f1825bac824d2382e8bf",
+            "selector": "@binding:100/piseries.ml:100:4:COT_TAN:0",
+            "sequent_sha256": "9e737a3de6111d124b532793b95f559420126397c27a40007f2614fa497c5063",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 5097,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "c82d972b1b6a865be9ebf9873eeaf97f1b0f73be52db61e236a78d0e6eb1e737",
+            "prior_bytes": 18787,
+            "prior_typed_symbols": 498,
+            "proof_sha256": "2d0744d6683d3052cd1834a66e7d090debdb9437237197ec0a9475a6c8d62f9d",
+            "selector": "@binding:100/piseries.ml:1018:4:COT_TYPE_SERIES_CONVERGES:0",
+            "sequent_sha256": "c82d972b1b6a865be9ebf9873eeaf97f1b0f73be52db61e236a78d0e6eb1e737",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1517,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "b82e229fbfde14505075a91040072a14f631ac0f186cd35d7c386757ba66ddbc",
+            "prior_bytes": 6947,
+            "prior_typed_symbols": 245,
+            "proof_sha256": "8eaccba092e7c693e75457fdec311ff750ac439642317315c913e20de5e83999",
+            "selector": "@binding:100/piseries.ml:1064:4:SIN_X_RANGE:0",
+            "sequent_sha256": "b82e229fbfde14505075a91040072a14f631ac0f186cd35d7c386757ba66ddbc",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 674,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "8f38d97e70e240d25b3fcd4d47c781ae82f41efb3650cda9f8762a3768175720",
+            "prior_bytes": 3030,
+            "prior_typed_symbols": 105,
+            "proof_sha256": "b3a408fb79f78f9958d9e89d9c028fb4c04c9d46dddd4fbe1b01f5ecc3c1ad10",
+            "selector": "@binding:100/piseries.ml:1074:4:SIN_X_X_RANGE:0",
+            "sequent_sha256": "8f38d97e70e240d25b3fcd4d47c781ae82f41efb3650cda9f8762a3768175720",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1290,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "e86a2d6fb167f67c6c9b017e347049501a7b5ae5f1590d0ef97db2e5b1f0b46b",
+            "prior_bytes": 7416,
+            "prior_typed_symbols": 208,
+            "proof_sha256": "1ff257d66813a1f0fc4159a310adf260c51b33e4bf3caf076cfd270e6e05cc07",
+            "selector": "@binding:100/piseries.ml:1083:4:SIN_X_LIMIT:0",
+            "sequent_sha256": "e86a2d6fb167f67c6c9b017e347049501a7b5ae5f1590d0ef97db2e5b1f0b46b",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 43077,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "0ce4d0fe4f2ea3968000fdf6ca6f15a93892e98f978cf9531f325013a9c819f9",
+            "prior_bytes": 76660,
+            "prior_typed_symbols": 2051,
+            "proof_sha256": "bc91e8d44af6f42f4454e58c3f89f2d5cfbb77e784e900bb136f1364760258a5",
+            "selector": "@binding:100/piseries.ml:108:4:SUM_PERMUTE_0:0",
+            "sequent_sha256": "0ce4d0fe4f2ea3968000fdf6ca6f15a93892e98f978cf9531f325013a9c819f9",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1680,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "5bebf661806faf7324c7da381d377c34ee5153e91632ddd20af3f7c9be158240",
+            "prior_bytes": 4819,
+            "prior_typed_symbols": 143,
+            "proof_sha256": "8f27a4ab63ce0c7e0ede7818726d179b14577e1ef5be1712bdd1abda57427cbc",
+            "selector": "@binding:100/piseries.ml:1094:4:COT_X_LIMIT:0",
+            "sequent_sha256": "5bebf661806faf7324c7da381d377c34ee5153e91632ddd20af3f7c9be158240",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 5206,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "7a1fb8b4e991c7e86b876994494c6f152e8f1c0cd86ae03bd3d73834d3e3eb9e",
+            "prior_bytes": 25452,
+            "prior_typed_symbols": 586,
+            "proof_sha256": "718a872eb54952960655a74193d040700104346c4b6c2239d75f35debdaeaab5",
+            "selector": "@binding:100/piseries.ml:1108:4:COT_LIMIT_LEMMA:0",
+            "sequent_sha256": "7a1fb8b4e991c7e86b876994494c6f152e8f1c0cd86ae03bd3d73834d3e3eb9e",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 4197,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "acfeb8b254c607b8d0af0838ec13ff73dfc0ae230fdc1a72ff926cff1bb0aa66",
+            "prior_bytes": 16512,
+            "prior_typed_symbols": 537,
+            "proof_sha256": "3eea998e8f80f10b08b1a2ed12babde372330449197f26ad2b7c15b7fde96f04",
+            "selector": "@binding:100/piseries.ml:1129:4:COT_LIMIT_LEMMA1:0",
+            "sequent_sha256": "acfeb8b254c607b8d0af0838ec13ff73dfc0ae230fdc1a72ff926cff1bb0aa66",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 6502,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "fe13d2a807488b91596b7ceb521410925373fae925ed2c87e141bebc794d7a01",
+            "prior_bytes": 23123,
+            "prior_typed_symbols": 643,
+            "proof_sha256": "28c3d14d3043c959a797310554ee6c3476ddf9c8c6e496a5f67814e90d8d1418",
+            "selector": "@binding:100/piseries.ml:1151:4:COT_X_BOUND_LEMMA_POS:0",
+            "sequent_sha256": "fe13d2a807488b91596b7ceb521410925373fae925ed2c87e141bebc794d7a01",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1553,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "259b8ac725381c58a8d8c0c0370a88e179ebec370344e81794ff4d3fe3e6b0bb",
+            "prior_bytes": 5172,
+            "prior_typed_symbols": 148,
+            "proof_sha256": "b0156cdb717837cd49e1c2afc0401ef78276206b8bf295ff37ff5b35f2101f38",
+            "selector": "@binding:100/piseries.ml:1187:4:COT_X_BOUND_LEMMA:0",
+            "sequent_sha256": "259b8ac725381c58a8d8c0c0370a88e179ebec370344e81794ff4d3fe3e6b0bb",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3498,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a8eb93fb02cc78de353e4ab7a8287abc88de5c2aaa72d5b10bb9bd1fb6c9ca19",
+            "prior_bytes": 18873,
+            "prior_typed_symbols": 610,
+            "proof_sha256": "6121a05c0f2fe924bdd09b5d12ef5c0b2dd6f8c8b27b5b92b7451022e4da95a2",
+            "selector": "@binding:100/piseries.ml:1590:4:COT_PARTIAL_FRACTIONS_SUBTERM:0",
+            "sequent_sha256": "a8eb93fb02cc78de353e4ab7a8287abc88de5c2aaa72d5b10bb9bd1fb6c9ca19",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 664,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "93d6d5188e4161ffd89ac59efd2e32ebab6461faba6626004fbe36a5a4c873ef",
+            "prior_bytes": 2042,
+            "prior_typed_symbols": 79,
+            "proof_sha256": "a5ca5e4c485d24583cb0c2a5a7cac28efc602da43daf8f2720c53f7323664db2",
+            "selector": "@binding:100/piseries.ml:1622:4:SEQ_LE_CONST:0",
+            "sequent_sha256": "93d6d5188e4161ffd89ac59efd2e32ebab6461faba6626004fbe36a5a4c873ef",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 664,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "30a1b687d7d3522b4bc8ff8116d9fa2750495b11257a2885e88f75c8bbac8f4a",
+            "prior_bytes": 2059,
+            "prior_typed_symbols": 79,
+            "proof_sha256": "0cbc2fc95f8c232a04f847953f9ab1ed6aff0616ad453b464b103aaac2412f3c",
+            "selector": "@binding:100/piseries.ml:1628:4:SEQ_GE_CONST:0",
+            "sequent_sha256": "30a1b687d7d3522b4bc8ff8116d9fa2750495b11257a2885e88f75c8bbac8f4a",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 667,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "70be7f98f07e8974bce985dd3aa4b15958f351f716c08569e02ebfe55d95e662",
+            "prior_bytes": 2470,
+            "prior_typed_symbols": 97,
+            "proof_sha256": "3c7e386aa2b54c83b10ea18aa2611d727d917707e4428d2b2f4691d4bd7cb3a4",
+            "selector": "@binding:100/piseries.ml:1634:4:SUM_SWAP_0:0",
+            "sequent_sha256": "70be7f98f07e8974bce985dd3aa4b15958f351f716c08569e02ebfe55d95e662",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1167,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "e4f21539ab8310bc454bd1acd917b6d5c60804438965342a98a7df7fad755ed0",
+            "prior_bytes": 3235,
+            "prior_typed_symbols": 140,
+            "proof_sha256": "042013222cb57613b55249c9333ac8b2e4a0cb99b1d5cbb17f6f1fe6734c97b1",
+            "selector": "@binding:100/piseries.ml:1640:4:SUM_SWAP:0",
+            "sequent_sha256": "e4f21539ab8310bc454bd1acd917b6d5c60804438965342a98a7df7fad755ed0",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 133,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "d63e811626590557bd38a7477a928f10d878eeb71c5c808805808097b3282dc8",
+            "prior_bytes": 261,
+            "prior_typed_symbols": 6,
+            "proof_sha256": "aa59cfce5bfb20070e45fbf5c108a358d9755b94e52a74ed223825c8568bd009",
+            "selector": "@binding:100/piseries.ml:16:4:REAL_LE_1_POW2:0",
+            "sequent_sha256": "d63e811626590557bd38a7477a928f10d878eeb71c5c808805808097b3282dc8",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3849,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "09b144dda11efbd26b9a72e288bbf552d8958b9a97f9a954c8bae47a215743ca",
+            "prior_bytes": 20887,
+            "prior_typed_symbols": 671,
+            "proof_sha256": "a931f49e79a72c4020cb01586cc16be9587c578624736acd2a112c48829f465d",
+            "selector": "@binding:100/piseries.ml:1852:4:COT_PARTIAL_FRACTIONS_FROM1:0",
+            "sequent_sha256": "09b144dda11efbd26b9a72e288bbf552d8958b9a97f9a954c8bae47a215743ca",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3994,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "2654ed1b76656bd9a308c9ebf30c3a3da7a3842c64a1c7a0ef90ac7669bd5bfc",
+            "prior_bytes": 19674,
+            "prior_typed_symbols": 590,
+            "proof_sha256": "82c5c71a6a4a555daec34a4d9cba650ae696d6f801f4d5672ce9657373b4978d",
+            "selector": "@binding:100/piseries.ml:1875:4:COT_ALT_POWSER:0",
+            "sequent_sha256": "2654ed1b76656bd9a308c9ebf30c3a3da7a3842c64a1c7a0ef90ac7669bd5bfc",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 5317,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "6ba52234a40fd95839df8fd1953c2b06c0421e111a46882154fddc0abae46d61",
+            "prior_bytes": 19507,
+            "prior_typed_symbols": 491,
+            "proof_sha256": "80c7ecbf10e3e218702ae646f95c915d8072fee9c38c462d065d6768ff921580",
+            "selector": "@binding:100/piseries.ml:1910:4:SER_INSERTZEROS:0",
+            "sequent_sha256": "6ba52234a40fd95839df8fd1953c2b06c0421e111a46882154fddc0abae46d61",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 11086,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "b9a12a55780ea0bc0a201db19cd55155330a8eab4df034e72aeceb37bdb0930d",
+            "prior_bytes": 49365,
+            "prior_typed_symbols": 1439,
+            "proof_sha256": "1d65aed04f59d4291f54a1bf116fd6498524c7d19e393c68f15cd4a9bcd0e5f4",
+            "selector": "@binding:100/piseries.ml:1940:4:COT_POWSER_SQUARED_FORM:0",
+            "sequent_sha256": "b9a12a55780ea0bc0a201db19cd55155330a8eab4df034e72aeceb37bdb0930d",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 18447,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "bed2e0a50e142d84dfc5d82fda20e689b4986214029872d9892f202dd8c3ba22",
+            "prior_bytes": 37209,
+            "prior_typed_symbols": 1059,
+            "proof_sha256": "66fd274b6b394f0abe41ad999a19d3ac95e567d2d0e10d12d0272bb1107c50e4",
+            "selector": "@binding:100/piseries.ml:1987:4:COT_POWSER_SQUAREDAGAIN:0",
+            "sequent_sha256": "bed2e0a50e142d84dfc5d82fda20e689b4986214029872d9892f202dd8c3ba22",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2092,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "1a00e295b74b106b03bc6826988078b22e41b6ebea350ea521735c9315af4f51",
+            "prior_bytes": 4689,
+            "prior_typed_symbols": 209,
+            "proof_sha256": "c496d08c45a3f23e9c4417abb2f35c11b2985b8a0dae45e8a6c9c280151dbbe3",
+            "selector": "@binding:100/piseries.ml:201:4:SUM_REVERSE_0:0",
+            "sequent_sha256": "1a00e295b74b106b03bc6826988078b22e41b6ebea350ea521735c9315af4f51",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 10833,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9ec133ef8a578bc619dacd2214d5caf2a19c20f7c0b269407f216aa88b063a5e",
+            "prior_bytes": 25342,
+            "prior_typed_symbols": 742,
+            "proof_sha256": "6b07d3f33329f0dba3764b2b3f7b89abea97342010f2967fceca2d3ce8a36926",
+            "selector": "@binding:100/piseries.ml:2026:4:COT_X_POWSER:0",
+            "sequent_sha256": "9ec133ef8a578bc619dacd2214d5caf2a19c20f7c0b269407f216aa88b063a5e",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 36041,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "90b2fc1a2738661c28ec9f1196eaa8479b14960a91d18462faec7b5a900961d0",
+            "prior_bytes": 72406,
+            "prior_typed_symbols": 2104,
+            "proof_sha256": "e9456fb12ebe674cb505c5297d1a7963050263a5e8630ce9e83ddeb6a01ab44c",
+            "selector": "@binding:100/piseries.ml:2047:4:TAN_COT_DOUBLE:0",
+            "sequent_sha256": "90b2fc1a2738661c28ec9f1196eaa8479b14960a91d18462faec7b5a900961d0",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1201,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "169df3efe8a2ff65f5472b6223cea6c5233ccd87d0de0add1868119654bb6669",
+            "prior_bytes": 2929,
+            "prior_typed_symbols": 125,
+            "proof_sha256": "adcb5b8ad7be542735c8e98e1097ff3588649216a7675492389169ac3bc966ee",
+            "selector": "@binding:100/piseries.ml:212:4:SUM_REVERSE:0",
+            "sequent_sha256": "169df3efe8a2ff65f5472b6223cea6c5233ccd87d0de0add1868119654bb6669",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 50435,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "91d2428f7ac09f4ce70161baee119a4a6b0d44c76ecdeb67b5850fc1c1a5c3d8",
+            "prior_bytes": 108160,
+            "prior_typed_symbols": 3034,
+            "proof_sha256": "b9aa543c1406581888b2554b771533edbc4302168e6c87f469fe1bf5d525464d",
+            "selector": "@binding:100/piseries.ml:2138:4:TAN_POWSER_WEAK:0",
+            "sequent_sha256": "91d2428f7ac09f4ce70161baee119a4a6b0d44c76ecdeb67b5850fc1c1a5c3d8",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 11735,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "d09d5d2412e229c7d96c9d7030c0f612decde054436cac10781e5ffa285f28bc",
+            "prior_bytes": 26919,
+            "prior_typed_symbols": 731,
+            "proof_sha256": "21ef866b21696c492ced8ffeb64e58a392f9fe884b609847e5dcd7306521b799",
+            "selector": "@binding:100/piseries.ml:2187:4:TAN_POWSER:0",
+            "sequent_sha256": "d09d5d2412e229c7d96c9d7030c0f612decde054436cac10781e5ffa285f28bc",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1219,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9b8754a5310f6d9b7ee26c131064492d9fb7b2bc1d30d2788b9d4175d3f59241",
+            "prior_bytes": 1795,
+            "prior_typed_symbols": 45,
+            "proof_sha256": "b51aa3dcf486666c04105bba269032599911aea8782b5ebf1425da0fa816fa6e",
+            "selector": "@binding:100/piseries.ml:21:4:REAL_LT_1_POW2:0",
+            "sequent_sha256": "9b8754a5310f6d9b7ee26c131064492d9fb7b2bc1d30d2788b9d4175d3f59241",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 751,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "01aa6a20ad24fa9abe1cb339b094c4a4a508bc40dac2d1b0b4202376f8257d98",
+            "prior_bytes": 2125,
+            "prior_typed_symbols": 74,
+            "proof_sha256": "98da2e224a6289921f470e330878b20050e3c4ba6ed96b189241ddb1b5fca6dd",
+            "selector": "@binding:100/piseries.ml:2211:9:__miz3_local_105797:0",
+            "sequent_sha256": "01aa6a20ad24fa9abe1cb339b094c4a4a508bc40dac2d1b0b4202376f8257d98",
+            "typed_symbols": 1
+          },
+          {
+            "bytes": 3657,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "1013226bc7490bcd769df78eaa16a8dd8067ee327dc558b5d7a5d5876e4abec2",
+            "prior_bytes": 15183,
+            "prior_typed_symbols": 570,
+            "proof_sha256": "fb75114ac5dc6222c77d9ffbbe2e838087ca5877e56d49dacfae8f8ab947b60d",
+            "selector": "@binding:100/piseries.ml:2225:4:DIFF_CHAIN_TAN:0",
+            "sequent_sha256": "1013226bc7490bcd769df78eaa16a8dd8067ee327dc558b5d7a5d5876e4abec2",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 27681,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a39dd66cbaed4e5bc7571a941d6db15ca48682a4911793b971b572c5c4332299",
+            "prior_bytes": 68921,
+            "prior_typed_symbols": 2071,
+            "proof_sha256": "fdedc585273bb8a039f6079d904da941fdaff6b22fdb92bbc7ac17de0bdb1785",
+            "selector": "@binding:100/piseries.ml:226:4:MCLAURIN_SIN:0",
+            "sequent_sha256": "a39dd66cbaed4e5bc7571a941d6db15ca48682a4911793b971b572c5c4332299",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 182,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "e5ceb9306b8d5402e118a21723fcab931a1f7f95dff7498e19c37d2216966cb8",
+            "prior_bytes": 431,
+            "prior_typed_symbols": 16,
+            "proof_sha256": "4763b450a8c8239e18ab9fb21033e21104c11b43f45d42503da4bbe3c6aedd5a",
+            "selector": "@binding:100/piseries.ml:2309:4:DIFF_CHAIN_TAN_TANPOLYS:0",
+            "sequent_sha256": "e5ceb9306b8d5402e118a21723fcab931a1f7f95dff7498e19c37d2216966cb8",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1003,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "2ddf323e5050b04b7edf8e5f01d0cb86bb5ba9cdf2c0f7954d15ceb07ed53d7c",
+            "prior_bytes": 3411,
+            "prior_typed_symbols": 126,
+            "proof_sha256": "3b4204a30178309ca748db85d343a771bcdbe1c59ee907ab06752d8ac7c18e88",
+            "selector": "@binding:100/piseries.ml:2315:9:__miz3_local_109931:0",
+            "sequent_sha256": "2ddf323e5050b04b7edf8e5f01d0cb86bb5ba9cdf2c0f7954d15ceb07ed53d7c",
+            "typed_symbols": 1
+          },
+          {
+            "bytes": 5612,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a7612d1660c26315b5ac3dbdbe723493aac5caa4f0ab9139a6158f6fbc356f71",
+            "prior_bytes": 25319,
+            "prior_typed_symbols": 853,
+            "proof_sha256": "4ec8143ef80d7edbb262c59c78e03f57abdb4dc53ee90f3b4f7bc801e67eb205",
+            "selector": "@binding:100/piseries.ml:2331:4:TERMDIFF_ALT:0",
+            "sequent_sha256": "a7612d1660c26315b5ac3dbdbe723493aac5caa4f0ab9139a6158f6fbc356f71",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 11219,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "4c3365536aa34234076126541211421b12a7fd41de9a448862c35dd7ac288d5c",
+            "prior_bytes": 40557,
+            "prior_typed_symbols": 1000,
+            "proof_sha256": "f6037155e80c10573f3741e4747bfe9e15a8bac78c53253e65e045505d81cdd3",
+            "selector": "@binding:100/piseries.ml:2367:4:TAN_DERIV_POWSER:0",
+            "sequent_sha256": "4c3365536aa34234076126541211421b12a7fd41de9a448862c35dd7ac288d5c",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 487,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "ae842d31859bd070a6d8586beb59d2e749ebdbe5e12dd21ab5a81a579487cf1a",
+            "prior_bytes": 2523,
+            "prior_typed_symbols": 78,
+            "proof_sha256": "9981f36613e345a42a7088da152b856c53ce2b815274fba4dc3d228e3a1a3151",
+            "selector": "@binding:100/piseries.ml:2404:4:ITER_DIFFS_LEMMA:0",
+            "sequent_sha256": "ae842d31859bd070a6d8586beb59d2e749ebdbe5e12dd21ab5a81a579487cf1a",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 9734,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "fe587cf80f2d359e8a39a93292267acf3e9dda14035877711c82bb1797ae2b62",
+            "prior_bytes": 39571,
+            "prior_typed_symbols": 1124,
+            "proof_sha256": "e81d728697715adcaf77d1e66e18308debebc80b75b7fc614a02134ba7fabe46",
+            "selector": "@binding:100/piseries.ml:2409:4:TANNUMBER_HARMONICSUMS:0",
+            "sequent_sha256": "fe587cf80f2d359e8a39a93292267acf3e9dda14035877711c82bb1797ae2b62",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 4338,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9aa1b38d039a8ee295803b258557b38bf23768456fdc89755d8bd14f72111716",
+            "prior_bytes": 19175,
+            "prior_typed_symbols": 619,
+            "proof_sha256": "5adc6b04c69fe49aab8ac431b929fb93417cd973f5fe9678e73618092be4a44f",
+            "selector": "@binding:100/piseries.ml:2438:4:HARMONICSUMS_TANNUMBER:0",
+            "sequent_sha256": "9aa1b38d039a8ee295803b258557b38bf23768456fdc89755d8bd14f72111716",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1684,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "2f165663d96131d409486f7e20aeb18bd7248c74c066f69baa79bf89f103fb82",
+            "prior_bytes": 7397,
+            "prior_typed_symbols": 244,
+            "proof_sha256": "849e43921f02992ba886a48f0cd79fefc74bb1fde2f186e06e4852af7590825b",
+            "selector": "@binding:100/piseries.ml:2459:4:ODD_POLY_DIFF:0",
+            "sequent_sha256": "2f165663d96131d409486f7e20aeb18bd7248c74c066f69baa79bf89f103fb82",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2259,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9c7819da493a1452dd827f37f7eac8fd8089dbb07fb3c09fa4e90b09a9752180",
+            "prior_bytes": 8655,
+            "prior_typed_symbols": 286,
+            "proof_sha256": "5095f5b1a18992e588a34d925d37033577fd84184138e1f332046b1788a995ba",
+            "selector": "@binding:100/piseries.ml:2474:4:EVEN_POLY_DIFF:0",
+            "sequent_sha256": "9c7819da493a1452dd827f37f7eac8fd8089dbb07fb3c09fa4e90b09a9752180",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 7849,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a3128bb6f20cfc60adcf248eab5bf4cb2fdb5dd6616f6f7ca4716917818f55a2",
+            "prior_bytes": 19426,
+            "prior_typed_symbols": 613,
+            "proof_sha256": "6a588827802c335492242f3c5fc2c23121ceac35d64fe0256512f4af67e27a31",
+            "selector": "@binding:100/piseries.ml:2494:4:TANPOLY_ODD_EVEN:0",
+            "sequent_sha256": "a3128bb6f20cfc60adcf248eab5bf4cb2fdb5dd6616f6f7ca4716917818f55a2",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 409,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "2a6b646b42b930fda059b45af9e93447244b4707a4bda374f0cc33787f167d77",
+            "prior_bytes": 1106,
+            "prior_typed_symbols": 32,
+            "proof_sha256": "c9052c87a05cd8f8bb657b4d2fc6b208cbc6a07508f635712003176b97cc796f",
+            "selector": "@binding:100/piseries.ml:2508:4:TANNUMBER_EVEN:0",
+            "sequent_sha256": "2a6b646b42b930fda059b45af9e93447244b4707a4bda374f0cc33787f167d77",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 7937,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a12129195e46409cc697ab9de12573a02497c60a9bf7d8afe61f9c8fc311c53c",
+            "prior_bytes": 16730,
+            "prior_typed_symbols": 555,
+            "proof_sha256": "8897b5bf498c67191432946da65e5cafde95c651037ae893ed14f1917e6ebd6f",
+            "selector": "@binding:100/piseries.ml:2519:4:TAYLOR_TAN_CONVERGES:0",
+            "sequent_sha256": "a12129195e46409cc697ab9de12573a02497c60a9bf7d8afe61f9c8fc311c53c",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 12794,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "80065dee3c58e51d1be0297b7a9ee9a0652e7aaa2464235137a4113d2069acae",
+            "prior_bytes": 24892,
+            "prior_typed_symbols": 778,
+            "proof_sha256": "23136328dd5912997ee805798027742a5a97a305d030b5464d01ab378152b065",
+            "selector": "@binding:100/piseries.ml:2540:4:TAYLOR_X_COT_CONVERGES:0",
+            "sequent_sha256": "80065dee3c58e51d1be0297b7a9ee9a0652e7aaa2464235137a4113d2069acae",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 15818,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "ff1a6fdf4bd340aa026c4a2f2487ba362b586bf4eb3e9ca753da0ca604136975",
+            "prior_bytes": 42343,
+            "prior_typed_symbols": 1273,
+            "proof_sha256": "bd3297f5d96772410bf11312dbe16649cc7eef466451fa82b6548ebc719beba2",
+            "selector": "@binding:100/piseries.ml:2572:4:TANNUMBER_BOUND:0",
+            "sequent_sha256": "ff1a6fdf4bd340aa026c4a2f2487ba362b586bf4eb3e9ca753da0ca604136975",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2757,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a8f60da8c33e8fc5bde2207b035b9b040b391fa60cf100c47bb74ab9e3df5539",
+            "prior_bytes": 8106,
+            "prior_typed_symbols": 266,
+            "proof_sha256": "dcca4aa79127ab17e3faa06b0a95598984dda373b38a0a5a7dcf07f9f586a9a4",
+            "selector": "@binding:100/piseries.ml:2660:4:HARMONIC_SUMS:0",
+            "sequent_sha256": "a8f60da8c33e8fc5bde2207b035b9b040b391fa60cf100c47bb74ab9e3df5539",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 83,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "c6dfb608b57e6125eaa147e60f9aac1867200772d404761206dbb371f11673d9",
+            "prior_bytes": 219,
+            "prior_typed_symbols": 8,
+            "proof_sha256": "1ee488f0fc203bb373d8510ecd9a8c61d58afe1a2fd5734cab7b54de6bbddb32",
+            "selector": "@binding:100/piseries.ml:2678:12:__miz3_local_126751:0",
+            "sequent_sha256": "c6dfb608b57e6125eaa147e60f9aac1867200772d404761206dbb371f11673d9",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 131,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "3f718f094821a576c7198ee5aaa36755cd1a0ff4f0e53c161c9485c6ccae05a1",
+            "prior_bytes": 255,
+            "prior_typed_symbols": 9,
+            "proof_sha256": "e5b12354a418098fff60b22afb9fb43a6c607ba2c3a7c5cb98ecff25dc66ad21",
+            "selector": "@binding:100/piseries.ml:2699:4:EULER_HARMONIC_SUM:0",
+            "sequent_sha256": "3f718f094821a576c7198ee5aaa36755cd1a0ff4f0e53c161c9485c6ccae05a1",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 27574,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "e9deca80c01bca067968b47aee87ee6015ea93dd199f4a68569ec47892b4d88c",
+            "prior_bytes": 111721,
+            "prior_typed_symbols": 3164,
+            "proof_sha256": "5b9ccaa94324b32fb988565ad3fa311f7fc75c8f7d31f2543e25c5179d5e54d0",
+            "selector": "@binding:100/piseries.ml:2705:4:TAYLOR_TAN_BOUND_GENERAL:0",
+            "sequent_sha256": "e9deca80c01bca067968b47aee87ee6015ea93dd199f4a68569ec47892b4d88c",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2043,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "d9f191b5ce3539a7d54d0f5bd70f45a11ff125afd6f1a790c961b414a5a4b0c2",
+            "prior_bytes": 10716,
+            "prior_typed_symbols": 363,
+            "proof_sha256": "57dc71f7d3f38e5914a54b2beb2a8ec1c93d471139ded2a5c5d164c6157d06f9",
+            "selector": "@binding:100/piseries.ml:2840:4:TAYLOR_TAN_BOUND:0",
+            "sequent_sha256": "d9f191b5ce3539a7d54d0f5bd70f45a11ff125afd6f1a790c961b414a5a4b0c2",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 23983,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "bd35b46feffc2320140a570f804f2b5ea104787dfe6fb66793aadc0266d5af2e",
+            "prior_bytes": 32586,
+            "prior_typed_symbols": 1108,
+            "proof_sha256": "3e242d58d52d8628d55b69691c57625434279d38a969d357c8d8fd106a89e08c",
+            "selector": "@binding:100/piseries.ml:2860:4:TAYLOR_TANX_BOUND:0",
+            "sequent_sha256": "bd35b46feffc2320140a570f804f2b5ea104787dfe6fb66793aadc0266d5af2e",
+            "typed_symbols": 658
+          },
+          {
+            "bytes": 5859,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "bba76ae0df6cae4e282d97c50861b6aaf68ac9168fbb9f0b2466e15ca4a84b93",
+            "prior_bytes": 22809,
+            "prior_typed_symbols": 766,
+            "proof_sha256": "b05f23674ce4962086e2d17af0f6b1b295ee4246359c63c52dc694516a0a738f",
+            "selector": "@binding:100/piseries.ml:2899:4:TAYLOR_TANX_SQRT_BOUND:0",
+            "sequent_sha256": "bba76ae0df6cae4e282d97c50861b6aaf68ac9168fbb9f0b2466e15ca4a84b93",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 7597,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "5bdcacb1274c8ceea3713d372240ca1dde808b6679a90dd9c8d663e17ba34992",
+            "prior_bytes": 24960,
+            "prior_typed_symbols": 868,
+            "proof_sha256": "db50b6296a043c52a8e45c02696fb4afbe28ce073e689de3aa68f92ab2128bc9",
+            "selector": "@binding:100/piseries.ml:291:4:COT_HALF_TAN:0",
+            "sequent_sha256": "5bdcacb1274c8ceea3713d372240ca1dde808b6679a90dd9c8d663e17ba34992",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3369,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "ada093bcb03db137125ac3f248eb9de0145f268ac23656121a2ac81e057b2ada",
+            "prior_bytes": 6128,
+            "prior_typed_symbols": 190,
+            "proof_sha256": "47b5d7a782a1dd098bb1e7f9daf03aff2e76fffadbba2bd1762d114ee844f0ca",
+            "selector": "@binding:100/piseries.ml:29:4:REAL_POW2_CLAUSES:0",
+            "sequent_sha256": "ada093bcb03db137125ac3f248eb9de0145f268ac23656121a2ac81e057b2ada",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3043,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "f3f7807a24a9f12cfdd275bb79bcc3ec6bcc73d256539affce78440da8fc26ba",
+            "prior_bytes": 14415,
+            "prior_typed_symbols": 466,
+            "proof_sha256": "d9a2cf0467c6ac638361dc6787e633b4d9753b7ac395412f42913a5ca50fa105",
+            "selector": "@binding:100/piseries.ml:3118:4:TAYLOR_COT_BOUND:0",
+            "sequent_sha256": "f3f7807a24a9f12cfdd275bb79bcc3ec6bcc73d256539affce78440da8fc26ba",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 41305,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "1dcae2859a43622c0b448adb14e23d0ffa102f6fc01ada81bf97d8e46bde56ec",
+            "prior_bytes": 50964,
+            "prior_typed_symbols": 1698,
+            "proof_sha256": "967ab31008b9bf80baea0fa8643e5fe3b94a8d269fbe847af9cf9a47d7800c06",
+            "selector": "@binding:100/piseries.ml:3143:4:TAYLOR_COTX_BOUND:0",
+            "sequent_sha256": "1dcae2859a43622c0b448adb14e23d0ffa102f6fc01ada81bf97d8e46bde56ec",
+            "typed_symbols": 1118
+          },
+          {
+            "bytes": 46532,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "aa5ee6f9f828c29413813dfb4538b77efaa51c4c509a613cbf0b4bca399db07f",
+            "prior_bytes": 95782,
+            "prior_typed_symbols": 3058,
+            "proof_sha256": "976c7445463960fc38e5d2caac905a63860b31830ffc4fa2ab8cb488d822400a",
+            "selector": "@binding:100/piseries.ml:3191:4:TAYLOR_COTXX_BOUND:0",
+            "sequent_sha256": "aa5ee6f9f828c29413813dfb4538b77efaa51c4c509a613cbf0b4bca399db07f",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 7574,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "4a175940b3f47fc984aba209d01636a8e7e27744c4a6a7de1dc612639bf96f57",
+            "prior_bytes": 32873,
+            "prior_typed_symbols": 1045,
+            "proof_sha256": "a22c86f38aa6c475e09da32aaa634c6402ebf5db6778c01ff753a3b3d9c9cb9b",
+            "selector": "@binding:100/piseries.ml:3274:4:TAYLOR_COTXX_SQRT_BOUND:0",
+            "sequent_sha256": "4a175940b3f47fc984aba209d01636a8e7e27744c4a6a7de1dc612639bf96f57",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 8350,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a535a4a77808b7fa6eb59765d12e744932f2f54baf478cea699edba105230335",
+            "prior_bytes": 29905,
+            "prior_typed_symbols": 1048,
+            "proof_sha256": "6995ec09659876e6a57ccea734f2ad6fefd479e0233272122397f2dd38987a12",
+            "selector": "@binding:100/piseries.ml:330:4:COT_HALF_POS:0",
+            "sequent_sha256": "a535a4a77808b7fa6eb59765d12e744932f2f54baf478cea699edba105230335",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1818,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "066d73735213fccc0fec026c74ca991ed09d5f2c0a6fc21802dd397ffaf4234e",
+            "prior_bytes": 9103,
+            "prior_typed_symbols": 319,
+            "proof_sha256": "0b5764388222e7f81970f504d069a5306bd72b351f01f1db358ffc3ecc254122",
+            "selector": "@binding:100/piseries.ml:370:4:COT_HALF_NEG:0",
+            "sequent_sha256": "066d73735213fccc0fec026c74ca991ed09d5f2c0a6fc21802dd397ffaf4234e",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 41223,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "77a022bd2b543351759a931482cfcbc8465acaeba5fad1fd80dcf6fb866d597e",
+            "prior_bytes": 96790,
+            "prior_typed_symbols": 3249,
+            "proof_sha256": "da4e2d7da7a2ec21eca91898d5b1c348e8c0338cabf55c825d6c7eaf658fb23a",
+            "selector": "@binding:100/piseries.ml:388:4:COT_HALF_MULTIPLE:0",
+            "sequent_sha256": "77a022bd2b543351759a931482cfcbc8465acaeba5fad1fd80dcf6fb866d597e",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 625,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "80a617d637f5742b297c0c63a6377c7b12a3112777735d2624eb76d6e8f7210b",
+            "prior_bytes": 2169,
+            "prior_typed_symbols": 102,
+            "proof_sha256": "829b3e36f084d053d3f5e1004aab2955ea0b91e4b727a516c2a0cbb99c9c15ac",
+            "selector": "@binding:100/piseries.ml:53:4:REAL_INTEGER_CLOSURES:0",
+            "sequent_sha256": "80a617d637f5742b297c0c63a6377c7b12a3112777735d2624eb76d6e8f7210b",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2143,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "0a76ae64f940620fe15c24d70706b4737bd39a979f0ac97a0bbb583efd19ac52",
+            "prior_bytes": 8350,
+            "prior_typed_symbols": 353,
+            "proof_sha256": "ed2ff8d496bd00a4cddd68d4efbe904b864426a8235b81d8360597b2206ada2f",
+            "selector": "@binding:100/piseries.ml:570:4:SIN_SUMDIFF_LEMMA:0",
+            "sequent_sha256": "0a76ae64f940620fe15c24d70706b4737bd39a979f0ac97a0bbb583efd19ac52",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3518,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "4b072ad57e86c6edb897462a75503724e8dfecd942db37af7c0bc9bf5457c4bc",
+            "prior_bytes": 11483,
+            "prior_typed_symbols": 393,
+            "proof_sha256": "3d2903647be09c216e9be62f319a91d7328acd16dbcd6a18dedb3eee202c621e",
+            "selector": "@binding:100/piseries.ml:590:4:SIN_ZERO_LEMMA:0",
+            "sequent_sha256": "4b072ad57e86c6edb897462a75503724e8dfecd942db37af7c0bc9bf5457c4bc",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 542,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "e5f7aa7203748fc18bb233e16e38d61934340395868f81d32aea94971ec978f7",
+            "prior_bytes": 1720,
+            "prior_typed_symbols": 55,
+            "proof_sha256": "96b12589cb18018423faa10fcfbd3f01f6c25136b77e5c9bf4c4e234007881f4",
+            "selector": "@binding:100/piseries.ml:610:4:NOT_INTEGER_LEMMA:0",
+            "sequent_sha256": "e5f7aa7203748fc18bb233e16e38d61934340395868f81d32aea94971ec978f7",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 546,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "66ce62edc990b3639d092ac4a16bbb6576032eeae0b5e55b43fcd0f944db2bdb",
+            "prior_bytes": 1357,
+            "prior_typed_symbols": 42,
+            "proof_sha256": "7e52d16da93b88396925ae45d70ca94e56acdb1cb1367ced3f58a78a1caa9d66",
+            "selector": "@binding:100/piseries.ml:618:4:NOT_INTEGER_DIV_POW2:0",
+            "sequent_sha256": "66ce62edc990b3639d092ac4a16bbb6576032eeae0b5e55b43fcd0f944db2bdb",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3291,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "7ed3796dedd02c36668595b3ff8a1dc2d80451fdee4ba0b781b8be098f05492c",
+            "prior_bytes": 6254,
+            "prior_typed_symbols": 201,
+            "proof_sha256": "99d1d0ac80ac0b0d04b2cf0c5e090222eefec0e17f2101c4303704c2b618d47e",
+            "selector": "@binding:100/piseries.ml:627:4:SIN_ABS_LEMMA:0",
+            "sequent_sha256": "7ed3796dedd02c36668595b3ff8a1dc2d80451fdee4ba0b781b8be098f05492c",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 183,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9582dcd18634a0dbb8a41ae71d1d6dcc01245459d8f9e92ff88eb85da128709f",
+            "prior_bytes": 324,
+            "prior_typed_symbols": 10,
+            "proof_sha256": "465a8e5db8483b0ead5ad2e5e668966244b201d8dc7087680c2870963b881b82",
+            "selector": "@binding:100/piseries.ml:63:4:PI_APPROX_25_BITS:0",
+            "sequent_sha256": "9582dcd18634a0dbb8a41ae71d1d6dcc01245459d8f9e92ff88eb85da128709f",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1973,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "1b7d0bea0365f7b57ffebae7f48475bf1f9bebb8e275e50af8db389694cb8db3",
+            "prior_bytes": 10606,
+            "prior_typed_symbols": 374,
+            "proof_sha256": "41d8706bc5e047f9e5515245fa81aefa7cd84203b8da624848fc97e20641ea3a",
+            "selector": "@binding:100/piseries.ml:643:4:SIN_EQ_LEMMA:0",
+            "sequent_sha256": "1b7d0bea0365f7b57ffebae7f48475bf1f9bebb8e275e50af8db389694cb8db3",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 18933,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "f43f42e3ae3b8cbdb4031d0466e27cb34ca9f7c388e54f98bbbc099afaf1c806",
+            "prior_bytes": 81196,
+            "prior_typed_symbols": 2669,
+            "proof_sha256": "28b5c46be1fff73e92b599db397463a2cd06c02a3a5552e3d2a4149c52bd4f93",
+            "selector": "@binding:100/piseries.ml:664:4:KNOPP_TERM_EQUIVALENT:0",
+            "sequent_sha256": "f43f42e3ae3b8cbdb4031d0466e27cb34ca9f7c388e54f98bbbc099afaf1c806",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 91,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "a14cf7d41cce062a9dc54c1e34bd3ba1dbbbbe1da797169dd2e1a08b15e9cafd",
+            "prior_bytes": 141,
+            "prior_typed_symbols": 4,
+            "proof_sha256": "d0f2f99b50e59a2f5f5170016a87b7314cac35fc1045b407165f1a1aa7fc179d",
+            "selector": "@binding:100/piseries.ml:70:12:__miz3_local_3006:0",
+            "sequent_sha256": "a14cf7d41cce062a9dc54c1e34bd3ba1dbbbbe1da797169dd2e1a08b15e9cafd",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 121,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "05f928b884e647fd88506573172efa350d4de0ad6dcfcc999c203fac6be74d6b",
+            "prior_bytes": 303,
+            "prior_typed_symbols": 10,
+            "proof_sha256": "2f602ceff60b330045d302bfd131a435f5f4334c073525ac835b49c13d8c3ca8",
+            "selector": "@binding:100/piseries.ml:73:12:__miz3_local_3099:0",
+            "sequent_sha256": "05f928b884e647fd88506573172efa350d4de0ad6dcfcc999c203fac6be74d6b",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 2879,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "9d2f63e78487069a8dd6b7d474f20933b8135186be3db88782912ef7dd463e16",
+            "prior_bytes": 11603,
+            "prior_typed_symbols": 375,
+            "proof_sha256": "9e40f37201e2a228a5144a2c33892a48e8e7c13f486f34cc20a0efa09b9a8947",
+            "selector": "@binding:100/piseries.ml:777:4:SIN_LINEAR_ABOVE:0",
+            "sequent_sha256": "9d2f63e78487069a8dd6b7d474f20933b8135186be3db88782912ef7dd463e16",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3773,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "be6cddeca8e7b0c2785d62b63006b65e11c382b7f5380c40718fa4c9fc1a620f",
+            "prior_bytes": 13980,
+            "prior_typed_symbols": 454,
+            "proof_sha256": "96da52a7df945da8250fd596ef14b5b8a76bfa75358fad6228f4712f2a1d9ae6",
+            "selector": "@binding:100/piseries.ml:797:4:SIN_LINEAR_BELOW:0",
+            "sequent_sha256": "be6cddeca8e7b0c2785d62b63006b65e11c382b7f5380c40718fa4c9fc1a620f",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 15688,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "c0e9f4c3bca984ad9d8ddadf934c350da272adf42eade46b668cdad1dd3047a8",
+            "prior_bytes": 64205,
+            "prior_typed_symbols": 1980,
+            "proof_sha256": "a35c7706ac957ce5a63700adb47b5fbda88e9007e4c960cb444433dc012ed4ba",
+            "selector": "@binding:100/piseries.ml:821:4:KNOPP_TERM_BOUND_LEMMA:0",
+            "sequent_sha256": "c0e9f4c3bca984ad9d8ddadf934c350da272adf42eade46b668cdad1dd3047a8",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 3784,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "8eeae0d77ba65c809e979f9601554101abe9fee06e4c6bdcb3cd1b1c8fd04fa1",
+            "prior_bytes": 21577,
+            "prior_typed_symbols": 721,
+            "proof_sha256": "2cfcbdc1af5b3c39b761779dd6994a0fad9d3cd1ce6b25003f56c0bad3654678",
+            "selector": "@binding:100/piseries.ml:922:4:KNOPP_TERM_BOUND:0",
+            "sequent_sha256": "8eeae0d77ba65c809e979f9601554101abe9fee06e4c6bdcb3cd1b1c8fd04fa1",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 4748,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "7218e13984b703aa888f009b4dacc09f93a05d71b1149adc47356c7d61a9a876",
+            "prior_bytes": 14179,
+            "prior_typed_symbols": 431,
+            "proof_sha256": "4367531dc39dc9c5f5d11572ea7e4c9effce6f9cf8bab6e7645279b7f21551f2",
+            "selector": "@binding:100/piseries.ml:953:4:SUMMABLE_INVERSE_SQUARES_LEMMA:0",
+            "sequent_sha256": "7218e13984b703aa888f009b4dacc09f93a05d71b1149adc47356c7d61a9a876",
+            "typed_symbols": 0
+          },
+          {
+            "bytes": 1929,
+            "exact_sequent": true,
+            "previous_sequent_sha256": "3361b54809bb2526e045badd3bdf009a6694e0c7c5f8c404f0b4db7c42e691cd",
+            "prior_bytes": 7405,
+            "prior_typed_symbols": 216,
+            "proof_sha256": "3e135842879131b514ad9efa12664e89156f111474113b6f32fe0f695220a5fa",
+            "selector": "@binding:100/piseries.ml:984:4:SUMMABLE_INVERSE_SQUARES:0",
+            "sequent_sha256": "3361b54809bb2526e045badd3bdf009a6694e0c7c5f8c404f0b4db7c42e691cd",
+            "typed_symbols": 0
+          }
+        ]
+      },
+      "verified_original_replay": {
+        "files": {
+          "100/piseries.ml": "bcf94662f0bc7cc9a3898abfe06a7e92d4b84f609f3e8312d2f2fff930efc2d1"
+        },
+        "loads": [
+          "100/piseries.ml"
+        ],
+        "original_source_sha256": "0518534342e1d53501ad9a7f21ad8dfc8d64e369b90e5c593750bb0a78d5c4a7",
+        "shared_needs_in_order": [
+          "Library/analysis.ml",
+          "Library/transc.ml",
+          "Library/floor.ml",
+          "Library/poly.ml",
+          "Examples/machin.ml",
+          "Library/iter.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 85
+    }
+  }
+}

@@ -120,6 +120,8 @@ The original-tactic retry supplied 4 more automatic proofs in `Multivariate/gamm
 
 The original-tactic retry supplied 2 more automatic proofs in `100/green.ml`. The full original article replays matched 112 sequents. [Replay evidence](evidence/retained-original-tactics-after-lexer-fix-green.json)
 
+A complete pass over the 114 unclassified Pi-series and Four Squares proof positions returned 114 independent checks. The source edition used 110 of those automatic exports and reduced their explicit type annotations from 59,744 to 1,868. The original articles matched all 122 rewritten sequents. [Replay evidence](evidence/piseries-and-four-squares-original-automatic-origins.json)
+
 ## Readability and the reported examples
 
 Four automatic Pick exports kept their declarative structure and reduced explicit type annotations from 14,700 to 62. The original article recheck matched all 41 sequents. [Replay evidence](evidence/pick-original-structured-typing.json)
