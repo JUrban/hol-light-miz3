@@ -10,57 +10,466 @@ needs "Multivariate/metric.ml";;        (* For metric spaces             *)
 (* ------------------------------------------------------------------------- *)
 
 let [qnorm_def; QNORM_EQ_0; QNORM_ABS] =
-  let qnorm_exists = prove
+  let qnorm_exists = Miz3_inline.prove
    (`?qnorm.
           (!p m n. prime p /\ ~(m = 0) /\ ~(n = 0)
                    ==> qnorm p (&m / &n) =
                        &p pow (index p n) / &p pow (index p m)) /\
           (!p x. qnorm p x = &0 <=> ~prime p \/ ~rational x \/ x = &0) /\
           (!p x. qnorm p (abs x) = qnorm p x)`,
-    SUBGOAL_THEN
-     `?padic. !p m n.
-          padic p (&m / &n) =
-          if ~prime p \/ m = 0 \/ n = 0 then &0
-          else &p pow (index p n) / &p pow (index p m)`
-    STRIP_ASSUME_TAC THENL
-     [REWRITE_TAC[GSYM SKOLEM_THM] THEN GEN_TAC THEN
-      REWRITE_TAC[FORALL_UNPAIR_THM] THEN
-      GEN_REWRITE_TAC BINDER_CONV [GSYM FUN_EQ_THM] THEN
-      GEN_REWRITE_TAC (BINDER_CONV o LAND_CONV) [GSYM o_DEF] THEN
-      CONV_TAC (ONCE_DEPTH_CONV SYM_CONV) THEN
-      GEN_REWRITE_TAC I [GSYM FUNCTION_FACTORS_LEFT] THEN
-      REWRITE_TAC[FORALL_PAIR_THM] THEN
-      MAP_EVERY X_GEN_TAC [`a1:num`; `b1:num`; `a2:num`; `b2:num`] THEN
-      ASM_CASES_TAC `prime p` THEN ASM_REWRITE_TAC[real_div] THEN
-      MAP_EVERY (fun t ->
-        ASM_CASES_TAC t THENL
-         [ASM_REWRITE_TAC[] THEN
-          ASM_METIS_TAC[REAL_INV_EQ_0; REAL_ENTIRE; REAL_OF_NUM_EQ];
-          ALL_TAC]) [`a1 = 0`; `a2 = 0`; `b1 = 0`; `b2 = 0`] THEN
-      FIRST_ASSUM(ASSUME_TAC o MATCH_MP PRIME_IMP_NZ) THEN
-      ASM_SIMP_TAC[REAL_POW_EQ_0; REAL_OF_NUM_EQ; REAL_FIELD
-       `~(y1 = &0) /\ ~(y2 = &0)
-        ==> (x1 * inv y1 = x2 * inv y2 <=> x1 * y2 = x2 * y1)`] THEN
-      REWRITE_TAC[REAL_OF_NUM_MUL; REAL_OF_NUM_POW; REAL_OF_NUM_EQ] THEN
-      REWRITE_TAC[GSYM EXP_ADD] THEN DISCH_THEN(MP_TAC o AP_TERM `index p`) THEN
-      ASM_SIMP_TAC[ONCE_REWRITE_RULE[ADD_SYM] INDEX_MUL];
-      EXISTS_TAC `\p x. if rational x then (padic:num->real->real) p (abs x)
-                        else &0` THEN
-      ASM_SIMP_TAC[RATIONAL_ABS_EQ; REAL_ABS_ABS; RATIONAL_CLOSED] THEN
-      REWRITE_TAC[MESON[]
-       `((if q then y else &0) = &0 <=> ~p \/ ~q \/ x = &0) <=>
-        (q ==> (y = &0 <=> ~p \/ x = &0))`] THEN
-      REWRITE_TAC[RATIONAL_ALT; LEFT_IMP_EXISTS_THM] THEN
-      ASM_SIMP_TAC[REAL_ABS_DIV; REAL_ABS_NUM] THEN
-      MAP_EVERY X_GEN_TAC [`p:num`; `x:real`; `m:num`; `n:num`] THEN
-      ASM_CASES_TAC `prime p` THEN ASM_REWRITE_TAC[] THEN
-      ASM_CASES_TAC `n = 0` THEN ASM_REWRITE_TAC[] THEN
-      COND_CASES_TAC THEN REWRITE_TAC[REAL_DIV_EQ_0; REAL_POW_EQ_0] THEN
-      ASM_SIMP_TAC[REAL_ABS_ZERO; real_div; REAL_MUL_LZERO; INDEX_EQ_0] THEN
-      FIRST_ASSUM(ASSUME_TAC o MATCH_MP PRIME_IMP_NZ) THEN
-      ASM_SIMP_TAC[REAL_OF_NUM_EQ] THEN MATCH_MP_TAC(REAL_ARITH
-       `~(a = &0) ==> abs x = a ==> ~(x = &0)`) THEN
-      ASM_REWRITE_TAC[REAL_ENTIRE; REAL_INV_EQ_0; REAL_OF_NUM_EQ]]) in
+    ("@binding:Examples/padics.ml:13:21:__miz3_local_697:0", {miz|?qnorm.
+    (!p m n.
+         prime p /\ ~(m = 0) /\ ~(n = 0)
+         ==> qnorm p (real_div (real_of_num m) (real_of_num n)) =
+             real_div (real_pow (real_of_num p) (index p n))
+             (real_pow (real_of_num p) (index p m))) /\
+    (!p x.
+         (qnorm p x = (real_of_num 0)) =
+         (~prime p \/ ~rational x \/ x = (real_of_num 0))) /\
+    (!p x. qnorm p (real_abs x) = qnorm p x) [1]
+proof
+  !p.
+      ?padic.
+          !m n.
+              padic (real_div (real_of_num m) (real_of_num n)) =
+              (if ~prime p \/ m = 0 \/ n = 0
+               then (real_of_num 0)
+               else real_div (real_pow (real_of_num p) (index p n))
+                    (real_pow (real_of_num p) (index p m))) [2]
+  proof
+    let p be num;
+    !b1 a1 b2 a2.
+    real_div (real_of_num a1) (real_of_num b1) =
+    real_div (real_of_num a2) (real_of_num b2)
+    ==> (if ~prime p \/ a1 = 0 \/ b1 = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p b1))
+        (real_pow (real_of_num p) (index p a1))) =
+    (if ~prime p \/ a2 = 0 \/ b2 = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p b2))
+        (real_pow (real_of_num p) (index p a2))) [3]
+    proof
+      let b1 a1 b2 a2 be num;
+      prime p
+      ==> real_div (real_of_num a1) (real_of_num b1) =
+          real_div (real_of_num a2) (real_of_num b2)
+      ==> (if ~prime p \/ a1 = 0 \/ b1 = 0
+           then (real_of_num 0)
+           else real_div (real_pow (real_of_num p) (index p b1))
+                (real_pow (real_of_num p) (index p a1))) =
+          (if ~prime p \/ a2 = 0 \/ b2 = 0
+           then (real_of_num 0)
+           else real_div (real_pow (real_of_num p) (index p b2))
+                (real_pow (real_of_num p) (index p a2))) [4]
+      proof
+        assume prime p [5];
+        ~(b2 = 0)
+        ==> ~(b1 = 0)
+        ==> ~(a2 = 0)
+        ==> ~(a1 = 0)
+        ==> real_mul (real_of_num a1) (real_inv (real_of_num b1)) =
+            real_mul (real_of_num a2) (real_inv (real_of_num b2))
+        ==> (if a1 = 0 \/ b1 = 0
+             then (real_of_num 0)
+             else real_mul (real_pow (real_of_num p) (index p b1))
+                  (real_inv (real_pow (real_of_num p) (index p a1)))) =
+            (if a2 = 0 \/ b2 = 0
+             then (real_of_num 0)
+             else real_mul (real_pow (real_of_num p) (index p b2))
+                  (real_inv (real_pow (real_of_num p) (index p a2)))) [6]
+        proof
+          assume ~(b2 = 0) [7];
+          assume ~(b1 = 0) [8];
+          assume ~(a2 = 0) [9];
+          assume ~(a1 = 0) [10];
+          ~(p = 0)
+          ==> real_mul (real_of_num a1) (real_inv (real_of_num b1)) =
+              real_mul (real_of_num a2) (real_inv (real_of_num b2))
+          ==> (if a1 = 0 \/ b1 = 0
+               then (real_of_num 0)
+               else real_mul (real_pow (real_of_num p) (index p b1))
+                    (real_inv (real_pow (real_of_num p) (index p a1)))) =
+              (if a2 = 0 \/ b2 = 0
+               then (real_of_num 0)
+               else real_mul (real_pow (real_of_num p) (index p b2))
+                    (real_inv (real_pow (real_of_num p) (index p a2)))) [11]
+          proof
+            assume ~(p = 0) [12];
+            index p (a1 * b2) = index p (a2 * b1)
+            ==> p EXP (index p b1 + index p a2) =
+                p EXP (index p b2 + index p a1) [13]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [ONCE_REWRITE_RULE [ADD_SYM] INDEX_MUL]),5,10,9,8,7,12;
+            a1 * b2 = a2 * b1
+            ==> p EXP (index p b1 + index p a2) =
+                p EXP (index p b2 + index p a1) [14]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "index p")))),5,10,9,8,7,12,13;
+            a1 * b2 = a2 * b1
+            ==> p EXP index p b1 * p EXP index p a2 =
+                p EXP index p b2 * p EXP index p a1 [15]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM EXP_ADD]),5,10,9,8,7,12,14;
+            real_mul (real_of_num a1) (real_of_num b2) =
+            real_mul (real_of_num a2) (real_of_num b1)
+            ==> real_mul (real_pow (real_of_num p) (index p b1))
+                (real_pow (real_of_num p) (index p a2)) =
+                real_mul (real_pow (real_of_num p) (index p b2))
+                (real_pow (real_of_num p) (index p a1)) [16]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_MUL; REAL_OF_NUM_POW; REAL_OF_NUM_EQ]),5,10,9,8,7,12,15;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_POW_EQ_0;
+  REAL_OF_NUM_EQ;
+  REAL_FIELD
+    (parse_term
+       "~(y1 = &0) /\\ ~(y2 = &0)\n        ==> (x1 * inv y1 = x2 * inv y2 <=> x1 * y2 = x2 * y1)")]),5,10,9,8,7,12,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP PRIME_IMP_NZ))),5,10,9,8,7,11;
+        real_mul (real_of_num a1) (real_inv (real_of_num b1)) =
+        real_mul (real_of_num a2) (real_inv (real_of_num b2))
+        ==> (if a1 = 0 \/ b1 = 0
+             then (real_of_num 0)
+             else real_mul (real_pow (real_of_num p) (index p b1))
+                  (real_inv (real_pow (real_of_num p) (index p a1)))) =
+            (if a2 = 0 \/ b2 = 0
+             then (real_of_num 0)
+             else real_mul (real_pow (real_of_num p) (index p b2))
+                  (real_inv (real_pow (real_of_num p) (index p a2)))) [17] by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY
+  (fun t ->
+     thenl_ (ASM_CASES_TAC t)
+       [then_ (ASM_REWRITE_TAC [])
+          (ASM_METIS_TAC [REAL_INV_EQ_0; REAL_ENTIRE; REAL_OF_NUM_EQ]);
+       ALL_TAC])
+  [parse_term "a1 = 0";
+  parse_term "a2 = 0";
+  parse_term "b1 = 0";
+  parse_term "b2 = 0"]),5,6;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [real_div]),5,17;
+      ~prime p
+      ==> real_div (real_of_num a1) (real_of_num b1) =
+          real_div (real_of_num a2) (real_of_num b2)
+      ==> (if ~prime p \/ a1 = 0 \/ b1 = 0
+           then (real_of_num 0)
+           else real_div (real_pow (real_of_num p) (index p b1))
+                (real_pow (real_of_num p) (index p a1))) =
+          (if ~prime p \/ a2 = 0 \/ b2 = 0
+           then (real_of_num 0)
+           else real_div (real_pow (real_of_num p) (index p b2))
+                (real_pow (real_of_num p) (index p a2))) [18]
+      proof
+        assume ~prime p [19];
+      qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [real_div]),19;
+    qed
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "prime p")),4,18;
+    !p1 p2 p1' p2'.
+    real_div (real_of_num p1) (real_of_num p2) =
+    real_div (real_of_num p1') (real_of_num p2')
+    ==> (if ~prime p \/ p1 = 0 \/ p2 = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p p2))
+        (real_pow (real_of_num p) (index p p1))) =
+    (if ~prime p \/ p1' = 0 \/ p2' = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p p2'))
+        (real_pow (real_of_num p) (index p p1'))) [20] by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "a1:num";
+  parse_term "b1:num";
+  parse_term "a2:num";
+  parse_term "b2:num"]),3;
+    !x y.
+    (\z. real_div (real_of_num (FST z)) (real_of_num (SND z))) x =
+    (\z. real_div (real_of_num (FST z)) (real_of_num (SND z))) y
+    ==> (\z.
+       if ~prime p \/ FST z = 0 \/ SND z = 0
+       then (real_of_num 0)
+       else real_div (real_pow (real_of_num p) (index p (SND z)))
+            (real_pow (real_of_num p) (index p (FST z))))
+    x =
+    (\z.
+       if ~prime p \/ FST z = 0 \/ SND z = 0
+       then (real_of_num 0)
+       else real_div (real_pow (real_of_num p) (index p (SND z)))
+            (real_pow (real_of_num p) (index p (FST z))))
+    y [21]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_PAIR_THM])),20;
+    ?padic.
+    (\z.
+    if ~prime p \/ FST z = 0 \/ SND z = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p (SND z)))
+        (real_pow (real_of_num p) (index p (FST z)))) =
+    padic o (\z. real_div (real_of_num (FST z)) (real_of_num (SND z))) [22]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [GSYM FUNCTION_FACTORS_LEFT]),21;
+    ?padic.
+    padic o (\z. real_div (real_of_num (FST z)) (real_of_num (SND z))) =
+    (\z.
+    if ~prime p \/ FST z = 0 \/ SND z = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p (SND z)))
+        (real_pow (real_of_num p) (index p (FST z)))) [23]
+      by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (ONCE_DEPTH_CONV SYM_CONV)),22;
+    ?padic.
+    (\z. padic (real_div (real_of_num (FST z)) (real_of_num (SND z)))) =
+    (\z.
+    if ~prime p \/ FST z = 0 \/ SND z = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p (SND z)))
+        (real_pow (real_of_num p) (index p (FST z)))) [24]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) BINDER_CONV LAND_CONV) [GSYM o_DEF]),23;
+    ?padic.
+    !z.
+    padic (real_div (real_of_num (FST z)) (real_of_num (SND z))) =
+    (if ~prime p \/ FST z = 0 \/ SND z = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p (SND z)))
+        (real_pow (real_of_num p) (index p (FST z)))) [25]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC BINDER_CONV [GSYM FUN_EQ_THM]),24;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_UNPAIR_THM]),25;
+  ?padic.
+      !p m n.
+          padic p (real_div (real_of_num m) (real_of_num n)) =
+          (if ~prime p \/ m = 0 \/ n = 0
+           then (real_of_num 0)
+           else real_div (real_pow (real_of_num p) (index p n))
+                (real_pow (real_of_num p) (index p m))) [26]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM SKOLEM_THM]),2;
+  !padic.
+      (!p m n.
+           padic p (real_div (real_of_num m) (real_of_num n)) =
+           (if ~prime p \/ m = 0 \/ n = 0
+            then (real_of_num 0)
+            else real_div (real_pow (real_of_num p) (index p n))
+                 (real_pow (real_of_num p) (index p m))))
+      ==> (?qnorm.
+               (!p m n.
+                    prime p /\ ~(m = 0) /\ ~(n = 0)
+                    ==> qnorm p
+                        (real_div (real_of_num m) (real_of_num n)) =
+                        real_div (real_pow (real_of_num p) (index p n))
+                        (real_pow (real_of_num p) (index p m))) /\
+               (!p x.
+                    (qnorm p x = (real_of_num 0)) =
+                    (~prime p \/ ~rational x \/ x = (real_of_num 0))) /\
+               (!p x. qnorm p (real_abs x) = qnorm p x)) [27]
+  proof
+    let padic be num->real->real;
+    assume !p m n.
+               padic p (real_div (real_of_num m) (real_of_num n)) =
+               (if ~prime p \/ m = 0 \/ n = 0
+                then (real_of_num 0)
+                else real_div (real_pow (real_of_num p) (index p n))
+                     (real_pow (real_of_num p) (index p m))) [28];
+    !n m p x.
+    ~(n = 0) /\ real_abs x = real_div (real_of_num m) (real_of_num n)
+    ==> ((if ~prime p \/ m = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p n))
+         (real_pow (real_of_num p) (index p m))) =
+    (real_of_num 0)) =
+    (~prime p \/ x = (real_of_num 0)) [29]
+    proof
+      let n m p be num;
+      let x be real;
+      prime p
+      ==> ~(n = 0) /\
+          real_abs x = real_div (real_of_num m) (real_of_num n)
+      ==> ((if ~prime p \/ m = 0
+            then (real_of_num 0)
+            else real_div (real_pow (real_of_num p) (index p n))
+                 (real_pow (real_of_num p) (index p m))) =
+           (real_of_num 0)) =
+          (~prime p \/ x = (real_of_num 0)) [30]
+      proof
+        assume prime p [31];
+        n = 0
+        ==> ~(n = 0) /\
+            real_abs x = real_div (real_of_num m) (real_of_num n)
+        ==> ((if m = 0
+              then (real_of_num 0)
+              else real_div (real_pow (real_of_num p) (index p n))
+                   (real_pow (real_of_num p) (index p m))) =
+             (real_of_num 0)) =
+            x =
+            (real_of_num 0) [32]
+        proof
+          assume n = 0 [33];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),28,31,33;
+        ~(n = 0)
+        ==> ~(n = 0) /\
+            real_abs x = real_div (real_of_num m) (real_of_num n)
+        ==> ((if m = 0
+              then (real_of_num 0)
+              else real_div (real_pow (real_of_num p) (index p n))
+                   (real_pow (real_of_num p) (index p m))) =
+             (real_of_num 0)) =
+            x =
+            (real_of_num 0) [34]
+        proof
+          assume ~(n = 0) [35];
+          m = 0
+          ==> real_abs x = real_div (real_of_num m) (real_of_num n)
+          ==> ((real_of_num 0) = (real_of_num 0)) = x = (real_of_num 0) [36]
+          proof
+            assume m = 0 [37];
+            real_abs x = real_div (real_of_num m) (real_of_num n)
+            ==> x = (real_of_num 0) [38]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [REAL_ABS_ZERO; real_div; REAL_MUL_LZERO; INDEX_EQ_0]),28,31,35,37;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_DIV_EQ_0; REAL_POW_EQ_0]),28,31,35,37,38;
+          ~(m = 0)
+          ==> real_abs x = real_div (real_of_num m) (real_of_num n)
+          ==> (real_div (real_pow (real_of_num p) (index p n))
+               (real_pow (real_of_num p) (index p m)) =
+               (real_of_num 0)) =
+              x =
+              (real_of_num 0) [39]
+          proof
+            assume ~(m = 0) [40];
+            ~(p = 0)
+            ==> real_abs x =
+                real_mul (real_of_num m) (real_inv (real_of_num n))
+            ==> ((real_of_num p) = (real_of_num 0) /\
+                 ~(p = 1 \/ ~num_divides p n) \/
+                 (real_of_num p) = (real_of_num 0) /\
+                 ~(p = 1 \/ ~num_divides p m)) =
+                x =
+                (real_of_num 0) [41]
+            proof
+              assume ~(p = 0) [42];
+              ~(real_mul (real_of_num m) (real_inv (real_of_num n)) =
+                (real_of_num 0)) [43]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ENTIRE; REAL_INV_EQ_0; REAL_OF_NUM_EQ]),28,31,35,40,42;
+              real_abs x =
+              real_mul (real_of_num m) (real_inv (real_of_num n))
+              ==> ~(x = (real_of_num 0)) [44]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "~(a = &0) ==> abs x = a ==> ~(x = &0)"))),28,31,35,40,42,43;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_OF_NUM_EQ]),28,31,35,40,42,44;
+            real_abs x =
+            real_mul (real_of_num m) (real_inv (real_of_num n))
+            ==> ((real_of_num p) = (real_of_num 0) /\
+                 ~(p = 1 \/ ~num_divides p n) \/
+                 (real_of_num p) = (real_of_num 0) /\
+                 ~(p = 1 \/ ~num_divides p m)) =
+                x =
+                (real_of_num 0) [45]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP PRIME_IMP_NZ))),28,31,35,40,41;
+            real_abs x = real_div (real_of_num m) (real_of_num n)
+            ==> ((real_of_num p) = (real_of_num 0) /\ ~(index p n = 0) \/
+                 (real_of_num p) = (real_of_num 0) /\ ~(index p m = 0)) =
+                x =
+                (real_of_num 0) [46]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_ABS_ZERO; real_div; REAL_MUL_LZERO; INDEX_EQ_0]),28,31,35,40,45;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_DIV_EQ_0; REAL_POW_EQ_0]),28,31,35,40,46;
+          real_abs x = real_div (real_of_num m) (real_of_num n)
+          ==> ((if m = 0
+                then (real_of_num 0)
+                else real_div (real_pow (real_of_num p) (index p n))
+                     (real_pow (real_of_num p) (index p m))) =
+               (real_of_num 0)) =
+              x =
+              (real_of_num 0) [47]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (COND_CASES_TAC),28,31,35,36,39;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),28,31,35,47;
+        ~(n = 0) /\
+        real_abs x = real_div (real_of_num m) (real_of_num n)
+        ==> ((if m = 0
+              then (real_of_num 0)
+              else real_div (real_pow (real_of_num p) (index p n))
+                   (real_pow (real_of_num p) (index p m))) =
+             (real_of_num 0)) =
+            x =
+            (real_of_num 0) [48]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "n = 0")),28,31,32,34;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),28,31,48;
+      ~prime p
+      ==> ~(n = 0) /\
+          real_abs x = real_div (real_of_num m) (real_of_num n)
+      ==> ((if ~prime p \/ m = 0
+            then (real_of_num 0)
+            else real_div (real_pow (real_of_num p) (index p n))
+                 (real_pow (real_of_num p) (index p m))) =
+           (real_of_num 0)) =
+          (~prime p \/ x = (real_of_num 0)) [49]
+      proof
+        assume ~prime p [50];
+      qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),28,50;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "prime p")),28,30,49;
+    !p x p' q.
+    ~(q = 0) /\ real_abs x = real_div (real_of_num p') (real_of_num q)
+    ==> ((if ~prime p \/ p' = 0
+     then (real_of_num 0)
+     else real_div (real_pow (real_of_num p) (index p q))
+         (real_pow (real_of_num p) (index p p'))) =
+    (real_of_num 0)) =
+    (~prime p \/ x = (real_of_num 0)) [51] by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "p:num";
+  parse_term "x:real";
+  parse_term "m:num";
+  parse_term "n:num"]),28,29;
+    (!p m n.
+    prime p /\ ~(m = 0) /\ ~(n = 0)
+    ==> padic p (real_abs (real_div (real_of_num m) (real_of_num n))) =
+    real_div (real_pow (real_of_num p) (index p n))
+    (real_pow (real_of_num p) (index p m))) /\
+    (!p x p' q.
+    ~(q = 0) /\ real_abs x = real_div (real_of_num p') (real_of_num q)
+    ==> (padic p (real_abs x) = (real_of_num 0)) =
+    (~prime p \/ x = (real_of_num 0))) [52]
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [REAL_ABS_DIV; REAL_ABS_NUM]),28,51;
+    (!p m n.
+    prime p /\ ~(m = 0) /\ ~(n = 0)
+    ==> padic p (real_abs (real_div (real_of_num m) (real_of_num n))) =
+    real_div (real_pow (real_of_num p) (index p n))
+    (real_pow (real_of_num p) (index p m))) /\
+    (!p x.
+    rational x
+    ==> (padic p (real_abs x) = (real_of_num 0)) =
+    (~prime p \/ x = (real_of_num 0))) [53]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [RATIONAL_ALT; LEFT_IMP_EXISTS_THM]),28,52;
+    (!p m n.
+    prime p /\ ~(m = 0) /\ ~(n = 0)
+    ==> padic p (real_abs (real_div (real_of_num m) (real_of_num n))) =
+    real_div (real_pow (real_of_num p) (index p n))
+    (real_pow (real_of_num p) (index p m))) /\
+    (!p x.
+    ((if rational x then padic p (real_abs x) else (real_of_num 0)) =
+    (real_of_num 0)) =
+    (~prime p \/ ~rational x \/ x = (real_of_num 0))) [54]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
+  [MESON []
+     (parse_term
+        "((if q then y else &0) = &0 <=> ~p \\/ ~q \\/ x = &0) <=>\n        (q ==> (y = &0 <=> ~p \\/ x = &0))")]),28,53;
+    (!p m n.
+    prime p /\ ~(m = 0) /\ ~(n = 0)
+    ==> (\p x. if rational x then padic p (real_abs x) else (real_of_num 0))
+    p
+    (real_div (real_of_num m) (real_of_num n)) =
+    real_div (real_pow (real_of_num p) (index p n))
+    (real_pow (real_of_num p) (index p m))) /\
+    (!p x.
+    ((\p x. if rational x then padic p (real_abs x) else (real_of_num 0)) p
+    x =
+    (real_of_num 0)) =
+    (~prime p \/ ~rational x \/ x = (real_of_num 0))) /\
+    (!p x.
+    (\p x. if rational x then padic p (real_abs x) else (real_of_num 0)) p
+    (real_abs x) =
+    (\p x. if rational x then padic p (real_abs x) else (real_of_num 0)) p x) [55]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [RATIONAL_ABS_EQ; REAL_ABS_ABS; RATIONAL_CLOSED])),28,54;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC
+  (parse_term
+     "\\p x. if rational x then (padic:num->real->real) p (abs x)\n                        else &0")),28,55;
+qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN
+  (parse_term
+     "?padic. !p m n.\n          padic p (&m / &n) =\n          if ~prime p \\/ m = 0 \\/ n = 0 then &0\n          else &p pow (index p n) / &p pow (index p m)")
+  STRIP_ASSUME_TAC),26,27;
+|miz})) in
   CONJUNCTS(new_specification ["qnorm"] qnorm_exists);;
 
 let qnorm = Miz3_inline.prove
@@ -2028,7 +2437,8 @@ end;
 (* ------------------------------------------------------------------------- *)
 
 let padic_tybij =
-  let th = prove(`?x:real. T`,REWRITE_TAC[]) in
+  let th = Miz3_inline.prove(`?x:real. T`,("@binding:Examples/padics.ml:255:11:__miz3_local_12528:0", {miz|exists (x :real). true by REWRITE_TAC [];
+|miz})) in
   REWRITE_RULE[] (new_type_definition "padic" ("mk_padic","dest_padic") th);;
 
 let CARD_EQ_PADIC = Miz3_inline.prove
@@ -2052,21 +2462,23 @@ qed by REWRITE_TAC [EQ_C_BIJECTIONS; IN_UNIV], sufficient;
 |miz}));;
 
 let prational =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?s:padic->bool. s =_c (:num)`,
-    REWRITE_TAC[CARD_LE_EQ_SUBSET_UNIV] THEN
-    TRANS_TAC CARD_LE_TRANS `(:real)` THEN
-    SIMP_TAC[CARD_LT_NUM_REAL; CARD_LT_IMP_LE] THEN
-    MATCH_MP_TAC CARD_EQ_IMP_LE THEN
-    ONCE_REWRITE_TAC[CARD_EQ_SYM] THEN
-    MATCH_ACCEPT_TAC CARD_EQ_PADIC) in
+    ("@binding:Examples/padics.ml:265:11:__miz3_local_12852:0", {miz|exists (s :padic->bool). (s :padic->bool) =_c (:num)
+proof
+  (:real) =_c (:padic) [sufficient4] by (ONCE_REWRITE_TAC [CARD_EQ_SYM] THEN MATCH_ACCEPT_TAC CARD_EQ_PADIC);
+  (:real) <=_c (:padic) [sufficient3] by MATCH_MP_TAC CARD_EQ_IMP_LE, sufficient4;
+  (:num) <=_c (:real) /\ (:real) <=_c (:padic) [sufficient2] by SIMP_TAC [CARD_LT_NUM_REAL; CARD_LT_IMP_LE], sufficient3;
+  (:num) <=_c (:padic) [sufficient] by TRANS_TAC CARD_LE_TRANS `(:real)`, sufficient2;
+qed by REWRITE_TAC [CARD_LE_EQ_SUBSET_UNIV], sufficient;
+|miz})) in
   new_specification ["prational"] th;;
 
 let padic_of_rational,rational_of_padic =
-  let th = prove
+  let th = Miz3_inline.prove
    (`prational =_c rational`,
-    TRANS_TAC CARD_EQ_TRANS `(:num)` THEN
-    MESON_TAC[CARD_EQ_RATIONAL; CARD_EQ_SYM; prational]) in
+    ("@binding:Examples/padics.ml:276:11:__miz3_local_13242:0", {miz|prational =_c rational by (TRANS_TAC CARD_EQ_TRANS `(:num)` THEN MESON_TAC [CARD_EQ_RATIONAL; CARD_EQ_SYM; prational]);
+|miz})) in
   CONJ_PAIR(new_specification ["rational_of_padic"; "padic_of_rational"]
    (REWRITE_RULE[EQ_C_BIJECTIONS; IN_UNIV] th));;
 
@@ -2083,7 +2495,7 @@ qed by MP_TAC padic_of_rational, sufficient;
 |miz}));;
 
 let padic_metric =
-  let PADICS_EXIST = prove
+  let PADICS_EXIST = Miz3_inline.prove
    (`!p. ?(m:padic metric).
           mcomplete m /\
           mspace m = (:padic) /\
@@ -2092,206 +2504,2781 @@ let padic_metric =
           !x y. rational x /\ rational y
                 ==> mdist m (padic_of_rational x,padic_of_rational y) =
                     qnorm (if prime p then p else 2) (x - y)`,
-    X_GEN_TAC `p:num` THEN
-    MP_TAC(ISPEC `qadic_metric p` METRIC_COMPLETION_EXPLICIT) THEN
-    REWRITE_TAC[QADIC_METRIC; LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`s:(real->real)->bool`; `f:real->real->real`] THEN
-    ABBREV_TAC `m = funspace rational real_euclidean_metric` THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN
-     `mtopology (submetric m s) derived_set_of
-                (IMAGE f rational):(real->real)->bool = s`
-    ASSUME_TAC THENL
-     [MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-       [TRANS_TAC SUBSET_TRANS
-         `mtopology (submetric m s) derived_set_of s:(real->real)->bool` THEN
-        ASM_SIMP_TAC[DERIVED_SET_OF_MONO] THEN
-        REWRITE_TAC[DERIVED_SET_SUBSET_GEN; TOPSPACE_MTOPOLOGY] THEN
-        MATCH_MP_TAC MCOMPLETE_IMP_CLOSED_IN THEN
-        REWRITE_TAC[INTER_SUBSET; SUBMETRIC; SUBMETRIC_SUBMETRIC] THEN
-        ASM_SIMP_TAC[SET_RULE
-         `s SUBSET m ==> s INTER (s INTER m) INTER s = s`];
-        TRANS_TAC SUBSET_TRANS
-          `mtopology(submetric m s) closure_of
-           (IMAGE (f:real->real->real) rational)` THEN
-        CONJ_TAC THENL
-         [REWRITE_TAC[MTOPOLOGY_SUBMETRIC; CLOSURE_OF_SUBTOPOLOGY] THEN
-          ASM_SIMP_TAC[SET_RULE `t SUBSET s ==> s INTER t = t`; SUBSET_REFL];
-          ALL_TAC] THEN
-        REWRITE_TAC[CLOSURE_OF] THEN MATCH_MP_TAC(SET_RULE
-         `u SUBSET v /\ t SUBSET u ==> s INTER (t UNION u) SUBSET v`) THEN
-        ASM_SIMP_TAC[DERIVED_SET_OF_MONO] THEN
-        REWRITE_TAC[METRIC_DERIVED_SET_OF; SUBSET; FORALL_IN_IMAGE] THEN
-        ONCE_REWRITE_TAC[TAUT `p /\ q /\ r <=> q /\ p /\ r`] THEN
-        REWRITE_TAC[EXISTS_IN_IMAGE; IN_ELIM_THM; IN_MBALL; SUBMETRIC] THEN
-        X_GEN_TAC `x:real` THEN DISCH_TAC THEN CONJ_TAC THENL
-         [ASM SET_TAC[]; X_GEN_TAC `r:real` THEN DISCH_TAC] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[IN]) THEN REWRITE_TAC[IN] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[MESON[]
-         `(if prime p then qnorm p x else qnorm q x) =
-          qnorm (if prime p then p else q) x`]) THEN
-        ABBREV_TAC `p' = if prime p then p else 2` THEN
-        SUBGOAL_THEN `prime p' /\ 2 <= p'` STRIP_ASSUME_TAC THENL
-         [ASM_MESON_TAC[PRIME_2; PRIME_GE_2]; ALL_TAC] THEN
-        MP_TAC(ISPECL [`inv(&p')`; `r:real`] REAL_ARCH_POW_INV) THEN
-        ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-         [MATCH_MP_TAC REAL_INV_LT_1 THEN REWRITE_TAC[REAL_OF_NUM_LT] THEN
-          ASM_ARITH_TAC;
-          ALL_TAC] THEN
-        DISCH_THEN(X_CHOOSE_TAC `n:num`) THEN
-        ABBREV_TAC `y = x + &p' pow n` THEN EXISTS_TAC `y:real` THEN
-        MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN
-        CONJ_TAC THENL [ASM_MESON_TAC[RATIONAL_CLOSED]; DISCH_TAC] THEN
-        REWRITE_TAC[INTER; IN_ELIM_THM] THEN ONCE_REWRITE_TAC[TAUT
-         `p /\ q /\ r /\ s <=> (q /\ r) /\ (q /\ r ==> p /\ s)`] THEN
-        CONJ_TAC THENL [ASM SET_TAC[]; STRIP_TAC] THEN
-        MP_TAC(ISPEC `m:(real->real)metric` (GSYM MDIST_0)) THEN
-        ASM_SIMP_TAC[] THEN DISCH_THEN(K ALL_TAC) THEN
-        EXPAND_TAC "y" THEN REWRITE_TAC[REAL_ADD_SUB] THEN
-        ONCE_REWRITE_TAC[GSYM QNORM_ABS] THEN
-        REWRITE_TAC[REAL_ARITH `abs(x - (x + y)) = abs y`] THEN
-        ONCE_REWRITE_TAC[REAL_ARITH `abs x = abs(x / &1)`] THEN
-        ASM_REWRITE_TAC[QNORM_ABS; qnorm; REAL_OF_NUM_POW] THEN
-        CONV_TAC NUM_REDUCE_CONV THEN ASM_SIMP_TAC[EXP_EQ_0; PRIME_IMP_NZ] THEN
-        ASM_SIMP_TAC[INDEX_1; INDEX_EXP; INDEX_REFL; EXP] THEN
-        ASM_REWRITE_TAC[ARITH_RULE `p <= 1 <=> ~(2 <= p)`] THEN
-        REWRITE_TAC[real_div; MULT_CLAUSES; REAL_MUL_LID] THEN
-        ASM_REWRITE_TAC[GSYM REAL_OF_NUM_POW; REAL_INV_POW] THEN
-        REWRITE_TAC[REAL_POW_EQ_0; REAL_INV_EQ_0; REAL_OF_NUM_EQ] THEN
-        ASM_SIMP_TAC[PRIME_IMP_NZ]];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `(s:(real->real)->bool) =_c (:real)` ASSUME_TAC THENL
-     [REWRITE_TAC[GSYM CARD_LE_ANTISYM] THEN CONJ_TAC THENL
-       [TRANS_TAC CARD_LE_TRANS `mspace m:(real->real)->bool` THEN
-        ASM_SIMP_TAC[CARD_LE_SUBSET] THEN EXPAND_TAC "m" THEN
-        TRANS_TAC CARD_LE_TRANS `(:real) ^_c rational` THEN CONJ_TAC THENL
-         [REWRITE_TAC[EXP_C; FUNSPACE; REAL_EUCLIDEAN_METRIC] THEN
-          MATCH_MP_TAC CARD_LE_SUBSET THEN SET_TAC[];
-          SIMP_TAC[CARD_EXP_LE_REAL; CARD_LE_REFL; COUNTABLE_RATIONAL]];
-        MATCH_MP_TAC CARD_GE_PERFECT_SET THEN
-        EXISTS_TAC `mtopology(submetric m (s:(real->real)->bool))` THEN
-        ASM_SIMP_TAC[COMPLETELY_METRIZABLE_SPACE_MTOPOLOGY] THEN
-        ASM_REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN CONJ_TAC THENL
-         [ALL_TAC; MP_TAC RATIONAL_NUM THEN ASM SET_TAC[]] THEN
-        MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-         [W(MP_TAC o PART_MATCH lhand DERIVED_SET_OF_SUBSET_CLOSURE_OF o
-            lhand o snd) THEN
-          REWRITE_TAC[CLOSURE_OF_SUBTOPOLOGY; MTOPOLOGY_SUBMETRIC] THEN
-          ASM SET_TAC[];
-          TRANS_TAC SUBSET_TRANS
-           `mtopology (submetric m s) derived_set_of
-              (IMAGE f rational):(real->real)->bool` THEN
-          ASM_SIMP_TAC[DERIVED_SET_OF_MONO; SUBSET_REFL]]];
-      ALL_TAC] THEN
-    MP_TAC(fst(EQ_IMP_RULE(ISPECL [`f:real->real->real`; `rational`]
-        INJECTIVE_ON_LEFT_INVERSE))) THEN
-    ANTS_TAC THENL
-     [MAP_EVERY X_GEN_TAC [`x:real`; `y:real`] THEN STRIP_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPECL [`x:real`; `y:real`]) THEN
-      ASM_REWRITE_TAC[] THEN
-      W(MP_TAC o PART_MATCH (lhand o rand) MDIST_REFL o lhand o lhand o
-        snd) THEN
-      ANTS_TAC THENL [ASM SET_TAC[]; DISCH_THEN SUBST1_TAC] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN]) THEN
-      CONV_TAC(LAND_CONV SYM_CONV) THEN COND_CASES_TAC THEN
-      ASM_SIMP_TAC[QNORM_EQ_0; PRIME_2; RATIONAL_CLOSED] THEN
-      REAL_ARITH_TAC;
-      DISCH_THEN(X_CHOOSE_TAC `f':(real->real)->real`)] THEN
-    MP_TAC(ISPECL
-     [`padic_of_rational o (f':(real->real)->real)`;
-      `(f:real->real->real) o rational_of_padic`;
-      `IMAGE (f:real->real->real) rational`; `s:(real->real)->bool`;
-      `prational`; `(:padic)`] EQ_C_BIJECTIONS_EXTEND) THEN
-    ASM_REWRITE_TAC[IN_UNIV; SUBSET_UNIV] THEN ANTS_TAC THENL
-     [CONJ_TAC THENL
-       [MATCH_MP_TAC CARD_DIFF_CONG THEN ASM_REWRITE_TAC[SUBSET_UNIV] THEN
-        REPEAT CONJ_TAC THENL
-         [TRANS_TAC CARD_EQ_TRANS `(:real)` THEN ASM_REWRITE_TAC[] THEN
-          ONCE_REWRITE_TAC[CARD_EQ_SYM] THEN REWRITE_TAC[CARD_EQ_PADIC];
-          TRANS_TAC CARD_EQ_TRANS `rational` THEN CONJ_TAC THENL
-           [MATCH_MP_TAC CARD_EQ_IMAGE THEN ASM SET_TAC[];
-            TRANS_TAC CARD_EQ_TRANS `(:num)` THEN
-            REWRITE_TAC[CARD_EQ_RATIONAL] THEN
-            ONCE_REWRITE_TAC[CARD_EQ_SYM] THEN REWRITE_TAC[prational]];
-          DISCH_THEN(K ALL_TAC) THEN TRANS_TAC CARD_LET_TRANS `rational` THEN
-          REWRITE_TAC[CARD_LE_IMAGE] THEN
-          TRANS_TAC CARD_LET_TRANS `(:num)` THEN
-          SIMP_TAC[CARD_EQ_RATIONAL; CARD_EQ_IMP_LE] THEN
-          TRANS_TAC CARD_LTE_TRANS `(:real)` THEN
-          REWRITE_TAC[CARD_LT_NUM_REAL] THEN
-          ASM_MESON_TAC[CARD_EQ_IMP_LE; CARD_EQ_SYM]];
-        ASM_SIMP_TAC[FORALL_IN_IMAGE; o_THM] THEN
-        MP_TAC rational_of_padic THEN MP_TAC padic_of_rational THEN
-        ASM SET_TAC[]];
-      REWRITE_TAC[LEFT_IMP_EXISTS_THM; FORALL_IN_IMAGE; IN_UNIV]] THEN
-    MAP_EVERY X_GEN_TAC [`g:(real->real)->padic`; `h:padic->(real->real)`] THEN
-    ASM_SIMP_TAC[FORALL_AND_THM; o_THM] THEN STRIP_TAC THEN
-    ABBREV_TAC `m' = metric(IMAGE (g:(real->real)->padic) s,
-                   (\(x,y). mdist m ((h:padic->real->real) x,h y)))` THEN
-    EXISTS_TAC `m':padic metric` THEN
-    MP_TAC(ISPECL
-     [`IMAGE (g:(real->real)->padic) s`;
-      `\(x,y). mdist m ((h:padic->real->real) x,h y)`] METRIC) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [REWRITE_TAC[is_metric_space; IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-      REWRITE_TAC[FORALL_IN_IMAGE] THEN ASM_SIMP_TAC[] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[SUBSET]) THEN
-      ASM_SIMP_TAC[MDIST_POS_LE; MDIST_0; MDIST_TRIANGLE] THEN
-      ASM_MESON_TAC[MDIST_SYM];
-      GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [FUN_EQ_THM] THEN
-      REWRITE_TAC[FORALL_PAIR_THM] THEN STRIP_TAC] THEN
-    REWRITE_TAC[IMAGE_o; o_THM] THEN CONJ_TAC THENL
-     [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [mcomplete]) THEN
-      REWRITE_TAC[CAUCHY_IN_SUBMETRIC; mcomplete; LIMIT_METRIC] THEN
-      REWRITE_TAC[SUBMETRIC; cauchy_in] THEN DISCH_THEN(LABEL_TAC "*") THEN
-      X_GEN_TAC `x:num->padic` THEN STRIP_TAC THEN FIRST_X_ASSUM
-       (MP_TAC o SPEC `(h:padic->real->real) o (x:num->padic)`) THEN
-      ASM_REWRITE_TAC[o_THM] THEN ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      REWRITE_TAC[EXISTS_IN_IMAGE; IN_INTER] THEN MATCH_MP_TAC MONO_EXISTS THEN
-      X_GEN_TAC `l:real->real` THEN
-      DISCH_THEN(CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC) THEN
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_FORALL THEN
-      GEN_TAC THEN MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[] THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] EVENTUALLY_MONO) THEN
-      ASM SET_TAC[];
-      ALL_TAC] THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `prational = IMAGE (g:(real->real)->padic)
-                        (IMAGE (f:real->real->real) rational)`
-    SUBST1_TAC THENL
-     [MP_TAC rational_of_padic THEN MP_TAC padic_of_rational THEN
-      ASM SET_TAC[];
-      ALL_TAC] THEN
-    UNDISCH_TAC
-     `!x. x IN rational
-          ==> g ((f:real->real->real) x) = padic_of_rational x` THEN
-    REWRITE_TAC[IN] THEN
-    DISCH_THEN(fun th -> SIMP_TAC[GSYM th]) THEN
-    REPEAT(FIRST_X_ASSUM(K ALL_TAC o check (free_in `prational` o concl))) THEN
-    MATCH_MP_TAC(TAUT `(q ==> p) /\ q /\ r ==> p /\ q /\ r`) THEN
-    REPEAT CONJ_TAC THENL
-     [REWRITE_TAC[CLOSURE_OF; TOPSPACE_MTOPOLOGY] THEN ASM SET_TAC[];
-      REWRITE_TAC[METRIC_DERIVED_SET_OF] THEN
-      ASM_REWRITE_TAC[SET_RULE `{y | y IN IMAGE f s /\ P y} =
-          IMAGE f {x | x IN s /\ P(f x)}`] THEN
-      SUBGOAL_THEN `(:padic) = IMAGE (g:(real->real)->padic) s`
-      SUBST1_TAC THENL [ASM SET_TAC[]; AP_TERM_TAC] THEN
-      FIRST_X_ASSUM
-       (MP_TAC o GEN_REWRITE_RULE LAND_CONV [METRIC_DERIVED_SET_OF]) THEN
-      ASM_REWRITE_TAC[SUBMETRIC; IN_MBALL] THEN
-      ONCE_REWRITE_TAC[TAUT `p /\ q /\ r <=> q /\ p /\ r`] THEN
-      REWRITE_TAC[EXISTS_IN_IMAGE; IN_MBALL; SUBMETRIC] THEN
-      ASM_SIMP_TAC[SET_RULE `s SUBSET m ==> s INTER m = s`] THEN
-      MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-      REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN X_GEN_TAC `k:real->real` THEN
-      ASM_CASES_TAC `(k:real->real) IN s` THEN ASM_REWRITE_TAC[] THEN
-      AP_TERM_TAC THEN GEN_REWRITE_TAC I [FUN_EQ_THM] THEN
-      X_GEN_TAC `r:real` THEN ASM_CASES_TAC `&0 < r` THEN
-      ASM_REWRITE_TAC[] THEN AP_TERM_TAC THEN ABS_TAC THEN ASM SET_TAC[];
-      MAP_EVERY X_GEN_TAC [`x:real`; `y:real`] THEN STRIP_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPECL [`x:real`; `y:real`]) THEN
-      COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[]]) in
+    ("@binding:Examples/padics.ml:288:21:__miz3_local_13715:0", {miz|!p.
+    ?m.
+        mcomplete m /\
+        mspace m = (:padic) /\
+        mtopology m closure_of prational = (:padic) /\
+        mtopology m derived_set_of prational = (:padic) /\
+        (!x y.
+             rational x /\ rational y
+             ==> mdist m (padic_of_rational x,padic_of_rational y) =
+                 qnorm (if prime p then p else 2) (real_sub x y)) [1]
+proof
+  let p be num;
+  !s f.
+      s SUBSET mspace (funspace rational real_euclidean_metric) /\
+      mcomplete (submetric (funspace rational real_euclidean_metric) s) /\
+      IMAGE f rational SUBSET s /\
+      mtopology (funspace rational real_euclidean_metric) closure_of
+      IMAGE f rational =
+      s /\
+      (!x y.
+           x IN rational /\ y IN rational
+           ==> mdist (funspace rational real_euclidean_metric)
+               (f x,f y) =
+               (if prime p
+                then qnorm p (real_sub x y)
+                else qnorm 2 (real_sub x y)))
+      ==> (?m.
+               mcomplete m /\
+               mspace m = (:padic) /\
+               mtopology m closure_of prational = (:padic) /\
+               mtopology m derived_set_of prational = (:padic) /\
+               (!x y.
+                    rational x /\ rational y
+                    ==> mdist m
+                        (padic_of_rational x,padic_of_rational y) =
+                        qnorm (if prime p then p else 2) (real_sub x y))) [2]
+  proof
+    let s be (real->real)->bool;
+    let f be real->real->real;
+    !m.
+    funspace rational real_euclidean_metric = m
+    ==> s SUBSET mspace m /\
+    mcomplete (submetric m s) /\
+    IMAGE f rational SUBSET s /\
+    mtopology m closure_of IMAGE f rational = s /\
+    (!x y.
+       x IN rational /\ y IN rational
+       ==> mdist m (f x,f y) =
+           (if prime p
+            then qnorm p (real_sub x y)
+            else qnorm 2 (real_sub x y)))
+    ==> (?m.
+       mcomplete m /\
+       mspace m = (:padic) /\
+       mtopology m closure_of prational = (:padic) /\
+       mtopology m derived_set_of prational = (:padic) /\
+       (!x y.
+            rational x /\ rational y
+            ==> mdist m (padic_of_rational x,padic_of_rational y) =
+                qnorm (if prime p then p else 2) (real_sub x y))) [3]
+    proof
+      let m be (real->real)metric;
+      assume funspace rational real_euclidean_metric = m [4];
+      (!x y.
+           x IN rational /\ y IN rational
+           ==> mdist m (f x,f y) =
+               (if prime p
+                then qnorm p (real_sub x y)
+                else qnorm 2 (real_sub x y)))
+      ==> mtopology m closure_of IMAGE f rational = s
+      ==> IMAGE f rational SUBSET s
+      ==> mcomplete (submetric m s)
+      ==> s SUBSET mspace m
+      ==> (?m.
+               mcomplete m /\
+               mspace m = (:padic) /\
+               mtopology m closure_of prational = (:padic) /\
+               mtopology m derived_set_of prational = (:padic) /\
+               (!x y.
+                    rational x /\ rational y
+                    ==> mdist m
+                        (padic_of_rational x,padic_of_rational y) =
+                        qnorm (if prime p then p else 2) (real_sub x y))) [5]
+      proof
+        assume !x y.
+                   x IN rational /\ y IN rational
+                   ==> mdist m (f x,f y) =
+                       (if prime p
+                        then qnorm p (real_sub x y)
+                        else qnorm 2 (real_sub x y)) [6];
+        assume mtopology m closure_of IMAGE f rational = s [7];
+        assume IMAGE f rational SUBSET s [8];
+        assume mcomplete (submetric m s) [9];
+        assume s SUBSET mspace m [10];
+        mcomplete (submetric m (s INTER (s INTER mspace m) INTER s)) [11]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC
+  [SET_RULE (parse_term "s SUBSET m ==> s INTER (s INTER m) INTER s = s")]),4,10,9,8,7,6;
+        mcomplete
+        (submetric (submetric m s) (mspace (submetric m s) INTER s)) /\
+        mspace (submetric m s) INTER s SUBSET mspace (submetric m s) [12]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTER_SUBSET; SUBMETRIC; SUBMETRIC_SUBMETRIC]),4,10,9,8,7,6,11;
+        closed_in (mtopology (submetric m s))
+        (mspace (submetric m s) INTER s) [13]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MCOMPLETE_IMP_CLOSED_IN),4,10,9,8,7,6,12;
+        mtopology (submetric m s) derived_set_of s SUBSET s [14]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DERIVED_SET_SUBSET_GEN; TOPSPACE_MTOPOLOGY]),4,10,9,8,7,6,13;
+        mtopology (submetric m s) derived_set_of IMAGE f rational SUBSET
+        mtopology (submetric m s) derived_set_of s /\
+        mtopology (submetric m s) derived_set_of s SUBSET s [15]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [DERIVED_SET_OF_MONO]),4,10,9,8,7,6,14;
+        mtopology (submetric m s) derived_set_of IMAGE f rational SUBSET
+        s [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS
+  (parse_term "mtopology (submetric m s) derived_set_of s:(real->real)->bool")),4,10,9,8,7,6,15;
+        s SUBSET
+        s INTER mtopology m closure_of (s INTER IMAGE f rational) [17]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC
+  [SET_RULE (parse_term "t SUBSET s ==> s INTER t = t"); SUBSET_REFL]),4,10,9,8,7,6;
+        s SUBSET mtopology (submetric m s) closure_of IMAGE f rational [18]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MTOPOLOGY_SUBMETRIC; CLOSURE_OF_SUBTOPOLOGY]),4,10,9,8,7,6,17;
+        !x.
+            x IN rational
+            ==> f x IN s INTER mspace m /\
+                (!r.
+                     real_lt (real_of_num 0) r
+                     ==> (?x'.
+                              x' IN rational /\
+                              ~(f x' = f x) /\
+                              f x IN s INTER mspace m /\
+                              f x' IN s INTER mspace m /\
+                              real_lt (mdist m (f x,f x')) r)) [19]
+        proof
+          let x be real;
+          x IN rational
+          ==> f x IN s INTER mspace m /\
+              (!r.
+                   real_lt (real_of_num 0) r
+                   ==> (?x'.
+                            x' IN rational /\
+                            ~(f x' = f x) /\
+                            f x IN s INTER mspace m /\
+                            f x' IN s INTER mspace m /\
+                            real_lt (mdist m (f x,f x')) r)) [20]
+          proof
+            assume x IN rational [21];
+            f x IN s INTER mspace m [22]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,21;
+            !r.
+                real_lt (real_of_num 0) r
+                ==> (?x'.
+                         x' IN rational /\
+                         ~(f x' = f x) /\
+                         f x IN s INTER mspace m /\
+                         f x' IN s INTER mspace m /\
+                         real_lt (mdist m (f x,f x')) r) [23]
+            proof
+              let r be real;
+              real_lt (real_of_num 0) r
+              ==> (?x'.
+                       x' IN rational /\
+                       ~(f x' = f x) /\
+                       f x IN s INTER mspace m /\
+                       f x' IN s INTER mspace m /\
+                       real_lt (mdist m (f x,f x')) r) [24]
+              proof
+                assume real_lt (real_of_num 0) r [25];
+                real_lt (real_of_num 0) r
+                ==> rational x
+                ==> (!x y.
+                         rational x /\ rational y
+                         ==> mdist m (f x,f y) =
+                             (if prime p
+                              then qnorm p (real_sub x y)
+                              else qnorm 2 (real_sub x y)))
+                ==> (?x'.
+                         x' IN rational /\
+                         ~(f x' = f x) /\
+                         f x IN s INTER mspace m /\
+                         f x' IN s INTER mspace m /\
+                         real_lt (mdist m (f x,f x')) r) [26]
+                proof
+                  assume real_lt (real_of_num 0) r [27];
+                  assume rational x [28];
+                  assume !x y.
+                             rational x /\ rational y
+                             ==> mdist m (f x,f y) =
+                                 (if prime p
+                                  then qnorm p (real_sub x y)
+                                  else qnorm 2 (real_sub x y)) [29];
+                  real_lt (real_of_num 0) r
+                  ==> rational x
+                  ==> (!x y.
+                           rational x /\ rational y
+                           ==> mdist m (f x,f y) =
+                               qnorm (if prime p then p else 2)
+                               (real_sub x y))
+                  ==> (?x'.
+                           rational x' /\
+                           ~(f x' = f x) /\
+                           (s INTER mspace m) (f x) /\
+                           (s INTER mspace m) (f x') /\
+                           real_lt (mdist m (f x,f x')) r) [30]
+                  proof
+                    assume real_lt (real_of_num 0) r [31];
+                    assume rational x [32];
+                    assume !x y.
+                               rational x /\ rational y
+                               ==> mdist m (f x,f y) =
+                                   qnorm (if prime p then p else 2)
+                                   (real_sub x y) [33];
+                    !p'.
+                        (if prime p then p else 2) = p'
+                        ==> real_lt (real_of_num 0) r
+                        ==> rational x
+                        ==> (!x y.
+                                 rational x /\ rational y
+                                 ==> mdist m (f x,f y) =
+                                     qnorm p' (real_sub x y))
+                        ==> (?x'.
+                                 rational x' /\
+                                 ~(f x' = f x) /\
+                                 (s INTER mspace m) (f x) /\
+                                 (s INTER mspace m) (f x') /\
+                                 real_lt (mdist m (f x,f x')) r) [34]
+                    proof
+                      let p' be num;
+                      assume (if prime p then p else 2) = p' [35];
+                      assume real_lt (real_of_num 0) r [36];
+                      assume rational x [37];
+                      assume !x y.
+                                 rational x /\ rational y
+                                 ==> mdist m (f x,f y) =
+                                     qnorm p' (real_sub x y) [38];
+                      prime p' /\ 2 <= p' [39]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_2; PRIME_GE_2]),4,10,9,8,7,38,37,36,35;
+                      2 <= p'
+                      ==> prime p'
+                      ==> (?x'.
+                               rational x' /\
+                               ~(f x' = f x) /\
+                               (s INTER mspace m) (f x) /\
+                               (s INTER mspace m) (f x') /\
+                               real_lt (mdist m (f x,f x')) r) [40]
+                      proof
+                        assume 2 <= p' [41];
+                        assume prime p' [42];
+                        1 < p' [43]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),4,10,9,8,7,38,37,36,35,42,41;
+                        real_lt (real_of_num 1) (real_of_num p') [44]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LT]),4,10,9,8,7,38,37,36,35,42,41,43;
+                        real_lt (real_inv (real_of_num p'))
+                        (real_of_num 1) [45]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_INV_LT_1),4,10,9,8,7,38,37,36,35,42,41,44;
+                        !n.
+                            real_lt
+                            (real_pow (real_inv (real_of_num p')) n)
+                            r
+                            ==> (?x'.
+                                     rational x' /\
+                                     ~(f x' = f x) /\
+                                     (s INTER mspace m) (f x) /\
+                                     (s INTER mspace m) (f x') /\
+                                     real_lt (mdist m (f x,f x')) r) [46]
+                        proof
+                          let n be num;
+                          assume real_lt
+                                 (real_pow (real_inv (real_of_num p'))
+                                 n)
+                                 r [47];
+                          !y.
+                              real_add x (real_pow (real_of_num p') n) =
+                              y
+                              ==> (?x'.
+                                       rational x' /\
+                                       ~(f x' = f x) /\
+                                       (s INTER mspace m) (f x) /\
+                                       (s INTER mspace m) (f x') /\
+                                       real_lt (mdist m (f x,f x')) r) [48]
+                          proof
+                            let y be real;
+                            assume real_add x
+                                   (real_pow (real_of_num p') n) =
+                                   y [49];
+                            rational y [50]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RATIONAL_CLOSED]),4,10,9,8,7,38,37,36,35,42,41,47,49;
+                            rational y
+                            ==> ~(f y = f x) /\
+                                (s INTER mspace m) (f x) /\
+                                (s INTER mspace m) (f y) /\
+                                real_lt (mdist m (f x,f y)) r [51]
+                            proof
+                              assume rational y [52];
+                              (f x IN s /\ f x IN mspace m) /\
+                              f y IN s /\
+                              f y IN mspace m [53]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,38,37,36,35,42,41,47,49,52;
+                              f y IN mspace m
+                              ==> f y IN s
+                              ==> f x IN mspace m
+                              ==> f x IN s
+                              ==> ~(f y = f x) /\
+                                  real_lt (mdist m (f x,f y)) r [54]
+                              proof
+                                assume f y IN mspace m [55];
+                                assume f y IN s [56];
+                                assume f x IN mspace m [57];
+                                assume f x IN s [58];
+                                ~(p' = 0 /\ ~(n = 0)) [59]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [PRIME_IMP_NZ]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55;
+                                ~(real_pow (real_inv (real_of_num p'))
+                                  n =
+                                  (real_of_num 0)) [60]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_EQ_0; REAL_INV_EQ_0; REAL_OF_NUM_EQ]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,59;
+                                ~(real_inv (real_of_num (p' EXP n)) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (real_inv (real_of_num (p' EXP n)))
+                                r [61]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_OF_NUM_POW; REAL_INV_POW]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,60;
+                                ~(real_div (real_of_num 1)
+                                  (real_of_num (p' EXP (n * 1))) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (real_div (real_of_num 1)
+                                (real_of_num (p' EXP (n * 1))))
+                                r [62]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_div; MULT_CLAUSES; REAL_MUL_LID]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,61;
+                                ~(real_div (real_of_num 1)
+                                  (real_of_num (p' EXP
+                                                (n *
+                                                 (if p' <= 1
+                                                  then 0
+                                                  else 1)))) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (real_div (real_of_num 1)
+                                (real_of_num (p' EXP
+                                              (n *
+                                               (if p' <= 1
+                                                then 0
+                                                else 1)))))
+                                r [63]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH_RULE (parse_term "p <= 1 <=> ~(2 <= p)")]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,62;
+                                ~(real_div
+                                  (real_of_num (p' EXP index p' 1))
+                                  (real_of_num (p' EXP
+                                                index p' (p' EXP n))) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (real_div
+                                 (real_of_num (p' EXP index p' 1))
+                                (real_of_num (p' EXP
+                                              index p' (p' EXP n))))
+                                r [64]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [INDEX_1; INDEX_EXP; INDEX_REFL; EXP]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,63;
+                                ~((if p' EXP n = 0
+                                   then (real_of_num 0)
+                                   else real_div
+                                        (real_of_num (p' EXP index p' 1))
+                                        (real_of_num (p' EXP
+                                                      index p'
+                                                      (p' EXP n)))) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (if p' EXP n = 0
+                                 then (real_of_num 0)
+                                 else real_div
+                                      (real_of_num (p' EXP index p' 1))
+                                      (real_of_num (p' EXP
+                                                    index p' (p' EXP n))))
+                                r [65]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [EXP_EQ_0; PRIME_IMP_NZ]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,64;
+                                ~((if p' EXP n = 0 \/ 1 = 0
+                                   then (real_of_num 0)
+                                   else real_div
+                                        (real_of_num (p' EXP index p' 1))
+                                        (real_of_num (p' EXP
+                                                      index p'
+                                                      (p' EXP n)))) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (if p' EXP n = 0 \/ 1 = 0
+                                 then (real_of_num 0)
+                                 else real_div
+                                      (real_of_num (p' EXP index p' 1))
+                                      (real_of_num (p' EXP
+                                                    index p' (p' EXP n))))
+                                r [66]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,65;
+                                ~(qnorm p'
+                                  (real_abs
+                                  (real_div
+                                   (real_pow (real_of_num p') n)
+                                  (real_of_num 1))) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (qnorm p'
+                                (real_abs
+                                (real_div (real_pow (real_of_num p') n)
+                                (real_of_num 1))))
+                                r [67]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QNORM_ABS; qnorm; REAL_OF_NUM_POW]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,66;
+                                ~(qnorm p'
+                                  (real_abs
+                                  (real_pow (real_of_num p') n)) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (qnorm p'
+                                (real_abs
+                                (real_pow (real_of_num p') n)))
+                                r [68]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "abs x = abs(x / &1)")]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,67;
+                                ~(qnorm p'
+                                  (real_abs
+                                  (real_pow (real_of_num p') n)) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (qnorm p'
+                                (real_abs
+                                (real_sub x
+                                (real_add x
+                                (real_pow (real_of_num p') n)))))
+                                r [69]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "abs(x - (x + y)) = abs y")]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,68;
+                                ~(qnorm p'
+                                  (real_pow (real_of_num p') n) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (qnorm p'
+                                (real_sub x
+                                (real_add x
+                                (real_pow (real_of_num p') n))))
+                                r [70]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM QNORM_ABS]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,69;
+                                ~(qnorm p'
+                                  (real_sub
+                                   (real_add x
+                                   (real_pow (real_of_num p') n))
+                                  x) =
+                                  (real_of_num 0)) /\
+                                real_lt
+                                (qnorm p'
+                                (real_sub x
+                                (real_add x
+                                (real_pow (real_of_num p') n))))
+                                r [71]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ADD_SUB]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,70;
+                                ~(qnorm p' (real_sub y x) =
+                                  (real_of_num 0)) /\
+                                real_lt (qnorm p' (real_sub x y)) r [72]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "y"),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,71;
+                                (!x y.
+                                     x IN mspace m /\ y IN mspace m
+                                     ==> (x = y) =
+                                         mdist m (x,y) =
+                                         (real_of_num 0))
+                                ==> ~(qnorm p' (real_sub y x) =
+                                      (real_of_num 0)) /\
+                                    real_lt (qnorm p' (real_sub x y)) r [73]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,72;
+                                (!x y.
+                                     x IN mspace m /\ y IN mspace m
+                                     ==> (x = y) =
+                                         mdist m (x,y) =
+                                         (real_of_num 0))
+                                ==> ~(f y = f x) /\
+                                    real_lt (mdist m (f x,f y)) r [74]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,73;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "m:(real->real)metric") (GSYM MDIST_0))),4,10,9,8,7,38,37,36,35,42,41,47,49,52,58,57,56,55,74;
+                              (f x IN s /\ f x IN mspace m) /\
+                              f y IN s /\
+                              f y IN mspace m
+                              ==> ~(f y = f x) /\
+                                  real_lt (mdist m (f x,f y)) r [75]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,10,9,8,7,38,37,36,35,42,41,47,49,52,54;
+                              ((f x IN s /\ f x IN mspace m) /\
+                               f y IN s /\
+                               f y IN mspace m) /\
+                              ((f x IN s /\ f x IN mspace m) /\
+                               f y IN s /\
+                               f y IN mspace m
+                               ==> ~(f y = f x) /\
+                                   real_lt (mdist m (f x,f y)) r) [76]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,38,37,36,35,42,41,47,49,52,53,75;
+                              ~(f y = f x) /\
+                              (f x IN s /\ f x IN mspace m) /\
+                              (f y IN s /\ f y IN mspace m) /\
+                              real_lt (mdist m (f x,f y)) r [77]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [TAUT
+     (parse_term
+        "p /\\ q /\\ r /\\ s <=> (q /\\ r) /\\ (q /\\ r ==> p /\\ s)")]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,76;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTER; IN_ELIM_THM]),4,10,9,8,7,38,37,36,35,42,41,47,49,52,77;
+                            rational y /\
+                            (rational y
+                             ==> ~(f y = f x) /\
+                                 (s INTER mspace m) (f x) /\
+                                 (s INTER mspace m) (f y) /\
+                                 real_lt (mdist m (f x,f y)) r) [78]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,38,37,36,35,42,41,47,49,50,51;
+                            rational y /\
+                            ~(f y = f x) /\
+                            (s INTER mspace m) (f x) /\
+                            (s INTER mspace m) (f y) /\
+                            real_lt (mdist m (f x,f y)) r [79]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "p /\\ (p ==> q) ==> p /\\ q"))),4,10,9,8,7,38,37,36,35,42,41,47,49,78;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "y:real")),4,10,9,8,7,38,37,36,35,42,41,47,49,79;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "y = x + &p' pow n")),4,10,9,8,7,38,37,36,35,42,41,47,48;
+                        (?n.
+                             real_lt
+                             (real_pow (real_inv (real_of_num p')) n)
+                             r)
+                        ==> (?x'.
+                                 rational x' /\
+                                 ~(f x' = f x) /\
+                                 (s INTER mspace m) (f x) /\
+                                 (s INTER mspace m) (f x') /\
+                                 real_lt (mdist m (f x,f x')) r) [80]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "n:num"))),4,10,9,8,7,38,37,36,35,42,41,46;
+                        (real_lt (real_inv (real_of_num p'))
+                         (real_of_num 1)
+                         ==> (?n.
+                                  real_lt
+                                  (real_pow (real_inv (real_of_num p'))
+                                  n)
+                                  r))
+                        ==> (?x'.
+                                 rational x' /\
+                                 ~(f x' = f x) /\
+                                 (s INTER mspace m) (f x) /\
+                                 (s INTER mspace m) (f x') /\
+                                 real_lt (mdist m (f x,f x')) r) [81]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,10,9,8,7,38,37,36,35,42,41,45,80;
+                        (real_lt (real_of_num 0) r /\
+                         real_lt (real_inv (real_of_num p'))
+                         (real_of_num 1)
+                         ==> (?n.
+                                  real_lt
+                                  (real_pow (real_inv (real_of_num p'))
+                                  n)
+                                  r))
+                        ==> (?x'.
+                                 rational x' /\
+                                 ~(f x' = f x) /\
+                                 (s INTER mspace m) (f x) /\
+                                 (s INTER mspace m) (f x') /\
+                                 real_lt (mdist m (f x,f x')) r) [82]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,8,7,38,37,36,35,42,41,81;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "inv(&p')"; parse_term "r:real"] REAL_ARCH_POW_INV)),4,10,9,8,7,38,37,36,35,42,41,82;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "prime p' /\\ 2 <= p'") STRIP_ASSUME_TAC),4,10,9,8,7,38,37,36,35,39,40;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "p' = if prime p then p else 2")),4,10,9,8,7,33,32,31,34;
+                  ?x'.
+                      rational x' /\
+                      ~(f x' = f x) /\
+                      (s INTER mspace m) (f x) /\
+                      (s INTER mspace m) (f x') /\
+                      real_lt (mdist m (f x,f x')) r [83]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [MESON []
+        (parse_term
+           "(if prime p then qnorm p x else qnorm q x) =\n          qnorm (if prime p then p else q) x")])),4,10,9,8,7,29,28,27,30;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN]),4,10,9,8,7,29,28,27,83;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN])),4,10,9,8,7,6,21,25,26;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),4,10,9,8,7,6,21,24;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,21,22,23;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),4,10,9,8,7,6,20;
+        !x.
+            x IN rational
+            ==> f x IN
+                {x | x IN mspace (submetric m s) /\
+                     (!r.
+                          real_lt (real_of_num 0) r
+                          ==> (?y.
+                                   y IN IMAGE f rational /\
+                                   ~(y = x) /\
+                                   y IN mball (submetric m s) (x,r)))} [84]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXISTS_IN_IMAGE; IN_ELIM_THM; IN_MBALL; SUBMETRIC]),4,10,9,8,7,6,19;
+        !x.
+            x IN rational
+            ==> f x IN
+                {x | x IN mspace (submetric m s) /\
+                     (!r.
+                          real_lt (real_of_num 0) r
+                          ==> (?y.
+                                   ~(y = x) /\
+                                   y IN IMAGE f rational /\
+                                   y IN mball (submetric m s) (x,r)))} [85]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p /\\ q /\\ r <=> q /\\ p /\\ r")]),4,10,9,8,7,6,84;
+        mtopology (submetric m s) derived_set_of IMAGE f rational SUBSET
+        mtopology (submetric m s) derived_set_of IMAGE f rational /\
+        IMAGE f rational SUBSET
+        mtopology (submetric m s) derived_set_of IMAGE f rational [86]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [METRIC_DERIVED_SET_OF; SUBSET; FORALL_IN_IMAGE]),4,10,9,8,7,6,85;
+        topspace (mtopology (submetric m s)) INTER
+        (IMAGE f rational UNION
+         mtopology (submetric m s) derived_set_of IMAGE f rational) SUBSET
+        mtopology (submetric m s) derived_set_of IMAGE f rational [87]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term "u SUBSET v /\\ t SUBSET u ==> s INTER (t UNION u) SUBSET v"))),4,10,9,8,7,6,86;
+        mtopology (submetric m s) closure_of IMAGE f rational SUBSET
+        mtopology (submetric m s) derived_set_of IMAGE f rational [88]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSURE_OF]),4,10,9,8,7,6,87;
+        s SUBSET mtopology (submetric m s) closure_of IMAGE f rational /\
+        mtopology (submetric m s) closure_of IMAGE f rational SUBSET
+        mtopology (submetric m s) derived_set_of IMAGE f rational [89]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,18,88;
+        s SUBSET
+        mtopology (submetric m s) derived_set_of IMAGE f rational [90]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS
+  (parse_term
+     "mtopology(submetric m s) closure_of\n           (IMAGE (f:real->real->real) rational)")),4,10,9,8,7,6,89;
+        mtopology (submetric m s) derived_set_of IMAGE f rational SUBSET
+        s /\
+        s SUBSET
+        mtopology (submetric m s) derived_set_of IMAGE f rational [91]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,16,90;
+        mtopology (submetric m s) derived_set_of IMAGE f rational = s [92]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),4,10,9,8,7,6,91;
+        mtopology (submetric m s) derived_set_of IMAGE f rational = s
+        ==> (?m.
+                 mcomplete m /\
+                 mspace m = (:padic) /\
+                 mtopology m closure_of prational = (:padic) /\
+                 mtopology m derived_set_of prational = (:padic) /\
+                 (!x y.
+                      rational x /\ rational y
+                      ==> mdist m
+                          (padic_of_rational x,padic_of_rational y) =
+                          qnorm (if prime p then p else 2)
+                          (real_sub x y))) [93]
+        proof
+          assume mtopology (submetric m s) derived_set_of
+                 IMAGE f rational =
+                 s [94];
+          {f | (!x. x IN rational ==> f x IN (:real)) /\
+               f IN EXTENSIONAL rational /\
+               mbounded real_euclidean_metric (IMAGE f rational)} SUBSET
+          {f | IMAGE f rational SUBSET (:real) /\
+               EXTENSIONAL rational f} [95]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (SET_TAC []),4,10,9,8,7,6,94;
+          {f | (!x. x IN rational ==> f x IN (:real)) /\
+               f IN EXTENSIONAL rational /\
+               mbounded real_euclidean_metric (IMAGE f rational)} <=_c
+          {f | IMAGE f rational SUBSET (:real) /\
+               EXTENSIONAL rational f} [96]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_LE_SUBSET),4,10,9,8,7,6,94,95;
+          mspace (funspace rational real_euclidean_metric) <=_c
+          (:real) ^_c rational [97]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXP_C; FUNSPACE; REAL_EUCLIDEAN_METRIC]),4,10,9,8,7,6,94,96;
+          (:real) ^_c rational <=_c (:real) [98]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [CARD_EXP_LE_REAL; CARD_LE_REFL; COUNTABLE_RATIONAL]),4,10,9,8,7,6,94;
+          mspace (funspace rational real_euclidean_metric) <=_c
+          (:real) ^_c rational /\
+          (:real) ^_c rational <=_c (:real) [99]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,97,98;
+          mspace (funspace rational real_euclidean_metric) <=_c (:real) [100]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_LE_TRANS (parse_term "(:real) ^_c rational")),4,10,9,8,7,6,94,99;
+          mspace m <=_c (:real) [101]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "m"),4,10,9,8,7,6,94,100;
+          s <=_c mspace m /\ mspace m <=_c (:real) [102]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARD_LE_SUBSET]),4,10,9,8,7,6,94,101;
+          s <=_c (:real) [103]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_LE_TRANS (parse_term "mspace m:(real->real)->bool")),4,10,9,8,7,6,94,102;
+          s SUBSET
+          mtopology (submetric m s) derived_set_of IMAGE f rational /\
+          mtopology (submetric m s) derived_set_of IMAGE f rational SUBSET
+          mtopology (submetric m s) derived_set_of s [104]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [DERIVED_SET_OF_MONO; SUBSET_REFL]),4,10,9,8,7,6,94;
+          s SUBSET mtopology (submetric m s) derived_set_of s [105]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS
+  (parse_term
+     "mtopology (submetric m s) derived_set_of\n              (IMAGE f rational):(real->real)->bool")),4,10,9,8,7,6,94,104;
+          mtopology (submetric m s) derived_set_of s SUBSET s /\
+          s SUBSET mtopology (submetric m s) derived_set_of s [106]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,14,105;
+          mtopology (submetric m s) derived_set_of s = s [107]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),4,10,9,8,7,6,94,106;
+          (!n. rational (real_of_num n)) ==> (?x. x IN s) [108]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,94;
+          ?x. x IN s [109]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC RATIONAL_NUM),4,10,9,8,7,6,94,108;
+          mtopology (submetric m s) derived_set_of s = s /\
+          (?x. x IN s) [110]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,107,109;
+          mtopology (submetric m s) derived_set_of s = s /\ ~(s = {}) [111]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM MEMBER_NOT_EMPTY]),4,10,9,8,7,6,94,110;
+          (completely_metrizable_space (mtopology (submetric m s)) \/
+           locally_compact_space (mtopology (submetric m s)) /\
+           hausdorff_space (mtopology (submetric m s))) /\
+          mtopology (submetric m s) derived_set_of s = s /\
+          ~(s = {}) [112]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [COMPLETELY_METRIZABLE_SPACE_MTOPOLOGY]),4,10,9,8,7,6,94,111;
+          ?top.
+              (completely_metrizable_space top \/
+               locally_compact_space top /\ hausdorff_space top) /\
+              top derived_set_of s = s /\
+              ~(s = {}) [113]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "mtopology(submetric m (s:(real->real)->bool))")),4,10,9,8,7,6,94,112;
+          (:real) <=_c s [114]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_GE_PERFECT_SET),4,10,9,8,7,6,94,113;
+          s <=_c (:real) /\ (:real) <=_c s [115]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,103,114;
+          s =_c (:real) [116]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM CARD_LE_ANTISYM]),4,10,9,8,7,6,94,115;
+          s =_c (:real)
+          ==> (?m.
+                   mcomplete m /\
+                   mspace m = (:padic) /\
+                   mtopology m closure_of prational = (:padic) /\
+                   mtopology m derived_set_of prational = (:padic) /\
+                   (!x y.
+                        rational x /\ rational y
+                        ==> mdist m
+                            (padic_of_rational x,padic_of_rational y) =
+                            qnorm (if prime p then p else 2)
+                            (real_sub x y))) [117]
+          proof
+            assume s =_c (:real) [118];
+            !x y. x IN rational /\ y IN rational /\ f x = f y ==> x = y [119]
+            proof
+              let x y be real;
+              f x = f y ==> y IN rational ==> x IN rational ==> x = y [120]
+              proof
+                assume f x = f y [121];
+                assume y IN rational [122];
+                assume x IN rational [123];
+                f y IN mspace m [124]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,94,118,123,122,121;
+                f x = f y
+                ==> rational y
+                ==> rational x
+                ==> (real_of_num 0) =
+                    (if prime p
+                     then qnorm p (real_sub x y)
+                     else qnorm 2 (real_sub x y))
+                ==> x = y [125]
+                proof
+                  assume f x = f y [126];
+                  assume rational y [127];
+                  assume rational x [128];
+                  prime p
+                  ==> qnorm p (real_sub x y) = (real_of_num 0)
+                  ==> x = y [129]
+                  proof
+                    assume prime p [130];
+                    real_sub x y = (real_of_num 0) ==> x = y [131]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),4,10,9,8,7,94,118,128,127,126,130;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [QNORM_EQ_0; PRIME_2; RATIONAL_CLOSED]),4,10,9,8,7,94,118,128,127,126,130,131;
+                  ~prime p
+                  ==> qnorm 2 (real_sub x y) = (real_of_num 0)
+                  ==> x = y [132]
+                  proof
+                    assume ~prime p [133];
+                    real_sub x y = (real_of_num 0) ==> x = y [134]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),4,10,9,8,7,94,118,128,127,126,133;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [QNORM_EQ_0; PRIME_2; RATIONAL_CLOSED]),4,10,9,8,7,94,118,128,127,126,133,134;
+                  (if prime p
+                   then qnorm p (real_sub x y)
+                   else qnorm 2 (real_sub x y)) =
+                  (real_of_num 0)
+                  ==> x = y [135]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),4,10,9,8,7,94,118,128,127,126,129,132;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (LAND_CONV SYM_CONV)),4,10,9,8,7,94,118,128,127,126,135;
+                (real_of_num 0) =
+                (if prime p
+                 then qnorm p (real_sub x y)
+                 else qnorm 2 (real_sub x y))
+                ==> x = y [136]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN])),4,10,9,8,7,94,118,123,122,121,125;
+                mdist m (f y,f y) = (real_of_num 0)
+                ==> mdist m (f y,f y) =
+                    (if prime p
+                     then qnorm p (real_sub x y)
+                     else qnorm 2 (real_sub x y))
+                ==> x = y [137]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),4,10,9,8,7,94,118,123,122,121,136;
+                (f y IN mspace m
+                 ==> mdist m (f y,f y) = (real_of_num 0))
+                ==> mdist m (f y,f y) =
+                    (if prime p
+                     then qnorm p (real_sub x y)
+                     else qnorm 2 (real_sub x y))
+                ==> x = y [138]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,10,9,8,7,94,118,123,122,121,124,137;
+                mdist m (f y,f y) =
+                (if prime p
+                 then qnorm p (real_sub x y)
+                 else qnorm 2 (real_sub x y))
+                ==> x = y [139] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) MDIST_REFL)) lhand)
+        lhand) snd)),4,10,9,8,7,94,118,123,122,121,138;
+                (x IN rational /\ y IN rational
+                 ==> mdist m (f x,f y) =
+                     (if prime p
+                      then qnorm p (real_sub x y)
+                      else qnorm 2 (real_sub x y)))
+                ==> x = y [140]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,8,7,94,118,123,122,121,139;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:real"; parse_term "y:real"]))),4,10,9,8,7,6,94,118,123,122,121,140;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,10,9,8,7,6,94,118,120;
+            !f'.
+                (!x. x IN rational ==> f' (f x) = x)
+                ==> (?m.
+                         mcomplete m /\
+                         mspace m = (:padic) /\
+                         mtopology m closure_of prational = (:padic) /\
+                         mtopology m derived_set_of prational =
+                         (:padic) /\
+                         (!x y.
+                              rational x /\ rational y
+                              ==> mdist m
+                                  (padic_of_rational x,
+                                   padic_of_rational y) =
+                                  qnorm (if prime p then p else 2)
+                                  (real_sub x y))) [141]
+            proof
+              let f' be (real->real)->real;
+              assume !x. x IN rational ==> f' (f x) = x [142];
+              (:padic) =_c (:real) [143]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [CARD_EQ_PADIC]),4,10,9,8,7,6,94,118,142;
+              (:real) =_c (:padic) [144]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CARD_EQ_SYM]),4,10,9,8,7,6,94,118,142,143;
+              s =_c (:real) /\ (:real) =_c (:padic) [145]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,8,7,6,94,118,142,144;
+              s =_c (:padic) [146]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_EQ_TRANS (parse_term "(:real)")),4,10,9,8,7,6,94,118,142,145;
+              IMAGE f rational =_c rational [147]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_EQ_IMAGE),4,10,9,8,7,6,94,118,142,119;
+              prational =_c (:num) [148]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [prational]),4,10,9,8,7,6,94,118,142;
+              (:num) =_c prational [149]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [CARD_EQ_SYM]),4,10,9,8,7,6,94,118,142,148;
+              rational =_c (:num) /\ (:num) =_c prational [150]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CARD_EQ_RATIONAL]),4,10,9,8,7,6,94,118,142,149;
+              rational =_c prational [151]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_EQ_TRANS (parse_term "(:num)")),4,10,9,8,7,6,94,118,142,150;
+              IMAGE f rational =_c rational /\ rational =_c prational [152]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,118,142,147,151;
+              IMAGE f rational =_c prational [153]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_EQ_TRANS (parse_term "rational")),4,10,9,8,7,6,94,118,142,152;
+              (:num) <_c (:real) /\ (:real) <=_c s [154]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CARD_LT_NUM_REAL]),4,10,9,8,7,6,94,118,142,114;
+              (:num) <_c s [155]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_LTE_TRANS (parse_term "(:real)")),4,10,9,8,7,6,94,118,142,154;
+              rational <=_c (:num) /\ (:num) <_c s [156]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [CARD_EQ_RATIONAL; CARD_EQ_IMP_LE]),4,10,9,8,7,6,94,118,142,155;
+              rational <_c s [157]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_LET_TRANS (parse_term "(:num)")),4,10,9,8,7,6,94,118,142,156;
+              IMAGE f rational <=_c rational /\ rational <_c s [158]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CARD_LE_IMAGE]),4,10,9,8,7,6,94,118,142,157;
+              IMAGE f rational <_c s [159]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC CARD_LET_TRANS (parse_term "rational")),4,10,9,8,7,6,94,118,142,158;
+              INFINITE s ==> IMAGE f rational <_c s [160]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,10,9,8,7,6,94,118,142,159;
+              s =_c (:padic) /\
+              IMAGE f rational =_c prational /\
+              (INFINITE s ==> IMAGE f rational <_c s) [161]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),4,10,9,8,7,6,94,118,142,146,153,160;
+              IMAGE f rational SUBSET s /\
+              prational SUBSET (:padic) /\
+              s =_c (:padic) /\
+              IMAGE f rational =_c prational /\
+              (INFINITE s ==> IMAGE f rational <_c s) [162]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET_UNIV]),4,10,9,8,7,6,94,118,142,161;
+              s DIFF IMAGE f rational =_c (:padic) DIFF prational [163]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_DIFF_CONG),4,10,9,8,7,6,94,118,142,162;
+              (!x.
+                   x IN prational
+                   ==> rational_of_padic x IN rational /\
+                       padic_of_rational (rational_of_padic x) = x)
+              ==> (!y.
+                       y IN rational
+                       ==> padic_of_rational y IN prational /\
+                           rational_of_padic (padic_of_rational y) = y)
+              ==> (!x.
+                       x IN rational
+                       ==> padic_of_rational x IN prational /\
+                           f (rational_of_padic (padic_of_rational x)) =
+                           f x) /\
+                  (!y.
+                       y IN prational
+                       ==> f (rational_of_padic y) IN IMAGE f rational /\
+                           padic_of_rational
+                           (f' (f (rational_of_padic y))) =
+                           y) [164]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,94,118,142;
+              (!y.
+                   y IN rational
+                   ==> padic_of_rational y IN prational /\
+                       rational_of_padic (padic_of_rational y) = y)
+              ==> (!x.
+                       x IN rational
+                       ==> padic_of_rational x IN prational /\
+                           f (rational_of_padic (padic_of_rational x)) =
+                           f x) /\
+                  (!y.
+                       y IN prational
+                       ==> f (rational_of_padic y) IN IMAGE f rational /\
+                           padic_of_rational
+                           (f' (f (rational_of_padic y))) =
+                           y) [165]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC padic_of_rational),4,10,9,8,7,6,94,118,142,164;
+              (!x.
+                   x IN rational
+                   ==> padic_of_rational x IN prational /\
+                       f (rational_of_padic (padic_of_rational x)) =
+                       f x) /\
+              (!y.
+                   y IN prational
+                   ==> f (rational_of_padic y) IN IMAGE f rational /\
+                       padic_of_rational (f' (f (rational_of_padic y))) =
+                       y) [166]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC rational_of_padic),4,10,9,8,7,6,94,118,142,165;
+              (!x.
+                   x IN IMAGE f rational
+                   ==> (padic_of_rational o f') x IN prational /\
+                       (f o rational_of_padic)
+                       ((padic_of_rational o f') x) =
+                       x) /\
+              (!y.
+                   y IN prational
+                   ==> (f o rational_of_padic) y IN IMAGE f rational /\
+                       (padic_of_rational o f')
+                       ((f o rational_of_padic) y) =
+                       y) [167]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FORALL_IN_IMAGE; o_THM]),4,10,9,8,7,6,94,118,142,166;
+              s DIFF IMAGE f rational =_c (:padic) DIFF prational /\
+              (!x.
+                   x IN IMAGE f rational
+                   ==> (padic_of_rational o f') x IN prational /\
+                       (f o rational_of_padic)
+                       ((padic_of_rational o f') x) =
+                       x) /\
+              (!y.
+                   y IN prational
+                   ==> (f o rational_of_padic) y IN IMAGE f rational /\
+                       (padic_of_rational o f')
+                       ((f o rational_of_padic) y) =
+                       y) [168]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,118,142,163,167;
+              !g h.
+                  (!x. x IN s ==> h (g x) = x) /\
+                  (!y. h y IN s /\ g (h y) = y) /\
+                  (!x.
+                       x IN rational
+                       ==> g (f x) = (padic_of_rational o f') (f x)) /\
+                  (!y.
+                       y IN prational
+                       ==> h y = (f o rational_of_padic) y)
+                  ==> (?m.
+                           mcomplete m /\
+                           mspace m = (:padic) /\
+                           mtopology m closure_of prational = (:padic) /\
+                           mtopology m derived_set_of prational =
+                           (:padic) /\
+                           (!x y.
+                                rational x /\ rational y
+                                ==> mdist m
+                                    (padic_of_rational x,
+                                     padic_of_rational y) =
+                                    qnorm (if prime p then p else 2)
+                                    (real_sub x y))) [169]
+              proof
+                let g be (real->real)->padic;
+                let h be padic->real->real;
+                (!y. y IN prational ==> h y = f (rational_of_padic y))
+                ==> (!x.
+                         x IN rational
+                         ==> g (f x) = padic_of_rational x)
+                ==> (!y. g (h y) = y)
+                ==> (!y. h y IN s)
+                ==> (!x. x IN s ==> h (g x) = x)
+                ==> (?m.
+                         mcomplete m /\
+                         mspace m = (:padic) /\
+                         mtopology m closure_of prational = (:padic) /\
+                         mtopology m derived_set_of prational =
+                         (:padic) /\
+                         (!x y.
+                              rational x /\ rational y
+                              ==> mdist m
+                                  (padic_of_rational x,
+                                   padic_of_rational y) =
+                                  qnorm (if prime p then p else 2)
+                                  (real_sub x y))) [170]
+                proof
+                  assume !y.
+                             y IN prational
+                             ==> h y = f (rational_of_padic y) [171];
+                  assume !x.
+                             x IN rational
+                             ==> g (f x) = padic_of_rational x [172];
+                  assume !y. g (h y) = y [173];
+                  assume !y. h y IN s [174];
+                  assume !x. x IN s ==> h (g x) = x [175];
+                  !m'.
+                      metric (IMAGE g s,(\(x,y). mdist m (h x,h y))) =
+                      m'
+                      ==> (?m.
+                               mcomplete m /\
+                               mspace m = (:padic) /\
+                               mtopology m closure_of prational =
+                               (:padic) /\
+                               mtopology m derived_set_of prational =
+                               (:padic) /\
+                               (!x y.
+                                    rational x /\ rational y
+                                    ==> mdist m
+                                        (padic_of_rational x,
+                                         padic_of_rational y) =
+                                        qnorm
+                                        (if prime p then p else 2)
+                                        (real_sub x y))) [176]
+                  proof
+                    let m' be (padic)metric;
+                    assume metric
+                           (IMAGE g s,(\(x,y). mdist m (h x,h y))) =
+                           m' [177];
+                    metric (IMAGE g s,(\(x,y). mdist m (h x,h y))) = m'
+                    ==> (!y.
+                             y IN prational
+                             ==> h y = f (rational_of_padic y))
+                    ==> (!x.
+                             x IN rational
+                             ==> g (f x) = padic_of_rational x)
+                    ==> (!y. g (h y) = y)
+                    ==> (!y. h y IN s)
+                    ==> (!x. x IN s ==> h (g x) = x)
+                    ==> (!x. x IN rational ==> f' (f x) = x)
+                    ==> s =_c (:real)
+                    ==> mtopology (submetric m s) derived_set_of
+                        IMAGE f rational =
+                        s
+                    ==> (!x y.
+                             x IN rational /\ y IN rational
+                             ==> mdist m (f x,f y) =
+                                 (if prime p
+                                  then qnorm p (real_sub x y)
+                                  else qnorm 2 (real_sub x y)))
+                    ==> mtopology m closure_of IMAGE f rational = s
+                    ==> (!x. x IN IMAGE f rational ==> x IN s)
+                    ==> mcomplete (submetric m s)
+                    ==> (!x. x IN s ==> x IN mspace m)
+                    ==> (!x.
+                             x IN s
+                             ==> (!x'.
+                                      x' IN s
+                                      ==> real_le (real_of_num 0)
+                                          (mdist m (x,x')))) /\
+                        (!x.
+                             x IN s
+                             ==> (!x'.
+                                      x' IN s
+                                      ==> (mdist m (x,x') =
+                                           (real_of_num 0)) =
+                                          g x =
+                                          g x')) /\
+                        (!x.
+                             x IN s
+                             ==> (!x'.
+                                      x' IN s
+                                      ==> mdist m (x,x') =
+                                          mdist m (x',x))) /\
+                        (!x.
+                             x IN s
+                             ==> (!x'.
+                                      x' IN s
+                                      ==> (!x''.
+                                               x'' IN s
+                                               ==> real_le
+                                                   (mdist m (x,x''))
+                                                   (real_add
+                                                    (mdist m (x,x'))
+                                                   (mdist m (x',x'')))))) [178]
+                    proof
+                      assume metric
+                             (IMAGE g s,(\(x,y). mdist m (h x,h y))) =
+                             m' [179];
+                      assume !y.
+                                 y IN prational
+                                 ==> h y = f (rational_of_padic y) [180];
+                      assume !x.
+                                 x IN rational
+                                 ==> g (f x) = padic_of_rational x [181];
+                      assume !y. g (h y) = y [182];
+                      assume !y. h y IN s [183];
+                      assume !x. x IN s ==> h (g x) = x [184];
+                      assume !x. x IN rational ==> f' (f x) = x [185];
+                      assume s =_c (:real) [186];
+                      assume mtopology (submetric m s) derived_set_of
+                             IMAGE f rational =
+                             s [187];
+                      assume !x y.
+                                 x IN rational /\ y IN rational
+                                 ==> mdist m (f x,f y) =
+                                     (if prime p
+                                      then qnorm p (real_sub x y)
+                                      else qnorm 2 (real_sub x y)) [188];
+                      assume mtopology m closure_of IMAGE f rational =
+                             s [189];
+                      assume !x. x IN IMAGE f rational ==> x IN s [190];
+                      assume mcomplete (submetric m s) [191];
+                      assume !x. x IN s ==> x IN mspace m [192];
+                      (!x.
+                           x IN s
+                           ==> (!x'. x' IN s ==> (x = x') = g x = g x')) /\
+                      (!x.
+                           x IN s
+                           ==> (!x'.
+                                    x' IN s
+                                    ==> mdist m (x,x') = mdist m (x',x))) [193]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [MDIST_SYM]),4,192,191,190,189,188,187,186,185,184,183,182,181,180,179;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [MDIST_POS_LE; MDIST_0; MDIST_TRIANGLE]),4,192,191,190,189,188,187,186,185,184,183,182,181,180,179,193;
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> real_le (real_of_num 0)
+                                      (mdist m (x,x')))) /\
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> (mdist m (x,x') =
+                                       (real_of_num 0)) =
+                                      g x =
+                                      g x')) /\
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> mdist m (x,x') = mdist m (x',x))) /\
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> (!x''.
+                                           x'' IN s
+                                           ==> real_le
+                                               (mdist m (x,x''))
+                                               (real_add
+                                                (mdist m (x,x'))
+                                               (mdist m (x',x'')))))) [194]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET])),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,178;
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> real_le (real_of_num 0)
+                                      (mdist m (h (g x),h (g x'))))) /\
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> (mdist m (h (g x),h (g x')) =
+                                       (real_of_num 0)) =
+                                      g x =
+                                      g x')) /\
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> mdist m (h (g x),h (g x')) =
+                                      mdist m (h (g x'),h (g x)))) /\
+                    (!x.
+                         x IN s
+                         ==> (!x'.
+                                  x' IN s
+                                  ==> (!x''.
+                                           x'' IN s
+                                           ==> real_le
+                                               (mdist m
+                                               (h (g x),h (g x'')))
+                                               (real_add
+                                                (mdist m
+                                                (h (g x),h (g x')))
+                                               (mdist m
+                                               (h (g x'),h (g x''))))))) [195]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,194;
+                    (!x.
+                         x IN IMAGE g s
+                         ==> (!y.
+                                  y IN IMAGE g s
+                                  ==> real_le (real_of_num 0)
+                                      (mdist m (h x,h y)))) /\
+                    (!x.
+                         x IN IMAGE g s
+                         ==> (!y.
+                                  y IN IMAGE g s
+                                  ==> (mdist m (h x,h y) =
+                                       (real_of_num 0)) =
+                                      x =
+                                      y)) /\
+                    (!x.
+                         x IN IMAGE g s
+                         ==> (!y.
+                                  y IN IMAGE g s
+                                  ==> mdist m (h x,h y) =
+                                      mdist m (h y,h x))) /\
+                    (!x.
+                         x IN IMAGE g s
+                         ==> (!y.
+                                  y IN IMAGE g s
+                                  ==> (!z.
+                                           z IN IMAGE g s
+                                           ==> real_le
+                                               (mdist m (h x,h z))
+                                               (real_add
+                                                (mdist m (h x,h y))
+                                               (mdist m (h y,h z)))))) [196]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_IMAGE]),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,195;
+                    is_metric_space
+                    (IMAGE g s,(\(x,y). mdist m (h x,h y))) [197]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [is_metric_space; IMP_CONJ; RIGHT_FORALL_IMP_THM]),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,196;
+                    (!p1 p2. mdist m' (p1,p2) = mdist m (h p1,h p2))
+                    ==> mspace m' = IMAGE g s
+                    ==> mcomplete m' /\
+                        mspace m' = (:padic) /\
+                        mtopology m' closure_of prational = (:padic) /\
+                        mtopology m' derived_set_of prational =
+                        (:padic) /\
+                        (!x y.
+                             rational x /\ rational y
+                             ==> mdist m'
+                                 (padic_of_rational x,
+                                  padic_of_rational y) =
+                                 qnorm (if prime p then p else 2)
+                                 (real_sub x y)) [198]
+                    proof
+                      assume !p1 p2.
+                                 mdist m' (p1,p2) = mdist m (h p1,h p2) [199];
+                      assume mspace m' = IMAGE g s [200];
+                      (!s'.
+                           (!n. s' n IN s) /\
+                           (!n. s' n IN mspace m) /\
+                           (!e.
+                                real_lt (real_of_num 0) e
+                                ==> (?N.
+                                         !n n'.
+                                             N <= n /\ N <= n'
+                                             ==> real_lt
+                                                 (mdist m (s' n,s' n'))
+                                                 e))
+                           ==> (?x.
+                                    x IN s INTER mspace m /\
+                                    (!e.
+                                         real_lt (real_of_num 0) e
+                                         ==> eventually
+                                             (\x'.
+                                                  s' x' IN
+                                                  s INTER mspace m /\
+                                                  real_lt
+                                                  (mdist m (s' x',x))
+                                                  e)
+                                             sequentially)))
+                      ==> (!s.
+                               (!n. s n IN mspace m') /\
+                               (!e.
+                                    real_lt (real_of_num 0) e
+                                    ==> (?N.
+                                             !n n'.
+                                                 N <= n /\ N <= n'
+                                                 ==> real_lt
+                                                     (mdist m'
+                                                     (s n,s n'))
+                                                     e))
+                               ==> (?x.
+                                        x IN mspace m' /\
+                                        (!e.
+                                             real_lt (real_of_num 0) e
+                                             ==> eventually
+                                                 (\x'.
+                                                      s x' IN mspace m' /\
+                                                      real_lt
+                                                      (mdist m'
+                                                      (s x',x))
+                                                      e)
+                                                 sequentially))) [201]
+                      proof
+                        assume !s'.
+                                   (!n. s' n IN s) /\
+                                   (!n. s' n IN mspace m) /\
+                                   (!e.
+                                        real_lt (real_of_num 0) e
+                                        ==> (?N.
+                                                 !n n'.
+                                                     N <= n /\ N <= n'
+                                                     ==> real_lt
+                                                         (mdist m
+                                                         (s' n,s' n'))
+                                                         e))
+                                   ==> (?x.
+                                            x IN s INTER mspace m /\
+                                            (!e.
+                                                 real_lt
+                                                 (real_of_num 0)
+                                                 e
+                                                 ==> eventually
+                                                     (\x'.
+                                                          s' x' IN
+                                                          s INTER
+                                                          mspace m /\
+                                                          real_lt
+                                                          (mdist m
+                                                          (s' x',x))
+                                                          e)
+                                                     sequentially)) [202];
+                        !x.
+                            (!n. x n IN mspace m') /\
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?N.
+                                          !n n'.
+                                              N <= n /\ N <= n'
+                                              ==> real_lt
+                                                  (mdist m' (x n,x n'))
+                                                  e))
+                            ==> (?x'.
+                                     x' IN mspace m' /\
+                                     (!e.
+                                          real_lt (real_of_num 0) e
+                                          ==> eventually
+                                              (\x''.
+                                                   x x'' IN mspace m' /\
+                                                   real_lt
+                                                   (mdist m'
+                                                   (x x'',x'))
+                                                   e)
+                                              sequentially)) [203]
+                        proof
+                          let x be num->padic;
+                          (!e.
+                               real_lt (real_of_num 0) e
+                               ==> (?N.
+                                        !n n'.
+                                            N <= n /\ N <= n'
+                                            ==> real_lt
+                                                (mdist m' (x n,x n'))
+                                                e))
+                          ==> (!n. x n IN mspace m')
+                          ==> (?x'.
+                                   x' IN mspace m' /\
+                                   (!e.
+                                        real_lt (real_of_num 0) e
+                                        ==> eventually
+                                            (\x''.
+                                                 x x'' IN mspace m' /\
+                                                 real_lt
+                                                 (mdist m' (x x'',x'))
+                                                 e)
+                                            sequentially)) [204]
+                          proof
+                            assume !e.
+                                       real_lt (real_of_num 0) e
+                                       ==> (?N.
+                                                !n n'.
+                                                    N <= n /\ N <= n'
+                                                    ==> real_lt
+                                                        (mdist m'
+                                                        (x n,x n'))
+                                                        e) [205];
+                            assume !n. x n IN mspace m' [206];
+                            (!n. h (x n) IN mspace m) /\
+                            (!e.
+                                 real_lt (real_of_num 0) e
+                                 ==> (?N.
+                                          !n n'.
+                                              N <= n /\ N <= n'
+                                              ==> real_lt
+                                                  (mdist m
+                                                  (h (x n),h (x n')))
+                                                  e)) [207]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205;
+                            !l.
+                                (l IN s /\ l IN mspace m) /\
+                                (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> eventually
+                                         (\x'.
+                                              (h (x x') IN s /\
+                                               h (x x') IN mspace m) /\
+                                              real_lt
+                                              (mdist m (h (x x'),l))
+                                              e)
+                                         sequentially)
+                                ==> l IN s /\
+                                    (!e.
+                                         real_lt (real_of_num 0) e
+                                         ==> eventually
+                                             (\x'.
+                                                  real_lt
+                                                  (mdist m
+                                                  (h (x x'),h (g l)))
+                                                  e)
+                                             sequentially) [208]
+                            proof
+                              let l be real->real;
+                              l IN mspace m
+                              ==> l IN s
+                              ==> (!e.
+                                       real_lt (real_of_num 0) e
+                                       ==> eventually
+                                           (\x'.
+                                                (h (x x') IN s /\
+                                                 h (x x') IN mspace m) /\
+                                                real_lt
+                                                (mdist m (h (x x'),l))
+                                                e)
+                                           sequentially)
+                              ==> l IN s /\
+                                  (!e.
+                                       real_lt (real_of_num 0) e
+                                       ==> eventually
+                                           (\x'.
+                                                real_lt
+                                                (mdist m
+                                                (h (x x'),h (g l)))
+                                                e)
+                                           sequentially) [209]
+                              proof
+                                assume l IN mspace m [210];
+                                assume l IN s [211];
+                                !e.
+                                    (real_lt (real_of_num 0) e
+                                     ==> eventually
+                                         (\x'.
+                                              h (x x') IN mspace m /\
+                                              real_lt
+                                              (mdist m (h (x x'),l))
+                                              e)
+                                         sequentially)
+                                    ==> real_lt (real_of_num 0) e
+                                    ==> eventually
+                                        (\x'.
+                                             real_lt
+                                             (mdist m
+                                             (h (x x'),h (g l)))
+                                             e)
+                                        sequentially [212]
+                                proof
+                                  let e be real;
+                                  !x'.
+                                      (\x'.
+                                           h (x x') IN mspace m /\
+                                           real_lt
+                                           (mdist m (h (x x'),l))
+                                           e)
+                                      x'
+                                      ==> (\x'.
+                                               real_lt
+                                               (mdist m
+                                               (h (x x'),h (g l)))
+                                               e)
+                                          x' [213]
+                                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC [])),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,211,210;
+                                  eventually
+                                  (\x'.
+                                       h (x x') IN mspace m /\
+                                       real_lt (mdist m (h (x x'),l)) e)
+                                  sequentially
+                                  ==> eventually
+                                      (\x'.
+                                           real_lt
+                                           (mdist m (h (x x'),h (g l)))
+                                           e)
+                                      sequentially [214]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO)),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,211,210,213;
+                                  (real_lt (real_of_num 0) e
+                                   ==> real_lt (real_of_num 0) e) /\
+                                  (eventually
+                                   (\x'.
+                                        h (x x') IN mspace m /\
+                                        real_lt (mdist m (h (x x'),l))
+                                        e)
+                                   sequentially
+                                   ==> eventually
+                                       (\x'.
+                                            real_lt
+                                            (mdist m
+                                            (h (x x'),h (g l)))
+                                            e)
+                                       sequentially) [215]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,211,210,214;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_IMP),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,211,210,215;
+                                (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> eventually
+                                         (\x'.
+                                              h (x x') IN mspace m /\
+                                              real_lt
+                                              (mdist m (h (x x'),l))
+                                              e)
+                                         sequentially)
+                                ==> (!e.
+                                         real_lt (real_of_num 0) e
+                                         ==> eventually
+                                             (\x'.
+                                                  real_lt
+                                                  (mdist m
+                                                  (h (x x'),h (g l)))
+                                                  e)
+                                             sequentially) [216]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_FORALL),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,211,210,212;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,211,210,216;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC)),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,209;
+                            !x'.
+                                (x' IN s /\ x' IN mspace m) /\
+                                (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> eventually
+                                         (\x''.
+                                              (h (x x'') IN s /\
+                                               h (x x'') IN mspace m) /\
+                                              real_lt
+                                              (mdist m (h (x x''),x'))
+                                              e)
+                                         sequentially)
+                                ==> x' IN s /\
+                                    (!e.
+                                         real_lt (real_of_num 0) e
+                                         ==> eventually
+                                             (\x''.
+                                                  real_lt
+                                                  (mdist m
+                                                  (h (x x''),h (g x')))
+                                                  e)
+                                             sequentially) [217]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "l:real->real")),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,208;
+                            (?x'.
+                                 (x' IN s /\ x' IN mspace m) /\
+                                 (!e.
+                                      real_lt (real_of_num 0) e
+                                      ==> eventually
+                                          (\x''.
+                                               (h (x x'') IN s /\
+                                                h (x x'') IN mspace m) /\
+                                               real_lt
+                                               (mdist m (h (x x''),x'))
+                                               e)
+                                          sequentially))
+                            ==> (?x'.
+                                     x' IN s /\
+                                     (!e.
+                                          real_lt (real_of_num 0) e
+                                          ==> eventually
+                                              (\x''.
+                                                   real_lt
+                                                   (mdist m
+                                                   (h (x x''),h (g x')))
+                                                   e)
+                                              sequentially)) [218]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,217;
+                            (?x'.
+                                 x' IN s INTER mspace m /\
+                                 (!e.
+                                      real_lt (real_of_num 0) e
+                                      ==> eventually
+                                          (\x''.
+                                               h (x x'') IN
+                                               s INTER mspace m /\
+                                               real_lt
+                                               (mdist m (h (x x''),x'))
+                                               e)
+                                          sequentially))
+                            ==> (?x'.
+                                     x' IN IMAGE g s /\
+                                     (!e.
+                                          real_lt (real_of_num 0) e
+                                          ==> eventually
+                                              (\x''.
+                                                   real_lt
+                                                   (mdist m
+                                                   (h (x x''),h x'))
+                                                   e)
+                                              sequentially)) [219]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXISTS_IN_IMAGE; IN_INTER]),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,218;
+                            ((!n. h (x n) IN mspace m) /\
+                             (!e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?N.
+                                           !n n'.
+                                               N <= n /\ N <= n'
+                                               ==> real_lt
+                                                   (mdist m
+                                                   (h (x n),h (x n')))
+                                                   e))
+                             ==> (?x'.
+                                      x' IN s INTER mspace m /\
+                                      (!e.
+                                           real_lt (real_of_num 0) e
+                                           ==> eventually
+                                               (\x''.
+                                                    h (x x'') IN
+                                                    s INTER mspace m /\
+                                                    real_lt
+                                                    (mdist m
+                                                    (h (x x''),x'))
+                                                    e)
+                                               sequentially)))
+                            ==> (?x'.
+                                     x' IN IMAGE g s /\
+                                     (!e.
+                                          real_lt (real_of_num 0) e
+                                          ==> eventually
+                                              (\x''.
+                                                   real_lt
+                                                   (mdist m
+                                                   (h (x x''),h x'))
+                                                   e)
+                                              sequentially)) [220]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,207,219;
+                            ((!n. (h o x) n IN s) /\
+                             (!n. (h o x) n IN mspace m) /\
+                             (!e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?N.
+                                           !n n'.
+                                               N <= n /\ N <= n'
+                                               ==> real_lt
+                                                   (mdist m
+                                                   ((h o x) n,
+                                                    (h o x) n'))
+                                                   e))
+                             ==> (?x'.
+                                      x' IN s INTER mspace m /\
+                                      (!e.
+                                           real_lt (real_of_num 0) e
+                                           ==> eventually
+                                               (\x''.
+                                                    (h o x) x'' IN
+                                                    s INTER mspace m /\
+                                                    real_lt
+                                                    (mdist m
+                                                    ((h o x) x'',x'))
+                                                    e)
+                                               sequentially)))
+                            ==> (?x'.
+                                     x' IN mspace m' /\
+                                     (!e.
+                                          real_lt (real_of_num 0) e
+                                          ==> eventually
+                                              (\x''.
+                                                   x x'' IN mspace m' /\
+                                                   real_lt
+                                                   (mdist m'
+                                                   (x x'',x'))
+                                                   e)
+                                              sequentially)) [221]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [o_THM]),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,206,205,220;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "(h:padic->real->real) o (x:num->padic)")))),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,202,206,205,221;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (STRIP_TAC),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,202,204;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (X_GEN_TAC (parse_term "x:num->padic")),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,202,203;
+                      (!s'.
+                           (!n. s' n IN s) /\ cauchy_in m s'
+                           ==> (?x.
+                                    x IN mspace (submetric m s) /\
+                                    (!e.
+                                         real_lt (real_of_num 0) e
+                                         ==> eventually
+                                             (\x'.
+                                                  s' x' IN
+                                                  mspace
+                                                  (submetric m s) /\
+                                                  real_lt
+                                                  (mdist
+                                                   (submetric m s)
+                                                  (s' x',x))
+                                                  e)
+                                             sequentially)))
+                      ==> (!s.
+                               cauchy_in m' s
+                               ==> (?x.
+                                        x IN mspace m' /\
+                                        (!e.
+                                             real_lt (real_of_num 0) e
+                                             ==> eventually
+                                                 (\x'.
+                                                      s x' IN mspace m' /\
+                                                      real_lt
+                                                      (mdist m'
+                                                      (s x',x))
+                                                      e)
+                                                 sequentially))) [222]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBMETRIC; cauchy_in]),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,201;
+                      (!s'.
+                           cauchy_in (submetric m s) s'
+                           ==> (?x.
+                                    limit (mtopology (submetric m s))
+                                    s'
+                                    x
+                                    sequentially))
+                      ==> mcomplete m' [223]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CAUCHY_IN_SUBMETRIC; mcomplete; LIMIT_METRIC]),4,10,8,7,6,94,118,142,175,174,173,172,171,177,200,199,222;
+                      mcomplete m' [224]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [mcomplete]))),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199,223;
+                      mspace m' = (:padic) [225]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199;
+                      (!x.
+                           x IN prational
+                           ==> rational_of_padic x IN rational /\
+                               padic_of_rational (rational_of_padic x) =
+                               x)
+                      ==> (!y.
+                               y IN rational
+                               ==> padic_of_rational y IN prational /\
+                                   rational_of_padic
+                                   (padic_of_rational y) =
+                                   y)
+                      ==> prational = IMAGE g (IMAGE f rational) [226]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199;
+                      (!y.
+                           y IN rational
+                           ==> padic_of_rational y IN prational /\
+                               rational_of_padic (padic_of_rational y) =
+                               y)
+                      ==> prational = IMAGE g (IMAGE f rational) [227]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC padic_of_rational),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199,226;
+                      prational = IMAGE g (IMAGE f rational) [228]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC rational_of_padic),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199,227;
+                      mtopology m' derived_set_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic)
+                      ==> mspace m' INTER
+                          (IMAGE g (IMAGE f rational) UNION
+                           mtopology m' derived_set_of
+                           IMAGE g (IMAGE f rational)) =
+                          (:padic) [229]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199;
+                      mtopology m' derived_set_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic)
+                      ==> mtopology m' closure_of
+                          IMAGE g (IMAGE f rational) =
+                          (:padic) [230]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSURE_OF; TOPSPACE_MTOPOLOGY]),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,229;
+                      (:padic) = IMAGE g s [231]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199;
+                      !k.
+                          (k IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x.
+                                         x IN rational /\
+                                         ~(f x = k) /\
+                                         k IN s /\
+                                         f x IN s /\
+                                         real_lt (mdist m (k,f x)) r))) =
+                          (k IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x.
+                                         x IN rational /\
+                                         ~(g (f x) = g k) /\
+                                         g k IN IMAGE g s /\
+                                         g (f x) IN IMAGE g s /\
+                                         real_lt
+                                         (mdist m
+                                         (h (g k),h (g (f x))))
+                                         r))) [232]
+                      proof
+                        let k be real->real;
+                        k IN s
+                        ==> (k IN s /\
+                             (!r.
+                                  real_lt (real_of_num 0) r
+                                  ==> (?x.
+                                           x IN rational /\
+                                           ~(f x = k) /\
+                                           k IN s /\
+                                           f x IN s /\
+                                           real_lt (mdist m (k,f x)) r))) =
+                            (k IN s /\
+                             (!r.
+                                  real_lt (real_of_num 0) r
+                                  ==> (?x.
+                                           x IN rational /\
+                                           ~(g (f x) = g k) /\
+                                           g k IN IMAGE g s /\
+                                           g (f x) IN IMAGE g s /\
+                                           real_lt
+                                           (mdist m
+                                           (h (g k),h (g (f x))))
+                                           r))) [233]
+                        proof
+                          assume k IN s [234];
+                          !r.
+                              (\r.
+                                   real_lt (real_of_num 0) r
+                                   ==> (?x.
+                                            x IN rational /\
+                                            ~(f x = k) /\
+                                            f x IN s /\
+                                            real_lt (mdist m (k,f x)) r))
+                              r =
+                              (\r.
+                                   real_lt (real_of_num 0) r
+                                   ==> (?x.
+                                            x IN rational /\
+                                            ~(g (f x) = g k) /\
+                                            g k IN IMAGE g s /\
+                                            g (f x) IN IMAGE g s /\
+                                            real_lt
+                                            (mdist m
+                                            (h (g k),h (g (f x))))
+                                            r))
+                              r [235]
+                          proof
+                            let r be real;
+                            real_lt (real_of_num 0) r
+                            ==> (\r.
+                                     real_lt (real_of_num 0) r
+                                     ==> (?x.
+                                              x IN rational /\
+                                              ~(f x = k) /\
+                                              f x IN s /\
+                                              real_lt (mdist m (k,f x))
+                                              r))
+                                r =
+                                (\r.
+                                     real_lt (real_of_num 0) r
+                                     ==> (?x.
+                                              x IN rational /\
+                                              ~(g (f x) = g k) /\
+                                              g k IN IMAGE g s /\
+                                              g (f x) IN IMAGE g s /\
+                                              real_lt
+                                              (mdist m
+                                              (h (g k),h (g (f x))))
+                                              r))
+                                r [236]
+                            proof
+                              assume real_lt (real_of_num 0) r [237];
+                              !x.
+                                  (x IN rational /\
+                                   ~(f x = k) /\
+                                   f x IN s /\
+                                   real_lt (mdist m (k,f x)) r) =
+                                  (x IN rational /\
+                                   ~(g (f x) = g k) /\
+                                   g k IN IMAGE g s /\
+                                   g (f x) IN IMAGE g s /\
+                                   real_lt
+                                   (mdist m (h (g k),h (g (f x))))
+                                   r) [238]
+                              proof
+                                let x be real;
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,237;
+                              (\x.
+                                   x IN rational /\
+                                   ~(f x = k) /\
+                                   f x IN s /\
+                                   real_lt (mdist m (k,f x)) r) =
+                              (\x.
+                                   x IN rational /\
+                                   ~(g (f x) = g k) /\
+                                   g k IN IMAGE g s /\
+                                   g (f x) IN IMAGE g s /\
+                                   real_lt
+                                   (mdist m (h (g k),h (g (f x))))
+                                   r) [239]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABS_TAC),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,237,238;
+                              (?x.
+                                   x IN rational /\
+                                   ~(f x = k) /\
+                                   f x IN s /\
+                                   real_lt (mdist m (k,f x)) r) =
+                              (?x.
+                                   x IN rational /\
+                                   ~(g (f x) = g k) /\
+                                   g k IN IMAGE g s /\
+                                   g (f x) IN IMAGE g s /\
+                                   real_lt
+                                   (mdist m (h (g k),h (g (f x))))
+                                   r) [240]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,237,239;
+                            qed
+                              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,237,240;
+                            ~real_lt (real_of_num 0) r
+                            ==> (\r.
+                                     real_lt (real_of_num 0) r
+                                     ==> (?x.
+                                              x IN rational /\
+                                              ~(f x = k) /\
+                                              f x IN s /\
+                                              real_lt (mdist m (k,f x))
+                                              r))
+                                r =
+                                (\r.
+                                     real_lt (real_of_num 0) r
+                                     ==> (?x.
+                                              x IN rational /\
+                                              ~(g (f x) = g k) /\
+                                              g k IN IMAGE g s /\
+                                              g (f x) IN IMAGE g s /\
+                                              real_lt
+                                              (mdist m
+                                              (h (g k),h (g (f x))))
+                                              r))
+                                r [241]
+                            proof
+                              assume ~real_lt (real_of_num 0) r [242];
+                            qed
+                              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [])),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,242;
+                          qed
+                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "&0 < r"))),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,236,241;
+                          !x.
+                              (\r.
+                                   real_lt (real_of_num 0) r
+                                   ==> (?x.
+                                            x IN rational /\
+                                            ~(f x = k) /\
+                                            f x IN s /\
+                                            real_lt (mdist m (k,f x)) r))
+                              x =
+                              (\r.
+                                   real_lt (real_of_num 0) r
+                                   ==> (?x.
+                                            x IN rational /\
+                                            ~(g (f x) = g k) /\
+                                            g k IN IMAGE g s /\
+                                            g (f x) IN IMAGE g s /\
+                                            real_lt
+                                            (mdist m
+                                            (h (g k),h (g (f x))))
+                                            r))
+                              x [243]
+                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "r:real"))),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,235;
+                          (\r.
+                               real_lt (real_of_num 0) r
+                               ==> (?x.
+                                        x IN rational /\
+                                        ~(f x = k) /\
+                                        f x IN s /\
+                                        real_lt (mdist m (k,f x)) r)) =
+                          (\r.
+                               real_lt (real_of_num 0) r
+                               ==> (?x.
+                                        x IN rational /\
+                                        ~(g (f x) = g k) /\
+                                        g k IN IMAGE g s /\
+                                        g (f x) IN IMAGE g s /\
+                                        real_lt
+                                        (mdist m (h (g k),h (g (f x))))
+                                        r)) [244]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC I [FUN_EQ_THM]),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,243;
+                          (!r.
+                               real_lt (real_of_num 0) r
+                               ==> (?x.
+                                        x IN rational /\
+                                        ~(f x = k) /\
+                                        f x IN s /\
+                                        real_lt (mdist m (k,f x)) r)) =
+                          (!r.
+                               real_lt (real_of_num 0) r
+                               ==> (?x.
+                                        x IN rational /\
+                                        ~(g (f x) = g k) /\
+                                        g k IN IMAGE g s /\
+                                        g (f x) IN IMAGE g s /\
+                                        real_lt
+                                        (mdist m (h (g k),h (g (f x))))
+                                        r)) [245]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,244;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,8,7,6,118,142,175,174,173,177,200,199,234,245;
+                        ~(k IN s)
+                        ==> (k IN s /\
+                             (!r.
+                                  real_lt (real_of_num 0) r
+                                  ==> (?x.
+                                           x IN rational /\
+                                           ~(f x = k) /\
+                                           k IN s /\
+                                           f x IN s /\
+                                           real_lt (mdist m (k,f x)) r))) =
+                            (k IN s /\
+                             (!r.
+                                  real_lt (real_of_num 0) r
+                                  ==> (?x.
+                                           x IN rational /\
+                                           ~(g (f x) = g k) /\
+                                           g k IN IMAGE g s /\
+                                           g (f x) IN IMAGE g s /\
+                                           real_lt
+                                           (mdist m
+                                           (h (g k),h (g (f x))))
+                                           r))) [246]
+                        proof
+                          assume ~(k IN s) [247];
+                        qed
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,10,9,8,7,6,118,142,175,174,173,177,200,199,247;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(k:real->real) IN s")),4,10,9,8,7,6,118,142,175,174,173,177,200,199,233,246;
+                      !x.
+                          (x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(f x' = x) /\
+                                         x IN s /\
+                                         f x' IN s /\
+                                         real_lt (mdist m (x,f x')) r))) =
+                          (x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(g (f x') = g x) /\
+                                         g x IN IMAGE g s /\
+                                         g (f x') IN IMAGE g s /\
+                                         real_lt
+                                         (mdist m
+                                         (h (g x),h (g (f x'))))
+                                         r))) [248]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "k:real->real")),4,10,9,8,7,6,118,142,175,174,173,177,200,199,232;
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(f x' = x) /\
+                                         x IN s /\
+                                         f x' IN s /\
+                                         real_lt (mdist m (x,f x')) r))} =
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(g (f x') = g x) /\
+                                         g x IN IMAGE g s /\
+                                         g (f x') IN IMAGE g s /\
+                                         real_lt
+                                         (mdist m
+                                         (h (g x),h (g (f x'))))
+                                         r))} [249]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM]),4,10,9,8,7,6,118,142,175,174,173,177,200,199,248;
+                      (=)
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(f x' = x) /\
+                                         x IN s /\
+                                         f x' IN s /\
+                                         real_lt (mdist m (x,f x')) r))} =
+                      (=)
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(g (f x') = g x) /\
+                                         g x IN IMAGE g s /\
+                                         g (f x') IN IMAGE g s /\
+                                         real_lt
+                                         (mdist m
+                                         (h (g x),h (g (f x'))))
+                                         r))} [250]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,10,9,8,7,6,118,142,175,174,173,177,200,199,249;
+                      ({x | x IN s /\
+                            (!r.
+                                 real_lt (real_of_num 0) r
+                                 ==> (?x'.
+                                          x' IN rational /\
+                                          ~(f x' = x) /\
+                                          x IN s /\
+                                          f x' IN s /\
+                                          real_lt (mdist m (x,f x')) r))} =
+                       s) =
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(g (f x') = g x) /\
+                                         g x IN IMAGE g s /\
+                                         g (f x') IN IMAGE g s /\
+                                         real_lt
+                                         (mdist m
+                                         (h (g x),h (g (f x'))))
+                                         r))} =
+                      s [251]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_THM_TAC),4,10,9,8,7,6,118,142,175,174,173,177,200,199,250;
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(f x' = x) /\
+                                         x IN s /\
+                                         f x' IN s /\
+                                         real_lt (mdist m (x,f x')) r))} =
+                      s
+                      ==> {x | x IN s /\
+                               (!r.
+                                    real_lt (real_of_num 0) r
+                                    ==> (?x'.
+                                             x' IN rational /\
+                                             ~(g (f x') = g x) /\
+                                             g x IN IMAGE g s /\
+                                             g (f x') IN IMAGE g s /\
+                                             real_lt
+                                             (mdist m
+                                             (h (g x),h (g (f x'))))
+                                             r))} =
+                          s [252]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),4,10,9,8,7,6,118,142,175,174,173,177,200,199,251;
+                      {x | x IN s INTER mspace m /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?x'.
+                                         x' IN rational /\
+                                         ~(f x' = x) /\
+                                         x IN s INTER mspace m /\
+                                         f x' IN s INTER mspace m /\
+                                         real_lt (mdist m (x,f x')) r))} =
+                      s
+                      ==> {x | x IN s /\
+                               (!r.
+                                    real_lt (real_of_num 0) r
+                                    ==> (?x'.
+                                             x' IN rational /\
+                                             ~(g (f x') = g x) /\
+                                             g x IN IMAGE g s /\
+                                             g (f x') IN IMAGE g s /\
+                                             real_lt
+                                             (mdist m
+                                             (h (g x),h (g (f x'))))
+                                             r))} =
+                          s [253]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SET_RULE (parse_term "s SUBSET m ==> s INTER m = s")]),4,10,9,8,7,6,118,142,175,174,173,177,200,199,252;
+                      {x | x IN s INTER mspace m /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?y.
+                                         y IN IMAGE f rational /\
+                                         ~(y = x) /\
+                                         x IN s INTER mspace m /\
+                                         y IN s INTER mspace m /\
+                                         real_lt (mdist m (x,y)) r))} =
+                      s
+                      ==> {x | x IN s /\
+                               (!r.
+                                    real_lt (real_of_num 0) r
+                                    ==> (?y.
+                                             y IN
+                                             IMAGE g (IMAGE f rational) /\
+                                             ~(y = g x) /\
+                                             g x IN IMAGE g s /\
+                                             y IN IMAGE g s /\
+                                             real_lt
+                                             (mdist m (h (g x),h y))
+                                             r))} =
+                          s [254]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXISTS_IN_IMAGE; IN_MBALL; SUBMETRIC]),4,10,9,8,7,6,118,142,175,174,173,177,200,199,253;
+                      {x | x IN s INTER mspace m /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?y.
+                                         ~(y = x) /\
+                                         y IN IMAGE f rational /\
+                                         x IN s INTER mspace m /\
+                                         y IN s INTER mspace m /\
+                                         real_lt (mdist m (x,y)) r))} =
+                      s
+                      ==> {x | x IN s /\
+                               (!r.
+                                    real_lt (real_of_num 0) r
+                                    ==> (?y.
+                                             ~(y = g x) /\
+                                             y IN
+                                             IMAGE g (IMAGE f rational) /\
+                                             g x IN IMAGE g s /\
+                                             y IN IMAGE g s /\
+                                             real_lt
+                                             (mdist m (h (g x),h y))
+                                             r))} =
+                          s [255]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p /\\ q /\\ r <=> q /\\ p /\\ r")]),4,10,9,8,7,6,118,142,175,174,173,177,200,199,254;
+                      {x | x IN mspace (submetric m s) /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?y.
+                                         ~(y = x) /\
+                                         y IN IMAGE f rational /\
+                                         y IN
+                                         mball (submetric m s) (x,r)))} =
+                      s
+                      ==> {x | x IN s /\
+                               (!r.
+                                    real_lt (real_of_num 0) r
+                                    ==> (?y.
+                                             ~(y = g x) /\
+                                             y IN
+                                             IMAGE g (IMAGE f rational) /\
+                                             y IN mball m' (g x,r)))} =
+                          s [256]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBMETRIC; IN_MBALL]),4,10,9,8,7,6,118,142,175,174,173,177,200,199,255;
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?y.
+                                         ~(y = g x) /\
+                                         y IN
+                                         IMAGE g (IMAGE f rational) /\
+                                         y IN mball m' (g x,r)))} =
+                      s [257]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (GEN_REWRITE_RULE LAND_CONV [METRIC_DERIVED_SET_OF]))),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,256;
+                      IMAGE g
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?y.
+                                         ~(y = g x) /\
+                                         y IN
+                                         IMAGE g (IMAGE f rational) /\
+                                         y IN mball m' (g x,r)))} =
+                      IMAGE g s [258]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,257;
+                      IMAGE g
+                      {x | x IN s /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?y.
+                                         ~(y = g x) /\
+                                         y IN
+                                         IMAGE g (IMAGE f rational) /\
+                                         y IN mball m' (g x,r)))} =
+                      (:padic) [259] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(:padic) = IMAGE (g:(real->real)->padic) s")
+  SUBST1_TAC),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,231,258;
+                      {x | x IN mspace m' /\
+                           (!r.
+                                real_lt (real_of_num 0) r
+                                ==> (?y.
+                                         ~(y = x) /\
+                                         y IN
+                                         IMAGE g (IMAGE f rational) /\
+                                         y IN mball m' (x,r)))} =
+                      (:padic) [260]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [SET_RULE
+     (parse_term
+        "{y | y IN IMAGE f s /\\ P y} =\n          IMAGE f {x | x IN s /\\ P(f x)}")]),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,259;
+                      mtopology m' derived_set_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic) [261]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [METRIC_DERIVED_SET_OF]),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,260;
+                      !x y.
+                          rational x /\ rational y
+                          ==> mdist m' (g (f x),g (f y)) =
+                              qnorm (if prime p then p else 2)
+                              (real_sub x y) [262]
+                      proof
+                        let x y be real;
+                        rational y
+                        ==> rational x
+                        ==> mdist m' (g (f x),g (f y)) =
+                            qnorm (if prime p then p else 2)
+                            (real_sub x y) [263]
+                        proof
+                          assume rational y [264];
+                          assume rational x [265];
+                          prime p
+                          ==> (x IN rational /\ y IN rational
+                               ==> mdist m (f x,f y) =
+                                   qnorm p (real_sub x y))
+                          ==> mdist m' (g (f x),g (f y)) =
+                              qnorm (if T then p else 2) (real_sub x y) [266]
+                          proof
+                            assume prime p [267];
+                            (x IN rational /\ y IN rational
+                             ==> mdist m (f x,f y) =
+                                 qnorm p (real_sub x y))
+                            ==> mdist m (h (g (f x)),h (g (f y))) =
+                                qnorm p (real_sub x y) [268]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,94,118,142,175,174,173,177,200,199,265,264,267;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,8,7,94,118,142,175,174,173,177,200,199,265,264,267,268;
+                          ~prime p
+                          ==> (x IN rational /\ y IN rational
+                               ==> mdist m (f x,f y) =
+                                   qnorm 2 (real_sub x y))
+                          ==> mdist m' (g (f x),g (f y)) =
+                              qnorm (if F then p else 2) (real_sub x y) [269]
+                          proof
+                            assume ~prime p [270];
+                            (x IN rational /\ y IN rational
+                             ==> mdist m (f x,f y) =
+                                 qnorm 2 (real_sub x y))
+                            ==> mdist m (h (g (f x)),h (g (f y))) =
+                                qnorm 2 (real_sub x y) [271]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,10,9,8,7,94,118,142,175,174,173,177,200,199,265,264,270;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,8,7,94,118,142,175,174,173,177,200,199,265,264,270,271;
+                          (x IN rational /\ y IN rational
+                           ==> mdist m (f x,f y) =
+                               (if prime p
+                                then qnorm p (real_sub x y)
+                                else qnorm 2 (real_sub x y)))
+                          ==> mdist m' (g (f x),g (f y)) =
+                              qnorm (if prime p then p else 2)
+                              (real_sub x y) [272]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),4,10,9,8,7,94,118,142,175,174,173,177,200,199,265,264,266,269;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:real"; parse_term "y:real"]))),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,265,264,272;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,263;
+                      (mtopology m' derived_set_of
+                       IMAGE g (IMAGE f rational) =
+                       (:padic)
+                       ==> mtopology m' closure_of
+                           IMAGE g (IMAGE f rational) =
+                           (:padic)) /\
+                      mtopology m' derived_set_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic) /\
+                      (!x y.
+                           rational x /\ rational y
+                           ==> mdist m' (g (f x),g (f y)) =
+                               qnorm (if prime p then p else 2)
+                               (real_sub x y)) [273]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,230,261,262;
+                      mtopology m' closure_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic) /\
+                      mtopology m' derived_set_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic) /\
+                      (!x y.
+                           rational x /\ rational y
+                           ==> mdist m' (g (f x),g (f y)) =
+                               qnorm (if prime p then p else 2)
+                               (real_sub x y)) [274]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "(q ==> p) /\\ q /\\ r ==> p /\\ q /\\ r"))),4,10,9,8,7,6,94,118,142,175,174,173,177,200,199,273;
+                      (!x.
+                           rational x ==> g (f x) = padic_of_rational x)
+                      ==> mtopology m' closure_of
+                          IMAGE g (IMAGE f rational) =
+                          (:padic) /\
+                          mtopology m' derived_set_of
+                          IMAGE g (IMAGE f rational) =
+                          (:padic) /\
+                          (!x y.
+                               rational x /\ rational y
+                               ==> mdist m'
+                                   (padic_of_rational x,
+                                    padic_of_rational y) =
+                                   qnorm (if prime p then p else 2)
+                                   (real_sub x y)) [275]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> SIMP_TAC [GSYM th])),4,10,9,8,7,6,94,118,142,175,174,173,171,177,200,199,274;
+                      (!x.
+                           x IN rational
+                           ==> g (f x) = padic_of_rational x)
+                      ==> mtopology m' closure_of
+                          IMAGE g (IMAGE f rational) =
+                          (:padic) /\
+                          mtopology m' derived_set_of
+                          IMAGE g (IMAGE f rational) =
+                          (:padic) /\
+                          (!x y.
+                               rational x /\ rational y
+                               ==> mdist m'
+                                   (padic_of_rational x,
+                                    padic_of_rational y) =
+                                   qnorm (if prime p then p else 2)
+                                   (real_sub x y)) [276]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN]),4,10,9,8,7,6,94,118,142,175,174,173,171,177,200,199,275;
+                      mtopology m' closure_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic) /\
+                      mtopology m' derived_set_of
+                      IMAGE g (IMAGE f rational) =
+                      (:padic) /\
+                      (!x y.
+                           rational x /\ rational y
+                           ==> mdist m'
+                               (padic_of_rational x,
+                                padic_of_rational y) =
+                               qnorm (if prime p then p else 2)
+                               (real_sub x y)) [277]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term
+     "!x. x IN rational\n          ==> g ((f:real->real->real) x) = padic_of_rational x")),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199,276;
+                      mtopology m' closure_of prational = (:padic) /\
+                      mtopology m' derived_set_of prational = (:padic) /\
+                      (!x y.
+                           rational x /\ rational y
+                           ==> mdist m'
+                               (padic_of_rational x,
+                                padic_of_rational y) =
+                               qnorm (if prime p then p else 2)
+                               (real_sub x y)) [278]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "prational = IMAGE (g:(real->real)->padic)\n                        (IMAGE (f:real->real->real) rational)")
+  SUBST1_TAC),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199,228,277;
+                      mspace m' = (:padic) /\
+                      mtopology m' closure_of prational = (:padic) /\
+                      mtopology m' derived_set_of prational = (:padic) /\
+                      (!x y.
+                           rational x /\ rational y
+                           ==> mdist m'
+                               (padic_of_rational x,
+                                padic_of_rational y) =
+                               qnorm (if prime p then p else 2)
+                               (real_sub x y)) [279]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199,225,278;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,200,199,224,279;
+                    mspace m' = IMAGE g s /\
+                    (!p1 p2. mdist m' (p1,p2) = mdist m (h p1,h p2))
+                    ==> mcomplete m' /\
+                        mspace m' = (:padic) /\
+                        mtopology m' closure_of prational = (:padic) /\
+                        mtopology m' derived_set_of prational =
+                        (:padic) /\
+                        (!x y.
+                             rational x /\ rational y
+                             ==> mdist m'
+                                 (padic_of_rational x,
+                                  padic_of_rational y) =
+                                 qnorm (if prime p then p else 2)
+                                 (real_sub x y)) [280]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,198;
+                    mspace m' = IMAGE g s /\
+                    (!x. mdist m' x = (\(x,y). mdist m (h x,h y)) x)
+                    ==> mcomplete m' /\
+                        mspace m' = (:padic) /\
+                        mtopology m' closure_of prational = (:padic) /\
+                        mtopology m' derived_set_of prational =
+                        (:padic) /\
+                        (!x y.
+                             rational x /\ rational y
+                             ==> mdist m'
+                                 (padic_of_rational x,
+                                  padic_of_rational y) =
+                                 qnorm (if prime p then p else 2)
+                                 (real_sub x y)) [281]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_PAIR_THM]),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,280;
+                    mspace m' = IMAGE g s /\
+                    mdist m' = (\(x,y). mdist m (h x,h y))
+                    ==> mcomplete m' /\
+                        mspace m' = (:padic) /\
+                        mtopology m' closure_of prational = (:padic) /\
+                        mtopology m' derived_set_of prational =
+                        (:padic) /\
+                        (!x y.
+                             rational x /\ rational y
+                             ==> mdist m'
+                                 (padic_of_rational x,
+                                  padic_of_rational y) =
+                                 qnorm (if prime p then p else 2)
+                                 (real_sub x y)) [282]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [FUN_EQ_THM]),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,281;
+                    (is_metric_space
+                     (IMAGE g s,(\(x,y). mdist m (h x,h y)))
+                     ==> mspace m' = IMAGE g s /\
+                         mdist m' = (\(x,y). mdist m (h x,h y)))
+                    ==> mcomplete m' /\
+                        mspace m' = (:padic) /\
+                        mtopology m' closure_of prational = (:padic) /\
+                        mtopology m' derived_set_of prational =
+                        (:padic) /\
+                        (!x y.
+                             rational x /\ rational y
+                             ==> mdist m'
+                                 (padic_of_rational x,
+                                  padic_of_rational y) =
+                                 qnorm (if prime p then p else 2)
+                                 (real_sub x y)) [283]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,197,282;
+                    (is_metric_space
+                     (IMAGE g s,(\(x,y). mdist m (h x,h y)))
+                     ==> mspace
+                         (metric
+                         (IMAGE g s,(\(x,y). mdist m (h x,h y)))) =
+                         IMAGE g s /\
+                         mdist
+                         (metric
+                         (IMAGE g s,(\(x,y). mdist m (h x,h y)))) =
+                         (\(x,y). mdist m (h x,h y)))
+                    ==> mcomplete m' /\
+                        mspace m' = (:padic) /\
+                        mtopology m' closure_of prational = (:padic) /\
+                        mtopology m' derived_set_of prational =
+                        (:padic) /\
+                        (!x y.
+                             rational x /\ rational y
+                             ==> mdist m'
+                                 (padic_of_rational x,
+                                  padic_of_rational y) =
+                                 qnorm (if prime p then p else 2)
+                                 (real_sub x y)) [284]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,283;
+                    mcomplete m' /\
+                    mspace m' = (:padic) /\
+                    mtopology m' closure_of prational = (:padic) /\
+                    mtopology m' derived_set_of prational = (:padic) /\
+                    (!x y.
+                         rational x /\ rational y
+                         ==> mdist m'
+                             (padic_of_rational x,padic_of_rational y) =
+                             qnorm (if prime p then p else 2)
+                             (real_sub x y)) [285]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "IMAGE (g:(real->real)->padic) s";
+     parse_term "\\(x,y). mdist m ((h:padic->real->real) x,h y)"] METRIC)),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,284;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "m':padic metric")),4,10,9,8,7,6,94,118,142,175,174,173,172,171,177,285;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "m' = metric(IMAGE (g:(real->real)->padic) s,\n                   (\\(x,y). mdist m ((h:padic->real->real) x,h y)))")),4,10,9,8,7,6,94,118,142,175,174,173,172,171,176;
+                (!x. x IN s ==> h (g x) = x) /\
+                ((!y. h y IN s) /\ (!y. g (h y) = y)) /\
+                (!x. x IN rational ==> g (f x) = padic_of_rational x) /\
+                (!y. y IN prational ==> h y = f (rational_of_padic y))
+                ==> (?m.
+                         mcomplete m /\
+                         mspace m = (:padic) /\
+                         mtopology m closure_of prational = (:padic) /\
+                         mtopology m derived_set_of prational =
+                         (:padic) /\
+                         (!x y.
+                              rational x /\ rational y
+                              ==> mdist m
+                                  (padic_of_rational x,
+                                   padic_of_rational y) =
+                                  qnorm (if prime p then p else 2)
+                                  (real_sub x y))) [286]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,10,9,8,7,6,94,118,142,170;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FORALL_AND_THM; o_THM]),4,10,9,8,7,6,94,118,142,286;
+              !f'' g'.
+                  (!x. x IN s ==> g' (f'' x) = x) /\
+                  (!y. g' y IN s /\ f'' (g' y) = y) /\
+                  (!x.
+                       x IN rational
+                       ==> f'' (f x) = (padic_of_rational o f') (f x)) /\
+                  (!y.
+                       y IN prational
+                       ==> g' y = (f o rational_of_padic) y)
+                  ==> (?m.
+                           mcomplete m /\
+                           mspace m = (:padic) /\
+                           mtopology m closure_of prational = (:padic) /\
+                           mtopology m derived_set_of prational =
+                           (:padic) /\
+                           (!x y.
+                                rational x /\ rational y
+                                ==> mdist m
+                                    (padic_of_rational x,
+                                     padic_of_rational y) =
+                                    qnorm (if prime p then p else 2)
+                                    (real_sub x y))) [287]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "g:(real->real)->padic"; parse_term "h:padic->(real->real)"]),4,10,9,8,7,6,94,118,142,169;
+              (?f'' g'.
+                   (!x. x IN s ==> g' (f'' x) = x) /\
+                   (!y. g' y IN s /\ f'' (g' y) = y) /\
+                   (!x.
+                        x IN IMAGE f rational
+                        ==> f'' x = (padic_of_rational o f') x) /\
+                   (!y.
+                        y IN prational
+                        ==> g' y = (f o rational_of_padic) y))
+              ==> (?m.
+                       mcomplete m /\
+                       mspace m = (:padic) /\
+                       mtopology m closure_of prational = (:padic) /\
+                       mtopology m derived_set_of prational = (:padic) /\
+                       (!x y.
+                            rational x /\ rational y
+                            ==> mdist m
+                                (padic_of_rational x,
+                                 padic_of_rational y) =
+                                qnorm (if prime p then p else 2)
+                                (real_sub x y))) [288]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM; FORALL_IN_IMAGE; IN_UNIV]),4,10,9,8,7,6,94,118,142,287;
+              (s DIFF IMAGE f rational =_c (:padic) DIFF prational /\
+               (!x.
+                    x IN IMAGE f rational
+                    ==> (padic_of_rational o f') x IN prational /\
+                        (f o rational_of_padic)
+                        ((padic_of_rational o f') x) =
+                        x) /\
+               (!y.
+                    y IN prational
+                    ==> (f o rational_of_padic) y IN IMAGE f rational /\
+                        (padic_of_rational o f')
+                        ((f o rational_of_padic) y) =
+                        y)
+               ==> (?f'' g'.
+                        (!x. x IN s ==> g' (f'' x) = x) /\
+                        (!y. g' y IN s /\ f'' (g' y) = y) /\
+                        (!x.
+                             x IN IMAGE f rational
+                             ==> f'' x = (padic_of_rational o f') x) /\
+                        (!y.
+                             y IN prational
+                             ==> g' y = (f o rational_of_padic) y)))
+              ==> (?m.
+                       mcomplete m /\
+                       mspace m = (:padic) /\
+                       mtopology m closure_of prational = (:padic) /\
+                       mtopology m derived_set_of prational = (:padic) /\
+                       (!x y.
+                            rational x /\ rational y
+                            ==> mdist m
+                                (padic_of_rational x,
+                                 padic_of_rational y) =
+                                qnorm (if prime p then p else 2)
+                                (real_sub x y))) [289]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,10,9,8,7,6,94,118,142,168,288;
+              (IMAGE f rational SUBSET s /\
+               prational SUBSET (:padic) /\
+               s DIFF IMAGE f rational =_c (:padic) DIFF prational /\
+               (!x.
+                    x IN IMAGE f rational
+                    ==> (padic_of_rational o f') x IN prational /\
+                        (f o rational_of_padic)
+                        ((padic_of_rational o f') x) =
+                        x) /\
+               (!y.
+                    y IN prational
+                    ==> (f o rational_of_padic) y IN IMAGE f rational /\
+                        (padic_of_rational o f')
+                        ((f o rational_of_padic) y) =
+                        y)
+               ==> (?f'' g'.
+                        (!x.
+                             x IN s
+                             ==> f'' x IN (:padic) /\ g' (f'' x) = x) /\
+                        (!y.
+                             y IN (:padic)
+                             ==> g' y IN s /\ f'' (g' y) = y) /\
+                        (!x.
+                             x IN IMAGE f rational
+                             ==> f'' x = (padic_of_rational o f') x) /\
+                        (!y.
+                             y IN prational
+                             ==> g' y = (f o rational_of_padic) y)))
+              ==> (?m.
+                       mcomplete m /\
+                       mspace m = (:padic) /\
+                       mtopology m closure_of prational = (:padic) /\
+                       mtopology m derived_set_of prational = (:padic) /\
+                       (!x y.
+                            rational x /\ rational y
+                            ==> mdist m
+                                (padic_of_rational x,
+                                 padic_of_rational y) =
+                                qnorm (if prime p then p else 2)
+                                (real_sub x y))) [290]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_UNIV; SUBSET_UNIV]),4,10,9,8,7,6,94,118,142,289;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "padic_of_rational o (f':(real->real)->real)";
+     parse_term "(f:real->real->real) o rational_of_padic";
+     parse_term "IMAGE (f:real->real->real) rational";
+     parse_term "s:(real->real)->bool";
+     parse_term "prational";
+     parse_term "(:padic)"] EQ_C_BIJECTIONS_EXTEND)),4,10,9,8,7,6,94,118,142,290;
+            (?g. !x. x IN rational ==> g (f x) = x)
+            ==> (?m.
+                     mcomplete m /\
+                     mspace m = (:padic) /\
+                     mtopology m closure_of prational = (:padic) /\
+                     mtopology m derived_set_of prational = (:padic) /\
+                     (!x y.
+                          rational x /\ rational y
+                          ==> mdist m
+                              (padic_of_rational x,padic_of_rational y) =
+                              qnorm (if prime p then p else 2)
+                              (real_sub x y))) [291]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "f':(real->real)->real"))),4,10,9,8,7,6,94,118,141;
+            ((!x y.
+                  x IN rational /\ y IN rational /\ f x = f y ==> x = y)
+             ==> (?g. !x. x IN rational ==> g (f x) = x))
+            ==> (?m.
+                     mcomplete m /\
+                     mspace m = (:padic) /\
+                     mtopology m closure_of prational = (:padic) /\
+                     mtopology m derived_set_of prational = (:padic) /\
+                     (!x y.
+                          rational x /\ rational y
+                          ==> mdist m
+                              (padic_of_rational x,padic_of_rational y) =
+                              qnorm (if prime p then p else 2)
+                              (real_sub x y))) [292]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,10,9,8,7,6,94,118,119,291;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (fst
+     (EQ_IMP_RULE
+        (ISPECL [parse_term "f:real->real->real"; parse_term "rational"]
+           INJECTIVE_ON_LEFT_INVERSE)))),4,10,9,8,7,6,94,118,292;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(s:(real->real)->bool) =_c (:real)") ASSUME_TAC),4,10,9,8,7,6,94,116,117;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "mtopology (submetric m s) derived_set_of\n                (IMAGE f rational):(real->real)->bool = s")
+  ASSUME_TAC),4,10,9,8,7,6,92,93;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),4,5;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (ABBREV_TAC (parse_term "m = funspace rational real_euclidean_metric")),3;
+  (?s f.
+       s SUBSET
+       mspace
+       (funspace (mspace (qadic_metric p)) real_euclidean_metric) /\
+       mcomplete
+       (submetric
+        (funspace (mspace (qadic_metric p)) real_euclidean_metric)
+       s) /\
+       IMAGE f (mspace (qadic_metric p)) SUBSET s /\
+       mtopology
+       (funspace (mspace (qadic_metric p)) real_euclidean_metric) closure_of
+       IMAGE f (mspace (qadic_metric p)) =
+       s /\
+       (!x y.
+            x IN mspace (qadic_metric p) /\
+            y IN mspace (qadic_metric p)
+            ==> mdist
+                (funspace (mspace (qadic_metric p))
+                real_euclidean_metric)
+                (f x,f y) =
+                mdist (qadic_metric p) (x,y)))
+  ==> (?m.
+           mcomplete m /\
+           mspace m = (:padic) /\
+           mtopology m closure_of prational = (:padic) /\
+           mtopology m derived_set_of prational = (:padic) /\
+           (!x y.
+                rational x /\ rational y
+                ==> mdist m (padic_of_rational x,padic_of_rational y) =
+                    qnorm (if prime p then p else 2) (real_sub x y))) [293]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [QADIC_METRIC; LEFT_IMP_EXISTS_THM]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (ISPEC (parse_term "qadic_metric p") METRIC_COMPLETION_EXPLICIT)),293;
+|miz})) in
   new_specification ["padic_metric"]
    (REWRITE_RULE[SKOLEM_THM] PADICS_EXIST);;
 
@@ -2830,30 +5817,473 @@ qed by MP_TAC
 (* ------------------------------------------------------------------------- *)
 
 let CONTINUOUS_MAP_PADIC_ADDITION,PADIC_ADD_OF_RATIONAL =
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!p x y. cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
            ==> cauchy_in (qadic_metric p) (\n. x n + y n)`,
-    GEN_TAC THEN REWRITE_TAC[cauchy_in; QADIC_METRIC] THEN
-    ONCE_REWRITE_TAC[GSYM COND_RATOR] THEN REWRITE_TAC[ETA_AX] THEN
-    ONCE_REWRITE_TAC[GSYM COND_RAND] THEN
-    ABBREV_TAC `p' = if prime p then p else 2` THEN
-    SUBGOAL_THEN `prime p'` MP_TAC THENL [ASM_MESON_TAC[PRIME_2]; ALL_TAC] THEN
-    SPEC_TAC(`p':num`,`p':num`) THEN POP_ASSUM_LIST(K ALL_TAC) THEN
-    X_GEN_TAC `p:num` THEN DISCH_TAC THEN REWRITE_TAC[IN] THEN
-    REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_SIMP_TAC[RATIONAL_CLOSED] THEN
-    X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-    REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `e:real`)) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `M:num` THEN DISCH_TAC THEN
-    X_GEN_TAC `N:num` THEN DISCH_TAC THEN EXISTS_TAC `MAX M N` THEN
-    REWRITE_TAC[ARITH_RULE `MAX M N <= n <=> M <= n /\ N <= n`] THEN
-    REPEAT STRIP_TAC THEN REWRITE_TAC[REAL_ARITH
-     `(x + y) - (x' + y'):real = (x - x') + (y - y')`] THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) QNORM_ULTRA o lhand o snd) THEN
-    ASM_SIMP_TAC[RATIONAL_CLOSED] THEN MATCH_MP_TAC(REAL_ARITH
-     `a < e /\ b < e ==> x <= max a b ==> x < e`) THEN
-    ASM_SIMP_TAC[]) in
-  let padic_addition_exists = prove
+    ("@binding:Examples/padics.ml:620:14:__miz3_local_30015:0", {miz|forall p x y.
+    cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
+    ==> cauchy_in (qadic_metric p) (\n. x n + y n)
+proof
+  let p be num;
+  forall x y.
+      ((forall n. x n IN rational) /\
+       (forall e.
+            &0 < e
+            ==> (exists (N :num).
+                     forall n n'.
+                         (N :num) <= n /\ (N :num) <= n'
+                         ==> qnorm (if prime p then p else 2)
+                             (x n - x n') <
+                             e))) /\
+      (forall n. y n IN rational) /\
+      (forall e.
+           &0 < e
+           ==> (exists (N :num).
+                    forall n n'.
+                        (N :num) <= n /\ (N :num) <= n'
+                        ==> qnorm (if prime p then p else 2) (y n - y n') <
+                            e))
+      ==> (forall n. x n + y n IN rational) /\
+          (forall e.
+               &0 < e
+               ==> (exists (N :num).
+                        forall n n'.
+                            (N :num) <= n /\ (N :num) <= n'
+                            ==> qnorm (if prime p then p else 2)
+                                ((x n + y n) - (x n' + y n')) <
+                                e)) [sufficient4]
+  proof
+    set p' = if prime p then p else 2 [definition];
+    (if prime p then p else 2) = p' [fold] by SYM, definition;
+    prime p' [first] by ASM_MESON_TAC [PRIME_2], fold;
+    prime p'
+    ==> (forall x y.
+             ((forall n. x n IN rational) /\
+              (forall e.
+                   &0 < e
+                   ==> (exists (N :num).
+                            forall n n'.
+                                (N :num) <= n /\ (N :num) <= n'
+                                ==> qnorm p' (x n - x n') < e))) /\
+             (forall n. y n IN rational) /\
+             (forall e.
+                  &0 < e
+                  ==> (exists (N :num).
+                           forall n n'.
+                               (N :num) <= n /\ (N :num) <= n'
+                               ==> qnorm p' (y n - y n') < e))
+             ==> (forall n. x n + y n IN rational) /\
+                 (forall e.
+                      &0 < e
+                      ==> (exists (N :num).
+                               forall n n'.
+                                   (N :num) <= n /\ (N :num) <= n'
+                                   ==> qnorm p'
+                                       ((x n + y n) - (x n' + y n')) <
+                                       e))) [second]
+    proof
+      now [sufficient7]
+        let p be num;
+        thus prime p
+        ==> (forall x y.
+                 ((forall n. x n IN rational) /\
+                  (forall e.
+                       &0 < e
+                       ==> (exists (N :num).
+                                forall n n'.
+                                    (N :num) <= n /\ (N :num) <= n'
+                                    ==> qnorm p (x n - x n') < e))) /\
+                 (forall n. y n IN rational) /\
+                 (forall e.
+                      &0 < e
+                      ==> (exists (N :num).
+                               forall n n'.
+                                   (N :num) <= n /\ (N :num) <= n'
+                                   ==> qnorm p (y n - y n') < e))
+                 ==> (forall n. x n + y n IN rational) /\
+                     (forall e.
+                          &0 < e
+                          ==> (exists (N :num).
+                                   forall n n'.
+                                       (N :num) <= n /\ (N :num) <= n'
+                                       ==> qnorm p
+                                           ((x n + y n) - (x n' + y n')) <
+                                           e)))
+        proof
+          assume prime p [hyp];
+          forall x y.
+              ((forall n. rational (x n)) /\
+               (forall e.
+                    &0 < e
+                    ==> (exists (N :num).
+                             forall n n'.
+                                 (N :num) <= n /\ (N :num) <= n'
+                                 ==> qnorm p (x n - x n') < e))) /\
+              (forall n. rational (y n)) /\
+              (forall e.
+                   &0 < e
+                   ==> (exists (N :num).
+                            forall n n'.
+                                (N :num) <= n /\ (N :num) <= n'
+                                ==> qnorm p (y n - y n') < e))
+              ==> (forall n. rational (x n + y n)) /\
+                  (forall e.
+                       &0 < e
+                       ==> (exists (N :num).
+                                forall n n'.
+                                    (N :num) <= n /\ (N :num) <= n'
+                                    ==> qnorm p ((x n + y n) - (x n' + y n')) < e)) [sufficient8]
+          proof
+            let x y be num->real;
+            assume ((forall n. rational (x n)) /\
+             (forall e.
+                  &0 < e
+                  ==> (exists N.
+                           forall n n'.
+                               N <= n /\ N <= n' ==> qnorm p (x n - x n') < e))) /\
+            (forall n. rational (y n)) /\
+            (forall e.
+                 &0 < e
+                 ==> (exists N.
+                          forall n n'.
+                              N <= n /\ N <= n' ==> qnorm p (y n - y n') < e)) [hyp2];
+            forall n. rational (x n) [part] by MESON_TAC, hyp2;
+            forall e.
+                &0 < e
+                ==> (exists N.
+                         forall n n'.
+                             N <= n /\ N <= n' ==> qnorm p (x n - x n') < e) [part2] by MESON_TAC, hyp2;
+            forall n. rational (y n) [part3] by MESON_TAC, hyp2;
+            forall e.
+                &0 < e
+                ==> (exists N.
+                         forall n n'.
+                             N <= n /\ N <= n' ==> qnorm p (y n - y n') < e) [part4] by MESON_TAC, hyp2;
+            forall e.
+                &0 < e
+                ==> (exists N.
+                         forall n n'.
+                             N <= n /\ N <= n'
+                             ==> qnorm p ((x n + y n) - (x n' + y n')) < e) [sufficient9]
+            proof
+              let e be real;
+              assume &0 < e [hyp3];
+              now [sufficient12]
+                let M be num;
+                thus (forall n n'. M <= n /\ M <= n' ==> qnorm p (x n - x n') < e)
+                ==> (forall N.
+                         (forall n n'. N <= n /\ N <= n' ==> qnorm p (y n - y n') < e)
+                         ==> (exists N.
+                                  forall n n'.
+                                      N <= n /\ N <= n'
+                                      ==> qnorm p ((x n + y n) - (x n' + y n')) < e))
+                proof
+                  assume forall n n'. M <= n /\ M <= n' ==> qnorm p (x n - x n') < e [hyp4];
+                  let N be num;
+                  assume forall n n'. N <= n /\ N <= n' ==> qnorm p (y n - y n') < e [hyp5];
+                  take MAX M N;
+                  forall n n'.
+                      (M <= n /\ N <= n) /\ M <= n' /\ N <= n'
+                      ==> qnorm p ((x n + y n) - (x n' + y n')) < e [sufficient13]
+                  proof
+                    let n n' be num;
+                    assume (M <= n /\ N <= n) /\ M <= n' /\ N <= n' [hyp6];
+                    M <= n [part5] by MESON_TAC, hyp6;
+                    N <= n [part6] by MESON_TAC, hyp6;
+                    M <= n' [part7] by MESON_TAC, hyp6;
+                    N <= n' [part8] by MESON_TAC, hyp6;
+                    qnorm p (x n - x n') < e /\ qnorm p (y n - y n') < e [sufficient17] by ASM_SIMP_TAC [], hyp, part, part3, hyp3, hyp4, hyp5, part5, part6, part7, part8;
+                    qnorm p (x n - x n' + y n - y n') <=
+                    max (qnorm p (x n - x n')) (qnorm p (y n - y n'))
+                    ==> qnorm p (x n - x n' + y n - y n') < e [sufficient16] by MATCH_MP_TAC
+                      (REAL_ARITH `a < e /\ b < e ==> x <= max a b ==> x < e`), sufficient17;
+                    ((rational (x n - x n' + y n - y n')
+                      ==> rational (x n - x n') /\ rational (y n - y n'))
+                     ==> qnorm p (x n - x n' + y n - y n') <=
+                         max (qnorm p (x n - x n')) (qnorm p (y n - y n')))
+                    ==> qnorm p (x n - x n' + y n - y n') < e [sufficient15] by ASM_SIMP_TAC [RATIONAL_CLOSED], hyp, part, part3, hyp3, hyp4, hyp5, part5, part6, part7, part8, sufficient16;
+                    qnorm p (x n - x n' + y n - y n') < e [sufficient14] by W
+                      ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) QNORM_ULTRA)) lhand) snd), hyp, part, part3, hyp3, hyp4, hyp5, part5, part6, part7, part8, sufficient15;
+                  qed by REWRITE_TAC
+                    [REAL_ARITH `(x + y) - (x' + y'):real = (x - x') + (y - y')`], sufficient14;
+                qed by REWRITE_TAC [ARITH_RULE `MAX M N <= n <=> M <= n /\ N <= n`], sufficient13;
+              end;
+              forall N.
+                  (forall n n'. N <= n /\ N <= n' ==> qnorm p (x n - x n') < e)
+                  ==> (forall N.
+                           (forall n n'.
+                                N <= n /\ N <= n' ==> qnorm p (y n - y n') < e)
+                           ==> (exists N.
+                                    forall n n'.
+                                        N <= n /\ N <= n'
+                                        ==> qnorm p ((x n + y n) - (x n' + y n')) < e)) [sufficient11] by X_GEN_TAC `M:num`, hyp, part, part3, hyp3, sufficient12;
+              (&0 < e
+               ==> (exists N.
+                        forall n n'. N <= n /\ N <= n' ==> qnorm p (x n - x n') < e))
+              ==> (&0 < e
+                   ==> (exists N.
+                            forall n n'.
+                                N <= n /\ N <= n' ==> qnorm p (y n - y n') < e))
+              ==> (exists N.
+                       forall n n'.
+                           N <= n /\ N <= n'
+                           ==> qnorm p ((x n + y n) - (x n' + y n')) < e) [sufficient10] by ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM], hyp, part, part3, hyp3, sufficient11;
+            qed by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC `e:real`))), hyp, part, part2, part3, part4, hyp3, sufficient10;
+          qed by ASM_SIMP_TAC [RATIONAL_CLOSED], hyp, part, part2, part3, part4, sufficient9;
+        qed by REWRITE_TAC [IN], sufficient8;
+      end;
+      forall p'.
+          prime p'
+          ==> (forall x y.
+                   ((forall n. x n IN rational) /\
+                    (forall e.
+                         &0 < e
+                         ==> (exists (N :num).
+                                  forall n n'.
+                                      (N :num) <= n /\ (N :num) <= n'
+                                      ==> qnorm p' (x n - x n') < e))) /\
+                   (forall n. y n IN rational) /\
+                   (forall e.
+                        &0 < e
+                        ==> (exists (N :num).
+                                 forall n n'.
+                                     (N :num) <= n /\ (N :num) <= n'
+                                     ==> qnorm p' (y n - y n') < e))
+                   ==> (forall n. x n + y n IN rational) /\
+                       (forall e.
+                            &0 < e
+                            ==> (exists (N :num).
+                                     forall n n'.
+                                         (N :num) <= n /\ (N :num) <= n'
+                                         ==> qnorm p'
+                                             ((x n + y n) - (x n' + y n')) <
+                                             e))) [sufficient6] by X_GEN_TAC `p:num`, sufficient7;
+      forall p'.
+          prime p'
+          ==> (forall x y.
+                   ((forall n. x n IN rational) /\
+                    (forall e.
+                         &0 < e
+                         ==> (exists (N :num).
+                                  forall n n'.
+                                      (N :num) <= n /\ (N :num) <= n'
+                                      ==> qnorm p' (x n - x n') < e))) /\
+                   (forall n. y n IN rational) /\
+                   (forall e.
+                        &0 < e
+                        ==> (exists (N :num).
+                                 forall n n'.
+                                     (N :num) <= n /\ (N :num) <= n'
+                                     ==> qnorm p' (y n - y n') < e))
+                   ==> (forall n. x n + y n IN rational) /\
+                       (forall e.
+                            &0 < e
+                            ==> (exists (N :num).
+                                     forall n n'.
+                                         (N :num) <= n /\ (N :num) <= n'
+                                         ==> qnorm p'
+                                             ((x n + y n) - (x n' + y n')) <
+                                             e))) [sufficient5] by POP_ASSUM_LIST (K ALL_TAC), fold, sufficient6;
+    qed by SPEC_TAC (`p':num`, `p':num`), fold, sufficient5;
+    forall x y.
+        ((forall n. x n IN rational) /\
+         (forall e.
+              &0 < e
+              ==> (exists (N :num).
+                       forall n n'.
+                           (N :num) <= n /\ (N :num) <= n'
+                           ==> qnorm p' (x n - x n') < e))) /\
+        (forall n. y n IN rational) /\
+        (forall e.
+             &0 < e
+             ==> (exists (N :num).
+                      forall n n'.
+                          (N :num) <= n /\ (N :num) <= n'
+                          ==> qnorm p' (y n - y n') < e))
+        ==> (forall n. x n + y n IN rational) /\
+            (forall e.
+                 &0 < e
+                 ==> (exists (N :num).
+                          forall n n'.
+                              (N :num) <= n /\ (N :num) <= n'
+                              ==> qnorm p' ((x n + y n) - (x n' + y n')) <
+                                  e)) [result] by SUBGOAL_THEN `prime p'` MP_TAC, fold, first, second;
+  qed by SUBS, definition, result;
+  forall x y.
+      ((forall n. x n IN rational) /\
+       (forall e.
+            &0 < e
+            ==> (exists (N :num).
+                     forall n n'.
+                         (N :num) <= n /\ (N :num) <= n'
+                         ==> (if prime p then qnorm p else qnorm 2)
+                             (x n - x n') <
+                             e))) /\
+      (forall n. y n IN rational) /\
+      (forall e.
+           &0 < e
+           ==> (exists (N :num).
+                    forall n n'.
+                        (N :num) <= n /\ (N :num) <= n'
+                        ==> (if prime p then qnorm p else qnorm 2)
+                            (y n - y n') <
+                            e))
+      ==> (forall n. x n + y n IN rational) /\
+          (forall e.
+               &0 < e
+               ==> (exists (N :num).
+                        forall n n'.
+                            (N :num) <= n /\ (N :num) <= n'
+                            ==> (if prime p then qnorm p else qnorm 2)
+                                ((x n + y n) - (x n' + y n')) <
+                                e)) [sufficient3] by ONCE_REWRITE_TAC [GSYM COND_RAND], sufficient4;
+  (((!) :((num->real)->bool)->bool)
+   (\(x :num->real).
+    (((!) :((num->real)->bool)->bool)
+     (\(y :num->real).
+      ((((==>) :bool->bool->bool)
+        ((((/\) :bool->bool->bool)
+          ((((/\) :bool->bool->bool)
+            (((!) :(num->bool)->bool)
+             (\(n :num).
+              ((((IN) :real->(real->bool)->bool)
+                ((x :num->real) (n :num))) (rational :real->bool)))))
+           (((!) :(real->bool)->bool)
+            (\(e :real).
+             ((((==>) :bool->bool->bool)
+               (((real_lt :real->real->bool)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num)))) (e :real)))
+              (((?) :(num->bool)->bool)
+               (\(N :num).
+                (((!) :(num->bool)->bool)
+                 (\(n :num).
+                  (((!) :(num->bool)->bool)
+                   (\(n' :num).
+                    ((((==>) :bool->bool->bool)
+                      ((((/\) :bool->bool->bool)
+                        ((((<=) :num->num->bool) (N :num)) (n :num)))
+                       ((((<=) :num->num->bool) (N :num)) (n' :num))))
+                     (((real_lt :real->real->bool)
+                       (((((COND :bool->(real->real)->(real->real)->real->real)
+                           ((prime :num->bool) (p :num)))
+                          (\(_1038841 :real).
+                           (((qnorm :num->real->real) (p :num))
+                            (_1038841 :real))))
+                         ((qnorm :num->real->real)
+                          ((NUMERAL :num->num)
+                           ((BIT0 :num->num)
+                            ((BIT1 :num->num) (_0 :num))))))
+                        (((real_sub :real->real->real)
+                          ((x :num->real) (n :num)))
+                         ((x :num->real) (n' :num))))) (e :real))))))))))))))
+         ((((/\) :bool->bool->bool)
+           (((!) :(num->bool)->bool)
+            (\(n :num).
+             ((((IN) :real->(real->bool)->bool)
+               ((y :num->real) (n :num))) (rational :real->bool)))))
+          (((!) :(real->bool)->bool)
+           (\(e :real).
+            ((((==>) :bool->bool->bool)
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num)))) (e :real)))
+             (((?) :(num->bool)->bool)
+              (\(N :num).
+               (((!) :(num->bool)->bool)
+                (\(n :num).
+                 (((!) :(num->bool)->bool)
+                  (\(n' :num).
+                   ((((==>) :bool->bool->bool)
+                     ((((/\) :bool->bool->bool)
+                       ((((<=) :num->num->bool) (N :num)) (n :num)))
+                      ((((<=) :num->num->bool) (N :num)) (n' :num))))
+                    (((real_lt :real->real->bool)
+                      (((((COND :bool->(real->real)->(real->real)->real->real)
+                          ((prime :num->bool) (p :num)))
+                         (\(_1038843 :real).
+                          (((qnorm :num->real->real) (p :num))
+                           (_1038843 :real))))
+                        ((qnorm :num->real->real)
+                         ((NUMERAL :num->num)
+                          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                       (((real_sub :real->real->real)
+                         ((y :num->real) (n :num)))
+                        ((y :num->real) (n' :num))))) (e :real)))))))))))))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(num->bool)->bool)
+          (\(n :num).
+           ((((IN) :real->(real->bool)->bool)
+             (((real_add :real->real->real) ((x :num->real) (n :num)))
+              ((y :num->real) (n :num)))) (rational :real->bool)))))
+        (((!) :(real->bool)->bool)
+         (\(e :real).
+          ((((==>) :bool->bool->bool)
+            (((real_lt :real->real->bool)
+              ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+             (e :real)))
+           (((?) :(num->bool)->bool)
+            (\(N :num).
+             (((!) :(num->bool)->bool)
+              (\(n :num).
+               (((!) :(num->bool)->bool)
+                (\(n' :num).
+                 ((((==>) :bool->bool->bool)
+                   ((((/\) :bool->bool->bool)
+                     ((((<=) :num->num->bool) (N :num)) (n :num)))
+                    ((((<=) :num->num->bool) (N :num)) (n' :num))))
+                  (((real_lt :real->real->bool)
+                    (((((COND :bool->(real->real)->(real->real)->real->real)
+                        ((prime :num->bool) (p :num)))
+                       (\(_1038845 :real).
+                        (((qnorm :num->real->real) (p :num))
+                         (_1038845 :real))))
+                      ((qnorm :num->real->real)
+                       ((NUMERAL :num->num)
+                        ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                     (((real_sub :real->real->real)
+                       (((real_add :real->real->real)
+                         ((x :num->real) (n :num)))
+                        ((y :num->real) (n :num))))
+                      (((real_add :real->real->real)
+                        ((x :num->real) (n' :num)))
+                       ((y :num->real) (n' :num)))))) (e :real)))))))))))))))))) [sufficient2] by REWRITE_TAC [ETA_AX], sufficient3;
+  forall x y.
+      ((forall n. x n IN rational) /\
+       (forall e.
+            &0 < e
+            ==> (exists (N :num).
+                     forall n n'.
+                         (N :num) <= n /\ (N :num) <= n'
+                         ==> (if prime p
+                              then qnorm p (x n - x n')
+                              else qnorm 2 (x n - x n')) <
+                             e))) /\
+      (forall n. y n IN rational) /\
+      (forall e.
+           &0 < e
+           ==> (exists (N :num).
+                    forall n n'.
+                        (N :num) <= n /\ (N :num) <= n'
+                        ==> (if prime p
+                             then qnorm p (y n - y n')
+                             else qnorm 2 (y n - y n')) <
+                            e))
+      ==> (forall n. x n + y n IN rational) /\
+          (forall e.
+               &0 < e
+               ==> (exists (N :num).
+                        forall n n'.
+                            (N :num) <= n /\ (N :num) <= n'
+                            ==> (if prime p
+                                 then qnorm p
+                                      ((x n + y n) - (x n' + y n'))
+                                 else qnorm 2
+                                      ((x n + y n) - (x n' + y n'))) <
+                                e)) [sufficient] by ONCE_REWRITE_TAC [GSYM COND_RATOR], sufficient2;
+qed by REWRITE_TAC [cauchy_in; QADIC_METRIC], sufficient;
+|miz})) in
+  let padic_addition_exists = Miz3_inline.prove
    (`!p. ?plus.
         continuous_map
          (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
@@ -2861,114 +6291,1609 @@ let CONTINUOUS_MAP_PADIC_ADDITION,PADIC_ADD_OF_RATIONAL =
         !x y. rational x /\ rational y
               ==> plus (padic_of_rational x) (padic_of_rational y) =
                   padic_of_rational (x + y)`,
-    GEN_TAC THEN
-    MP_TAC(ISPECL
-     [`prod_metric (padic_metric p) (padic_metric p)`;
-      `padic_metric p`;
-      `\(x,y). padic_of_rational
-           (rational_of_padic x + rational_of_padic y)`;
-      `prational CROSS prational`]
-     CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF) THEN
-    REWRITE_TAC[MTOPOLOGY_PROD_METRIC; CLOSURE_OF_CROSS] THEN
-    REWRITE_TAC[GSYM padic_topology; CLOSURE_OF_PRATIONAL] THEN
-    REWRITE_TAC[CROSS_UNIV; SUBTOPOLOGY_UNIV] THEN
-    REWRITE_TAC[MCOMPLETE_PADIC_METRIC; SUBMETRIC_PROD_METRIC] THEN
-    ANTS_TAC THENL
-     [REWRITE_TAC[cauchy_continuous_map; FORALL_PAIR_FUN_THM] THEN
-      REWRITE_TAC[CAUCHY_IN_PROD_METRIC; o_DEF; ETA_AX] THEN
-      REWRITE_TAC[CAUCHY_IN_SUBMETRIC; TAUT
-       `(p /\ p') /\ q /\ q' ==> r <=> p ==> q ==> p' /\ q' ==> r`] THEN
-      REWRITE_TAC[GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; IN_IMAGE] THEN
-      REWRITE_TAC[SKOLEM_THM; RIGHT_FORALL_IMP_THM; FORALL_AND_THM] THEN
-      ONCE_REWRITE_TAC[GSYM FUN_EQ_THM] THEN
-      REWRITE_TAC[LEFT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM] THEN
-      ONCE_REWRITE_TAC[SWAP_FORALL_THM] THEN
-      REWRITE_TAC[IMP_CONJ; FORALL_UNWIND_THM2] THEN
-      X_GEN_TAC `x:num->real` THEN DISCH_TAC THEN
-      ONCE_REWRITE_TAC[SWAP_FORALL_THM] THEN
-      REWRITE_TAC[FORALL_UNWIND_THM2] THEN
-      X_GEN_TAC `y:num->real` THEN DISCH_TAC THEN
-      REWRITE_TAC[cauchy_in; MSPACE_PADIC_METRIC; IN_UNIV] THEN
-      ASM_SIMP_TAC[rational_of_padic; GSYM pdist] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN]) THEN
-      ASM_SIMP_TAC[PDIST_ALT; RATIONAL_CLOSED] THEN
-      MP_TAC(ISPECL [`p:num`; `x:num->real`; `y:num->real`] lemma) THEN
-      ASM_REWRITE_TAC[cauchy_in; QADIC_METRIC] THEN
-      ASM_CASES_TAC `prime p` THEN ASM_SIMP_TAC[IN; RATIONAL_CLOSED];
-      REWRITE_TAC[EXISTS_CURRY; FORALL_PAIR_THM] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `plus:padic->padic->padic` THEN
-      REWRITE_TAC[IN_CROSS] THEN
-      REWRITE_TAC[GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; FORALL_IN_IMAGE_2] THEN
-      SIMP_TAC[rational_of_padic] THEN SIMP_TAC[IN]]) in
+    ("@binding:Examples/padics.ml:643:30:__miz3_local_31337:0", {miz|!p.
+    ?plus.
+        continuous_map
+        (prod_topology (padic_topology p) (padic_topology p),
+         padic_topology p)
+        (\(a,b). plus a b) /\
+        (!x y.
+             rational x /\ rational y
+             ==> plus (padic_of_rational x) (padic_of_rational y) =
+                 padic_of_rational (real_add x y)) [1]
+proof
+  let p be num;
+  !x.
+      (!n. x n IN rational)
+      ==> (!h x'.
+               h = (\n. padic_of_rational (x' n))
+               ==> (!n. x' n IN rational)
+               ==> cauchy_in (padic_metric p)
+                   (\n. padic_of_rational (x n))
+               ==> cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x'.
+                        padic_of_rational
+                        (real_add
+                         (rational_of_padic (padic_of_rational (x x')))
+                        (rational_of_padic (h x'))))) [2]
+  proof
+    let x be num->real;
+    (!n. x n IN rational)
+    ==> (!h x'.
+    h = (\n. padic_of_rational (x' n))
+    ==> (!n. x' n IN rational)
+    ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+    ==> cauchy_in (padic_metric p) h
+    ==> cauchy_in (padic_metric p)
+       (\x'.
+            padic_of_rational
+            (real_add (rational_of_padic (padic_of_rational (x x')))
+            (rational_of_padic (h x'))))) [3]
+    proof
+      assume !n. x n IN rational [4];
+      !y.
+          (!n. y n IN rational)
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (y n))
+          ==> cauchy_in (padic_metric p)
+              (\x'.
+                   padic_of_rational
+                   (real_add
+                    (rational_of_padic (padic_of_rational (x x')))
+                   (rational_of_padic (padic_of_rational (y x'))))) [5]
+      proof
+        let y be num->real;
+        (!n. y n IN rational)
+        ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+        ==> cauchy_in (padic_metric p) (\n. padic_of_rational (y n))
+        ==> cauchy_in (padic_metric p)
+            (\x'.
+                 padic_of_rational
+                 (real_add
+                  (rational_of_padic (padic_of_rational (x x')))
+                 (rational_of_padic (padic_of_rational (y x'))))) [6]
+        proof
+          assume !n. y n IN rational [7];
+          (!n. rational (y n))
+          ==> (!n. rational (x n))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational (x n),
+                                     padic_of_rational (x n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational (y n),
+                                     padic_of_rational (y n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational
+                                     (real_add (x n) (y n)),
+                                     padic_of_rational
+                                     (real_add (x n') (y n'))))
+                                    e)) [8]
+          proof
+            assume !n. rational (y n) [9];
+            assume !n. rational (x n) [10];
+            prime p
+            ==> (((!n. x n IN rational) /\
+                  (!e.
+                       real_lt (real_of_num 0) e
+                       ==> (?N.
+                                !n n'.
+                                    N <= n /\ N <= n'
+                                    ==> real_lt
+                                        (if prime p
+                                         then qnorm p
+                                              (real_sub (x n) (x n'))
+                                         else qnorm 2
+                                              (real_sub (x n) (x n')))
+                                        e))) /\
+                 (!n. y n IN rational) /\
+                 (!e.
+                      real_lt (real_of_num 0) e
+                      ==> (?N.
+                               !n n'.
+                                   N <= n /\ N <= n'
+                                   ==> real_lt
+                                       (if prime p
+                                        then qnorm p
+                                             (real_sub (y n) (y n'))
+                                        else qnorm 2
+                                             (real_sub (y n) (y n')))
+                                       e))
+                 ==> (!n. real_add (x n) (y n) IN rational) /\
+                     (!e.
+                          real_lt (real_of_num 0) e
+                          ==> (?N.
+                                   !n n'.
+                                       N <= n /\ N <= n'
+                                       ==> real_lt
+                                           (if prime p
+                                            then qnorm p
+                                                 (real_sub
+                                                  (real_add (x n)
+                                                  (y n))
+                                                 (real_add (x n')
+                                                 (y n')))
+                                            else qnorm 2
+                                                 (real_sub
+                                                  (real_add (x n)
+                                                  (y n))
+                                                 (real_add (x n')
+                                                 (y n'))))
+                                           e)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_add (x n) (y n))
+                                      (real_add (x n') (y n'))))
+                                      e)) [11]
+            proof
+              assume prime p [12];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [IN; RATIONAL_CLOSED]),10,9,12;
+            ~prime p
+            ==> (((!n. x n IN rational) /\
+                  (!e.
+                       real_lt (real_of_num 0) e
+                       ==> (?N.
+                                !n n'.
+                                    N <= n /\ N <= n'
+                                    ==> real_lt
+                                        (if prime p
+                                         then qnorm p
+                                              (real_sub (x n) (x n'))
+                                         else qnorm 2
+                                              (real_sub (x n) (x n')))
+                                        e))) /\
+                 (!n. y n IN rational) /\
+                 (!e.
+                      real_lt (real_of_num 0) e
+                      ==> (?N.
+                               !n n'.
+                                   N <= n /\ N <= n'
+                                   ==> real_lt
+                                       (if prime p
+                                        then qnorm p
+                                             (real_sub (y n) (y n'))
+                                        else qnorm 2
+                                             (real_sub (y n) (y n')))
+                                       e))
+                 ==> (!n. real_add (x n) (y n) IN rational) /\
+                     (!e.
+                          real_lt (real_of_num 0) e
+                          ==> (?N.
+                                   !n n'.
+                                       N <= n /\ N <= n'
+                                       ==> real_lt
+                                           (if prime p
+                                            then qnorm p
+                                                 (real_sub
+                                                  (real_add (x n)
+                                                  (y n))
+                                                 (real_add (x n')
+                                                 (y n')))
+                                            else qnorm 2
+                                                 (real_sub
+                                                  (real_add (x n)
+                                                  (y n))
+                                                 (real_add (x n')
+                                                 (y n'))))
+                                           e)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_add (x n) (y n))
+                                      (real_add (x n') (y n'))))
+                                      e)) [13]
+            proof
+              assume ~prime p [14];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [IN; RATIONAL_CLOSED]),10,9,14;
+            (((!n. x n IN rational) /\
+              (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (if prime p
+                                     then qnorm p
+                                          (real_sub (x n) (x n'))
+                                     else qnorm 2
+                                          (real_sub (x n) (x n')))
+                                    e))) /\
+             (!n. y n IN rational) /\
+             (!e.
+                  real_lt (real_of_num 0) e
+                  ==> (?N.
+                           !n n'.
+                               N <= n /\ N <= n'
+                               ==> real_lt
+                                   (if prime p
+                                    then qnorm p
+                                         (real_sub (y n) (y n'))
+                                    else qnorm 2
+                                         (real_sub (y n) (y n')))
+                                   e))
+             ==> (!n. real_add (x n) (y n) IN rational) /\
+                 (!e.
+                      real_lt (real_of_num 0) e
+                      ==> (?N.
+                               !n n'.
+                                   N <= n /\ N <= n'
+                                   ==> real_lt
+                                       (if prime p
+                                        then qnorm p
+                                             (real_sub
+                                              (real_add (x n) (y n))
+                                             (real_add (x n') (y n')))
+                                        else qnorm 2
+                                             (real_sub
+                                              (real_add (x n) (y n))
+                                             (real_add (x n') (y n'))))
+                                       e)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_add (x n) (y n))
+                                      (real_add (x n') (y n'))))
+                                      e)) [15]
+              by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "prime p")),10,9,11,13;
+            (cauchy_in (qadic_metric p) x /\
+             cauchy_in (qadic_metric p) y
+             ==> cauchy_in (qadic_metric p) (\n. real_add (x n) (y n)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_add (x n) (y n))
+                                      (real_add (x n') (y n'))))
+                                      e)) [16]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [cauchy_in; QADIC_METRIC]),10,9,15;
+            (!e.
+                 real_lt (real_of_num 0) e
+                 ==> (?N.
+                          !n n'.
+                              N <= n /\ N <= n'
+                              ==> real_lt
+                                  (qnorm (if prime p then p else 2)
+                                  (real_sub (x n) (x n')))
+                                  e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_add (x n) (y n))
+                                      (real_add (x n') (y n'))))
+                                      e)) [17]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let lemma =\n  Miz3_import_facts.get\n    \"@binding:Examples/padics.ml:620:14:__miz3_local_30015:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"p:num\"; parse_term \"x:num->real\"; parse_term \"y:num->real\"]\n     lemma)"),10,9,16;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [PDIST_ALT; RATIONAL_CLOSED]),10,9,17;
+          (!e.
+               real_lt (real_of_num 0) e
+               ==> (?N.
+                        !n n'.
+                            N <= n /\ N <= n'
+                            ==> real_lt
+                                (pdist p
+                                (padic_of_rational (x n),
+                                 padic_of_rational (x n')))
+                                e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational (y n),
+                                     padic_of_rational (y n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational
+                                     (real_add (x n) (y n)),
+                                     padic_of_rational
+                                     (real_add (x n') (y n'))))
+                                    e)) [18]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN])),4,7,8;
+          (!e.
+               real_lt (real_of_num 0) e
+               ==> (?N.
+                        !n n'.
+                            N <= n /\ N <= n'
+                            ==> real_lt
+                                (mdist (padic_metric p)
+                                (padic_of_rational (x n),
+                                 padic_of_rational (x n')))
+                                e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (mdist (padic_metric p)
+                                    (padic_of_rational (y n),
+                                     padic_of_rational (y n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (mdist (padic_metric p)
+                                    (padic_of_rational
+                                     (real_add
+                                      (rational_of_padic
+                                      (padic_of_rational (x n)))
+                                     (rational_of_padic
+                                     (padic_of_rational (y n)))),
+                                     padic_of_rational
+                                     (real_add
+                                      (rational_of_padic
+                                      (padic_of_rational (x n')))
+                                     (rational_of_padic
+                                     (padic_of_rational (y n'))))))
+                                    e)) [19]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [rational_of_padic; GSYM pdist]),4,7,18;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [cauchy_in; MSPACE_PADIC_METRIC; IN_UNIV]),4,7,19;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),4,6;
+      !x'.
+          (!n. x' n IN rational)
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x' n))
+          ==> cauchy_in (padic_metric p)
+              (\x''.
+                   padic_of_rational
+                   (real_add
+                    (rational_of_padic (padic_of_rational (x x'')))
+                   (rational_of_padic (padic_of_rational (x' x''))))) [20]
+        by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "y:num->real")),4,5;
+      !x' h.
+          h = (\n. padic_of_rational (x' n))
+          ==> (!n. x' n IN rational)
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+          ==> cauchy_in (padic_metric p) h
+          ==> cauchy_in (padic_metric p)
+              (\x'.
+                   padic_of_rational
+                   (real_add
+                    (rational_of_padic (padic_of_rational (x x')))
+                   (rational_of_padic (h x')))) [21]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_UNWIND_THM2]),4,20;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),4,21;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),3;
+  !x g.
+      g = (\n. padic_of_rational (x n)) /\ (!n. x n IN rational)
+      ==> (!h x.
+               h = (\n. padic_of_rational (x n)) /\
+               (!n. x n IN rational)
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_add (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [22]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; FORALL_UNWIND_THM2]),2;
+  !g x.
+      g = (\n. padic_of_rational (x n)) /\ (!n. x n IN rational)
+      ==> (!h x.
+               h = (\n. padic_of_rational (x n)) /\
+               (!n. x n IN rational)
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_add (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [23]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),22;
+  !g.
+      (?x. g = (\n. padic_of_rational (x n)) /\ (!n. x n IN rational))
+      ==> (!h.
+               (?x.
+                    h = (\n. padic_of_rational (x n)) /\
+                    (!n. x n IN rational))
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_add (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [24]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM]),23;
+  !g.
+      (?x.
+           (!n. g n = padic_of_rational (x n)) /\ (!n. x n IN rational))
+      ==> (!h.
+               (?x.
+                    (!n. h n = padic_of_rational (x n)) /\
+                    (!n. x n IN rational))
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_add (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [25]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [GSYM FUN_EQ_THM]),24;
+  !g h.
+      (!n. ?x. g n = padic_of_rational x /\ x IN rational)
+      ==> (!n. ?x. h n = padic_of_rational x /\ x IN rational)
+      ==> cauchy_in (padic_metric p) g /\ cauchy_in (padic_metric p) h
+      ==> cauchy_in (padic_metric p)
+          (\x.
+               padic_of_rational
+               (real_add (rational_of_padic (g x))
+               (rational_of_padic (h x)))) [26]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SKOLEM_THM; RIGHT_FORALL_IMP_THM; FORALL_AND_THM]),25;
+  !g h.
+      (!n. g n IN prational)
+      ==> (!n. h n IN prational)
+      ==> cauchy_in (padic_metric p) g /\ cauchy_in (padic_metric p) h
+      ==> cauchy_in (padic_metric p)
+          (\x.
+               padic_of_rational
+               (real_add (rational_of_padic (g x))
+               (rational_of_padic (h x)))) [27]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; IN_IMAGE]),26;
+  !g h.
+      cauchy_in (submetric (padic_metric p) prational) g /\
+      cauchy_in (submetric (padic_metric p) prational) h
+      ==> cauchy_in (padic_metric p)
+          (\x.
+               padic_of_rational
+               (real_add (rational_of_padic (g x))
+               (rational_of_padic (h x)))) [28]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [CAUCHY_IN_SUBMETRIC;
+  TAUT
+    (parse_term
+       "(p /\\ p') /\\ q /\\ q' ==> r <=> p ==> q ==> p' /\\ q' ==> r")]),27;
+  !g h.
+      cauchy_in
+      (prod_metric (submetric (padic_metric p) prational)
+      (submetric (padic_metric p) prational))
+      (\a. g a,h a)
+      ==> cauchy_in (padic_metric p)
+          ((\(x,y).
+                padic_of_rational
+                (real_add (rational_of_padic x) (rational_of_padic y))) o
+           (\a. g a,h a)) [29]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CAUCHY_IN_PROD_METRIC; o_DEF; ETA_AX]),28;
+  cauchy_continuous_map
+  (prod_metric (submetric (padic_metric p) prational)
+   (submetric (padic_metric p) prational),
+   padic_metric p)
+  (\(x,y).
+       padic_of_rational
+       (real_add (rational_of_padic x) (rational_of_padic y))) [30]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [cauchy_continuous_map; FORALL_PAIR_FUN_THM]),29;
+  !plus.
+      continuous_map
+      (prod_topology (padic_topology p) (padic_topology p),
+       padic_topology p)
+      (\(a,b). plus a b) /\
+      (!p1 p2.
+           p1,p2 IN prational CROSS prational
+           ==> plus p1 p2 =
+               padic_of_rational
+               (real_add (rational_of_padic p1) (rational_of_padic p2)))
+      ==> continuous_map
+          (prod_topology (padic_topology p) (padic_topology p),
+           padic_topology p)
+          (\(a,b). plus a b) /\
+          (!x y.
+               rational x /\ rational y
+               ==> plus (padic_of_rational x) (padic_of_rational y) =
+                   padic_of_rational (real_add x y)) [31]
+  proof
+    let plus be padic->padic->padic;
+    continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!p1 p2.
+    p1 IN rational /\ p2 IN rational
+    ==> plus (padic_of_rational p1) (padic_of_rational p2) =
+    padic_of_rational (real_add p1 p2))
+    ==> (!x y.
+    rational x /\ rational y
+    ==> plus (padic_of_rational x) (padic_of_rational y) =
+       padic_of_rational (real_add x y)) [32] from SIMP_TAC [IN];
+    continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!p1 p2.
+    p1 IN rational /\ p2 IN rational
+    ==> plus (padic_of_rational p1) (padic_of_rational p2) =
+    padic_of_rational
+    (real_add (rational_of_padic (padic_of_rational p1))
+    (rational_of_padic (padic_of_rational p2))))
+    ==> continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!x y.
+    rational x /\ rational y
+    ==> plus (padic_of_rational x) (padic_of_rational y) =
+       padic_of_rational (real_add x y)) [33]
+      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [rational_of_padic]),32;
+    continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!p1 p2.
+    p1 IN prational /\ p2 IN prational
+    ==> plus p1 p2 =
+    padic_of_rational
+    (real_add (rational_of_padic p1) (rational_of_padic p2)))
+    ==> continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!x y.
+    rational x /\ rational y
+    ==> plus (padic_of_rational x) (padic_of_rational y) =
+       padic_of_rational (real_add x y)) [34]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; FORALL_IN_IMAGE_2]),33;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_CROSS]),34;
+  !g.
+      continuous_map
+      (prod_topology (padic_topology p) (padic_topology p),
+       padic_topology p)
+      (\(a,b). g a b) /\
+      (!p1 p2.
+           p1,p2 IN prational CROSS prational
+           ==> g p1 p2 =
+               padic_of_rational
+               (real_add (rational_of_padic p1) (rational_of_padic p2)))
+      ==> continuous_map
+          (prod_topology (padic_topology p) (padic_topology p),
+           padic_topology p)
+          (\(a,b). g a b) /\
+          (!x y.
+               rational x /\ rational y
+               ==> g (padic_of_rational x) (padic_of_rational y) =
+                   padic_of_rational (real_add x y)) [35]
+    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "plus:padic->padic->padic")),31;
+  (?g.
+       continuous_map
+       (prod_topology (padic_topology p) (padic_topology p),
+        padic_topology p)
+       (\(a,b). g a b) /\
+       (!p1 p2.
+            p1,p2 IN prational CROSS prational
+            ==> g p1 p2 =
+                padic_of_rational
+                (real_add (rational_of_padic p1)
+                (rational_of_padic p2))))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_add x y))) [36]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_EXISTS),35;
+  (?g.
+       continuous_map
+       (prod_topology (padic_topology p) (padic_topology p),
+        padic_topology p)
+       g /\
+       (!x.
+            x IN prational CROSS prational
+            ==> g x =
+                (\(x,y).
+                     padic_of_rational
+                     (real_add (rational_of_padic x)
+                     (rational_of_padic y)))
+                x))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_add x y))) [37]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_CURRY; FORALL_PAIR_THM]),36;
+  (cauchy_continuous_map
+   (prod_metric (submetric (padic_metric p) prational)
+    (submetric (padic_metric p) prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_add (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (prod_topology (padic_topology p) (padic_topology p),
+             padic_topology p)
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_add (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_add x y))) [38]
+    by MIZ3_HOL_BRANCHES [] 2 (ANTS_TAC),30,37;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_add (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (prod_topology (padic_topology p) (padic_topology p),
+             padic_topology p)
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_add (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_add x y))) [39]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MCOMPLETE_PADIC_METRIC; SUBMETRIC_PROD_METRIC]),38;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_add (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (subtopology
+             (prod_topology (padic_topology p) (padic_topology p))
+             ((:padic) CROSS (:padic)),
+             padic_topology p)
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_add (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_add x y))) [40]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CROSS_UNIV; SUBTOPOLOGY_UNIV]),39;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_add (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (subtopology
+             (prod_topology (mtopology (padic_metric p))
+             (mtopology (padic_metric p)))
+             ((mtopology (padic_metric p) closure_of prational) CROSS
+              (mtopology (padic_metric p) closure_of prational)),
+             mtopology (padic_metric p))
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_add (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_add x y))) [41]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM padic_topology; CLOSURE_OF_PRATIONAL]),40;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_add (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (subtopology
+             (mtopology
+             (prod_metric (padic_metric p) (padic_metric p)))
+             (mtopology (prod_metric (padic_metric p) (padic_metric p)) closure_of
+              prational CROSS prational),
+             mtopology (padic_metric p))
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_add (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_add x y))) [42]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MTOPOLOGY_PROD_METRIC; CLOSURE_OF_CROSS]),41;
+qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
+  (ISPECL
+     [parse_term "prod_metric (padic_metric p) (padic_metric p)";
+     parse_term "padic_metric p";
+     parse_term
+       "\\(x,y). padic_of_rational\n           (rational_of_padic x + rational_of_padic y)";
+     parse_term "prational CROSS prational"]
+     CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF)),42;
+|miz})) in
   let th = new_specification ["padic_add"]
     (REWRITE_RULE[SKOLEM_THM] padic_addition_exists) in
   CONJ_PAIR(REWRITE_RULE[FORALL_AND_THM] th);;
 
 let CONTINUOUS_MAP_PADIC_MULTIPLICATION,PADIC_MUL_OF_RATIONAL =
-  let sublemma = prove
+  let sublemma = Miz3_inline.prove
    (`!p x. prime p /\ cauchy_in (qadic_metric p) x
            ==> ?b. &0 < b /\ !n. qnorm p (x n) <= b`,
-    REPEAT STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o MATCH_MP CAUCHY_IN_IMP_MBOUNDED) THEN
-    REWRITE_TAC[MBOUNDED_POS; mcball; QADIC_METRIC] THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM; SUBSET; FORALL_IN_GSPEC] THEN
-    MAP_EVERY X_GEN_TAC [`c:real`; `b:real`] THEN
-    ASM_REWRITE_TAC[IN_UNIV; IN_ELIM_THM; FORALL_AND_THM] THEN
-    REWRITE_TAC[IN] THEN STRIP_TAC THEN EXISTS_TAC `qnorm p c + b` THEN
-    ASM_SIMP_TAC[REAL_LET_ADD; QNORM_POS_LE] THEN X_GEN_TAC `n:num` THEN
-    SUBST1_TAC(REAL_ARITH `(x:num->real) n = --(c - x n) + c`) THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) QNORM_TRIANGLE o lhand o snd) THEN
-    ASM_SIMP_TAC[RATIONAL_CLOSED; QNORM_NEG] THEN
-    REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `n:num`)) THEN REAL_ARITH_TAC) in
-  let lemma = prove
+    ("@binding:Examples/padics.ml:695:17:__miz3_local_33942:0", {miz|forall p x.
+    prime p /\ cauchy_in (qadic_metric p) x
+    ==> (exists b. &0 < b /\ (forall n. qnorm p (x n) <= b))
+proof
+  let p be num;
+  let x be num->real;
+  assume prime p /\ cauchy_in (qadic_metric p) x [hyp];
+  prime p [part] by MESON_TAC, hyp;
+  cauchy_in (qadic_metric p) x [part2] by MESON_TAC, hyp;
+  mbounded (qadic_metric p) {x i | i IN (:num)} [fact] by MATCH_MP CAUCHY_IN_IMP_MBOUNDED, part2;
+  forall c b.
+      &0 < b /\
+      (forall i.
+           i IN (:num)
+           ==> x i IN
+               {y | c IN rational /\
+                    y IN rational /\
+                    (if prime p then qnorm p (c - y) else qnorm 2 (c - y)) <=
+                    b})
+      ==> (exists b. &0 < b /\ (forall n. qnorm p (x n) <= b)) [sufficient3]
+  proof
+    let c b be real;
+    &0 < b /\
+    rational c /\
+    (forall i. rational (x i)) /\
+    (forall i. qnorm p (c - x i) <= b)
+    ==> (exists b. &0 < b /\ (forall n. qnorm p (x n) <= b)) [sufficient5]
+    proof
+      assume &0 < b /\
+      rational c /\
+      (forall i. rational (x i)) /\
+      (forall i. qnorm p (c - x i) <= b) [hyp2];
+      &0 < b [part3] by MESON_TAC, hyp2;
+      rational c [part4] by MESON_TAC, hyp2;
+      forall i. rational (x i) [part5] by MESON_TAC, hyp2;
+      forall i. qnorm p (c - x i) <= b [part6] by MESON_TAC, hyp2;
+      take qnorm p c + b;
+      forall n. qnorm p (x n) <= qnorm p c + b [sufficient6]
+      proof
+        let n be num;
+        rational (x n)
+        ==> qnorm p (c - x n) <= b
+        ==> qnorm p (--(c - x n) + c) <= qnorm p (c - x n) + qnorm p c
+        ==> qnorm p (--(c - x n) + c) <= qnorm p c + b [sufficient10] by REAL_ARITH_TAC, part, part3, part4;
+        qnorm p (--(c - x n) + c) <= qnorm p (c - x n) + qnorm p c
+        ==> qnorm p (--(c - x n) + c) <= qnorm p c + b [sufficient9] by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC `n:num`))), part, part3, part4, part5, part6, sufficient10;
+        ((rational (--(c - x n) + c) ==> rational (--(c - x n)) /\ rational c)
+         ==> qnorm p (--(c - x n) + c) <= qnorm p (--(c - x n)) + qnorm p c)
+        ==> qnorm p (--(c - x n) + c) <= qnorm p c + b [sufficient8] by ASM_SIMP_TAC [RATIONAL_CLOSED; QNORM_NEG], part, part3, part4, part5, part6, sufficient9;
+        qnorm p (--(c - x n) + c) <= qnorm p c + b [sufficient7] by W
+          ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) QNORM_TRIANGLE)) lhand)
+             snd), part, part3, part4, part5, part6, sufficient8;
+      qed by SUBST1_TAC (REAL_ARITH `(x:num->real) n = --(c - x n) + c`), part, part3, part4, part5, part6, sufficient7;
+    qed by ASM_SIMP_TAC [REAL_LET_ADD; QNORM_POS_LE], part, part3, part4, part5, part6, sufficient6;
+    &0 < b /\
+    c IN rational /\
+    (forall i. x i IN rational) /\
+    (forall i. qnorm p (c - x i) <= b)
+    ==> (exists b. &0 < b /\ (forall n. qnorm p (x n) <= b)) [sufficient4] by REWRITE_TAC [IN], sufficient5;
+  qed by ASM_REWRITE_TAC [IN_UNIV; IN_ELIM_THM; FORALL_AND_THM], part, sufficient4;
+  (exists c b.
+       &0 < b /\
+       {x i | i IN (:num)} SUBSET
+       {y | c IN rational /\
+            y IN rational /\
+            (if prime p then qnorm p (c - y) else qnorm 2 (c - y)) <= b})
+  ==> (exists b. &0 < b /\ (forall n. qnorm p (x n) <= b)) [sufficient2] by REWRITE_TAC [LEFT_IMP_EXISTS_THM; SUBSET; FORALL_IN_GSPEC], sufficient3;
+  mbounded (qadic_metric p) {x i | i IN (:num)}
+  ==> (exists b. &0 < b /\ (forall n. qnorm p (x n) <= b)) [sufficient] by REWRITE_TAC [MBOUNDED_POS; mcball; QADIC_METRIC], sufficient2;
+qed by MATCH_MP_TAC, sufficient, fact;
+|miz})) in
+  let lemma = Miz3_inline.prove
    (`!p x y. cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
            ==> cauchy_in (qadic_metric p) (\n. x n * y n)`,
-    REPEAT GEN_TAC THEN
-    ABBREV_TAC `p' = if prime p then p else 2` THEN
-    SUBGOAL_THEN `qadic_metric p = qadic_metric p'` SUBST1_TAC THENL
-     [EXPAND_TAC "p'" THEN REWRITE_TAC[qadic_metric] THEN
-      POP_ASSUM_LIST(K ALL_TAC) THEN
-      ASM_CASES_TAC `prime p` THEN ASM_REWRITE_TAC[PRIME_2];
-      SUBGOAL_THEN `prime p'` MP_TAC THENL
-       [ASM_MESON_TAC[PRIME_2]; POP_ASSUM_LIST(K ALL_TAC)] THEN
-      SPEC_TAC(`p':num`,`p:num`)] THEN
-    GEN_TAC THEN DISCH_TAC THEN DISCH_TAC THEN
-    SUBGOAL_THEN
-     `?B. &0 < B /\
-          (!n:num. qnorm p (x n) <= B) /\
-          (!n:num. qnorm p (y n) <= B)`
-    STRIP_ASSUME_TAC THENL
-     [MP_TAC(SPEC `p:num` sublemma) THEN DISCH_THEN(fun th ->
-        MP_TAC(SPEC `y:num->real` th) THEN MP_TAC(SPEC `x:num->real` th)) THEN
-      ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-      X_GEN_TAC `B:real` THEN STRIP_TAC THEN
-      X_GEN_TAC `C:real` THEN STRIP_TAC THEN
-      EXISTS_TAC `max B C:real` THEN
-      ASM_REWRITE_TAC[REAL_LT_MAX; REAL_LE_MAX];
-      FIRST_X_ASSUM(CONJUNCTS_THEN MP_TAC)] THEN
-    ASM_SIMP_TAC[cauchy_in; QADIC_METRIC; IN; RATIONAL_CLOSED; IMP_IMP] THEN
-    DISCH_THEN(CONJUNCTS_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-    REWRITE_TAC[IMP_IMP; AND_FORALL_THM] THEN DISCH_TAC THEN
-    X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `e / &3 / B`) THEN
-    ASM_SIMP_TAC[REAL_LT_DIV; REAL_ARITH `&0 < &3`] THEN
-    DISCH_THEN(CONJUNCTS_THEN2
-     (X_CHOOSE_TAC `M:num`) (X_CHOOSE_TAC `N:num`)) THEN
-    EXISTS_TAC `MAX M N` THEN MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN
-    REWRITE_TAC[ARITH_RULE `MAX M N <= n <=> M <= n /\ N <= n`] THEN
-    STRIP_TAC THEN SUBST1_TAC(REAL_ARITH
-     `(x:num->real) m * y m - x n * y n =
-      x m * (y m - y n) + y n * (x m - x n)`) THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) QNORM_TRIANGLE o lhand o snd)  THEN
-    ASM_SIMP_TAC[RATIONAL_CLOSED; QNORM_MUL] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LET_TRANS) THEN
-    TRANS_TAC REAL_LET_TRANS `B * e / &3 / B + B * e / &3 / B` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_ADD2 THEN CONJ_TAC THEN
-      MATCH_MP_TAC REAL_LE_MUL2 THEN
-      ASM_SIMP_TAC[QNORM_POS_LE; REAL_LT_IMP_LE];
-      ASM_SIMP_TAC[REAL_DIV_LMUL; REAL_LT_IMP_NZ] THEN ASM_REAL_ARITH_TAC]) in
-  let padic_multiplication_exists = prove
+    ("@binding:Examples/padics.ml:710:14:__miz3_local_34807:0", {miz|!p x y.
+    cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
+    ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)) [1]
+proof
+  let p be num;
+  let x y be num->real;
+  !p'.
+      (if prime p then p else 2) = p'
+      ==> cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
+      ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)) [2]
+  proof
+    let p' be num;
+    assume (if prime p then p else 2) = p' [3];
+    prime p
+    ==> metric
+    (rational,(\(x,y). qnorm (if prime p then p else 2) (real_sub x y))) =
+    metric
+    (rational,
+    (\(x,y).
+    qnorm
+    (if prime (if prime p then p else 2)
+     then if prime p then p else 2
+     else 2)
+    (real_sub x y))) [4]
+    proof
+      assume prime p [5];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [PRIME_2]),5;
+    ~prime p
+    ==> metric
+    (rational,(\(x,y). qnorm (if prime p then p else 2) (real_sub x y))) =
+    metric
+    (rational,
+    (\(x,y).
+    qnorm
+    (if prime (if prime p then p else 2)
+     then if prime p then p else 2
+     else 2)
+    (real_sub x y))) [6]
+    proof
+      assume ~prime p [7];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [PRIME_2]),7;
+    metric (rational,(\(x,y). qnorm (if prime p then p else 2) (real_sub x y))) =
+    metric
+    (rational,
+    (\(x,y).
+    qnorm
+    (if prime (if prime p then p else 2)
+     then if prime p then p else 2
+     else 2)
+    (real_sub x y))) [8]
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "prime p")),4,6;
+    qadic_metric p = qadic_metric (if prime p then p else 2) [9]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [qadic_metric]),3,8;
+    qadic_metric p = qadic_metric p' [10]
+      by MIZ3_HOL_BRANCHES [""] 1 (EXPAND_TAC "p'"),3,9;
+    prime p' [11] by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [PRIME_2]),3;
+    !p.
+    prime p
+    ==> cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
+    ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)) [12]
+    proof
+      let p be num;
+      prime p
+      ==> cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
+      ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)) [13]
+      proof
+        assume prime p [14];
+        cauchy_in (qadic_metric p) x /\ cauchy_in (qadic_metric p) y
+        ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)) [15]
+        proof
+          assume cauchy_in (qadic_metric p) x /\
+                 cauchy_in (qadic_metric p) y [16];
+          !B.
+              real_lt (real_of_num 0) B /\
+              (!n. real_le (qnorm p (x n)) B)
+              ==> (!b.
+                       real_lt (real_of_num 0) b /\
+                       (!n. real_le (qnorm p (y n)) b)
+                       ==> (?B.
+                                real_lt (real_of_num 0) B /\
+                                (!n. real_le (qnorm p (x n)) B) /\
+                                (!n. real_le (qnorm p (y n)) B))) [17]
+          proof
+            let B be real;
+            (!n. real_le (qnorm p (x n)) B)
+            ==> real_lt (real_of_num 0) B
+            ==> (!b.
+                     real_lt (real_of_num 0) b /\
+                     (!n. real_le (qnorm p (y n)) b)
+                     ==> (?B.
+                              real_lt (real_of_num 0) B /\
+                              (!n. real_le (qnorm p (x n)) B) /\
+                              (!n. real_le (qnorm p (y n)) B))) [18]
+            proof
+              assume !n. real_le (qnorm p (x n)) B [19];
+              assume real_lt (real_of_num 0) B [20];
+              !C.
+                  real_lt (real_of_num 0) C /\
+                  (!n. real_le (qnorm p (y n)) C)
+                  ==> (?B.
+                           real_lt (real_of_num 0) B /\
+                           (!n. real_le (qnorm p (x n)) B) /\
+                           (!n. real_le (qnorm p (y n)) B)) [21]
+              proof
+                let C be real;
+                (!n. real_le (qnorm p (y n)) C)
+                ==> real_lt (real_of_num 0) C
+                ==> (?B.
+                         real_lt (real_of_num 0) B /\
+                         (!n. real_le (qnorm p (x n)) B) /\
+                         (!n. real_le (qnorm p (y n)) B)) [22]
+                proof
+                  assume !n. real_le (qnorm p (y n)) C [23];
+                  assume real_lt (real_of_num 0) C [24];
+                  real_lt (real_of_num 0) (real_max B C) /\
+                  (!n. real_le (qnorm p (x n)) (real_max B C)) /\
+                  (!n. real_le (qnorm p (y n)) (real_max B C)) [25]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LT_MAX; REAL_LE_MAX]),14,16,20,19,24,23;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "max B C:real")),14,16,20,19,24,23,25;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),14,16,20,19,22;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "C:real")),14,16,20,19,21;
+          qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),14,16,18;
+          !b.
+              real_lt (real_of_num 0) b /\
+              (!n. real_le (qnorm p (x n)) b)
+              ==> (!b.
+                       real_lt (real_of_num 0) b /\
+                       (!n. real_le (qnorm p (y n)) b)
+                       ==> (?B.
+                                real_lt (real_of_num 0) B /\
+                                (!n. real_le (qnorm p (x n)) B) /\
+                                (!n. real_le (qnorm p (y n)) B))) [26]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "B:real")),14,16,17;
+          (prime p /\ cauchy_in (qadic_metric p) x
+           ==> (?b.
+                    real_lt (real_of_num 0) b /\
+                    (!n. real_le (qnorm p (x n)) b)))
+          ==> (prime p /\ cauchy_in (qadic_metric p) y
+               ==> (?b.
+                        real_lt (real_of_num 0) b /\
+                        (!n. real_le (qnorm p (y n)) b)))
+          ==> (?B.
+                   real_lt (real_of_num 0) B /\
+                   (!n. real_le (qnorm p (x n)) B) /\
+                   (!n. real_le (qnorm p (y n)) B)) [27]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),14,16,26;
+          (!x.
+               prime p /\ cauchy_in (qadic_metric p) x
+               ==> (?b.
+                        real_lt (real_of_num 0) b /\
+                        (!n. real_le (qnorm p (x n)) b)))
+          ==> (?B.
+                   real_lt (real_of_num 0) B /\
+                   (!n. real_le (qnorm p (x n)) B) /\
+                   (!n. real_le (qnorm p (y n)) B)) [28] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_ (MP_TAC (SPEC (parse_term "y:num->real") th))
+       (MP_TAC (SPEC (parse_term "x:num->real") th)))),14,16,27;
+          ?B.
+              real_lt (real_of_num 0) B /\
+              (!n. real_le (qnorm p (x n)) B) /\
+              (!n. real_le (qnorm p (y n)) B) [29]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let sublemma =\n  Miz3_import_facts.get\n    \"@binding:Examples/padics.ml:695:17:__miz3_local_33942:0\" in\nMP_TAC (SPEC (parse_term \"p:num\") sublemma)"),14,16,28;
+          !B.
+              (!n. real_le (qnorm p (y n)) B)
+              ==> (!n. real_le (qnorm p (x n)) B)
+              ==> real_lt (real_of_num 0) B
+              ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)) [30]
+          proof
+            let B be real;
+            assume !n. real_le (qnorm p (y n)) B [31];
+            assume !n. real_le (qnorm p (x n)) B [32];
+            assume real_lt (real_of_num 0) B [33];
+            (!n. rational (x n))
+            ==> (!n. rational (y n))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm p (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm p (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm p
+                                      (real_sub (real_mul (x n) (y n))
+                                      (real_mul (x n') (y n'))))
+                                      e)) [34]
+            proof
+              assume !n. rational (x n) [35];
+              assume !n. rational (y n) [36];
+              (!e.
+                   (real_lt (real_of_num 0) e
+                    ==> (?N.
+                             !n n'.
+                                 N <= n /\ N <= n'
+                                 ==> real_lt
+                                     (qnorm p (real_sub (x n) (x n')))
+                                     e)) /\
+                   (real_lt (real_of_num 0) e
+                    ==> (?N.
+                             !n n'.
+                                 N <= n /\ N <= n'
+                                 ==> real_lt
+                                     (qnorm p (real_sub (y n) (y n')))
+                                     e)))
+              ==> (!e.
+                       real_lt (real_of_num 0) e
+                       ==> (?N.
+                                !n n'.
+                                    N <= n /\ N <= n'
+                                    ==> real_lt
+                                        (qnorm p
+                                        (real_sub
+                                         (real_mul (x n) (y n))
+                                        (real_mul (x n') (y n'))))
+                                        e)) [37]
+              proof
+                assume !e.
+                           (real_lt (real_of_num 0) e
+                            ==> (?N.
+                                     !n n'.
+                                         N <= n /\ N <= n'
+                                         ==> real_lt
+                                             (qnorm p
+                                             (real_sub (x n) (x n')))
+                                             e)) /\
+                           (real_lt (real_of_num 0) e
+                            ==> (?N.
+                                     !n n'.
+                                         N <= n /\ N <= n'
+                                         ==> real_lt
+                                             (qnorm p
+                                             (real_sub (y n) (y n')))
+                                             e)) [38];
+                !e.
+                    real_lt (real_of_num 0) e
+                    ==> (?N.
+                             !n n'.
+                                 N <= n /\ N <= n'
+                                 ==> real_lt
+                                     (qnorm p
+                                     (real_sub (real_mul (x n) (y n))
+                                     (real_mul (x n') (y n'))))
+                                     e) [39]
+                proof
+                  let e be real;
+                  real_lt (real_of_num 0) e
+                  ==> (?N.
+                           !n n'.
+                               N <= n /\ N <= n'
+                               ==> real_lt
+                                   (qnorm p
+                                   (real_sub (real_mul (x n) (y n))
+                                   (real_mul (x n') (y n'))))
+                                   e) [40]
+                  proof
+                    assume real_lt (real_of_num 0) e [41];
+                    !N M.
+                        (!n n'.
+                             N <= n /\ N <= n'
+                             ==> real_lt
+                                 (qnorm p (real_sub (y n) (y n')))
+                                 (real_div (real_div e (real_of_num 3))
+                                 B))
+                        ==> (!n n'.
+                                 M <= n /\ M <= n'
+                                 ==> real_lt
+                                     (qnorm p (real_sub (x n) (x n')))
+                                     (real_div
+                                      (real_div e (real_of_num 3))
+                                     B))
+                        ==> (?N.
+                                 !n n'.
+                                     N <= n /\ N <= n'
+                                     ==> real_lt
+                                         (qnorm p
+                                         (real_sub
+                                          (real_mul (x n) (y n))
+                                         (real_mul (x n') (y n'))))
+                                         e) [42]
+                    proof
+                      let N M be num;
+                      assume !n n'.
+                                 N <= n /\ N <= n'
+                                 ==> real_lt
+                                     (qnorm p (real_sub (y n) (y n')))
+                                     (real_div
+                                      (real_div e (real_of_num 3))
+                                     B) [43];
+                      assume !n n'.
+                                 M <= n /\ M <= n'
+                                 ==> real_lt
+                                     (qnorm p (real_sub (x n) (x n')))
+                                     (real_div
+                                      (real_div e (real_of_num 3))
+                                     B) [44];
+                      !m n.
+                          MAX M N <= m /\ MAX M N <= n
+                          ==> real_lt
+                              (qnorm p
+                              (real_sub (real_mul (x m) (y m))
+                              (real_mul (x n) (y n))))
+                              e [45]
+                      proof
+                        let m n be num;
+                        N <= n
+                        ==> M <= n
+                        ==> N <= m
+                        ==> M <= m
+                        ==> real_lt
+                            (qnorm p
+                            (real_sub (real_mul (x m) (y m))
+                            (real_mul (x n) (y n))))
+                            e [46]
+                        proof
+                          assume N <= n [47];
+                          assume M <= n [48];
+                          assume N <= m [49];
+                          assume M <= m [50];
+                          real_le (real_of_num 0) (qnorm p (x m)) /\
+                          real_le (qnorm p (x m)) B /\
+                          real_le (real_of_num 0)
+                          (qnorm p (real_sub (y m) (y n))) /\
+                          real_le (qnorm p (real_sub (y m) (y n)))
+                          (real_div (real_div e (real_of_num 3)) B) [51]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [QNORM_POS_LE; REAL_LT_IMP_LE]),14,33,32,31,36,35,41,44,43,50,49,48,47;
+                          real_le
+                          (real_mul (qnorm p (x m))
+                          (qnorm p (real_sub (y m) (y n))))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B)) [52]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL2),14,33,32,31,36,35,41,44,43,50,49,48,47,51;
+                          real_le (real_of_num 0) (qnorm p (y n)) /\
+                          real_le (qnorm p (y n)) B /\
+                          real_le (real_of_num 0)
+                          (qnorm p (real_sub (x m) (x n))) /\
+                          real_le (qnorm p (real_sub (x m) (x n)))
+                          (real_div (real_div e (real_of_num 3)) B) [53]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [QNORM_POS_LE; REAL_LT_IMP_LE]),14,33,32,31,36,35,41,44,43,50,49,48,47;
+                          real_le
+                          (real_mul (qnorm p (y n))
+                          (qnorm p (real_sub (x m) (x n))))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B)) [54]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL2),14,33,32,31,36,35,41,44,43,50,49,48,47,53;
+                          real_le
+                          (real_mul (qnorm p (x m))
+                          (qnorm p (real_sub (y m) (y n))))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B)) /\
+                          real_le
+                          (real_mul (qnorm p (y n))
+                          (qnorm p (real_sub (x m) (x n))))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B)) [55]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),14,33,32,31,36,35,41,44,43,50,49,48,47,52,54;
+                          real_le
+                          (real_add
+                           (real_mul (qnorm p (x m))
+                           (qnorm p (real_sub (y m) (y n))))
+                          (real_mul (qnorm p (y n))
+                          (qnorm p (real_sub (x m) (x n)))))
+                          (real_add
+                           (real_mul B
+                           (real_div (real_div e (real_of_num 3)) B))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B))) [56]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_ADD2),14,33,32,31,36,35,41,44,43,50,49,48,47,55;
+                          real_lt
+                          (real_add (real_div e (real_of_num 3))
+                          (real_div e (real_of_num 3)))
+                          e [57]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),14,33,32,31,36,35,41,44,43,50,49,48,47;
+                          real_lt
+                          (real_add
+                           (real_mul B
+                           (real_div (real_div e (real_of_num 3)) B))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B)))
+                          e [58]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_DIV_LMUL; REAL_LT_IMP_NZ]),14,33,32,31,36,35,41,44,43,50,49,48,47,57;
+                          real_le
+                          (real_add
+                           (real_mul (qnorm p (x m))
+                           (qnorm p (real_sub (y m) (y n))))
+                          (real_mul (qnorm p (y n))
+                          (qnorm p (real_sub (x m) (x n)))))
+                          (real_add
+                           (real_mul B
+                           (real_div (real_div e (real_of_num 3)) B))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B))) /\
+                          real_lt
+                          (real_add
+                           (real_mul B
+                           (real_div (real_div e (real_of_num 3)) B))
+                          (real_mul B
+                          (real_div (real_div e (real_of_num 3)) B)))
+                          e [59]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),14,33,32,31,36,35,41,44,43,50,49,48,47,56,58;
+                          real_lt
+                          (real_add
+                           (real_mul (qnorm p (x m))
+                           (qnorm p (real_sub (y m) (y n))))
+                          (real_mul (qnorm p (y n))
+                          (qnorm p (real_sub (x m) (x n)))))
+                          e [60]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC REAL_LET_TRANS (parse_term "B * e / &3 / B + B * e / &3 / B")),14,33,32,31,36,35,41,44,43,50,49,48,47,59;
+                          real_le
+                          (qnorm p
+                          (real_add
+                           (real_mul (x m) (real_sub (y m) (y n)))
+                          (real_mul (y n) (real_sub (x m) (x n)))))
+                          (real_add
+                           (real_mul (qnorm p (x m))
+                           (qnorm p (real_sub (y m) (y n))))
+                          (real_mul (qnorm p (y n))
+                          (qnorm p (real_sub (x m) (x n)))))
+                          ==> real_lt
+                              (qnorm p
+                              (real_add
+                               (real_mul (x m) (real_sub (y m) (y n)))
+                              (real_mul (y n) (real_sub (x m) (x n)))))
+                              e [61]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] REAL_LET_TRANS)),14,33,32,31,36,35,41,44,43,50,49,48,47,60;
+                          ((rational
+                            (real_add
+                             (real_mul (x m) (real_sub (y m) (y n)))
+                            (real_mul (y n) (real_sub (x m) (x n))))
+                            ==> rational
+                                (real_mul (x m) (real_sub (y m) (y n))) /\
+                                rational
+                                (real_mul (y n) (real_sub (x m) (x n))))
+                           ==> real_le
+                               (qnorm p
+                               (real_add
+                                (real_mul (x m) (real_sub (y m) (y n)))
+                               (real_mul (y n) (real_sub (x m) (x n)))))
+                               (real_add
+                                (qnorm p
+                                (real_mul (x m) (real_sub (y m) (y n))))
+                               (qnorm p
+                               (real_mul (y n) (real_sub (x m) (x n))))))
+                          ==> real_lt
+                              (qnorm p
+                              (real_add
+                               (real_mul (x m) (real_sub (y m) (y n)))
+                              (real_mul (y n) (real_sub (x m) (x n)))))
+                              e [62]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RATIONAL_CLOSED; QNORM_MUL]),14,33,32,31,36,35,41,44,43,50,49,48,47,61;
+                          real_lt
+                          (qnorm p
+                          (real_add
+                           (real_mul (x m) (real_sub (y m) (y n)))
+                          (real_mul (y n) (real_sub (x m) (x n)))))
+                          e [63] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) QNORM_TRIANGLE)) lhand)
+     snd)),14,33,32,31,36,35,41,44,43,50,49,48,47,62;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBST1_TAC
+  (REAL_ARITH
+     (parse_term
+        "(x:num->real) m * y m - x n * y n =\n      x m * (y m - y n) + y n * (x m - x n)"))),14,33,32,31,36,35,41,44,43,50,49,48,47,63;
+                        (M <= m /\ N <= m) /\ M <= n /\ N <= n
+                        ==> real_lt
+                            (qnorm p
+                            (real_sub (real_mul (x m) (y m))
+                            (real_mul (x n) (y n))))
+                            e [64]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),14,33,32,31,36,35,41,44,43,46;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "MAX M N <= n <=> M <= n /\\ N <= n")]),14,33,32,31,36,35,41,44,43,64;
+                      !n n'.
+                          MAX M N <= n /\ MAX M N <= n'
+                          ==> real_lt
+                              (qnorm p
+                              (real_sub (real_mul (x n) (y n))
+                              (real_mul (x n') (y n'))))
+                              e [65]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "m:num"; parse_term "n:num"]),14,33,32,31,36,35,41,44,43,45;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "MAX M N")),14,33,32,31,36,35,41,44,43,65;
+                    (?N.
+                         !n n'.
+                             N <= n /\ N <= n'
+                             ==> real_lt
+                                 (qnorm p (real_sub (x n) (x n')))
+                                 (real_div (real_div e (real_of_num 3))
+                                 B)) /\
+                    (?N.
+                         !n n'.
+                             N <= n /\ N <= n'
+                             ==> real_lt
+                                 (qnorm p (real_sub (y n) (y n')))
+                                 (real_div (real_div e (real_of_num 3))
+                                 B))
+                    ==> (?N.
+                             !n n'.
+                                 N <= n /\ N <= n'
+                                 ==> real_lt
+                                     (qnorm p
+                                     (real_sub (real_mul (x n) (y n))
+                                     (real_mul (x n') (y n'))))
+                                     e) [66] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 (X_CHOOSE_TAC (parse_term "M:num"))
+     (X_CHOOSE_TAC (parse_term "N:num")))),14,33,32,31,36,35,41,42;
+                    (real_lt (real_of_num 0)
+                     (real_div (real_div e (real_of_num 3)) B)
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm p (real_sub (x n) (x n')))
+                                      (real_div
+                                       (real_div e (real_of_num 3))
+                                      B))) /\
+                    (real_lt (real_of_num 0)
+                     (real_div (real_div e (real_of_num 3)) B)
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm p (real_sub (y n) (y n')))
+                                      (real_div
+                                       (real_div e (real_of_num 3))
+                                      B)))
+                    ==> (?N.
+                             !n n'.
+                                 N <= n /\ N <= n'
+                                 ==> real_lt
+                                     (qnorm p
+                                     (real_sub (real_mul (x n) (y n))
+                                     (real_mul (x n') (y n'))))
+                                     e) [67]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_DIV; REAL_ARITH (parse_term "&0 < &3")]),14,33,32,31,36,35,41,66;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "e / &3 / B")))),14,33,32,31,36,35,38,41,67;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),14,33,32,31,36,35,38,40;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "e:real")),14,33,32,31,36,35,38,39;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; AND_FORALL_THM]),14,33,32,31,36,35,37;
+            ((!n. rational (y n)) /\
+             (!e.
+                  real_lt (real_of_num 0) e
+                  ==> (?N.
+                           !n n'.
+                               N <= n /\ N <= n'
+                               ==> real_lt
+                                   (qnorm p (real_sub (y n) (y n')))
+                                   e))) /\
+            (!n. rational (x n)) /\
+            (!e.
+                 real_lt (real_of_num 0) e
+                 ==> (?N.
+                          !n n'.
+                              N <= n /\ N <= n'
+                              ==> real_lt
+                                  (qnorm p (real_sub (x n) (x n')))
+                                  e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm p
+                                      (real_sub (real_mul (x n) (y n))
+                                      (real_mul (x n') (y n'))))
+                                      e)) [68]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),14,33,32,31,34;
+            cauchy_in (qadic_metric p) y
+            ==> cauchy_in (qadic_metric p) x
+            ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)) [69]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [cauchy_in; QADIC_METRIC; IN; RATIONAL_CLOSED; IMP_IMP]),14,33,32,31,68;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (CONJUNCTS_THEN MP_TAC)),14,16,33,32,31,69;
+        qed by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?B. &0 < B /\\\n          (!n:num. qnorm p (x n) <= B) /\\\n          (!n:num. qnorm p (y n) <= B)")
+  STRIP_ASSUME_TAC),14,16,29,30;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),14,15;
+    qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),13;
+    prime p'
+    ==> cauchy_in (qadic_metric p') x /\ cauchy_in (qadic_metric p') y
+    ==> cauchy_in (qadic_metric p') (\n. real_mul (x n) (y n)) [70]
+      by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "p':num"), (parse_term "p:num"))),12;
+    cauchy_in (qadic_metric p') x /\ cauchy_in (qadic_metric p') y
+    ==> cauchy_in (qadic_metric p') (\n. real_mul (x n) (y n)) [71]
+      by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "prime p'") MP_TAC),3,11,70;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "qadic_metric p = qadic_metric p'") SUBST1_TAC),3,10,71;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (ABBREV_TAC (parse_term "p' = if prime p then p else 2")),2;
+|miz})) in
+  let padic_multiplication_exists = Miz3_inline.prove
    (`!p. ?plus.
         continuous_map
          (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
@@ -2976,45 +7901,913 @@ let CONTINUOUS_MAP_PADIC_MULTIPLICATION,PADIC_MUL_OF_RATIONAL =
         !x y. rational x /\ rational y
               ==> plus (padic_of_rational x) (padic_of_rational y) =
                   padic_of_rational (x * y)`,
-    GEN_TAC THEN
-    MP_TAC(ISPECL
-     [`prod_metric (padic_metric p) (padic_metric p)`;
-      `padic_metric p`;
-      `\(x,y). padic_of_rational
-           (rational_of_padic x * rational_of_padic y)`;
-      `prational CROSS prational`]
-     CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF) THEN
-    REWRITE_TAC[MTOPOLOGY_PROD_METRIC; CLOSURE_OF_CROSS] THEN
-    REWRITE_TAC[GSYM padic_topology; CLOSURE_OF_PRATIONAL] THEN
-    REWRITE_TAC[CROSS_UNIV; SUBTOPOLOGY_UNIV] THEN
-    REWRITE_TAC[MCOMPLETE_PADIC_METRIC; SUBMETRIC_PROD_METRIC] THEN
-    ANTS_TAC THENL
-     [REWRITE_TAC[cauchy_continuous_map; FORALL_PAIR_FUN_THM] THEN
-      REWRITE_TAC[CAUCHY_IN_PROD_METRIC; o_DEF; ETA_AX] THEN
-      REWRITE_TAC[CAUCHY_IN_SUBMETRIC; TAUT
-       `(p /\ p') /\ q /\ q' ==> r <=> p ==> q ==> p' /\ q' ==> r`] THEN
-      REWRITE_TAC[GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; IN_IMAGE] THEN
-      REWRITE_TAC[SKOLEM_THM; RIGHT_FORALL_IMP_THM; FORALL_AND_THM] THEN
-      ONCE_REWRITE_TAC[GSYM FUN_EQ_THM] THEN
-      REWRITE_TAC[LEFT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM] THEN
-      ONCE_REWRITE_TAC[SWAP_FORALL_THM] THEN
-      REWRITE_TAC[IMP_CONJ; FORALL_UNWIND_THM2] THEN
-      X_GEN_TAC `x:num->real` THEN DISCH_TAC THEN
-      ONCE_REWRITE_TAC[SWAP_FORALL_THM] THEN
-      REWRITE_TAC[FORALL_UNWIND_THM2] THEN
-      X_GEN_TAC `y:num->real` THEN DISCH_TAC THEN
-      REWRITE_TAC[cauchy_in; MSPACE_PADIC_METRIC; IN_UNIV] THEN
-      ASM_SIMP_TAC[rational_of_padic; GSYM pdist] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[IN]) THEN
-      ASM_SIMP_TAC[PDIST_ALT; RATIONAL_CLOSED] THEN
-      MP_TAC(ISPECL [`p:num`; `x:num->real`; `y:num->real`] lemma) THEN
-      ASM_REWRITE_TAC[cauchy_in; QADIC_METRIC] THEN
-      ASM_CASES_TAC `prime p` THEN ASM_SIMP_TAC[IN; RATIONAL_CLOSED];
-      REWRITE_TAC[EXISTS_CURRY; FORALL_PAIR_THM] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `plus:padic->padic->padic` THEN
-      REWRITE_TAC[IN_CROSS] THEN
-      REWRITE_TAC[GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; FORALL_IN_IMAGE_2] THEN
-      SIMP_TAC[rational_of_padic] THEN SIMP_TAC[IN]]) in
+    ("@binding:Examples/padics.ml:758:36:__miz3_local_37258:0", {miz|!p.
+    ?plus.
+        continuous_map
+        (prod_topology (padic_topology p) (padic_topology p),
+         padic_topology p)
+        (\(a,b). plus a b) /\
+        (!x y.
+             rational x /\ rational y
+             ==> plus (padic_of_rational x) (padic_of_rational y) =
+                 padic_of_rational (real_mul x y)) [1]
+proof
+  let p be num;
+  !x.
+      (!n. x n IN rational)
+      ==> (!h x'.
+               h = (\n. padic_of_rational (x' n))
+               ==> (!n. x' n IN rational)
+               ==> cauchy_in (padic_metric p)
+                   (\n. padic_of_rational (x n))
+               ==> cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x'.
+                        padic_of_rational
+                        (real_mul
+                         (rational_of_padic (padic_of_rational (x x')))
+                        (rational_of_padic (h x'))))) [2]
+  proof
+    let x be num->real;
+    (!n. x n IN rational)
+    ==> (!h x'.
+    h = (\n. padic_of_rational (x' n))
+    ==> (!n. x' n IN rational)
+    ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+    ==> cauchy_in (padic_metric p) h
+    ==> cauchy_in (padic_metric p)
+       (\x'.
+            padic_of_rational
+            (real_mul (rational_of_padic (padic_of_rational (x x')))
+            (rational_of_padic (h x'))))) [3]
+    proof
+      assume !n. x n IN rational [4];
+      !y.
+          (!n. y n IN rational)
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (y n))
+          ==> cauchy_in (padic_metric p)
+              (\x'.
+                   padic_of_rational
+                   (real_mul
+                    (rational_of_padic (padic_of_rational (x x')))
+                   (rational_of_padic (padic_of_rational (y x'))))) [5]
+      proof
+        let y be num->real;
+        (!n. y n IN rational)
+        ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+        ==> cauchy_in (padic_metric p) (\n. padic_of_rational (y n))
+        ==> cauchy_in (padic_metric p)
+            (\x'.
+                 padic_of_rational
+                 (real_mul
+                  (rational_of_padic (padic_of_rational (x x')))
+                 (rational_of_padic (padic_of_rational (y x'))))) [6]
+        proof
+          assume !n. y n IN rational [7];
+          (!n. rational (y n))
+          ==> (!n. rational (x n))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational (x n),
+                                     padic_of_rational (x n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational (y n),
+                                     padic_of_rational (y n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational
+                                     (real_mul (x n) (y n)),
+                                     padic_of_rational
+                                     (real_mul (x n') (y n'))))
+                                    e)) [8]
+          proof
+            assume !n. rational (y n) [9];
+            assume !n. rational (x n) [10];
+            prime p
+            ==> (((!n. x n IN rational) /\
+                  (!e.
+                       real_lt (real_of_num 0) e
+                       ==> (?N.
+                                !n n'.
+                                    N <= n /\ N <= n'
+                                    ==> real_lt
+                                        (if prime p
+                                         then qnorm p
+                                              (real_sub (x n) (x n'))
+                                         else qnorm 2
+                                              (real_sub (x n) (x n')))
+                                        e))) /\
+                 (!n. y n IN rational) /\
+                 (!e.
+                      real_lt (real_of_num 0) e
+                      ==> (?N.
+                               !n n'.
+                                   N <= n /\ N <= n'
+                                   ==> real_lt
+                                       (if prime p
+                                        then qnorm p
+                                             (real_sub (y n) (y n'))
+                                        else qnorm 2
+                                             (real_sub (y n) (y n')))
+                                       e))
+                 ==> (!n. real_mul (x n) (y n) IN rational) /\
+                     (!e.
+                          real_lt (real_of_num 0) e
+                          ==> (?N.
+                                   !n n'.
+                                       N <= n /\ N <= n'
+                                       ==> real_lt
+                                           (if prime p
+                                            then qnorm p
+                                                 (real_sub
+                                                  (real_mul (x n)
+                                                  (y n))
+                                                 (real_mul (x n')
+                                                 (y n')))
+                                            else qnorm 2
+                                                 (real_sub
+                                                  (real_mul (x n)
+                                                  (y n))
+                                                 (real_mul (x n')
+                                                 (y n'))))
+                                           e)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_mul (x n) (y n))
+                                      (real_mul (x n') (y n'))))
+                                      e)) [11]
+            proof
+              assume prime p [12];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [IN; RATIONAL_CLOSED]),10,9,12;
+            ~prime p
+            ==> (((!n. x n IN rational) /\
+                  (!e.
+                       real_lt (real_of_num 0) e
+                       ==> (?N.
+                                !n n'.
+                                    N <= n /\ N <= n'
+                                    ==> real_lt
+                                        (if prime p
+                                         then qnorm p
+                                              (real_sub (x n) (x n'))
+                                         else qnorm 2
+                                              (real_sub (x n) (x n')))
+                                        e))) /\
+                 (!n. y n IN rational) /\
+                 (!e.
+                      real_lt (real_of_num 0) e
+                      ==> (?N.
+                               !n n'.
+                                   N <= n /\ N <= n'
+                                   ==> real_lt
+                                       (if prime p
+                                        then qnorm p
+                                             (real_sub (y n) (y n'))
+                                        else qnorm 2
+                                             (real_sub (y n) (y n')))
+                                       e))
+                 ==> (!n. real_mul (x n) (y n) IN rational) /\
+                     (!e.
+                          real_lt (real_of_num 0) e
+                          ==> (?N.
+                                   !n n'.
+                                       N <= n /\ N <= n'
+                                       ==> real_lt
+                                           (if prime p
+                                            then qnorm p
+                                                 (real_sub
+                                                  (real_mul (x n)
+                                                  (y n))
+                                                 (real_mul (x n')
+                                                 (y n')))
+                                            else qnorm 2
+                                                 (real_sub
+                                                  (real_mul (x n)
+                                                  (y n))
+                                                 (real_mul (x n')
+                                                 (y n'))))
+                                           e)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_mul (x n) (y n))
+                                      (real_mul (x n') (y n'))))
+                                      e)) [13]
+            proof
+              assume ~prime p [14];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [IN; RATIONAL_CLOSED]),10,9,14;
+            (((!n. x n IN rational) /\
+              (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (if prime p
+                                     then qnorm p
+                                          (real_sub (x n) (x n'))
+                                     else qnorm 2
+                                          (real_sub (x n) (x n')))
+                                    e))) /\
+             (!n. y n IN rational) /\
+             (!e.
+                  real_lt (real_of_num 0) e
+                  ==> (?N.
+                           !n n'.
+                               N <= n /\ N <= n'
+                               ==> real_lt
+                                   (if prime p
+                                    then qnorm p
+                                         (real_sub (y n) (y n'))
+                                    else qnorm 2
+                                         (real_sub (y n) (y n')))
+                                   e))
+             ==> (!n. real_mul (x n) (y n) IN rational) /\
+                 (!e.
+                      real_lt (real_of_num 0) e
+                      ==> (?N.
+                               !n n'.
+                                   N <= n /\ N <= n'
+                                   ==> real_lt
+                                       (if prime p
+                                        then qnorm p
+                                             (real_sub
+                                              (real_mul (x n) (y n))
+                                             (real_mul (x n') (y n')))
+                                        else qnorm 2
+                                             (real_sub
+                                              (real_mul (x n) (y n))
+                                             (real_mul (x n') (y n'))))
+                                       e)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_mul (x n) (y n))
+                                      (real_mul (x n') (y n'))))
+                                      e)) [15]
+              by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "prime p")),10,9,11,13;
+            (cauchy_in (qadic_metric p) x /\
+             cauchy_in (qadic_metric p) y
+             ==> cauchy_in (qadic_metric p) (\n. real_mul (x n) (y n)))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (x n) (x n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_mul (x n) (y n))
+                                      (real_mul (x n') (y n'))))
+                                      e)) [16]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [cauchy_in; QADIC_METRIC]),10,9,15;
+            (!e.
+                 real_lt (real_of_num 0) e
+                 ==> (?N.
+                          !n n'.
+                              N <= n /\ N <= n'
+                              ==> real_lt
+                                  (qnorm (if prime p then p else 2)
+                                  (real_sub (x n) (x n')))
+                                  e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (y n) (y n')))
+                                      e))
+            ==> (!e.
+                     real_lt (real_of_num 0) e
+                     ==> (?N.
+                              !n n'.
+                                  N <= n /\ N <= n'
+                                  ==> real_lt
+                                      (qnorm (if prime p then p else 2)
+                                      (real_sub (real_mul (x n) (y n))
+                                      (real_mul (x n') (y n'))))
+                                      e)) [17]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let lemma =\n  Miz3_import_facts.get\n    \"@binding:Examples/padics.ml:710:14:__miz3_local_34807:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"p:num\"; parse_term \"x:num->real\"; parse_term \"y:num->real\"]\n     lemma)"),10,9,16;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [PDIST_ALT; RATIONAL_CLOSED]),10,9,17;
+          (!e.
+               real_lt (real_of_num 0) e
+               ==> (?N.
+                        !n n'.
+                            N <= n /\ N <= n'
+                            ==> real_lt
+                                (pdist p
+                                (padic_of_rational (x n),
+                                 padic_of_rational (x n')))
+                                e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational (y n),
+                                     padic_of_rational (y n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (pdist p
+                                    (padic_of_rational
+                                     (real_mul (x n) (y n)),
+                                     padic_of_rational
+                                     (real_mul (x n') (y n'))))
+                                    e)) [18]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN])),4,7,8;
+          (!e.
+               real_lt (real_of_num 0) e
+               ==> (?N.
+                        !n n'.
+                            N <= n /\ N <= n'
+                            ==> real_lt
+                                (mdist (padic_metric p)
+                                (padic_of_rational (x n),
+                                 padic_of_rational (x n')))
+                                e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (mdist (padic_metric p)
+                                    (padic_of_rational (y n),
+                                     padic_of_rational (y n')))
+                                    e))
+          ==> (!e.
+                   real_lt (real_of_num 0) e
+                   ==> (?N.
+                            !n n'.
+                                N <= n /\ N <= n'
+                                ==> real_lt
+                                    (mdist (padic_metric p)
+                                    (padic_of_rational
+                                     (real_mul
+                                      (rational_of_padic
+                                      (padic_of_rational (x n)))
+                                     (rational_of_padic
+                                     (padic_of_rational (y n)))),
+                                     padic_of_rational
+                                     (real_mul
+                                      (rational_of_padic
+                                      (padic_of_rational (x n')))
+                                     (rational_of_padic
+                                     (padic_of_rational (y n'))))))
+                                    e)) [19]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [rational_of_padic; GSYM pdist]),4,7,18;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [cauchy_in; MSPACE_PADIC_METRIC; IN_UNIV]),4,7,19;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),4,6;
+      !x'.
+          (!n. x' n IN rational)
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x' n))
+          ==> cauchy_in (padic_metric p)
+              (\x''.
+                   padic_of_rational
+                   (real_mul
+                    (rational_of_padic (padic_of_rational (x x'')))
+                   (rational_of_padic (padic_of_rational (x' x''))))) [20]
+        by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "y:num->real")),4,5;
+      !x' h.
+          h = (\n. padic_of_rational (x' n))
+          ==> (!n. x' n IN rational)
+          ==> cauchy_in (padic_metric p) (\n. padic_of_rational (x n))
+          ==> cauchy_in (padic_metric p) h
+          ==> cauchy_in (padic_metric p)
+              (\x'.
+                   padic_of_rational
+                   (real_mul
+                    (rational_of_padic (padic_of_rational (x x')))
+                   (rational_of_padic (h x')))) [21]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_UNWIND_THM2]),4,20;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),4,21;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),3;
+  !x g.
+      g = (\n. padic_of_rational (x n)) /\ (!n. x n IN rational)
+      ==> (!h x.
+               h = (\n. padic_of_rational (x n)) /\
+               (!n. x n IN rational)
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_mul (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [22]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; FORALL_UNWIND_THM2]),2;
+  !g x.
+      g = (\n. padic_of_rational (x n)) /\ (!n. x n IN rational)
+      ==> (!h x.
+               h = (\n. padic_of_rational (x n)) /\
+               (!n. x n IN rational)
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_mul (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [23]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),22;
+  !g.
+      (?x. g = (\n. padic_of_rational (x n)) /\ (!n. x n IN rational))
+      ==> (!h.
+               (?x.
+                    h = (\n. padic_of_rational (x n)) /\
+                    (!n. x n IN rational))
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_mul (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [24]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM]),23;
+  !g.
+      (?x.
+           (!n. g n = padic_of_rational (x n)) /\ (!n. x n IN rational))
+      ==> (!h.
+               (?x.
+                    (!n. h n = padic_of_rational (x n)) /\
+                    (!n. x n IN rational))
+               ==> cauchy_in (padic_metric p) g /\
+                   cauchy_in (padic_metric p) h
+               ==> cauchy_in (padic_metric p)
+                   (\x.
+                        padic_of_rational
+                        (real_mul (rational_of_padic (g x))
+                        (rational_of_padic (h x))))) [25]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [GSYM FUN_EQ_THM]),24;
+  !g h.
+      (!n. ?x. g n = padic_of_rational x /\ x IN rational)
+      ==> (!n. ?x. h n = padic_of_rational x /\ x IN rational)
+      ==> cauchy_in (padic_metric p) g /\ cauchy_in (padic_metric p) h
+      ==> cauchy_in (padic_metric p)
+          (\x.
+               padic_of_rational
+               (real_mul (rational_of_padic (g x))
+               (rational_of_padic (h x)))) [26]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SKOLEM_THM; RIGHT_FORALL_IMP_THM; FORALL_AND_THM]),25;
+  !g h.
+      (!n. g n IN prational)
+      ==> (!n. h n IN prational)
+      ==> cauchy_in (padic_metric p) g /\ cauchy_in (padic_metric p) h
+      ==> cauchy_in (padic_metric p)
+          (\x.
+               padic_of_rational
+               (real_mul (rational_of_padic (g x))
+               (rational_of_padic (h x)))) [27]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; IN_IMAGE]),26;
+  !g h.
+      cauchy_in (submetric (padic_metric p) prational) g /\
+      cauchy_in (submetric (padic_metric p) prational) h
+      ==> cauchy_in (padic_metric p)
+          (\x.
+               padic_of_rational
+               (real_mul (rational_of_padic (g x))
+               (rational_of_padic (h x)))) [28]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [CAUCHY_IN_SUBMETRIC;
+  TAUT
+    (parse_term
+       "(p /\\ p') /\\ q /\\ q' ==> r <=> p ==> q ==> p' /\\ q' ==> r")]),27;
+  !g h.
+      cauchy_in
+      (prod_metric (submetric (padic_metric p) prational)
+      (submetric (padic_metric p) prational))
+      (\a. g a,h a)
+      ==> cauchy_in (padic_metric p)
+          ((\(x,y).
+                padic_of_rational
+                (real_mul (rational_of_padic x) (rational_of_padic y))) o
+           (\a. g a,h a)) [29]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CAUCHY_IN_PROD_METRIC; o_DEF; ETA_AX]),28;
+  cauchy_continuous_map
+  (prod_metric (submetric (padic_metric p) prational)
+   (submetric (padic_metric p) prational),
+   padic_metric p)
+  (\(x,y).
+       padic_of_rational
+       (real_mul (rational_of_padic x) (rational_of_padic y))) [30]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [cauchy_continuous_map; FORALL_PAIR_FUN_THM]),29;
+  !plus.
+      continuous_map
+      (prod_topology (padic_topology p) (padic_topology p),
+       padic_topology p)
+      (\(a,b). plus a b) /\
+      (!p1 p2.
+           p1,p2 IN prational CROSS prational
+           ==> plus p1 p2 =
+               padic_of_rational
+               (real_mul (rational_of_padic p1) (rational_of_padic p2)))
+      ==> continuous_map
+          (prod_topology (padic_topology p) (padic_topology p),
+           padic_topology p)
+          (\(a,b). plus a b) /\
+          (!x y.
+               rational x /\ rational y
+               ==> plus (padic_of_rational x) (padic_of_rational y) =
+                   padic_of_rational (real_mul x y)) [31]
+  proof
+    let plus be padic->padic->padic;
+    continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!p1 p2.
+    p1 IN rational /\ p2 IN rational
+    ==> plus (padic_of_rational p1) (padic_of_rational p2) =
+    padic_of_rational (real_mul p1 p2))
+    ==> (!x y.
+    rational x /\ rational y
+    ==> plus (padic_of_rational x) (padic_of_rational y) =
+       padic_of_rational (real_mul x y)) [32] from SIMP_TAC [IN];
+    continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!p1 p2.
+    p1 IN rational /\ p2 IN rational
+    ==> plus (padic_of_rational p1) (padic_of_rational p2) =
+    padic_of_rational
+    (real_mul (rational_of_padic (padic_of_rational p1))
+    (rational_of_padic (padic_of_rational p2))))
+    ==> continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!x y.
+    rational x /\ rational y
+    ==> plus (padic_of_rational x) (padic_of_rational y) =
+       padic_of_rational (real_mul x y)) [33]
+      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [rational_of_padic]),32;
+    continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!p1 p2.
+    p1 IN prational /\ p2 IN prational
+    ==> plus p1 p2 =
+    padic_of_rational
+    (real_mul (rational_of_padic p1) (rational_of_padic p2)))
+    ==> continuous_map
+    (prod_topology (padic_topology p) (padic_topology p),padic_topology p)
+    (\(a,b). plus a b) /\
+    (!x y.
+    rational x /\ rational y
+    ==> plus (padic_of_rational x) (padic_of_rational y) =
+       padic_of_rational (real_mul x y)) [34]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM IMAGE_PADIC_OF_RATIONAL_RATIONAL; FORALL_IN_IMAGE_2]),33;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_CROSS]),34;
+  !g.
+      continuous_map
+      (prod_topology (padic_topology p) (padic_topology p),
+       padic_topology p)
+      (\(a,b). g a b) /\
+      (!p1 p2.
+           p1,p2 IN prational CROSS prational
+           ==> g p1 p2 =
+               padic_of_rational
+               (real_mul (rational_of_padic p1) (rational_of_padic p2)))
+      ==> continuous_map
+          (prod_topology (padic_topology p) (padic_topology p),
+           padic_topology p)
+          (\(a,b). g a b) /\
+          (!x y.
+               rational x /\ rational y
+               ==> g (padic_of_rational x) (padic_of_rational y) =
+                   padic_of_rational (real_mul x y)) [35]
+    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "plus:padic->padic->padic")),31;
+  (?g.
+       continuous_map
+       (prod_topology (padic_topology p) (padic_topology p),
+        padic_topology p)
+       (\(a,b). g a b) /\
+       (!p1 p2.
+            p1,p2 IN prational CROSS prational
+            ==> g p1 p2 =
+                padic_of_rational
+                (real_mul (rational_of_padic p1)
+                (rational_of_padic p2))))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_mul x y))) [36]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_EXISTS),35;
+  (?g.
+       continuous_map
+       (prod_topology (padic_topology p) (padic_topology p),
+        padic_topology p)
+       g /\
+       (!x.
+            x IN prational CROSS prational
+            ==> g x =
+                (\(x,y).
+                     padic_of_rational
+                     (real_mul (rational_of_padic x)
+                     (rational_of_padic y)))
+                x))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_mul x y))) [37]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_CURRY; FORALL_PAIR_THM]),36;
+  (cauchy_continuous_map
+   (prod_metric (submetric (padic_metric p) prational)
+    (submetric (padic_metric p) prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_mul (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (prod_topology (padic_topology p) (padic_topology p),
+             padic_topology p)
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_mul (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_mul x y))) [38]
+    by MIZ3_HOL_BRANCHES [] 2 (ANTS_TAC),30,37;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_mul (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (prod_topology (padic_topology p) (padic_topology p),
+             padic_topology p)
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_mul (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_mul x y))) [39]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MCOMPLETE_PADIC_METRIC; SUBMETRIC_PROD_METRIC]),38;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_mul (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (subtopology
+             (prod_topology (padic_topology p) (padic_topology p))
+             ((:padic) CROSS (:padic)),
+             padic_topology p)
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_mul (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_mul x y))) [40]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CROSS_UNIV; SUBTOPOLOGY_UNIV]),39;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_mul (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (subtopology
+             (prod_topology (mtopology (padic_metric p))
+             (mtopology (padic_metric p)))
+             ((mtopology (padic_metric p) closure_of prational) CROSS
+              (mtopology (padic_metric p) closure_of prational)),
+             mtopology (padic_metric p))
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_mul (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_mul x y))) [41]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM padic_topology; CLOSURE_OF_PRATIONAL]),40;
+  (mcomplete (padic_metric p) /\
+   cauchy_continuous_map
+   (submetric (prod_metric (padic_metric p) (padic_metric p))
+    (prational CROSS prational),
+    padic_metric p)
+   (\(x,y).
+        padic_of_rational
+        (real_mul (rational_of_padic x) (rational_of_padic y)))
+   ==> (?g.
+            continuous_map
+            (subtopology
+             (mtopology
+             (prod_metric (padic_metric p) (padic_metric p)))
+             (mtopology (prod_metric (padic_metric p) (padic_metric p)) closure_of
+              prational CROSS prational),
+             mtopology (padic_metric p))
+            g /\
+            (!x.
+                 x IN prational CROSS prational
+                 ==> g x =
+                     (\(x,y).
+                          padic_of_rational
+                          (real_mul (rational_of_padic x)
+                          (rational_of_padic y)))
+                     x)))
+  ==> (?plus.
+           continuous_map
+           (prod_topology (padic_topology p) (padic_topology p),
+            padic_topology p)
+           (\(a,b). plus a b) /\
+           (!x y.
+                rational x /\ rational y
+                ==> plus (padic_of_rational x) (padic_of_rational y) =
+                    padic_of_rational (real_mul x y))) [42]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MTOPOLOGY_PROD_METRIC; CLOSURE_OF_CROSS]),41;
+qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
+  (ISPECL
+     [parse_term "prod_metric (padic_metric p) (padic_metric p)";
+     parse_term "padic_metric p";
+     parse_term
+       "\\(x,y). padic_of_rational\n           (rational_of_padic x * rational_of_padic y)";
+     parse_term "prational CROSS prational"]
+     CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF)),42;
+|miz})) in
   let th = new_specification ["padic_mul"]
     (REWRITE_RULE[SKOLEM_THM] padic_multiplication_exists) in
   CONJ_PAIR(REWRITE_RULE[FORALL_AND_THM] th);;

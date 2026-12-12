@@ -156,7 +156,7 @@ Examples/miller_rabin.ml	19	3	3	362	2325	371999
 Examples/misiurewicz.ml	12	1	1	79	647	35508
 Examples/mizar.ml	1	0	0	0	341	341
 Examples/multiwf.ml	31	21	13	136	1367	15185
-Examples/padics.ml	61	1	1	66	197	94368
+Examples/padics.ml	71	6	6	398	244	163394
 Examples/pell.ml	69	64	55	1708	6148	196413
 Examples/polylog.ml	5	2	2	353	72076	277081
 Examples/prog.ml	53	23	7	103	705	33834

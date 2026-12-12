@@ -3859,6 +3859,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1555:4:VSUM_EQ_GENERAL_
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9427:4:INFNORM_TRIANGLE:0	241	14
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:991:4:UNLESS_cor18:0	241	15
 calc_rat.ml	@binding:calc_rat.ml:23:4:RAT_LEMMA1:0	241	9
+Examples/padics.ml	@binding:Examples/padics.ml:620:14:__miz3_local_30015:0	240	28
 GL/completeness.ml	@binding:GL/completeness.ml:986:4:GL_STDREL_IMP_GL_STDWORLDS:0	240	12
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:3513:4:pair_swap:0	240	5
 Library/matroids.ml	@binding:Library/matroids.ml:1666:4:MATROID_LOWDIM_EXPAND_DIMENSION:0	240	13
@@ -19105,6 +19106,7 @@ Examples/holby.ml	@binding:Examples/holby.ml:849:0:__miz3_expression_849_0:0	2	1
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:188:4:MILLER_RABIN_PSEUDOPRIME_INVERSE_MOD:0	2	2
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:50:4:MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME_EXPLICIT:0	2	2
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:78:4:MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME_EXPLICIT:0	2	2
+Examples/padics.ml	@binding:Examples/padics.ml:265:11:__miz3_local_12852:0	2	1
 Examples/padics.ml	@binding:Examples/padics.ml:837:4:CONTINUOUS_MAP_PADIC_ADD:0	2	2
 Examples/padics.ml	@binding:Examples/padics.ml:854:4:CONTINUOUS_MAP_PADIC_MUL:0	2	2
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:180:4:SUMSET_0_ITER:0	2	2
@@ -22505,6 +22507,8 @@ Examples/lucas_lehmer.ml	@binding:Examples/lucas_lehmer.ml:371:0:__miz3_expressi
 Examples/lucas_lehmer.ml	@binding:Examples/lucas_lehmer.ml:372:0:__miz3_expression_372_0:0	1	1
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:697:4:MILLER_RABIN_PSEUDOPRIME_BOUND:0	1	1
 Examples/padics.ml	@binding:Examples/padics.ml:1026:4:PNORM_0:0	1	1
+Examples/padics.ml	@binding:Examples/padics.ml:255:11:__miz3_local_12528:0	1	1
+Examples/padics.ml	@binding:Examples/padics.ml:695:17:__miz3_local_33942:0	1	1
 Examples/padics.ml	@binding:Examples/padics.ml:871:4:CONTINUOUS_MAP_PADIC_NEG:0	1	1
 Examples/padics.ml	@binding:Examples/padics.ml:878:4:CONTINUOUS_MAP_PADIC_SUB:0	1	1
 Examples/padics.ml	@binding:Examples/padics.ml:889:4:FORALL_IN_PADIC_CLOSURE_OF:0	1	1
@@ -37942,10 +37946,13 @@ Examples/padics.ml	@binding:Examples/padics.ml:1201:4:PADIC_MUL_LINV:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:1206:4:PNORM_INV:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:121:4:QNORM_POS_LE:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:133:4:QNORM_POS_LT:0	0	0
+Examples/padics.ml	@binding:Examples/padics.ml:13:21:__miz3_local_697:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:199:4:QNORM_TRIANGLE:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:217:4:QADIC_METRIC:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:235:4:QADIC_ULTRAMETRIC:0	0	0
+Examples/padics.ml	@binding:Examples/padics.ml:276:11:__miz3_local_13242:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:283:4:IMAGE_PADIC_OF_RATIONAL_RATIONAL:0	0	0
+Examples/padics.ml	@binding:Examples/padics.ml:288:21:__miz3_local_13715:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:504:4:MSPACE_PADIC_METRIC:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:508:4:MCOMPLETE_PADIC_METRIC:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:515:4:TOPSPACE_PADIC_TOPOLOGY:0	0	0
@@ -37961,8 +37968,11 @@ Examples/padics.ml	@binding:Examples/padics.ml:560:4:PDIST_SYM:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:564:4:PDIST_EQ_0:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:568:4:PDIST_TRIANGLE:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:573:4:PDIST_ULTRA:0	0	0
+Examples/padics.ml	@binding:Examples/padics.ml:643:30:__miz3_local_31337:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:66:4:qnorm:0	0	0
+Examples/padics.ml	@binding:Examples/padics.ml:710:14:__miz3_local_34807:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:74:4:QNORM_NEG:0	0	0
+Examples/padics.ml	@binding:Examples/padics.ml:758:36:__miz3_local_37258:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:78:4:QNORM_0:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:818:4:PADIC_NEG_OF_RATIONAL:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:825:4:PADIC_SUB_OF_RATIONAL:0	0	0

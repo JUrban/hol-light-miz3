@@ -8356,7 +8356,7 @@ Examples/multiwf.ml	13861	14162	LEMMA_2_2	checked call	@binding:Examples/multiwf
 Examples/multiwf.ml	14182	14355	LEMMA_2_3	checked call	@binding:Examples/multiwf.ml:314:4:LEMMA_2_3:0	78b5ae34050c3cdb76e97e0d59c1cd025cc8658222a1de10bd9852607a864612
 Examples/multiwf.ml	14375	14610	LEMMA_2_4	checked call	@binding:Examples/multiwf.ml:319:4:LEMMA_2_4:0	e7885b6e1c0dd4b2be1b852260d6c50ea6f9185e9cd4f0849ae256682c4cc7cd
 Examples/multiwf.ml	14871	14958	MORDER_WF	checked call	@binding:Examples/multiwf.ml:330:4:MORDER_WF:0	2cedf4776d200fc6328dd771d66b3682ef25d85d4f32ca964f2587ef0b8e3423
-Examples/padics.ml	697	3370	qnorm_exists	original call retained		3a86275629f49c8333ff2ac9fadef829e2ba90cd103f0f35eb6b74ce4af0fcd0
+Examples/padics.ml	697	3370	qnorm_exists	checked call	@binding:Examples/padics.ml:13:21:__miz3_local_697:0	3a86275629f49c8333ff2ac9fadef829e2ba90cd103f0f35eb6b74ce4af0fcd0
 Examples/padics.ml	3443	3784	qnorm	checked call	@binding:Examples/padics.ml:66:4:qnorm:0	df9bdeb410864439b69b8f650e430bae236c0a1e84574d00bbc75499c01bdaa4
 Examples/padics.ml	3804	3884	QNORM_NEG	checked call	@binding:Examples/padics.ml:74:4:QNORM_NEG:0	313c61bcbc58b25eed1b152a53bcb38d42e132840c90e7c3ce75bdcc7b8c96ef
 Examples/padics.ml	3902	3961	QNORM_0	checked call	@binding:Examples/padics.ml:78:4:QNORM_0:0	04417dc83bcdb6d2f37802254d31e2a451c1d3c9242922d2fef824a4b657231d
@@ -8369,12 +8369,12 @@ Examples/padics.ml	6606	9780	QNORM_ULTRA	checked call	@binding:Examples/padics.m
 Examples/padics.ml	9805	10177	QNORM_TRIANGLE	checked call	@binding:Examples/padics.ml:199:4:QNORM_TRIANGLE:0	d52f1784676e7a46924e8082e2ed04c50baae293e3320131e2e2675056cf6bda
 Examples/padics.ml	10655	11529	QADIC_METRIC	checked call	@binding:Examples/padics.ml:217:4:QADIC_METRIC:0	f42c46d7f93bb85aea35c9686c2983b65ed436703721e8fb905d9514c44fea50
 Examples/padics.ml	11557	12094	QADIC_ULTRAMETRIC	checked call	@binding:Examples/padics.ml:235:4:QADIC_ULTRAMETRIC:0	1b863cac20a50b9e493737a8a0dd044b424095892b899dbd06393a0638de97dc
-Examples/padics.ml	12528	12561	padic_tybij/th	original call retained		e9d162444a004df2d97b52753d95cac5528155164ea79e448606b7778bd6ebb4
+Examples/padics.ml	12528	12561	padic_tybij/th	checked call	@binding:Examples/padics.ml:255:11:__miz3_local_12528:0	e9d162444a004df2d97b52753d95cac5528155164ea79e448606b7778bd6ebb4
 Examples/padics.ml	12664	12821	CARD_EQ_PADIC	checked call	@binding:Examples/padics.ml:258:4:CARD_EQ_PADIC:0	939b42832bb50920457ec50f453c6198e67a23dcc2dd1ccd7e43144c82e5239b
-Examples/padics.ml	12852	13145	prational/th	original call retained		4fa69efee87d604cad9dc7125362407c0cca7690fbad7298727cb8286c6774af
-Examples/padics.ml	13242	13376	th	original call retained		6801586c7757c8b1818da2b54b383f8cabfe412597815c31e958abe44e308534
+Examples/padics.ml	12852	13145	prational/th	checked call	@binding:Examples/padics.ml:265:11:__miz3_local_12852:0	4fa69efee87d604cad9dc7125362407c0cca7690fbad7298727cb8286c6774af
+Examples/padics.ml	13242	13376	th	checked call	@binding:Examples/padics.ml:276:11:__miz3_local_13242:0	6801586c7757c8b1818da2b54b383f8cabfe412597815c31e958abe44e308534
 Examples/padics.ml	13543	13671	IMAGE_PADIC_OF_RATIONAL_RATIONAL	checked call	@binding:Examples/padics.ml:283:4:IMAGE_PADIC_OF_RATIONAL_RATIONAL:0	d650e5de19fae1f69d2e50b6c39c1a114fd4ee8c8e1e818dd342feb83288aaf2
-Examples/padics.ml	13715	25034	padic_metric/PADICS_EXIST	original call retained		3c385ec656c43ae42eb1acc70410ed1901e6a4967776b8048a75562925b63b6c
+Examples/padics.ml	13715	25034	padic_metric/PADICS_EXIST	checked call	@binding:Examples/padics.ml:288:21:__miz3_local_13715:0	3c385ec656c43ae42eb1acc70410ed1901e6a4967776b8048a75562925b63b6c
 Examples/padics.ml	25388	25465	MSPACE_PADIC_METRIC	checked call	@binding:Examples/padics.ml:504:4:MSPACE_PADIC_METRIC:0	37dc36e17ec1fa065910834789f9e85cb7f8279970a5851890759720856c0141
 Examples/padics.ml	25498	25568	MCOMPLETE_PADIC_METRIC	checked call	@binding:Examples/padics.ml:508:4:MCOMPLETE_PADIC_METRIC:0	9da52ee8b57a7e121d45c1d4f2693384f6cb4a30fe8b7d418e6533381336277a
 Examples/padics.ml	25690	25814	TOPSPACE_PADIC_TOPOLOGY	checked call	@binding:Examples/padics.ml:515:4:TOPSPACE_PADIC_TOPOLOGY:0	72a77b057d7e9196f526b67068efa0dd15ac70e19186f874b1062d7d9ce0d127
@@ -8391,11 +8391,11 @@ Examples/padics.ml	27369	27474	PDIST_EQ_0	checked call	@binding:Examples/padics.
 Examples/padics.ml	27499	27639	PDIST_TRIANGLE	checked call	@binding:Examples/padics.ml:568:4:PDIST_TRIANGLE:0	9bb2de0b534cf066c6f773d35a3c94317e8fe393fb72ac46d9f4eae16f9f8bc1
 Examples/padics.ml	27661	29618	PDIST_ULTRA	checked call	@binding:Examples/padics.ml:573:4:PDIST_ULTRA:0	67006257021b4c2273291d296d835e21ab2543742fe015112fc59d579a904f68
 Examples/padics.ml	27757	27914	PDIST_ULTRA/lemma	within a checked replacement	@binding:Examples/padics.ml:573:4:PDIST_ULTRA:0	b1c9b3fbad64a26942022d761dbc9f5a6bdb10192297d056147b3e8f2b2cd61a
-Examples/padics.ml	30015	31303	lemma	original call retained		7546a1390e6de6066aa41401782b127679028aacb6583a76e752dd2031a0da6d
-Examples/padics.ml	31337	33710	padic_addition_exists	original call retained		905d617cc81ee68cc02c0d5947a5df9dc7efb59d78d045da31ef64bdfa198220
-Examples/padics.ml	33942	34789	sublemma	original call retained		e326225902a8796db84c38e8e97ebdfde534c601a6a86ad0e007fff6419e4e40
-Examples/padics.ml	34807	37218	lemma	original call retained		188bba47d9b29a1a0d4139ac17a418abe867c33f7690805b60ce7b96f7f3ec1a
-Examples/padics.ml	37258	39631	padic_multiplication_exists	original call retained		d707718d88bb458c511adb1f832ed5e99bc610561264849e53f419a9dfdf5bba
+Examples/padics.ml	30015	31303	lemma	checked call	@binding:Examples/padics.ml:620:14:__miz3_local_30015:0	7546a1390e6de6066aa41401782b127679028aacb6583a76e752dd2031a0da6d
+Examples/padics.ml	31337	33710	padic_addition_exists	checked call	@binding:Examples/padics.ml:643:30:__miz3_local_31337:0	905d617cc81ee68cc02c0d5947a5df9dc7efb59d78d045da31ef64bdfa198220
+Examples/padics.ml	33942	34789	sublemma	checked call	@binding:Examples/padics.ml:695:17:__miz3_local_33942:0	e326225902a8796db84c38e8e97ebdfde534c601a6a86ad0e007fff6419e4e40
+Examples/padics.ml	34807	37218	lemma	checked call	@binding:Examples/padics.ml:710:14:__miz3_local_34807:0	188bba47d9b29a1a0d4139ac17a418abe867c33f7690805b60ce7b96f7f3ec1a
+Examples/padics.ml	37258	39631	padic_multiplication_exists	checked call	@binding:Examples/padics.ml:758:36:__miz3_local_37258:0	d707718d88bb458c511adb1f832ed5e99bc610561264849e53f419a9dfdf5bba
 Examples/padics.ml	40074	40298	PADIC_NEG_OF_RATIONAL	checked call	@binding:Examples/padics.ml:818:4:PADIC_NEG_OF_RATIONAL:0	ba9e98f27e09ea6358fc84cfeb72e747dda53b60e04067c271ef71af44def506
 Examples/padics.ml	40330	40599	PADIC_SUB_OF_RATIONAL	checked call	@binding:Examples/padics.ml:825:4:PADIC_SUB_OF_RATIONAL:0	bd1b62c13047503d3920d0bf16d6c2b1911c96cddb76908695150654703fb40e
 Examples/padics.ml	40875	41541	CONTINUOUS_MAP_PADIC_ADD	checked call	@binding:Examples/padics.ml:837:4:CONTINUOUS_MAP_PADIC_ADD:0	1bf5ca0360945bb7ebdd39ec5e7fa2925b7edeff7094a4a3439c03fa66af6914

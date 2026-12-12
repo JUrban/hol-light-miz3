@@ -119,7 +119,7 @@ Examples/mangoldt.ml	extension-mangoldt-tail-recursive-lexer-inline	Examples/man
 Examples/miller_rabin.ml	extension-miller-rabin-original-context-inline	Examples/miller_rabin.ml	cf5a3a99c0dbb409f6d48727688abe05855db96da4eeb1cd26971dfd98a530bb	completed
 Examples/misiurewicz.ml	extension-misiurewicz-inline	Examples/misiurewicz.ml	38147826dda7a67b1e216bbe186b5f26d12f66a2bd0174cad3378436a8e199d0	completed
 Examples/mizar.ml	extension-mizar-eager-choice-original-context-inline	Examples/mizar.ml	b364843fa78a347954af89accc3e1c22235566aaf2315beb359ab1d220d2f4fe	completed
-Examples/padics.ml	padics-verified	Examples/padics.ml	ea9a32ee0f33a6ed48a5caf854585eba3537789f427cd500943e0516898996c0	completed
+Examples/padics.ml	extension-padics-retained-local-proofs-fresh-ordinary-inline	Examples/padics.ml	d229d8c1846075a941e0b0f1f5d5571408ef1fd2150a3f191f20c803f14a03a3	completed
 Examples/pell.ml	extension-automatic-local-examples-pell-provenance-inferred-specification-witness-inline	Examples/pell.ml	27d2e5e16007502bb30f3b2c434b2c175e9d9f27ad0042ad50f7c5c5430ecdd0	completed
 Examples/polylog.ml	extension-real-transcendental-original-ranked-typing-inline	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	4e78dfcc2dd8797c0bb5eaf8bbd873b02a48059b0d2cd051a11f79f6d2a42a17	completed
 Examples/solovay.ml	extension-solovay-edition-inline	Examples/solovay.ml	35474ab6387302fd77171bea1f1dc76775dbf4c2a0810f139e81abec673de377	completed

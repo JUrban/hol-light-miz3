@@ -178,12 +178,12 @@ Examples/multiwf.ml	31	3132	53
 Complex/quelim_examples.ml	12	2955	24
 100/wilson.ml	6	2931	22
 100/subsequence.ml	4	2899	46
+Examples/padics.ml	71	2853	49
 Rqe/rqe_real.ml	25	2787	22
 Probability/characteristic_functions.ml	389	2782	109
 Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
-Examples/padics.ml	61	2609	32
 Multivariate/flyspeck.ml	283	2595	64
 calc_rat.ml	30	2535	31
 Rqe/rol.ml	25	2475	38

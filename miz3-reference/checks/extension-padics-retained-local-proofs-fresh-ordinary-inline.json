@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Examples/padics.ml": "d229d8c1846075a941e0b0f1f5d5571408ef1fd2150a3f191f20c803f14a03a3"
+  },
+  "loads": [
+    "Examples/padics.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/prime.ml",
+    "Multivariate/metric.ml"
+  ],
+  "original_source_sha256": "8350ab8da86fb0e21a3e5cd2518264bb65cd4510e64232f995bdae0f386e4b22"
+}
