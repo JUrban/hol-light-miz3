@@ -6083,5547 +6083,772 @@ let SIGMAPI_CLAUSES_CODE = Miz3_inline.prove
                          ~(x IN FVT t)
                 then sigmapi b n p
                 else ~(n = 0) /\ sigmapi (~b) (n - 1) (!!x p))`,
-  ("@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0", {miz|((((/\) :bool->bool->bool)
-  (((!) :(num->bool)->bool)
-   (\(n :num).
-    (((!) :(bool->bool)->bool)
-     (\(b :bool).
-      ((((=) :bool->bool->bool)
-        ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-         (False :form))) (T :bool)))))))
- ((((/\) :bool->bool->bool)
-   (((!) :(num->bool)->bool)
-    (\(n :num).
-     (((!) :(bool->bool)->bool)
-      (\(b :bool).
-       ((((=) :bool->bool->bool)
-         ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-          (True :form))) (T :bool)))))))
-  ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(n :num).
-      (((!) :(bool->bool)->bool)
-       (\(b :bool).
-        (((!) :(term->bool)->bool)
-         (\(s :term).
-          (((!) :(term->bool)->bool)
-           (\(t :term).
-            ((((=) :bool->bool->bool)
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               ((((===) :term->term->form) (s :term)) (t :term))))
-             (T :bool)))))))))))
-   ((((/\) :bool->bool->bool)
-     (((!) :(num->bool)->bool)
-      (\(n :num).
-       (((!) :(bool->bool)->bool)
-        (\(b :bool).
-         (((!) :(term->bool)->bool)
-          (\(s :term).
-           (((!) :(term->bool)->bool)
-            (\(t :term).
-             ((((=) :bool->bool->bool)
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                ((((<<) :term->term->form) (s :term)) (t :term))))
-              (T :bool)))))))))))
-    ((((/\) :bool->bool->bool)
-      (((!) :(num->bool)->bool)
-       (\(n :num).
-        (((!) :(bool->bool)->bool)
-         (\(b :bool).
-          (((!) :(term->bool)->bool)
-           (\(s :term).
-            (((!) :(term->bool)->bool)
-             (\(t :term).
-              ((((=) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 ((((<<=) :term->term->form) (s :term)) (t :term))))
-               (T :bool)))))))))))
-     ((((/\) :bool->bool->bool)
-       (((!) :(num->bool)->bool)
-        (\(n :num).
-         (((!) :(bool->bool)->bool)
-          (\(b :bool).
-           (((!) :(form->bool)->bool)
-            (\(p :form).
-             ((((=) :bool->bool->bool)
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                ((Not :form->form) (p :form))))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool))) (n :num)) (p :form))))))))))
-      ((((/\) :bool->bool->bool)
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          (((!) :(bool->bool)->bool)
-           (\(b :bool).
-            (((!) :(form->bool)->bool)
-             (\(p :form).
-              (((!) :(form->bool)->bool)
-               (\(q :form).
-                ((((=) :bool->bool->bool)
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num))
-                   ((((&&) :form->form->form) (p :form)) (q :form))))
-                 ((((/\) :bool->bool->bool)
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (p :form)))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (q :form)))))))))))))
-       ((((/\) :bool->bool->bool)
-         (((!) :(num->bool)->bool)
-          (\(n :num).
-           (((!) :(bool->bool)->bool)
-            (\(b :bool).
-             (((!) :(form->bool)->bool)
-              (\(p :form).
-               (((!) :(form->bool)->bool)
-                (\(q :form).
-                 ((((=) :bool->bool->bool)
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num))
-                    ((((||) :form->form->form) (p :form)) (q :form))))
-                  ((((/\) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) (p :form)))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (q :form)))))))))))))
-        ((((/\) :bool->bool->bool)
-          (((!) :(num->bool)->bool)
-           (\(n :num).
-            (((!) :(bool->bool)->bool)
-             (\(b :bool).
-              (((!) :(form->bool)->bool)
-               (\(p :form).
-                (((!) :(form->bool)->bool)
-                 (\(q :form).
-                  ((((=) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     ((((-->) :form->form->form) (p :form)) (q :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool)
-                        (((~) :bool->bool) (b :bool))) (n :num))
-                      (p :form)))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) (q :form)))))))))))))
-         ((((/\) :bool->bool->bool)
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               (((!) :(form->bool)->bool)
-                (\(p :form).
-                 (((!) :(form->bool)->bool)
-                  (\(q :form).
-                   ((((=) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num))
-                      ((((<->) :form->form->form) (p :form)) (q :form))))
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num)) (p :form)))
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (b :bool))) (n :num))
-                        (p :form))))
-                     ((((/\) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num)) (q :form)))
-                      ((((sigmapi :bool->num->form->bool)
-                         (((~) :bool->bool) (b :bool))) (n :num))
-                       (q :form))))))))))))))
-          ((((/\) :bool->bool->bool)
-            (((!) :(num->bool)->bool)
-             (\(n :num).
-              (((!) :(bool->bool)->bool)
-               (\(b :bool).
-                (((!) :(num->bool)->bool)
-                 (\(x :num).
-                  (((!) :(form->bool)->bool)
-                   (\(p :form).
-                    ((((=) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num))
-                       (((?? :num->form->form) (x :num)) (p :form))))
-                     ((((COND :bool->bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool) (b :bool))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool) (n :num))
-                             ((NUMERAL :num->num) (_0 :num))))))
-                         (((?) :(form->bool)->bool)
-                          (\(q :form).
-                           (((?) :(term->bool)->bool)
-                            (\(t :term).
-                             ((((/\) :bool->bool->bool)
-                               ((((\/) :bool->bool->bool)
-                                 ((((=) :form->form->bool) (p :form))
-                                  ((((&&) :form->form->form)
-                                    ((((<<) :term->term->form)
-                                      ((V :num->term) (x :num)))
-                                     (t :term))) (q :form))))
-                                ((((=) :form->form->bool) (p :form))
-                                 ((((&&) :form->form->form)
-                                   ((((<<=) :term->term->form)
-                                     ((V :num->term) (x :num)))
-                                    (t :term))) (q :form)))))
-                              (((~) :bool->bool)
-                               ((((IN) :num->(num->bool)->bool)
-                                 (x :num))
-                                ((FVT :term->num->bool) (t :term)))))))))))
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num)) (p :form)))
-                      ((((/\) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool) (n :num))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (b :bool)))
-                         ((((-) :num->num->num) (n :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num)))))
-                        (((?? :num->form->form) (x :num)) (p :form)))))))))))))))
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               (((!) :(num->bool)->bool)
-                (\(x :num).
-                 (((!) :(form->bool)->bool)
-                  (\(p :form).
-                   ((((=) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num))
-                      (((!! :num->form->form) (x :num)) (p :form))))
-                    ((((COND :bool->bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           (((~) :bool->bool) (b :bool)))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool) (n :num))
-                            ((NUMERAL :num->num) (_0 :num))))))
-                        (((?) :(form->bool)->bool)
-                         (\(q :form).
-                          (((?) :(term->bool)->bool)
-                           (\(t :term).
-                            ((((/\) :bool->bool->bool)
-                              ((((\/) :bool->bool->bool)
-                                ((((=) :form->form->bool) (p :form))
-                                 ((((-->) :form->form->form)
-                                   ((((<<) :term->term->form)
-                                     ((V :num->term) (x :num)))
-                                    (t :term))) (q :form))))
-                               ((((=) :form->form->bool) (p :form))
-                                ((((-->) :form->form->form)
-                                  ((((<<=) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form)))))
-                             (((~) :bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (x :num))
-                               ((FVT :term->num->bool) (t :term)))))))))))
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (p :form)))
-                     ((((/\) :bool->bool->bool)
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool) (n :num))
-                         ((NUMERAL :num->num) (_0 :num)))))
-                      ((((sigmapi :bool->num->form->bool)
-                         (((~) :bool->bool) (b :bool)))
-                        ((((-) :num->num->num) (n :num))
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num)))))
-                       (((!! :num->form->form) (x :num)) (p :form))))))))))))))))))))))))) [1]
+  ("@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0", {miz|(forall n b. sigmapi b n False <=> true) /\
+(forall n b. sigmapi b n True <=> true) /\
+(forall n b s t. sigmapi b n (s === t) <=> true) /\
+(forall n b s t. sigmapi b n (s << t) <=> true) /\
+(forall n b s t. sigmapi b n (s <<= t) <=> true) /\
+(forall n b p. sigmapi b n (Not p) <=> sigmapi (~b) n p) /\
+(forall n b p q.
+     sigmapi b n (p && q) <=> sigmapi b n p /\ sigmapi b n q) /\
+(forall n b p q.
+     sigmapi b n (p || q) <=> sigmapi b n p /\ sigmapi b n q) /\
+(forall n b p q.
+     sigmapi b n (p --> q) <=> sigmapi (~b) n p /\ sigmapi b n q) /\
+(forall n b p q.
+     sigmapi b n (p <-> q) <=>
+     (sigmapi b n p /\ sigmapi (~b) n p) /\
+     sigmapi b n q /\
+     sigmapi (~b) n q) /\
+(forall n b x p.
+     sigmapi b n (?? x p) <=>
+     (if b /\ ~(n = 0) \/
+         (exists q t.
+              (p = V x << t && q \/ p = V x <<= t && q) /\
+              ~(x IN FVT t))
+      then sigmapi b n p
+      else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p))) /\
+(forall n b x p.
+     sigmapi b n (!! x p) <=>
+     (if ~b /\ ~(n = 0) \/
+         (exists q t.
+              (p = V x << t --> q \/ p = V x <<= t --> q) /\
+              ~(x IN FVT t))
+      then sigmapi b n p
+      else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p)))
 proof
-  (((!) :(bool->bool)->bool)
-   (\(b :bool).
-    (((!) :(num->bool)->bool)
-     (\(n :num).
-      (((!) :(num->bool)->bool)
-       (\(x :num).
-        (((!) :(form->bool)->bool)
-         (\(p :form).
-          ((((=) :bool->bool->bool)
-            ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-             (((?? :num->form->form) (x :num)) (p :form))))
-           ((((COND :bool->bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((/\) :bool->bool->bool) (b :bool))
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num))))))
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((&&) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term)))))))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (p :form)))
-            ((((/\) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((NUMERAL :num->num) (_0 :num)))))
-             ((((sigmapi :bool->num->form->bool)
-                (((~) :bool->bool) (b :bool)))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((?? :num->form->form) (x :num)) (p :form)))))))))))))) [2]
+  (forall n b x p.
+       sigmapi b n (?? x p) <=>
+       (if b /\ ~(n = 0) \/
+           (exists q t.
+                (p = V x << t && q \/ p = V x <<= t && q) /\
+                ~(x IN FVT t))
+        then sigmapi b n p
+        else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p))) /\
+  (forall n b x p.
+       sigmapi b n (!! x p) <=>
+       (if ~b /\ ~(n = 0) \/
+           (exists q t.
+                (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                ~(x IN FVT t))
+        then sigmapi b n p
+        else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p))) [sufficient]
   proof
-    let b be bool;
-    let n x be num;
-    let p be form;
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((=) :num->num->bool) (n :num))
-        ((NUMERAL :num->num) (_0 :num)))))
-     ((((==>) :bool->bool->bool)
-       (((~) :bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term))))))))))
-         ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-          (p :form)))))
-      ((((=) :bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (b :bool))
-           ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-            (p :form))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((?? :num->form->form) (x :num)) (p :form))))))))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((COND :bool->bool->bool->bool) (b :bool))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))
-         ((((sigmapi :bool->num->form->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((-) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((?? :num->form->form) (x :num)) (p :form)))))))) [3]
+    thus forall n b x p.
+        sigmapi b n (?? x p) <=>
+        (if b /\ ~(n = 0) \/
+            (exists q t.
+                 (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t))
+         then sigmapi b n p
+         else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p))
     proof
-      assume ~((n:num) = 0) [4];
-      ((((==>) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(q :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form))))
-               ((((=) :form->form->bool) (p :form))
-                ((((&&) :form->form->form)
-                  ((((<<=) :term->term->form)
-                    ((V :num->term) (x :num))) (t :term))) (q :form)))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((==>) :bool->bool->bool)
-         (((~) :bool->bool)
-          ((((/\) :bool->bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((&&) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term))))))))))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (p :form)))))
-        ((((=) :bool->bool->bool)
-          ((((\/) :bool->bool->bool)
-            ((((/\) :bool->bool->bool) (b :bool))
-             ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-              (p :form))))
-           (((?) :(bool->bool)->bool)
-            (\(b :bool).
-             ((((sigmapi :bool->num->form->bool) (b :bool))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((?? :num->form->form) (x :num)) (p :form)))))))
-         ((((/\) :bool->bool->bool)
-           (((~) :bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((&&) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term)))))))))))
-          ((((COND :bool->bool->bool->bool) (b :bool))
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form)))
-           ((((sigmapi :bool->num->form->bool) (T :bool))
-             ((((-) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            (((?? :num->form->form) (x :num)) (p :form)))))))) [5]
-      proof
-        assume (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((&&) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term))))))))) [6];
-        (b:bool) /\
-        (sigmapi:bool->num->form->bool) (T:bool) (n:num) (p:form)
-        ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [7]
+      let n be num;
+      let b be bool;
+      let x be num;
+      let p be form;
+      now [sufficient31]
+        assume ~(n = 0) [hyp4];
+        thus ~((exists q t.
+               (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+          sigmapi b n p)
+        ==> (b /\ sigmapi true n p \/
+             (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+             ~(exists q t.
+                   (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+             (if b then sigmapi b n p else sigmapi (~b) (n - 1) (?? x p)))
         proof
-          assume (b:bool) /\
-                 (sigmapi:bool->num->form->bool) (T:bool) (n:num)
-                 (p:form) [8];
-        qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),4,6,8;
-        (?(b:bool).
-             (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-             ((?? :num->form->form) (x:num) (p:form)))
-        ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [9]
-        proof
-          assume ?(b:bool).
-                     (sigmapi:bool->num->form->bool) (b:bool)
-                     ((n:num) - 1)
-                     ((?? :num->form->form) (x:num) (p:form)) [10];
-          !(b':bool).
-              (sigmapi:bool->num->form->bool) (b':bool) ((n:num) - 1)
-              (p:form)
-              ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num)
-                  (p:form) [11]
+          ~((exists q t.
+                 (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+            sigmapi b n p)
+          ==> (b /\ sigmapi true n p \/ (exists b. sigmapi b (n - 1) (?? x p)) <=>
+               ~(exists q t.
+                     (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+               (if b then sigmapi true n p else sigmapi true (n - 1) (?? x p))) [sufficient33]
           proof
-            let b' be bool;
-            (!(c:bool).
-                 (sigmapi:bool->num->form->bool) (c:bool)
-                 ((n:num) - 1 + 1)
-                 (p:form))
-            ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num)
-                (p:form) [12]
-              by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [SUB_ADD; ARITH_RULE (parse_term "~(n = 0) ==> 1 <= n")]),4,6;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES))))),4,6,12;
-          (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [13]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_EXISTS)))),4,6,10,11;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,6,10,13;
-        (b:bool) /\
-        (sigmapi:bool->num->form->bool) (T:bool) (n:num) (p:form) \/
-        (?(b:bool).
-             (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-             ((?? :num->form->form) (x:num) (p:form)))
-        ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [14]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN ASSUME_TAC)),4,6,7,9;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [CONTRAPOS_THM]),4,6,14;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((==>) :bool->bool->bool)
-         (((~) :bool->bool)
-          ((((/\) :bool->bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((&&) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term))))))))))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (p :form)))))
-        ((((=) :bool->bool->bool)
-          ((((\/) :bool->bool->bool)
-            ((((/\) :bool->bool->bool) (b :bool))
-             ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-              (p :form))))
-           (((?) :(bool->bool)->bool)
-            (\(b :bool).
-             ((((sigmapi :bool->num->form->bool) (b :bool))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((?? :num->form->form) (x :num)) (p :form)))))))
-         ((((/\) :bool->bool->bool)
-           (((~) :bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((&&) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term)))))))))))
-          ((((COND :bool->bool->bool->bool) (b :bool))
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form)))
-           ((((sigmapi :bool->num->form->bool) (T :bool))
-             ((((-) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            (((?? :num->form->form) (x :num)) (p :form)))))))) [15]
-      proof
-        assume (((~) :bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool) (t :term)))))))))) [16];
-        (b:bool)
-        ==> ((b:bool) /\
-             (sigmapi:bool->num->form->bool) (T:bool) (n:num) (p:form) \/
-             (?(b:bool).
-                  (sigmapi:bool->num->form->bool) (b:bool)
-                  ((n:num) - 1)
-                  ((?? :num->form->form) (x:num) (p:form)))) =
-            (if (b:bool)
-             then (sigmapi:bool->num->form->bool) (T:bool) (n:num)
-                  (p:form)
-             else (sigmapi:bool->num->form->bool) (T:bool)
-                  ((n:num) - 1)
-                  ((?? :num->form->form) (x:num) (p:form))) [17]
-        proof
-          assume (b:bool) [18];
-          !(b':bool).
-              (sigmapi:bool->num->form->bool) (b':bool) ((n:num) - 1)
-              (p:form)
-              ==> (sigmapi:bool->num->form->bool) (T:bool) (n:num)
-                  (p:form) [19]
-          proof
-            let b' be bool;
-            (!(c:bool).
-                 (sigmapi:bool->num->form->bool) (c:bool)
-                 ((n:num) - 1 + 1)
-                 (p:form))
-            ==> (sigmapi:bool->num->form->bool) (T:bool) (n:num)
-                (p:form) [20]
-              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [SUB_ADD; ARITH_RULE (parse_term "~(n = 0) ==> 1 <= n")]),4,16,18;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES))))),4,16,18,20;
-          (?(b:bool).
-               (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-               ((?? :num->form->form) (x:num) (p:form)))
-          ==> (sigmapi:bool->num->form->bool) (T:bool) (n:num) (p:form) [21]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_EXISTS)))),4,16,18,19;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [TAUT (parse_term "(a \\/ b <=> a) <=> (b ==> a)")]),4,16,18,21;
-        ~(b:bool)
-        ==> ((b:bool) /\
-             (sigmapi:bool->num->form->bool) (T:bool) (n:num) (p:form) \/
-             (?(b:bool).
-                  (sigmapi:bool->num->form->bool) (b:bool)
-                  ((n:num) - 1)
-                  ((?? :num->form->form) (x:num) (p:form)))) =
-            (if (b:bool)
-             then (sigmapi:bool->num->form->bool) (T:bool) (n:num)
-                  (p:form)
-             else (sigmapi:bool->num->form->bool) (T:bool)
-                  ((n:num) - 1)
-                  ((?? :num->form->form) (x:num) (p:form))) [22]
-        proof
-          assume ~(b:bool) [23];
-          ((((==>) :bool->bool->bool)
-            ((((\/) :bool->bool->bool)
-              (((?) :(num->bool)->bool)
-               (\(x' :num).
-                (((?) :(form->bool)->bool)
-                 (\(p' :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :num->num->bool) (x :num)) (x' :num)))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x' :num))) (t :term)))
-                         (p' :form)))))
-                     ((((/\) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (F :bool))
-                         ((((-) :num->num->num) (n :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x' :num))
-                        ((FVT :term->num->bool) (t :term)))))))))))))
-             ((((\/) :bool->bool->bool)
-               (((?) :(num->bool)->bool)
-                (\(x' :num).
-                 (((?) :(form->bool)->bool)
-                  (\(p' :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :num->num->bool) (x :num)) (x' :num)))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x' :num))) (t :term)))
-                          (p' :form)))))
-                      ((((/\) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (F :bool))
-                          ((((-) :num->num->num) (n :num))
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x' :num))
-                         ((FVT :term->num->bool) (t :term)))))))))))))
-              (((?) :(bool->bool)->bool)
-               (\(b :bool).
-                (((?) :(num->bool)->bool)
-                 (\(n' :num).
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :num->num->bool)
-                      ((((-) :num->num->num) (n :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num)))))
-                     ((((+) :num->num->num) (n' :num))
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num))))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n' :num))
-                    (((?? :num->form->form) (x :num)) (p :form)))))))))))
-           ((((\/) :bool->bool->bool)
-             (((?) :(num->bool)->bool)
-              (\(x' :num).
-               (((?) :(form->bool)->bool)
-                (\(p' :form).
-                 ((((/\) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     ((((=) :num->num->bool) (x :num)) (x' :num)))
-                    ((((=) :form->form->bool) (p :form)) (p' :form))))
-                  ((((/\) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (T :bool))
-                      ((((-) :num->num->num) (n :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool)
-                      ((((-) :num->num->num) (n :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num)))))
-                     ((NUMERAL :num->num) (_0 :num)))))))))))
-            ((((\/) :bool->bool->bool)
-              (((?) :(num->bool)->bool)
-               (\(x' :num).
-                (((?) :(form->bool)->bool)
-                 (\(p' :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :num->num->bool) (x :num)) (x' :num)))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x' :num))) (t :term)))
-                         (p' :form)))))
-                     ((((/\) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (T :bool))
-                         ((((-) :num->num->num) (n :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x' :num))
-                        ((FVT :term->num->bool) (t :term)))))))))))))
-             ((((\/) :bool->bool->bool)
-               (((?) :(num->bool)->bool)
-                (\(x' :num).
-                 (((?) :(form->bool)->bool)
-                  (\(p' :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :num->num->bool) (x :num)) (x' :num)))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x' :num))) (t :term)))
-                          (p' :form)))))
-                      ((((/\) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (T :bool))
-                          ((((-) :num->num->num) (n :num))
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x' :num))
-                         ((FVT :term->num->bool) (t :term)))))))))))))
-              (((?) :(bool->bool)->bool)
-               (\(b :bool).
-                (((?) :(num->bool)->bool)
-                 (\(n' :num).
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :num->num->bool)
-                      ((((-) :num->num->num) (n :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num)))))
-                     ((((+) :num->num->num) (n' :num))
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num))))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n' :num))
-                    (((?? :num->form->form) (x :num)) (p :form)))))))))))) [24]
-            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),4,16,23;
-          ((((==>) :bool->bool->bool)
-            ((((\/) :bool->bool->bool)
-              ((((=) :form->form->bool)
-                (((?? :num->form->form) (x :num)) (p :form)))
-               (False :form)))
-             ((((\/) :bool->bool->bool)
-               ((((=) :form->form->bool)
-                 (((?? :num->form->form) (x :num)) (p :form)))
-                (True :form)))
-              ((((\/) :bool->bool->bool)
-                (((?) :(term->bool)->bool)
-                 (\(s :term).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((=) :form->form->bool)
-                      (((?? :num->form->form) (x :num)) (p :form)))
-                     ((((===) :term->term->form) (s :term)) (t :term))))))))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(term->bool)->bool)
-                  (\(s :term).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((=) :form->form->bool)
-                       (((?? :num->form->form) (x :num)) (p :form)))
-                      ((((<<) :term->term->form) (s :term)) (t :term))))))))
-                ((((\/) :bool->bool->bool)
-                  (((?) :(term->bool)->bool)
-                   (\(s :term).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((=) :form->form->bool)
-                        (((?? :num->form->form) (x :num)) (p :form)))
-                       ((((<<=) :term->term->form) (s :term))
-                        (t :term))))))))
-                 ((((\/) :bool->bool->bool)
-                   (((?) :(form->bool)->bool)
-                    (\(p' :form).
-                     ((((/\) :bool->bool->bool)
-                       ((((=) :form->form->bool)
-                         (((?? :num->form->form) (x :num)) (p :form)))
-                        ((Not :form->form) (p' :form))))
-                      ((((sigmapi :bool->num->form->bool)
-                         (((~) :bool->bool) (F :bool)))
-                        ((((-) :num->num->num) (n :num))
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num))))) (p' :form))))))
-                  ((((\/) :bool->bool->bool)
-                    (((?) :(form->bool)->bool)
-                     (\(p' :form).
-                      (((?) :(form->bool)->bool)
-                       (\(q :form).
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :form->form->bool)
-                            (((?? :num->form->form) (x :num))
-                             (p :form)))
-                           ((((&&) :form->form->form) (p' :form))
-                            (q :form))))
-                         ((((/\) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (F :bool))
-                             ((((-) :num->num->num) (n :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            (p' :form)))
-                          ((((sigmapi :bool->num->form->bool)
-                             (F :bool))
-                            ((((-) :num->num->num) (n :num))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (q :form)))))))))
-                   ((((\/) :bool->bool->bool)
-                     (((?) :(form->bool)->bool)
-                      (\(p' :form).
-                       (((?) :(form->bool)->bool)
-                        (\(q :form).
-                         ((((/\) :bool->bool->bool)
-                           ((((=) :form->form->bool)
-                             (((?? :num->form->form) (x :num))
-                              (p :form)))
-                            ((((||) :form->form->form) (p' :form))
-                             (q :form))))
-                          ((((/\) :bool->bool->bool)
-                            ((((sigmapi :bool->num->form->bool)
-                               (F :bool))
-                              ((((-) :num->num->num) (n :num))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (p' :form)))
-                           ((((sigmapi :bool->num->form->bool)
-                              (F :bool))
-                             ((((-) :num->num->num) (n :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            (q :form)))))))))
-                    ((((\/) :bool->bool->bool)
-                      (((?) :(form->bool)->bool)
-                       (\(p' :form).
-                        (((?) :(form->bool)->bool)
-                         (\(q :form).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :form->form->bool)
-                              (((?? :num->form->form) (x :num))
-                               (p :form)))
-                             ((((-->) :form->form->form) (p' :form))
-                              (q :form))))
-                           ((((/\) :bool->bool->bool)
-                             ((((sigmapi :bool->num->form->bool)
-                                (((~) :bool->bool) (F :bool)))
-                               ((((-) :num->num->num) (n :num))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (p' :form)))
-                            ((((sigmapi :bool->num->form->bool)
-                               (F :bool))
-                              ((((-) :num->num->num) (n :num))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (q :form)))))))))
-                     ((((\/) :bool->bool->bool)
-                       (((?) :(form->bool)->bool)
-                        (\(p' :form).
-                         (((?) :(form->bool)->bool)
-                          (\(q :form).
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :form->form->bool)
-                               (((?? :num->form->form) (x :num))
-                                (p :form)))
-                              ((((<->) :form->form->form) (p' :form))
-                               (q :form))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(bool->bool)->bool)
-                               (\(b :bool).
-                                ((((sigmapi :bool->num->form->bool)
-                                   (b :bool))
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 (p' :form)))))
-                             (((!) :(bool->bool)->bool)
-                              (\(b :bool).
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool))
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (q :form)))))))))))
-                      ((((\/) :bool->bool->bool)
-                        (((?) :(num->bool)->bool)
-                         (\(x' :num).
-                          (((?) :(form->bool)->bool)
-                           (\(p' :form).
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :bool->bool->bool) (F :bool))
-                               (T :bool)))
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :form->form->bool)
-                                 (((?? :num->form->form) (x :num))
-                                  (p :form)))
-                                (((?? :num->form->form) (x' :num))
-                                 (p' :form))))
-                              ((((/\) :bool->bool->bool)
-                                ((((sigmapi :bool->num->form->bool)
-                                   (T :bool))
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 (p' :form)))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((NUMERAL :num->num) (_0 :num))))))))))))
-                       ((((\/) :bool->bool->bool)
-                         (((?) :(num->bool)->bool)
-                          (\(x' :num).
-                           (((?) :(form->bool)->bool)
-                            (\(p' :form).
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :bool->bool->bool) (F :bool))
-                                (F :bool)))
-                              ((((/\) :bool->bool->bool)
-                                ((((=) :form->form->bool)
-                                  (((?? :num->form->form) (x :num))
-                                   (p :form)))
-                                 (((!! :num->form->form) (x' :num))
-                                  (p' :form))))
-                               ((((/\) :bool->bool->bool)
-                                 ((((sigmapi :bool->num->form->bool)
-                                    (F :bool))
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  (p' :form)))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((NUMERAL :num->num) (_0 :num))))))))))))
-                        ((((\/) :bool->bool->bool)
-                          (((?) :(num->bool)->bool)
-                           (\(x' :num).
-                            (((?) :(form->bool)->bool)
-                             (\(p' :form).
-                              (((?) :(term->bool)->bool)
-                               (\(t :term).
-                                ((((/\) :bool->bool->bool)
-                                  ((((=) :form->form->bool)
-                                    (((?? :num->form->form) (x :num))
-                                     (p :form)))
-                                   (((?? :num->form->form) (x' :num))
-                                    ((((&&) :form->form->form)
-                                      ((((<<) :term->term->form)
-                                        ((V :num->term) (x' :num)))
-                                       (t :term))) (p' :form)))))
-                                 ((((/\) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (F :bool))
-                                     ((((-) :num->num->num) (n :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    (p' :form)))
-                                  (((~) :bool->bool)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (x' :num))
-                                    ((FVT :term->num->bool) (t :term)))))))))))))
-                         ((((\/) :bool->bool->bool)
-                           (((?) :(num->bool)->bool)
-                            (\(x' :num).
-                             (((?) :(form->bool)->bool)
-                              (\(p' :form).
-                               (((?) :(term->bool)->bool)
-                                (\(t :term).
-                                 ((((/\) :bool->bool->bool)
-                                   ((((=) :form->form->bool)
-                                     (((?? :num->form->form) (x :num))
-                                      (p :form)))
-                                    (((?? :num->form->form) (x' :num))
-                                     ((((&&) :form->form->form)
-                                       ((((<<=) :term->term->form)
-                                         ((V :num->term) (x' :num)))
-                                        (t :term))) (p' :form)))))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((sigmapi :bool->num->form->bool)
-                                       (F :bool))
-                                      ((((-) :num->num->num) (n :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     (p' :form)))
-                                   (((~) :bool->bool)
-                                    ((((IN) :num->(num->bool)->bool)
-                                      (x' :num))
-                                     ((FVT :term->num->bool) (t :term)))))))))))))
-                          ((((\/) :bool->bool->bool)
-                            (((?) :(num->bool)->bool)
-                             (\(x' :num).
-                              (((?) :(form->bool)->bool)
-                               (\(p' :form).
-                                (((?) :(term->bool)->bool)
-                                 (\(t :term).
-                                  ((((/\) :bool->bool->bool)
-                                    ((((=) :form->form->bool)
-                                      (((?? :num->form->form) (x :num))
-                                       (p :form)))
-                                     (((!! :num->form->form) (x' :num))
-                                      ((((-->) :form->form->form)
-                                        ((((<<) :term->term->form)
-                                          ((V :num->term) (x' :num)))
-                                         (t :term))) (p' :form)))))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((sigmapi :bool->num->form->bool)
-                                        (F :bool))
-                                       ((((-) :num->num->num) (n :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      (p' :form)))
-                                    (((~) :bool->bool)
-                                     ((((IN) :num->(num->bool)->bool)
-                                       (x' :num))
-                                      ((FVT :term->num->bool)
-                                       (t :term)))))))))))))
-                           ((((\/) :bool->bool->bool)
-                             (((?) :(num->bool)->bool)
-                              (\(x' :num).
-                               (((?) :(form->bool)->bool)
-                                (\(p' :form).
-                                 (((?) :(term->bool)->bool)
-                                  (\(t :term).
-                                   ((((/\) :bool->bool->bool)
-                                     ((((=) :form->form->bool)
-                                       (((?? :num->form->form)
-                                         (x :num)) (p :form)))
-                                      (((!! :num->form->form)
-                                        (x' :num))
-                                       ((((-->) :form->form->form)
-                                         ((((<<=) :term->term->form)
-                                           ((V :num->term) (x' :num)))
-                                          (t :term))) (p' :form)))))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((sigmapi :bool->num->form->bool)
-                                         (F :bool))
-                                        ((((-) :num->num->num)
-                                          (n :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       (p' :form)))
-                                     (((~) :bool->bool)
-                                      ((((IN) :num->(num->bool)->bool)
-                                        (x' :num))
-                                       ((FVT :term->num->bool)
-                                        (t :term)))))))))))))
-                            (((?) :(bool->bool)->bool)
-                             (\(b :bool).
-                              (((?) :(num->bool)->bool)
-                               (\(n' :num).
-                                ((((/\) :bool->bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   ((((+) :num->num->num) (n' :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num))))))
-                                 ((((sigmapi :bool->num->form->bool)
-                                    (b :bool)) (n' :num))
-                                  (((?? :num->form->form) (x :num))
-                                   (p :form)))))))))))))))))))))))))
-           ((((\/) :bool->bool->bool)
-             ((((=) :form->form->bool)
-               (((?? :num->form->form) (x :num)) (p :form)))
-              (False :form)))
-            ((((\/) :bool->bool->bool)
-              ((((=) :form->form->bool)
-                (((?? :num->form->form) (x :num)) (p :form)))
-               (True :form)))
-             ((((\/) :bool->bool->bool)
-               (((?) :(term->bool)->bool)
-                (\(s :term).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((=) :form->form->bool)
-                     (((?? :num->form->form) (x :num)) (p :form)))
-                    ((((===) :term->term->form) (s :term)) (t :term))))))))
-              ((((\/) :bool->bool->bool)
-                (((?) :(term->bool)->bool)
-                 (\(s :term).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((=) :form->form->bool)
-                      (((?? :num->form->form) (x :num)) (p :form)))
-                     ((((<<) :term->term->form) (s :term)) (t :term))))))))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(term->bool)->bool)
-                  (\(s :term).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((=) :form->form->bool)
-                       (((?? :num->form->form) (x :num)) (p :form)))
-                      ((((<<=) :term->term->form) (s :term)) (t :term))))))))
-                ((((\/) :bool->bool->bool)
-                  (((?) :(form->bool)->bool)
-                   (\(p' :form).
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        (((?? :num->form->form) (x :num)) (p :form)))
-                       ((Not :form->form) (p' :form))))
-                     ((((sigmapi :bool->num->form->bool)
-                        (((~) :bool->bool) (T :bool)))
-                       ((((-) :num->num->num) (n :num))
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num))))) (p' :form))))))
-                 ((((\/) :bool->bool->bool)
-                   (((?) :(form->bool)->bool)
-                    (\(p' :form).
-                     (((?) :(form->bool)->bool)
-                      (\(q :form).
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((?? :num->form->form) (x :num)) (p :form)))
-                          ((((&&) :form->form->form) (p' :form))
-                           (q :form))))
-                        ((((/\) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (T :bool))
-                            ((((-) :num->num->num) (n :num))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (p' :form)))
-                         ((((sigmapi :bool->num->form->bool) (T :bool))
-                           ((((-) :num->num->num) (n :num))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num))))) (q :form)))))))))
-                  ((((\/) :bool->bool->bool)
-                    (((?) :(form->bool)->bool)
-                     (\(p' :form).
-                      (((?) :(form->bool)->bool)
-                       (\(q :form).
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :form->form->bool)
-                            (((?? :num->form->form) (x :num))
-                             (p :form)))
-                           ((((||) :form->form->form) (p' :form))
-                            (q :form))))
-                         ((((/\) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (T :bool))
-                             ((((-) :num->num->num) (n :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            (p' :form)))
-                          ((((sigmapi :bool->num->form->bool)
-                             (T :bool))
-                            ((((-) :num->num->num) (n :num))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (q :form)))))))))
-                   ((((\/) :bool->bool->bool)
-                     (((?) :(form->bool)->bool)
-                      (\(p' :form).
-                       (((?) :(form->bool)->bool)
-                        (\(q :form).
-                         ((((/\) :bool->bool->bool)
-                           ((((=) :form->form->bool)
-                             (((?? :num->form->form) (x :num))
-                              (p :form)))
-                            ((((-->) :form->form->form) (p' :form))
-                             (q :form))))
-                          ((((/\) :bool->bool->bool)
-                            ((((sigmapi :bool->num->form->bool)
-                               (((~) :bool->bool) (T :bool)))
-                              ((((-) :num->num->num) (n :num))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (p' :form)))
-                           ((((sigmapi :bool->num->form->bool)
-                              (T :bool))
-                             ((((-) :num->num->num) (n :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            (q :form)))))))))
-                    ((((\/) :bool->bool->bool)
-                      (((?) :(form->bool)->bool)
-                       (\(p' :form).
-                        (((?) :(form->bool)->bool)
-                         (\(q :form).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :form->form->bool)
-                              (((?? :num->form->form) (x :num))
-                               (p :form)))
-                             ((((<->) :form->form->form) (p' :form))
-                              (q :form))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(bool->bool)->bool)
-                              (\(b :bool).
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool))
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (p' :form)))))
-                            (((!) :(bool->bool)->bool)
-                             (\(b :bool).
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool))
-                                ((((-) :num->num->num) (n :num))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (q :form)))))))))))
-                     ((((\/) :bool->bool->bool)
-                       (((?) :(num->bool)->bool)
-                        (\(x' :num).
-                         (((?) :(form->bool)->bool)
-                          (\(p' :form).
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :bool->bool->bool) (T :bool))
-                              (T :bool)))
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :form->form->bool)
-                                (((?? :num->form->form) (x :num))
-                                 (p :form)))
-                               (((?? :num->form->form) (x' :num))
-                                (p' :form))))
-                             ((((/\) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (T :bool))
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (p' :form)))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                ((NUMERAL :num->num) (_0 :num))))))))))))
-                      ((((\/) :bool->bool->bool)
-                        (((?) :(num->bool)->bool)
-                         (\(x' :num).
-                          (((?) :(form->bool)->bool)
-                           (\(p' :form).
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :bool->bool->bool) (T :bool))
-                               (F :bool)))
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :form->form->bool)
-                                 (((?? :num->form->form) (x :num))
-                                  (p :form)))
-                                (((!! :num->form->form) (x' :num))
-                                 (p' :form))))
-                              ((((/\) :bool->bool->bool)
-                                ((((sigmapi :bool->num->form->bool)
-                                   (F :bool))
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 (p' :form)))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((NUMERAL :num->num) (_0 :num))))))))))))
-                       ((((\/) :bool->bool->bool)
-                         (((?) :(num->bool)->bool)
-                          (\(x' :num).
-                           (((?) :(form->bool)->bool)
-                            (\(p' :form).
-                             (((?) :(term->bool)->bool)
-                              (\(t :term).
-                               ((((/\) :bool->bool->bool)
-                                 ((((=) :form->form->bool)
-                                   (((?? :num->form->form) (x :num))
-                                    (p :form)))
-                                  (((?? :num->form->form) (x' :num))
-                                   ((((&&) :form->form->form)
-                                     ((((<<) :term->term->form)
-                                       ((V :num->term) (x' :num)))
-                                      (t :term))) (p' :form)))))
-                                ((((/\) :bool->bool->bool)
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (T :bool))
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   (p' :form)))
-                                 (((~) :bool->bool)
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (x' :num))
-                                   ((FVT :term->num->bool) (t :term)))))))))))))
-                        ((((\/) :bool->bool->bool)
-                          (((?) :(num->bool)->bool)
-                           (\(x' :num).
-                            (((?) :(form->bool)->bool)
-                             (\(p' :form).
-                              (((?) :(term->bool)->bool)
-                               (\(t :term).
-                                ((((/\) :bool->bool->bool)
-                                  ((((=) :form->form->bool)
-                                    (((?? :num->form->form) (x :num))
-                                     (p :form)))
-                                   (((?? :num->form->form) (x' :num))
-                                    ((((&&) :form->form->form)
-                                      ((((<<=) :term->term->form)
-                                        ((V :num->term) (x' :num)))
-                                       (t :term))) (p' :form)))))
-                                 ((((/\) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (T :bool))
-                                     ((((-) :num->num->num) (n :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    (p' :form)))
-                                  (((~) :bool->bool)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (x' :num))
-                                    ((FVT :term->num->bool) (t :term)))))))))))))
-                         ((((\/) :bool->bool->bool)
-                           (((?) :(num->bool)->bool)
-                            (\(x' :num).
-                             (((?) :(form->bool)->bool)
-                              (\(p' :form).
-                               (((?) :(term->bool)->bool)
-                                (\(t :term).
-                                 ((((/\) :bool->bool->bool)
-                                   ((((=) :form->form->bool)
-                                     (((?? :num->form->form) (x :num))
-                                      (p :form)))
-                                    (((!! :num->form->form) (x' :num))
-                                     ((((-->) :form->form->form)
-                                       ((((<<) :term->term->form)
-                                         ((V :num->term) (x' :num)))
-                                        (t :term))) (p' :form)))))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((sigmapi :bool->num->form->bool)
-                                       (T :bool))
-                                      ((((-) :num->num->num) (n :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     (p' :form)))
-                                   (((~) :bool->bool)
-                                    ((((IN) :num->(num->bool)->bool)
-                                      (x' :num))
-                                     ((FVT :term->num->bool) (t :term)))))))))))))
-                          ((((\/) :bool->bool->bool)
-                            (((?) :(num->bool)->bool)
-                             (\(x' :num).
-                              (((?) :(form->bool)->bool)
-                               (\(p' :form).
-                                (((?) :(term->bool)->bool)
-                                 (\(t :term).
-                                  ((((/\) :bool->bool->bool)
-                                    ((((=) :form->form->bool)
-                                      (((?? :num->form->form) (x :num))
-                                       (p :form)))
-                                     (((!! :num->form->form) (x' :num))
-                                      ((((-->) :form->form->form)
-                                        ((((<<=) :term->term->form)
-                                          ((V :num->term) (x' :num)))
-                                         (t :term))) (p' :form)))))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((sigmapi :bool->num->form->bool)
-                                        (T :bool))
-                                       ((((-) :num->num->num) (n :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      (p' :form)))
-                                    (((~) :bool->bool)
-                                     ((((IN) :num->(num->bool)->bool)
-                                       (x' :num))
-                                      ((FVT :term->num->bool)
-                                       (t :term)))))))))))))
-                           (((?) :(bool->bool)->bool)
-                            (\(b :bool).
-                             (((?) :(num->bool)->bool)
-                              (\(n' :num).
-                               ((((/\) :bool->bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((((+) :num->num->num) (n' :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num))))))
-                                ((((sigmapi :bool->num->form->bool)
-                                   (b :bool)) (n' :num))
-                                 (((?? :num->form->form) (x :num))
-                                  (p :form))))))))))))))))))))))))) [25]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [form_DISTINCT; form_INJ]),4,16,23,24;
-          (sigmapi:bool->num->form->bool) (F:bool) ((n:num) - 1)
-          ((?? :num->form->form) (x:num) (p:form))
-          ==> (sigmapi:bool->num->form->bool) (T:bool) ((n:num) - 1)
-              ((?? :num->form->form) (x:num) (p:form)) [26]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [sigmapi_CASES]),4,16,23,25;
-          ((sigmapi:bool->num->form->bool) (T:bool) ((n:num) - 1)
-           ((?? :num->form->form) (x:num) (p:form)) \/
-           (sigmapi:bool->num->form->bool) (F:bool) ((n:num) - 1)
-           ((?? :num->form->form) (x:num) (p:form))) =
-          (sigmapi:bool->num->form->bool) (T:bool) ((n:num) - 1)
-          ((?? :num->form->form) (x:num) (p:form)) [27]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [TAUT (parse_term "(a \\/ b <=> a) <=> (b ==> a)")]),4,16,23,26;
-          (?(b:bool).
-               (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-               ((?? :num->form->form) (x:num) (p:form))) =
-          (sigmapi:bool->num->form->bool) (T:bool) ((n:num) - 1)
-          ((?? :num->form->form) (x:num) (p:form)) [28]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [EXISTS_BOOL_THM]),4,16,23,27;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [TAUT (parse_term "(a \\/ b <=> a) <=> (b ==> a)")]),4,16,23,28;
-        ((b:bool) /\
-         (sigmapi:bool->num->form->bool) (T:bool) (n:num) (p:form) \/
-         (?(b:bool).
-              (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-              ((?? :num->form->form) (x:num) (p:form)))) =
-        (if (b:bool)
-         then (sigmapi:bool->num->form->bool) (T:bool) (n:num) (p:form)
-         else (sigmapi:bool->num->form->bool) (T:bool) ((n:num) - 1)
-              ((?? :num->form->form) (x:num) (p:form))) [29]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "b:bool")),4,16,17,22;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [CONTRAPOS_THM]),4,16,29;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((/\) :bool->bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term))))))))))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))))
-       ((((=) :bool->bool->bool)
-         ((((\/) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (b :bool))
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form))))
-          (((?) :(bool->bool)->bool)
-           (\(b :bool).
-            ((((sigmapi :bool->num->form->bool) (b :bool))
-              ((((-) :num->num->num) (n :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (((?? :num->form->form) (x :num)) (p :form)))))))
-        ((((/\) :bool->bool->bool)
-          (((~) :bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         ((((COND :bool->bool->bool->bool) (b :bool))
-           ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-            (p :form)))
-          ((((sigmapi :bool->num->form->bool) (T :bool))
-            ((((-) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((?? :num->form->form) (x :num)) (p :form))))))) [30]
-        by MIZ3_HOL_BRANCHES [""] 2 (W (fun (asl, w) -> ASM_CASES_TAC (find_term is_exists w))),4,5,15;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((/\) :bool->bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term))))))))))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))))
-       ((((=) :bool->bool->bool)
-         ((((\/) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (b :bool))
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form))))
-          (((?) :(bool->bool)->bool)
-           (\(b :bool).
-            (((?) :(num->bool)->bool)
-             (\(n' :num).
-              ((((/\) :bool->bool->bool)
-                ((((=) :num->num->bool) (n' :num))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool))
-                 (n' :num))
-                (((?? :num->form->form) (x :num)) (p :form))))))))))
-        ((((/\) :bool->bool->bool)
-          (((~) :bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         ((((COND :bool->bool->bool->bool) (b :bool))
-           ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-            (p :form)))
-          ((((sigmapi :bool->num->form->bool) (T :bool))
-            ((((-) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((?? :num->form->form) (x :num)) (p :form))))))) [31]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNWIND_THM2]),4,30;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC
-  [ARITH_RULE (parse_term "~(n = 0) ==> (n = m + 1 <=> m = n - 1)")]),4,31;
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((/\) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term))))))))))
-        ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-         (p :form)))))
-     ((((=) :bool->bool->bool)
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (b :bool))
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form))))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((?? :num->form->form) (x :num)) (p :form))))))))))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((COND :bool->bool->bool->bool) (b :bool))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))
-         ((((sigmapi :bool->num->form->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((-) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((?? :num->form->form) (x :num)) (p :form)))))))) [32] by MIZ3_HOL_BRANCHES [] 1 (then_ (ASM_CASES_TAC (parse_term "n = 0"))
-  (ASM_REWRITE_TAC [ARITH_RULE (parse_term "~(0 = n + 1)")])),3;
-    ((((/\) :bool->bool->bool)
-      ((((=) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(p' :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (p' :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term)))
-                   (p' :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p' :form))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((/\) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term))))))))))
-        ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-         (p :form)))))
-     ((((==>) :bool->bool->bool)
-       (((~) :bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term))))))))))
-         ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-          (p :form)))))
-      ((((=) :bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool)
-            ((((/\) :bool->bool->bool) (b :bool))
-             ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-              (p :form))))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((?? :num->form->form) (x :num)) (p :form))))))))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          ((((=) :num->num->bool) (n :num))
-           ((NUMERAL :num->num) (_0 :num)))))
-        ((((/\) :bool->bool->bool)
-          (((~) :bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         ((((COND :bool->bool->bool->bool) (b :bool))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (p :form)))
-          ((((sigmapi :bool->num->form->bool)
-             (((~) :bool->bool) (b :bool)))
-            ((((-) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((?? :num->form->form) (x :num)) (p :form))))))))) [33] by MIZ3_HOL_BRANCHES [] 1 (thenl_ CONJ_TAC
-  [then_
-     (then_
-        (then_
+            cases;
+            suppose exists q t. (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t) [case_hyp5];
+              now [first2]
+                assume b /\ sigmapi true n p [hyp5];
+                thus sigmapi b n p by ASM_REWRITE_TAC [], hyp5;
+              end;
+              now [second2]
+                assume exists b. sigmapi b (n - 1) (?? x p) [hyp6];
+                thus sigmapi b n p
+                proof
+                  now [sufficient35]
+                    let b' be bool;
+                    thus sigmapi b' (n - 1) p ==> sigmapi b n p
+                    proof
+                      (forall c. sigmapi c (n - 1 + 1) p) ==> sigmapi b n p [sufficient36] by ASM_SIMP_TAC [SUB_ADD; ARITH_RULE `~(n = 0) ==> 1 <= n`], hyp4;
+                    qed by DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES)))), hyp4, case_hyp5, sufficient36;
+                  end;
+                qed by FIRST_X_ASSUM (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_EXISTS))), hyp4, case_hyp5, hyp6, sufficient35;
+              end;
+              b /\ sigmapi true n p \/ (exists b. sigmapi b (n - 1) (?? x p))
+              ==> sigmapi b n p [sufficient34] by DISCH_THEN (DISJ_CASES_THEN ASSUME_TAC), hyp4, case_hyp5, first2, second2;
+            qed by ASM_REWRITE_TAC [CONTRAPOS_THM], hyp4, case_hyp5, sufficient34;
+            suppose ~(exists q t.
+                  (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) [case_hyp6];
+              b /\ sigmapi true n p \/ (exists b. sigmapi b (n - 1) (?? x p)) <=>
+              (if b then sigmapi true n p else sigmapi true (n - 1) (?? x p)) [sufficient37]
+              proof
+                cases;
+                suppose b [case_hyp7];
+                  now [sufficient39]
+                    let b' be bool;
+                    thus sigmapi b' (n - 1) p ==> sigmapi true n p
+                    proof
+                      (forall c. sigmapi c (n - 1 + 1) p) ==> sigmapi true n p [sufficient40] by ASM_SIMP_TAC [SUB_ADD; ARITH_RULE `~(n = 0) ==> 1 <= n`], hyp4;
+                    qed by DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES)))), hyp4, case_hyp6, case_hyp7, sufficient40;
+                  end;
+                  (exists b. sigmapi b (n - 1) (?? x p)) ==> sigmapi true n p [sufficient38] by DISCH_THEN (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_EXISTS))), hyp4, case_hyp6, case_hyp7, sufficient39;
+                qed by ASM_REWRITE_TAC [TAUT `(a \/ b <=> a) <=> (b ==> a)`], hyp4, case_hyp6, case_hyp7, sufficient38;
+                suppose ~b [case_hyp8];
+                  ?? x p = False \/
+                  ?? x p = True \/
+                  (exists s t. ?? x p = s === t) \/
+                  (exists s t. ?? x p = s << t) \/
+                  (exists s t. ?? x p = s <<= t) \/
+                  (exists p'. ?? x p = Not p' /\ sigmapi (~false) (n - 1) p') \/
+                  (exists p' q.
+                       ?? x p = p' && q /\
+                       sigmapi false (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       ?? x p = p' || q /\
+                       sigmapi false (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       ?? x p = p' --> q /\
+                       sigmapi (~false) (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       ?? x p = p' <-> q /\
+                       (forall b. sigmapi b (n - 1) p') /\
+                       (forall b. sigmapi b (n - 1) q)) \/
+                  (exists x' p'.
+                       (false <=> true) /\
+                       ?? x p = ?? x' p' /\
+                       sigmapi true (n - 1) p' /\
+                       ~(n - 1 = 0)) \/
+                  (exists x' p'.
+                       (false <=> false) /\
+                       ?? x p = !! x' p' /\
+                       sigmapi false (n - 1) p' /\
+                       ~(n - 1 = 0)) \/
+                  (exists x' p' t.
+                       ?? x p = ?? x' (V x' << t && p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       ?? x p = ?? x' (V x' <<= t && p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       ?? x p = !! x' (V x' << t --> p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       ?? x p = !! x' (V x' <<= t --> p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists b n'. n - 1 = n' + 1 /\ sigmapi b n' (?? x p))
+                  ==> ?? x p = False \/
+                      ?? x p = True \/
+                      (exists s t. ?? x p = s === t) \/
+                      (exists s t. ?? x p = s << t) \/
+                      (exists s t. ?? x p = s <<= t) \/
+                      (exists p'. ?? x p = Not p' /\ sigmapi (~true) (n - 1) p') \/
+                      (exists p' q.
+                           ?? x p = p' && q /\
+                           sigmapi true (n - 1) p' /\
+                           sigmapi true (n - 1) q) \/
+                      (exists p' q.
+                           ?? x p = p' || q /\
+                           sigmapi true (n - 1) p' /\
+                           sigmapi true (n - 1) q) \/
+                      (exists p' q.
+                           ?? x p = p' --> q /\
+                           sigmapi (~true) (n - 1) p' /\
+                           sigmapi true (n - 1) q) \/
+                      (exists p' q.
+                           ?? x p = p' <-> q /\
+                           (forall b. sigmapi b (n - 1) p') /\
+                           (forall b. sigmapi b (n - 1) q)) \/
+                      (exists x' p'.
+                           (true <=> true) /\
+                           ?? x p = ?? x' p' /\
+                           sigmapi true (n - 1) p' /\
+                           ~(n - 1 = 0)) \/
+                      (exists x' p'.
+                           (true <=> false) /\
+                           ?? x p = !! x' p' /\
+                           sigmapi false (n - 1) p' /\
+                           ~(n - 1 = 0)) \/
+                      (exists x' p' t.
+                           ?? x p = ?? x' (V x' << t && p') /\
+                           sigmapi true (n - 1) p' /\
+                           ~(x' IN FVT t)) \/
+                      (exists x' p' t.
+                           ?? x p = ?? x' (V x' <<= t && p') /\
+                           sigmapi true (n - 1) p' /\
+                           ~(x' IN FVT t)) \/
+                      (exists x' p' t.
+                           ?? x p = !! x' (V x' << t --> p') /\
+                           sigmapi true (n - 1) p' /\
+                           ~(x' IN FVT t)) \/
+                      (exists x' p' t.
+                           ?? x p = !! x' (V x' <<= t --> p') /\
+                           sigmapi true (n - 1) p' /\
+                           ~(x' IN FVT t)) \/
+                      (exists b n'. n - 1 = n' + 1 /\ sigmapi b n' (?? x p)) [sufficient44] by (REWRITE_TAC [form_DISTINCT; form_INJ] THEN ASM_MESON_TAC []), hyp4, case_hyp6, case_hyp8;
+                  sigmapi false (n - 1) (?? x p) ==> sigmapi true (n - 1) (?? x p) [sufficient43] by ONCE_REWRITE_TAC [sigmapi_CASES], sufficient44;
+                  sigmapi true (n - 1) (?? x p) \/ sigmapi false (n - 1) (?? x p) <=>
+                  sigmapi true (n - 1) (?? x p) [sufficient42] by REWRITE_TAC [TAUT `(a \/ b <=> a) <=> (b ==> a)`], sufficient43;
+                  (exists b. sigmapi b (n - 1) (?? x p)) <=>
+                  sigmapi true (n - 1) (?? x p) [sufficient41] by REWRITE_TAC [EXISTS_BOOL_THM], sufficient42;
+                qed by ASM_REWRITE_TAC [TAUT `(a \/ b <=> a) <=> (b ==> a)`], hyp4, case_hyp6, case_hyp8, sufficient41;
+              end;
+            qed by ASM_REWRITE_TAC [CONTRAPOS_THM], hyp4, case_hyp6, sufficient37;
+          end;
+          ~((exists q t.
+                 (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+            sigmapi b n p)
+          ==> (b /\ sigmapi true n p \/
+               (exists b n'. n' = n - 1 /\ sigmapi b n' (?? x p)) <=>
+               ~(exists q t.
+                     (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+               (if b then sigmapi true n p else sigmapi true (n - 1) (?? x p))) [sufficient32] by REWRITE_TAC [UNWIND_THM2], sufficient33;
+        qed by ASM_SIMP_TAC
+          [ARITH_RULE `~(n = 0) ==> (n = m + 1 <=> m = n - 1)`], hyp4, sufficient32;
+      end;
+      ~((exists q t.
+             (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+        sigmapi b n p)
+      ==> ((b /\ sigmapi true n p) /\ ~(n = 0) \/
+           (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+           ~(n = 0) /\
+           ~(exists q t.
+                 (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+           (if b then sigmapi b n p else sigmapi (~b) (n - 1) (?? x p))) [sufficient30] by then_ (ASM_CASES_TAC `n = 0`)
+        (ASM_REWRITE_TAC [ARITH_RULE `~(0 = n + 1)`]), sufficient31;
+      ((exists p' t.
+            ((p = V x << t && p' \/ p = V x <<= t && p') /\ sigmapi b n p') /\
+            ~(x IN FVT t)) <=>
+       (exists q t.
+            (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+       sigmapi b n p) /\
+      (~((exists q t.
+              (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+         sigmapi b n p)
+       ==> ((b /\ sigmapi true n p) /\ ~(n = 0) \/
+            (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+            ~(n = 0) /\
+            ~(exists q t.
+                  (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+            (if b then sigmapi b n p else sigmapi (~b) (n - 1) (?? x p)))) [sufficient29] by thenl_ CONJ_TAC
+        [then_
            (then_
               (then_
                  (then_
-                    (then_ (REWRITE_TAC [LEFT_AND_EXISTS_THM])
-                       (REPEAT (then_ AP_TERM_TAC ABS_TAC))) EQ_TAC)
-                 STRIP_TAC) (FIRST_X_ASSUM SUBST_ALL_TAC))
-           (REPEAT (POP_ASSUM MP_TAC))) (REWRITE_TAC [SIGMAPI_PROP]))
-     (SIMP_TAC []);
-  ALL_TAC]),32;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(p' :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (p' :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term)))
-                   (p' :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p' :form))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (b :bool))
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form))))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((?? :num->form->form) (x :num)) (p :form)))))))))))
-     ((((\/) :bool->bool->bool)
-       ((((/\) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term))))))))))
-        ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-         (p :form))))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((COND :bool->bool->bool->bool) (b :bool))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))
-         ((((sigmapi :bool->num->form->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((-) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((?? :num->form->form) (x :num)) (p :form)))))))) [34]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (TAUT
-     (parse_term
-        "(a <=> a') /\\ (~a' ==> (b <=> b'))\n                     ==> (a \\/ b <=> a' \\/ b')"))),33;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(p' :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (p' :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term)))
-                   (p' :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p' :form))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (b :bool))
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form))))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((?? :num->form->form) (x :num)) (p :form)))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (b :bool))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((?? :num->form->form) (x :num)) (p :form)))))) [35]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
-  [TAUT
-     (parse_term
-        "(if b /\\ c \\/ d then e else c /\\ f) <=>\n    d /\\ e \\/ c /\\ ~d /\\ (if b then e else f)")]),34;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(p' :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (p' :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p' :form)))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         (((?) :(form->bool)->bool)
-          (\(p' :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((=) :form->form->bool) (p :form))
-                ((((&&) :form->form->form)
-                  ((((<<=) :term->term->form)
-                    ((V :num->term) (x :num))) (t :term))) (p' :form))))
-              ((((/\) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p' :form)))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term))))))))))))
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool) (b :bool))
-          ((((/\) :bool->bool->bool)
-            ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-             (p :form)))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num)))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((?? :num->form->form) (x :num)) (p :form)))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (b :bool))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((?? :num->form->form) (x :num)) (p :form)))))) [36]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONJ_ASSOC; OR_EXISTS_THM; GSYM RIGHT_OR_DISTRIB]),35;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        ((((/\) :bool->bool->bool) (b :bool))
-         ((((/\) :bool->bool->bool)
-           ((((sigmapi :bool->num->form->bool) (T :bool)) (n :num))
-            (p :form)))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num)))))))
-       ((((\/) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(p' :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((=) :form->form->bool) (p :form))
-                ((((&&) :form->form->form)
-                  ((((<<) :term->term->form) ((V :num->term) (x :num)))
-                   (t :term))) (p' :form))))
-              ((((/\) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p' :form)))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((\/) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(p' :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (p' :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p' :form)))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((?? :num->form->form) (x :num)) (p :form))))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (b :bool))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((?? :num->form->form) (x :num)) (p :form)))))) [37]
-      by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC
-  [TAUT (parse_term "a \\/ b \\/ c \\/ d <=> (b \\/ c) \\/ (a \\/ d)")]),36;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        (((?) :(num->bool)->bool)
-         (\(x' :num).
-          (((?) :(form->bool)->bool)
-           (\(p' :form).
-            ((((/\) :bool->bool->bool) (b :bool))
-             ((((/\) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((=) :num->num->bool) (x :num)) (x' :num)))
-                ((((=) :form->form->bool) (p :form)) (p' :form))))
-              ((((/\) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (T :bool))
-                  (n :num)) (p' :form)))
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (n :num))
-                 ((NUMERAL :num->num) (_0 :num))))))))))))
-       ((((\/) :bool->bool->bool)
-         (((?) :(num->bool)->bool)
-          (\(x' :num).
-           (((?) :(form->bool)->bool)
-            (\(p' :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :num->num->bool) (x :num)) (x' :num)))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((&&) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x' :num))) (t :term)))
-                    (p' :form)))))
-                ((((/\) :bool->bool->bool)
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (p' :form)))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x' :num))
-                   ((FVT :term->num->bool) (t :term)))))))))))))
-        ((((\/) :bool->bool->bool)
-          (((?) :(num->bool)->bool)
-           (\(x' :num).
-            (((?) :(form->bool)->bool)
-             (\(p' :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :num->num->bool) (x :num)) (x' :num)))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x' :num))) (t :term)))
-                     (p' :form)))))
-                 ((((/\) :bool->bool->bool)
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (p' :form)))
-                  (((~) :bool->bool)
-                   ((((IN) :num->(num->bool)->bool) (x' :num))
-                    ((FVT :term->num->bool) (t :term)))))))))))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((?? :num->form->form) (x :num)) (p :form))))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (b :bool))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((?? :num->form->form) (x :num)) (p :form)))))) [38]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; UNWIND_THM1]),37;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        ((((=) :form->form->bool)
-          (((?? :num->form->form) (x :num)) (p :form))) (False :form)))
-       ((((\/) :bool->bool->bool)
-         ((((=) :form->form->bool)
-           (((?? :num->form->form) (x :num)) (p :form))) (True :form)))
-        ((((\/) :bool->bool->bool)
-          (((?) :(term->bool)->bool)
-           (\(s :term).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((=) :form->form->bool)
-                (((?? :num->form->form) (x :num)) (p :form)))
-               ((((===) :term->term->form) (s :term)) (t :term))))))))
-         ((((\/) :bool->bool->bool)
-           (((?) :(term->bool)->bool)
-            (\(s :term).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((=) :form->form->bool)
-                 (((?? :num->form->form) (x :num)) (p :form)))
-                ((((<<) :term->term->form) (s :term)) (t :term))))))))
-          ((((\/) :bool->bool->bool)
-            (((?) :(term->bool)->bool)
-             (\(s :term).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((=) :form->form->bool)
-                  (((?? :num->form->form) (x :num)) (p :form)))
-                 ((((<<=) :term->term->form) (s :term)) (t :term))))))))
-           ((((\/) :bool->bool->bool)
-             (((?) :(form->bool)->bool)
-              (\(p' :form).
-               ((((/\) :bool->bool->bool)
-                 ((((=) :form->form->bool)
-                   (((?? :num->form->form) (x :num)) (p :form)))
-                  ((Not :form->form) (p' :form))))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool))) (n :num)) (p' :form))))))
-            ((((\/) :bool->bool->bool)
-              (((?) :(form->bool)->bool)
-               (\(p' :form).
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :form->form->bool)
-                      (((?? :num->form->form) (x :num)) (p :form)))
-                     ((((&&) :form->form->form) (p' :form)) (q :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (p' :form)))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) (q :form)))))))))
-             ((((\/) :bool->bool->bool)
-               (((?) :(form->bool)->bool)
-                (\(p' :form).
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   ((((/\) :bool->bool->bool)
-                     ((((=) :form->form->bool)
-                       (((?? :num->form->form) (x :num)) (p :form)))
-                      ((((||) :form->form->form) (p' :form)) (q :form))))
-                    ((((/\) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (p' :form)))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (q :form)))))))))
-              ((((\/) :bool->bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(p' :form).
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        (((?? :num->form->form) (x :num)) (p :form)))
-                       ((((-->) :form->form->form) (p' :form))
-                        (q :form))))
-                     ((((/\) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (b :bool))) (n :num))
-                        (p' :form)))
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (q :form)))))))))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(form->bool)->bool)
-                  (\(p' :form).
-                   (((?) :(form->bool)->bool)
-                    (\(q :form).
-                     ((((/\) :bool->bool->bool)
-                       ((((=) :form->form->bool)
-                         (((?? :num->form->form) (x :num)) (p :form)))
-                        ((((<->) :form->form->form) (p' :form))
-                         (q :form))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(bool->bool)->bool)
-                         (\(b :bool).
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num)) (p' :form)))))
-                       (((!) :(bool->bool)->bool)
-                        (\(b :bool).
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num)) (q :form)))))))))))
-                ((((\/) :bool->bool->bool)
-                  (((?) :(num->bool)->bool)
-                   (\(x' :num).
-                    (((?) :(form->bool)->bool)
-                     (\(p' :form).
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :bool->bool->bool) (b :bool)) (T :bool)))
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((?? :num->form->form) (x :num)) (p :form)))
-                          (((?? :num->form->form) (x' :num))
-                           (p' :form))))
-                        ((((/\) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (T :bool)) (n :num)) (p' :form)))
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool) (n :num))
-                           ((NUMERAL :num->num) (_0 :num))))))))))))
-                 ((((\/) :bool->bool->bool)
-                   (((?) :(num->bool)->bool)
-                    (\(x' :num).
-                     (((?) :(form->bool)->bool)
-                      (\(p' :form).
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :bool->bool->bool) (b :bool))
-                          (F :bool)))
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :form->form->bool)
-                            (((?? :num->form->form) (x :num))
-                             (p :form)))
-                           (((!! :num->form->form) (x' :num))
-                            (p' :form))))
-                         ((((/\) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (F :bool)) (n :num)) (p' :form)))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool) (n :num))
-                            ((NUMERAL :num->num) (_0 :num))))))))))))
-                  ((((\/) :bool->bool->bool)
-                    (((?) :(num->bool)->bool)
-                     (\(x' :num).
-                      (((?) :(form->bool)->bool)
-                       (\(p' :form).
-                        (((?) :(term->bool)->bool)
-                         (\(t :term).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :form->form->bool)
-                              (((?? :num->form->form) (x :num))
-                               (p :form)))
-                             (((?? :num->form->form) (x' :num))
-                              ((((&&) :form->form->form)
-                                ((((<<) :term->term->form)
-                                  ((V :num->term) (x' :num)))
-                                 (t :term))) (p' :form)))))
-                           ((((/\) :bool->bool->bool)
-                             ((((sigmapi :bool->num->form->bool)
-                                (b :bool)) (n :num)) (p' :form)))
-                            (((~) :bool->bool)
-                             ((((IN) :num->(num->bool)->bool)
-                               (x' :num))
-                              ((FVT :term->num->bool) (t :term)))))))))))))
-                   ((((\/) :bool->bool->bool)
-                     (((?) :(num->bool)->bool)
-                      (\(x' :num).
-                       (((?) :(form->bool)->bool)
-                        (\(p' :form).
-                         (((?) :(term->bool)->bool)
-                          (\(t :term).
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :form->form->bool)
-                               (((?? :num->form->form) (x :num))
-                                (p :form)))
-                              (((?? :num->form->form) (x' :num))
-                               ((((&&) :form->form->form)
-                                 ((((<<=) :term->term->form)
-                                   ((V :num->term) (x' :num)))
-                                  (t :term))) (p' :form)))))
-                            ((((/\) :bool->bool->bool)
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool)) (n :num)) (p' :form)))
-                             (((~) :bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (x' :num))
-                               ((FVT :term->num->bool) (t :term)))))))))))))
-                    ((((\/) :bool->bool->bool)
-                      (((?) :(num->bool)->bool)
-                       (\(x' :num).
-                        (((?) :(form->bool)->bool)
-                         (\(p' :form).
-                          (((?) :(term->bool)->bool)
-                           (\(t :term).
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :form->form->bool)
-                                (((?? :num->form->form) (x :num))
-                                 (p :form)))
-                               (((!! :num->form->form) (x' :num))
-                                ((((-->) :form->form->form)
-                                  ((((<<) :term->term->form)
-                                    ((V :num->term) (x' :num)))
-                                   (t :term))) (p' :form)))))
-                             ((((/\) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool)) (n :num)) (p' :form)))
-                              (((~) :bool->bool)
-                               ((((IN) :num->(num->bool)->bool)
-                                 (x' :num))
-                                ((FVT :term->num->bool) (t :term)))))))))))))
-                     ((((\/) :bool->bool->bool)
-                       (((?) :(num->bool)->bool)
-                        (\(x' :num).
-                         (((?) :(form->bool)->bool)
-                          (\(p' :form).
-                           (((?) :(term->bool)->bool)
-                            (\(t :term).
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :form->form->bool)
-                                 (((?? :num->form->form) (x :num))
-                                  (p :form)))
-                                (((!! :num->form->form) (x' :num))
-                                 ((((-->) :form->form->form)
-                                   ((((<<=) :term->term->form)
-                                     ((V :num->term) (x' :num)))
-                                    (t :term))) (p' :form)))))
-                              ((((/\) :bool->bool->bool)
-                                ((((sigmapi :bool->num->form->bool)
-                                   (b :bool)) (n :num)) (p' :form)))
-                               (((~) :bool->bool)
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x' :num))
-                                 ((FVT :term->num->bool) (t :term)))))))))))))
-                      (((?) :(bool->bool)->bool)
-                       (\(b :bool).
-                        (((?) :(num->bool)->bool)
-                         (\(n' :num).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :num->num->bool) (n :num))
-                             ((((+) :num->num->num) (n' :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num))))))
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n' :num))
-                            (((?? :num->form->form) (x :num))
-                             (p :form)))))))))))))))))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (b :bool))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((&&) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((?? :num->form->form) (x :num)) (p :form)))))) [39]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [form_DISTINCT; form_INJ]),38;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [sigmapi_CASES]),39;
-  (((!) :(num->bool)->bool)
-   (\(n :num).
-    (((!) :(bool->bool)->bool)
-     (\(b :bool).
-      (((!) :(num->bool)->bool)
-       (\(x :num).
-        (((!) :(form->bool)->bool)
-         (\(p :form).
-          ((((=) :bool->bool->bool)
-            ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-             (((?? :num->form->form) (x :num)) (p :form))))
-           ((((COND :bool->bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((/\) :bool->bool->bool) (b :bool))
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num))))))
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((&&) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term)))))))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (p :form)))
-            ((((/\) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((NUMERAL :num->num) (_0 :num)))))
-             ((((sigmapi :bool->num->form->bool)
-                (((~) :bool->bool) (b :bool)))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((?? :num->form->form) (x :num)) (p :form)))))))))))))) [40]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (((!) :(bool->bool)->bool)
-   (\(b :bool).
-    (((!) :(num->bool)->bool)
-     (\(n :num).
-      (((!) :(num->bool)->bool)
-       (\(x :num).
-        (((!) :(form->bool)->bool)
-         (\(p :form).
-          ((((=) :bool->bool->bool)
-            ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-             (((!! :num->form->form) (x :num)) (p :form))))
-           ((((COND :bool->bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num))))))
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((-->) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term)))))))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (p :form)))
-            ((((/\) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((NUMERAL :num->num) (_0 :num)))))
-             ((((sigmapi :bool->num->form->bool)
-                (((~) :bool->bool) (b :bool)))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((!! :num->form->form) (x :num)) (p :form)))))))))))))) [41]
-  proof
-    let b be bool;
-    let n x be num;
-    let p be form;
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((=) :num->num->bool) (n :num))
-        ((NUMERAL :num->num) (_0 :num)))))
-     ((((==>) :bool->bool->bool)
-       (((~) :bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term))))))))))
-         ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-          (p :form)))))
-      ((((=) :bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-           ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-            (p :form))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((!! :num->form->form) (x :num)) (p :form))))))))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((COND :bool->bool->bool->bool)
-           (((~) :bool->bool) (b :bool)))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))
-         ((((sigmapi :bool->num->form->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((-) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((!! :num->form->form) (x :num)) (p :form)))))))) [42]
+                    (then_
+                       (then_
+                          (then_ (REWRITE_TAC [LEFT_AND_EXISTS_THM])
+                             (REPEAT (then_ AP_TERM_TAC ABS_TAC))) EQ_TAC)
+                       STRIP_TAC) (FIRST_X_ASSUM SUBST_ALL_TAC))
+                 (REPEAT (POP_ASSUM MP_TAC))) (REWRITE_TAC [SIGMAPI_PROP]))
+           (SIMP_TAC []);
+        ALL_TAC], sufficient30;
+      (exists p' t.
+           ((p = V x << t && p' \/ p = V x <<= t && p') /\ sigmapi b n p') /\
+           ~(x IN FVT t)) \/
+      (b /\ sigmapi true n p) /\ ~(n = 0) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+      (exists q t.
+           (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+      sigmapi b n p \/
+      ~(n = 0) /\
+      ~(exists q t.
+            (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t)) /\
+      (if b then sigmapi b n p else sigmapi (~b) (n - 1) (?? x p)) [sufficient28] by MATCH_MP_TAC
+        (TAUT
+           `(a <=> a') /\ (~a' ==> (b <=> b'))
+                           ==> (a \/ b <=> a' \/ b')`), sufficient29;
+      (exists p' t.
+           ((p = V x << t && p' \/ p = V x <<= t && p') /\ sigmapi b n p') /\
+           ~(x IN FVT t)) \/
+      (b /\ sigmapi true n p) /\ ~(n = 0) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+      (if b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p)) [sufficient27] by REWRITE_TAC
+        [TAUT
+           `(if b /\ c \/ d then e else c /\ f) <=>
+          d /\ e \/ c /\ ~d /\ (if b then e else f)`], sufficient28;
+      ((exists p' t. p = V x << t && p' /\ sigmapi b n p' /\ ~(x IN FVT t)) \/
+       (exists p' t. p = V x <<= t && p' /\ sigmapi b n p' /\ ~(x IN FVT t))) \/
+      b /\ sigmapi true n p /\ ~(n = 0) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+      (if b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p)) [sufficient26] by REWRITE_TAC [CONJ_ASSOC; OR_EXISTS_THM; GSYM RIGHT_OR_DISTRIB], sufficient27;
+      b /\ sigmapi true n p /\ ~(n = 0) \/
+      (exists p' t. p = V x << t && p' /\ sigmapi b n p' /\ ~(x IN FVT t)) \/
+      (exists p' t. p = V x <<= t && p' /\ sigmapi b n p' /\ ~(x IN FVT t)) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+      (if b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p)) [sufficient25] by ONCE_REWRITE_TAC
+        [TAUT `a \/ b \/ c \/ d <=> (b \/ c) \/ (a \/ d)`], sufficient26;
+      (exists x' p'.
+           b /\ (x = x' /\ p = p') /\ sigmapi true n p' /\ ~(n = 0)) \/
+      (exists x' p' t.
+           (x = x' /\ p = V x' << t && p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           (x = x' /\ p = V x' <<= t && p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+      (if b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p)) [sufficient24] by REWRITE_TAC [GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; UNWIND_THM1], sufficient25;
+      ?? x p = False \/
+      ?? x p = True \/
+      (exists s t. ?? x p = s === t) \/
+      (exists s t. ?? x p = s << t) \/
+      (exists s t. ?? x p = s <<= t) \/
+      (exists p'. ?? x p = Not p' /\ sigmapi (~b) n p') \/
+      (exists p' q. ?? x p = p' && q /\ sigmapi b n p' /\ sigmapi b n q) \/
+      (exists p' q. ?? x p = p' || q /\ sigmapi b n p' /\ sigmapi b n q) \/
+      (exists p' q. ?? x p = p' --> q /\ sigmapi (~b) n p' /\ sigmapi b n q) \/
+      (exists p' q.
+           ?? x p = p' <-> q /\
+           (forall b. sigmapi b n p') /\
+           (forall b. sigmapi b n q)) \/
+      (exists x' p'.
+           (b <=> true) /\ ?? x p = ?? x' p' /\ sigmapi true n p' /\ ~(n = 0)) \/
+      (exists x' p'.
+           (b <=> false) /\
+           ?? x p = !! x' p' /\
+           sigmapi false n p' /\
+           ~(n = 0)) \/
+      (exists x' p' t.
+           ?? x p = ?? x' (V x' << t && p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           ?? x p = ?? x' (V x' <<= t && p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           ?? x p = !! x' (V x' << t --> p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           ?? x p = !! x' (V x' <<= t --> p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (?? x p)) <=>
+      (if b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (?? x p)) [sufficient23] by REWRITE_TAC [form_DISTINCT; form_INJ], sufficient24;
+    qed by GEN_REWRITE_TAC LAND_CONV [sigmapi_CASES], sufficient23;
+    thus forall n b x p.
+        sigmapi b n (!! x p) <=>
+        (if ~b /\ ~(n = 0) \/
+            (exists q t.
+                 (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                 ~(x IN FVT t))
+         then sigmapi b n p
+         else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p))
     proof
-      assume ~((n:num) = 0) [43];
-      ((((==>) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(q :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form))))
-               ((((=) :form->form->bool) (p :form))
-                ((((-->) :form->form->form)
-                  ((((<<=) :term->term->form)
-                    ((V :num->term) (x :num))) (t :term))) (q :form)))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((==>) :bool->bool->bool)
-         (((~) :bool->bool)
-          ((((/\) :bool->bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((-->) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term))))))))))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (p :form)))))
-        ((((=) :bool->bool->bool)
-          ((((\/) :bool->bool->bool)
-            ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-             ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-              (p :form))))
-           (((?) :(bool->bool)->bool)
-            (\(b :bool).
-             ((((sigmapi :bool->num->form->bool) (b :bool))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((!! :num->form->form) (x :num)) (p :form)))))))
-         ((((/\) :bool->bool->bool)
-           (((~) :bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((-->) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term)))))))))))
-          ((((COND :bool->bool->bool->bool)
-             (((~) :bool->bool) (b :bool)))
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form)))
-           ((((sigmapi :bool->num->form->bool) (F :bool))
-             ((((-) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            (((!! :num->form->form) (x :num)) (p :form)))))))) [44]
-      proof
-        assume (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((-->) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term))))))))) [45];
-        ~(b:bool) /\
-        (sigmapi:bool->num->form->bool) (F:bool) (n:num) (p:form)
-        ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [46]
+      let n be num;
+      let b be bool;
+      let x be num;
+      let p be form;
+      now [sufficient10]
+        assume ~(n = 0) [hyp];
+        thus ~((exists q t.
+               (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+          sigmapi b n p)
+        ==> (~b /\ sigmapi false n p \/
+             (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+             ~(exists q t.
+                   (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+             (if ~b then sigmapi b n p else sigmapi (~b) (n - 1) (!! x p)))
         proof
-          assume ~(b:bool) /\
-                 (sigmapi:bool->num->form->bool) (F:bool) (n:num)
-                 (p:form) [47];
-        qed
-          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),43,45,47;
-        (?(b:bool).
-             (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-             ((!! :num->form->form) (x:num) (p:form)))
-        ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [48]
-        proof
-          assume ?(b:bool).
-                     (sigmapi:bool->num->form->bool) (b:bool)
-                     ((n:num) - 1)
-                     ((!! :num->form->form) (x:num) (p:form)) [49];
-          !(b':bool).
-              (sigmapi:bool->num->form->bool) (b':bool) ((n:num) - 1)
-              (p:form)
-              ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num)
-                  (p:form) [50]
+          ~((exists q t.
+                 (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+            sigmapi b n p)
+          ==> (~b /\ sigmapi false n p \/ (exists b. sigmapi b (n - 1) (!! x p)) <=>
+               ~(exists q t.
+                     (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+               (if ~b then sigmapi false n p else sigmapi false (n - 1) (!! x p))) [sufficient12]
           proof
-            let b' be bool;
-            (!(c:bool).
-                 (sigmapi:bool->num->form->bool) (c:bool)
-                 ((n:num) - 1 + 1)
-                 (p:form))
-            ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num)
-                (p:form) [51]
-              by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [SUB_ADD; ARITH_RULE (parse_term "~(n = 0) ==> 1 <= n")]),43,45;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES))))),43,45,51;
-          (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [52]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_FORALL)))),43,45,49,50;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),43,45,49,52;
-        ~(b:bool) /\
-        (sigmapi:bool->num->form->bool) (F:bool) (n:num) (p:form) \/
-        (?(b:bool).
-             (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-             ((!! :num->form->form) (x:num) (p:form)))
-        ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form) [53]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN ASSUME_TAC)),43,45,46,48;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [CONTRAPOS_THM]),43,45,53;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((==>) :bool->bool->bool)
-         (((~) :bool->bool)
-          ((((/\) :bool->bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((-->) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term))))))))))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (p :form)))))
-        ((((=) :bool->bool->bool)
-          ((((\/) :bool->bool->bool)
-            ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-             ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-              (p :form))))
-           (((?) :(bool->bool)->bool)
-            (\(b :bool).
-             ((((sigmapi :bool->num->form->bool) (b :bool))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((!! :num->form->form) (x :num)) (p :form)))))))
-         ((((/\) :bool->bool->bool)
-           (((~) :bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((-->) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term)))))))))))
-          ((((COND :bool->bool->bool->bool)
-             (((~) :bool->bool) (b :bool)))
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form)))
-           ((((sigmapi :bool->num->form->bool) (F :bool))
-             ((((-) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            (((!! :num->form->form) (x :num)) (p :form)))))))) [54]
-      proof
-        assume (((~) :bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool) (p :form))
-                         ((((-->) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool) (t :term)))))))))) [55];
-        (b:bool)
-        ==> (~(b:bool) /\
-             (sigmapi:bool->num->form->bool) (F:bool) (n:num) (p:form) \/
-             (?(b:bool).
-                  (sigmapi:bool->num->form->bool) (b:bool)
-                  ((n:num) - 1)
-                  ((!! :num->form->form) (x:num) (p:form)))) =
-            (if ~(b:bool)
-             then (sigmapi:bool->num->form->bool) (F:bool) (n:num)
-                  (p:form)
-             else (sigmapi:bool->num->form->bool) (F:bool)
-                  ((n:num) - 1)
-                  ((!! :num->form->form) (x:num) (p:form))) [56]
-        proof
-          assume (b:bool) [57];
-          ((((=) :bool->bool->bool)
-            ((((\/) :bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                (((?) :(num->bool)->bool)
-                 (\(x' :num).
-                  (((?) :(form->bool)->bool)
-                   (\(p' :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :num->num->bool) (x :num)) (x' :num)))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((-->) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (x' :num))) (t :term)))
-                           (p' :form)))))
-                       ((((/\) :bool->bool->bool)
-                         ((((sigmapi :bool->num->form->bool) (T :bool))
-                           ((((-) :num->num->num) (n :num))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num)))))
-                          (p' :form)))
-                        (((~) :bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (x' :num))
-                          ((FVT :term->num->bool) (t :term)))))))))))))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(num->bool)->bool)
-                  (\(x' :num).
-                   (((?) :(form->bool)->bool)
-                    (\(p' :form).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((=) :num->num->bool) (x :num)) (x' :num)))
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x' :num))) (t :term)))
-                            (p' :form)))))
-                        ((((/\) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (T :bool))
-                            ((((-) :num->num->num) (n :num))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (p' :form)))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (x' :num))
-                           ((FVT :term->num->bool) (t :term)))))))))))))
-                (((?) :(bool->bool)->bool)
-                 (\(b :bool).
-                  (((?) :(num->bool)->bool)
-                   (\(n' :num).
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :num->num->bool)
-                        ((((-) :num->num->num) (n :num))
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num)))))
-                       ((((+) :num->num->num) (n' :num))
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num))))))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n' :num))
-                      (((!! :num->form->form) (x :num)) (p :form)))))))))))
-             ((((\/) :bool->bool->bool)
-               (((?) :(num->bool)->bool)
-                (\(x' :num).
-                 (((?) :(form->bool)->bool)
-                  (\(p' :form).
-                   ((((/\) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       ((((=) :num->num->bool) (x :num)) (x' :num)))
-                      ((((=) :form->form->bool) (p :form)) (p' :form))))
-                    ((((/\) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool) (F :bool))
-                        ((((-) :num->num->num) (n :num))
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool)
-                        ((((-) :num->num->num) (n :num))
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num)))))
-                       ((NUMERAL :num->num) (_0 :num)))))))))))
-              ((((\/) :bool->bool->bool)
-                (((?) :(num->bool)->bool)
-                 (\(x' :num).
-                  (((?) :(form->bool)->bool)
-                   (\(p' :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :num->num->bool) (x :num)) (x' :num)))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((-->) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (x' :num))) (t :term)))
-                           (p' :form)))))
-                       ((((/\) :bool->bool->bool)
-                         ((((sigmapi :bool->num->form->bool) (F :bool))
-                           ((((-) :num->num->num) (n :num))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num)))))
-                          (p' :form)))
-                        (((~) :bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (x' :num))
-                          ((FVT :term->num->bool) (t :term)))))))))))))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(num->bool)->bool)
-                  (\(x' :num).
-                   (((?) :(form->bool)->bool)
-                    (\(p' :form).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((=) :num->num->bool) (x :num)) (x' :num)))
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x' :num))) (t :term)))
-                            (p' :form)))))
-                        ((((/\) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (F :bool))
-                            ((((-) :num->num->num) (n :num))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (p' :form)))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (x' :num))
-                           ((FVT :term->num->bool) (t :term)))))))))))))
-                (((?) :(bool->bool)->bool)
-                 (\(b :bool).
-                  (((?) :(num->bool)->bool)
-                   (\(n' :num).
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :num->num->bool)
-                        ((((-) :num->num->num) (n :num))
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num)))))
-                       ((((+) :num->num->num) (n' :num))
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num))))))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n' :num))
-                      (((!! :num->form->form) (x :num)) (p :form)))))))))))))
-           ((((\/) :bool->bool->bool)
-             (((?) :(num->bool)->bool)
-              (\(x' :num).
-               (((?) :(form->bool)->bool)
-                (\(p' :form).
-                 ((((/\) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     ((((=) :num->num->bool) (x :num)) (x' :num)))
-                    ((((=) :form->form->bool) (p :form)) (p' :form))))
-                  ((((/\) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (F :bool))
-                      ((((-) :num->num->num) (n :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool)
-                      ((((-) :num->num->num) (n :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num)))))
-                     ((NUMERAL :num->num) (_0 :num)))))))))))
-            ((((\/) :bool->bool->bool)
-              (((?) :(num->bool)->bool)
-               (\(x' :num).
-                (((?) :(form->bool)->bool)
-                 (\(p' :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :num->num->bool) (x :num)) (x' :num)))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x' :num))) (t :term)))
-                         (p' :form)))))
-                     ((((/\) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (F :bool))
-                         ((((-) :num->num->num) (n :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x' :num))
-                        ((FVT :term->num->bool) (t :term)))))))))))))
-             ((((\/) :bool->bool->bool)
-               (((?) :(num->bool)->bool)
-                (\(x' :num).
-                 (((?) :(form->bool)->bool)
-                  (\(p' :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :num->num->bool) (x :num)) (x' :num)))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((-->) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x' :num))) (t :term)))
-                          (p' :form)))))
-                      ((((/\) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (F :bool))
-                          ((((-) :num->num->num) (n :num))
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num))))) (p' :form)))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x' :num))
-                         ((FVT :term->num->bool) (t :term)))))))))))))
-              (((?) :(bool->bool)->bool)
-               (\(b :bool).
-                (((?) :(num->bool)->bool)
-                 (\(n' :num).
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :num->num->bool)
-                      ((((-) :num->num->num) (n :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num)))))
-                     ((((+) :num->num->num) (n' :num))
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num))))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n' :num))
-                    (((!! :num->form->form) (x :num)) (p :form)))))))))))) [58]
-            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),43,55,57;
-          ((((=) :bool->bool->bool)
-            ((((\/) :bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((=) :form->form->bool)
-                  (((!! :num->form->form) (x :num)) (p :form)))
-                 (False :form)))
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool)
-                   (((!! :num->form->form) (x :num)) (p :form)))
-                  (True :form)))
-                ((((\/) :bool->bool->bool)
-                  (((?) :(term->bool)->bool)
-                   (\(s :term).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((=) :form->form->bool)
-                        (((!! :num->form->form) (x :num)) (p :form)))
-                       ((((===) :term->term->form) (s :term))
-                        (t :term))))))))
-                 ((((\/) :bool->bool->bool)
-                   (((?) :(term->bool)->bool)
-                    (\(s :term).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((=) :form->form->bool)
-                         (((!! :num->form->form) (x :num)) (p :form)))
-                        ((((<<) :term->term->form) (s :term))
-                         (t :term))))))))
-                  ((((\/) :bool->bool->bool)
-                    (((?) :(term->bool)->bool)
-                     (\(s :term).
-                      (((?) :(term->bool)->bool)
-                       (\(t :term).
-                        ((((=) :form->form->bool)
-                          (((!! :num->form->form) (x :num)) (p :form)))
-                         ((((<<=) :term->term->form) (s :term))
-                          (t :term))))))))
-                   ((((\/) :bool->bool->bool)
-                     (((?) :(form->bool)->bool)
-                      (\(p' :form).
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((!! :num->form->form) (x :num)) (p :form)))
-                          ((Not :form->form) (p' :form))))
-                        ((((sigmapi :bool->num->form->bool)
-                           (((~) :bool->bool) (T :bool)))
-                          ((((-) :num->num->num) (n :num))
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num))))) (p' :form))))))
-                    ((((\/) :bool->bool->bool)
-                      (((?) :(form->bool)->bool)
-                       (\(p' :form).
-                        (((?) :(form->bool)->bool)
-                         (\(q :form).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :form->form->bool)
-                              (((!! :num->form->form) (x :num))
-                               (p :form)))
-                             ((((&&) :form->form->form) (p' :form))
-                              (q :form))))
-                           ((((/\) :bool->bool->bool)
-                             ((((sigmapi :bool->num->form->bool)
-                                (T :bool))
-                               ((((-) :num->num->num) (n :num))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (p' :form)))
-                            ((((sigmapi :bool->num->form->bool)
-                               (T :bool))
-                              ((((-) :num->num->num) (n :num))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (q :form)))))))))
-                     ((((\/) :bool->bool->bool)
-                       (((?) :(form->bool)->bool)
-                        (\(p' :form).
-                         (((?) :(form->bool)->bool)
-                          (\(q :form).
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :form->form->bool)
-                               (((!! :num->form->form) (x :num))
-                                (p :form)))
-                              ((((||) :form->form->form) (p' :form))
-                               (q :form))))
-                            ((((/\) :bool->bool->bool)
-                              ((((sigmapi :bool->num->form->bool)
-                                 (T :bool))
-                                ((((-) :num->num->num) (n :num))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (p' :form)))
-                             ((((sigmapi :bool->num->form->bool)
-                                (T :bool))
-                               ((((-) :num->num->num) (n :num))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (q :form)))))))))
-                      ((((\/) :bool->bool->bool)
-                        (((?) :(form->bool)->bool)
-                         (\(p' :form).
-                          (((?) :(form->bool)->bool)
-                           (\(q :form).
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :form->form->bool)
-                                (((!! :num->form->form) (x :num))
-                                 (p :form)))
-                               ((((-->) :form->form->form) (p' :form))
-                                (q :form))))
-                             ((((/\) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (((~) :bool->bool) (T :bool)))
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (p' :form)))
-                              ((((sigmapi :bool->num->form->bool)
-                                 (T :bool))
-                                ((((-) :num->num->num) (n :num))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (q :form)))))))))
-                       ((((\/) :bool->bool->bool)
-                         (((?) :(form->bool)->bool)
-                          (\(p' :form).
-                           (((?) :(form->bool)->bool)
-                            (\(q :form).
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :form->form->bool)
-                                 (((!! :num->form->form) (x :num))
-                                  (p :form)))
-                                ((((<->) :form->form->form) (p' :form))
-                                 (q :form))))
-                              ((((/\) :bool->bool->bool)
-                                (((!) :(bool->bool)->bool)
-                                 (\(b :bool).
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (b :bool))
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   (p' :form)))))
-                               (((!) :(bool->bool)->bool)
-                                (\(b :bool).
-                                 ((((sigmapi :bool->num->form->bool)
-                                    (b :bool))
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  (q :form)))))))))))
-                        ((((\/) :bool->bool->bool)
-                          (((?) :(num->bool)->bool)
-                           (\(x' :num).
-                            (((?) :(form->bool)->bool)
-                             (\(p' :form).
-                              ((((/\) :bool->bool->bool)
-                                ((((=) :bool->bool->bool) (T :bool))
-                                 (T :bool)))
-                               ((((/\) :bool->bool->bool)
-                                 ((((=) :form->form->bool)
-                                   (((!! :num->form->form) (x :num))
-                                    (p :form)))
-                                  (((?? :num->form->form) (x' :num))
-                                   (p' :form))))
-                                ((((/\) :bool->bool->bool)
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (T :bool))
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   (p' :form)))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   ((NUMERAL :num->num) (_0 :num))))))))))))
-                         ((((\/) :bool->bool->bool)
-                           (((?) :(num->bool)->bool)
-                            (\(x' :num).
-                             (((?) :(form->bool)->bool)
-                              (\(p' :form).
-                               ((((/\) :bool->bool->bool)
-                                 ((((=) :bool->bool->bool) (T :bool))
-                                  (F :bool)))
-                                ((((/\) :bool->bool->bool)
-                                  ((((=) :form->form->bool)
-                                    (((!! :num->form->form) (x :num))
-                                     (p :form)))
-                                   (((!! :num->form->form) (x' :num))
-                                    (p' :form))))
-                                 ((((/\) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (F :bool))
-                                     ((((-) :num->num->num) (n :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    (p' :form)))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((((-) :num->num->num) (n :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    ((NUMERAL :num->num) (_0 :num))))))))))))
-                          ((((\/) :bool->bool->bool)
-                            (((?) :(num->bool)->bool)
-                             (\(x' :num).
-                              (((?) :(form->bool)->bool)
-                               (\(p' :form).
-                                (((?) :(term->bool)->bool)
-                                 (\(t :term).
-                                  ((((/\) :bool->bool->bool)
-                                    ((((=) :form->form->bool)
-                                      (((!! :num->form->form) (x :num))
-                                       (p :form)))
-                                     (((?? :num->form->form) (x' :num))
-                                      ((((&&) :form->form->form)
-                                        ((((<<) :term->term->form)
-                                          ((V :num->term) (x' :num)))
-                                         (t :term))) (p' :form)))))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((sigmapi :bool->num->form->bool)
-                                        (T :bool))
-                                       ((((-) :num->num->num) (n :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      (p' :form)))
-                                    (((~) :bool->bool)
-                                     ((((IN) :num->(num->bool)->bool)
-                                       (x' :num))
-                                      ((FVT :term->num->bool)
-                                       (t :term)))))))))))))
-                           ((((\/) :bool->bool->bool)
-                             (((?) :(num->bool)->bool)
-                              (\(x' :num).
-                               (((?) :(form->bool)->bool)
-                                (\(p' :form).
-                                 (((?) :(term->bool)->bool)
-                                  (\(t :term).
-                                   ((((/\) :bool->bool->bool)
-                                     ((((=) :form->form->bool)
-                                       (((!! :num->form->form)
-                                         (x :num)) (p :form)))
-                                      (((?? :num->form->form)
-                                        (x' :num))
-                                       ((((&&) :form->form->form)
-                                         ((((<<=) :term->term->form)
-                                           ((V :num->term) (x' :num)))
-                                          (t :term))) (p' :form)))))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((sigmapi :bool->num->form->bool)
-                                         (T :bool))
-                                        ((((-) :num->num->num)
-                                          (n :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       (p' :form)))
-                                     (((~) :bool->bool)
-                                      ((((IN) :num->(num->bool)->bool)
-                                        (x' :num))
-                                       ((FVT :term->num->bool)
-                                        (t :term)))))))))))))
-                            ((((\/) :bool->bool->bool)
-                              (((?) :(num->bool)->bool)
-                               (\(x' :num).
-                                (((?) :(form->bool)->bool)
-                                 (\(p' :form).
-                                  (((?) :(term->bool)->bool)
-                                   (\(t :term).
-                                    ((((/\) :bool->bool->bool)
-                                      ((((=) :form->form->bool)
-                                        (((!! :num->form->form)
-                                          (x :num)) (p :form)))
-                                       (((!! :num->form->form)
-                                         (x' :num))
-                                        ((((-->) :form->form->form)
-                                          ((((<<) :term->term->form)
-                                            ((V :num->term) (x' :num)))
-                                           (t :term))) (p' :form)))))
-                                     ((((/\) :bool->bool->bool)
-                                       ((((sigmapi :bool->num->form->bool)
-                                          (T :bool))
-                                         ((((-) :num->num->num)
-                                           (n :num))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        (p' :form)))
-                                      (((~) :bool->bool)
-                                       ((((IN) :num->(num->bool)->bool)
-                                         (x' :num))
-                                        ((FVT :term->num->bool)
-                                         (t :term)))))))))))))
-                             ((((\/) :bool->bool->bool)
-                               (((?) :(num->bool)->bool)
-                                (\(x' :num).
-                                 (((?) :(form->bool)->bool)
-                                  (\(p' :form).
-                                   (((?) :(term->bool)->bool)
-                                    (\(t :term).
-                                     ((((/\) :bool->bool->bool)
-                                       ((((=) :form->form->bool)
-                                         (((!! :num->form->form)
-                                           (x :num)) (p :form)))
-                                        (((!! :num->form->form)
-                                          (x' :num))
-                                         ((((-->) :form->form->form)
-                                           ((((<<=) :term->term->form)
-                                             ((V :num->term) (x' :num)))
-                                            (t :term))) (p' :form)))))
-                                      ((((/\) :bool->bool->bool)
-                                        ((((sigmapi :bool->num->form->bool)
-                                           (T :bool))
-                                          ((((-) :num->num->num)
-                                            (n :num))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num))))) (p' :form)))
-                                       (((~) :bool->bool)
-                                        ((((IN) :num->(num->bool)->bool)
-                                          (x' :num))
-                                         ((FVT :term->num->bool)
-                                          (t :term)))))))))))))
-                              (((?) :(bool->bool)->bool)
-                               (\(b :bool).
-                                (((?) :(num->bool)->bool)
-                                 (\(n' :num).
-                                  ((((/\) :bool->bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((((-) :num->num->num) (n :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     ((((+) :num->num->num) (n' :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))))
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (b :bool)) (n' :num))
-                                    (((!! :num->form->form) (x :num))
-                                     (p :form)))))))))))))))))))))))))
-             ((((\/) :bool->bool->bool)
-               ((((=) :form->form->bool)
-                 (((!! :num->form->form) (x :num)) (p :form)))
-                (False :form)))
-              ((((\/) :bool->bool->bool)
-                ((((=) :form->form->bool)
-                  (((!! :num->form->form) (x :num)) (p :form)))
-                 (True :form)))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(term->bool)->bool)
-                  (\(s :term).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((=) :form->form->bool)
-                       (((!! :num->form->form) (x :num)) (p :form)))
-                      ((((===) :term->term->form) (s :term)) (t :term))))))))
-                ((((\/) :bool->bool->bool)
-                  (((?) :(term->bool)->bool)
-                   (\(s :term).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((=) :form->form->bool)
-                        (((!! :num->form->form) (x :num)) (p :form)))
-                       ((((<<) :term->term->form) (s :term)) (t :term))))))))
-                 ((((\/) :bool->bool->bool)
-                   (((?) :(term->bool)->bool)
-                    (\(s :term).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((=) :form->form->bool)
-                         (((!! :num->form->form) (x :num)) (p :form)))
-                        ((((<<=) :term->term->form) (s :term))
-                         (t :term))))))))
-                  ((((\/) :bool->bool->bool)
-                    (((?) :(form->bool)->bool)
-                     (\(p' :form).
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((!! :num->form->form) (x :num)) (p :form)))
-                         ((Not :form->form) (p' :form))))
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (F :bool)))
-                         ((((-) :num->num->num) (n :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num))))) (p' :form))))))
-                   ((((\/) :bool->bool->bool)
-                     (((?) :(form->bool)->bool)
-                      (\(p' :form).
-                       (((?) :(form->bool)->bool)
-                        (\(q :form).
-                         ((((/\) :bool->bool->bool)
-                           ((((=) :form->form->bool)
-                             (((!! :num->form->form) (x :num))
-                              (p :form)))
-                            ((((&&) :form->form->form) (p' :form))
-                             (q :form))))
-                          ((((/\) :bool->bool->bool)
-                            ((((sigmapi :bool->num->form->bool)
-                               (F :bool))
-                              ((((-) :num->num->num) (n :num))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (p' :form)))
-                           ((((sigmapi :bool->num->form->bool)
-                              (F :bool))
-                             ((((-) :num->num->num) (n :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            (q :form)))))))))
-                    ((((\/) :bool->bool->bool)
-                      (((?) :(form->bool)->bool)
-                       (\(p' :form).
-                        (((?) :(form->bool)->bool)
-                         (\(q :form).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :form->form->bool)
-                              (((!! :num->form->form) (x :num))
-                               (p :form)))
-                             ((((||) :form->form->form) (p' :form))
-                              (q :form))))
-                           ((((/\) :bool->bool->bool)
-                             ((((sigmapi :bool->num->form->bool)
-                                (F :bool))
-                               ((((-) :num->num->num) (n :num))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (p' :form)))
-                            ((((sigmapi :bool->num->form->bool)
-                               (F :bool))
-                              ((((-) :num->num->num) (n :num))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (q :form)))))))))
-                     ((((\/) :bool->bool->bool)
-                       (((?) :(form->bool)->bool)
-                        (\(p' :form).
-                         (((?) :(form->bool)->bool)
-                          (\(q :form).
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :form->form->bool)
-                               (((!! :num->form->form) (x :num))
-                                (p :form)))
-                              ((((-->) :form->form->form) (p' :form))
-                               (q :form))))
-                            ((((/\) :bool->bool->bool)
-                              ((((sigmapi :bool->num->form->bool)
-                                 (((~) :bool->bool) (F :bool)))
-                                ((((-) :num->num->num) (n :num))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (p' :form)))
-                             ((((sigmapi :bool->num->form->bool)
-                                (F :bool))
-                               ((((-) :num->num->num) (n :num))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (q :form)))))))))
-                      ((((\/) :bool->bool->bool)
-                        (((?) :(form->bool)->bool)
-                         (\(p' :form).
-                          (((?) :(form->bool)->bool)
-                           (\(q :form).
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :form->form->bool)
-                                (((!! :num->form->form) (x :num))
-                                 (p :form)))
-                               ((((<->) :form->form->form) (p' :form))
-                                (q :form))))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(bool->bool)->bool)
-                                (\(b :bool).
-                                 ((((sigmapi :bool->num->form->bool)
-                                    (b :bool))
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  (p' :form)))))
-                              (((!) :(bool->bool)->bool)
-                               (\(b :bool).
-                                ((((sigmapi :bool->num->form->bool)
-                                   (b :bool))
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 (q :form)))))))))))
-                       ((((\/) :bool->bool->bool)
-                         (((?) :(num->bool)->bool)
-                          (\(x' :num).
-                           (((?) :(form->bool)->bool)
-                            (\(p' :form).
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :bool->bool->bool) (F :bool))
-                                (T :bool)))
-                              ((((/\) :bool->bool->bool)
-                                ((((=) :form->form->bool)
-                                  (((!! :num->form->form) (x :num))
-                                   (p :form)))
-                                 (((?? :num->form->form) (x' :num))
-                                  (p' :form))))
-                               ((((/\) :bool->bool->bool)
-                                 ((((sigmapi :bool->num->form->bool)
-                                    (T :bool))
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  (p' :form)))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((NUMERAL :num->num) (_0 :num))))))))))))
-                        ((((\/) :bool->bool->bool)
-                          (((?) :(num->bool)->bool)
-                           (\(x' :num).
-                            (((?) :(form->bool)->bool)
-                             (\(p' :form).
-                              ((((/\) :bool->bool->bool)
-                                ((((=) :bool->bool->bool) (F :bool))
-                                 (F :bool)))
-                               ((((/\) :bool->bool->bool)
-                                 ((((=) :form->form->bool)
-                                   (((!! :num->form->form) (x :num))
-                                    (p :form)))
-                                  (((!! :num->form->form) (x' :num))
-                                   (p' :form))))
-                                ((((/\) :bool->bool->bool)
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (F :bool))
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   (p' :form)))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   ((NUMERAL :num->num) (_0 :num))))))))))))
-                         ((((\/) :bool->bool->bool)
-                           (((?) :(num->bool)->bool)
-                            (\(x' :num).
-                             (((?) :(form->bool)->bool)
-                              (\(p' :form).
-                               (((?) :(term->bool)->bool)
-                                (\(t :term).
-                                 ((((/\) :bool->bool->bool)
-                                   ((((=) :form->form->bool)
-                                     (((!! :num->form->form) (x :num))
-                                      (p :form)))
-                                    (((?? :num->form->form) (x' :num))
-                                     ((((&&) :form->form->form)
-                                       ((((<<) :term->term->form)
-                                         ((V :num->term) (x' :num)))
-                                        (t :term))) (p' :form)))))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((sigmapi :bool->num->form->bool)
-                                       (F :bool))
-                                      ((((-) :num->num->num) (n :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     (p' :form)))
-                                   (((~) :bool->bool)
-                                    ((((IN) :num->(num->bool)->bool)
-                                      (x' :num))
-                                     ((FVT :term->num->bool) (t :term)))))))))))))
-                          ((((\/) :bool->bool->bool)
-                            (((?) :(num->bool)->bool)
-                             (\(x' :num).
-                              (((?) :(form->bool)->bool)
-                               (\(p' :form).
-                                (((?) :(term->bool)->bool)
-                                 (\(t :term).
-                                  ((((/\) :bool->bool->bool)
-                                    ((((=) :form->form->bool)
-                                      (((!! :num->form->form) (x :num))
-                                       (p :form)))
-                                     (((?? :num->form->form) (x' :num))
-                                      ((((&&) :form->form->form)
-                                        ((((<<=) :term->term->form)
-                                          ((V :num->term) (x' :num)))
-                                         (t :term))) (p' :form)))))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((sigmapi :bool->num->form->bool)
-                                        (F :bool))
-                                       ((((-) :num->num->num) (n :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      (p' :form)))
-                                    (((~) :bool->bool)
-                                     ((((IN) :num->(num->bool)->bool)
-                                       (x' :num))
-                                      ((FVT :term->num->bool)
-                                       (t :term)))))))))))))
-                           ((((\/) :bool->bool->bool)
-                             (((?) :(num->bool)->bool)
-                              (\(x' :num).
-                               (((?) :(form->bool)->bool)
-                                (\(p' :form).
-                                 (((?) :(term->bool)->bool)
-                                  (\(t :term).
-                                   ((((/\) :bool->bool->bool)
-                                     ((((=) :form->form->bool)
-                                       (((!! :num->form->form)
-                                         (x :num)) (p :form)))
-                                      (((!! :num->form->form)
-                                        (x' :num))
-                                       ((((-->) :form->form->form)
-                                         ((((<<) :term->term->form)
-                                           ((V :num->term) (x' :num)))
-                                          (t :term))) (p' :form)))))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((sigmapi :bool->num->form->bool)
-                                         (F :bool))
-                                        ((((-) :num->num->num)
-                                          (n :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       (p' :form)))
-                                     (((~) :bool->bool)
-                                      ((((IN) :num->(num->bool)->bool)
-                                        (x' :num))
-                                       ((FVT :term->num->bool)
-                                        (t :term)))))))))))))
-                            ((((\/) :bool->bool->bool)
-                              (((?) :(num->bool)->bool)
-                               (\(x' :num).
-                                (((?) :(form->bool)->bool)
-                                 (\(p' :form).
-                                  (((?) :(term->bool)->bool)
-                                   (\(t :term).
-                                    ((((/\) :bool->bool->bool)
-                                      ((((=) :form->form->bool)
-                                        (((!! :num->form->form)
-                                          (x :num)) (p :form)))
-                                       (((!! :num->form->form)
-                                         (x' :num))
-                                        ((((-->) :form->form->form)
-                                          ((((<<=) :term->term->form)
-                                            ((V :num->term) (x' :num)))
-                                           (t :term))) (p' :form)))))
-                                     ((((/\) :bool->bool->bool)
-                                       ((((sigmapi :bool->num->form->bool)
-                                          (F :bool))
-                                         ((((-) :num->num->num)
-                                           (n :num))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        (p' :form)))
-                                      (((~) :bool->bool)
-                                       ((((IN) :num->(num->bool)->bool)
-                                         (x' :num))
-                                        ((FVT :term->num->bool)
-                                         (t :term)))))))))))))
-                             (((?) :(bool->bool)->bool)
-                              (\(b :bool).
-                               (((?) :(num->bool)->bool)
-                                (\(n' :num).
-                                 ((((/\) :bool->bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((((-) :num->num->num) (n :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    ((((+) :num->num->num) (n' :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num))))))
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (b :bool)) (n' :num))
-                                   (((!! :num->form->form) (x :num))
-                                    (p :form))))))))))))))))))))))))))
-           ((((\/) :bool->bool->bool)
-             ((((=) :form->form->bool)
-               (((!! :num->form->form) (x :num)) (p :form)))
-              (False :form)))
-            ((((\/) :bool->bool->bool)
-              ((((=) :form->form->bool)
-                (((!! :num->form->form) (x :num)) (p :form)))
-               (True :form)))
-             ((((\/) :bool->bool->bool)
-               (((?) :(term->bool)->bool)
-                (\(s :term).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((=) :form->form->bool)
-                     (((!! :num->form->form) (x :num)) (p :form)))
-                    ((((===) :term->term->form) (s :term)) (t :term))))))))
-              ((((\/) :bool->bool->bool)
-                (((?) :(term->bool)->bool)
-                 (\(s :term).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((=) :form->form->bool)
-                      (((!! :num->form->form) (x :num)) (p :form)))
-                     ((((<<) :term->term->form) (s :term)) (t :term))))))))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(term->bool)->bool)
-                  (\(s :term).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((=) :form->form->bool)
-                       (((!! :num->form->form) (x :num)) (p :form)))
-                      ((((<<=) :term->term->form) (s :term)) (t :term))))))))
-                ((((\/) :bool->bool->bool)
-                  (((?) :(form->bool)->bool)
-                   (\(p' :form).
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        (((!! :num->form->form) (x :num)) (p :form)))
-                       ((Not :form->form) (p' :form))))
-                     ((((sigmapi :bool->num->form->bool)
-                        (((~) :bool->bool) (F :bool)))
-                       ((((-) :num->num->num) (n :num))
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num))))) (p' :form))))))
-                 ((((\/) :bool->bool->bool)
-                   (((?) :(form->bool)->bool)
-                    (\(p' :form).
-                     (((?) :(form->bool)->bool)
-                      (\(q :form).
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((!! :num->form->form) (x :num)) (p :form)))
-                          ((((&&) :form->form->form) (p' :form))
-                           (q :form))))
-                        ((((/\) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (F :bool))
-                            ((((-) :num->num->num) (n :num))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (p' :form)))
-                         ((((sigmapi :bool->num->form->bool) (F :bool))
-                           ((((-) :num->num->num) (n :num))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num))))) (q :form)))))))))
-                  ((((\/) :bool->bool->bool)
-                    (((?) :(form->bool)->bool)
-                     (\(p' :form).
-                      (((?) :(form->bool)->bool)
-                       (\(q :form).
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :form->form->bool)
-                            (((!! :num->form->form) (x :num))
-                             (p :form)))
-                           ((((||) :form->form->form) (p' :form))
-                            (q :form))))
-                         ((((/\) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (F :bool))
-                             ((((-) :num->num->num) (n :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            (p' :form)))
-                          ((((sigmapi :bool->num->form->bool)
-                             (F :bool))
-                            ((((-) :num->num->num) (n :num))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (q :form)))))))))
-                   ((((\/) :bool->bool->bool)
-                     (((?) :(form->bool)->bool)
-                      (\(p' :form).
-                       (((?) :(form->bool)->bool)
-                        (\(q :form).
-                         ((((/\) :bool->bool->bool)
-                           ((((=) :form->form->bool)
-                             (((!! :num->form->form) (x :num))
-                              (p :form)))
-                            ((((-->) :form->form->form) (p' :form))
-                             (q :form))))
-                          ((((/\) :bool->bool->bool)
-                            ((((sigmapi :bool->num->form->bool)
-                               (((~) :bool->bool) (F :bool)))
-                              ((((-) :num->num->num) (n :num))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (p' :form)))
-                           ((((sigmapi :bool->num->form->bool)
-                              (F :bool))
-                             ((((-) :num->num->num) (n :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            (q :form)))))))))
-                    ((((\/) :bool->bool->bool)
-                      (((?) :(form->bool)->bool)
-                       (\(p' :form).
-                        (((?) :(form->bool)->bool)
-                         (\(q :form).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :form->form->bool)
-                              (((!! :num->form->form) (x :num))
-                               (p :form)))
-                             ((((<->) :form->form->form) (p' :form))
-                              (q :form))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(bool->bool)->bool)
-                              (\(b :bool).
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool))
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (p' :form)))))
-                            (((!) :(bool->bool)->bool)
-                             (\(b :bool).
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool))
-                                ((((-) :num->num->num) (n :num))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (q :form)))))))))))
-                     ((((\/) :bool->bool->bool)
-                       (((?) :(num->bool)->bool)
-                        (\(x' :num).
-                         (((?) :(form->bool)->bool)
-                          (\(p' :form).
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :bool->bool->bool) (F :bool))
-                              (T :bool)))
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :form->form->bool)
-                                (((!! :num->form->form) (x :num))
-                                 (p :form)))
-                               (((?? :num->form->form) (x' :num))
-                                (p' :form))))
-                             ((((/\) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (T :bool))
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (p' :form)))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((((-) :num->num->num) (n :num))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                ((NUMERAL :num->num) (_0 :num))))))))))))
-                      ((((\/) :bool->bool->bool)
-                        (((?) :(num->bool)->bool)
-                         (\(x' :num).
-                          (((?) :(form->bool)->bool)
-                           (\(p' :form).
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :bool->bool->bool) (F :bool))
-                               (F :bool)))
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :form->form->bool)
-                                 (((!! :num->form->form) (x :num))
-                                  (p :form)))
-                                (((!! :num->form->form) (x' :num))
-                                 (p' :form))))
-                              ((((/\) :bool->bool->bool)
-                                ((((sigmapi :bool->num->form->bool)
-                                   (F :bool))
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 (p' :form)))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((((-) :num->num->num) (n :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((NUMERAL :num->num) (_0 :num))))))))))))
-                       ((((\/) :bool->bool->bool)
-                         (((?) :(num->bool)->bool)
-                          (\(x' :num).
-                           (((?) :(form->bool)->bool)
-                            (\(p' :form).
-                             (((?) :(term->bool)->bool)
-                              (\(t :term).
-                               ((((/\) :bool->bool->bool)
-                                 ((((=) :form->form->bool)
-                                   (((!! :num->form->form) (x :num))
-                                    (p :form)))
-                                  (((?? :num->form->form) (x' :num))
-                                   ((((&&) :form->form->form)
-                                     ((((<<) :term->term->form)
-                                       ((V :num->term) (x' :num)))
-                                      (t :term))) (p' :form)))))
-                                ((((/\) :bool->bool->bool)
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (F :bool))
-                                    ((((-) :num->num->num) (n :num))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   (p' :form)))
-                                 (((~) :bool->bool)
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (x' :num))
-                                   ((FVT :term->num->bool) (t :term)))))))))))))
-                        ((((\/) :bool->bool->bool)
-                          (((?) :(num->bool)->bool)
-                           (\(x' :num).
-                            (((?) :(form->bool)->bool)
-                             (\(p' :form).
-                              (((?) :(term->bool)->bool)
-                               (\(t :term).
-                                ((((/\) :bool->bool->bool)
-                                  ((((=) :form->form->bool)
-                                    (((!! :num->form->form) (x :num))
-                                     (p :form)))
-                                   (((?? :num->form->form) (x' :num))
-                                    ((((&&) :form->form->form)
-                                      ((((<<=) :term->term->form)
-                                        ((V :num->term) (x' :num)))
-                                       (t :term))) (p' :form)))))
-                                 ((((/\) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (F :bool))
-                                     ((((-) :num->num->num) (n :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    (p' :form)))
-                                  (((~) :bool->bool)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (x' :num))
-                                    ((FVT :term->num->bool) (t :term)))))))))))))
-                         ((((\/) :bool->bool->bool)
-                           (((?) :(num->bool)->bool)
-                            (\(x' :num).
-                             (((?) :(form->bool)->bool)
-                              (\(p' :form).
-                               (((?) :(term->bool)->bool)
-                                (\(t :term).
-                                 ((((/\) :bool->bool->bool)
-                                   ((((=) :form->form->bool)
-                                     (((!! :num->form->form) (x :num))
-                                      (p :form)))
-                                    (((!! :num->form->form) (x' :num))
-                                     ((((-->) :form->form->form)
-                                       ((((<<) :term->term->form)
-                                         ((V :num->term) (x' :num)))
-                                        (t :term))) (p' :form)))))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((sigmapi :bool->num->form->bool)
-                                       (F :bool))
-                                      ((((-) :num->num->num) (n :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     (p' :form)))
-                                   (((~) :bool->bool)
-                                    ((((IN) :num->(num->bool)->bool)
-                                      (x' :num))
-                                     ((FVT :term->num->bool) (t :term)))))))))))))
-                          ((((\/) :bool->bool->bool)
-                            (((?) :(num->bool)->bool)
-                             (\(x' :num).
-                              (((?) :(form->bool)->bool)
-                               (\(p' :form).
-                                (((?) :(term->bool)->bool)
-                                 (\(t :term).
-                                  ((((/\) :bool->bool->bool)
-                                    ((((=) :form->form->bool)
-                                      (((!! :num->form->form) (x :num))
-                                       (p :form)))
-                                     (((!! :num->form->form) (x' :num))
-                                      ((((-->) :form->form->form)
-                                        ((((<<=) :term->term->form)
-                                          ((V :num->term) (x' :num)))
-                                         (t :term))) (p' :form)))))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((sigmapi :bool->num->form->bool)
-                                        (F :bool))
-                                       ((((-) :num->num->num) (n :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      (p' :form)))
-                                    (((~) :bool->bool)
-                                     ((((IN) :num->(num->bool)->bool)
-                                       (x' :num))
-                                      ((FVT :term->num->bool)
-                                       (t :term)))))))))))))
-                           (((?) :(bool->bool)->bool)
-                            (\(b :bool).
-                             (((?) :(num->bool)->bool)
-                              (\(n' :num).
-                               ((((/\) :bool->bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((((-) :num->num->num) (n :num))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((((+) :num->num->num) (n' :num))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num))))))
-                                ((((sigmapi :bool->num->form->bool)
-                                   (b :bool)) (n' :num))
-                                 (((!! :num->form->form) (x :num))
-                                  (p :form))))))))))))))))))))))))) [59]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [form_DISTINCT; form_INJ]),43,55,57,58;
-          ((sigmapi:bool->num->form->bool) (T:bool) ((n:num) - 1)
-           ((!! :num->form->form) (x:num) (p:form)) \/
-           (sigmapi:bool->num->form->bool) (F:bool) ((n:num) - 1)
-           ((!! :num->form->form) (x:num) (p:form))) =
-          (sigmapi:bool->num->form->bool) (F:bool) ((n:num) - 1)
-          ((!! :num->form->form) (x:num) (p:form)) [60]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [sigmapi_CASES]),43,55,57,59;
-          (?(b:bool).
-               (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-               ((!! :num->form->form) (x:num) (p:form))) =
-          (sigmapi:bool->num->form->bool) (F:bool) ((n:num) - 1)
-          ((!! :num->form->form) (x:num) (p:form)) [61]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [EXISTS_BOOL_THM]),43,55,57,60;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [TAUT (parse_term "(a \\/ b <=> a) <=> (b ==> a)")]),43,55,57,61;
-        ~(b:bool)
-        ==> (~(b:bool) /\
-             (sigmapi:bool->num->form->bool) (F:bool) (n:num) (p:form) \/
-             (?(b:bool).
-                  (sigmapi:bool->num->form->bool) (b:bool)
-                  ((n:num) - 1)
-                  ((!! :num->form->form) (x:num) (p:form)))) =
-            (if ~(b:bool)
-             then (sigmapi:bool->num->form->bool) (F:bool) (n:num)
-                  (p:form)
-             else (sigmapi:bool->num->form->bool) (F:bool)
-                  ((n:num) - 1)
-                  ((!! :num->form->form) (x:num) (p:form))) [62]
-        proof
-          assume ~(b:bool) [63];
-          !(b':bool).
-              (sigmapi:bool->num->form->bool) (b':bool) ((n:num) - 1)
-              (p:form)
-              ==> (sigmapi:bool->num->form->bool) (F:bool) (n:num)
-                  (p:form) [64]
-          proof
-            let b' be bool;
-            (!(c:bool).
-                 (sigmapi:bool->num->form->bool) (c:bool)
-                 ((n:num) - 1 + 1)
-                 (p:form))
-            ==> (sigmapi:bool->num->form->bool) (F:bool) (n:num)
-                (p:form) [65]
-              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [SUB_ADD; ARITH_RULE (parse_term "~(n = 0) ==> 1 <= n")]),43,55,63;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES))))),43,55,63,65;
-          (?(b:bool).
-               (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-               ((!! :num->form->form) (x:num) (p:form)))
-          ==> (sigmapi:bool->num->form->bool) (F:bool) (n:num) (p:form) [66]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_FORALL)))),43,55,63,64;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [TAUT (parse_term "(a \\/ b <=> a) <=> (b ==> a)")]),43,55,63,66;
-        (~(b:bool) /\
-         (sigmapi:bool->num->form->bool) (F:bool) (n:num) (p:form) \/
-         (?(b:bool).
-              (sigmapi:bool->num->form->bool) (b:bool) ((n:num) - 1)
-              ((!! :num->form->form) (x:num) (p:form)))) =
-        (if ~(b:bool)
-         then (sigmapi:bool->num->form->bool) (F:bool) (n:num) (p:form)
-         else (sigmapi:bool->num->form->bool) (F:bool) ((n:num) - 1)
-              ((!! :num->form->form) (x:num) (p:form))) [67]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "b:bool")),43,55,56,62;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [CONTRAPOS_THM]),43,55,67;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((/\) :bool->bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term))))))))))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))))
-       ((((=) :bool->bool->bool)
-         ((((\/) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form))))
-          (((?) :(bool->bool)->bool)
-           (\(b :bool).
-            ((((sigmapi :bool->num->form->bool) (b :bool))
-              ((((-) :num->num->num) (n :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (((!! :num->form->form) (x :num)) (p :form)))))))
-        ((((/\) :bool->bool->bool)
-          (((~) :bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         ((((COND :bool->bool->bool->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-            (p :form)))
-          ((((sigmapi :bool->num->form->bool) (F :bool))
-            ((((-) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((!! :num->form->form) (x :num)) (p :form))))))) [68]
-        by MIZ3_HOL_BRANCHES [""] 2 (W (fun (asl, w) -> ASM_CASES_TAC (find_term is_exists w))),43,44,54;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((/\) :bool->bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term))))))))))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))))
-       ((((=) :bool->bool->bool)
-         ((((\/) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form))))
-          (((?) :(bool->bool)->bool)
-           (\(b :bool).
-            (((?) :(num->bool)->bool)
-             (\(n' :num).
-              ((((/\) :bool->bool->bool)
-                ((((=) :num->num->bool) (n' :num))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool))
-                 (n' :num))
-                (((!! :num->form->form) (x :num)) (p :form))))))))))
-        ((((/\) :bool->bool->bool)
-          (((~) :bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         ((((COND :bool->bool->bool->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-            (p :form)))
-          ((((sigmapi :bool->num->form->bool) (F :bool))
-            ((((-) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((!! :num->form->form) (x :num)) (p :form))))))) [69]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNWIND_THM2]),43,68;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC
-  [ARITH_RULE (parse_term "~(n = 0) ==> (n = m + 1 <=> m = n - 1)")]),43,69;
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((/\) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term))))))))))
-        ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-         (p :form)))))
-     ((((=) :bool->bool->bool)
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form))))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((!! :num->form->form) (x :num)) (p :form))))))))))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((COND :bool->bool->bool->bool)
-           (((~) :bool->bool) (b :bool)))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))
-         ((((sigmapi :bool->num->form->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((-) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((!! :num->form->form) (x :num)) (p :form)))))))) [70] by MIZ3_HOL_BRANCHES [] 1 (then_ (ASM_CASES_TAC (parse_term "n = 0"))
-  (ASM_REWRITE_TAC [ARITH_RULE (parse_term "~(0 = n + 1)")])),42;
-    ((((/\) :bool->bool->bool)
-      ((((=) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(p' :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (p' :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term)))
-                   (p' :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p' :form))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((/\) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term))))))))))
-        ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-         (p :form)))))
-     ((((==>) :bool->bool->bool)
-       (((~) :bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term))))))))))
-         ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-          (p :form)))))
-      ((((=) :bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool)
-            ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-             ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-              (p :form))))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((!! :num->form->form) (x :num)) (p :form))))))))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          ((((=) :num->num->bool) (n :num))
-           ((NUMERAL :num->num) (_0 :num)))))
-        ((((/\) :bool->bool->bool)
-          (((~) :bool->bool)
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         ((((COND :bool->bool->bool->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (p :form)))
-          ((((sigmapi :bool->num->form->bool)
-             (((~) :bool->bool) (b :bool)))
-            ((((-) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           (((!! :num->form->form) (x :num)) (p :form))))))))) [71] by MIZ3_HOL_BRANCHES [] 1 (thenl_ CONJ_TAC
-  [then_
-     (then_
-        (then_
+            cases;
+            suppose exists q t.
+                (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t) [case_hyp];
+              now [first]
+                assume ~b /\ sigmapi false n p [hyp2];
+                thus sigmapi b n p by ASM_REWRITE_TAC [], hyp2;
+              end;
+              now [second]
+                assume exists b. sigmapi b (n - 1) (!! x p) [hyp3];
+                thus sigmapi b n p
+                proof
+                  now [sufficient14]
+                    let b' be bool;
+                    thus sigmapi b' (n - 1) p ==> sigmapi b n p
+                    proof
+                      (forall c. sigmapi c (n - 1 + 1) p) ==> sigmapi b n p [sufficient15] by ASM_SIMP_TAC [SUB_ADD; ARITH_RULE `~(n = 0) ==> 1 <= n`], hyp;
+                    qed by DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES)))), hyp, case_hyp, sufficient15;
+                  end;
+                qed by FIRST_X_ASSUM (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_FORALL))), hyp, case_hyp, hyp3, sufficient14;
+              end;
+              ~b /\ sigmapi false n p \/ (exists b. sigmapi b (n - 1) (!! x p))
+              ==> sigmapi b n p [sufficient13] by DISCH_THEN (DISJ_CASES_THEN ASSUME_TAC), hyp, case_hyp, first, second;
+            qed by ASM_REWRITE_TAC [CONTRAPOS_THM], hyp, case_hyp, sufficient13;
+            suppose ~(exists q t.
+                  (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) [case_hyp2];
+              ~b /\ sigmapi false n p \/ (exists b. sigmapi b (n - 1) (!! x p)) <=>
+              (if ~b then sigmapi false n p else sigmapi false (n - 1) (!! x p)) [sufficient16]
+              proof
+                cases;
+                suppose b [case_hyp3];
+                  (!! x p = False \/
+                   !! x p = True \/
+                   (exists s t. !! x p = s === t) \/
+                   (exists s t. !! x p = s << t) \/
+                   (exists s t. !! x p = s <<= t) \/
+                   (exists p'. !! x p = Not p' /\ sigmapi (~true) (n - 1) p') \/
+                   (exists p' q.
+                        !! x p = p' && q /\
+                        sigmapi true (n - 1) p' /\
+                        sigmapi true (n - 1) q) \/
+                   (exists p' q.
+                        !! x p = p' || q /\
+                        sigmapi true (n - 1) p' /\
+                        sigmapi true (n - 1) q) \/
+                   (exists p' q.
+                        !! x p = p' --> q /\
+                        sigmapi (~true) (n - 1) p' /\
+                        sigmapi true (n - 1) q) \/
+                   (exists p' q.
+                        !! x p = p' <-> q /\
+                        (forall b. sigmapi b (n - 1) p') /\
+                        (forall b. sigmapi b (n - 1) q)) \/
+                   (exists x' p'.
+                        (true <=> true) /\
+                        !! x p = ?? x' p' /\
+                        sigmapi true (n - 1) p' /\
+                        ~(n - 1 = 0)) \/
+                   (exists x' p'.
+                        (true <=> false) /\
+                        !! x p = !! x' p' /\
+                        sigmapi false (n - 1) p' /\
+                        ~(n - 1 = 0)) \/
+                   (exists x' p' t.
+                        !! x p = ?? x' (V x' << t && p') /\
+                        sigmapi true (n - 1) p' /\
+                        ~(x' IN FVT t)) \/
+                   (exists x' p' t.
+                        !! x p = ?? x' (V x' <<= t && p') /\
+                        sigmapi true (n - 1) p' /\
+                        ~(x' IN FVT t)) \/
+                   (exists x' p' t.
+                        !! x p = !! x' (V x' << t --> p') /\
+                        sigmapi true (n - 1) p' /\
+                        ~(x' IN FVT t)) \/
+                   (exists x' p' t.
+                        !! x p = !! x' (V x' <<= t --> p') /\
+                        sigmapi true (n - 1) p' /\
+                        ~(x' IN FVT t)) \/
+                   (exists b n'. n - 1 = n' + 1 /\ sigmapi b n' (!! x p))) \/
+                  !! x p = False \/
+                  !! x p = True \/
+                  (exists s t. !! x p = s === t) \/
+                  (exists s t. !! x p = s << t) \/
+                  (exists s t. !! x p = s <<= t) \/
+                  (exists p'. !! x p = Not p' /\ sigmapi (~false) (n - 1) p') \/
+                  (exists p' q.
+                       !! x p = p' && q /\
+                       sigmapi false (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       !! x p = p' || q /\
+                       sigmapi false (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       !! x p = p' --> q /\
+                       sigmapi (~false) (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       !! x p = p' <-> q /\
+                       (forall b. sigmapi b (n - 1) p') /\
+                       (forall b. sigmapi b (n - 1) q)) \/
+                  (exists x' p'.
+                       (false <=> true) /\
+                       !! x p = ?? x' p' /\
+                       sigmapi true (n - 1) p' /\
+                       ~(n - 1 = 0)) \/
+                  (exists x' p'.
+                       (false <=> false) /\
+                       !! x p = !! x' p' /\
+                       sigmapi false (n - 1) p' /\
+                       ~(n - 1 = 0)) \/
+                  (exists x' p' t.
+                       !! x p = ?? x' (V x' << t && p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       !! x p = ?? x' (V x' <<= t && p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       !! x p = !! x' (V x' << t --> p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       !! x p = !! x' (V x' <<= t --> p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists b n'. n - 1 = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+                  !! x p = False \/
+                  !! x p = True \/
+                  (exists s t. !! x p = s === t) \/
+                  (exists s t. !! x p = s << t) \/
+                  (exists s t. !! x p = s <<= t) \/
+                  (exists p'. !! x p = Not p' /\ sigmapi (~false) (n - 1) p') \/
+                  (exists p' q.
+                       !! x p = p' && q /\
+                       sigmapi false (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       !! x p = p' || q /\
+                       sigmapi false (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       !! x p = p' --> q /\
+                       sigmapi (~false) (n - 1) p' /\
+                       sigmapi false (n - 1) q) \/
+                  (exists p' q.
+                       !! x p = p' <-> q /\
+                       (forall b. sigmapi b (n - 1) p') /\
+                       (forall b. sigmapi b (n - 1) q)) \/
+                  (exists x' p'.
+                       (false <=> true) /\
+                       !! x p = ?? x' p' /\
+                       sigmapi true (n - 1) p' /\
+                       ~(n - 1 = 0)) \/
+                  (exists x' p'.
+                       (false <=> false) /\
+                       !! x p = !! x' p' /\
+                       sigmapi false (n - 1) p' /\
+                       ~(n - 1 = 0)) \/
+                  (exists x' p' t.
+                       !! x p = ?? x' (V x' << t && p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       !! x p = ?? x' (V x' <<= t && p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       !! x p = !! x' (V x' << t --> p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists x' p' t.
+                       !! x p = !! x' (V x' <<= t --> p') /\
+                       sigmapi false (n - 1) p' /\
+                       ~(x' IN FVT t)) \/
+                  (exists b n'. n - 1 = n' + 1 /\ sigmapi b n' (!! x p)) [sufficient19] by (REWRITE_TAC [form_DISTINCT; form_INJ] THEN ASM_MESON_TAC []), hyp, case_hyp2, case_hyp3;
+                  sigmapi true (n - 1) (!! x p) \/ sigmapi false (n - 1) (!! x p) <=>
+                  sigmapi false (n - 1) (!! x p) [sufficient18] by ONCE_REWRITE_TAC [sigmapi_CASES], sufficient19;
+                  (exists b. sigmapi b (n - 1) (!! x p)) <=>
+                  sigmapi false (n - 1) (!! x p) [sufficient17] by REWRITE_TAC [EXISTS_BOOL_THM], sufficient18;
+                qed by ASM_REWRITE_TAC [TAUT `(a \/ b <=> a) <=> (b ==> a)`], hyp, case_hyp2, case_hyp3, sufficient17;
+                suppose ~b [case_hyp4];
+                  now [sufficient21]
+                    let b' be bool;
+                    thus sigmapi b' (n - 1) p ==> sigmapi false n p
+                    proof
+                      (forall c. sigmapi c (n - 1 + 1) p) ==> sigmapi false n p [sufficient22] by ASM_SIMP_TAC [SUB_ADD; ARITH_RULE `~(n = 0) ==> 1 <= n`], hyp;
+                    qed by DISCH_THEN ((o) MP_TAC (MATCH_MP (last (CONJUNCTS sigmapi_RULES)))), hyp, case_hyp2, case_hyp4, sufficient22;
+                  end;
+                  (exists b. sigmapi b (n - 1) (!! x p)) ==> sigmapi false n p [sufficient20] by DISCH_THEN (CHOOSE_THEN ((o) MP_TAC (MATCH_MP SIGMAPI_REV_FORALL))), hyp, case_hyp2, case_hyp4, sufficient21;
+                qed by ASM_REWRITE_TAC [TAUT `(a \/ b <=> a) <=> (b ==> a)`], hyp, case_hyp2, case_hyp4, sufficient20;
+              end;
+            qed by ASM_REWRITE_TAC [CONTRAPOS_THM], hyp, case_hyp2, sufficient16;
+          end;
+          ~((exists q t.
+                 (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+            sigmapi b n p)
+          ==> (~b /\ sigmapi false n p \/
+               (exists b n'. n' = n - 1 /\ sigmapi b n' (!! x p)) <=>
+               ~(exists q t.
+                     (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+               (if ~b then sigmapi false n p else sigmapi false (n - 1) (!! x p))) [sufficient11] by REWRITE_TAC [UNWIND_THM2], sufficient12;
+        qed by ASM_SIMP_TAC
+          [ARITH_RULE `~(n = 0) ==> (n = m + 1 <=> m = n - 1)`], hyp, sufficient11;
+      end;
+      ~((exists q t.
+             (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+        sigmapi b n p)
+      ==> ((~b /\ sigmapi false n p) /\ ~(n = 0) \/
+           (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+           ~(n = 0) /\
+           ~(exists q t.
+                 (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+           (if ~b then sigmapi b n p else sigmapi (~b) (n - 1) (!! x p))) [sufficient9] by then_ (ASM_CASES_TAC `n = 0`)
+        (ASM_REWRITE_TAC [ARITH_RULE `~(0 = n + 1)`]), sufficient10;
+      ((exists p' t.
+            ((p = V x << t --> p' \/ p = V x <<= t --> p') /\ sigmapi b n p') /\
+            ~(x IN FVT t)) <=>
+       (exists q t.
+            (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+       sigmapi b n p) /\
+      (~((exists q t.
+              (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+         sigmapi b n p)
+       ==> ((~b /\ sigmapi false n p) /\ ~(n = 0) \/
+            (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+            ~(n = 0) /\
+            ~(exists q t.
+                  (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                  ~(x IN FVT t)) /\
+            (if ~b then sigmapi b n p else sigmapi (~b) (n - 1) (!! x p)))) [sufficient8] by thenl_ CONJ_TAC
+        [then_
            (then_
               (then_
                  (then_
-                    (then_ (REWRITE_TAC [LEFT_AND_EXISTS_THM])
-                       (REPEAT (then_ AP_TERM_TAC ABS_TAC))) EQ_TAC)
-                 STRIP_TAC) (FIRST_X_ASSUM SUBST_ALL_TAC))
-           (REPEAT (POP_ASSUM MP_TAC))) (REWRITE_TAC [SIGMAPI_PROP]))
-     (SIMP_TAC []);
-  ALL_TAC]),70;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(p' :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (p' :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term)))
-                   (p' :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p' :form))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form))))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((!! :num->form->form) (x :num)) (p :form)))))))))))
-     ((((\/) :bool->bool->bool)
-       ((((/\) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term))))))))))
-        ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-         (p :form))))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((/\) :bool->bool->bool)
-         (((~) :bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(q :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (q :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form)))))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((COND :bool->bool->bool->bool)
-           (((~) :bool->bool) (b :bool)))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (p :form)))
-         ((((sigmapi :bool->num->form->bool)
-            (((~) :bool->bool) (b :bool)))
-           ((((-) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          (((!! :num->form->form) (x :num)) (p :form)))))))) [72]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (TAUT
-     (parse_term
-        "(a <=> a') /\\ (~a' ==> (b <=> b'))\n                     ==> (a \\/ b <=> a' \\/ b')"))),71;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        (((?) :(form->bool)->bool)
-         (\(p' :form).
-          (((?) :(term->bool)->bool)
-           (\(t :term).
-            ((((/\) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x :num))) (t :term)))
-                    (p' :form))))
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term)))
-                   (p' :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p' :form))))
-             (((~) :bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x :num))
-               ((FVT :term->num->bool) (t :term))))))))))
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form))))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((!! :num->form->form) (x :num)) (p :form)))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((!! :num->form->form) (x :num)) (p :form)))))) [73]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
-  [TAUT
-     (parse_term
-        "(if b /\\ c \\/ d then e else c /\\ f) <=>\n    d /\\ e \\/ c /\\ ~d /\\ (if b then e else f)")]),72;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(p' :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (p' :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p' :form)))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         (((?) :(form->bool)->bool)
-          (\(p' :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((=) :form->form->bool) (p :form))
-                ((((-->) :form->form->form)
-                  ((((<<=) :term->term->form)
-                    ((V :num->term) (x :num))) (t :term))) (p' :form))))
-              ((((/\) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p' :form)))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term))))))))))))
-       ((((\/) :bool->bool->bool)
-         ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-          ((((/\) :bool->bool->bool)
-            ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-             (p :form)))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num)))))))
-        (((?) :(bool->bool)->bool)
-         (\(b :bool).
-          (((?) :(num->bool)->bool)
-           (\(n' :num).
-            ((((/\) :bool->bool->bool)
-              ((((=) :num->num->bool) (n :num))
-               ((((+) :num->num->num) (n' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-              (((!! :num->form->form) (x :num)) (p :form)))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((!! :num->form->form) (x :num)) (p :form)))))) [74]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONJ_ASSOC; OR_EXISTS_THM; GSYM RIGHT_OR_DISTRIB]),73;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-         ((((/\) :bool->bool->bool)
-           ((((sigmapi :bool->num->form->bool) (F :bool)) (n :num))
-            (p :form)))
-          (((~) :bool->bool)
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num)))))))
-       ((((\/) :bool->bool->bool)
-         (((?) :(form->bool)->bool)
-          (\(p' :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((=) :form->form->bool) (p :form))
-                ((((-->) :form->form->form)
-                  ((((<<) :term->term->form) ((V :num->term) (x :num)))
-                   (t :term))) (p' :form))))
-              ((((/\) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p' :form)))
-               (((~) :bool->bool)
-                ((((IN) :num->(num->bool)->bool) (x :num))
-                 ((FVT :term->num->bool) (t :term)))))))))))
-        ((((\/) :bool->bool->bool)
-          (((?) :(form->bool)->bool)
-           (\(p' :form).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((/\) :bool->bool->bool)
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (p' :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p' :form)))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))))))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((!! :num->form->form) (x :num)) (p :form))))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((!! :num->form->form) (x :num)) (p :form)))))) [75]
-      by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC
-  [TAUT (parse_term "a \\/ b \\/ c \\/ d <=> (b \\/ c) \\/ (a \\/ d)")]),74;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        (((?) :(num->bool)->bool)
-         (\(x' :num).
-          (((?) :(form->bool)->bool)
-           (\(p' :form).
-            ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-             ((((/\) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((=) :num->num->bool) (x :num)) (x' :num)))
-                ((((=) :form->form->bool) (p :form)) (p' :form))))
-              ((((/\) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (F :bool))
-                  (n :num)) (p' :form)))
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (n :num))
-                 ((NUMERAL :num->num) (_0 :num))))))))))))
-       ((((\/) :bool->bool->bool)
-         (((?) :(num->bool)->bool)
-          (\(x' :num).
-           (((?) :(form->bool)->bool)
-            (\(p' :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :num->num->bool) (x :num)) (x' :num)))
-                  ((((=) :form->form->bool) (p :form))
-                   ((((-->) :form->form->form)
-                     ((((<<) :term->term->form)
-                       ((V :num->term) (x' :num))) (t :term)))
-                    (p' :form)))))
-                ((((/\) :bool->bool->bool)
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (p' :form)))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x' :num))
-                   ((FVT :term->num->bool) (t :term)))))))))))))
-        ((((\/) :bool->bool->bool)
-          (((?) :(num->bool)->bool)
-           (\(x' :num).
-            (((?) :(form->bool)->bool)
-             (\(p' :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :num->num->bool) (x :num)) (x' :num)))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x' :num))) (t :term)))
-                     (p' :form)))))
-                 ((((/\) :bool->bool->bool)
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (p' :form)))
-                  (((~) :bool->bool)
-                   ((((IN) :num->(num->bool)->bool) (x' :num))
-                    ((FVT :term->num->bool) (t :term)))))))))))))
-         (((?) :(bool->bool)->bool)
-          (\(b :bool).
-           (((?) :(num->bool)->bool)
-            (\(n' :num).
-             ((((/\) :bool->bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((((+) :num->num->num) (n' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n' :num))
-               (((!! :num->form->form) (x :num)) (p :form))))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((!! :num->form->form) (x :num)) (p :form)))))) [76]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; UNWIND_THM1]),75;
-    ((((=) :bool->bool->bool)
-      ((((\/) :bool->bool->bool)
-        ((((=) :form->form->bool)
-          (((!! :num->form->form) (x :num)) (p :form))) (False :form)))
-       ((((\/) :bool->bool->bool)
-         ((((=) :form->form->bool)
-           (((!! :num->form->form) (x :num)) (p :form))) (True :form)))
-        ((((\/) :bool->bool->bool)
-          (((?) :(term->bool)->bool)
-           (\(s :term).
-            (((?) :(term->bool)->bool)
-             (\(t :term).
-              ((((=) :form->form->bool)
-                (((!! :num->form->form) (x :num)) (p :form)))
-               ((((===) :term->term->form) (s :term)) (t :term))))))))
-         ((((\/) :bool->bool->bool)
-           (((?) :(term->bool)->bool)
-            (\(s :term).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((=) :form->form->bool)
-                 (((!! :num->form->form) (x :num)) (p :form)))
-                ((((<<) :term->term->form) (s :term)) (t :term))))))))
-          ((((\/) :bool->bool->bool)
-            (((?) :(term->bool)->bool)
-             (\(s :term).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((=) :form->form->bool)
-                  (((!! :num->form->form) (x :num)) (p :form)))
-                 ((((<<=) :term->term->form) (s :term)) (t :term))))))))
-           ((((\/) :bool->bool->bool)
-             (((?) :(form->bool)->bool)
-              (\(p' :form).
-               ((((/\) :bool->bool->bool)
-                 ((((=) :form->form->bool)
-                   (((!! :num->form->form) (x :num)) (p :form)))
-                  ((Not :form->form) (p' :form))))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool))) (n :num)) (p' :form))))))
-            ((((\/) :bool->bool->bool)
-              (((?) :(form->bool)->bool)
-               (\(p' :form).
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :form->form->bool)
-                      (((!! :num->form->form) (x :num)) (p :form)))
-                     ((((&&) :form->form->form) (p' :form)) (q :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (p' :form)))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) (q :form)))))))))
-             ((((\/) :bool->bool->bool)
-               (((?) :(form->bool)->bool)
-                (\(p' :form).
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   ((((/\) :bool->bool->bool)
-                     ((((=) :form->form->bool)
-                       (((!! :num->form->form) (x :num)) (p :form)))
-                      ((((||) :form->form->form) (p' :form)) (q :form))))
-                    ((((/\) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (p' :form)))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (q :form)))))))))
-              ((((\/) :bool->bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(p' :form).
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        (((!! :num->form->form) (x :num)) (p :form)))
-                       ((((-->) :form->form->form) (p' :form))
-                        (q :form))))
-                     ((((/\) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (b :bool))) (n :num))
-                        (p' :form)))
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (q :form)))))))))
-               ((((\/) :bool->bool->bool)
-                 (((?) :(form->bool)->bool)
-                  (\(p' :form).
-                   (((?) :(form->bool)->bool)
-                    (\(q :form).
-                     ((((/\) :bool->bool->bool)
-                       ((((=) :form->form->bool)
-                         (((!! :num->form->form) (x :num)) (p :form)))
-                        ((((<->) :form->form->form) (p' :form))
-                         (q :form))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(bool->bool)->bool)
-                         (\(b :bool).
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num)) (p' :form)))))
-                       (((!) :(bool->bool)->bool)
-                        (\(b :bool).
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num)) (q :form)))))))))))
-                ((((\/) :bool->bool->bool)
-                  (((?) :(num->bool)->bool)
-                   (\(x' :num).
-                    (((?) :(form->bool)->bool)
-                     (\(p' :form).
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :bool->bool->bool) (b :bool)) (T :bool)))
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((!! :num->form->form) (x :num)) (p :form)))
-                          (((?? :num->form->form) (x' :num))
-                           (p' :form))))
-                        ((((/\) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (T :bool)) (n :num)) (p' :form)))
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool) (n :num))
-                           ((NUMERAL :num->num) (_0 :num))))))))))))
-                 ((((\/) :bool->bool->bool)
-                   (((?) :(num->bool)->bool)
-                    (\(x' :num).
-                     (((?) :(form->bool)->bool)
-                      (\(p' :form).
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :bool->bool->bool) (b :bool))
-                          (F :bool)))
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :form->form->bool)
-                            (((!! :num->form->form) (x :num))
-                             (p :form)))
-                           (((!! :num->form->form) (x' :num))
-                            (p' :form))))
-                         ((((/\) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (F :bool)) (n :num)) (p' :form)))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool) (n :num))
-                            ((NUMERAL :num->num) (_0 :num))))))))))))
-                  ((((\/) :bool->bool->bool)
-                    (((?) :(num->bool)->bool)
-                     (\(x' :num).
-                      (((?) :(form->bool)->bool)
-                       (\(p' :form).
-                        (((?) :(term->bool)->bool)
-                         (\(t :term).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :form->form->bool)
-                              (((!! :num->form->form) (x :num))
-                               (p :form)))
-                             (((?? :num->form->form) (x' :num))
-                              ((((&&) :form->form->form)
-                                ((((<<) :term->term->form)
-                                  ((V :num->term) (x' :num)))
-                                 (t :term))) (p' :form)))))
-                           ((((/\) :bool->bool->bool)
-                             ((((sigmapi :bool->num->form->bool)
-                                (b :bool)) (n :num)) (p' :form)))
-                            (((~) :bool->bool)
-                             ((((IN) :num->(num->bool)->bool)
-                               (x' :num))
-                              ((FVT :term->num->bool) (t :term)))))))))))))
-                   ((((\/) :bool->bool->bool)
-                     (((?) :(num->bool)->bool)
-                      (\(x' :num).
-                       (((?) :(form->bool)->bool)
-                        (\(p' :form).
-                         (((?) :(term->bool)->bool)
-                          (\(t :term).
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :form->form->bool)
-                               (((!! :num->form->form) (x :num))
-                                (p :form)))
-                              (((?? :num->form->form) (x' :num))
-                               ((((&&) :form->form->form)
-                                 ((((<<=) :term->term->form)
-                                   ((V :num->term) (x' :num)))
-                                  (t :term))) (p' :form)))))
-                            ((((/\) :bool->bool->bool)
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool)) (n :num)) (p' :form)))
-                             (((~) :bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (x' :num))
-                               ((FVT :term->num->bool) (t :term)))))))))))))
-                    ((((\/) :bool->bool->bool)
-                      (((?) :(num->bool)->bool)
-                       (\(x' :num).
-                        (((?) :(form->bool)->bool)
-                         (\(p' :form).
-                          (((?) :(term->bool)->bool)
-                           (\(t :term).
-                            ((((/\) :bool->bool->bool)
-                              ((((=) :form->form->bool)
-                                (((!! :num->form->form) (x :num))
-                                 (p :form)))
-                               (((!! :num->form->form) (x' :num))
-                                ((((-->) :form->form->form)
-                                  ((((<<) :term->term->form)
-                                    ((V :num->term) (x' :num)))
-                                   (t :term))) (p' :form)))))
-                             ((((/\) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool)) (n :num)) (p' :form)))
-                              (((~) :bool->bool)
-                               ((((IN) :num->(num->bool)->bool)
-                                 (x' :num))
-                                ((FVT :term->num->bool) (t :term)))))))))))))
-                     ((((\/) :bool->bool->bool)
-                       (((?) :(num->bool)->bool)
-                        (\(x' :num).
-                         (((?) :(form->bool)->bool)
-                          (\(p' :form).
-                           (((?) :(term->bool)->bool)
-                            (\(t :term).
-                             ((((/\) :bool->bool->bool)
-                               ((((=) :form->form->bool)
-                                 (((!! :num->form->form) (x :num))
-                                  (p :form)))
-                                (((!! :num->form->form) (x' :num))
-                                 ((((-->) :form->form->form)
-                                   ((((<<=) :term->term->form)
-                                     ((V :num->term) (x' :num)))
-                                    (t :term))) (p' :form)))))
-                              ((((/\) :bool->bool->bool)
-                                ((((sigmapi :bool->num->form->bool)
-                                   (b :bool)) (n :num)) (p' :form)))
-                               (((~) :bool->bool)
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x' :num))
-                                 ((FVT :term->num->bool) (t :term)))))))))))))
-                      (((?) :(bool->bool)->bool)
-                       (\(b :bool).
-                        (((?) :(num->bool)->bool)
-                         (\(n' :num).
-                          ((((/\) :bool->bool->bool)
-                            ((((=) :num->num->bool) (n :num))
-                             ((((+) :num->num->num) (n' :num))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num))))))
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n' :num))
-                            (((!! :num->form->form) (x :num))
-                             (p :form)))))))))))))))))))))))))
-     ((((COND :bool->bool->bool->bool)
-        ((((\/) :bool->bool->bool)
-          ((((/\) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (n :num))
-             ((NUMERAL :num->num) (_0 :num))))))
-         (((?) :(form->bool)->bool)
-          (\(q :form).
-           (((?) :(term->bool)->bool)
-            (\(t :term).
-             ((((/\) :bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                ((((=) :form->form->bool) (p :form))
-                 ((((-->) :form->form->form)
-                   ((((<<=) :term->term->form)
-                     ((V :num->term) (x :num))) (t :term))) (q :form)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x :num))
-                ((FVT :term->num->bool) (t :term)))))))))))
-       ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-        (p :form)))
-      ((((/\) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) (_0 :num)))))
-       ((((sigmapi :bool->num->form->bool)
-          (((~) :bool->bool) (b :bool)))
-         ((((-) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        (((!! :num->form->form) (x :num)) (p :form)))))) [77]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [form_DISTINCT; form_INJ]),76;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [sigmapi_CASES]),77;
-  (((!) :(num->bool)->bool)
-   (\(n :num).
-    (((!) :(bool->bool)->bool)
-     (\(b :bool).
-      (((!) :(num->bool)->bool)
-       (\(x :num).
-        (((!) :(form->bool)->bool)
-         (\(p :form).
-          ((((=) :bool->bool->bool)
-            ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-             (((!! :num->form->form) (x :num)) (p :form))))
-           ((((COND :bool->bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num))))))
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((-->) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term)))))))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (p :form)))
-            ((((/\) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((NUMERAL :num->num) (_0 :num)))))
-             ((((sigmapi :bool->num->form->bool)
-                (((~) :bool->bool) (b :bool)))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((!! :num->form->form) (x :num)) (p :form)))))))))))))) [78]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),41;
-  ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(n :num).
-      (((!) :(bool->bool)->bool)
-       (\(b :bool).
-        (((!) :(num->bool)->bool)
-         (\(x :num).
-          (((!) :(form->bool)->bool)
-           (\(p :form).
-            ((((=) :bool->bool->bool)
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((?? :num->form->form) (x :num)) (p :form))))
-             ((((COND :bool->bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool) (b :bool))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (n :num))
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term)))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p :form)))
-              ((((/\) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (n :num))
-                  ((NUMERAL :num->num) (_0 :num)))))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (((?? :num->form->form) (x :num)) (p :form)))))))))))))))
-   (((!) :(num->bool)->bool)
-    (\(n :num).
-     (((!) :(bool->bool)->bool)
-      (\(b :bool).
-       (((!) :(num->bool)->bool)
-        (\(x :num).
-         (((!) :(form->bool)->bool)
-          (\(p :form).
-           ((((=) :bool->bool->bool)
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (((!! :num->form->form) (x :num)) (p :form))))
-            ((((COND :bool->bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (n :num))
-                    ((NUMERAL :num->num) (_0 :num))))))
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool) (p :form))
-                         ((((-->) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool) (t :term)))))))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (p :form)))
-             ((((/\) :bool->bool->bool)
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (n :num))
-                 ((NUMERAL :num->num) (_0 :num)))))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool)))
-                ((((-) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((!! :num->form->form) (x :num)) (p :form))))))))))))))) [79]
-    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),40,78;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SIGMAPI_PROP]),79;
+                    (then_
+                       (then_
+                          (then_ (REWRITE_TAC [LEFT_AND_EXISTS_THM])
+                             (REPEAT (then_ AP_TERM_TAC ABS_TAC))) EQ_TAC)
+                       STRIP_TAC) (FIRST_X_ASSUM SUBST_ALL_TAC))
+                 (REPEAT (POP_ASSUM MP_TAC))) (REWRITE_TAC [SIGMAPI_PROP]))
+           (SIMP_TAC []);
+        ALL_TAC], sufficient9;
+      (exists p' t.
+           ((p = V x << t --> p' \/ p = V x <<= t --> p') /\ sigmapi b n p') /\
+           ~(x IN FVT t)) \/
+      (~b /\ sigmapi false n p) /\ ~(n = 0) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+      (exists q t.
+           (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+      sigmapi b n p \/
+      ~(n = 0) /\
+      ~(exists q t.
+            (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t)) /\
+      (if ~b then sigmapi b n p else sigmapi (~b) (n - 1) (!! x p)) [sufficient7] by MATCH_MP_TAC
+        (TAUT
+           `(a <=> a') /\ (~a' ==> (b <=> b'))
+                           ==> (a \/ b <=> a' \/ b')`), sufficient8;
+      (exists p' t.
+           ((p = V x << t --> p' \/ p = V x <<= t --> p') /\ sigmapi b n p') /\
+           ~(x IN FVT t)) \/
+      (~b /\ sigmapi false n p) /\ ~(n = 0) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+      (if ~b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p)) [sufficient6] by REWRITE_TAC
+        [TAUT
+           `(if b /\ c \/ d then e else c /\ f) <=>
+          d /\ e \/ c /\ ~d /\ (if b then e else f)`], sufficient7;
+      ((exists p' t. p = V x << t --> p' /\ sigmapi b n p' /\ ~(x IN FVT t)) \/
+       (exists p' t. p = V x <<= t --> p' /\ sigmapi b n p' /\ ~(x IN FVT t))) \/
+      ~b /\ sigmapi false n p /\ ~(n = 0) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+      (if ~b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p)) [sufficient5] by REWRITE_TAC [CONJ_ASSOC; OR_EXISTS_THM; GSYM RIGHT_OR_DISTRIB], sufficient6;
+      ~b /\ sigmapi false n p /\ ~(n = 0) \/
+      (exists p' t. p = V x << t --> p' /\ sigmapi b n p' /\ ~(x IN FVT t)) \/
+      (exists p' t. p = V x <<= t --> p' /\ sigmapi b n p' /\ ~(x IN FVT t)) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+      (if ~b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p)) [sufficient4] by ONCE_REWRITE_TAC
+        [TAUT `a \/ b \/ c \/ d <=> (b \/ c) \/ (a \/ d)`], sufficient5;
+      (exists x' p'.
+           ~b /\ (x = x' /\ p = p') /\ sigmapi false n p' /\ ~(n = 0)) \/
+      (exists x' p' t.
+           (x = x' /\ p = V x' << t --> p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           (x = x' /\ p = V x' <<= t --> p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+      (if ~b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p)) [sufficient3] by REWRITE_TAC [GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; UNWIND_THM1], sufficient4;
+      !! x p = False \/
+      !! x p = True \/
+      (exists s t. !! x p = s === t) \/
+      (exists s t. !! x p = s << t) \/
+      (exists s t. !! x p = s <<= t) \/
+      (exists p'. !! x p = Not p' /\ sigmapi (~b) n p') \/
+      (exists p' q. !! x p = p' && q /\ sigmapi b n p' /\ sigmapi b n q) \/
+      (exists p' q. !! x p = p' || q /\ sigmapi b n p' /\ sigmapi b n q) \/
+      (exists p' q. !! x p = p' --> q /\ sigmapi (~b) n p' /\ sigmapi b n q) \/
+      (exists p' q.
+           !! x p = p' <-> q /\
+           (forall b. sigmapi b n p') /\
+           (forall b. sigmapi b n q)) \/
+      (exists x' p'.
+           (b <=> true) /\ !! x p = ?? x' p' /\ sigmapi true n p' /\ ~(n = 0)) \/
+      (exists x' p'.
+           (b <=> false) /\
+           !! x p = !! x' p' /\
+           sigmapi false n p' /\
+           ~(n = 0)) \/
+      (exists x' p' t.
+           !! x p = ?? x' (V x' << t && p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           !! x p = ?? x' (V x' <<= t && p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           !! x p = !! x' (V x' << t --> p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists x' p' t.
+           !! x p = !! x' (V x' <<= t --> p') /\
+           sigmapi b n p' /\
+           ~(x' IN FVT t)) \/
+      (exists b n'. n = n' + 1 /\ sigmapi b n' (!! x p)) <=>
+      (if ~b /\ ~(n = 0) \/
+          (exists q t.
+               (p = V x << t --> q \/ p = V x <<= t --> q) /\ ~(x IN FVT t))
+       then sigmapi b n p
+       else ~(n = 0) /\ sigmapi (~b) (n - 1) (!! x p)) [sufficient2] by REWRITE_TAC [form_DISTINCT; form_INJ], sufficient3;
+    qed by GEN_REWRITE_TAC LAND_CONV [sigmapi_CASES], sufficient2;
+  end;
+qed by REWRITE_TAC [SIGMAPI_PROP], sufficient;
 |miz}));;
 
 let SIGMAPI_CLAUSES = Miz3_inline.prove
@@ -13718,5702 +8943,1265 @@ qed
 
 let SIGMAPI_FORMSUBST = Miz3_inline.prove
  (`!p v n b. sigmapi b n p ==> sigmapi b n (formsubst v p)`,
-  ("@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0", {miz|!(p:form) (v:num->term) (n:num) (b:bool).
-    (sigmapi:bool->num->form->bool) (b:bool) (n:num) (p:form)
-    ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num)
-        ((formsubst:(num->term)->form->form) (v:num->term) (p:form)) [1]
+  ("@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0", {miz|!p v n b. sigmapi b n p ==> sigmapi b n (formsubst v p) [1]
 proof
-  (((!) :(form->bool)->bool)
-   (\(p :form).
-    (((!) :(num->bool)->bool)
-     (\(x :num).
-      ((((/\) :bool->bool->bool)
-        ((((==>) :bool->bool->bool)
-          (((!) :((num->term)->bool)->bool)
-           (\(v :num->term).
-            (((!) :(num->bool)->bool)
-             (\(n :num).
-              (((!) :(bool->bool)->bool)
-               (\(b :bool).
-                ((((==>) :bool->bool->bool)
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (p :form)))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num))
-                  (((formsubst :(num->term)->form->form)
-                    (v :num->term)) (p :form)))))))))))
-         (((!) :((num->term)->bool)->bool)
-          (\(v :num->term).
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               ((((==>) :bool->bool->bool)
-                 ((((COND :bool->bool->bool->bool)
-                    ((((\/) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        (((~) :bool->bool) (b :bool)))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool) (n :num))
-                         ((NUMERAL :num->num) (_0 :num))))))
-                     (((?) :(form->bool)->bool)
-                      (\(q :form).
-                       (((?) :(term->bool)->bool)
-                        (\(t :term).
-                         ((((/\) :bool->bool->bool)
-                           ((((\/) :bool->bool->bool)
-                             ((((=) :form->form->bool) (p :form))
-                              ((((-->) :form->form->form)
-                                ((((<<) :term->term->form)
-                                  ((V :num->term) (x :num))) (t :term)))
-                               (q :form))))
-                            ((((=) :form->form->bool) (p :form))
-                             ((((-->) :form->form->form)
-                               ((((<<=) :term->term->form)
-                                 ((V :num->term) (x :num))) (t :term)))
-                              (q :form)))))
-                          (((~) :bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (x :num))
-                            ((FVT :term->num->bool) (t :term)))))))))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (p :form)))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num)
-                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                     (n :num)))
-                   ((((sigmapi :bool->num->form->bool)
-                      (((~) :bool->bool) (b :bool)))
-                     ((((-) :num->num->num) (n :num))
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num))))) (p :form)))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((LET :(num->form)->num->form)
-                   (\(z :num).
-                    ((LET_END :form->form)
-                     (((!! :num->form->form) (z :num))
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (z :num)))
-                         (v :num->term))) (p :form))))))
-                  ((((COND :bool->num->num->num)
-                     (((?) :(num->bool)->bool)
-                      (\(y :num).
-                       ((((/\) :bool->bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (y :num))
-                          ((FV :form->num->bool)
-                           (((!! :num->form->form) (x :num)) (p :form)))))
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool)
-                          ((v :num->term) (y :num))))))))
-                    ((VARIANT :(num->bool)->num)
-                     ((FV :form->num->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (x :num)))
-                         (v :num->term))) (p :form))))) (x :num)))))))))))))
-       ((((==>) :bool->bool->bool)
-         (((!) :((num->term)->bool)->bool)
-          (\(v :num->term).
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               ((((==>) :bool->bool->bool)
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((formsubst :(num->term)->form->form) (v :num->term))
-                  (p :form)))))))))))
-        (((!) :((num->term)->bool)->bool)
-         (\(v :num->term).
-          (((!) :(num->bool)->bool)
-           (\(n :num).
-            (((!) :(bool->bool)->bool)
-             (\(b :bool).
-              ((((==>) :bool->bool->bool)
-                ((((COND :bool->bool->bool->bool)
-                   ((((\/) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool) (b :bool))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool) (n :num))
-                        ((NUMERAL :num->num) (_0 :num))))))
-                    (((?) :(form->bool)->bool)
-                     (\(q :form).
-                      (((?) :(term->bool)->bool)
-                       (\(t :term).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((=) :form->form->bool) (p :form))
-                             ((((&&) :form->form->form)
-                               ((((<<) :term->term->form)
-                                 ((V :num->term) (x :num))) (t :term)))
-                              (q :form))))
-                           ((((=) :form->form->bool) (p :form))
-                            ((((&&) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (x :num))
-                           ((FVT :term->num->bool) (t :term)))))))))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (p :form)))
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                    (n :num)))
-                  ((((sigmapi :bool->num->form->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    ((((-) :num->num->num) (n :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (p :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((LET :(num->form)->num->form)
-                  (\(z :num).
-                   ((LET_END :form->form)
-                    (((?? :num->form->form) (z :num))
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (v :num->term))) (p :form))))))
-                 ((((COND :bool->num->num->num)
-                    (((?) :(num->bool)->bool)
-                     (\(y :num).
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (y :num))
-                         ((FV :form->num->bool)
-                          (((?? :num->form->form) (x :num)) (p :form)))))
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool)
-                         ((v :num->term) (y :num))))))))
-                   ((VARIANT :(num->bool)->num)
-                    ((FV :form->num->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (x :num)))
-                        (v :num->term))) (p :form))))) (x :num))))))))))))))))) [2]
+  !p x.
+      ((!v n b. sigmapi b n p ==> sigmapi b n (formsubst v p))
+       ==> (!v n b.
+                (if ~b /\ ~(n = 0) \/
+                    (?q t.
+                         (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                         ~(x IN FVT t))
+                 then sigmapi b n p
+                 else 2 <= n /\ sigmapi (~b) (n - 1) p)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (!! x p) /\ x IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((x |-> V x) v) p))
+                          else x) in
+                     !! z (formsubst ((x |-> V z) v) p)))) /\
+      ((!v n b. sigmapi b n p ==> sigmapi b n (formsubst v p))
+       ==> (!v n b.
+                (if b /\ ~(n = 0) \/
+                    (?q t.
+                         (p = V x << t && q \/ p = V x <<= t && q) /\
+                         ~(x IN FVT t))
+                 then sigmapi b n p
+                 else 2 <= n /\ sigmapi (~b) (n - 1) p)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (?? x p) /\ x IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((x |-> V x) v) p))
+                          else x) in
+                     ?? z (formsubst ((x |-> V z) v) p)))) [2]
   proof
     let p be form;
     let x be num;
-    ((((==>) :bool->bool->bool)
-      (((!) :((num->term)->bool)->bool)
-       (\(v :num->term).
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          (((!) :(bool->bool)->bool)
-           (\(b :bool).
-            ((((==>) :bool->bool->bool)
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (p :form)))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (((formsubst :(num->term)->form->form) (v :num->term))
-               (p :form)))))))))))
-     ((((/\) :bool->bool->bool)
-       (((!) :((num->term)->bool)->bool)
-        (\(v :num->term).
-         (((!) :(num->bool)->bool)
-          (\(n :num).
-           (((!) :(bool->bool)->bool)
-            (\(b :bool).
-             ((((==>) :bool->bool->bool)
-               ((((COND :bool->bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      (((~) :bool->bool) (b :bool)))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (n :num))
-                       ((NUMERAL :num->num) (_0 :num))))))
-                   (((?) :(form->bool)->bool)
-                    (\(q :form).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((/\) :bool->bool->bool)
-                         ((((\/) :bool->bool->bool)
-                           ((((=) :form->form->bool) (p :form))
-                            ((((-->) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form))))
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form)))))
-                        (((~) :bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool) (t :term)))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form)))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((LET :(num->form)->num->form)
-                 (\(z :num).
-                  ((LET_END :form->form)
-                   (((!! :num->form->form) (z :num))
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (v :num->term))) (p :form))))))
-                ((((COND :bool->num->num->num)
-                   (((?) :(num->bool)->bool)
-                    (\(y :num).
-                     ((((/\) :bool->bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (y :num))
-                        ((FV :form->num->bool)
-                         (((!! :num->form->form) (x :num)) (p :form)))))
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool)
-                        ((v :num->term) (y :num))))))))
-                  ((VARIANT :(num->bool)->num)
-                   ((FV :form->num->bool)
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (x :num)))
-                       (v :num->term))) (p :form))))) (x :num))))))))))))
-      (((!) :((num->term)->bool)->bool)
-       (\(v :num->term).
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          (((!) :(bool->bool)->bool)
-           (\(b :bool).
-            ((((==>) :bool->bool->bool)
-              ((((COND :bool->bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool) (b :bool))
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) (n :num))
-                      ((NUMERAL :num->num) (_0 :num))))))
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool) (p :form))
-                           ((((&&) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool) (t :term)))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p :form)))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form)))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (((LET :(num->form)->num->form)
-                (\(z :num).
-                 ((LET_END :form->form)
-                  (((?? :num->form->form) (z :num))
-                   (((formsubst :(num->term)->form->form)
-                     (((((|->) :num->term->(num->term)->num->term)
-                        (x :num)) ((V :num->term) (z :num)))
-                      (v :num->term))) (p :form))))))
-               ((((COND :bool->num->num->num)
-                  (((?) :(num->bool)->bool)
-                   (\(y :num).
-                    ((((/\) :bool->bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (y :num))
-                       ((FV :form->num->bool)
-                        (((?? :num->form->form) (x :num)) (p :form)))))
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool)
-                       ((v :num->term) (y :num))))))))
-                 ((VARIANT :(num->bool)->num)
-                  ((FV :form->num->bool)
-                   (((formsubst :(num->term)->form->form)
-                     (((((|->) :num->term->(num->term)->num->term)
-                        (x :num)) ((V :num->term) (x :num)))
-                      (v :num->term))) (p :form))))) (x :num))))))))))))) [3]
+    (!v n b. sigmapi b n p ==> sigmapi b n (formsubst v p))
+    ==> (!v n b.
+    (if ~b /\ ~(n = 0) \/
+       (?q t.
+            (p = V x << t --> q \/ p = V x <<= t --> q) /\
+            ~(x IN FVT t))
+     then sigmapi b n p
+     else 2 <= n /\ sigmapi (~b) (n - 1) p)
+    ==> sigmapi b n
+       (let z =
+            (if ?y. y IN FV (!! x p) /\ x IN FVT (v y)
+             then VARIANT (FV (formsubst ((x |-> V x) v) p))
+             else x) in
+        !! z (formsubst ((x |-> V z) v) p))) /\
+    (!v n b.
+    (if b /\ ~(n = 0) \/
+       (?q t.
+            (p = V x << t && q \/ p = V x <<= t && q) /\ ~(x IN FVT t))
+     then sigmapi b n p
+     else 2 <= n /\ sigmapi (~b) (n - 1) p)
+    ==> sigmapi b n
+       (let z =
+            (if ?y. y IN FV (?? x p) /\ x IN FVT (v y)
+             then VARIANT (FV (formsubst ((x |-> V x) v) p))
+             else x) in
+        ?? z (formsubst ((x |-> V z) v) p))) [3]
     proof
-      assume !(v:num->term) (n:num) (b:bool).
-                 (sigmapi:bool->num->form->bool) (b:bool) (n:num)
-                 (p:form)
-                 ==> (sigmapi:bool->num->form->bool) (b:bool) (n:num)
-                     ((formsubst:(num->term)->form->form) (v:num->term)
-                     (p:form)) [4];
-      (((!) :(bool->bool)->bool)
-       (\(b :bool).
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          (((!) :((num->term)->bool)->bool)
-           (\(i :num->term).
-            ((((/\) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((COND :bool->bool->bool->bool)
-                   ((((\/) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       (((~) :bool->bool) (b :bool)))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool) (n :num))
-                        ((NUMERAL :num->num) (_0 :num))))))
-                    (((?) :(form->bool)->bool)
-                     (\(q :form).
-                      (((?) :(term->bool)->bool)
-                       (\(t :term).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((=) :form->form->bool) (p :form))
-                             ((((-->) :form->form->form)
-                               ((((<<) :term->term->form)
-                                 ((V :num->term) (x :num))) (t :term)))
-                              (q :form))))
-                           ((((=) :form->form->bool) (p :form))
-                            ((((-->) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (x :num))
-                           ((FVT :term->num->bool) (t :term)))))))))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (p :form)))
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                    (n :num)))
-                  ((((sigmapi :bool->num->form->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    ((((-) :num->num->num) (n :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (p :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((LET :(num->form)->num->form)
-                  (\(z :num).
-                   ((LET_END :form->form)
-                    (((!! :num->form->form) (z :num))
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (p :form))))))
-                 ((((COND :bool->num->num->num)
-                    (((?) :(num->bool)->bool)
-                     (\(y :num).
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (y :num))
-                         ((FV :form->num->bool)
-                          (((!! :num->form->form) (x :num)) (p :form)))))
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool)
-                         ((i :num->term) (y :num))))))))
-                   ((VARIANT :(num->bool)->num)
-                    ((FV :form->num->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (x :num)))
-                        (i :num->term))) (p :form))))) (x :num))))))
-             ((((==>) :bool->bool->bool)
-               ((((COND :bool->bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool) (b :bool))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (n :num))
-                       ((NUMERAL :num->num) (_0 :num))))))
-                   (((?) :(form->bool)->bool)
-                    (\(q :form).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((/\) :bool->bool->bool)
-                         ((((\/) :bool->bool->bool)
-                           ((((=) :form->form->bool) (p :form))
-                            ((((&&) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form))))
-                          ((((=) :form->form->bool) (p :form))
-                           ((((&&) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form)))))
-                        (((~) :bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool) (t :term)))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form)))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((LET :(num->form)->num->form)
-                 (\(z :num).
-                  ((LET_END :form->form)
-                   (((?? :num->form->form) (z :num))
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (p :form))))))
-                ((((COND :bool->num->num->num)
-                   (((?) :(num->bool)->bool)
-                    (\(y :num).
-                     ((((/\) :bool->bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (y :num))
-                        ((FV :form->num->bool)
-                         (((?? :num->form->form) (x :num)) (p :form)))))
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool)
-                        ((i :num->term) (y :num))))))))
-                  ((VARIANT :(num->bool)->num)
-                   ((FV :form->num->bool)
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (x :num)))
-                       (i :num->term))) (p :form))))) (x :num)))))))))))) [5]
+      assume !v n b. sigmapi b n p ==> sigmapi b n (formsubst v p) [4];
+      !b n i.
+          ((if ~b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> sigmapi b n
+               (let z =
+                    (if ?y. y IN FV (!! x p) /\ x IN FVT (i y)
+                     then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                     else x) in
+                !! z (formsubst ((x |-> V z) i) p))) /\
+          ((if b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t && q \/ p = V x <<= t && q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> sigmapi b n
+               (let z =
+                    (if ?y. y IN FV (?? x p) /\ x IN FVT (i y)
+                     then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                     else x) in
+                ?? z (formsubst ((x |-> V z) i) p))) [5]
       proof
         let b be bool;
         let n be num;
         let i be num->term;
-        (((!) :(num->bool)->bool)
-         (\(z :num).
-          ((((==>) :bool->bool->bool)
-            ((((=) :num->num->bool)
-              ((((COND :bool->num->num->num)
-                 (((?) :(num->bool)->bool)
-                  (\(y :num).
-                   ((((/\) :bool->bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (y :num))
-                      ((((DELETE) :(num->bool)->num->num->bool)
-                        ((FV :form->num->bool) (p :form))) (x :num))))
-                    ((((IN) :num->(num->bool)->bool) (x :num))
-                     ((FVT :term->num->bool) ((i :num->term) (y :num))))))))
-                ((VARIANT :(num->bool)->num)
-                 ((FV :form->num->bool)
-                  (((formsubst :(num->term)->form->form)
-                    (((((|->) :num->term->(num->term)->num->term)
-                       (x :num)) ((V :num->term) (x :num)))
-                     (i :num->term))) (p :form))))) (x :num)))
-             (z :num)))
-           ((((/\) :bool->bool->bool)
-             ((((==>) :bool->bool->bool)
-               ((((COND :bool->bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      (((~) :bool->bool) (b :bool)))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (n :num))
-                       ((NUMERAL :num->num) (_0 :num))))))
-                   (((?) :(form->bool)->bool)
-                    (\(q :form).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((/\) :bool->bool->bool)
-                         ((((\/) :bool->bool->bool)
-                           ((((=) :form->form->bool) (p :form))
-                            ((((-->) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form))))
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form)))))
-                        (((~) :bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool) (t :term)))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form)))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((LET :(num->form)->num->form)
-                 (\(z :num).
-                  ((LET_END :form->form)
-                   (((!! :num->form->form) (z :num))
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (p :form)))))) (z :num)))))
-            ((((==>) :bool->bool->bool)
-              ((((COND :bool->bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool) (b :bool))
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) (n :num))
-                      ((NUMERAL :num->num) (_0 :num))))))
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool) (p :form))
-                           ((((&&) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool) (t :term)))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p :form)))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form)))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (((?? :num->form->form) (z :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))))))) [6]
+        !z.
+            (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+             then VARIANT (FV (formsubst ((x |-> V x) i) p))
+             else x) =
+            z
+            ==> ((if ~b /\ ~(n = 0) \/
+                     (?q t.
+                          (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                          ~(x IN FVT t))
+                  then sigmapi b n p
+                  else 2 <= n /\ sigmapi (~b) (n - 1) p)
+                 ==> sigmapi b n
+                     (let z = z in !! z (formsubst ((x |-> V z) i) p))) /\
+                ((if b /\ ~(n = 0) \/
+                     (?q t.
+                          (p = V x << t && q \/ p = V x <<= t && q) /\
+                          ~(x IN FVT t))
+                  then sigmapi b n p
+                  else 2 <= n /\ sigmapi (~b) (n - 1) p)
+                 ==> sigmapi b n (?? z (formsubst ((x |-> V z) i) p))) [6]
         proof
           let z be num;
-          assume ((((=) :num->num->bool)
-                   ((((COND :bool->num->num->num)
-                      (((?) :(num->bool)->bool)
-                       (\(y :num).
-                        ((((/\) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (y :num))
-                           ((((DELETE) :(num->bool)->num->num->bool)
-                             ((FV :form->num->bool) (p :form)))
-                            (x :num))))
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool)
-                           ((i :num->term) (y :num))))))))
-                     ((VARIANT :(num->bool)->num)
-                      ((FV :form->num->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (x :num)))
-                          (i :num->term))) (p :form))))) (x :num)))
-                  (z :num)) [7];
-          (((!) :(term->bool)->bool)
-           (\(t :term).
-            (((!) :(form->bool)->bool)
-             (\(q :form).
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))
-               ((((==>) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((-->) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((-->) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (z :num))
-                       ((FVT :term->num->bool) (t :term))))))))))))))) [8]
+          assume (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+                  then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                  else x) =
+                 z [7];
+          !t q.
+              ~(x IN FVT t)
+              ==> p = V x << t --> q
+              ==> (?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                       ~(z IN FVT t)) [8]
           proof
             let t be term;
             let q be form;
-            assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [9];
-            assume ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))) [10];
-            (((!) :(num->bool)->bool)
-             (\(y :num).
-              (((~) :bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (y :num))
-                  ((FVT :term->num->bool) (t :term))))
-                ((((IN) :num->(num->bool)->bool) (z :num))
-                 ((FVT :term->num->bool)
-                  ((((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term)) (y :num)))))))) [11]
+            assume ~(x IN FVT t) [9];
+            assume p = V x << t --> q [10];
+            !y. ~(y IN FVT t /\ z IN FVT ((x |-> V z) i y)) [11]
             proof
               let y be num;
-              ~((y:num) = (x:num))
-              ==> ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                    (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))) [12]
+              ~(y = x) ==> ~(y IN FVT t /\ z IN FVT (i y)) [12]
               proof
-                assume ~((y:num) = (x:num)) [13];
-                (y:num) IN (FVT:term->num->bool) (t:term)
-                ==> (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))
-                ==> (F:bool) [14]
+                assume ~(y = x) [13];
+                y IN FVT t ==> z IN FVT (i y) ==> F [14]
                 proof
-                  assume (y:num) IN (FVT:term->num->bool) (t:term) [15];
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (y :num))
-                     ((FVT :term->num->bool) (t :term))))
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (y :num)) (x :num))))
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term)))))
-                     ((((==>) :bool->bool->bool)
-                       (((!) :((num->term)->bool)->bool)
-                        (\(v :num->term).
-                         (((!) :(num->bool)->bool)
-                          (\(n :num).
-                           (((!) :(bool->bool)->bool)
-                            (\(b :bool).
-                             ((((==>) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool)) (n :num))
-                                ((((-->) :form->form->form)
-                                  ((((<<) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool)) (n :num))
-                               (((formsubst :(num->term)->form->form)
-                                 (v :num->term))
-                                ((((-->) :form->form->form)
-                                  ((((<<) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))))))))))
-                      ((((==>) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool)
-                          ((((COND :bool->num->num->num)
-                             (((?) :(num->bool)->bool)
-                              (\(y :num).
-                               ((((/\) :bool->bool->bool)
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((FV :form->num->bool)
-                                     ((((-->) :form->form->form)
-                                       ((((<<) :term->term->form)
-                                         ((V :num->term) (x :num)))
-                                        (t :term))) (q :form))))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x :num))
-                                 ((FVT :term->num->bool)
-                                  ((i :num->term) (y :num))))))))
-                            ((VARIANT :(num->bool)->num)
-                             ((FV :form->num->bool)
-                              (((formsubst :(num->term)->form->form)
-                                (((((|->) :num->term->(num->term)->num->term)
-                                   (x :num)) ((V :num->term) (x :num)))
-                                 (i :num->term)))
-                               ((((-->) :form->form->form)
-                                 ((((<<) :term->term->form)
-                                   ((V :num->term) (x :num)))
-                                  (t :term))) (q :form)))))) (x :num)))
-                         ((FVT :term->num->bool)
-                          ((i :num->term) (y :num))))) (F :bool)))))) [16]
+                  assume y IN FVT t [15];
+                  y IN FVT t
+                  ==> ~(y = x)
+                  ==> ~(x IN FVT t)
+                  ==> (!v n b.
+                           sigmapi b n (V x << t --> q)
+                           ==> sigmapi b n
+                               (formsubst v (V x << t --> q)))
+                  ==> (if ?y.
+                              y IN FV (V x << t --> q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x << t --> q)))
+                       else x) IN
+                      FVT (i y)
+                  ==> F [16]
                   proof
-                    assume (y:num) IN (FVT:term->num->bool) (t:term) [17];
-                    assume ~((y:num) = (x:num)) [18];
-                    assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [19];
-                    assume (((!) :((num->term)->bool)->bool)
-                            (\(v :num->term).
-                             (((!) :(num->bool)->bool)
-                              (\(n :num).
-                               (((!) :(bool->bool)->bool)
-                                (\(b :bool).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (b :bool)) (n :num))
-                                    ((((-->) :form->form->form)
-                                      ((((<<) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (b :bool)) (n :num))
-                                   (((formsubst :(num->term)->form->form)
-                                     (v :num->term))
-                                    ((((-->) :form->form->form)
-                                      ((((<<) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))))))))) [20];
-                    ((((==>) :bool->bool->bool)
-                      (((?) :(num->bool)->bool)
-                       (\(y :num).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool) (y :num))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((FVT :term->num->bool) (t :term)))))
-                           ((((/\) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool) (y :num))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((FV :form->num->bool) (q :form))))))
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool)
-                           ((i :num->term) (y :num))))))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool)
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term)))
-                           ((((-->) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))))
-                       ((FVT :term->num->bool)
-                        ((i :num->term) (y :num)))))) [21]
+                    assume y IN FVT t [17];
+                    assume ~(y = x) [18];
+                    assume ~(x IN FVT t) [19];
+                    assume !v n b.
+                               sigmapi b n (V x << t --> q)
+                               ==> sigmapi b n
+                                   (formsubst v (V x << t --> q)) [20];
+                    (?y.
+                         (~(y = x) /\ y IN FVT t \/
+                          ~(y = x) /\ y IN FV q) /\
+                         x IN FVT (i y))
+                    ==> ~(VARIANT
+                          (FV
+                          (formsubst ((x |-> V x) i) (V x << t --> q))) IN
+                          FVT (i y)) [21]
                     proof
-                      assume ?(y:num).
-                                 (~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FVT:term->num->bool) (t:term) \/
-                                  ~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FV:form->num->bool) (q:form)) /\
-                                 (x:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [22];
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))))) [23]
+                      assume ?y.
+                                 (~(y = x) /\ y IN FVT t \/
+                                  ~(y = x) /\ y IN FV q) /\
+                                 x IN FVT (i y) [22];
+                      !u.
+                          u IN FVT (i y)
+                          ==> (?y.
+                                   y IN
+                                   (FVT (V x) UNION FVT t) UNION FV q /\
+                                   u IN FVT ((x |-> V x) i y)) [23]
                       proof
                         let u be num;
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))) [24]
+                        u IN FVT (i y)
+                        ==> (?y.
+                                 y IN
+                                 (FVT (V x) UNION FVT t) UNION FV q /\
+                                 u IN FVT ((x |-> V x) i y)) [24]
                         proof
-                          assume (u:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [25];
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                               ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                 ((FVT :term->num->bool)
-                                  ((V :num->term) (x :num))))
-                                ((FVT :term->num->bool) (t :term))))
-                              ((FV :form->num->bool) (q :form)))))
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FVT :term->num->bool)
-                             ((((((|->) :num->term->(num->term)->num->term)
-                                 (x :num)) ((V :num->term) (x :num)))
-                               (i :num->term)) (y :num))))) [26]
+                          assume u IN FVT (i y) [25];
+                          y IN (FVT (V x) UNION FVT t) UNION FV q /\
+                          u IN FVT ((x |-> V x) i y) [26]
                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [valmod; IN_UNION]),20,19,18,17,22,25;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "y:num")),20,19,18,17,22,25,26;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),20,19,18,17,22,24;
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FV :form->num->bool)
-                             (((formsubst :(num->term)->form->form)
-                               (((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)))
-                              ((((-->) :form->form->form)
-                                ((((<<) :term->term->form)
-                                  ((V :num->term) (x :num))) (t :term)))
-                               (q :form)))))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))))) [27]
+                      !u.
+                          ~(u IN
+                            FV
+                            (formsubst ((x |-> V x) i)
+                            (V x << t --> q)))
+                          ==> ~(u IN FVT (i y)) [27]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTRAPOS_THM; FORMSUBST_FV; IN_ELIM_THM; FV]),20,19,18,17,22,23;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "W\n  (fun (asl, w) ->\n     let t = lhand (rand w) in\n     then_ (MP_TAC (SPEC (rand (rand t)) VARIANT_THM))\n       (SPEC_TAC (t, (parse_term \"u:num\"))))"),20,19,18,17,22,27;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((\/) :bool->bool->bool)
-                                ((((/\) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool) (y :num))
-                                    (x :num))))
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((FVT :term->num->bool) (t :term)))))
-                               ((((/\) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (y :num))
-                                 ((FV :form->num->bool) (q :form))))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((-->) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [28]
+                    ~((if ?y.
+                              (~(y = x) /\ y IN FVT t \/
+                               ~(y = x) /\ y IN FV q) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x << t --> q)))
+                       else x) IN
+                      FVT (i y)) [28]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []]),20,19,18,17,21;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((\/) :bool->bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num)))
-                                 ((((\/) :bool->bool->bool)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (y :num))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (y :num))
-                                   ((FV :form->num->bool) (q :form))))))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool) (y :num))
-                                 (x :num)))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((-->) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [29]
+                    ~((if ?y.
+                              ((y = x \/ y IN FVT t \/ y IN FV q) /\
+                               ~(y = x)) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x << t --> q)))
+                       else x) IN
+                      FVT (i y)) [29]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
   [TAUT (parse_term "(a \\/ b \\/ c) /\\ ~a <=> ~a /\\ b \\/ ~a /\\ c")]),20,19,18,17,28;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (y :num))
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                   ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                     ((((INSERT) :num->(num->bool)->num->bool)
-                                       (x :num)) (EMPTY :num->bool)))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((FV :form->num->bool) (q :form))))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((-->) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [30]
+                    ~((if ?y.
+                              y IN
+                              (({x} UNION FVT t) UNION FV q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x << t --> q)))
+                       else x) IN
+                      FVT (i y)) [30]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_DELETE; IN_UNION; IN_SING; GSYM DISJ_ASSOC]),20,19,18,17,29;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FV; FVT]),20,19,18,17,30;
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool)
-                      ((((COND :bool->num->num->num)
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((FV :form->num->bool) (p :form)))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (x :num))
-                             ((FVT :term->num->bool)
-                              ((i :num->term) (y :num))))))))
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term))) (p :form))))) (x :num)))
-                     ((FVT :term->num->bool) ((i :num->term) (y :num)))))
-                   (F :bool)) [31]
+                  (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+                   then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                   else x) IN
+                  FVT (i y)
+                  ==> F [31]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM SUBST_ALL_TAC),4,10,9,13,15,16;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC (funpow 2 LAND_CONV) [SYM th])),4,7,10,9,13,15,31;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),4,7,10,9,13,14;
-              ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                (z:num) IN
-                (FVT:term->num->bool)
-                (if (y:num) = (x:num)
-                 then (V:num->term) (z:num)
-                 else (i:num->term) (y:num))) [32]
+              ~(y IN FVT t /\ z IN FVT (if y = x then V z else i y)) [32]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ASM_MESON_TAC []; ALL_TAC]),4,7,10,9,12;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),4,7,10,9,32;
-            (((~) :bool->bool)
-             ((((IN) :num->(num->bool)->bool) (z :num))
-              ((FVT :term->num->bool)
-               (((termsubst :(num->term)->term->term)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (t :term))))) [33]
+            ~(z IN FVT (termsubst ((x |-> V z) i) t)) [33]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [TERMSUBST_FVT; IN_ELIM_THM; NOT_EXISTS_THM]),4,7,10,9,11;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((=) :term->term->bool)
-                    (((termsubst :(num->term)->term->term)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (t :term))) (t' :term)))
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form)))
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :term->term->bool)
-                      ((((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term)) (x :num)))
-                     ((V :num->term) (z :num))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (z :num))
-                     ((FVT :term->num->bool) (t' :term))))))))))) [34]
+            ?q' t'.
+                termsubst ((x |-> V z) i) t = t' /\
+                formsubst ((x |-> V z) i) q = q' /\
+                (x |-> V z) i x = V z /\
+                ~(z IN FVT t') [34]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM1; termsubst; VALMOD_BASIC]),4,7,10,9,33;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :term->term->bool)
-                        ((((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term)) (x :num)))
-                       ((V :num->term) (z :num))))
-                     ((((=) :term->term->bool)
-                       (((termsubst :(num->term)->term->term)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (t :term))) (t' :term))))
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [35]
+            ?q' t'.
+                (((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [35]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
   [TAUT (parse_term "((a /\\ b) /\\ c) /\\ d <=> b /\\ c /\\ a /\\ d")]),4,7,10,9,34;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :term->term->bool)
-                          ((((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term)) (x :num)))
-                         ((V :num->term) (z :num))))
-                       ((((=) :term->term->bool)
-                         (((termsubst :(num->term)->term->term)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (t :term))) (t' :term))))
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (q :form))) (q' :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((=) :form->form->bool)
-                       ((((<<) :term->term->form)
-                         ((((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term)) (x :num)))
-                        (((termsubst :(num->term)->term->term)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (t :term))))
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (z :num))) (t' :term))))
-                    ((((=) :form->form->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (z :num)))
-                         (i :num->term))) (q :form))) (q' :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [36]
+            ?q' t'.
+                (((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q' \/
+                 (x |-> V z) i x << termsubst ((x |-> V z) i) t =
+                 V z <<= t' /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [36]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [form_DISTINCT]),4,7,10,9,35;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [formsubst; form_INJ; termsubst]),4,7,10,9,36;
-          (((!) :(term->bool)->bool)
-           (\(t :term).
-            (((!) :(form->bool)->bool)
-             (\(q :form).
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))
-               ((((==>) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((-->) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((-->) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((-->) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (z :num))
-                       ((FVT :term->num->bool) (t :term))))))))))))))) [37]
+          !t q.
+              ~(x IN FVT t)
+              ==> p = V x <<= t --> q
+              ==> (?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                       ~(z IN FVT t)) [37]
           proof
             let t be term;
             let q be form;
-            assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [38];
-            assume ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))) [39];
-            (((!) :(num->bool)->bool)
-             (\(y :num).
-              (((~) :bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (y :num))
-                  ((FVT :term->num->bool) (t :term))))
-                ((((IN) :num->(num->bool)->bool) (z :num))
-                 ((FVT :term->num->bool)
-                  ((((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term)) (y :num)))))))) [40]
+            assume ~(x IN FVT t) [38];
+            assume p = V x <<= t --> q [39];
+            !y. ~(y IN FVT t /\ z IN FVT ((x |-> V z) i y)) [40]
             proof
               let y be num;
-              ~((y:num) = (x:num))
-              ==> ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                    (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))) [41]
+              ~(y = x) ==> ~(y IN FVT t /\ z IN FVT (i y)) [41]
               proof
-                assume ~((y:num) = (x:num)) [42];
-                (y:num) IN (FVT:term->num->bool) (t:term)
-                ==> (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))
-                ==> (F:bool) [43]
+                assume ~(y = x) [42];
+                y IN FVT t ==> z IN FVT (i y) ==> F [43]
                 proof
-                  assume (y:num) IN (FVT:term->num->bool) (t:term) [44];
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (y :num))
-                     ((FVT :term->num->bool) (t :term))))
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (y :num)) (x :num))))
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term)))))
-                     ((((==>) :bool->bool->bool)
-                       (((!) :((num->term)->bool)->bool)
-                        (\(v :num->term).
-                         (((!) :(num->bool)->bool)
-                          (\(n :num).
-                           (((!) :(bool->bool)->bool)
-                            (\(b :bool).
-                             ((((==>) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool)) (n :num))
-                                ((((-->) :form->form->form)
-                                  ((((<<=) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool)) (n :num))
-                               (((formsubst :(num->term)->form->form)
-                                 (v :num->term))
-                                ((((-->) :form->form->form)
-                                  ((((<<=) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))))))))))
-                      ((((==>) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool)
-                          ((((COND :bool->num->num->num)
-                             (((?) :(num->bool)->bool)
-                              (\(y :num).
-                               ((((/\) :bool->bool->bool)
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((FV :form->num->bool)
-                                     ((((-->) :form->form->form)
-                                       ((((<<=) :term->term->form)
-                                         ((V :num->term) (x :num)))
-                                        (t :term))) (q :form))))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x :num))
-                                 ((FVT :term->num->bool)
-                                  ((i :num->term) (y :num))))))))
-                            ((VARIANT :(num->bool)->num)
-                             ((FV :form->num->bool)
-                              (((formsubst :(num->term)->form->form)
-                                (((((|->) :num->term->(num->term)->num->term)
-                                   (x :num)) ((V :num->term) (x :num)))
-                                 (i :num->term)))
-                               ((((-->) :form->form->form)
-                                 ((((<<=) :term->term->form)
-                                   ((V :num->term) (x :num)))
-                                  (t :term))) (q :form)))))) (x :num)))
-                         ((FVT :term->num->bool)
-                          ((i :num->term) (y :num))))) (F :bool)))))) [45]
+                  assume y IN FVT t [44];
+                  y IN FVT t
+                  ==> ~(y = x)
+                  ==> ~(x IN FVT t)
+                  ==> (!v n b.
+                           sigmapi b n (V x <<= t --> q)
+                           ==> sigmapi b n
+                               (formsubst v (V x <<= t --> q)))
+                  ==> (if ?y.
+                              y IN FV (V x <<= t --> q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t --> q)))
+                       else x) IN
+                      FVT (i y)
+                  ==> F [45]
                   proof
-                    assume (y:num) IN (FVT:term->num->bool) (t:term) [46];
-                    assume ~((y:num) = (x:num)) [47];
-                    assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [48];
-                    assume (((!) :((num->term)->bool)->bool)
-                            (\(v :num->term).
-                             (((!) :(num->bool)->bool)
-                              (\(n :num).
-                               (((!) :(bool->bool)->bool)
-                                (\(b :bool).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (b :bool)) (n :num))
-                                    ((((-->) :form->form->form)
-                                      ((((<<=) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (b :bool)) (n :num))
-                                   (((formsubst :(num->term)->form->form)
-                                     (v :num->term))
-                                    ((((-->) :form->form->form)
-                                      ((((<<=) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))))))))) [49];
-                    ((((==>) :bool->bool->bool)
-                      (((?) :(num->bool)->bool)
-                       (\(y :num).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool) (y :num))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((FVT :term->num->bool) (t :term)))))
-                           ((((/\) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool) (y :num))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((FV :form->num->bool) (q :form))))))
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool)
-                           ((i :num->term) (y :num))))))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool)
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term)))
-                           ((((-->) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))))
-                       ((FVT :term->num->bool)
-                        ((i :num->term) (y :num)))))) [50]
+                    assume y IN FVT t [46];
+                    assume ~(y = x) [47];
+                    assume ~(x IN FVT t) [48];
+                    assume !v n b.
+                               sigmapi b n (V x <<= t --> q)
+                               ==> sigmapi b n
+                                   (formsubst v (V x <<= t --> q)) [49];
+                    (?y.
+                         (~(y = x) /\ y IN FVT t \/
+                          ~(y = x) /\ y IN FV q) /\
+                         x IN FVT (i y))
+                    ==> ~(VARIANT
+                          (FV
+                          (formsubst ((x |-> V x) i) (V x <<= t --> q))) IN
+                          FVT (i y)) [50]
                     proof
-                      assume ?(y:num).
-                                 (~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FVT:term->num->bool) (t:term) \/
-                                  ~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FV:form->num->bool) (q:form)) /\
-                                 (x:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [51];
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))))) [52]
+                      assume ?y.
+                                 (~(y = x) /\ y IN FVT t \/
+                                  ~(y = x) /\ y IN FV q) /\
+                                 x IN FVT (i y) [51];
+                      !u.
+                          u IN FVT (i y)
+                          ==> (?y.
+                                   y IN
+                                   (FVT (V x) UNION FVT t) UNION FV q /\
+                                   u IN FVT ((x |-> V x) i y)) [52]
                       proof
                         let u be num;
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))) [53]
+                        u IN FVT (i y)
+                        ==> (?y.
+                                 y IN
+                                 (FVT (V x) UNION FVT t) UNION FV q /\
+                                 u IN FVT ((x |-> V x) i y)) [53]
                         proof
-                          assume (u:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [54];
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                               ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                 ((FVT :term->num->bool)
-                                  ((V :num->term) (x :num))))
-                                ((FVT :term->num->bool) (t :term))))
-                              ((FV :form->num->bool) (q :form)))))
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FVT :term->num->bool)
-                             ((((((|->) :num->term->(num->term)->num->term)
-                                 (x :num)) ((V :num->term) (x :num)))
-                               (i :num->term)) (y :num))))) [55]
+                          assume u IN FVT (i y) [54];
+                          y IN (FVT (V x) UNION FVT t) UNION FV q /\
+                          u IN FVT ((x |-> V x) i y) [55]
                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [valmod; IN_UNION]),49,48,47,46,51,54;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "y:num")),49,48,47,46,51,54,55;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),49,48,47,46,51,53;
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FV :form->num->bool)
-                             (((formsubst :(num->term)->form->form)
-                               (((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)))
-                              ((((-->) :form->form->form)
-                                ((((<<=) :term->term->form)
-                                  ((V :num->term) (x :num))) (t :term)))
-                               (q :form)))))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))))) [56]
+                      !u.
+                          ~(u IN
+                            FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t --> q)))
+                          ==> ~(u IN FVT (i y)) [56]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTRAPOS_THM; FORMSUBST_FV; IN_ELIM_THM; FV]),49,48,47,46,51,52;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "W\n  (fun (asl, w) ->\n     let t = lhand (rand w) in\n     then_ (MP_TAC (SPEC (rand (rand t)) VARIANT_THM))\n       (SPEC_TAC (t, (parse_term \"u:num\"))))"),49,48,47,46,51,56;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((\/) :bool->bool->bool)
-                                ((((/\) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool) (y :num))
-                                    (x :num))))
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((FVT :term->num->bool) (t :term)))))
-                               ((((/\) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (y :num))
-                                 ((FV :form->num->bool) (q :form))))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((-->) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [57]
+                    ~((if ?y.
+                              (~(y = x) /\ y IN FVT t \/
+                               ~(y = x) /\ y IN FV q) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t --> q)))
+                       else x) IN
+                      FVT (i y)) [57]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []]),49,48,47,46,50;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((\/) :bool->bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num)))
-                                 ((((\/) :bool->bool->bool)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (y :num))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (y :num))
-                                   ((FV :form->num->bool) (q :form))))))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool) (y :num))
-                                 (x :num)))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((-->) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [58]
+                    ~((if ?y.
+                              ((y = x \/ y IN FVT t \/ y IN FV q) /\
+                               ~(y = x)) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t --> q)))
+                       else x) IN
+                      FVT (i y)) [58]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
   [TAUT (parse_term "(a \\/ b \\/ c) /\\ ~a <=> ~a /\\ b \\/ ~a /\\ c")]),49,48,47,46,57;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (y :num))
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                   ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                     ((((INSERT) :num->(num->bool)->num->bool)
-                                       (x :num)) (EMPTY :num->bool)))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((FV :form->num->bool) (q :form))))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((-->) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [59]
+                    ~((if ?y.
+                              y IN
+                              (({x} UNION FVT t) UNION FV q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t --> q)))
+                       else x) IN
+                      FVT (i y)) [59]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_DELETE; IN_UNION; IN_SING; GSYM DISJ_ASSOC]),49,48,47,46,58;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FV; FVT]),49,48,47,46,59;
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool)
-                      ((((COND :bool->num->num->num)
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((FV :form->num->bool) (p :form)))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (x :num))
-                             ((FVT :term->num->bool)
-                              ((i :num->term) (y :num))))))))
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term))) (p :form))))) (x :num)))
-                     ((FVT :term->num->bool) ((i :num->term) (y :num)))))
-                   (F :bool)) [60]
+                  (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+                   then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                   else x) IN
+                  FVT (i y)
+                  ==> F [60]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM SUBST_ALL_TAC),4,39,38,42,44,45;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC (funpow 2 LAND_CONV) [SYM th])),4,7,39,38,42,44,60;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),4,7,39,38,42,43;
-              ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                (z:num) IN
-                (FVT:term->num->bool)
-                (if (y:num) = (x:num)
-                 then (V:num->term) (z:num)
-                 else (i:num->term) (y:num))) [61]
+              ~(y IN FVT t /\ z IN FVT (if y = x then V z else i y)) [61]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ASM_MESON_TAC []; ALL_TAC]),4,7,39,38,41;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),4,7,39,38,61;
-            (((~) :bool->bool)
-             ((((IN) :num->(num->bool)->bool) (z :num))
-              ((FVT :term->num->bool)
-               (((termsubst :(num->term)->term->term)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (t :term))))) [62]
+            ~(z IN FVT (termsubst ((x |-> V z) i) t)) [62]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [TERMSUBST_FVT; IN_ELIM_THM; NOT_EXISTS_THM]),4,7,39,38,40;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((=) :term->term->bool)
-                    (((termsubst :(num->term)->term->term)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (t :term))) (t' :term)))
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form)))
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :term->term->bool)
-                      ((((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term)) (x :num)))
-                     ((V :num->term) (z :num))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (z :num))
-                     ((FVT :term->num->bool) (t' :term))))))))))) [63]
+            ?q' t'.
+                termsubst ((x |-> V z) i) t = t' /\
+                formsubst ((x |-> V z) i) q = q' /\
+                (x |-> V z) i x = V z /\
+                ~(z IN FVT t') [63]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM1; termsubst; VALMOD_BASIC]),4,7,39,38,62;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :term->term->bool)
-                        ((((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term)) (x :num)))
-                       ((V :num->term) (z :num))))
-                     ((((=) :term->term->bool)
-                       (((termsubst :(num->term)->term->term)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (t :term))) (t' :term))))
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [64]
+            ?q' t'.
+                (((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [64]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
   [TAUT (parse_term "((a /\\ b) /\\ c) /\\ d <=> b /\\ c /\\ a /\\ d")]),4,7,39,38,63;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        ((((<<=) :term->term->form)
-                          ((((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term)) (x :num)))
-                         (((termsubst :(num->term)->term->term)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (t :term))))
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (z :num))) (t' :term))))
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (q :form))) (q' :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       ((((=) :term->term->bool)
-                         ((((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term)) (x :num)))
-                        ((V :num->term) (z :num))))
-                      ((((=) :term->term->bool)
-                        (((termsubst :(num->term)->term->term)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (t :term))) (t' :term))))
-                    ((((=) :form->form->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (z :num)))
-                         (i :num->term))) (q :form))) (q' :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [65]
+            ?q' t'.
+                ((x |-> V z) i x <<= termsubst ((x |-> V z) i) t =
+                 V z << t' /\
+                 formsubst ((x |-> V z) i) q = q' \/
+                 ((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [65]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [form_DISTINCT]),4,7,39,38,64;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [formsubst; form_INJ; termsubst]),4,7,39,38,65;
-          ((((==>) :bool->bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((-->) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((-->) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term))))))))))
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (p :form)))
-                    ((((-->) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (z :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool)
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (p :form)))
-                   ((((-->) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (z :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (z :num))
-                  ((FVT :term->num->bool) (t :term)))))))))) [66]
+          (?q t.
+               (p = V x << t --> q \/ p = V x <<= t --> q) /\
+               ~(x IN FVT t))
+          ==> (?q t.
+                   (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                    formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                   ~(z IN FVT t)) [66]
             by MIZ3_HOL_BRANCHES [""; ""] 2 (STRIP_TAC),4,7,8,37;
-          ((((/\) :bool->bool->bool)
-            ((((==>) :bool->bool->bool)
-              (((?) :(form->bool)->bool)
-               (\(q :form).
-                (((?) :(term->bool)->bool)
-                 (\(t :term).
-                  ((((/\) :bool->bool->bool)
-                    ((((\/) :bool->bool->bool)
-                      ((((=) :form->form->bool) (p :form))
-                       ((((-->) :form->form->form)
-                         ((((<<) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form))))
-                     ((((=) :form->form->bool) (p :form))
-                      ((((-->) :form->form->form)
-                        ((((<<=) :term->term->form)
-                          ((V :num->term) (x :num))) (t :term)))
-                       (q :form)))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (x :num))
-                     ((FVT :term->num->bool) (t :term))))))))))
-             (((?) :(form->bool)->bool)
-              (\(q :form).
-               (((?) :(term->bool)->bool)
-                (\(t :term).
-                 ((((/\) :bool->bool->bool)
-                   ((((\/) :bool->bool->bool)
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (p :form)))
-                      ((((-->) :form->form->form)
-                        ((((<<) :term->term->form)
-                          ((V :num->term) (z :num))) (t :term)))
-                       (q :form))))
-                    ((((=) :form->form->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (z :num)))
-                         (i :num->term))) (p :form)))
-                     ((((-->) :form->form->form)
-                       ((((<<=) :term->term->form)
-                         ((V :num->term) (z :num))) (t :term)))
-                      (q :form)))))
-                  (((~) :bool->bool)
-                   ((((IN) :num->(num->bool)->bool) (z :num))
-                    ((FVT :term->num->bool) (t :term)))))))))))
-           ((((/\) :bool->bool->bool)
-             ((((==>) :bool->bool->bool)
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p :form)))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form)))))
-            ((((/\) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))))
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (p :form)))))) [67]
+          ((?q t.
+                (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                ~(x IN FVT t))
+           ==> (?q t.
+                    (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                     formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                    ~(z IN FVT t))) /\
+          (sigmapi b n p ==> sigmapi b n (formsubst ((x |-> V z) i) p)) /\
+          (2 <= n /\ sigmapi (~b) (n - 1) p
+           ==> 2 <= n /\
+               sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p)) /\
+          (2 <= n /\ sigmapi (~b) (n - 1) p ==> sigmapi b n p) [67]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
   [SIGMAPI_MONO_LEMMA; ARITH_RULE (parse_term "2 <= n ==> ~(n = 0)")]),4,7,66;
-          ((((==>) :bool->bool->bool)
-            ((((COND :bool->bool->bool->bool)
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((-->) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term))))))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (p :form)))
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (n :num)))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool)))
-                ((((-) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (p :form)))))
-           ((((COND :bool->bool->bool->bool)
-              (((?) :(form->bool)->bool)
-               (\(q :form).
-                (((?) :(term->bool)->bool)
-                 (\(t :term).
-                  ((((/\) :bool->bool->bool)
-                    ((((\/) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        (((formsubst :(num->term)->form->form)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (p :form)))
-                       ((((-->) :form->form->form)
-                         ((((<<) :term->term->form)
-                           ((V :num->term) (z :num))) (t :term)))
-                        (q :form))))
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (p :form)))
-                      ((((-->) :form->form->form)
-                        ((((<<=) :term->term->form)
-                          ((V :num->term) (z :num))) (t :term)))
-                       (q :form)))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (z :num))
-                     ((FVT :term->num->bool) (t :term))))))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (((formsubst :(num->term)->form->form)
-                (((((|->) :num->term->(num->term)->num->term) (x :num))
-                  ((V :num->term) (z :num))) (i :num->term)))
-               (p :form))))
-            ((((/\) :bool->bool->bool)
-              ((((<=) :num->num->bool)
-                ((NUMERAL :num->num)
-                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (n :num)))
-             ((((sigmapi :bool->num->form->bool)
-                (((~) :bool->bool) (b :bool)))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((formsubst :(num->term)->form->form)
-                (((((|->) :num->term->(num->term)->num->term) (x :num))
-                  ((V :num->term) (z :num))) (i :num->term)))
-               (p :form)))))) [68]
+          (if ?q t.
+                  (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                  ~(x IN FVT t)
+           then sigmapi b n p
+           else 2 <= n /\ sigmapi (~b) (n - 1) p)
+          ==> (if ?q t.
+                      (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                       formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                      ~(z IN FVT t)
+               then sigmapi b n (formsubst ((x |-> V z) i) p)
+               else 2 <= n /\
+                    sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p)) [68]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC
   (TAUT
      (parse_term
         "(p ==> p') /\\ (x ==> x') /\\ (y ==> y') /\\ (y ==> x)\n    ==> (if p then x else y) ==> (if p' then x' else y')"))),4,7,67;
-          ((((==>) :bool->bool->bool)
-            ((((\/) :bool->bool->bool) (b :bool))
-             ((((=) :num->num->bool) (n :num))
-              ((NUMERAL :num->num) (_0 :num)))))
-           ((((==>) :bool->bool->bool)
-             ((((COND :bool->bool->bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool) (p :form))
-                         ((((-->) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool) (t :term))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p :form)))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (n :num)))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (p :form)))))
-            ((((COND :bool->bool->bool->bool)
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((-->) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool)
-                        (((formsubst :(num->term)->form->form)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (p :form)))
-                       ((((-->) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (z :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (z :num))
-                      ((FVT :term->num->bool) (t :term))))))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (n :num)))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool)))
-                ((((-) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))))) [69]
+          b \/ n = 0
+          ==> (if ?q t.
+                      (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                      ~(x IN FVT t)
+               then sigmapi b n p
+               else 2 <= n /\ sigmapi (~b) (n - 1) p)
+          ==> (if ?q t.
+                      (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                       formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                      ~(z IN FVT t)
+               then sigmapi b n (formsubst ((x |-> V z) i) p)
+               else 2 <= n /\
+                    sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p)) [69]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,7,68;
-          (((!) :(term->bool)->bool)
-           (\(t :term).
-            (((!) :(form->bool)->bool)
-             (\(q :form).
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))
-               ((((==>) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((&&) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((&&) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (z :num))
-                       ((FVT :term->num->bool) (t :term))))))))))))))) [70]
+          !t q.
+              ~(x IN FVT t)
+              ==> p = V x << t && q
+              ==> (?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t && q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                       ~(z IN FVT t)) [70]
           proof
             let t be term;
             let q be form;
-            assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [71];
-            assume ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))) [72];
-            (((!) :(num->bool)->bool)
-             (\(y :num).
-              (((~) :bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (y :num))
-                  ((FVT :term->num->bool) (t :term))))
-                ((((IN) :num->(num->bool)->bool) (z :num))
-                 ((FVT :term->num->bool)
-                  ((((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term)) (y :num)))))))) [73]
+            assume ~(x IN FVT t) [71];
+            assume p = V x << t && q [72];
+            !y. ~(y IN FVT t /\ z IN FVT ((x |-> V z) i y)) [73]
             proof
               let y be num;
-              ~((y:num) = (x:num))
-              ==> ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                    (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))) [74]
+              ~(y = x) ==> ~(y IN FVT t /\ z IN FVT (i y)) [74]
               proof
-                assume ~((y:num) = (x:num)) [75];
-                (y:num) IN (FVT:term->num->bool) (t:term)
-                ==> (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))
-                ==> (F:bool) [76]
+                assume ~(y = x) [75];
+                y IN FVT t ==> z IN FVT (i y) ==> F [76]
                 proof
-                  assume (y:num) IN (FVT:term->num->bool) (t:term) [77];
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (y :num))
-                     ((FVT :term->num->bool) (t :term))))
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (y :num)) (x :num))))
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term)))))
-                     ((((==>) :bool->bool->bool)
-                       (((!) :((num->term)->bool)->bool)
-                        (\(v :num->term).
-                         (((!) :(num->bool)->bool)
-                          (\(n :num).
-                           (((!) :(bool->bool)->bool)
-                            (\(b :bool).
-                             ((((==>) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool)) (n :num))
-                                ((((&&) :form->form->form)
-                                  ((((<<) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool)) (n :num))
-                               (((formsubst :(num->term)->form->form)
-                                 (v :num->term))
-                                ((((&&) :form->form->form)
-                                  ((((<<) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))))))))))
-                      ((((==>) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool)
-                          ((((COND :bool->num->num->num)
-                             (((?) :(num->bool)->bool)
-                              (\(y :num).
-                               ((((/\) :bool->bool->bool)
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((FV :form->num->bool)
-                                     ((((&&) :form->form->form)
-                                       ((((<<) :term->term->form)
-                                         ((V :num->term) (x :num)))
-                                        (t :term))) (q :form))))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x :num))
-                                 ((FVT :term->num->bool)
-                                  ((i :num->term) (y :num))))))))
-                            ((VARIANT :(num->bool)->num)
-                             ((FV :form->num->bool)
-                              (((formsubst :(num->term)->form->form)
-                                (((((|->) :num->term->(num->term)->num->term)
-                                   (x :num)) ((V :num->term) (x :num)))
-                                 (i :num->term)))
-                               ((((&&) :form->form->form)
-                                 ((((<<) :term->term->form)
-                                   ((V :num->term) (x :num)))
-                                  (t :term))) (q :form)))))) (x :num)))
-                         ((FVT :term->num->bool)
-                          ((i :num->term) (y :num))))) (F :bool)))))) [78]
+                  assume y IN FVT t [77];
+                  y IN FVT t
+                  ==> ~(y = x)
+                  ==> ~(x IN FVT t)
+                  ==> (!v n b.
+                           sigmapi b n (V x << t && q)
+                           ==> sigmapi b n
+                               (formsubst v (V x << t && q)))
+                  ==> (if ?y.
+                              y IN FV (V x << t && q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i) (V x << t && q)))
+                       else x) IN
+                      FVT (i y)
+                  ==> F [78]
                   proof
-                    assume (y:num) IN (FVT:term->num->bool) (t:term) [79];
-                    assume ~((y:num) = (x:num)) [80];
-                    assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [81];
-                    assume (((!) :((num->term)->bool)->bool)
-                            (\(v :num->term).
-                             (((!) :(num->bool)->bool)
-                              (\(n :num).
-                               (((!) :(bool->bool)->bool)
-                                (\(b :bool).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (b :bool)) (n :num))
-                                    ((((&&) :form->form->form)
-                                      ((((<<) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (b :bool)) (n :num))
-                                   (((formsubst :(num->term)->form->form)
-                                     (v :num->term))
-                                    ((((&&) :form->form->form)
-                                      ((((<<) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))))))))) [82];
-                    ((((==>) :bool->bool->bool)
-                      (((?) :(num->bool)->bool)
-                       (\(y :num).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool) (y :num))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((FVT :term->num->bool) (t :term)))))
-                           ((((/\) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool) (y :num))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((FV :form->num->bool) (q :form))))))
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool)
-                           ((i :num->term) (y :num))))))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool)
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term)))
-                           ((((&&) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))))
-                       ((FVT :term->num->bool)
-                        ((i :num->term) (y :num)))))) [83]
+                    assume y IN FVT t [79];
+                    assume ~(y = x) [80];
+                    assume ~(x IN FVT t) [81];
+                    assume !v n b.
+                               sigmapi b n (V x << t && q)
+                               ==> sigmapi b n
+                                   (formsubst v (V x << t && q)) [82];
+                    (?y.
+                         (~(y = x) /\ y IN FVT t \/
+                          ~(y = x) /\ y IN FV q) /\
+                         x IN FVT (i y))
+                    ==> ~(VARIANT
+                          (FV
+                          (formsubst ((x |-> V x) i) (V x << t && q))) IN
+                          FVT (i y)) [83]
                     proof
-                      assume ?(y:num).
-                                 (~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FVT:term->num->bool) (t:term) \/
-                                  ~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FV:form->num->bool) (q:form)) /\
-                                 (x:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [84];
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))))) [85]
+                      assume ?y.
+                                 (~(y = x) /\ y IN FVT t \/
+                                  ~(y = x) /\ y IN FV q) /\
+                                 x IN FVT (i y) [84];
+                      !u.
+                          u IN FVT (i y)
+                          ==> (?y.
+                                   y IN
+                                   (FVT (V x) UNION FVT t) UNION FV q /\
+                                   u IN FVT ((x |-> V x) i y)) [85]
                       proof
                         let u be num;
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))) [86]
+                        u IN FVT (i y)
+                        ==> (?y.
+                                 y IN
+                                 (FVT (V x) UNION FVT t) UNION FV q /\
+                                 u IN FVT ((x |-> V x) i y)) [86]
                         proof
-                          assume (u:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [87];
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                               ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                 ((FVT :term->num->bool)
-                                  ((V :num->term) (x :num))))
-                                ((FVT :term->num->bool) (t :term))))
-                              ((FV :form->num->bool) (q :form)))))
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FVT :term->num->bool)
-                             ((((((|->) :num->term->(num->term)->num->term)
-                                 (x :num)) ((V :num->term) (x :num)))
-                               (i :num->term)) (y :num))))) [88]
+                          assume u IN FVT (i y) [87];
+                          y IN (FVT (V x) UNION FVT t) UNION FV q /\
+                          u IN FVT ((x |-> V x) i y) [88]
                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [valmod; IN_UNION]),82,81,80,79,84,87;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "y:num")),82,81,80,79,84,87,88;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),82,81,80,79,84,86;
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FV :form->num->bool)
-                             (((formsubst :(num->term)->form->form)
-                               (((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)))
-                              ((((&&) :form->form->form)
-                                ((((<<) :term->term->form)
-                                  ((V :num->term) (x :num))) (t :term)))
-                               (q :form)))))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))))) [89]
+                      !u.
+                          ~(u IN
+                            FV
+                            (formsubst ((x |-> V x) i) (V x << t && q)))
+                          ==> ~(u IN FVT (i y)) [89]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTRAPOS_THM; FORMSUBST_FV; IN_ELIM_THM; FV]),82,81,80,79,84,85;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "W\n  (fun (asl, w) ->\n     let t = lhand (rand w) in\n     then_ (MP_TAC (SPEC (rand (rand t)) VARIANT_THM))\n       (SPEC_TAC (t, (parse_term \"u:num\"))))"),82,81,80,79,84,89;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((\/) :bool->bool->bool)
-                                ((((/\) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool) (y :num))
-                                    (x :num))))
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((FVT :term->num->bool) (t :term)))))
-                               ((((/\) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (y :num))
-                                 ((FV :form->num->bool) (q :form))))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((&&) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [90]
+                    ~((if ?y.
+                              (~(y = x) /\ y IN FVT t \/
+                               ~(y = x) /\ y IN FV q) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i) (V x << t && q)))
+                       else x) IN
+                      FVT (i y)) [90]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []]),82,81,80,79,83;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((\/) :bool->bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num)))
-                                 ((((\/) :bool->bool->bool)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (y :num))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (y :num))
-                                   ((FV :form->num->bool) (q :form))))))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool) (y :num))
-                                 (x :num)))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((&&) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [91]
+                    ~((if ?y.
+                              ((y = x \/ y IN FVT t \/ y IN FV q) /\
+                               ~(y = x)) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i) (V x << t && q)))
+                       else x) IN
+                      FVT (i y)) [91]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
   [TAUT (parse_term "(a \\/ b \\/ c) /\\ ~a <=> ~a /\\ b \\/ ~a /\\ c")]),82,81,80,79,90;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (y :num))
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                   ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                     ((((INSERT) :num->(num->bool)->num->bool)
-                                       (x :num)) (EMPTY :num->bool)))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((FV :form->num->bool) (q :form))))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((&&) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [92]
+                    ~((if ?y.
+                              y IN
+                              (({x} UNION FVT t) UNION FV q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i) (V x << t && q)))
+                       else x) IN
+                      FVT (i y)) [92]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_DELETE; IN_UNION; IN_SING; GSYM DISJ_ASSOC]),82,81,80,79,91;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FV; FVT]),82,81,80,79,92;
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool)
-                      ((((COND :bool->num->num->num)
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((FV :form->num->bool) (p :form)))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (x :num))
-                             ((FVT :term->num->bool)
-                              ((i :num->term) (y :num))))))))
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term))) (p :form))))) (x :num)))
-                     ((FVT :term->num->bool) ((i :num->term) (y :num)))))
-                   (F :bool)) [93]
+                  (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+                   then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                   else x) IN
+                  FVT (i y)
+                  ==> F [93]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM SUBST_ALL_TAC),4,72,71,75,77,78;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC (funpow 2 LAND_CONV) [SYM th])),4,7,72,71,75,77,93;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),4,7,72,71,75,76;
-              ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                (z:num) IN
-                (FVT:term->num->bool)
-                (if (y:num) = (x:num)
-                 then (V:num->term) (z:num)
-                 else (i:num->term) (y:num))) [94]
+              ~(y IN FVT t /\ z IN FVT (if y = x then V z else i y)) [94]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ASM_MESON_TAC []; ALL_TAC]),4,7,72,71,74;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),4,7,72,71,94;
-            (((~) :bool->bool)
-             ((((IN) :num->(num->bool)->bool) (z :num))
-              ((FVT :term->num->bool)
-               (((termsubst :(num->term)->term->term)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (t :term))))) [95]
+            ~(z IN FVT (termsubst ((x |-> V z) i) t)) [95]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [TERMSUBST_FVT; IN_ELIM_THM; NOT_EXISTS_THM]),4,7,72,71,73;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((=) :term->term->bool)
-                    (((termsubst :(num->term)->term->term)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (t :term))) (t' :term)))
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form)))
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :term->term->bool)
-                      ((((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term)) (x :num)))
-                     ((V :num->term) (z :num))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (z :num))
-                     ((FVT :term->num->bool) (t' :term))))))))))) [96]
+            ?q' t'.
+                termsubst ((x |-> V z) i) t = t' /\
+                formsubst ((x |-> V z) i) q = q' /\
+                (x |-> V z) i x = V z /\
+                ~(z IN FVT t') [96]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM1; termsubst; VALMOD_BASIC]),4,7,72,71,95;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :term->term->bool)
-                        ((((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term)) (x :num)))
-                       ((V :num->term) (z :num))))
-                     ((((=) :term->term->bool)
-                       (((termsubst :(num->term)->term->term)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (t :term))) (t' :term))))
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [97]
+            ?q' t'.
+                (((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [97]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
   [TAUT (parse_term "((a /\\ b) /\\ c) /\\ d <=> b /\\ c /\\ a /\\ d")]),4,7,72,71,96;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((=) :term->term->bool)
-                          ((((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term)) (x :num)))
-                         ((V :num->term) (z :num))))
-                       ((((=) :term->term->bool)
-                         (((termsubst :(num->term)->term->term)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (t :term))) (t' :term))))
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (q :form))) (q' :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((=) :form->form->bool)
-                       ((((<<) :term->term->form)
-                         ((((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term)) (x :num)))
-                        (((termsubst :(num->term)->term->term)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (t :term))))
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (z :num))) (t' :term))))
-                    ((((=) :form->form->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (z :num)))
-                         (i :num->term))) (q :form))) (q' :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [98]
+            ?q' t'.
+                (((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q' \/
+                 (x |-> V z) i x << termsubst ((x |-> V z) i) t =
+                 V z <<= t' /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [98]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [form_DISTINCT]),4,7,72,71,97;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [formsubst; form_INJ; termsubst]),4,7,72,71,98;
-          (((!) :(term->bool)->bool)
-           (\(t :term).
-            (((!) :(form->bool)->bool)
-             (\(q :form).
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (x :num))
-                  ((FVT :term->num->bool) (t :term)))))
-               ((((==>) :bool->bool->bool)
-                 ((((=) :form->form->bool) (p :form))
-                  ((((&&) :form->form->form)
-                    ((((<<=) :term->term->form)
-                      ((V :num->term) (x :num))) (t :term))) (q :form))))
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((&&) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((&&) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (z :num))
-                       ((FVT :term->num->bool) (t :term))))))))))))))) [99]
+          !t q.
+              ~(x IN FVT t)
+              ==> p = V x <<= t && q
+              ==> (?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t && q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                       ~(z IN FVT t)) [99]
           proof
             let t be term;
             let q be form;
-            assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [100];
-            assume ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form))) [101];
-            (((!) :(num->bool)->bool)
-             (\(y :num).
-              (((~) :bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (y :num))
-                  ((FVT :term->num->bool) (t :term))))
-                ((((IN) :num->(num->bool)->bool) (z :num))
-                 ((FVT :term->num->bool)
-                  ((((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term)) (y :num)))))))) [102]
+            assume ~(x IN FVT t) [100];
+            assume p = V x <<= t && q [101];
+            !y. ~(y IN FVT t /\ z IN FVT ((x |-> V z) i y)) [102]
             proof
               let y be num;
-              ~((y:num) = (x:num))
-              ==> ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                    (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))) [103]
+              ~(y = x) ==> ~(y IN FVT t /\ z IN FVT (i y)) [103]
               proof
-                assume ~((y:num) = (x:num)) [104];
-                (y:num) IN (FVT:term->num->bool) (t:term)
-                ==> (z:num) IN
-                    (FVT:term->num->bool) ((i:num->term) (y:num))
-                ==> (F:bool) [105]
+                assume ~(y = x) [104];
+                y IN FVT t ==> z IN FVT (i y) ==> F [105]
                 proof
-                  assume (y:num) IN (FVT:term->num->bool) (t:term) [106];
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (y :num))
-                     ((FVT :term->num->bool) (t :term))))
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (y :num)) (x :num))))
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term)))))
-                     ((((==>) :bool->bool->bool)
-                       (((!) :((num->term)->bool)->bool)
-                        (\(v :num->term).
-                         (((!) :(num->bool)->bool)
-                          (\(n :num).
-                           (((!) :(bool->bool)->bool)
-                            (\(b :bool).
-                             ((((==>) :bool->bool->bool)
-                               ((((sigmapi :bool->num->form->bool)
-                                  (b :bool)) (n :num))
-                                ((((&&) :form->form->form)
-                                  ((((<<=) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))
-                              ((((sigmapi :bool->num->form->bool)
-                                 (b :bool)) (n :num))
-                               (((formsubst :(num->term)->form->form)
-                                 (v :num->term))
-                                ((((&&) :form->form->form)
-                                  ((((<<=) :term->term->form)
-                                    ((V :num->term) (x :num)))
-                                   (t :term))) (q :form))))))))))))
-                      ((((==>) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool)
-                          ((((COND :bool->num->num->num)
-                             (((?) :(num->bool)->bool)
-                              (\(y :num).
-                               ((((/\) :bool->bool->bool)
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((FV :form->num->bool)
-                                     ((((&&) :form->form->form)
-                                       ((((<<=) :term->term->form)
-                                         ((V :num->term) (x :num)))
-                                        (t :term))) (q :form))))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x :num))
-                                 ((FVT :term->num->bool)
-                                  ((i :num->term) (y :num))))))))
-                            ((VARIANT :(num->bool)->num)
-                             ((FV :form->num->bool)
-                              (((formsubst :(num->term)->form->form)
-                                (((((|->) :num->term->(num->term)->num->term)
-                                   (x :num)) ((V :num->term) (x :num)))
-                                 (i :num->term)))
-                               ((((&&) :form->form->form)
-                                 ((((<<=) :term->term->form)
-                                   ((V :num->term) (x :num)))
-                                  (t :term))) (q :form)))))) (x :num)))
-                         ((FVT :term->num->bool)
-                          ((i :num->term) (y :num))))) (F :bool)))))) [107]
+                  assume y IN FVT t [106];
+                  y IN FVT t
+                  ==> ~(y = x)
+                  ==> ~(x IN FVT t)
+                  ==> (!v n b.
+                           sigmapi b n (V x <<= t && q)
+                           ==> sigmapi b n
+                               (formsubst v (V x <<= t && q)))
+                  ==> (if ?y.
+                              y IN FV (V x <<= t && q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t && q)))
+                       else x) IN
+                      FVT (i y)
+                  ==> F [107]
                   proof
-                    assume (y:num) IN (FVT:term->num->bool) (t:term) [108];
-                    assume ~((y:num) = (x:num)) [109];
-                    assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [110];
-                    assume (((!) :((num->term)->bool)->bool)
-                            (\(v :num->term).
-                             (((!) :(num->bool)->bool)
-                              (\(n :num).
-                               (((!) :(bool->bool)->bool)
-                                (\(b :bool).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((sigmapi :bool->num->form->bool)
-                                      (b :bool)) (n :num))
-                                    ((((&&) :form->form->form)
-                                      ((((<<=) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))
-                                  ((((sigmapi :bool->num->form->bool)
-                                     (b :bool)) (n :num))
-                                   (((formsubst :(num->term)->form->form)
-                                     (v :num->term))
-                                    ((((&&) :form->form->form)
-                                      ((((<<=) :term->term->form)
-                                        ((V :num->term) (x :num)))
-                                       (t :term))) (q :form))))))))))) [111];
-                    ((((==>) :bool->bool->bool)
-                      (((?) :(num->bool)->bool)
-                       (\(y :num).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool) (y :num))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((FVT :term->num->bool) (t :term)))))
-                           ((((/\) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool) (y :num))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((FV :form->num->bool) (q :form))))))
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool)
-                           ((i :num->term) (y :num))))))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool)
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term)))
-                           ((((&&) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))))
-                       ((FVT :term->num->bool)
-                        ((i :num->term) (y :num)))))) [112]
+                    assume y IN FVT t [108];
+                    assume ~(y = x) [109];
+                    assume ~(x IN FVT t) [110];
+                    assume !v n b.
+                               sigmapi b n (V x <<= t && q)
+                               ==> sigmapi b n
+                                   (formsubst v (V x <<= t && q)) [111];
+                    (?y.
+                         (~(y = x) /\ y IN FVT t \/
+                          ~(y = x) /\ y IN FV q) /\
+                         x IN FVT (i y))
+                    ==> ~(VARIANT
+                          (FV
+                          (formsubst ((x |-> V x) i) (V x <<= t && q))) IN
+                          FVT (i y)) [112]
                     proof
-                      assume ?(y:num).
-                                 (~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FVT:term->num->bool) (t:term) \/
-                                  ~((y:num) = (x:num)) /\
-                                  (y:num) IN
-                                  (FV:form->num->bool) (q:form)) /\
-                                 (x:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [113];
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))))) [114]
+                      assume ?y.
+                                 (~(y = x) /\ y IN FVT t \/
+                                  ~(y = x) /\ y IN FV q) /\
+                                 x IN FVT (i y) [113];
+                      !u.
+                          u IN FVT (i y)
+                          ==> (?y.
+                                   y IN
+                                   (FVT (V x) UNION FVT t) UNION FV q /\
+                                   u IN FVT ((x |-> V x) i y)) [114]
                       proof
                         let u be num;
-                        ((((==>) :bool->bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                  ((FVT :term->num->bool)
-                                   ((V :num->term) (x :num))))
-                                 ((FVT :term->num->bool) (t :term))))
-                               ((FV :form->num->bool) (q :form)))))
-                            ((((IN) :num->(num->bool)->bool) (u :num))
-                             ((FVT :term->num->bool)
-                              ((((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)) (y :num)))))))) [115]
+                        u IN FVT (i y)
+                        ==> (?y.
+                                 y IN
+                                 (FVT (V x) UNION FVT t) UNION FV q /\
+                                 u IN FVT ((x |-> V x) i y)) [115]
                         proof
-                          assume (u:num) IN
-                                 (FVT:term->num->bool)
-                                 ((i:num->term) (y:num)) [116];
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (y :num))
-                             ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                               ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                 ((FVT :term->num->bool)
-                                  ((V :num->term) (x :num))))
-                                ((FVT :term->num->bool) (t :term))))
-                              ((FV :form->num->bool) (q :form)))))
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FVT :term->num->bool)
-                             ((((((|->) :num->term->(num->term)->num->term)
-                                 (x :num)) ((V :num->term) (x :num)))
-                               (i :num->term)) (y :num))))) [117]
+                          assume u IN FVT (i y) [116];
+                          y IN (FVT (V x) UNION FVT t) UNION FV q /\
+                          u IN FVT ((x |-> V x) i y) [117]
                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [valmod; IN_UNION]),111,110,109,108,113,116;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "y:num")),111,110,109,108,113,116,117;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),111,110,109,108,113,115;
-                      (((!) :(num->bool)->bool)
-                       (\(u :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (u :num))
-                            ((FV :form->num->bool)
-                             (((formsubst :(num->term)->form->form)
-                               (((((|->) :num->term->(num->term)->num->term)
-                                  (x :num)) ((V :num->term) (x :num)))
-                                (i :num->term)))
-                              ((((&&) :form->form->form)
-                                ((((<<=) :term->term->form)
-                                  ((V :num->term) (x :num))) (t :term)))
-                               (q :form)))))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (u :num))
-                           ((FVT :term->num->bool)
-                            ((i :num->term) (y :num)))))))) [118]
+                      !u.
+                          ~(u IN
+                            FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t && q)))
+                          ==> ~(u IN FVT (i y)) [118]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTRAPOS_THM; FORMSUBST_FV; IN_ELIM_THM; FV]),111,110,109,108,113,114;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "W\n  (fun (asl, w) ->\n     let t = lhand (rand w) in\n     then_ (MP_TAC (SPEC (rand (rand t)) VARIANT_THM))\n       (SPEC_TAC (t, (parse_term \"u:num\"))))"),111,110,109,108,113,118;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((\/) :bool->bool->bool)
-                                ((((/\) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool) (y :num))
-                                    (x :num))))
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (y :num))
-                                  ((FVT :term->num->bool) (t :term)))))
-                               ((((/\) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num))))
-                                ((((IN) :num->(num->bool)->bool)
-                                  (y :num))
-                                 ((FV :form->num->bool) (q :form))))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((&&) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [119]
+                    ~((if ?y.
+                              (~(y = x) /\ y IN FVT t \/
+                               ~(y = x) /\ y IN FV q) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t && q)))
+                       else x) IN
+                      FVT (i y)) [119]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ALL_TAC; ASM_MESON_TAC []]),111,110,109,108,112;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((\/) :bool->bool->bool)
-                                  ((((=) :num->num->bool) (y :num))
-                                   (x :num)))
-                                 ((((\/) :bool->bool->bool)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (y :num))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (y :num))
-                                   ((FV :form->num->bool) (q :form))))))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool) (y :num))
-                                 (x :num)))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((&&) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [120]
+                    ~((if ?y.
+                              ((y = x \/ y IN FVT t \/ y IN FV q) /\
+                               ~(y = x)) /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t && q)))
+                       else x) IN
+                      FVT (i y)) [120]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
   [TAUT (parse_term "(a \\/ b \\/ c) /\\ ~a <=> ~a /\\ b \\/ ~a /\\ c")]),111,110,109,108,119;
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool)
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (y :num))
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                   ((((UNION) :(num->bool)->(num->bool)->num->bool)
-                                     ((((INSERT) :num->(num->bool)->num->bool)
-                                       (x :num)) (EMPTY :num->bool)))
-                                    ((FVT :term->num->bool) (t :term))))
-                                  ((FV :form->num->bool) (q :form))))
-                                (x :num))))
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((FVT :term->num->bool)
-                               ((i :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (x :num)))
-                              (i :num->term)))
-                            ((((&&) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))) (x :num)))
-                      ((FVT :term->num->bool)
-                       ((i :num->term) (y :num))))) [121]
+                    ~((if ?y.
+                              y IN
+                              (({x} UNION FVT t) UNION FV q) DELETE x /\
+                              x IN FVT (i y)
+                       then VARIANT
+                            (FV
+                            (formsubst ((x |-> V x) i)
+                            (V x <<= t && q)))
+                       else x) IN
+                      FVT (i y)) [121]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_DELETE; IN_UNION; IN_SING; GSYM DISJ_ASSOC]),111,110,109,108,120;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FV; FVT]),111,110,109,108,121;
-                  ((((==>) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool)
-                      ((((COND :bool->num->num->num)
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((FV :form->num->bool) (p :form)))
-                               (x :num))))
-                            ((((IN) :num->(num->bool)->bool) (x :num))
-                             ((FVT :term->num->bool)
-                              ((i :num->term) (y :num))))))))
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (x :num)))
-                             (i :num->term))) (p :form))))) (x :num)))
-                     ((FVT :term->num->bool) ((i :num->term) (y :num)))))
-                   (F :bool)) [122]
+                  (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+                   then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                   else x) IN
+                  FVT (i y)
+                  ==> F [122]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM SUBST_ALL_TAC),4,101,100,104,106,107;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC (funpow 2 LAND_CONV) [SYM th])),4,7,101,100,104,106,122;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),4,7,101,100,104,105;
-              ~((y:num) IN (FVT:term->num->bool) (t:term) /\
-                (z:num) IN
-                (FVT:term->num->bool)
-                (if (y:num) = (x:num)
-                 then (V:num->term) (z:num)
-                 else (i:num->term) (y:num))) [123]
+              ~(y IN FVT t /\ z IN FVT (if y = x then V z else i y)) [123]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ COND_CASES_TAC [ASM_MESON_TAC []; ALL_TAC]),4,7,101,100,103;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [valmod]),4,7,101,100,123;
-            (((~) :bool->bool)
-             ((((IN) :num->(num->bool)->bool) (z :num))
-              ((FVT :term->num->bool)
-               (((termsubst :(num->term)->term->term)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (t :term))))) [124]
+            ~(z IN FVT (termsubst ((x |-> V z) i) t)) [124]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [TERMSUBST_FVT; IN_ELIM_THM; NOT_EXISTS_THM]),4,7,101,100,102;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((=) :term->term->bool)
-                    (((termsubst :(num->term)->term->term)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (t :term))) (t' :term)))
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form)))
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :term->term->bool)
-                      ((((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term)) (x :num)))
-                     ((V :num->term) (z :num))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (z :num))
-                     ((FVT :term->num->bool) (t' :term))))))))))) [125]
+            ?q' t'.
+                termsubst ((x |-> V z) i) t = t' /\
+                formsubst ((x |-> V z) i) q = q' /\
+                (x |-> V z) i x = V z /\
+                ~(z IN FVT t') [125]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM1; termsubst; VALMOD_BASIC]),4,7,101,100,124;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :term->term->bool)
-                        ((((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term)) (x :num)))
-                       ((V :num->term) (z :num))))
-                     ((((=) :term->term->bool)
-                       (((termsubst :(num->term)->term->term)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (t :term))) (t' :term))))
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (q :form))) (q' :form))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [126]
+            ?q' t'.
+                (((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [126]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
   [TAUT (parse_term "((a /\\ b) /\\ c) /\\ d <=> b /\\ c /\\ a /\\ d")]),4,7,101,100,125;
-            (((?) :(form->bool)->bool)
-             (\(q' :form).
-              (((?) :(term->bool)->bool)
-               (\(t' :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        ((((<<=) :term->term->form)
-                          ((((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term)) (x :num)))
-                         (((termsubst :(num->term)->term->term)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (t :term))))
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (z :num))) (t' :term))))
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (q :form))) (q' :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       ((((=) :term->term->bool)
-                         ((((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term)) (x :num)))
-                        ((V :num->term) (z :num))))
-                      ((((=) :term->term->bool)
-                        (((termsubst :(num->term)->term->term)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (t :term))) (t' :term))))
-                    ((((=) :form->form->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (z :num)))
-                         (i :num->term))) (q :form))) (q' :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (z :num))
-                   ((FVT :term->num->bool) (t' :term))))))))) [127]
+            ?q' t'.
+                ((x |-> V z) i x <<= termsubst ((x |-> V z) i) t =
+                 V z << t' /\
+                 formsubst ((x |-> V z) i) q = q' \/
+                 ((x |-> V z) i x = V z /\
+                  termsubst ((x |-> V z) i) t = t') /\
+                 formsubst ((x |-> V z) i) q = q') /\
+                ~(z IN FVT t') [127]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [form_DISTINCT]),4,7,101,100,126;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [formsubst; form_INJ; termsubst]),4,7,101,100,127;
-          ((((==>) :bool->bool->bool)
-            (((?) :(form->bool)->bool)
-             (\(q :form).
-              (((?) :(term->bool)->bool)
-               (\(t :term).
-                ((((/\) :bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((=) :form->form->bool) (p :form))
-                     ((((&&) :form->form->form)
-                       ((((<<) :term->term->form)
-                         ((V :num->term) (x :num))) (t :term)))
-                      (q :form))))
-                   ((((=) :form->form->bool) (p :form))
-                    ((((&&) :form->form->form)
-                      ((((<<=) :term->term->form)
-                        ((V :num->term) (x :num))) (t :term)))
-                     (q :form)))))
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) (t :term))))))))))
-           (((?) :(form->bool)->bool)
-            (\(q :form).
-             (((?) :(term->bool)->bool)
-              (\(t :term).
-               ((((/\) :bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((=) :form->form->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (i :num->term))) (p :form)))
-                    ((((&&) :form->form->form)
-                      ((((<<) :term->term->form)
-                        ((V :num->term) (z :num))) (t :term)))
-                     (q :form))))
-                  ((((=) :form->form->bool)
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (i :num->term))) (p :form)))
-                   ((((&&) :form->form->form)
-                     ((((<<=) :term->term->form)
-                       ((V :num->term) (z :num))) (t :term)))
-                    (q :form)))))
-                (((~) :bool->bool)
-                 ((((IN) :num->(num->bool)->bool) (z :num))
-                  ((FVT :term->num->bool) (t :term)))))))))) [128]
+          (?q t.
+               (p = V x << t && q \/ p = V x <<= t && q) /\
+               ~(x IN FVT t))
+          ==> (?q t.
+                   (formsubst ((x |-> V z) i) p = V z << t && q \/
+                    formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                   ~(z IN FVT t)) [128]
             by MIZ3_HOL_BRANCHES [""; ""] 2 (STRIP_TAC),4,7,70,99;
-          ((((/\) :bool->bool->bool)
-            ((((==>) :bool->bool->bool)
-              (((?) :(form->bool)->bool)
-               (\(q :form).
-                (((?) :(term->bool)->bool)
-                 (\(t :term).
-                  ((((/\) :bool->bool->bool)
-                    ((((\/) :bool->bool->bool)
-                      ((((=) :form->form->bool) (p :form))
-                       ((((&&) :form->form->form)
-                         ((((<<) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form))))
-                     ((((=) :form->form->bool) (p :form))
-                      ((((&&) :form->form->form)
-                        ((((<<=) :term->term->form)
-                          ((V :num->term) (x :num))) (t :term)))
-                       (q :form)))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (x :num))
-                     ((FVT :term->num->bool) (t :term))))))))))
-             (((?) :(form->bool)->bool)
-              (\(q :form).
-               (((?) :(term->bool)->bool)
-                (\(t :term).
-                 ((((/\) :bool->bool->bool)
-                   ((((\/) :bool->bool->bool)
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (p :form)))
-                      ((((&&) :form->form->form)
-                        ((((<<) :term->term->form)
-                          ((V :num->term) (z :num))) (t :term)))
-                       (q :form))))
-                    ((((=) :form->form->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (x :num)) ((V :num->term) (z :num)))
-                         (i :num->term))) (p :form)))
-                     ((((&&) :form->form->form)
-                       ((((<<=) :term->term->form)
-                         ((V :num->term) (z :num))) (t :term)))
-                      (q :form)))))
-                  (((~) :bool->bool)
-                   ((((IN) :num->(num->bool)->bool) (z :num))
-                    ((FVT :term->num->bool) (t :term)))))))))))
-           ((((/\) :bool->bool->bool)
-             ((((==>) :bool->bool->bool)
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p :form)))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form)))))
-            ((((/\) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))))
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (p :form)))))) [129]
+          ((?q t.
+                (p = V x << t && q \/ p = V x <<= t && q) /\
+                ~(x IN FVT t))
+           ==> (?q t.
+                    (formsubst ((x |-> V z) i) p = V z << t && q \/
+                     formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                    ~(z IN FVT t))) /\
+          (sigmapi b n p ==> sigmapi b n (formsubst ((x |-> V z) i) p)) /\
+          (2 <= n /\ sigmapi (~b) (n - 1) p
+           ==> 2 <= n /\
+               sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p)) /\
+          (2 <= n /\ sigmapi (~b) (n - 1) p ==> sigmapi b n p) [129]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
   [SIGMAPI_MONO_LEMMA; ARITH_RULE (parse_term "2 <= n ==> ~(n = 0)")]),4,7,128;
-          ((((==>) :bool->bool->bool)
-            ((((COND :bool->bool->bool->bool)
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((&&) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term))))))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (p :form)))
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (n :num)))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool)))
-                ((((-) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (p :form)))))
-           ((((COND :bool->bool->bool->bool)
-              (((?) :(form->bool)->bool)
-               (\(q :form).
-                (((?) :(term->bool)->bool)
-                 (\(t :term).
-                  ((((/\) :bool->bool->bool)
-                    ((((\/) :bool->bool->bool)
-                      ((((=) :form->form->bool)
-                        (((formsubst :(num->term)->form->form)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (p :form)))
-                       ((((&&) :form->form->form)
-                         ((((<<) :term->term->form)
-                           ((V :num->term) (z :num))) (t :term)))
-                        (q :form))))
-                     ((((=) :form->form->bool)
-                       (((formsubst :(num->term)->form->form)
-                         (((((|->) :num->term->(num->term)->num->term)
-                            (x :num)) ((V :num->term) (z :num)))
-                          (i :num->term))) (p :form)))
-                      ((((&&) :form->form->form)
-                        ((((<<=) :term->term->form)
-                          ((V :num->term) (z :num))) (t :term)))
-                       (q :form)))))
-                   (((~) :bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (z :num))
-                     ((FVT :term->num->bool) (t :term))))))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (((formsubst :(num->term)->form->form)
-                (((((|->) :num->term->(num->term)->num->term) (x :num))
-                  ((V :num->term) (z :num))) (i :num->term)))
-               (p :form))))
-            ((((/\) :bool->bool->bool)
-              ((((<=) :num->num->bool)
-                ((NUMERAL :num->num)
-                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (n :num)))
-             ((((sigmapi :bool->num->form->bool)
-                (((~) :bool->bool) (b :bool)))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (((formsubst :(num->term)->form->form)
-                (((((|->) :num->term->(num->term)->num->term) (x :num))
-                  ((V :num->term) (z :num))) (i :num->term)))
-               (p :form)))))) [130]
+          (if ?q t.
+                  (p = V x << t && q \/ p = V x <<= t && q) /\
+                  ~(x IN FVT t)
+           then sigmapi b n p
+           else 2 <= n /\ sigmapi (~b) (n - 1) p)
+          ==> (if ?q t.
+                      (formsubst ((x |-> V z) i) p = V z << t && q \/
+                       formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                      ~(z IN FVT t)
+               then sigmapi b n (formsubst ((x |-> V z) i) p)
+               else 2 <= n /\
+                    sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p)) [130]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC
   (TAUT
      (parse_term
         "(p ==> p') /\\ (x ==> x') /\\ (y ==> y') /\\ (y ==> x)\n    ==> (if p then x else y) ==> (if p' then x' else y')"))),4,7,129;
-          ((((==>) :bool->bool->bool)
-            ((((\/) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-             ((((=) :num->num->bool) (n :num))
-              ((NUMERAL :num->num) (_0 :num)))))
-           ((((==>) :bool->bool->bool)
-             ((((COND :bool->bool->bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool) (t :term))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p :form)))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (n :num)))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (p :form)))))
-            ((((COND :bool->bool->bool->bool)
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool)
-                        (((formsubst :(num->term)->form->form)
-                          (((((|->) :num->term->(num->term)->num->term)
-                             (x :num)) ((V :num->term) (z :num)))
-                           (i :num->term))) (p :form)))
-                       ((((&&) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (z :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (z :num))
-                      ((FVT :term->num->bool) (t :term))))))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (n :num)))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool)))
-                ((((-) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))))) [131]
+          ~b \/ n = 0
+          ==> (if ?q t.
+                      (p = V x << t && q \/ p = V x <<= t && q) /\
+                      ~(x IN FVT t)
+               then sigmapi b n p
+               else 2 <= n /\ sigmapi (~b) (n - 1) p)
+          ==> (if ?q t.
+                      (formsubst ((x |-> V z) i) p = V z << t && q \/
+                       formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                      ~(z IN FVT t)
+               then sigmapi b n (formsubst ((x |-> V z) i) p)
+               else 2 <= n /\
+                    sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p)) [131]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,7,130;
-          ((((/\) :bool->bool->bool)
-            ((((==>) :bool->bool->bool)
-              ((((\/) :bool->bool->bool) (b :bool))
-               ((((=) :num->num->bool) (n :num))
-                ((NUMERAL :num->num) (_0 :num)))))
-             ((((==>) :bool->bool->bool)
-               ((((COND :bool->bool->bool->bool)
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((-->) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool) (t :term))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form)))))
-              ((((COND :bool->bool->bool->bool)
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (z :num)))
-                              (i :num->term))) (p :form)))
-                          ((((-->) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (z :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((-->) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (z :num))
-                        ((FVT :term->num->bool) (t :term))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))))))
-           ((((==>) :bool->bool->bool)
-             ((((\/) :bool->bool->bool) (((~) :bool->bool) (b :bool)))
-              ((((=) :num->num->bool) (n :num))
-               ((NUMERAL :num->num) (_0 :num)))))
-            ((((==>) :bool->bool->bool)
-              ((((COND :bool->bool->bool->bool)
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p :form)))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form)))))
-             ((((COND :bool->bool->bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((&&) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((&&) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (z :num))
-                       ((FVT :term->num->bool) (t :term))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form))))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (n :num)))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form)))))))) [132]
+          (b \/ n = 0
+           ==> (if ?q t.
+                       (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                       ~(x IN FVT t)
+                then sigmapi b n p
+                else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> (if ?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                       ~(z IN FVT t)
+                then sigmapi b n (formsubst ((x |-> V z) i) p)
+                else 2 <= n /\
+                     sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p))) /\
+          (~b \/ n = 0
+           ==> (if ?q t.
+                       (p = V x << t && q \/ p = V x <<= t && q) /\
+                       ~(x IN FVT t)
+                then sigmapi b n p
+                else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> (if ?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t && q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                       ~(z IN FVT t)
+                then sigmapi b n (formsubst ((x |-> V z) i) p)
+                else 2 <= n /\
+                     sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p))) [132]
             by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,7,69,131;
-          ((((/\) :bool->bool->bool)
-            ((((==>) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((/\) :bool->bool->bool)
-                 (((~) :bool->bool) (b :bool)))
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (n :num))
-                  ((NUMERAL :num->num) (_0 :num)))))))
-             ((((==>) :bool->bool->bool)
-               ((((COND :bool->bool->bool->bool)
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((-->) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool) (t :term))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form)))))
-              ((((COND :bool->bool->bool->bool)
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (z :num)))
-                              (i :num->term))) (p :form)))
-                          ((((-->) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (z :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((-->) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (z :num))
-                        ((FVT :term->num->bool) (t :term))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))))))
-           ((((==>) :bool->bool->bool)
-             (((~) :bool->bool)
-              ((((/\) :bool->bool->bool) (b :bool))
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (n :num))
-                 ((NUMERAL :num->num) (_0 :num)))))))
-            ((((==>) :bool->bool->bool)
-              ((((COND :bool->bool->bool->bool)
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p :form)))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form)))))
-             ((((COND :bool->bool->bool->bool)
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((&&) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((&&) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (z :num))
-                       ((FVT :term->num->bool) (t :term))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form))))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (n :num)))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form)))))))) [133]
+          (~(~b /\ ~(n = 0))
+           ==> (if ?q t.
+                       (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                       ~(x IN FVT t)
+                then sigmapi b n p
+                else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> (if ?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                       ~(z IN FVT t)
+                then sigmapi b n (formsubst ((x |-> V z) i) p)
+                else 2 <= n /\
+                     sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p))) /\
+          (~(b /\ ~(n = 0))
+           ==> (if ?q t.
+                       (p = V x << t && q \/ p = V x <<= t && q) /\
+                       ~(x IN FVT t)
+                then sigmapi b n p
+                else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> (if ?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t && q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                       ~(z IN FVT t)
+                then sigmapi b n (formsubst ((x |-> V z) i) p)
+                else 2 <= n /\
+                     sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p))) [133]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DE_MORGAN_THM]),4,7,132;
-          ((((/\) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (n :num))
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form)))))
-             ((((==>) :bool->bool->bool)
-               (((~) :bool->bool)
-                ((((/\) :bool->bool->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num)))))))
-              ((((==>) :bool->bool->bool)
-                ((((COND :bool->bool->bool->bool)
-                   (((?) :(form->bool)->bool)
-                    (\(q :form).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((/\) :bool->bool->bool)
-                         ((((\/) :bool->bool->bool)
-                           ((((=) :form->form->bool) (p :form))
-                            ((((-->) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form))))
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form)))))
-                        (((~) :bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool) (t :term))))))))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (p :form)))
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                    (n :num)))
-                  ((((sigmapi :bool->num->form->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    ((((-) :num->num->num) (n :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (p :form)))))
-               ((((COND :bool->bool->bool->bool)
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool)
-                            (((formsubst :(num->term)->form->form)
-                              (((((|->) :num->term->(num->term)->num->term)
-                                 (x :num)) ((V :num->term) (z :num)))
-                               (i :num->term))) (p :form)))
-                           ((((-->) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (z :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (z :num)))
-                              (i :num->term))) (p :form)))
-                          ((((-->) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (z :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (z :num))
-                         ((FVT :term->num->bool) (t :term))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num))
-                  (((formsubst :(num->term)->form->form)
-                    (((((|->) :num->term->(num->term)->num->term)
-                       (x :num)) ((V :num->term) (z :num)))
-                     (i :num->term))) (p :form))))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (((formsubst :(num->term)->form->form)
-                    (((((|->) :num->term->(num->term)->num->term)
-                       (x :num)) ((V :num->term) (z :num)))
-                     (i :num->term))) (p :form)))))))))
-           ((((/\) :bool->bool->bool)
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool) (b :bool))
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (n :num))
-                    ((NUMERAL :num->num) (_0 :num))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p :form))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form)))))
-            ((((==>) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((/\) :bool->bool->bool) (b :bool))
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (n :num))
-                  ((NUMERAL :num->num) (_0 :num)))))))
-             ((((==>) :bool->bool->bool)
-               ((((COND :bool->bool->bool->bool)
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool) (p :form))
-                           ((((&&) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool) (t :term))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form)))))
-              ((((COND :bool->bool->bool->bool)
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (z :num)))
-                              (i :num->term))) (p :form)))
-                          ((((&&) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (z :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (z :num))
-                        ((FVT :term->num->bool) (t :term))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))))))) [134]
+          (((~b /\ ~(n = 0)) /\ sigmapi b n p
+            ==> sigmapi b n (formsubst ((x |-> V z) i) p)) /\
+           (~(~b /\ ~(n = 0))
+            ==> (if ?q t.
+                        (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                        ~(x IN FVT t)
+                 then sigmapi b n p
+                 else 2 <= n /\ sigmapi (~b) (n - 1) p)
+            ==> (if ?q t.
+                        (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                         formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                        ~(z IN FVT t)
+                 then sigmapi b n (formsubst ((x |-> V z) i) p)
+                 else 2 <= n /\
+                      sigmapi (~b) (n - 1)
+                      (formsubst ((x |-> V z) i) p)))) /\
+          ((b /\ ~(n = 0)) /\ sigmapi b n p
+           ==> sigmapi b n (formsubst ((x |-> V z) i) p)) /\
+          (~(b /\ ~(n = 0))
+           ==> (if ?q t.
+                       (p = V x << t && q \/ p = V x <<= t && q) /\
+                       ~(x IN FVT t)
+                then sigmapi b n p
+                else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> (if ?q t.
+                       (formsubst ((x |-> V z) i) p = V z << t && q \/
+                        formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                       ~(z IN FVT t)
+                then sigmapi b n (formsubst ((x |-> V z) i) p)
+                else 2 <= n /\
+                     sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p))) [134]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC []),4,7,133;
-          ((((/\) :bool->bool->bool)
-            ((((==>) :bool->bool->bool)
-              ((((COND :bool->bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) (n :num))
-                      ((NUMERAL :num->num) (_0 :num))))))
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((-->) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool) (t :term)))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p :form)))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form)))))
-             ((((COND :bool->bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (n :num))
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (x :num)) ((V :num->term) (z :num)))
-                              (i :num->term))) (p :form)))
-                          ((((-->) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (z :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((-->) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (z :num))
-                        ((FVT :term->num->bool) (t :term)))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form))))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (n :num)))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form)))))))
-           ((((==>) :bool->bool->bool)
-             ((((COND :bool->bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool) (b :bool))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (n :num))
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term)))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p :form)))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (n :num)))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (p :form)))))
-            ((((COND :bool->bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool) (b :bool))
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (n :num))
-                    ((NUMERAL :num->num) (_0 :num))))))
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (x :num)) ((V :num->term) (z :num)))
-                             (i :num->term))) (p :form)))
-                         ((((&&) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (z :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool)
-                         (((formsubst :(num->term)->form->form)
-                           (((((|->) :num->term->(num->term)->num->term)
-                              (x :num)) ((V :num->term) (z :num)))
-                            (i :num->term))) (p :form)))
-                        ((((&&) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (z :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (z :num))
-                       ((FVT :term->num->bool) (t :term)))))))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (n :num)))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool)))
-                ((((-) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))))) [135]
+          ((if ~b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> (if ~b /\ ~(n = 0) \/
+                   (?q t.
+                        (formsubst ((x |-> V z) i) p = V z << t --> q \/
+                         formsubst ((x |-> V z) i) p = V z <<= t --> q) /\
+                        ~(z IN FVT t))
+                then sigmapi b n (formsubst ((x |-> V z) i) p)
+                else 2 <= n /\
+                     sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p))) /\
+          ((if b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t && q \/ p = V x <<= t && q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> (if b /\ ~(n = 0) \/
+                   (?q t.
+                        (formsubst ((x |-> V z) i) p = V z << t && q \/
+                         formsubst ((x |-> V z) i) p = V z <<= t && q) /\
+                        ~(z IN FVT t))
+                then sigmapi b n (formsubst ((x |-> V z) i) p)
+                else 2 <= n /\
+                     sigmapi (~b) (n - 1) (formsubst ((x |-> V z) i) p))) [135]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
   [TAUT
      (parse_term
         "((if p \\/ q then x else y) ==> (if p \\/ q' then x' else y')) <=>\n    (p /\\ x ==> x') /\\\n    (~p ==> (if q then x else y) ==> (if q' then x' else y'))")]),4,7,134;
-          ((((/\) :bool->bool->bool)
-            ((((==>) :bool->bool->bool)
-              ((((COND :bool->bool->bool->bool)
-                 ((((\/) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) (n :num))
-                      ((NUMERAL :num->num) (_0 :num))))))
-                  (((?) :(form->bool)->bool)
-                   (\(q :form).
-                    (((?) :(term->bool)->bool)
-                     (\(t :term).
-                      ((((/\) :bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((=) :form->form->bool) (p :form))
-                           ((((-->) :form->form->form)
-                             ((((<<) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form))))
-                         ((((=) :form->form->bool) (p :form))
-                          ((((-->) :form->form->form)
-                            ((((<<=) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form)))))
-                       (((~) :bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (x :num))
-                         ((FVT :term->num->bool) (t :term)))))))))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (p :form)))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num)
-                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (n :num)))
-                ((((sigmapi :bool->num->form->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  ((((-) :num->num->num) (n :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (p :form)))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (((!! :num->form->form) (z :num))
-               (((formsubst :(num->term)->form->form)
-                 (((((|->) :num->term->(num->term)->num->term)
-                    (x :num)) ((V :num->term) (z :num)))
-                  (i :num->term))) (p :form))))))
-           ((((==>) :bool->bool->bool)
-             ((((COND :bool->bool->bool->bool)
-                ((((\/) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool) (b :bool))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (n :num))
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 (((?) :(form->bool)->bool)
-                  (\(q :form).
-                   (((?) :(term->bool)->bool)
-                    (\(t :term).
-                     ((((/\) :bool->bool->bool)
-                       ((((\/) :bool->bool->bool)
-                         ((((=) :form->form->bool) (p :form))
-                          ((((&&) :form->form->form)
-                            ((((<<) :term->term->form)
-                              ((V :num->term) (x :num))) (t :term)))
-                           (q :form))))
-                        ((((=) :form->form->bool) (p :form))
-                         ((((&&) :form->form->form)
-                           ((((<<=) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form)))))
-                      (((~) :bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool) (t :term)))))))))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (p :form)))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 (n :num)))
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool)))
-                 ((((-) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (p :form)))))
-            ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-             (((?? :num->form->form) (z :num))
-              (((formsubst :(num->term)->form->form)
-                (((((|->) :num->term->(num->term)->num->term) (x :num))
-                  ((V :num->term) (z :num))) (i :num->term)))
-               (p :form)))))) [136]
+          ((if ~b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> sigmapi b n (!! z (formsubst ((x |-> V z) i) p))) /\
+          ((if b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t && q \/ p = V x <<= t && q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> sigmapi b n (?? z (formsubst ((x |-> V z) i) p))) [136]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SIGMAPI_CLAUSES]),4,7,135;
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV let_CONV)),4,7,136;
-        ((((/\) :bool->bool->bool)
-          ((((==>) :bool->bool->bool)
-            ((((COND :bool->bool->bool->bool)
-               ((((\/) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   (((~) :bool->bool) (b :bool)))
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (n :num))
-                    ((NUMERAL :num->num) (_0 :num))))))
-                (((?) :(form->bool)->bool)
-                 (\(q :form).
-                  (((?) :(term->bool)->bool)
-                   (\(t :term).
-                    ((((/\) :bool->bool->bool)
-                      ((((\/) :bool->bool->bool)
-                        ((((=) :form->form->bool) (p :form))
-                         ((((-->) :form->form->form)
-                           ((((<<) :term->term->form)
-                             ((V :num->term) (x :num))) (t :term)))
-                          (q :form))))
-                       ((((=) :form->form->bool) (p :form))
-                        ((((-->) :form->form->form)
-                          ((((<<=) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form)))))
-                     (((~) :bool->bool)
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool) (t :term)))))))))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (p :form)))
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                (n :num)))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool)))
-                ((((-) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (p :form)))))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (((LET :(num->form)->num->form)
-              (\(z :num).
-               ((LET_END :form->form)
-                (((!! :num->form->form) (z :num))
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (z :num)))
-                    (i :num->term))) (p :form))))))
-             ((((COND :bool->num->num->num)
-                (((?) :(num->bool)->bool)
-                 (\(y :num).
-                  ((((/\) :bool->bool->bool)
-                    ((((IN) :num->(num->bool)->bool) (y :num))
-                     ((((DELETE) :(num->bool)->num->num->bool)
-                       ((FV :form->num->bool) (p :form))) (x :num))))
-                   ((((IN) :num->(num->bool)->bool) (x :num))
-                    ((FVT :term->num->bool) ((i :num->term) (y :num))))))))
-               ((VARIANT :(num->bool)->num)
-                ((FV :form->num->bool)
-                 (((formsubst :(num->term)->form->form)
-                   (((((|->) :num->term->(num->term)->num->term)
-                      (x :num)) ((V :num->term) (x :num)))
-                    (i :num->term))) (p :form))))) (x :num))))))
-         ((((==>) :bool->bool->bool)
-           ((((COND :bool->bool->bool->bool)
-              ((((\/) :bool->bool->bool)
-                ((((/\) :bool->bool->bool) (b :bool))
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num))))))
-               (((?) :(form->bool)->bool)
-                (\(q :form).
-                 (((?) :(term->bool)->bool)
-                  (\(t :term).
-                   ((((/\) :bool->bool->bool)
-                     ((((\/) :bool->bool->bool)
-                       ((((=) :form->form->bool) (p :form))
-                        ((((&&) :form->form->form)
-                          ((((<<) :term->term->form)
-                            ((V :num->term) (x :num))) (t :term)))
-                         (q :form))))
-                      ((((=) :form->form->bool) (p :form))
-                       ((((&&) :form->form->form)
-                         ((((<<=) :term->term->form)
-                           ((V :num->term) (x :num))) (t :term)))
-                        (q :form)))))
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (x :num))
-                      ((FVT :term->num->bool) (t :term)))))))))))
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (p :form)))
-            ((((/\) :bool->bool->bool)
-              ((((<=) :num->num->bool)
-                ((NUMERAL :num->num)
-                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-               (n :num)))
-             ((((sigmapi :bool->num->form->bool)
-                (((~) :bool->bool) (b :bool)))
-               ((((-) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (p :form)))))
-          ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-           (((LET :(num->form)->num->form)
-             (\(z :num).
-              ((LET_END :form->form)
-               (((?? :num->form->form) (z :num))
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (z :num)))
-                   (i :num->term))) (p :form))))))
-            ((((COND :bool->num->num->num)
-               (((?) :(num->bool)->bool)
-                (\(y :num).
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :num->(num->bool)->bool) (y :num))
-                    ((((DELETE) :(num->bool)->num->num->bool)
-                      ((FV :form->num->bool) (p :form))) (x :num))))
-                  ((((IN) :num->(num->bool)->bool) (x :num))
-                   ((FVT :term->num->bool) ((i :num->term) (y :num))))))))
-              ((VARIANT :(num->bool)->num)
-               ((FV :form->num->bool)
-                (((formsubst :(num->term)->form->form)
-                  (((((|->) :num->term->(num->term)->num->term)
-                     (x :num)) ((V :num->term) (x :num)))
-                   (i :num->term))) (p :form))))) (x :num)))))) [137]
+        ((if ~b /\ ~(n = 0) \/
+             (?q t.
+                  (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                  ~(x IN FVT t))
+          then sigmapi b n p
+          else 2 <= n /\ sigmapi (~b) (n - 1) p)
+         ==> sigmapi b n
+             (let z =
+                  (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+                   then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                   else x) in
+              !! z (formsubst ((x |-> V z) i) p))) /\
+        ((if b /\ ~(n = 0) \/
+             (?q t.
+                  (p = V x << t && q \/ p = V x <<= t && q) /\
+                  ~(x IN FVT t))
+          then sigmapi b n p
+          else 2 <= n /\ sigmapi (~b) (n - 1) p)
+         ==> sigmapi b n
+             (let z =
+                  (if ?y. y IN FV p DELETE x /\ x IN FVT (i y)
+                   then VARIANT (FV (formsubst ((x |-> V x) i) p))
+                   else x) in
+              ?? z (formsubst ((x |-> V z) i) p))) [137]
           by MIZ3_HOL_BRANCHES [""] 1 (LET_TAC),4,6;
       qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FV]),4,137;
-      (((!) :((num->term)->bool)->bool)
-       (\(v :num->term).
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          (((!) :(bool->bool)->bool)
-           (\(b :bool).
-            ((((/\) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((COND :bool->bool->bool->bool)
-                   ((((\/) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       (((~) :bool->bool) (b :bool)))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool) (n :num))
-                        ((NUMERAL :num->num) (_0 :num))))))
-                    (((?) :(form->bool)->bool)
-                     (\(q :form).
-                      (((?) :(term->bool)->bool)
-                       (\(t :term).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((=) :form->form->bool) (p :form))
-                             ((((-->) :form->form->form)
-                               ((((<<) :term->term->form)
-                                 ((V :num->term) (x :num))) (t :term)))
-                              (q :form))))
-                           ((((=) :form->form->bool) (p :form))
-                            ((((-->) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form)))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (x :num))
-                           ((FVT :term->num->bool) (t :term)))))))))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (p :form)))
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                    (n :num)))
-                  ((((sigmapi :bool->num->form->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    ((((-) :num->num->num) (n :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (p :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((LET :(num->form)->num->form)
-                  (\(z :num).
-                   ((LET_END :form->form)
-                    (((!! :num->form->form) (z :num))
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (z :num)))
-                        (v :num->term))) (p :form))))))
-                 ((((COND :bool->num->num->num)
-                    (((?) :(num->bool)->bool)
-                     (\(y :num).
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (y :num))
-                         ((FV :form->num->bool)
-                          (((!! :num->form->form) (x :num)) (p :form)))))
-                       ((((IN) :num->(num->bool)->bool) (x :num))
-                        ((FVT :term->num->bool)
-                         ((v :num->term) (y :num))))))))
-                   ((VARIANT :(num->bool)->num)
-                    ((FV :form->num->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (x :num)) ((V :num->term) (x :num)))
-                        (v :num->term))) (p :form))))) (x :num))))))
-             ((((==>) :bool->bool->bool)
-               ((((COND :bool->bool->bool->bool)
-                  ((((\/) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool) (b :bool))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) (n :num))
-                       ((NUMERAL :num->num) (_0 :num))))))
-                   (((?) :(form->bool)->bool)
-                    (\(q :form).
-                     (((?) :(term->bool)->bool)
-                      (\(t :term).
-                       ((((/\) :bool->bool->bool)
-                         ((((\/) :bool->bool->bool)
-                           ((((=) :form->form->bool) (p :form))
-                            ((((&&) :form->form->form)
-                              ((((<<) :term->term->form)
-                                ((V :num->term) (x :num))) (t :term)))
-                             (q :form))))
-                          ((((=) :form->form->bool) (p :form))
-                           ((((&&) :form->form->form)
-                             ((((<<=) :term->term->form)
-                               ((V :num->term) (x :num))) (t :term)))
-                            (q :form)))))
-                        (((~) :bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (x :num))
-                          ((FVT :term->num->bool) (t :term)))))))))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (p :form)))
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num)
-                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (n :num)))
-                 ((((sigmapi :bool->num->form->bool)
-                    (((~) :bool->bool) (b :bool)))
-                   ((((-) :num->num->num) (n :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                  (p :form)))))
-              ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-               (((LET :(num->form)->num->form)
-                 (\(z :num).
-                  ((LET_END :form->form)
-                   (((?? :num->form->form) (z :num))
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (z :num)))
-                       (v :num->term))) (p :form))))))
-                ((((COND :bool->num->num->num)
-                   (((?) :(num->bool)->bool)
-                    (\(y :num).
-                     ((((/\) :bool->bool->bool)
-                       ((((IN) :num->(num->bool)->bool) (y :num))
-                        ((FV :form->num->bool)
-                         (((?? :num->form->form) (x :num)) (p :form)))))
-                      ((((IN) :num->(num->bool)->bool) (x :num))
-                       ((FVT :term->num->bool)
-                        ((v :num->term) (y :num))))))))
-                  ((VARIANT :(num->bool)->num)
-                   ((FV :form->num->bool)
-                    (((formsubst :(num->term)->form->form)
-                      (((((|->) :num->term->(num->term)->num->term)
-                         (x :num)) ((V :num->term) (x :num)))
-                       (v :num->term))) (p :form))))) (x :num)))))))))))) [138]
+      !v n b.
+          ((if ~b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t --> q \/ p = V x <<= t --> q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> sigmapi b n
+               (let z =
+                    (if ?y. y IN FV (!! x p) /\ x IN FVT (v y)
+                     then VARIANT (FV (formsubst ((x |-> V x) v) p))
+                     else x) in
+                !! z (formsubst ((x |-> V z) v) p))) /\
+          ((if b /\ ~(n = 0) \/
+               (?q t.
+                    (p = V x << t && q \/ p = V x <<= t && q) /\
+                    ~(x IN FVT t))
+            then sigmapi b n p
+            else 2 <= n /\ sigmapi (~b) (n - 1) p)
+           ==> sigmapi b n
+               (let z =
+                    (if ?y. y IN FV (?? x p) /\ x IN FVT (v y)
+                     then VARIANT (FV (formsubst ((x |-> V x) v) p))
+                     else x) in
+                ?? z (formsubst ((x |-> V z) v) p))) [138]
         by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC
   [parse_term "i:num->term"; parse_term "n:num"; parse_term "b:bool"]),4,5;
     qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [AND_FORALL_THM]),4,138;
   qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (TAUT (parse_term "(a ==> b /\\ c) ==> (a ==> b) /\\ (a ==> c)"))),3;
-  (((!) :(num->bool)->bool)
-   (\(a0 :num).
-    (((!) :(form->bool)->bool)
-     (\(a1 :form).
-      ((((/\) :bool->bool->bool)
-        ((((==>) :bool->bool->bool)
-          (((!) :((num->term)->bool)->bool)
-           (\(v :num->term).
-            (((!) :(num->bool)->bool)
-             (\(n :num).
-              (((!) :(bool->bool)->bool)
-               (\(b :bool).
-                ((((==>) :bool->bool->bool)
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (a1 :form)))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num))
-                  (((formsubst :(num->term)->form->form)
-                    (v :num->term)) (a1 :form)))))))))))
-         (((!) :((num->term)->bool)->bool)
-          (\(v :num->term).
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               ((((==>) :bool->bool->bool)
-                 ((((COND :bool->bool->bool->bool)
-                    ((((\/) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        (((~) :bool->bool) (b :bool)))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool) (n :num))
-                         ((NUMERAL :num->num) (_0 :num))))))
-                     (((?) :(form->bool)->bool)
-                      (\(q :form).
-                       (((?) :(term->bool)->bool)
-                        (\(t :term).
-                         ((((/\) :bool->bool->bool)
-                           ((((\/) :bool->bool->bool)
-                             ((((=) :form->form->bool) (a1 :form))
-                              ((((-->) :form->form->form)
-                                ((((<<) :term->term->form)
-                                  ((V :num->term) (a0 :num)))
-                                 (t :term))) (q :form))))
-                            ((((=) :form->form->bool) (a1 :form))
-                             ((((-->) :form->form->form)
-                               ((((<<=) :term->term->form)
-                                 ((V :num->term) (a0 :num))) (t :term)))
-                              (q :form)))))
-                          (((~) :bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (a0 :num))
-                            ((FVT :term->num->bool) (t :term)))))))))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (a1 :form)))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num)
-                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                     (n :num)))
-                   ((((sigmapi :bool->num->form->bool)
-                      (((~) :bool->bool) (b :bool)))
-                     ((((-) :num->num->num) (n :num))
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num))))) (a1 :form)))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((LET :(num->form)->num->form)
-                   (\(z :num).
-                    ((LET_END :form->form)
-                     (((!! :num->form->form) (z :num))
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (a0 :num)) ((V :num->term) (z :num)))
-                         (v :num->term))) (a1 :form))))))
-                  ((((COND :bool->num->num->num)
-                     (((?) :(num->bool)->bool)
-                      (\(y :num).
-                       ((((/\) :bool->bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (y :num))
-                          ((FV :form->num->bool)
-                           (((!! :num->form->form) (a0 :num))
-                            (a1 :form)))))
-                        ((((IN) :num->(num->bool)->bool) (a0 :num))
-                         ((FVT :term->num->bool)
-                          ((v :num->term) (y :num))))))))
-                    ((VARIANT :(num->bool)->num)
-                     ((FV :form->num->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (a0 :num)) ((V :num->term) (a0 :num)))
-                         (v :num->term))) (a1 :form))))) (a0 :num)))))))))))))
-       ((((==>) :bool->bool->bool)
-         (((!) :((num->term)->bool)->bool)
-          (\(v :num->term).
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               ((((==>) :bool->bool->bool)
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (a1 :form)))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((formsubst :(num->term)->form->form) (v :num->term))
-                  (a1 :form)))))))))))
-        (((!) :((num->term)->bool)->bool)
-         (\(v :num->term).
-          (((!) :(num->bool)->bool)
-           (\(n :num).
-            (((!) :(bool->bool)->bool)
-             (\(b :bool).
-              ((((==>) :bool->bool->bool)
-                ((((COND :bool->bool->bool->bool)
-                   ((((\/) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool) (b :bool))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool) (n :num))
-                        ((NUMERAL :num->num) (_0 :num))))))
-                    (((?) :(form->bool)->bool)
-                     (\(q :form).
-                      (((?) :(term->bool)->bool)
-                       (\(t :term).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((=) :form->form->bool) (a1 :form))
-                             ((((&&) :form->form->form)
-                               ((((<<) :term->term->form)
-                                 ((V :num->term) (a0 :num))) (t :term)))
-                              (q :form))))
-                           ((((=) :form->form->bool) (a1 :form))
-                            ((((&&) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (a0 :num))) (t :term)))
-                             (q :form)))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (a0 :num))
-                           ((FVT :term->num->bool) (t :term)))))))))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (a1 :form)))
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                    (n :num)))
-                  ((((sigmapi :bool->num->form->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    ((((-) :num->num->num) (n :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (a1 :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((LET :(num->form)->num->form)
-                  (\(z :num).
-                   ((LET_END :form->form)
-                    (((?? :num->form->form) (z :num))
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (a0 :num)) ((V :num->term) (z :num)))
-                        (v :num->term))) (a1 :form))))))
-                 ((((COND :bool->num->num->num)
-                    (((?) :(num->bool)->bool)
-                     (\(y :num).
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (y :num))
-                         ((FV :form->num->bool)
-                          (((?? :num->form->form) (a0 :num))
-                           (a1 :form)))))
-                       ((((IN) :num->(num->bool)->bool) (a0 :num))
-                        ((FVT :term->num->bool)
-                         ((v :num->term) (y :num))))))))
-                   ((VARIANT :(num->bool)->num)
-                    ((FV :form->num->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (a0 :num)) ((V :num->term) (a0 :num)))
-                        (v :num->term))) (a1 :form))))) (a0 :num))))))))))))))))) [139]
+  !a0 a1.
+      ((!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                (if ~b /\ ~(n = 0) \/
+                    (?q t.
+                         (a1 = V a0 << t --> q \/
+                          a1 = V a0 <<= t --> q) /\
+                         ~(a0 IN FVT t))
+                 then sigmapi b n a1
+                 else 2 <= n /\ sigmapi (~b) (n - 1) a1)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (!! a0 a1) /\ a0 IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((a0 |-> V a0) v) a1))
+                          else a0) in
+                     !! z (formsubst ((a0 |-> V z) v) a1)))) /\
+      ((!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                (if b /\ ~(n = 0) \/
+                    (?q t.
+                         (a1 = V a0 << t && q \/ a1 = V a0 <<= t && q) /\
+                         ~(a0 IN FVT t))
+                 then sigmapi b n a1
+                 else 2 <= n /\ sigmapi (~b) (n - 1) a1)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (?? a0 a1) /\ a0 IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((a0 |-> V a0) v) a1))
+                          else a0) in
+                     ?? z (formsubst ((a0 |-> V z) v) a1)))) [139]
     by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:num"; parse_term "p:form"]),2;
-  ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(a0 :num).
-      (((!) :(form->bool)->bool)
-       (\(a1 :form).
-        ((((==>) :bool->bool->bool)
-          (((!) :((num->term)->bool)->bool)
-           (\(v :num->term).
-            (((!) :(num->bool)->bool)
-             (\(n :num).
-              (((!) :(bool->bool)->bool)
-               (\(b :bool).
-                ((((==>) :bool->bool->bool)
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (a1 :form)))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num))
-                  (((formsubst :(num->term)->form->form)
-                    (v :num->term)) (a1 :form)))))))))))
-         (((!) :((num->term)->bool)->bool)
-          (\(v :num->term).
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               ((((==>) :bool->bool->bool)
-                 ((((COND :bool->bool->bool->bool)
-                    ((((\/) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        (((~) :bool->bool) (b :bool)))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool) (n :num))
-                         ((NUMERAL :num->num) (_0 :num))))))
-                     (((?) :(form->bool)->bool)
-                      (\(q :form).
-                       (((?) :(term->bool)->bool)
-                        (\(t :term).
-                         ((((/\) :bool->bool->bool)
-                           ((((\/) :bool->bool->bool)
-                             ((((=) :form->form->bool) (a1 :form))
-                              ((((-->) :form->form->form)
-                                ((((<<) :term->term->form)
-                                  ((V :num->term) (a0 :num)))
-                                 (t :term))) (q :form))))
-                            ((((=) :form->form->bool) (a1 :form))
-                             ((((-->) :form->form->form)
-                               ((((<<=) :term->term->form)
-                                 ((V :num->term) (a0 :num))) (t :term)))
-                              (q :form)))))
-                          (((~) :bool->bool)
-                           ((((IN) :num->(num->bool)->bool) (a0 :num))
-                            ((FVT :term->num->bool) (t :term)))))))))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (a1 :form)))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num)
-                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                     (n :num)))
-                   ((((sigmapi :bool->num->form->bool)
-                      (((~) :bool->bool) (b :bool)))
-                     ((((-) :num->num->num) (n :num))
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num))))) (a1 :form)))))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((LET :(num->form)->num->form)
-                   (\(z :num).
-                    ((LET_END :form->form)
-                     (((!! :num->form->form) (z :num))
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (a0 :num)) ((V :num->term) (z :num)))
-                         (v :num->term))) (a1 :form))))))
-                  ((((COND :bool->num->num->num)
-                     (((?) :(num->bool)->bool)
-                      (\(y :num).
-                       ((((/\) :bool->bool->bool)
-                         ((((IN) :num->(num->bool)->bool) (y :num))
-                          ((FV :form->num->bool)
-                           (((!! :num->form->form) (a0 :num))
-                            (a1 :form)))))
-                        ((((IN) :num->(num->bool)->bool) (a0 :num))
-                         ((FVT :term->num->bool)
-                          ((v :num->term) (y :num))))))))
-                    ((VARIANT :(num->bool)->num)
-                     ((FV :form->num->bool)
-                      (((formsubst :(num->term)->form->form)
-                        (((((|->) :num->term->(num->term)->num->term)
-                           (a0 :num)) ((V :num->term) (a0 :num)))
-                         (v :num->term))) (a1 :form))))) (a0 :num)))))))))))))))))
-   (((!) :(num->bool)->bool)
-    (\(a0 :num).
-     (((!) :(form->bool)->bool)
-      (\(a1 :form).
-       ((((==>) :bool->bool->bool)
-         (((!) :((num->term)->bool)->bool)
-          (\(v :num->term).
-           (((!) :(num->bool)->bool)
-            (\(n :num).
-             (((!) :(bool->bool)->bool)
-              (\(b :bool).
-               ((((==>) :bool->bool->bool)
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num)) (a1 :form)))
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num))
-                 (((formsubst :(num->term)->form->form) (v :num->term))
-                  (a1 :form)))))))))))
-        (((!) :((num->term)->bool)->bool)
-         (\(v :num->term).
-          (((!) :(num->bool)->bool)
-           (\(n :num).
-            (((!) :(bool->bool)->bool)
-             (\(b :bool).
-              ((((==>) :bool->bool->bool)
-                ((((COND :bool->bool->bool->bool)
-                   ((((\/) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool) (b :bool))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool) (n :num))
-                        ((NUMERAL :num->num) (_0 :num))))))
-                    (((?) :(form->bool)->bool)
-                     (\(q :form).
-                      (((?) :(term->bool)->bool)
-                       (\(t :term).
-                        ((((/\) :bool->bool->bool)
-                          ((((\/) :bool->bool->bool)
-                            ((((=) :form->form->bool) (a1 :form))
-                             ((((&&) :form->form->form)
-                               ((((<<) :term->term->form)
-                                 ((V :num->term) (a0 :num))) (t :term)))
-                              (q :form))))
-                           ((((=) :form->form->bool) (a1 :form))
-                            ((((&&) :form->form->form)
-                              ((((<<=) :term->term->form)
-                                ((V :num->term) (a0 :num))) (t :term)))
-                             (q :form)))))
-                         (((~) :bool->bool)
-                          ((((IN) :num->(num->bool)->bool) (a0 :num))
-                           ((FVT :term->num->bool) (t :term)))))))))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num)) (a1 :form)))
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num)
-                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
-                    (n :num)))
-                  ((((sigmapi :bool->num->form->bool)
-                     (((~) :bool->bool) (b :bool)))
-                    ((((-) :num->num->num) (n :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                   (a1 :form)))))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((LET :(num->form)->num->form)
-                  (\(z :num).
-                   ((LET_END :form->form)
-                    (((?? :num->form->form) (z :num))
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (a0 :num)) ((V :num->term) (z :num)))
-                        (v :num->term))) (a1 :form))))))
-                 ((((COND :bool->num->num->num)
-                    (((?) :(num->bool)->bool)
-                     (\(y :num).
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :num->(num->bool)->bool) (y :num))
-                         ((FV :form->num->bool)
-                          (((?? :num->form->form) (a0 :num))
-                           (a1 :form)))))
-                       ((((IN) :num->(num->bool)->bool) (a0 :num))
-                        ((FVT :term->num->bool)
-                         ((v :num->term) (y :num))))))))
-                   ((VARIANT :(num->bool)->num)
-                    ((FV :form->num->bool)
-                     (((formsubst :(num->term)->form->form)
-                       (((((|->) :num->term->(num->term)->num->term)
-                          (a0 :num)) ((V :num->term) (a0 :num)))
-                        (v :num->term))) (a1 :form))))) (a0 :num))))))))))))))))) [140]
+  (!a0 a1.
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                (if ~b /\ ~(n = 0) \/
+                    (?q t.
+                         (a1 = V a0 << t --> q \/
+                          a1 = V a0 <<= t --> q) /\
+                         ~(a0 IN FVT t))
+                 then sigmapi b n a1
+                 else 2 <= n /\ sigmapi (~b) (n - 1) a1)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (!! a0 a1) /\ a0 IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((a0 |-> V a0) v) a1))
+                          else a0) in
+                     !! z (formsubst ((a0 |-> V z) v) a1)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                (if b /\ ~(n = 0) \/
+                    (?q t.
+                         (a1 = V a0 << t && q \/ a1 = V a0 <<= t && q) /\
+                         ~(a0 IN FVT t))
+                 then sigmapi b n a1
+                 else 2 <= n /\ sigmapi (~b) (n - 1) a1)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (?? a0 a1) /\ a0 IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((a0 |-> V a0) v) a1))
+                          else a0) in
+                     ?? z (formsubst ((a0 |-> V z) v) a1)))) [140]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),139;
-  ((((/\) :bool->bool->bool)
-    (((!) :(form->bool)->bool)
-     (\(a :form).
-      ((((==>) :bool->bool->bool)
-        (((!) :((num->term)->bool)->bool)
-         (\(v :num->term).
-          (((!) :(num->bool)->bool)
-           (\(n :num).
-            (((!) :(bool->bool)->bool)
-             (\(b :bool).
-              ((((==>) :bool->bool->bool)
-                ((((sigmapi :bool->num->form->bool) (b :bool))
-                  (n :num)) (a :form)))
-               ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-                (((formsubst :(num->term)->form->form) (v :num->term))
-                 (a :form)))))))))))
-       (((!) :((num->term)->bool)->bool)
-        (\(v :num->term).
-         (((!) :(num->bool)->bool)
-          (\(n :num).
-           (((!) :(bool->bool)->bool)
-            (\(b :bool).
-             ((((==>) :bool->bool->bool)
-               ((((sigmapi :bool->num->form->bool)
-                  (((~) :bool->bool) (b :bool))) (n :num)) (a :form)))
-              ((((sigmapi :bool->num->form->bool)
-                 (((~) :bool->bool) (b :bool))) (n :num))
-               (((formsubst :(num->term)->form->form) (v :num->term))
-                (a :form))))))))))))))
-   ((((/\) :bool->bool->bool)
-     (((!) :(form->bool)->bool)
-      (\(a0 :form).
-       (((!) :(form->bool)->bool)
-        (\(a1 :form).
-         ((((==>) :bool->bool->bool)
-           ((((/\) :bool->bool->bool)
-             (((!) :((num->term)->bool)->bool)
-              (\(v :num->term).
-               (((!) :(num->bool)->bool)
-                (\(n :num).
-                 (((!) :(bool->bool)->bool)
-                  (\(b :bool).
-                   ((((==>) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (a0 :form)))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     (((formsubst :(num->term)->form->form)
-                       (v :num->term)) (a0 :form)))))))))))
-            (((!) :((num->term)->bool)->bool)
-             (\(v :num->term).
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                (((!) :(bool->bool)->bool)
-                 (\(b :bool).
-                  ((((==>) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) (a1 :form)))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num))
-                    (((formsubst :(num->term)->form->form)
-                      (v :num->term)) (a1 :form))))))))))))
-          (((!) :((num->term)->bool)->bool)
-           (\(v :num->term).
-            (((!) :(num->bool)->bool)
-             (\(n :num).
-              (((!) :(bool->bool)->bool)
-               (\(b :bool).
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) (a0 :form)))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num)) (a1 :form))))
-                 ((((/\) :bool->bool->bool)
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num))
-                    (((formsubst :(num->term)->form->form)
-                      (v :num->term)) (a0 :form))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num))
-                   (((formsubst :(num->term)->form->form)
-                     (v :num->term)) (a1 :form)))))))))))))))))
-    ((((/\) :bool->bool->bool)
-      (((!) :(form->bool)->bool)
-       (\(a0 :form).
-        (((!) :(form->bool)->bool)
-         (\(a1 :form).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              (((!) :((num->term)->bool)->bool)
-               (\(v :num->term).
-                (((!) :(num->bool)->bool)
-                 (\(n :num).
-                  (((!) :(bool->bool)->bool)
-                   (\(b :bool).
-                    ((((==>) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (a0 :form)))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num))
-                      (((formsubst :(num->term)->form->form)
-                        (v :num->term)) (a0 :form)))))))))))
-             (((!) :((num->term)->bool)->bool)
-              (\(v :num->term).
-               (((!) :(num->bool)->bool)
-                (\(n :num).
-                 (((!) :(bool->bool)->bool)
-                  (\(b :bool).
-                   ((((==>) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (a1 :form)))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     (((formsubst :(num->term)->form->form)
-                       (v :num->term)) (a1 :form))))))))))))
-           (((!) :((num->term)->bool)->bool)
-            (\(v :num->term).
-             (((!) :(num->bool)->bool)
-              (\(n :num).
-               (((!) :(bool->bool)->bool)
-                (\(b :bool).
-                 ((((==>) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (a0 :form)))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) (a1 :form))))
-                  ((((/\) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     (((formsubst :(num->term)->form->form)
-                       (v :num->term)) (a0 :form))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num))
-                    (((formsubst :(num->term)->form->form)
-                      (v :num->term)) (a1 :form)))))))))))))))))
-     ((((/\) :bool->bool->bool)
-       (((!) :(form->bool)->bool)
-        (\(a0 :form).
-         (((!) :(form->bool)->bool)
-          (\(a1 :form).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               (((!) :((num->term)->bool)->bool)
-                (\(v :num->term).
-                 (((!) :(num->bool)->bool)
-                  (\(n :num).
-                   (((!) :(bool->bool)->bool)
-                    (\(b :bool).
-                     ((((==>) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num)) (a0 :form)))
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num))
-                       (((formsubst :(num->term)->form->form)
-                         (v :num->term)) (a0 :form)))))))))))
-              (((!) :((num->term)->bool)->bool)
-               (\(v :num->term).
-                (((!) :(num->bool)->bool)
-                 (\(n :num).
-                  (((!) :(bool->bool)->bool)
-                   (\(b :bool).
-                    ((((==>) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (a1 :form)))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num))
-                      (((formsubst :(num->term)->form->form)
-                        (v :num->term)) (a1 :form))))))))))))
-            (((!) :((num->term)->bool)->bool)
-             (\(v :num->term).
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                (((!) :(bool->bool)->bool)
-                 (\(b :bool).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool)
-                         (((~) :bool->bool) (b :bool))) (n :num))
-                       (a0 :form)))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (a1 :form))))
-                   ((((/\) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool)
-                        (((~) :bool->bool) (b :bool))) (n :num))
-                      (((formsubst :(num->term)->form->form)
-                        (v :num->term)) (a0 :form))))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     (((formsubst :(num->term)->form->form)
-                       (v :num->term)) (a1 :form)))))))))))))))))
-      ((((/\) :bool->bool->bool)
-        (((!) :(form->bool)->bool)
-         (\(a0 :form).
-          (((!) :(form->bool)->bool)
-           (\(a1 :form).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                (((!) :((num->term)->bool)->bool)
-                 (\(v :num->term).
-                  (((!) :(num->bool)->bool)
-                   (\(n :num).
-                    (((!) :(bool->bool)->bool)
-                     (\(b :bool).
-                      ((((==>) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num)) (a0 :form)))
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num))
-                        (((formsubst :(num->term)->form->form)
-                          (v :num->term)) (a0 :form)))))))))))
-               (((!) :((num->term)->bool)->bool)
-                (\(v :num->term).
-                 (((!) :(num->bool)->bool)
-                  (\(n :num).
-                   (((!) :(bool->bool)->bool)
-                    (\(b :bool).
-                     ((((==>) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num)) (a1 :form)))
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num))
-                       (((formsubst :(num->term)->form->form)
-                         (v :num->term)) (a1 :form))))))))))))
-             (((!) :((num->term)->bool)->bool)
-              (\(v :num->term).
-               (((!) :(num->bool)->bool)
-                (\(n :num).
-                 (((!) :(bool->bool)->bool)
-                  (\(b :bool).
-                   ((((==>) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num)) (a0 :form)))
-                        ((((sigmapi :bool->num->form->bool)
-                           (((~) :bool->bool) (b :bool))) (n :num))
-                         (a0 :form))))
-                      ((((/\) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num)) (a1 :form)))
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (b :bool))) (n :num))
-                        (a1 :form)))))
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num))
-                         (((formsubst :(num->term)->form->form)
-                           (v :num->term)) (a0 :form))))
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (b :bool))) (n :num))
-                        (((formsubst :(num->term)->form->form)
-                          (v :num->term)) (a0 :form)))))
-                     ((((/\) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num))
-                        (((formsubst :(num->term)->form->form)
-                          (v :num->term)) (a1 :form))))
-                      ((((sigmapi :bool->num->form->bool)
-                         (((~) :bool->bool) (b :bool))) (n :num))
-                       (((formsubst :(num->term)->form->form)
-                         (v :num->term)) (a1 :form))))))))))))))))))
-       ((((/\) :bool->bool->bool)
-         (((!) :(num->bool)->bool)
-          (\(a0 :num).
-           (((!) :(form->bool)->bool)
-            (\(a1 :form).
-             ((((==>) :bool->bool->bool)
-               (((!) :((num->term)->bool)->bool)
-                (\(v :num->term).
-                 (((!) :(num->bool)->bool)
-                  (\(n :num).
-                   (((!) :(bool->bool)->bool)
-                    (\(b :bool).
-                     ((((==>) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num)) (a1 :form)))
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num))
-                       (((formsubst :(num->term)->form->form)
-                         (v :num->term)) (a1 :form)))))))))))
-              (((!) :((num->term)->bool)->bool)
-               (\(v :num->term).
-                (((!) :(num->bool)->bool)
-                 (\(n :num).
-                  (((!) :(bool->bool)->bool)
-                   (\(b :bool).
-                    ((((==>) :bool->bool->bool)
-                      ((((COND :bool->bool->bool->bool)
-                         ((((\/) :bool->bool->bool)
-                           ((((/\) :bool->bool->bool)
-                             (((~) :bool->bool) (b :bool)))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool) (n :num))
-                              ((NUMERAL :num->num) (_0 :num))))))
-                          (((?) :(form->bool)->bool)
-                           (\(q :form).
-                            (((?) :(term->bool)->bool)
-                             (\(t :term).
-                              ((((/\) :bool->bool->bool)
-                                ((((\/) :bool->bool->bool)
-                                  ((((=) :form->form->bool) (a1 :form))
-                                   ((((-->) :form->form->form)
-                                     ((((<<) :term->term->form)
-                                       ((V :num->term) (a0 :num)))
-                                      (t :term))) (q :form))))
-                                 ((((=) :form->form->bool) (a1 :form))
-                                  ((((-->) :form->form->form)
-                                    ((((<<=) :term->term->form)
-                                      ((V :num->term) (a0 :num)))
-                                     (t :term))) (q :form)))))
-                               (((~) :bool->bool)
-                                ((((IN) :num->(num->bool)->bool)
-                                  (a0 :num))
-                                 ((FVT :term->num->bool) (t :term)))))))))))
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num)) (a1 :form)))
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool)
-                           ((NUMERAL :num->num)
-                            ((BIT0 :num->num)
-                             ((BIT1 :num->num) (_0 :num))))) (n :num)))
-                        ((((sigmapi :bool->num->form->bool)
-                           (((~) :bool->bool) (b :bool)))
-                          ((((-) :num->num->num) (n :num))
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num))))) (a1 :form)))))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num))
-                      (((LET :(num->form)->num->form)
-                        (\(z :num).
-                         ((LET_END :form->form)
-                          (((!! :num->form->form) (z :num))
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (a0 :num)) 
-                               ((V :num->term) (z :num)))
-                              (v :num->term))) (a1 :form))))))
-                       ((((COND :bool->num->num->num)
-                          (((?) :(num->bool)->bool)
-                           (\(y :num).
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool)
-                                (y :num))
-                               ((FV :form->num->bool)
-                                (((!! :num->form->form) (a0 :num))
-                                 (a1 :form)))))
-                             ((((IN) :num->(num->bool)->bool)
-                               (a0 :num))
-                              ((FVT :term->num->bool)
-                               ((v :num->term) (y :num))))))))
-                         ((VARIANT :(num->bool)->num)
-                          ((FV :form->num->bool)
-                           (((formsubst :(num->term)->form->form)
-                             (((((|->) :num->term->(num->term)->num->term)
-                                (a0 :num)) 
-                               ((V :num->term) (a0 :num)))
-                              (v :num->term))) (a1 :form)))))
-                        (a0 :num)))))))))))))))))
-        (((!) :(num->bool)->bool)
-         (\(a0 :num).
-          (((!) :(form->bool)->bool)
-           (\(a1 :form).
-            ((((==>) :bool->bool->bool)
-              (((!) :((num->term)->bool)->bool)
-               (\(v :num->term).
-                (((!) :(num->bool)->bool)
-                 (\(n :num).
-                  (((!) :(bool->bool)->bool)
-                   (\(b :bool).
-                    ((((==>) :bool->bool->bool)
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num)) (a1 :form)))
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num))
-                      (((formsubst :(num->term)->form->form)
-                        (v :num->term)) (a1 :form)))))))))))
-             (((!) :((num->term)->bool)->bool)
-              (\(v :num->term).
-               (((!) :(num->bool)->bool)
-                (\(n :num).
-                 (((!) :(bool->bool)->bool)
-                  (\(b :bool).
-                   ((((==>) :bool->bool->bool)
-                     ((((COND :bool->bool->bool->bool)
-                        ((((\/) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool) (b :bool))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool) (n :num))
-                             ((NUMERAL :num->num) (_0 :num))))))
-                         (((?) :(form->bool)->bool)
-                          (\(q :form).
-                           (((?) :(term->bool)->bool)
-                            (\(t :term).
-                             ((((/\) :bool->bool->bool)
-                               ((((\/) :bool->bool->bool)
-                                 ((((=) :form->form->bool) (a1 :form))
-                                  ((((&&) :form->form->form)
-                                    ((((<<) :term->term->form)
-                                      ((V :num->term) (a0 :num)))
-                                     (t :term))) (q :form))))
-                                ((((=) :form->form->bool) (a1 :form))
-                                 ((((&&) :form->form->form)
-                                   ((((<<=) :term->term->form)
-                                     ((V :num->term) (a0 :num)))
-                                    (t :term))) (q :form)))))
-                              (((~) :bool->bool)
-                               ((((IN) :num->(num->bool)->bool)
-                                 (a0 :num))
-                                ((FVT :term->num->bool) (t :term)))))))))))
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num)) (a1 :form)))
-                      ((((/\) :bool->bool->bool)
-                        ((((<=) :num->num->bool)
-                          ((NUMERAL :num->num)
-                           ((BIT0 :num->num)
-                            ((BIT1 :num->num) (_0 :num))))) (n :num)))
-                       ((((sigmapi :bool->num->form->bool)
-                          (((~) :bool->bool) (b :bool)))
-                         ((((-) :num->num->num) (n :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num))))) (a1 :form)))))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     (((LET :(num->form)->num->form)
-                       (\(z :num).
-                        ((LET_END :form->form)
-                         (((?? :num->form->form) (z :num))
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (a0 :num)) 
-                              ((V :num->term) (z :num)))
-                             (v :num->term))) (a1 :form))))))
-                      ((((COND :bool->num->num->num)
-                         (((?) :(num->bool)->bool)
-                          (\(y :num).
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (y :num))
-                              ((FV :form->num->bool)
-                               (((?? :num->form->form) (a0 :num))
-                                (a1 :form)))))
-                            ((((IN) :num->(num->bool)->bool) (a0 :num))
-                             ((FVT :term->num->bool)
-                              ((v :num->term) (y :num))))))))
-                        ((VARIANT :(num->bool)->num)
-                         ((FV :form->num->bool)
-                          (((formsubst :(num->term)->form->form)
-                            (((((|->) :num->term->(num->term)->num->term)
-                               (a0 :num)) 
-                              ((V :num->term) (a0 :num)))
-                             (v :num->term))) (a1 :form))))) (a0 :num)))))))))))))))))))))) [141]
+  (!a.
+       (!v n b. sigmapi b n a ==> sigmapi b n (formsubst v a))
+       ==> (!v n b.
+                sigmapi (~b) n a ==> sigmapi (~b) n (formsubst v a))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n a0 /\ sigmapi b n a1
+                ==> sigmapi b n (formsubst v a0) /\
+                    sigmapi b n (formsubst v a1))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n a0 /\ sigmapi b n a1
+                ==> sigmapi b n (formsubst v a0) /\
+                    sigmapi b n (formsubst v a1))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi (~b) n a0 /\ sigmapi b n a1
+                ==> sigmapi (~b) n (formsubst v a0) /\
+                    sigmapi b n (formsubst v a1))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                (sigmapi b n a0 /\ sigmapi (~b) n a0) /\
+                sigmapi b n a1 /\
+                sigmapi (~b) n a1
+                ==> (sigmapi b n (formsubst v a0) /\
+                     sigmapi (~b) n (formsubst v a0)) /\
+                    sigmapi b n (formsubst v a1) /\
+                    sigmapi (~b) n (formsubst v a1))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                (if ~b /\ ~(n = 0) \/
+                    (?q t.
+                         (a1 = V a0 << t --> q \/
+                          a1 = V a0 <<= t --> q) /\
+                         ~(a0 IN FVT t))
+                 then sigmapi b n a1
+                 else 2 <= n /\ sigmapi (~b) (n - 1) a1)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (!! a0 a1) /\ a0 IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((a0 |-> V a0) v) a1))
+                          else a0) in
+                     !! z (formsubst ((a0 |-> V z) v) a1)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                (if b /\ ~(n = 0) \/
+                    (?q t.
+                         (a1 = V a0 << t && q \/ a1 = V a0 <<= t && q) /\
+                         ~(a0 IN FVT t))
+                 then sigmapi b n a1
+                 else 2 <= n /\ sigmapi (~b) (n - 1) a1)
+                ==> sigmapi b n
+                    (let z =
+                         (if ?y. y IN FV (?? a0 a1) /\ a0 IN FVT (v y)
+                          then VARIANT
+                               (FV (formsubst ((a0 |-> V a0) v) a1))
+                          else a0) in
+                     ?? z (formsubst ((a0 |-> V z) v) a1)))) [141]
     by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC []),140;
-  ((((/\) :bool->bool->bool)
-    (((!) :((num->term)->bool)->bool)
-     (\(v :num->term).
-      (((!) :(num->bool)->bool)
-       (\(n :num).
-        (((!) :(bool->bool)->bool)
-         (\(b :bool).
-          ((((==>) :bool->bool->bool)
-            ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-             (False :form)))
-           ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-            (((formsubst :(num->term)->form->form) (v :num->term))
-             (False :form)))))))))))
-   ((((/\) :bool->bool->bool)
-     (((!) :((num->term)->bool)->bool)
-      (\(v :num->term).
-       (((!) :(num->bool)->bool)
-        (\(n :num).
-         (((!) :(bool->bool)->bool)
-          (\(b :bool).
-           ((((==>) :bool->bool->bool)
-             ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-              (True :form)))
-            ((((sigmapi :bool->num->form->bool) (b :bool)) (n :num))
-             (((formsubst :(num->term)->form->form) (v :num->term))
-              (True :form)))))))))))
-    ((((/\) :bool->bool->bool)
-      (((!) :(term->bool)->bool)
-       (\(a0 :term).
-        (((!) :(term->bool)->bool)
-         (\(a1 :term).
-          (((!) :((num->term)->bool)->bool)
-           (\(v :num->term).
-            (((!) :(num->bool)->bool)
-             (\(n :num).
-              (((!) :(bool->bool)->bool)
-               (\(b :bool).
-                ((((==>) :bool->bool->bool)
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num))
-                   ((((===) :term->term->form) (a0 :term)) (a1 :term))))
-                 ((((sigmapi :bool->num->form->bool) (b :bool))
-                   (n :num))
-                  (((formsubst :(num->term)->form->form)
-                    (v :num->term))
-                   ((((===) :term->term->form) (a0 :term)) (a1 :term))))))))))))))))
-     ((((/\) :bool->bool->bool)
-       (((!) :(term->bool)->bool)
-        (\(a0 :term).
-         (((!) :(term->bool)->bool)
-          (\(a1 :term).
-           (((!) :((num->term)->bool)->bool)
-            (\(v :num->term).
-             (((!) :(num->bool)->bool)
-              (\(n :num).
-               (((!) :(bool->bool)->bool)
-                (\(b :bool).
-                 ((((==>) :bool->bool->bool)
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num))
-                    ((((<<) :term->term->form) (a0 :term)) (a1 :term))))
-                  ((((sigmapi :bool->num->form->bool) (b :bool))
-                    (n :num))
-                   (((formsubst :(num->term)->form->form)
-                     (v :num->term))
-                    ((((<<) :term->term->form) (a0 :term)) (a1 :term))))))))))))))))
-      ((((/\) :bool->bool->bool)
-        (((!) :(term->bool)->bool)
-         (\(a0 :term).
-          (((!) :(term->bool)->bool)
-           (\(a1 :term).
-            (((!) :((num->term)->bool)->bool)
-             (\(v :num->term).
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                (((!) :(bool->bool)->bool)
-                 (\(b :bool).
-                  ((((==>) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     ((((<<=) :term->term->form) (a0 :term))
-                      (a1 :term))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num))
-                    (((formsubst :(num->term)->form->form)
-                      (v :num->term))
-                     ((((<<=) :term->term->form) (a0 :term))
-                      (a1 :term))))))))))))))))
-       ((((/\) :bool->bool->bool)
-         (((!) :(form->bool)->bool)
-          (\(a :form).
-           ((((==>) :bool->bool->bool)
-             (((!) :((num->term)->bool)->bool)
-              (\(v :num->term).
-               (((!) :(num->bool)->bool)
-                (\(n :num).
-                 (((!) :(bool->bool)->bool)
-                  (\(b :bool).
-                   ((((==>) :bool->bool->bool)
-                     ((((sigmapi :bool->num->form->bool) (b :bool))
-                       (n :num)) (a :form)))
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num))
-                     (((formsubst :(num->term)->form->form)
-                       (v :num->term)) (a :form)))))))))))
-            (((!) :((num->term)->bool)->bool)
-             (\(v :num->term).
-              (((!) :(num->bool)->bool)
-               (\(n :num).
-                (((!) :(bool->bool)->bool)
-                 (\(b :bool).
-                  ((((==>) :bool->bool->bool)
-                    ((((sigmapi :bool->num->form->bool) (b :bool))
-                      (n :num)) ((Not :form->form) (a :form))))
-                   ((((sigmapi :bool->num->form->bool) (b :bool))
-                     (n :num))
-                    (((formsubst :(num->term)->form->form)
-                      (v :num->term)) ((Not :form->form) (a :form)))))))))))))))
-        ((((/\) :bool->bool->bool)
-          (((!) :(form->bool)->bool)
-           (\(a0 :form).
-            (((!) :(form->bool)->bool)
-             (\(a1 :form).
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  (((!) :((num->term)->bool)->bool)
-                   (\(v :num->term).
-                    (((!) :(num->bool)->bool)
-                     (\(n :num).
-                      (((!) :(bool->bool)->bool)
-                       (\(b :bool).
-                        ((((==>) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num)) (a0 :form)))
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num))
-                          (((formsubst :(num->term)->form->form)
-                            (v :num->term)) (a0 :form)))))))))))
-                 (((!) :((num->term)->bool)->bool)
-                  (\(v :num->term).
-                   (((!) :(num->bool)->bool)
-                    (\(n :num).
-                     (((!) :(bool->bool)->bool)
-                      (\(b :bool).
-                       ((((==>) :bool->bool->bool)
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num)) (a1 :form)))
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num))
-                         (((formsubst :(num->term)->form->form)
-                           (v :num->term)) (a1 :form))))))))))))
-               (((!) :((num->term)->bool)->bool)
-                (\(v :num->term).
-                 (((!) :(num->bool)->bool)
-                  (\(n :num).
-                   (((!) :(bool->bool)->bool)
-                    (\(b :bool).
-                     ((((==>) :bool->bool->bool)
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num))
-                        ((((&&) :form->form->form) (a0 :form))
-                         (a1 :form))))
-                      ((((sigmapi :bool->num->form->bool) (b :bool))
-                        (n :num))
-                       (((formsubst :(num->term)->form->form)
-                         (v :num->term))
-                        ((((&&) :form->form->form) (a0 :form))
-                         (a1 :form)))))))))))))))))
-         ((((/\) :bool->bool->bool)
-           (((!) :(form->bool)->bool)
-            (\(a0 :form).
-             (((!) :(form->bool)->bool)
-              (\(a1 :form).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   (((!) :((num->term)->bool)->bool)
-                    (\(v :num->term).
-                     (((!) :(num->bool)->bool)
-                      (\(n :num).
-                       (((!) :(bool->bool)->bool)
-                        (\(b :bool).
-                         ((((==>) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n :num)) (a0 :form)))
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num))
-                           (((formsubst :(num->term)->form->form)
-                             (v :num->term)) (a0 :form)))))))))))
-                  (((!) :((num->term)->bool)->bool)
-                   (\(v :num->term).
-                    (((!) :(num->bool)->bool)
-                     (\(n :num).
-                      (((!) :(bool->bool)->bool)
-                       (\(b :bool).
-                        ((((==>) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num)) (a1 :form)))
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num))
-                          (((formsubst :(num->term)->form->form)
-                            (v :num->term)) (a1 :form))))))))))))
-                (((!) :((num->term)->bool)->bool)
-                 (\(v :num->term).
-                  (((!) :(num->bool)->bool)
-                   (\(n :num).
-                    (((!) :(bool->bool)->bool)
-                     (\(b :bool).
-                      ((((==>) :bool->bool->bool)
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num))
-                         ((((||) :form->form->form) (a0 :form))
-                          (a1 :form))))
-                       ((((sigmapi :bool->num->form->bool) (b :bool))
-                         (n :num))
-                        (((formsubst :(num->term)->form->form)
-                          (v :num->term))
-                         ((((||) :form->form->form) (a0 :form))
-                          (a1 :form)))))))))))))))))
-          ((((/\) :bool->bool->bool)
-            (((!) :(form->bool)->bool)
-             (\(a0 :form).
-              (((!) :(form->bool)->bool)
-               (\(a1 :form).
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    (((!) :((num->term)->bool)->bool)
-                     (\(v :num->term).
-                      (((!) :(num->bool)->bool)
-                       (\(n :num).
-                        (((!) :(bool->bool)->bool)
-                         (\(b :bool).
-                          ((((==>) :bool->bool->bool)
-                            ((((sigmapi :bool->num->form->bool)
-                               (b :bool)) (n :num)) (a0 :form)))
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n :num))
-                            (((formsubst :(num->term)->form->form)
-                              (v :num->term)) (a0 :form)))))))))))
-                   (((!) :((num->term)->bool)->bool)
-                    (\(v :num->term).
-                     (((!) :(num->bool)->bool)
-                      (\(n :num).
-                       (((!) :(bool->bool)->bool)
-                        (\(b :bool).
-                         ((((==>) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n :num)) (a1 :form)))
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num))
-                           (((formsubst :(num->term)->form->form)
-                             (v :num->term)) (a1 :form))))))))))))
-                 (((!) :((num->term)->bool)->bool)
-                  (\(v :num->term).
-                   (((!) :(num->bool)->bool)
-                    (\(n :num).
-                     (((!) :(bool->bool)->bool)
-                      (\(b :bool).
-                       ((((==>) :bool->bool->bool)
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num))
-                          ((((-->) :form->form->form) (a0 :form))
-                           (a1 :form))))
-                        ((((sigmapi :bool->num->form->bool) (b :bool))
-                          (n :num))
-                         (((formsubst :(num->term)->form->form)
-                           (v :num->term))
-                          ((((-->) :form->form->form) (a0 :form))
-                           (a1 :form)))))))))))))))))
-           ((((/\) :bool->bool->bool)
-             (((!) :(form->bool)->bool)
-              (\(a0 :form).
-               (((!) :(form->bool)->bool)
-                (\(a1 :form).
-                 ((((==>) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     (((!) :((num->term)->bool)->bool)
-                      (\(v :num->term).
-                       (((!) :(num->bool)->bool)
-                        (\(n :num).
-                         (((!) :(bool->bool)->bool)
-                          (\(b :bool).
-                           ((((==>) :bool->bool->bool)
-                             ((((sigmapi :bool->num->form->bool)
-                                (b :bool)) (n :num)) (a0 :form)))
-                            ((((sigmapi :bool->num->form->bool)
-                               (b :bool)) (n :num))
-                             (((formsubst :(num->term)->form->form)
-                               (v :num->term)) (a0 :form)))))))))))
-                    (((!) :((num->term)->bool)->bool)
-                     (\(v :num->term).
-                      (((!) :(num->bool)->bool)
-                       (\(n :num).
-                        (((!) :(bool->bool)->bool)
-                         (\(b :bool).
-                          ((((==>) :bool->bool->bool)
-                            ((((sigmapi :bool->num->form->bool)
-                               (b :bool)) (n :num)) (a1 :form)))
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n :num))
-                            (((formsubst :(num->term)->form->form)
-                              (v :num->term)) (a1 :form))))))))))))
-                  (((!) :((num->term)->bool)->bool)
-                   (\(v :num->term).
-                    (((!) :(num->bool)->bool)
-                     (\(n :num).
-                      (((!) :(bool->bool)->bool)
-                       (\(b :bool).
-                        ((((==>) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num))
-                           ((((<->) :form->form->form) (a0 :form))
-                            (a1 :form))))
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num))
-                          (((formsubst :(num->term)->form->form)
-                            (v :num->term))
-                           ((((<->) :form->form->form) (a0 :form))
-                            (a1 :form)))))))))))))))))
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(a0 :num).
-                (((!) :(form->bool)->bool)
-                 (\(a1 :form).
-                  ((((==>) :bool->bool->bool)
-                    (((!) :((num->term)->bool)->bool)
-                     (\(v :num->term).
-                      (((!) :(num->bool)->bool)
-                       (\(n :num).
-                        (((!) :(bool->bool)->bool)
-                         (\(b :bool).
-                          ((((==>) :bool->bool->bool)
-                            ((((sigmapi :bool->num->form->bool)
-                               (b :bool)) (n :num)) (a1 :form)))
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n :num))
-                            (((formsubst :(num->term)->form->form)
-                              (v :num->term)) (a1 :form)))))))))))
-                   (((!) :((num->term)->bool)->bool)
-                    (\(v :num->term).
-                     (((!) :(num->bool)->bool)
-                      (\(n :num).
-                       (((!) :(bool->bool)->bool)
-                        (\(b :bool).
-                         ((((==>) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n :num))
-                            (((!! :num->form->form) (a0 :num))
-                             (a1 :form))))
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num))
-                           (((formsubst :(num->term)->form->form)
-                             (v :num->term))
-                            (((!! :num->form->form) (a0 :num))
-                             (a1 :form)))))))))))))))))
-             (((!) :(num->bool)->bool)
-              (\(a0 :num).
-               (((!) :(form->bool)->bool)
-                (\(a1 :form).
-                 ((((==>) :bool->bool->bool)
-                   (((!) :((num->term)->bool)->bool)
-                    (\(v :num->term).
-                     (((!) :(num->bool)->bool)
-                      (\(n :num).
-                       (((!) :(bool->bool)->bool)
-                        (\(b :bool).
-                         ((((==>) :bool->bool->bool)
-                           ((((sigmapi :bool->num->form->bool)
-                              (b :bool)) (n :num)) (a1 :form)))
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num))
-                           (((formsubst :(num->term)->form->form)
-                             (v :num->term)) (a1 :form)))))))))))
-                  (((!) :((num->term)->bool)->bool)
-                   (\(v :num->term).
-                    (((!) :(num->bool)->bool)
-                     (\(n :num).
-                      (((!) :(bool->bool)->bool)
-                       (\(b :bool).
-                        ((((==>) :bool->bool->bool)
-                          ((((sigmapi :bool->num->form->bool)
-                             (b :bool)) (n :num))
-                           (((?? :num->form->form) (a0 :num))
-                            (a1 :form))))
-                         ((((sigmapi :bool->num->form->bool) (b :bool))
-                           (n :num))
-                          (((formsubst :(num->term)->form->form)
-                            (v :num->term))
-                           (((?? :num->form->form) (a0 :num))
-                            (a1 :form))))))))))))))))))))))))))) [142]
+  (!v n b. sigmapi b n False ==> sigmapi b n (formsubst v False)) /\
+  (!v n b. sigmapi b n True ==> sigmapi b n (formsubst v True)) /\
+  (!a0 a1 v n b.
+       sigmapi b n (a0 === a1)
+       ==> sigmapi b n (formsubst v (a0 === a1))) /\
+  (!a0 a1 v n b.
+       sigmapi b n (a0 << a1) ==> sigmapi b n (formsubst v (a0 << a1))) /\
+  (!a0 a1 v n b.
+       sigmapi b n (a0 <<= a1)
+       ==> sigmapi b n (formsubst v (a0 <<= a1))) /\
+  (!a.
+       (!v n b. sigmapi b n a ==> sigmapi b n (formsubst v a))
+       ==> (!v n b.
+                sigmapi b n (Not a)
+                ==> sigmapi b n (formsubst v (Not a)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n (a0 && a1)
+                ==> sigmapi b n (formsubst v (a0 && a1)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n (a0 || a1)
+                ==> sigmapi b n (formsubst v (a0 || a1)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n (a0 --> a1)
+                ==> sigmapi b n (formsubst v (a0 --> a1)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a0 ==> sigmapi b n (formsubst v a0)) /\
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n (a0 <-> a1)
+                ==> sigmapi b n (formsubst v (a0 <-> a1)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n (!! a0 a1)
+                ==> sigmapi b n (formsubst v (!! a0 a1)))) /\
+  (!a0 a1.
+       (!v n b. sigmapi b n a1 ==> sigmapi b n (formsubst v a1))
+       ==> (!v n b.
+                sigmapi b n (?? a0 a1)
+                ==> sigmapi b n (formsubst v (?? a0 a1)))) [142]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SIGMAPI_CLAUSES; formsubst]),141;
 qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCT),142;
 |miz}));;

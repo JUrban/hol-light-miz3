@@ -68,9 +68,9 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/wilson.ml	6	6	6	157	2590	59212
 Arithmetic/arithprov.ml	54	23	9	233	579	116596
 Arithmetic/definability.ml	35	20	15	225	1767	102353
-Arithmetic/derived.ml	110	25	18	336	630	632079
+Arithmetic/derived.ml	110	25	18	334	630	125085
 Arithmetic/fol.ml	53	32	15	141	1097	169923
-Arithmetic/godel.ml	44	18	13	360	331	303261
+Arithmetic/godel.ml	44	17	12	303	331	238677
 Arithmetic/pa.ml	1	0	0	0	11449	11449
 Arithmetic/sigmacomplete.ml	52	26	12	505	1012	347957
 Arithmetic/tarski.ml	24	18	6	117	2361	190489
@@ -87,7 +87,7 @@ Boyer_Moore/rewrite_rules.ml	10	6	0	58	2168	6125
 Boyer_Moore/terms_and_clauses.ml	11	8	0	12	322	1080
 Complex/complex_grobner.ml	3	0	0	0	440	711
 Complex/complex_transc.ml	34	17	3	97	1444	36885
-Complex/complexnumbers.ml	127	34	14	84	271	15623
+Complex/complexnumbers.ml	127	13	1	17	79	13945
 Complex/cpoly.ml	65	40	35	470	4607	74326
 Complex/fundamental.ml	21	18	17	492	15898	257240
 Complex/grobner_examples.ml	29	4	0	4	3384	47903
@@ -133,7 +133,7 @@ Examples/bitblast.ml	58	0	0	0	699	1935
 Examples/bitblast_generic.ml	43	0	0	0	485	1043
 Examples/bondy.ml	1	1	1	59	61228	61228
 Examples/borsuk.ml	1	0	0	0	2589	2589
-Examples/brunn_minkowski.ml	8	3	3	617	25906	1457867
+Examples/brunn_minkowski.ml	8	3	3	617	25906	722752
 Examples/combin.ml	18	11	1	22	499	8757
 Examples/complexpolygon.ml	7	0	0	0	1215	6438
 Examples/cong.ml	20	7	4	56	256	12728
@@ -237,7 +237,7 @@ Jordan/real_ext_geom_series.ml	2	1	1	2	103	6524
 Jordan/tactics_ext2.ml	105	0	0	0	112	463
 LP_arith/make.ml	4	0	0	0	303	1465
 Library/agm.ml	7	3	2	89	385	80216
-Library/analysis.ml	483	18	18	1145	518	83151
+Library/analysis.ml	483	44	37	1502	533	83151
 Library/binary.ml	18	12	5	105	673	31586
 Library/binomial.ml	31	7	6	82	1121	46805
 Library/bitmatch.ml	24	4	0	24	502	4334
@@ -323,7 +323,7 @@ Multivariate/polytope.ml	352	34	34	1994	1072	780638
 Multivariate/realanalysis.ml	1351	59	56	2056	630	634517
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
 Multivariate/tarski.ml	11	3	3	107	1588	40539
-Multivariate/topology.ml	2448	191	167	5982	836	231959
+Multivariate/topology.ml	2448	188	164	5865	836	231959
 Multivariate/transcendentals.ml	718	46	35	921	384	67620
 Multivariate/vectors.ml	1166	99	96	1555	228	59746
 Multivariate/wlog.ml	19	0	0	0	972	16279
@@ -383,7 +383,7 @@ Rqe/rqe_tactics_ext.ml	1	0	0	0	177	177
 Rqe/signs.ml	1	0	0	0	334	334
 Rqe/signs_thms.ml	22	8	1	67	191	8578
 Rqe/testform_thms.ml	32	0	0	0	147	168
-Rqe/work_thms.ml	145	81	81	4409	4723	948952
+Rqe/work_thms.ml	145	81	81	4364	4723	948952
 TacticTrace/examples/conv.ml	3	0	0	0	62	82
 TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250

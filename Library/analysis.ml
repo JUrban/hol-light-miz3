@@ -773,12 +773,28 @@ qed by REWRITE_TAC [REAL_LE_LT], sufficient;
 
 let REAL_LE_SQUARE = Miz3_inline.prove(
   `!x. &0 <= x * x`,
-  ("@binding:Library/analysis.ml:497:4:REAL_LE_SQUARE:0", {miz|forall x. &0 <= x * x by then_
-  (then_
-     (then_ GEN_TAC
-        (DISJ_CASES_TAC (SPEC `x:real` REAL_LE_NEGTOTAL)))
-     (POP_ASSUM ((o) ((o) MP_TAC (MATCH_MP REAL_LE_MUL)) (W CONJ))))
-  (REWRITE_TAC [GSYM REAL_NEG_RMUL; GSYM REAL_NEG_LMUL; REAL_NEG_NEG]);
+  ("@binding:Library/analysis.ml:497:4:REAL_LE_SQUARE:0", {miz|!x. real_le (real_of_num 0) (real_mul x x) [1]
+proof
+  let x be real;
+  real_le (real_of_num 0) x ==> real_le (real_of_num 0) (real_mul x x) [2]
+  proof
+    assume real_le (real_of_num 0) x [3];
+    real_le (real_of_num 0) (real_mul x x)
+    ==> real_le (real_of_num 0) (real_mul x x) [4]
+      from REWRITE_TAC [GSYM REAL_NEG_RMUL; GSYM REAL_NEG_LMUL; REAL_NEG_NEG];
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) ((o) MP_TAC (MATCH_MP REAL_LE_MUL)) (W CONJ))),3,4;
+  real_le (real_of_num 0) (real_neg x)
+  ==> real_le (real_of_num 0) (real_mul x x) [5]
+  proof
+    assume real_le (real_of_num 0) (real_neg x) [6];
+    real_le (real_of_num 0) (real_mul (real_neg x) (real_neg x))
+    ==> real_le (real_of_num 0) (real_mul x x) [7]
+      from REWRITE_TAC [GSYM REAL_NEG_RMUL; GSYM REAL_NEG_LMUL; REAL_NEG_NEG];
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) ((o) MP_TAC (MATCH_MP REAL_LE_MUL)) (W CONJ))),6,7;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (DISJ_CASES_TAC (SPEC (parse_term "x:real") REAL_LE_NEGTOTAL)),2,5;
 |miz}));;
 
 let REAL_LT_01 = Miz3_inline.prove(
@@ -856,17 +872,28 @@ qed by SUBST1_TAC
 
 let REAL_LT_ADD1 = Miz3_inline.prove(
   `!x y. x <= y ==> x < (y + &1)`,
-  ("@binding:Library/analysis.ml:542:4:REAL_LT_ADD1:0", {miz|forall x y. x <= y ==> x < y + &1 by thenl_
-  (then_ (then_ (REPEAT GEN_TAC) (REWRITE_TAC [REAL_LE_LT]))
-     (DISCH_THEN DISJ_CASES_TAC))
-  [then_
-     (POP_ASSUM
-        ((o) ((o) MP_TAC (MATCH_MP REAL_LT_ADD2)) (C CONJ REAL_LT_01)))
-     (REWRITE_TAC [REAL_ADD_RID]);
-  then_
-    (then_ (POP_ASSUM SUBST1_TAC)
-       (GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_RID]))
-    (REWRITE_TAC [REAL_LT_LADD; REAL_LT_01])];
+  ("@binding:Library/analysis.ml:542:4:REAL_LT_ADD1:0", {miz|!x y. real_le x y ==> real_lt x (real_add y (real_of_num 1)) [1]
+proof
+  let x y be real;
+  real_lt x y ==> real_lt x (real_add y (real_of_num 1)) [2]
+  proof
+    assume real_lt x y [3];
+    real_lt (real_add x (real_of_num 0)) (real_add y (real_of_num 1))
+    ==> real_lt x (real_add y (real_of_num 1)) [4]
+      from REWRITE_TAC [REAL_ADD_RID];
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) ((o) MP_TAC (MATCH_MP REAL_LT_ADD2)) (C CONJ REAL_LT_01))),3,4;
+  x = y ==> real_lt x (real_add y (real_of_num 1)) [5]
+  proof
+    assume x = y [6];
+    real_lt (real_add y (real_of_num 0)) (real_add y (real_of_num 1)) [7]
+      from REWRITE_TAC [REAL_LT_LADD; REAL_LT_01];
+    real_lt y (real_add y (real_of_num 1)) [8]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_RID]),7;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM SUBST1_TAC),6,8;
+  real_lt x y \/ x = y ==> real_lt x (real_add y (real_of_num 1)) [9]
+    by MIZ3_HOL_BRANCHES [] 2 (DISCH_THEN DISJ_CASES_TAC),2,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_LE_LT]),9;
 |miz}));;
 
 let REAL_SUB_ADD = Miz3_inline.prove(
@@ -1015,18 +1042,40 @@ qed by SUBST1_TAC
 
 let REAL_EQ_LMUL = Miz3_inline.prove(
   `!x y z. (x * y = x * z) <=> (x = &0) \/ (y = z)`,
-  ("@binding:Library/analysis.ml:622:4:REAL_EQ_LMUL:0", {miz|forall x y z. x * y = x * z <=> x = &0 \/ y = z by thenl_ (then_ (REPEAT GEN_TAC) EQ_TAC)
-  [then_
-     (then_
-        (then_
-           (then_
-              (DISCH_THEN ((o) MP_TAC (AP_TERM `(*) (inv x)`)))
-              (ASM_CASES_TAC `x = &0`)) (ASM_REWRITE_TAC []))
-        (POP_ASSUM
-           (fun th -> REWRITE_TAC [REAL_MUL_ASSOC; MATCH_MP REAL_MUL_LINV th])))
-     (REWRITE_TAC [REAL_MUL_LID]);
-  then_ (DISCH_THEN (DISJ_CASES_THEN SUBST1_TAC))
-    (REWRITE_TAC [REAL_MUL_LZERO])];
+  ("@binding:Library/analysis.ml:622:4:REAL_EQ_LMUL:0", {miz|!x y z. (real_mul x y = real_mul x z) = (x = (real_of_num 0) \/ y = z) [1]
+proof
+  let x y z be real;
+  x = (real_of_num 0)
+  ==> real_mul (real_inv x) (real_mul x y) =
+      real_mul (real_inv x) (real_mul x z)
+  ==> x = (real_of_num 0) \/ y = z [2]
+  proof
+    assume x = (real_of_num 0) [3];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),3;
+  ~(x = (real_of_num 0))
+  ==> real_mul (real_inv x) (real_mul x y) =
+      real_mul (real_inv x) (real_mul x z)
+  ==> x = (real_of_num 0) \/ y = z [4]
+  proof
+    assume ~(x = (real_of_num 0)) [5];
+    real_mul (real_of_num 1) y = real_mul (real_of_num 1) z ==> y = z [6]
+      from REWRITE_TAC [REAL_MUL_LID];
+    real_mul (real_inv x) (real_mul x y) = real_mul (real_inv x) (real_mul x z)
+    ==> y = z [7]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM (fun th -> REWRITE_TAC [REAL_MUL_ASSOC; MATCH_MP REAL_MUL_LINV th])),5,6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),5,7;
+  real_mul (real_inv x) (real_mul x y) =
+  real_mul (real_inv x) (real_mul x z)
+  ==> x = (real_of_num 0) \/ y = z [8]
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "x = &0")),2,4;
+  real_mul x y = real_mul x z ==> x = (real_of_num 0) \/ y = z [9]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "(*) (inv x)")))),8;
+  real_mul (real_of_num 0) y = real_mul (real_of_num 0) z [10]
+    from REWRITE_TAC [REAL_MUL_LZERO];
+  real_mul x z = real_mul x z [11] from REWRITE_TAC [REAL_MUL_LZERO];
+  x = (real_of_num 0) \/ y = z ==> real_mul x y = real_mul x z [12]
+    by MIZ3_HOL_BRANCHES [] 2 (DISCH_THEN (DISJ_CASES_THEN SUBST1_TAC)),10,11;
+qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),9,12;
 |miz}));;
 
 let REAL_EQ_RMUL = Miz3_inline.prove(
@@ -1139,33 +1188,50 @@ qed by CONV_TAC CONTRAPOS_CONV, sufficient;
 
 let REAL_INV_POS = Miz3_inline.prove(
   `!x. &0 < x ==> &0 < inv x`,
-  ("@binding:Library/analysis.ml:682:4:REAL_INV_POS:0", {miz|forall x. &0 < x ==> &0 < inv x by thenl_
-  (then_ (then_ GEN_TAC DISCH_TAC)
-     (REPEAT_TCL DISJ_CASES_THEN MP_TAC
-        (SPECL [`inv x`; `&0`] REAL_LT_TOTAL)))
-  [then_
-     (POP_ASSUM
-        ((o) ((o) ((o) ASSUME_TAC (MATCH_MP REAL_INV_NZ)) GSYM)
-           (MATCH_MP REAL_LT_IMP_NE))) (ASM_REWRITE_TAC []);
-  then_
-    (then_
-       (then_
-          (then_
-             (then_
-                (then_ (ONCE_REWRITE_TAC [GSYM REAL_NEG_GT0])
-                   (DISCH_THEN
-                      ((o) ((o) MP_TAC (MATCH_MP REAL_LT_MUL))
-                         (C CONJ (ASSUME `&0 < x`)))))
-                (REWRITE_TAC [GSYM REAL_NEG_LMUL]))
-             (POP_ASSUM
-                (fun th ->
-                   REWRITE_TAC
-                     [MATCH_MP REAL_MUL_LINV
-                        (GSYM (MATCH_MP REAL_LT_IMP_NE th))])))
-          (REWRITE_TAC [REAL_NEG_GT0]))
-       (DISCH_THEN ((o) MP_TAC (CONJ REAL_LT_01))))
-    (REWRITE_TAC [REAL_LT_ANTISYM]);
-  REWRITE_TAC []];
+  ("@binding:Library/analysis.ml:682:4:REAL_INV_POS:0", {miz|!x. real_lt (real_of_num 0) x ==> real_lt (real_of_num 0) (real_inv x) [1]
+proof
+  let x be real;
+  real_lt (real_of_num 0) x ==> real_lt (real_of_num 0) (real_inv x) [2]
+  proof
+    assume real_lt (real_of_num 0) x [3];
+    ~(real_inv x = (real_of_num 0))
+    ==> real_inv x = (real_of_num 0)
+    ==> real_lt (real_of_num 0) (real_inv x) [4]
+    proof
+      assume ~(real_inv x = (real_of_num 0)) [5];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),5;
+    real_inv x = (real_of_num 0) ==> real_lt (real_of_num 0) (real_inv x) [6] by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  ((o) ((o) ((o) ASSUME_TAC (MATCH_MP REAL_INV_NZ)) GSYM)
+     (MATCH_MP REAL_LT_IMP_NE))),3,4;
+    real_lt (real_of_num 0) (real_of_num 1) /\
+    real_lt (real_of_num 1) (real_of_num 0)
+    ==> real_lt (real_of_num 0) (real_inv x) [7]
+      from REWRITE_TAC [REAL_LT_ANTISYM];
+    real_lt (real_of_num 1) (real_of_num 0)
+    ==> real_lt (real_of_num 0) (real_inv x) [8]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (CONJ REAL_LT_01))),7;
+    real_lt (real_of_num 0) (real_neg (real_of_num 1))
+    ==> real_lt (real_of_num 0) (real_inv x) [9]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_NEG_GT0]),8;
+    real_lt (real_of_num 0) (real_neg (real_mul (real_inv x) x))
+    ==> real_lt (real_of_num 0) (real_inv x) [10]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  (fun th ->
+     REWRITE_TAC [MATCH_MP REAL_MUL_LINV (GSYM (MATCH_MP REAL_LT_IMP_NE th))])),3,9;
+    real_lt (real_of_num 0) (real_mul (real_neg (real_inv x)) x)
+    ==> real_lt (real_of_num 0) (real_inv x) [11]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM REAL_NEG_LMUL]),3,10;
+    real_lt (real_of_num 0) (real_neg (real_inv x))
+    ==> real_lt (real_of_num 0) (real_inv x) [12] by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (MATCH_MP REAL_LT_MUL))
+     (C CONJ (ASSUME (parse_term "&0 < x"))))),3,11;
+    real_lt (real_inv x) (real_of_num 0) ==> real_lt (real_of_num 0) (real_inv x) [13]
+      by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [GSYM REAL_NEG_GT0]),3,12;
+    real_lt (real_of_num 0) (real_inv x) ==> real_lt (real_of_num 0) (real_inv x) [14]
+      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC []),3;
+  qed by MIZ3_HOL_BRANCHES [""] 3 (REPEAT_TCL DISJ_CASES_THEN MP_TAC
+  (SPECL [parse_term "inv x"; parse_term "&0"] REAL_LT_TOTAL)),3,6,13,14;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
 let REAL_LT_LMUL_0 = Miz3_inline.prove(
@@ -1279,12 +1345,23 @@ qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_LINV_UNIQ);
 
 let REAL_NEG_INV = Miz3_inline.prove(
   `!x. ~(x = &0) ==> (--(inv x) = inv(--x))`,
-  ("@binding:Library/analysis.ml:752:4:REAL_NEG_INV:0", {miz|forall x. ~(x = &0) ==> --inv x = inv (--x) by then_
-  (then_
-     (then_ (then_ (then_ GEN_TAC DISCH_TAC) (MATCH_MP_TAC REAL_LINV_UNIQ))
-        (REWRITE_TAC [GSYM REAL_NEG_LMUL; GSYM REAL_NEG_RMUL]))
-     (POP_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_LINV th])))
-  (REWRITE_TAC [REAL_NEG_NEG]);
+  ("@binding:Library/analysis.ml:752:4:REAL_NEG_INV:0", {miz|!x.
+    ~(x = (real_of_num 0))
+    ==> real_neg (real_inv x) = real_inv (real_neg x) [1]
+proof
+  let x be real;
+  ~(x = (real_of_num 0))
+  ==> real_neg (real_inv x) = real_inv (real_neg x) [2]
+  proof
+    assume ~(x = (real_of_num 0)) [3];
+    real_neg (real_neg (real_of_num 1)) = (real_of_num 1) [4]
+      from REWRITE_TAC [REAL_NEG_NEG];
+    real_neg (real_neg (real_mul (real_inv x) x)) = (real_of_num 1) [5]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_LINV th])),3,4;
+    real_mul (real_neg (real_inv x)) (real_neg x) = (real_of_num 1) [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM REAL_NEG_LMUL; GSYM REAL_NEG_RMUL]),3,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC REAL_LINV_UNIQ),3,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
 let REAL_INV_1OVER = Miz3_inline.prove(
@@ -1325,18 +1402,58 @@ qed by INDUCT_TAC, base, step;
 
 let REAL_LE = Miz3_inline.prove(
   `!m n. &m <= &n <=> m <= n`,
-  ("@binding:Library/analysis.ml:778:4:REAL_LE:0", {miz|forall m n. &m <= &n <=> m <= n by thenl_
-  (then_
-     (then_ (REPEAT INDUCT_TAC)
-        (ASM_REWRITE_TAC [REAL; REAL_LE_RADD; LE_0; LE_SUC; REAL_LE_REFL]))
-     (REWRITE_TAC [GSYM NOT_LT; LT_0]))
-  [then_ (then_ (MATCH_MP_TAC REAL_LE_TRANS) (EXISTS_TAC `&n`))
-     (ASM_REWRITE_TAC [LE_0; REAL_LE_ADDR; REAL_LE_01]);
-  then_
-    (then_
-       (DISCH_THEN ((o) MP_TAC (C CONJ (SPEC `m:num` REAL_POS))))
-       (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LE_TRANS))))
-    (REWRITE_TAC [REAL_NOT_LE; REAL_LT_ADDR; REAL_LT_01])];
+  ("@binding:Library/analysis.ml:778:4:REAL_LE:0", {miz|!m n. real_le (real_of_num m) (real_of_num n) = (m <= n) [1]
+proof
+  real_le (real_of_num 0) (real_of_num 0) = (0 <= 0) [2]
+    by ASM_REWRITE_TAC [REAL; REAL_LE_RADD; LE_0; LE_SUC; REAL_LE_REFL];
+  !n.
+      real_le (real_of_num 0) (real_of_num n) = (0 <= n)
+      ==> real_le (real_of_num 0) (real_of_num (SUC n)) = (0 <= SUC n) [3]
+  proof
+    let n be num;
+    assume real_le (real_of_num 0) (real_of_num n) = (0 <= n) [4];
+    real_le (real_of_num 0) (real_of_num n) /\
+    real_le (real_of_num n) (real_add (real_of_num n) (real_of_num 1)) [5]
+      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [LE_0; REAL_LE_ADDR; REAL_LE_01]),4;
+    ?y.
+    real_le (real_of_num 0) y /\
+    real_le y (real_add (real_of_num n) (real_of_num 1)) [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "&n")),4,5;
+    real_le (real_of_num 0) (real_add (real_of_num n) (real_of_num 1)) [7]
+      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC REAL_LE_TRANS),4,6;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL; REAL_LE_RADD; LE_0; LE_SUC; REAL_LE_REFL]),4,7;
+  !m.
+      (!n. real_le (real_of_num m) (real_of_num n) = (m <= n))
+      ==> real_le (real_of_num (SUC m)) (real_of_num 0) = (SUC m <= 0) [8]
+  proof
+    let m be num;
+    assume !n. real_le (real_of_num m) (real_of_num n) = (m <= n) [9];
+    real_le (real_add (real_of_num m) (real_of_num 1)) (real_of_num m) ==> F [10]
+      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [REAL_NOT_LE; REAL_LT_ADDR; REAL_LT_01]),9;
+    real_le (real_add (real_of_num m) (real_of_num 1)) (real_of_num 0) /\
+    real_le (real_of_num 0) (real_of_num m)
+    ==> F [11]
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LE_TRANS))),9,10;
+    ~real_le (real_add (real_of_num m) (real_of_num 1)) (real_of_num 0) [12]
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (C CONJ (SPEC (parse_term "m:num") REAL_POS)))),9,11;
+    real_le (real_add (real_of_num m) (real_of_num 1)) (real_of_num 0) =
+    (SUC m <= 0) [13]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM NOT_LT; LT_0]),9,12;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL; REAL_LE_RADD; LE_0; LE_SUC; REAL_LE_REFL]),9,13;
+  !m n.
+      real_le (real_of_num (SUC m)) (real_of_num n) = (SUC m <= n)
+      ==> (!n. real_le (real_of_num m) (real_of_num n) = (m <= n))
+      ==> real_le (real_of_num (SUC m)) (real_of_num (SUC n)) =
+          (SUC m <= SUC n) [14]
+  proof
+    let m n be num;
+    assume real_le (real_of_num (SUC m)) (real_of_num n) = (SUC m <= n) [15];
+    assume !n. real_le (real_of_num m) (real_of_num n) = (m <= n) [16];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL; REAL_LE_RADD; LE_0; LE_SUC; REAL_LE_REFL]),16,15;
+qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT INDUCT_TAC),2,3,8,14;
 |miz}));;
 
 let REAL_LT = Miz3_inline.prove(
@@ -1359,12 +1476,50 @@ qed by exec_tactic "let th =\n  prove\n    ((parse_term \"(m = n) <=> m:num <= n
 
 let REAL_ADD = Miz3_inline.prove(
   `!m n. &m + &n = &(m + n)`,
-  ("@binding:Library/analysis.ml:802:4:REAL_ADD:0", {miz|forall m n. &m + &n = &(m + n) by then_
-  (then_
-     (then_
-        (then_ (then_ INDUCT_TAC (REWRITE_TAC [REAL; ADD; REAL_ADD_LID]))
-           (RULE_ASSUM_TAC GSYM)) GEN_TAC) (ASM_REWRITE_TAC []))
-  (REWRITE_TAC [REAL_ADD_AC]);
+  ("@binding:Library/analysis.ml:802:4:REAL_ADD:0", {miz|!m n. real_add (real_of_num m) (real_of_num n) = (real_of_num (m + n)) [1]
+proof
+  !n. real_add (real_of_num 0) (real_of_num n) = (real_of_num (0 + n)) [2]
+    by REWRITE_TAC [REAL; ADD; REAL_ADD_LID];
+  !m.
+      (!n.
+           real_add (real_of_num m) (real_of_num n) =
+           (real_of_num (m + n)))
+      ==> (!n.
+               real_add (real_of_num (SUC m)) (real_of_num n) =
+               (real_of_num (SUC m + n))) [3]
+  proof
+    let m be num;
+    assume !n.
+               real_add (real_of_num m) (real_of_num n) =
+               (real_of_num (m + n)) [4];
+    (!n. (real_of_num (m + n)) = real_add (real_of_num m) (real_of_num n))
+    ==> (!n.
+    real_add (real_add (real_of_num m) (real_of_num 1)) (real_of_num n) =
+    real_add (real_of_num (m + n)) (real_of_num 1)) [5]
+    proof
+      assume !n.
+                 (real_of_num (m + n)) =
+                 real_add (real_of_num m) (real_of_num n) [6];
+      !n.
+          real_add (real_add (real_of_num m) (real_of_num 1))
+          (real_of_num n) =
+          real_add (real_of_num (m + n)) (real_of_num 1) [7]
+      proof
+        let n be num;
+        real_add (real_add (real_of_num m) (real_of_num 1))
+        (real_of_num n) =
+        real_add (real_add (real_of_num m) (real_of_num n))
+        (real_of_num 1) [8]
+          by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [REAL_ADD_AC]),6;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),6,8;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (GEN_TAC),6,7;
+    !n.
+    real_add (real_add (real_of_num m) (real_of_num 1)) (real_of_num n) =
+    real_add (real_of_num (m + n)) (real_of_num 1) [9]
+      by MIZ3_HOL_BRANCHES [""] 1 (RULE_ASSUM_TAC GSYM),4,5;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL; ADD; REAL_ADD_LID]),4,9;
+qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 |miz}));;
 
 let REAL_MUL = Miz3_inline.prove(
@@ -1520,7 +1675,75 @@ qed by ONCE_REWRITE_TAC [REAL_MUL_SYM], sufficient;
 
 let REAL_LT_FRACTION = Miz3_inline.prove(
   `!n d. (1 < n) ==> ((d / &n) < d <=> &0 < d)`,
-  ("@binding:Library/analysis.ml:871:4:REAL_LT_FRACTION:0", {miz|forall n d. 1 < n ==> (d / &n < d <=> &0 < d) by exec_tactic "then_\n  (then_\n     (then_\n        (then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_ (REPEAT GEN_TAC)\n                                (ASM_CASES_TAC `n = 0`))\n                             (ASM_REWRITE_TAC [NOT_LESS_0])) DISCH_TAC)\n                       (UNDISCH_TAC `1 < n`))\n                    (FIRST_ASSUM\n                       (fun th ->\n                          let th1 = REWRITE_RULE [GSYM REAL_INJ] th in\n                          MAP_EVERY ASSUME_TAC\n                            [th1; REWRITE_RULE [REAL_LT_NZ] th1])))\n                 (FIRST_ASSUM\n                    (fun th ->\n                       GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV)\n                         [GSYM (MATCH_MP REAL_LT_RMUL_EQ th)])))\n              (REWRITE_TAC [real_div; GSYM REAL_MUL_ASSOC]))\n           (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_LINV th])))\n        (REWRITE_TAC [REAL_MUL_RID])) (ONCE_REWRITE_TAC [REAL_MUL_SYM]))\n  (MATCH_ACCEPT_TAC REAL_LT_MULTIPLE)";
+  ("@binding:Library/analysis.ml:871:4:REAL_LT_FRACTION:0", {miz|!n d.
+    1 < n
+    ==> real_lt (real_div d (real_of_num n)) d =
+        real_lt (real_of_num 0) d [1]
+proof
+  let n be num;
+  let d be real;
+  n = 0
+  ==> 1 < n
+  ==> real_lt (real_div d (real_of_num n)) d =
+      real_lt (real_of_num 0) d [2]
+  proof
+    assume n = 0 [3];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [NOT_LESS_0]),3;
+  ~(n = 0)
+  ==> 1 < n
+  ==> real_lt (real_div d (real_of_num n)) d =
+      real_lt (real_of_num 0) d [4]
+  proof
+    assume ~(n = 0) [5];
+    1 < n ==> real_lt (real_div d (real_of_num n)) d = real_lt (real_of_num 0) d [6]
+    proof
+      assume 1 < n [7];
+      real_lt (real_of_num 0) (real_of_num n)
+      ==> ~((real_of_num n) = (real_of_num 0))
+      ==> 1 < n
+      ==> real_lt (real_div d (real_of_num n)) d =
+          real_lt (real_of_num 0) d [8]
+      proof
+        assume real_lt (real_of_num 0) (real_of_num n) [9];
+        assume ~((real_of_num n) = (real_of_num 0)) [10];
+        1 < n
+        ==> real_lt d (real_mul (real_of_num n) d) =
+            real_lt (real_of_num 0) d [11]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (MATCH_ACCEPT_TAC REAL_LT_MULTIPLE),5,10,9;
+        1 < n
+        ==> real_lt d (real_mul d (real_of_num n)) =
+            real_lt (real_of_num 0) d [12]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_MUL_SYM]),5,10,9,11;
+        1 < n
+        ==> real_lt (real_mul d (real_of_num 1))
+            (real_mul d (real_of_num n)) =
+            real_lt (real_of_num 0) d [13]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RID]),5,10,9,12;
+        1 < n
+        ==> real_lt
+            (real_mul d
+            (real_mul (real_inv (real_of_num n)) (real_of_num n)))
+            (real_mul d (real_of_num n)) =
+            real_lt (real_of_num 0) d [14]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_LINV th])),5,10,9,13;
+        1 < n
+        ==> real_lt
+            (real_mul (real_div d (real_of_num n)) (real_of_num n))
+            (real_mul d (real_of_num n)) =
+            real_lt (real_of_num 0) d [15]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [real_div; GSYM REAL_MUL_ASSOC]),5,10,9,14;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
+  (fun th ->
+     GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV)
+       [GSYM (MATCH_MP REAL_LT_RMUL_EQ th)])),5,10,9,15;
+      1 < n
+      ==> real_lt (real_div d (real_of_num n)) d =
+          real_lt (real_of_num 0) d [16]
+        by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "FIRST_ASSUM\n  (fun th ->\n     let th1 = REWRITE_RULE [GSYM REAL_INJ] th in\n     MAP_EVERY ASSUME_TAC [th1; REWRITE_RULE [REAL_LT_NZ] th1])"),5,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (UNDISCH_TAC (parse_term "1 < n")),5,7,16;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),5,6;
+qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,4;
 |miz}));;
 
 let REAL_LT_HALF1 = Miz3_inline.prove(
@@ -1810,34 +2033,56 @@ qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_LE_LMUL_LOCAL
 let REAL_SUB_INV2 = Miz3_inline.prove(
   `!x y. ~(x = &0) /\ ~(y = &0) ==>
                 (inv(x) - inv(y) = (y - x) / (x * y))`,
-  ("@binding:Library/analysis.ml:1033:4:REAL_SUB_INV2:0", {miz|forall x y.
-    ~(x = &0) /\ ~(y = &0) ==> inv x - inv y = (y - x) / (x * y) by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (then_
-                          (thenl_
-                             (then_
-                                (then_
-                                   (then_ (REPEAT GEN_TAC)
-                                      (DISCH_THEN STRIP_ASSUME_TAC))
-                                   (REWRITE_TAC [real_div; REAL_SUB_RDISTRIB]))
-                                (SUBGOAL_THEN
-                                   `inv(x * y) = inv(x) * inv(y)`
-                                   SUBST1_TAC))
-                             [then_ (MATCH_MP_TAC REAL_INV_MUL_WEAK)
-                                (ASM_REWRITE_TAC []);
-                             ALL_TAC]) (REWRITE_TAC [REAL_MUL_ASSOC]))
-                       (EVERY_ASSUM
-                          (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_RINV th])))
-                    (REWRITE_TAC [REAL_MUL_LID])) AP_THM_TAC) AP_TERM_TAC)
-           (ONCE_REWRITE_TAC [REAL_MUL_SYM])) (REWRITE_TAC [REAL_MUL_ASSOC]))
-     (EVERY_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_LINV th])))
-  (REWRITE_TAC [REAL_MUL_LID]);
+  ("@binding:Library/analysis.ml:1033:4:REAL_SUB_INV2:0", {miz|!x y.
+    ~(x = (real_of_num 0)) /\ ~(y = (real_of_num 0))
+    ==> real_sub (real_inv x) (real_inv y) =
+        real_div (real_sub y x) (real_mul x y) [1]
+proof
+  let x y be real;
+  ~(y = (real_of_num 0))
+  ==> ~(x = (real_of_num 0))
+  ==> real_sub (real_inv x) (real_inv y) =
+      real_div (real_sub y x) (real_mul x y) [2]
+  proof
+    assume ~(y = (real_of_num 0)) [3];
+    assume ~(x = (real_of_num 0)) [4];
+    ~(x = (real_of_num 0)) /\ ~(y = (real_of_num 0)) [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),4,3;
+    real_inv (real_mul x y) = real_mul (real_inv x) (real_inv y) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_INV_MUL_WEAK),4,3,5;
+    real_inv x = real_mul (real_of_num 1) (real_inv x) [7]
+      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_MUL_LID]),4,3;
+    real_inv x = real_mul (real_mul (real_inv y) y) (real_inv x) [8]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EVERY_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_LINV th])),4,3,7;
+    real_inv x = real_mul (real_inv y) (real_mul y (real_inv x)) [9]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),4,3,8;
+    real_inv x = real_mul (real_mul y (real_inv x)) (real_inv y) [10]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [REAL_MUL_SYM]),4,3,9;
+    real_sub (real_inv x) =
+    real_sub (real_mul (real_mul y (real_inv x)) (real_inv y)) [11]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (AP_TERM_TAC),4,3,10;
+    real_sub (real_inv x) (real_inv y) =
+    real_sub (real_mul (real_mul y (real_inv x)) (real_inv y)) (real_inv y) [12]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (AP_THM_TAC),4,3,11;
+    real_sub (real_inv x) (real_inv y) =
+    real_sub (real_mul (real_mul y (real_inv x)) (real_inv y))
+    (real_mul (real_of_num 1) (real_inv y)) [13]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_MUL_LID]),4,3,12;
+    real_sub (real_inv x) (real_inv y) =
+    real_sub (real_mul (real_mul y (real_inv x)) (real_inv y))
+    (real_mul (real_mul x (real_inv x)) (real_inv y)) [14]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EVERY_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_RINV th])),4,3,13;
+    real_sub (real_inv x) (real_inv y) =
+    real_sub (real_mul y (real_mul (real_inv x) (real_inv y)))
+    (real_mul x (real_mul (real_inv x) (real_inv y))) [15]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),4,3,14;
+    real_sub (real_inv x) (real_inv y) =
+    real_sub (real_mul y (real_inv (real_mul x y)))
+    (real_mul x (real_inv (real_mul x y))) [16]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "inv(x * y) = inv(x) * inv(y)") SUBST1_TAC),4,3,6,15;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_div; REAL_SUB_RDISTRIB]),4,3,16;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN STRIP_ASSUME_TAC),2;
 |miz}));;
 
 let REAL_SUB_SUB2 = Miz3_inline.prove(
@@ -2109,49 +2354,109 @@ let REAL_LE_RMUL_IMP = Miz3_inline.prove(
 
 let REAL_INV_LT1 = Miz3_inline.prove(
   `!x. &0 < x /\ x < &1 ==> &1 < inv(x)`,
-  ("@binding:Library/analysis.ml:1138:4:REAL_INV_LT1:0", {miz|forall x. &0 < x /\ x < &1 ==> &1 < inv x by thenl_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_ (then_ GEN_TAC STRIP_TAC)
-                 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP REAL_INV_POS))))
-              (GEN_REWRITE_TAC I [TAUT `a <=> ~ ~a`]))
-           (PURE_REWRITE_TAC [REAL_NOT_LT])) (REWRITE_TAC [REAL_LE_LT]))
-     (DISCH_THEN (DISJ_CASES_THEN MP_TAC)))
-  [thenl_
-     (then_
-        (then_
-           (then_ DISCH_TAC
-              (MP_TAC
-                 (SPECL
-                    [`inv(x)`;
-                    `&1`;
-                    `x:real`;
-                    `&1`] REAL_LT_MUL2_ALT)))
-           (ASM_REWRITE_TAC [NOT_IMP])) (REPEAT CONJ_TAC))
-     [then_ (MATCH_MP_TAC REAL_LT_IMP_LE) (ASM_REWRITE_TAC []);
-     then_ (MATCH_MP_TAC REAL_LT_IMP_LE) (ASM_REWRITE_TAC []);
-     then_
-       (then_
-          (then_
-             (then_
-                (then_ (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LT_IMP_NE)))
-                   (REWRITE_TAC [REAL_MUL_LID])) (MATCH_MP_TAC REAL_MUL_LINV))
-             (DISCH_THEN SUBST_ALL_TAC)) (UNDISCH_TAC `&0 < &0`))
-       (REWRITE_TAC [REAL_LT_REFL])];
-  thenl_
-    (then_
-       (then_ (DISCH_THEN ((o) MP_TAC (AP_TERM `inv`)))
-          (REWRITE_TAC [REAL_INV1]))
-       (SUBGOAL_THEN `inv(inv x) = x` SUBST1_TAC))
-    [then_
-       (then_
-          (then_ (MATCH_MP_TAC REAL_INVINV) (CONV_TAC (RAND_CONV SYM_CONV)))
-          (MATCH_MP_TAC REAL_LT_IMP_NE)) (FIRST_ASSUM ACCEPT_TAC);
-    then_
-      (then_ (DISCH_THEN SUBST_ALL_TAC) (UNDISCH_TAC `&1 < &1`))
-      (REWRITE_TAC [REAL_LT_REFL])]];
+  ("@binding:Library/analysis.ml:1138:4:REAL_INV_LT1:0", {miz|!x.
+    real_lt (real_of_num 0) x /\ real_lt x (real_of_num 1)
+    ==> real_lt (real_of_num 1) (real_inv x) [1]
+proof
+  let x be real;
+  real_lt x (real_of_num 1)
+  ==> real_lt (real_of_num 0) x
+  ==> real_lt (real_of_num 1) (real_inv x) [2]
+  proof
+    assume real_lt x (real_of_num 1) [3];
+    assume real_lt (real_of_num 0) x [4];
+    real_lt (real_of_num 0) (real_inv x) ==> real_lt (real_of_num 1) (real_inv x) [5]
+    proof
+      assume real_lt (real_of_num 0) (real_inv x) [6];
+      real_lt (real_inv x) (real_of_num 1) ==> F [7]
+      proof
+        assume real_lt (real_inv x) (real_of_num 1) [8];
+        real_le (real_of_num 0) (real_inv x) [9]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_LE),4,3,6,8,6;
+        real_le (real_of_num 0) x [10]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_LE),4,3,6,8,4;
+        real_lt (real_inv (real_of_num 0)) (real_of_num 1)
+        ==> real_lt (real_of_num 0) (real_inv (real_of_num 0))
+        ==> real_lt (real_of_num 0) (real_of_num 1)
+        ==> real_lt (real_of_num 0) (real_of_num 0)
+        ==> F [11]
+        proof
+          assume real_lt (real_inv (real_of_num 0)) (real_of_num 1) [12];
+          assume real_lt (real_of_num 0) (real_inv (real_of_num 0)) [13];
+          assume real_lt (real_of_num 0) (real_of_num 1) [14];
+          assume real_lt (real_of_num 0) (real_of_num 0) [15];
+          real_lt (real_of_num 0) (real_of_num 0) ==> F [16]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [REAL_LT_REFL]),14,13,12;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&0 < &0")),15,14,13,12,16;
+        ~(x = (real_of_num 0)) [17]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),4,3,6,8,11;
+        real_mul (real_inv x) x = (real_of_num 1) [18]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MUL_LINV),4,3,6,8,17;
+        ~(real_mul (real_inv x) x =
+          real_mul (real_of_num 1) (real_of_num 1))
+        ==> F [19]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_LID]),4,3,6,8,18;
+        ~real_lt (real_mul (real_inv x) x)
+         (real_mul (real_of_num 1) (real_of_num 1)) [20]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LT_IMP_NE))),4,3,6,8,19;
+        (real_le (real_of_num 0) (real_inv x) /\
+         real_le (real_of_num 0) x) /\
+        ~real_lt (real_mul (real_inv x) x)
+         (real_mul (real_of_num 1) (real_of_num 1)) [21]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 3 (REPEAT CONJ_TAC),4,3,6,8,9,10,20;
+        (real_le (real_of_num 0) (real_inv x) /\
+         real_le (real_of_num 0) x /\
+         real_lt (real_inv x) (real_of_num 1) /\
+         real_lt x (real_of_num 1)
+         ==> real_lt (real_mul (real_inv x) x)
+             (real_mul (real_of_num 1) (real_of_num 1)))
+        ==> F [22]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_IMP]),4,3,6,8,21;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "inv(x)";
+     parse_term "&1";
+     parse_term "x:real";
+     parse_term "&1"] REAL_LT_MUL2_ALT)),4,3,6,8,22;
+      ~((real_of_num 0) = x) [23]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_NE),4,3,6,4;
+      ~(x = (real_of_num 0)) [24]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC (RAND_CONV SYM_CONV)),4,3,6,23;
+      real_inv (real_inv x) = x [25]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_INVINV),4,3,6,24;
+      real_lt (real_of_num 0) (real_inv (real_of_num 1))
+      ==> real_lt (real_of_num 1) (real_of_num 1)
+      ==> real_lt (real_of_num 0) (real_of_num 1)
+      ==> F [26]
+      proof
+        assume real_lt (real_of_num 0) (real_inv (real_of_num 1)) [27];
+        assume real_lt (real_of_num 1) (real_of_num 1) [28];
+        assume real_lt (real_of_num 0) (real_of_num 1) [29];
+        real_lt (real_of_num 1) (real_of_num 1) ==> F [30]
+          by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_LT_REFL]),29,27;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "&1 < &1")),29,28,27,30;
+      ~(x = (real_of_num 1)) [31]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),4,3,6,26;
+      ~(real_inv (real_inv x) = (real_of_num 1)) [32]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "inv(inv x) = x") SUBST1_TAC),4,3,6,25,31;
+      real_inv (real_inv x) = real_inv (real_of_num 1) ==> F [33]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_INV1]),4,3,6,32;
+      real_inv x = (real_of_num 1) ==> F [34]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "inv")))),4,3,6,33;
+      ~(real_lt (real_inv x) (real_of_num 1) \/
+        real_inv x = (real_of_num 1)) [35]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN MP_TAC)),4,3,6,7,34;
+      ~real_le (real_inv x) (real_of_num 1) [36]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_LE_LT]),4,3,6,35;
+      ~ ~real_lt (real_of_num 1) (real_inv x) [37]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (PURE_REWRITE_TAC [REAL_NOT_LT]),4,3,6,36;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC I [TAUT (parse_term "a <=> ~ ~a")]),4,3,6,37;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP REAL_INV_POS))),4,3,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
 |miz}));;
 
 let REAL_LT_IMP_NZ = Miz3_inline.prove(
@@ -2376,35 +2681,164 @@ qed by REWRITE_TAC [real_abs; REAL_NEG_NEG; REAL_NEG_GE0], sufficient;
 
 let ABS_TRIANGLE = Miz3_inline.prove(
   `!x y. abs(x + y) <= abs(x) + abs(y)`,
-  ("@binding:Library/analysis.ml:1258:4:ABS_TRIANGLE:0", {miz|forall x y. abs (x + y) <= abs x + abs y by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (then_
-                          (then_
-                             (then_
-                                (then_ (REPEAT GEN_TAC)
-                                   (REWRITE_TAC [real_abs]))
-                                (REPEAT COND_CASES_TAC))
-                             (REWRITE_TAC
-                                [REAL_NEG_ADD;
-                                REAL_LE_REFL;
-                                REAL_LE_LADD;
-                                REAL_LE_RADD]))
-                          (ASM_REWRITE_TAC
-                             [GSYM REAL_NEG_ADD; REAL_LE_NEGL; REAL_LE_NEGR]))
-                       (RULE_ASSUM_TAC (REWRITE_RULE [REAL_NOT_LE])))
-                    (TRY (MATCH_MP_TAC REAL_LT_IMP_LE)))
-                 (TRY (FIRST_ASSUM ACCEPT_TAC)))
-              (TRY (UNDISCH_TAC `(x + y) < &0`)))
-           (SUBST1_TAC (SYM (SPEC `&0` REAL_ADD_LID))))
-        (REWRITE_TAC [REAL_NOT_LT]))
-     (MAP_FIRST MATCH_MP_TAC [REAL_LT_ADD2; REAL_LE_ADD2]))
-  (ASM_REWRITE_TAC []);
+  ("@binding:Library/analysis.ml:1258:4:ABS_TRIANGLE:0", {miz|!x y.
+    real_le (real_abs (real_add x y))
+    (real_add (real_abs x) (real_abs y)) [1]
+proof
+  let x y be real;
+  real_le (real_of_num 0) y
+  ==> real_le (real_of_num 0) x
+  ==> real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_add x y) (real_add x y) [2]
+  proof
+    assume real_le (real_of_num 0) y [3];
+    assume real_le (real_of_num 0) x [4];
+    assume real_le (real_of_num 0) (real_add x y) [5];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [REAL_NEG_ADD; REAL_LE_REFL; REAL_LE_LADD; REAL_LE_RADD]),5,4,3;
+  ~real_le (real_of_num 0) y
+  ==> real_le (real_of_num 0) x
+  ==> real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_add x y) (real_add x (real_neg y)) [6]
+  proof
+    assume ~real_le (real_of_num 0) y [7];
+    assume real_le (real_of_num 0) x [8];
+    assume real_le (real_of_num 0) (real_add x y) [9];
+    real_lt y (real_of_num 0) ==> real_le y (real_of_num 0) [10]
+    proof
+      assume real_lt y (real_of_num 0) [11];
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRY (MATCH_MP_TAC REAL_LT_IMP_LE)),9,8,11,11;
+    real_le y (real_of_num 0) [12]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_NOT_LE])),9,8,7,10;
+    real_le y (real_neg y) [13]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_LE_NEGL; REAL_LE_NEGR]),9,8,7,12;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_NEG_ADD; REAL_LE_REFL; REAL_LE_LADD; REAL_LE_RADD]),9,8,7,13;
+  real_le (real_of_num 0) y
+  ==> ~real_le (real_of_num 0) x
+  ==> real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_add x y) (real_add (real_neg x) y) [14]
+  proof
+    assume real_le (real_of_num 0) y [15];
+    assume ~real_le (real_of_num 0) x [16];
+    assume real_le (real_of_num 0) (real_add x y) [17];
+    real_le (real_of_num 0) y
+    ==> real_lt x (real_of_num 0)
+    ==> real_le x (real_of_num 0) [18]
+    proof
+      assume real_le (real_of_num 0) y [19];
+      assume real_lt x (real_of_num 0) [20];
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRY (MATCH_MP_TAC REAL_LT_IMP_LE)),17,20,19,20;
+    real_le x (real_of_num 0) [21]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_NOT_LE])),17,16,15,18;
+    real_le x (real_neg x) [22]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_LE_NEGL; REAL_LE_NEGR]),17,16,15,21;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_NEG_ADD; REAL_LE_REFL; REAL_LE_LADD; REAL_LE_RADD]),17,16,15,22;
+  ~real_le (real_of_num 0) y
+  ==> ~real_le (real_of_num 0) x
+  ==> real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_add x y) (real_add (real_neg x) (real_neg y)) [23]
+  proof
+    assume ~real_le (real_of_num 0) y [24];
+    assume ~real_le (real_of_num 0) x [25];
+    assume real_le (real_of_num 0) (real_add x y) [26];
+    real_lt y (real_of_num 0)
+    ==> real_lt x (real_of_num 0)
+    ==> real_le (real_add x y) (real_of_num 0) [27]
+    proof
+      assume real_lt y (real_of_num 0) [28];
+      assume real_lt x (real_of_num 0) [29];
+      real_lt x (real_of_num 0) /\ real_lt y (real_of_num 0) [30]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),26,29,28;
+      real_lt (real_add x y) (real_add (real_of_num 0) (real_of_num 0)) [31]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MAP_FIRST MATCH_MP_TAC [REAL_LT_ADD2; REAL_LE_ADD2]),26,29,28,30;
+      real_lt (real_add x y) (real_of_num 0) [32]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SUBST1_TAC (SYM (SPEC (parse_term "&0") REAL_ADD_LID))),26,29,28,31;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRY (MATCH_MP_TAC REAL_LT_IMP_LE)),26,29,28,32;
+    real_le (real_add x y) (real_of_num 0) [33]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_NOT_LE])),26,25,24,27;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_LE_NEGL; REAL_LE_NEGR]),26,25,24,33;
+  real_le (real_of_num 0) y
+  ==> real_le (real_of_num 0) x
+  ==> ~real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_neg (real_add x y)) (real_add x y) [34]
+  proof
+    assume real_le (real_of_num 0) y [35];
+    assume real_le (real_of_num 0) x [36];
+    assume ~real_le (real_of_num 0) (real_add x y) [37];
+    real_le (real_of_num 0) y
+    ==> real_le (real_of_num 0) x
+    ==> real_lt (real_add x y) (real_of_num 0)
+    ==> F [38]
+    proof
+      assume real_le (real_of_num 0) y [39];
+      assume real_le (real_of_num 0) x [40];
+      assume real_lt (real_add x y) (real_of_num 0) [41];
+      real_le (real_of_num 0) x /\ real_le (real_of_num 0) y [42]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),40,39;
+      real_le (real_add (real_of_num 0) (real_of_num 0)) (real_add x y) [43]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_FIRST MATCH_MP_TAC [REAL_LT_ADD2; REAL_LE_ADD2]),40,39,42;
+      real_lt (real_add x y) (real_add (real_of_num 0) (real_of_num 0))
+      ==> F [44]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_NOT_LT]),40,39,43;
+      real_lt (real_add x y) (real_of_num 0) ==> F [45]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (SUBST1_TAC (SYM (SPEC (parse_term "&0") REAL_ADD_LID))),40,39,44;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRY (UNDISCH_TAC (parse_term "(x + y) < &0"))),41,40,39,45;
+    F [46]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_NOT_LE])),37,36,35,38;
+    real_le (real_add (real_neg x) (real_neg y)) (real_add x y) [47]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_LE_NEGL; REAL_LE_NEGR]),37,36,35,46;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_NEG_ADD; REAL_LE_REFL; REAL_LE_LADD; REAL_LE_RADD]),37,36,35,47;
+  ~real_le (real_of_num 0) y
+  ==> real_le (real_of_num 0) x
+  ==> ~real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_neg (real_add x y)) (real_add x (real_neg y)) [48]
+  proof
+    assume ~real_le (real_of_num 0) y [49];
+    assume real_le (real_of_num 0) x [50];
+    assume ~real_le (real_of_num 0) (real_add x y) [51];
+    real_le (real_neg x) x [52]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_LE_NEGL; REAL_LE_NEGR]),51,50,49;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_NEG_ADD; REAL_LE_REFL; REAL_LE_LADD; REAL_LE_RADD]),51,50,49,52;
+  real_le (real_of_num 0) y
+  ==> ~real_le (real_of_num 0) x
+  ==> ~real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_neg (real_add x y)) (real_add (real_neg x) y) [53]
+  proof
+    assume real_le (real_of_num 0) y [54];
+    assume ~real_le (real_of_num 0) x [55];
+    assume ~real_le (real_of_num 0) (real_add x y) [56];
+    real_le (real_neg y) y [57]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_NEG_ADD; REAL_LE_NEGL; REAL_LE_NEGR]),56,55,54;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_NEG_ADD; REAL_LE_REFL; REAL_LE_LADD; REAL_LE_RADD]),56,55,54,57;
+  ~real_le (real_of_num 0) y
+  ==> ~real_le (real_of_num 0) x
+  ==> ~real_le (real_of_num 0) (real_add x y)
+  ==> real_le (real_neg (real_add x y))
+      (real_add (real_neg x) (real_neg y)) [58]
+  proof
+    assume ~real_le (real_of_num 0) y [59];
+    assume ~real_le (real_of_num 0) x [60];
+    assume ~real_le (real_of_num 0) (real_add x y) [61];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [REAL_NEG_ADD; REAL_LE_REFL; REAL_LE_LADD; REAL_LE_RADD]),61,60,59;
+  real_le
+  (if real_le (real_of_num 0) (real_add x y)
+   then real_add x y
+   else real_neg (real_add x y))
+  (real_add (if real_le (real_of_num 0) x then x else real_neg x)
+  (if real_le (real_of_num 0) y then y else real_neg y)) [62]
+    by MIZ3_HOL_BRANCHES [] 8 (REPEAT COND_CASES_TAC),2,6,14,23,34,48,53,58;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_abs]),62;
 |miz}));;
 
 let ABS_POS = Miz3_inline.prove(
@@ -2429,41 +2863,120 @@ end;
 
 let ABS_MUL = Miz3_inline.prove(
   `!x y. abs(x * y) = abs(x) * abs(y)`,
-  ("@binding:Library/analysis.ml:1279:4:ABS_MUL:0", {miz|forall x y. abs (x * y) = abs x * abs y by then_
-  (then_
-     (then_
-        (thenl_
-           (then_ (REPEAT GEN_TAC) (ASM_CASES_TAC `&0 <= x`))
-           [ALL_TAC;
-           then_
+  ("@binding:Library/analysis.ml:1279:4:ABS_MUL:0", {miz|!x y. real_abs (real_mul x y) = real_mul (real_abs x) (real_abs y) [1]
+proof
+  let x y be real;
+  real_le (real_of_num 0) x
+  ==> real_abs (real_mul x y) = real_mul (real_abs x) (real_abs y) [2]
+  proof
+    assume real_le (real_of_num 0) x [3];
+    real_le (real_of_num 0) y
+    ==> real_abs (real_mul x y) = real_mul (real_abs x) (real_abs y) [4]
+    proof
+      assume real_le (real_of_num 0) y [5];
+      real_le (real_of_num 0) (real_mul x y)
+      ==> real_abs (real_mul x y) = real_mul (real_abs x) (real_abs y) [6]
+      proof
+        assume real_le (real_of_num 0) (real_mul x y) [7];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [real_abs]),3,5,7;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASSUM_LIST
+  ((o) ((o) ((o) ASSUME_TAC (MATCH_MP REAL_LE_MUL)) (end_itlist CONJ)) rev)),3,5,6;
+    real_le (real_of_num 0) (real_neg y)
+    ==> real_abs (real_mul x (real_neg y)) =
+    real_mul (real_abs x) (real_abs (real_neg y)) [8]
+    proof
+      assume real_le (real_of_num 0) (real_neg y) [9];
+      real_le (real_of_num 0) (real_mul x (real_neg y))
+      ==> real_abs (real_mul x (real_neg y)) =
+          real_mul (real_abs x) (real_abs (real_neg y)) [10]
+      proof
+        assume real_le (real_of_num 0) (real_mul x (real_neg y)) [11];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [real_abs]),3,9,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASSUM_LIST
+  ((o) ((o) ((o) ASSUME_TAC (MATCH_MP REAL_LE_MUL)) (end_itlist CONJ)) rev)),3,9,10;
+  qed by MIZ3_HOL_BRANCHES [""] 2 (thenl_ (ASM_CASES_TAC (parse_term "&0 <= y"))
+  [ALL_TAC;
+  then_
+    (then_
+       (then_
+          (then_
              (then_
-                (then_
-                   (then_
-                      (then_
-                         (then_
-                            (MP_TAC
-                               (SPEC `x:real` REAL_LE_NEGTOTAL))
-                            (ASM_REWRITE_TAC [])) (POP_ASSUM (K ALL_TAC)))
-                      DISCH_TAC) (GEN_REWRITE_TAC LAND_CONV [GSYM ABS_NEG]))
-                (GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [GSYM ABS_NEG]))
-             (REWRITE_TAC [REAL_NEG_LMUL])])
-        (thenl_ (ASM_CASES_TAC `&0 <= y`)
-           [ALL_TAC;
-           then_
+                (then_ (MP_TAC (SPEC (parse_term "y:real") REAL_LE_NEGTOTAL))
+                   (ASM_REWRITE_TAC [])) (POP_ASSUM (K ALL_TAC))) DISCH_TAC)
+          (GEN_REWRITE_TAC LAND_CONV [GSYM ABS_NEG]))
+       (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM ABS_NEG]))
+    (REWRITE_TAC [REAL_NEG_RMUL])]),3,4,8;
+  ~real_le (real_of_num 0) x
+  ==> real_abs (real_mul x y) = real_mul (real_abs x) (real_abs y) [12]
+  proof
+    assume ~real_le (real_of_num 0) x [13];
+    real_le (real_of_num 0) (real_neg x)
+    ==> real_abs (real_mul x y) = real_mul (real_abs x) (real_abs y) [14]
+    proof
+      assume real_le (real_of_num 0) (real_neg x) [15];
+      real_le (real_of_num 0) y
+      ==> real_abs (real_mul (real_neg x) y) =
+          real_mul (real_abs (real_neg x)) (real_abs y) [16]
+      proof
+        assume real_le (real_of_num 0) y [17];
+        real_le (real_of_num 0) (real_mul (real_neg x) y)
+        ==> real_abs (real_mul (real_neg x) y) =
+            real_mul (real_abs (real_neg x)) (real_abs y) [18]
+        proof
+          assume real_le (real_of_num 0) (real_mul (real_neg x) y) [19];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [real_abs]),15,17,19;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASSUM_LIST
+  ((o) ((o) ((o) ASSUME_TAC (MATCH_MP REAL_LE_MUL)) (end_itlist CONJ)) rev)),15,17,18;
+      real_le (real_of_num 0) (real_neg y)
+      ==> real_abs (real_mul (real_neg x) (real_neg y)) =
+          real_mul (real_abs (real_neg x)) (real_abs (real_neg y)) [20]
+      proof
+        assume real_le (real_of_num 0) (real_neg y) [21];
+        real_le (real_of_num 0) (real_mul (real_neg x) (real_neg y))
+        ==> real_abs (real_mul (real_neg x) (real_neg y)) =
+            real_mul (real_abs (real_neg x)) (real_abs (real_neg y)) [22]
+        proof
+          assume real_le (real_of_num 0)
+                 (real_mul (real_neg x) (real_neg y)) [23];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [real_abs]),15,21,23;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASSUM_LIST
+  ((o) ((o) ((o) ASSUME_TAC (MATCH_MP REAL_LE_MUL)) (end_itlist CONJ)) rev)),15,21,22;
+      real_abs (real_mul (real_neg x) y) =
+      real_mul (real_abs (real_neg x)) (real_abs y) [24] by MIZ3_HOL_BRANCHES [""] 2 (thenl_ (ASM_CASES_TAC (parse_term "&0 <= y"))
+  [ALL_TAC;
+  then_
+    (then_
+       (then_
+          (then_
              (then_
-                (then_
-                   (then_
-                      (then_
-                         (then_
-                            (MP_TAC
-                               (SPEC `y:real` REAL_LE_NEGTOTAL))
-                            (ASM_REWRITE_TAC [])) (POP_ASSUM (K ALL_TAC)))
-                      DISCH_TAC) (GEN_REWRITE_TAC LAND_CONV [GSYM ABS_NEG]))
-                (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM ABS_NEG]))
-             (REWRITE_TAC [REAL_NEG_RMUL])]))
-     (ASSUM_LIST
-        ((o) ((o) ((o) ASSUME_TAC (MATCH_MP REAL_LE_MUL)) (end_itlist CONJ))
-           rev))) (ASM_REWRITE_TAC [real_abs]);
+                (then_ (MP_TAC (SPEC (parse_term "y:real") REAL_LE_NEGTOTAL))
+                   (ASM_REWRITE_TAC [])) (POP_ASSUM (K ALL_TAC))) DISCH_TAC)
+          (GEN_REWRITE_TAC LAND_CONV [GSYM ABS_NEG]))
+       (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM ABS_NEG]))
+    (REWRITE_TAC [REAL_NEG_RMUL])]),15,16,20;
+      real_abs (real_neg (real_mul x y)) =
+      real_mul (real_abs (real_neg x)) (real_abs y) [25]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_NEG_LMUL]),15,24;
+      real_abs (real_neg (real_mul x y)) =
+      real_mul (real_abs x) (real_abs y) [26]
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [GSYM ABS_NEG]),15,25;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM ABS_NEG]),15,26;
+    real_le (real_of_num 0) x \/ real_le (real_of_num 0) (real_neg x)
+    ==> real_abs (real_mul x y) = real_mul (real_abs x) (real_abs y) [27]
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),13,14;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPEC (parse_term "x:real") REAL_LE_NEGTOTAL)),13,27;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "&0 <= x")),2,12;
 |miz}));;
 
 let ABS_LT_MUL2 = Miz3_inline.prove(
@@ -2814,19 +3327,40 @@ qed by REWRITE_TAC [real_div], sufficient;
 
 let ABS_CIRCLE = Miz3_inline.prove(
   `!x y h. abs(h) < (abs(y) - abs(x)) ==> abs(x + h) < abs(y)`,
-  ("@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0", {miz|forall x y h. abs h < abs y - abs x ==> abs (x + h) < abs y by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)
-                 (MATCH_MP_TAC REAL_LET_TRANS))
-              (EXISTS_TAC `abs(x) + abs(h)`))
-           (REWRITE_TAC [ABS_TRIANGLE]))
-        (POP_ASSUM
-           ((o) MP_TAC (CONJ (SPEC `abs(x)` REAL_LE_REFL)))))
-     (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LET_ADD2))))
-  (REWRITE_TAC [REAL_SUB_ADD2]);
+  ("@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0", {miz|!x y h.
+    real_lt (real_abs h) (real_sub (real_abs y) (real_abs x))
+    ==> real_lt (real_abs (real_add x h)) (real_abs y) [1]
+proof
+  !x h y.
+      real_lt (real_abs h) (real_sub (real_abs y) (real_abs x))
+      ==> real_lt (real_abs (real_add x h)) (real_abs y) [2]
+  proof
+    let x h y be real;
+    real_lt (real_abs h) (real_sub (real_abs y) (real_abs x))
+    ==> real_lt (real_abs (real_add x h)) (real_abs y) [3]
+    proof
+      assume real_lt (real_abs h) (real_sub (real_abs y) (real_abs x)) [4];
+      real_lt (real_add (real_abs x) (real_abs h))
+      (real_add (real_abs x) (real_sub (real_abs y) (real_abs x)))
+      ==> real_lt (real_add (real_abs x) (real_abs h)) (real_abs y) [5]
+        from REWRITE_TAC [REAL_SUB_ADD2];
+      real_le (real_abs x) (real_abs x) /\
+      real_lt (real_abs h) (real_sub (real_abs y) (real_abs x))
+      ==> real_lt (real_add (real_abs x) (real_abs h)) (real_abs y) [6]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LET_ADD2))),5;
+      real_lt (real_add (real_abs x) (real_abs h)) (real_abs y) [7]
+        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (CONJ (SPEC (parse_term "abs(x)") REAL_LE_REFL)))),4,6;
+      real_le (real_abs (real_add x h))
+      (real_add (real_abs x) (real_abs h)) /\
+      real_lt (real_add (real_abs x) (real_abs h)) (real_abs y) [8]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ABS_TRIANGLE]),4,7;
+      ?y'.
+          real_le (real_abs (real_add x h)) y' /\
+          real_lt y' (real_abs y) [9]
+        by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "abs(x) + abs(h)")),4,8;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC REAL_LET_TRANS),4,9;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 let REAL_SUB_ABS = Miz3_inline.prove(
@@ -3571,25 +4105,38 @@ qed by (DISCH_THEN ((o) ((o) MP_TAC SELECT_RULE) (MATCH_MP REAL_SUP_EXISTS)) THE
 let REAL_SUP_UBOUND = Miz3_inline.prove(
   `!P. (?x. P x) /\ (?z. !x. P x ==> x < z) ==>
           (!y. P y ==> y <= sup P)`,
-  ("@binding:Library/analysis.ml:1696:4:REAL_SUP_UBOUND:0", {miz|forall P.
-    (exists x. P x) /\ (exists z. forall x. P x ==> x < z)
-    ==> (forall y. P y ==> y <= sup P) by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_ GEN_TAC
-                       (DISCH_THEN
-                          ((o) ((o) MP_TAC (SPEC `sup P`))
-                             (MATCH_MP REAL_SUP))))
-                    (REWRITE_TAC [REAL_LT_REFL]))
-                 (DISCH_THEN ((o) ASSUME_TAC (CONV_RULE NOT_EXISTS_CONV))))
-              (X_GEN_TAC `x:real`))
-           (RULE_ASSUM_TAC (SPEC `x:real`)))
-        (DISCH_THEN ((o) SUBST_ALL_TAC EQT_INTRO))) (POP_ASSUM MP_TAC))
-  (REWRITE_TAC [REAL_NOT_LT]);
+  ("@binding:Library/analysis.ml:1696:4:REAL_SUP_UBOUND:0", {miz|!P.
+    (?x. P x) /\ (?z. !x. P x ==> real_lt x z)
+    ==> (!y. P y ==> real_le y (sup P)) [1]
+proof
+  let P be real->bool;
+  (!x. ~(P x /\ real_lt (sup P) x)) ==> (!y. P y ==> real_le y (sup P)) [2]
+  proof
+    assume !x. ~(P x /\ real_lt (sup P) x) [3];
+    !x. P x ==> real_le x (sup P) [4]
+    proof
+      let x be real;
+      ~(P x /\ real_lt (sup P) x) ==> P x ==> real_le x (sup P) [5]
+      proof
+        assume ~(P x /\ real_lt (sup P) x) [6];
+        ~(T /\ real_lt (sup P) x) ==> real_le x (sup P) [7]
+        proof
+          assume ~(T /\ real_lt (sup P) x) [8];
+          ~(T /\ real_lt (sup P) x) ==> real_le x (sup P) [9]
+            from REWRITE_TAC [REAL_NOT_LT];
+        qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),8,9;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC EQT_INTRO)),6,7;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (RULE_ASSUM_TAC (SPEC (parse_term "x:real"))),3,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "x:real")),3,4;
+  ~(?x. P x /\ real_lt (sup P) x) ==> (!y. P y ==> real_le y (sup P)) [10]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) ASSUME_TAC (CONV_RULE NOT_EXISTS_CONV))),2;
+  (?x. P x /\ real_lt (sup P) x) = real_lt (sup P) (sup P)
+  ==> (!y. P y ==> real_le y (sup P)) [11]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_LT_REFL]),10;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) ((o) MP_TAC (SPEC (parse_term "sup P"))) (MATCH_MP REAL_SUP))),11;
 |miz}));;
 
 let SETOK_LE_LT = Miz3_inline.prove(
@@ -3797,40 +4344,133 @@ qed by ONCE_REWRITE_TAC [TAUT `a <=> ~(~a)`], sufficient;
 let REAL_ARCH_LEAST = Miz3_inline.prove(
   `!y. &0 < y ==> !x. &0 <= x ==>
                         ?n. (&n * y) <= x /\ x < (&(SUC n) * y)`,
-  ("@binding:Library/analysis.ml:1761:4:REAL_ARCH_LEAST:0", {miz|!y. (&0 < y
-==> (forall x. &0 <= x ==> (exists n. &n * y <= x /\ x < &(SUC n) * y))) by thenl_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (then_
-                          (then_ GEN_TAC
-                             (DISCH_THEN
-                                ((o) ASSUME_TAC (MATCH_MP REAL_ARCH))))
-                          GEN_TAC)
-                       (POP_ASSUM
-                          ((o) ASSUME_TAC (SPEC `x:real`))))
-                    (POP_ASSUM
-                       ((o) (X_CHOOSE_THEN `n:num` MP_TAC)
-                          (ONCE_REWRITE_RULE [num_WOP]))))
-                 (REWRITE_TAC [REAL_NOT_LT]))
-              (DISCH_THEN
-                 (CONJUNCTS_THEN2 ASSUME_TAC
-                    ((o) ASSUME_TAC (SPEC `PRE n`))))) DISCH_TAC)
-        (EXISTS_TAC `PRE n`))
-     (SUBGOAL_THEN `SUC(PRE n) = n` ASSUME_TAC))
-  [thenl_
-     (DISJ_CASES_THEN2 SUBST_ALL_TAC (CHOOSE_THEN SUBST_ALL_TAC)
-        (SPEC `n:num` num_CASES))
-     [then_ (UNDISCH_TAC `x < &0 * y`)
-        (ASM_REWRITE_TAC [REAL_MUL_LZERO; GSYM REAL_NOT_LE]);
-     REWRITE_TAC [PRE]];
-  then_
-    (then_ (then_ (ASM_REWRITE_TAC []) (FIRST_ASSUM MATCH_MP_TAC))
-       (FIRST_ASSUM ((o) SUBST1_TAC SYM))) (REWRITE_TAC [PRE; LESS_SUC_REFL])];
+  ("@binding:Library/analysis.ml:1761:4:REAL_ARCH_LEAST:0", {miz|!y.
+    real_lt (real_of_num 0) y
+    ==> (!x.
+             real_le (real_of_num 0) x
+             ==> (?n.
+                      real_le (real_mul (real_of_num n) y) x /\
+                      real_lt x (real_mul (real_of_num (SUC n)) y))) [1]
+proof
+  let y be real;
+  (!y'. ?n. real_lt y' (real_mul (real_of_num n) y))
+  ==> (!x.
+           real_le (real_of_num 0) x
+           ==> (?n.
+                    real_le (real_mul (real_of_num n) y) x /\
+                    real_lt x (real_mul (real_of_num (SUC n)) y))) [2]
+  proof
+    assume !y'. ?n. real_lt y' (real_mul (real_of_num n) y) [3];
+    !x.
+    real_le (real_of_num 0) x
+    ==> (?n.
+       real_le (real_mul (real_of_num n) y) x /\
+       real_lt x (real_mul (real_of_num (SUC n)) y)) [4]
+    proof
+      let x be real;
+      (?n. real_lt x (real_mul (real_of_num n) y))
+      ==> real_le (real_of_num 0) x
+      ==> (?n.
+               real_le (real_mul (real_of_num n) y) x /\
+               real_lt x (real_mul (real_of_num (SUC n)) y)) [5]
+      proof
+        assume ?n. real_lt x (real_mul (real_of_num n) y) [6];
+        !n.
+            real_lt x (real_mul (real_of_num n) y) /\
+            (!m. m < n ==> ~real_lt x (real_mul (real_of_num m) y))
+            ==> real_le (real_of_num 0) x
+            ==> (?n.
+                     real_le (real_mul (real_of_num n) y) x /\
+                     real_lt x (real_mul (real_of_num (SUC n)) y)) [7]
+        proof
+          let n be num;
+          (PRE n < n ==> real_le (real_mul (real_of_num (PRE n)) y) x)
+          ==> real_lt x (real_mul (real_of_num n) y)
+          ==> real_le (real_of_num 0) x
+          ==> (?n.
+                   real_le (real_mul (real_of_num n) y) x /\
+                   real_lt x (real_mul (real_of_num (SUC n)) y)) [8]
+          proof
+            assume PRE n < n
+                   ==> real_le (real_mul (real_of_num (PRE n)) y) x [9];
+            assume real_lt x (real_mul (real_of_num n) y) [10];
+            real_le (real_of_num 0) x
+            ==> (?n.
+                     real_le (real_mul (real_of_num n) y) x /\
+                     real_lt x (real_mul (real_of_num (SUC n)) y)) [11]
+            proof
+              assume real_le (real_of_num 0) x [12];
+              real_le (real_of_num 0) x
+              ==> (PRE 0 < 0
+                   ==> real_le (real_mul (real_of_num (PRE 0)) y) x)
+              ==> real_lt x (real_mul (real_of_num 0) y)
+              ==> SUC (PRE 0) = 0 [13]
+              proof
+                assume real_le (real_of_num 0) x [14];
+                assume PRE 0 < 0
+                       ==> real_le (real_mul (real_of_num (PRE 0)) y) x [15];
+                assume real_lt x (real_mul (real_of_num 0) y) [16];
+                real_lt x (real_mul (real_of_num 0) y)
+                ==> SUC (PRE 0) = 0 [17]
+                  by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_MUL_LZERO; GSYM REAL_NOT_LE]),15,14;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "x < &0 * y")),16,15,14,17;
+              !n'.
+                  real_le (real_of_num 0) x
+                  ==> (PRE (SUC n') < SUC n'
+                       ==> real_le
+                           (real_mul (real_of_num (PRE (SUC n'))) y)
+                           x)
+                  ==> real_lt x (real_mul (real_of_num (SUC n')) y)
+                  ==> SUC (PRE (SUC n')) = SUC n' [18]
+              proof
+                let n' be num;
+                assume real_le (real_of_num 0) x [19];
+                assume PRE (SUC n') < SUC n'
+                       ==> real_le
+                           (real_mul (real_of_num (PRE (SUC n'))) y)
+                           x [20];
+                assume real_lt x (real_mul (real_of_num (SUC n')) y) [21];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [PRE]),21,20,19;
+              SUC (PRE n) = n [22] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (DISJ_CASES_THEN2 SUBST_ALL_TAC (CHOOSE_THEN SUBST_ALL_TAC)
+  (SPEC (parse_term "n:num") num_CASES)),10,9,12,13,18;
+              SUC (PRE n) = n
+              ==> real_le (real_mul (real_of_num (PRE n)) y) x /\
+                  real_lt x (real_mul (real_of_num (SUC (PRE n))) y) [23]
+              proof
+                assume SUC (PRE n) = n [24];
+                PRE (SUC (PRE n)) < SUC (PRE n) [25]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REWRITE_TAC [PRE; LESS_SUC_REFL]),10,9,12,24;
+                PRE n < n [26]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) SUBST1_TAC SYM)),10,9,12,24,25;
+                real_le (real_mul (real_of_num (PRE n)) y) x [27]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),10,9,12,24,26;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,9,12,24,27;
+              real_le (real_mul (real_of_num (PRE n)) y) x /\
+              real_lt x (real_mul (real_of_num (SUC (PRE n))) y) [28]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "SUC(PRE n) = n") ASSUME_TAC),10,9,12,22,23;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "PRE n")),10,9,12,28;
+          qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),10,9,11;
+          real_lt x (real_mul (real_of_num n) y) /\
+          (!m. m < n ==> real_le (real_mul (real_of_num m) y) x)
+          ==> real_le (real_of_num 0) x
+          ==> (?n.
+                   real_le (real_mul (real_of_num n) y) x /\
+                   real_lt x (real_mul (real_of_num (SUC n)) y)) [29]
+            by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 ASSUME_TAC ((o) ASSUME_TAC (SPEC (parse_term "PRE n"))))),8;
+        qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_NOT_LT]),29;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  ((o) (X_CHOOSE_THEN (parse_term "n:num") MP_TAC)
+     (ONCE_REWRITE_RULE [num_WOP]))),6,7;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) ASSUME_TAC (SPEC (parse_term "x:real")))),3,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (GEN_TAC),3,4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) ASSUME_TAC (MATCH_MP REAL_ARCH))),2;
 |miz}));;
 
 let REAL_POW_LBOUND = Miz3_inline.prove
@@ -5660,101 +6300,342 @@ let mtop = new_definition(
 let mtop_istopology = Miz3_inline.prove(
   `!m:(A)metric. istopology
     (\S. !x. S x ==> ?e. &0 < e /\ (!y. (mdist m)(x,y) < e ==> S y))`,
-  ("@binding:Library/analysis.ml:2425:4:mtop_istopology:0", {miz|!(m:(A)metric). (istopology
-(\S.
-     forall x.
+  ("@binding:Library/analysis.ml:2425:4:mtop_istopology:0", {miz|!m.
+    istopology
+    (\(S :A->bool).
+     !x.
          S x
-         ==> (exists e.
-                  &0 < e /\ (forall y. mdist m (x,y) < e ==> S y)))) by thenl_
-  (then_
-     (then_
-        (then_
-           (then_ GEN_TAC
-              (REWRITE_TAC
-                 [istopology;
-                 re_null;
-                 re_universe;
-                 re_Union;
-                 re_intersect;
-                 re_subset])) (CONV_TAC (REDEPTH_CONV BETA_CONV)))
-        (REWRITE_TAC [])) (REPEAT CONJ_TAC))
-  [then_ (EXISTS_TAC `&1`) (MATCH_ACCEPT_TAC REAL_LT_01);
-  then_
-    (then_
-       (then_
-          (then_
-             (then_
-                (thenl_
-                   (then_
-                      (then_
-                         (then_
-                            (then_
-                               (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)
-                                  GEN_TAC)
-                               (DISCH_THEN
-                                  (fun th ->
-                                     then_
-                                       (POP_ASSUM
-                                          (CONJUNCTS_THEN
-                                             ((o) MP_TAC
-                                                (SPEC `x:A`))))
-                                       (REWRITE_TAC [th]))))
-                            (DISCH_THEN (X_CHOOSE_TAC `e1:real`)))
-                         (DISCH_THEN (X_CHOOSE_TAC `e2:real`)))
-                      (REPEAT_TCL DISJ_CASES_THEN MP_TAC
-                         (SPECL [`e1:real`; `e2:real`]
-                            REAL_LT_TOTAL)))
-                   [then_
-                      (then_
-                         (then_
-                            (then_
-                               (then_ (DISCH_THEN SUBST_ALL_TAC)
-                                  (EXISTS_TAC `e2:real`))
-                               (ASM_REWRITE_TAC [])) GEN_TAC)
-                         (DISCH_THEN
-                            (fun th ->
-                               EVERY_ASSUM
-                                 ((o) ((o) ASSUME_TAC (C MATCH_MP th))
-                                    CONJUNCT2)))) (ASM_REWRITE_TAC []);
-                   DISCH_THEN
-                     ((o) (then_ (EXISTS_TAC `e1:real`)) MP_TAC);
-                   DISCH_THEN
-                     ((o) (then_ (EXISTS_TAC `e2:real`)) MP_TAC)])
-                (ASM_REWRITE_TAC []))
-             (DISCH_THEN
-                (fun th2 ->
-                   then_ GEN_TAC
-                     (DISCH_THEN
-                        (fun th1 ->
-                           then_ (ASSUME_TAC th1)
-                             (ASSUME_TAC
-                                (MATCH_MP REAL_LT_TRANS (CONJ th1 th2))))))))
-          CONJ_TAC) (FIRST_ASSUM ((o) MATCH_MP_TAC CONJUNCT2)))
-    (FIRST_ASSUM ACCEPT_TAC);
-  then_
-    (then_
-       (then_
-          (then_
-             (then_
-                (then_
-                   (then_ (then_ (then_ GEN_TAC DISCH_TAC) GEN_TAC)
-                      (DISCH_THEN
-                         (X_CHOOSE_THEN `y:A->bool`
-                            (fun th ->
-                               then_
-                                 (POP_ASSUM
-                                    ((o)
-                                       ((o)
-                                          (X_CHOOSE_TAC `e:real`)
-                                          (C MATCH_MP (CONJUNCT2 th)))
-                                       (C MATCH_MP (CONJUNCT1 th))))
-                                 (ASSUME_TAC th)))))
-                   (EXISTS_TAC `e:real`)) (ASM_REWRITE_TAC []))
-             (X_GEN_TAC `z:A`))
-          (DISCH_THEN
-             (fun th ->
-                FIRST_ASSUM ((o) ((o) ASSUME_TAC (C MATCH_MP th)) CONJUNCT2))))
-       (EXISTS_TAC `y:A->bool`)) (ASM_REWRITE_TAC [])];
+         ==> (?e.
+                  real_lt (real_of_num 0) e /\
+                  (!y. real_lt (mdist m (x,y)) e ==> S y))) [1]
+proof
+  let m be (A)metric;
+  real_lt (real_of_num 0) (real_of_num 1) [2]
+    by MATCH_ACCEPT_TAC REAL_LT_01;
+  ?e. real_lt (real_of_num 0) e [3]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "&1")),2;
+  !a b.
+      (!x.
+           a x
+           ==> (?e.
+                    real_lt (real_of_num 0) e /\
+                    (!y. real_lt (mdist m (x,y)) e ==> a y))) /\
+      (!x.
+           b x
+           ==> (?e.
+                    real_lt (real_of_num 0) e /\
+                    (!y. real_lt (mdist m (x,y)) e ==> b y)))
+      ==> (!x.
+               a x /\ b x
+               ==> (?e.
+                        real_lt (real_of_num 0) e /\
+                        (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y))) [4]
+  proof
+    let a b be A->bool;
+    (!x.
+    a x
+    ==> (?e.
+        real_lt (real_of_num 0) e /\
+        (!y. real_lt (mdist m (x,y)) e ==> a y))) /\
+    (!x.
+    b x
+    ==> (?e.
+        real_lt (real_of_num 0) e /\
+        (!y. real_lt (mdist m (x,y)) e ==> b y)))
+    ==> (!x.
+    a x /\ b x
+    ==> (?e.
+            real_lt (real_of_num 0) e /\
+            (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y))) [5]
+    proof
+      assume (!x.
+                  a x
+                  ==> (?e.
+                           real_lt (real_of_num 0) e /\
+                           (!y. real_lt (mdist m (x,y)) e ==> a y))) /\
+             (!x.
+                  b x
+                  ==> (?e.
+                           real_lt (real_of_num 0) e /\
+                           (!y. real_lt (mdist m (x,y)) e ==> b y))) [6];
+      !x.
+          a x /\ b x
+          ==> (?e.
+                   real_lt (real_of_num 0) e /\
+                   (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [7]
+      proof
+        let x be A;
+        !e1.
+            real_lt (real_of_num 0) e1 /\
+            (!y. real_lt (mdist m (x,y)) e1 ==> b y)
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> a y))
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [8]
+        proof
+          let e1 be real;
+          assume real_lt (real_of_num 0) e1 /\
+                 (!y. real_lt (mdist m (x,y)) e1 ==> b y) [9];
+          !e2.
+              real_lt (real_of_num 0) e2 /\
+              (!y. real_lt (mdist m (x,y)) e2 ==> a y)
+              ==> (?e.
+                       real_lt (real_of_num 0) e /\
+                       (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [10]
+          proof
+            let e2 be real;
+            assume real_lt (real_of_num 0) e2 /\
+                   (!y. real_lt (mdist m (x,y)) e2 ==> a y) [11];
+            real_lt (real_of_num 0) e2 /\
+            (!y. real_lt (mdist m (x,y)) e2 ==> a y)
+            ==> real_lt (real_of_num 0) e2 /\
+                (!y. real_lt (mdist m (x,y)) e2 ==> b y)
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [12]
+            proof
+              assume real_lt (real_of_num 0) e2 /\
+                     (!y. real_lt (mdist m (x,y)) e2 ==> a y) [13];
+              assume real_lt (real_of_num 0) e2 /\
+                     (!y. real_lt (mdist m (x,y)) e2 ==> b y) [14];
+              !y. real_lt (mdist m (x,y)) e2 ==> a y /\ b y [15]
+              proof
+                let y be A;
+                b y ==> a y ==> a y /\ b y [16]
+                proof
+                  assume b y [17];
+                  assume a y [18];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC []),14,13,18,17;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (fun th -> EVERY_ASSUM ((o) ((o) ASSUME_TAC (C MATCH_MP th)) CONJUNCT2))),14,13,16;
+              real_lt (real_of_num 0) e2 /\
+              (!y. real_lt (mdist m (x,y)) e2 ==> a y /\ b y) [19]
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),14,13,15;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "e2:real")),14,13,19;
+            e1 = e2
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [20]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),9,11,12;
+            !y.
+                real_lt (mdist m (x,y)) e2
+                ==> real_lt (mdist m (x,y)) e1
+                ==> a y /\ b y [21]
+            proof
+              let y be A;
+              assume real_lt (mdist m (x,y)) e2 [22];
+              assume real_lt (mdist m (x,y)) e1 [23];
+              a y [24]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC CONJUNCT2)),9,11,23,22,22;
+              b y [25]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC CONJUNCT2)),9,11,23,22,23;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),9,11,23,22,24,25;
+            real_lt e1 e2
+            ==> (!y. real_lt (mdist m (x,y)) e1 ==> a y /\ b y) [26]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (fun th2 ->
+     then_ GEN_TAC
+       (DISCH_THEN
+          (fun th1 ->
+             then_ (ASSUME_TAC th1)
+               (ASSUME_TAC (MATCH_MP REAL_LT_TRANS (CONJ th1 th2))))))),9,11,21;
+            real_lt e1 e2
+            ==> real_lt (real_of_num 0) e1 /\
+                (!y. real_lt (mdist m (x,y)) e1 ==> a y /\ b y) [27]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),9,11,26;
+            real_lt e1 e2
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [28]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) (then_ (EXISTS_TAC (parse_term "e1:real"))) MP_TAC)),9,11,27;
+            !y.
+                real_lt (mdist m (x,y)) e1
+                ==> real_lt (mdist m (x,y)) e2
+                ==> a y /\ b y [29]
+            proof
+              let y be A;
+              assume real_lt (mdist m (x,y)) e1 [30];
+              assume real_lt (mdist m (x,y)) e2 [31];
+              a y [32]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC CONJUNCT2)),9,11,31,30,31;
+              b y [33]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC CONJUNCT2)),9,11,31,30,30;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),9,11,31,30,32,33;
+            real_lt e2 e1
+            ==> (!y. real_lt (mdist m (x,y)) e2 ==> a y /\ b y) [34]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (fun th2 ->
+     then_ GEN_TAC
+       (DISCH_THEN
+          (fun th1 ->
+             then_ (ASSUME_TAC th1)
+               (ASSUME_TAC (MATCH_MP REAL_LT_TRANS (CONJ th1 th2))))))),9,11,29;
+            real_lt e2 e1
+            ==> real_lt (real_of_num 0) e2 /\
+                (!y. real_lt (mdist m (x,y)) e2 ==> a y /\ b y) [35]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),9,11,34;
+            real_lt e2 e1
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [36]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) (then_ (EXISTS_TAC (parse_term "e2:real"))) MP_TAC)),9,11,35;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 3 (REPEAT_TCL DISJ_CASES_THEN MP_TAC
+  (SPECL [parse_term "e1:real"; parse_term "e2:real"] REAL_LT_TOTAL)),9,11,20,28,36;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "e2:real"))),9,10;
+        (?e.
+             real_lt (real_of_num 0) e /\
+             (!y. real_lt (mdist m (x,y)) e ==> b y))
+        ==> (?e.
+                 real_lt (real_of_num 0) e /\
+                 (!y. real_lt (mdist m (x,y)) e ==> a y))
+        ==> (?e.
+                 real_lt (real_of_num 0) e /\
+                 (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)) [37]
+          by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "e1:real"))),8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  (fun th ->
+     then_
+       (POP_ASSUM (CONJUNCTS_THEN ((o) MP_TAC (SPEC (parse_term "x:A")))))
+       (REWRITE_TAC [th]))),6,37;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (GEN_TAC),6,7;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),5;
+  !P.
+      (!x.
+           P x
+           ==> (!x'.
+                    x x'
+                    ==> (?e.
+                             real_lt (real_of_num 0) e /\
+                             (!y. real_lt (mdist m (x',y)) e ==> x y))))
+      ==> (!x.
+               (?s. P s /\ s x)
+               ==> (?e.
+                        real_lt (real_of_num 0) e /\
+                        (!y.
+                             real_lt (mdist m (x,y)) e
+                             ==> (?s. P s /\ s y)))) [38]
+  proof
+    let P be (A->bool)->bool;
+    (!x.
+    P x
+    ==> (!x'.
+        x x'
+        ==> (?e.
+                 real_lt (real_of_num 0) e /\
+                 (!y. real_lt (mdist m (x',y)) e ==> x y))))
+    ==> (!x.
+    (?s. P s /\ s x)
+    ==> (?e.
+            real_lt (real_of_num 0) e /\
+            (!y. real_lt (mdist m (x,y)) e ==> (?s. P s /\ s y)))) [39]
+    proof
+      assume !x.
+                 P x
+                 ==> (!x'.
+                          x x'
+                          ==> (?e.
+                                   real_lt (real_of_num 0) e /\
+                                   (!y.
+                                        real_lt (mdist m (x',y)) e
+                                        ==> x y))) [40];
+      !x.
+          (?s. P s /\ s x)
+          ==> (?e.
+                   real_lt (real_of_num 0) e /\
+                   (!y. real_lt (mdist m (x,y)) e ==> (?s. P s /\ s y))) [41]
+      proof
+        let x be A;
+        !e y.
+            P y /\ y x
+            ==> real_lt (real_of_num 0) e /\
+                (!y'. real_lt (mdist m (x,y')) e ==> y y')
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y.
+                          real_lt (mdist m (x,y)) e
+                          ==> (?s. P s /\ s y))) [42]
+        proof
+          let e be real;
+          let y be A->bool;
+          assume P y /\ y x [43];
+          assume real_lt (real_of_num 0) e /\
+                 (!y'. real_lt (mdist m (x,y')) e ==> y y') [44];
+          !z. real_lt (mdist m (x,z)) e ==> (?s. P s /\ s z) [45]
+          proof
+            let z be A;
+            y z ==> (?s. P s /\ s z) [46]
+            proof
+              assume y z [47];
+              P y /\ y z [48]
+                by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),44,43,47;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "y:A->bool")),44,43,47,48;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (fun th -> FIRST_ASSUM ((o) ((o) ASSUME_TAC (C MATCH_MP th)) CONJUNCT2))),44,43,46;
+          !y. real_lt (mdist m (x,y)) e ==> (?s. P s /\ s y) [49]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "z:A")),44,43,45;
+          real_lt (real_of_num 0) e /\
+          (!y. real_lt (mdist m (x,y)) e ==> (?s. P s /\ s y)) [50]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),44,43,49;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "e:real")),44,43,50;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "y:A->bool")
+     (fun th ->
+        then_
+          (POP_ASSUM
+             ((o)
+                ((o) (X_CHOOSE_TAC (parse_term "e:real"))
+                   (C MATCH_MP (CONJUNCT2 th))) (C MATCH_MP (CONJUNCT1 th))))
+          (ASSUME_TAC th)))),40,42;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (GEN_TAC),40,41;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),39;
+  (?e. real_lt (real_of_num 0) e) /\
+  (!a b.
+       (!x.
+            a x
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> a y))) /\
+       (!x.
+            b x
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     (!y. real_lt (mdist m (x,y)) e ==> b y)))
+       ==> (!x.
+                a x /\ b x
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         (!y. real_lt (mdist m (x,y)) e ==> a y /\ b y)))) /\
+  (!P.
+       (!x.
+            P x
+            ==> (!x'.
+                     x x'
+                     ==> (?e.
+                              real_lt (real_of_num 0) e /\
+                              (!y. real_lt (mdist m (x',y)) e ==> x y))))
+       ==> (!x.
+                (?s. P s /\ s x)
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         (!y.
+                              real_lt (mdist m (x,y)) e
+                              ==> (?s. P s /\ s y))))) [51]
+    by MIZ3_HOL_BRANCHES [] 3 (REPEAT CONJ_TAC),3,4,38;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [istopology; re_null; re_universe; re_Union; re_intersect; re_subset]),51;
 |miz}));;
 
 let MTOP_OPEN = Miz3_inline.prove(
@@ -9523,26 +10404,53 @@ let subseq = new_definition(
 
 let SUBSEQ_SUC = Miz3_inline.prove(
   `!f. subseq f <=> !n. f(n) < f(SUC n)`,
-  ("@binding:Library/analysis.ml:3332:4:SUBSEQ_SUC:0", {miz|forall f. subseq f <=> (forall n. f n < f (SUC n)) by thenl_
-  (then_ (then_ (then_ GEN_TAC (REWRITE_TAC [subseq])) EQ_TAC) DISCH_TAC)
-  [then_ (then_ (X_GEN_TAC `n:num`) (POP_ASSUM MATCH_MP_TAC))
-     (REWRITE_TAC [LESS_SUC_REFL]);
-  then_
-    (thenl_
-       (then_
-          (then_
-             (then_
-                (then_
-                   (then_ (REPEAT GEN_TAC)
-                      (DISCH_THEN ((o) MP_TAC (MATCH_MP LESS_ADD_1))))
-                   (REWRITE_TAC [GSYM ADD1]))
-                (DISCH_THEN (X_CHOOSE_THEN `p:num` SUBST1_TAC)))
-             (SPEC_TAC (`p:num`, `p:num`)))
-          INDUCT_TAC)
-       [ALL_TAC;
-       then_ (MATCH_MP_TAC LT_TRANS)
-         (EXISTS_TAC `f(m + (SUC p)):num`)])
-    (ASM_REWRITE_TAC [ADD_CLAUSES])];
+  ("@binding:Library/analysis.ml:3332:4:SUBSEQ_SUC:0", {miz|!f. subseq f = (!n. f n < f (SUC n)) [1]
+proof
+  let f be num->num;
+  (!m n. m < n ==> f m < f n) ==> (!n. f n < f (SUC n)) [2]
+  proof
+    assume !m n. m < n ==> f m < f n [3];
+    !n. f n < f (SUC n) [4]
+    proof
+      let n be num;
+      n < SUC n [5] from REWRITE_TAC [LESS_SUC_REFL];
+    qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MATCH_MP_TAC),3,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "n:num")),3,4;
+  (!n. f n < f (SUC n)) ==> (!m n. m < n ==> f m < f n) [6]
+  proof
+    assume !n. f n < f (SUC n) [7];
+    !m n. m < n ==> f m < f n [8]
+    proof
+      let m n be num;
+      !p. f m < f (m + SUC p) [9]
+      proof
+        let p be num;
+        f m < f (m + SUC 0) [10]
+          by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ADD_CLAUSES]),7;
+        !p. f m < f (m + SUC p) ==> f m < f (m + SUC (SUC p)) [11]
+        proof
+          let p be num;
+          assume f m < f (m + SUC p) [12];
+          f m < f (m + SUC p) /\ f (m + SUC p) < f (m + SUC (SUC p)) [13]
+            by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [ADD_CLAUSES]),7,12;
+          ?n. f m < n /\ n < f (m + SUC (SUC p)) [14]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "f(m + (SUC p)):num")),7,12,13;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC LT_TRANS),7,12,14;
+        !p. f m < f (m + SUC p) [15]
+          by MIZ3_HOL_BRANCHES [""] 2 (INDUCT_TAC),7,10,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (SPEC_TAC ((parse_term "p:num"), (parse_term "p:num"))),7,15;
+      (?d. n = m + SUC d) ==> f m < f n [16]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "p:num") SUBST1_TAC)),7,9;
+      (?d. n = m + d + 1) ==> f m < f n [17]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM ADD1]),7,16;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP LESS_ADD_1))),7,17;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT GEN_TAC),7,8;
+  (!m n. m < n ==> f m < f n) = (!n. f n < f (SUC n)) [18]
+    by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [subseq]),18;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -9618,43 +10526,88 @@ qed by REWRITE_TAC [mono; real_ge], sufficient;
 
 let MAX_LEMMA = Miz3_inline.prove(
   `!s N. ?k. !n:num. n < N ==> abs(s n) < k`,
-  ("@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0", {miz|!(s:num->real) N. (exists k. forall n. n < N ==> abs (s n) < k) by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (then_
-                          (then_
-                             (then_
-                                (then_
-                                   (thenl_
-                                      (then_
-                                         (then_
-                                            (then_ (then_ GEN_TAC INDUCT_TAC)
-                                               (REWRITE_TAC [NOT_LESS_0]))
-                                            (POP_ASSUM
-                                               (X_CHOOSE_TAC
-                                                  `k:real`)))
-                                         (DISJ_CASES_TAC
-                                            (SPECL
-                                               [`k:real`;
-                                               `abs(s(N:num))`]
-                                               REAL_LET_TOTAL)))
-                                      [EXISTS_TAC
-                                         `abs(s(N:num)) + &1`;
-                                      EXISTS_TAC `k:real`])
-                                   (X_GEN_TAC `n:num`))
-                                (REWRITE_TAC [CONJUNCT2 LT]))
-                             (DISCH_THEN (DISJ_CASES_THEN2 SUBST1_TAC MP_TAC)))
-                          (TRY (MATCH_MP_TAC REAL_LT_ADD1)))
-                       (ASM_REWRITE_TAC [REAL_LE_REFL]))
-                    (DISCH_THEN (ANTE_RES_THEN ASSUME_TAC)))
-                 (MATCH_MP_TAC REAL_LT_ADD1)) (MATCH_MP_TAC REAL_LE_TRANS))
-           (EXISTS_TAC `k:real`)) (ASM_REWRITE_TAC []))
-     (MATCH_MP_TAC REAL_LT_IMP_LE)) (ASM_REWRITE_TAC []);
+  ("@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0", {miz|!s (N :num). ?k. !n. n < (N :num) ==> real_lt (real_abs (s n)) k [1]
+proof
+  let s be num->real;
+  ?k. !n. n < 0 ==> real_lt (real_abs (s n)) k [2]
+    by REWRITE_TAC [NOT_LESS_0];
+  !N.
+      (?k. !n. n < N ==> real_lt (real_abs (s n)) k)
+      ==> (?k. !n. n < SUC N ==> real_lt (real_abs (s n)) k) [3]
+  proof
+    let N be num;
+    assume ?k. !n. n < N ==> real_lt (real_abs (s n)) k [4];
+    !k.
+    (!n. n < N ==> real_lt (real_abs (s n)) k)
+    ==> (?k. !n. n < SUC N ==> real_lt (real_abs (s n)) k) [5]
+    proof
+      let k be real;
+      assume !n. n < N ==> real_lt (real_abs (s n)) k [6];
+      real_le k (real_abs (s N))
+      ==> (?k. !n. n < SUC N ==> real_lt (real_abs (s n)) k) [7]
+      proof
+        assume real_le k (real_abs (s N)) [8];
+        !n.
+            n < SUC N
+            ==> real_lt (real_abs (s n))
+                (real_add (real_abs (s N)) (real_of_num 1)) [9]
+        proof
+          let n be num;
+          real_le (real_abs (s N)) (real_abs (s N)) [10]
+            by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_LE_REFL]),6,8;
+          real_lt (real_abs (s N))
+          (real_add (real_abs (s N)) (real_of_num 1)) [11]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (MATCH_MP_TAC REAL_LT_ADD1)),6,8,10;
+          real_lt (real_abs (s n)) k
+          ==> real_lt (real_abs (s n))
+              (real_add (real_abs (s N)) (real_of_num 1)) [12]
+          proof
+            assume real_lt (real_abs (s n)) k [13];
+            real_le (real_abs (s n)) k [14]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_LE),6,8,13,13;
+            real_le (real_abs (s n)) k /\ real_le k (real_abs (s N)) [15]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),6,8,13,14;
+            ?y.
+                real_le (real_abs (s n)) y /\
+                real_le y (real_abs (s N)) [16]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "k:real")),6,8,13,15;
+            real_le (real_abs (s n)) (real_abs (s N)) [17]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),6,8,13,16;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_ADD1),6,8,13,17;
+          n < N
+          ==> real_lt (real_abs (s n))
+              (real_add (real_abs (s N)) (real_of_num 1)) [18]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (ANTE_RES_THEN ASSUME_TAC)),6,8,12;
+          n = N \/ n < N
+          ==> real_lt (real_abs (s n))
+              (real_add (real_abs (s N)) (real_of_num 1)) [19]
+            by MIZ3_HOL_BRANCHES [""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 SUBST1_TAC MP_TAC)),6,8,11,18;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONJUNCT2 LT]),6,8,19;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "abs(s(N:num)) + &1")),6,8,9;
+      real_lt (real_abs (s N)) k
+      ==> (?k. !n. n < SUC N ==> real_lt (real_abs (s n)) k) [20]
+      proof
+        assume real_lt (real_abs (s N)) k [21];
+        !n. n < SUC N ==> real_lt (real_abs (s n)) k [22]
+        proof
+          let n be num;
+          n < N ==> real_lt (real_abs (s n)) k [23]
+            by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_LE_REFL]),6,21;
+          n = N \/ n < N ==> real_lt (real_abs (s n)) k [24]
+            by MIZ3_HOL_BRANCHES [""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 SUBST1_TAC MP_TAC)),6,21,21,23;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONJUNCT2 LT]),6,21,24;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "k:real")),6,21,22;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (DISJ_CASES_TAC
+  (SPECL [parse_term "k:real"; parse_term "abs(s(N:num))"] REAL_LET_TOTAL)),6,7,20;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM (X_CHOOSE_TAC (parse_term "k:real"))),4,5;
+qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 |miz}));;
 
 let SEQ_BOUNDED = Miz3_inline.prove(
@@ -18150,64 +19103,236 @@ qed by DISCH_THEN
 let DIFF_CARAT = Miz3_inline.prove(
   `!f l x. (f diffl l)(x) <=>
       ?g. (!z. f(z) - f(x) = g(z) * (z - x)) /\ g contl x /\ (g(x) = l)`,
-  ("@binding:Library/analysis.ml:5150:4:DIFF_CARAT:0", {miz|forall f l x.
-    (f diffl l) x <=>
-    (exists g.
-         (forall z. f z - f x = g z * (z - x)) /\ g contl x /\ g x = l) by thenl_ (then_ (then_ (REPEAT GEN_TAC) EQ_TAC) DISCH_TAC)
-  [thenl_
-     (then_
-        (then_
-           (then_
-              (EXISTS_TAC
-                 `\z. if z = x then l else (f(z) - f(x)) / (z - x)`)
-              BETA_TAC) (REWRITE_TAC [])) CONJ_TAC)
-     [then_
-        (then_
-           (then_
-              (then_ (then_ (X_GEN_TAC `z:real`) COND_CASES_TAC)
-                 (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_MUL_RZERO]))
-              (CONV_TAC SYM_CONV)) (MATCH_MP_TAC REAL_DIV_RMUL))
-        (ASM_REWRITE_TAC [REAL_SUB_0]);
-     then_
-       (then_
-          (then_
-             (then_
-                (then_
-                   (then_
-                      (then_
-                         (then_
-                            (then_ (POP_ASSUM MP_TAC) (MATCH_MP_TAC EQ_IMP))
-                            (REWRITE_TAC [diffl; contl])) BETA_TAC)
-                      (REWRITE_TAC [])) (MATCH_MP_TAC LIM_EQUAL)) GEN_TAC)
-             DISCH_TAC) BETA_TAC)
-       (ASM_REWRITE_TAC [REAL_ADD_RID_UNIQ; REAL_ADD_SUB])];
-  then_
-    (then_
-       (then_
-          (then_
-             (then_
-                (then_
-                   (then_
-                      (then_
-                         (then_
-                            (then_
-                               (then_
-                                  (then_
-                                     (POP_ASSUM
-                                        (X_CHOOSE_THEN
-                                           `g:real->real`
-                                           STRIP_ASSUME_TAC))
-                                     (FIRST_ASSUM
-                                        ((o) ((o) UNDISCH_TAC (check is_eq))
-                                           concl)))
-                                  (DISCH_THEN ((o) SUBST1_TAC SYM)))
-                               (UNDISCH_TAC `g contl x`))
-                            (ASM_REWRITE_TAC [contl; diffl; REAL_ADD_SUB]))
-                         (MATCH_MP_TAC EQ_IMP)) (MATCH_MP_TAC LIM_EQUAL))
-                   GEN_TAC) DISCH_TAC) BETA_TAC)
-          (REWRITE_TAC [real_div; GSYM REAL_MUL_ASSOC]))
-       (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_RINV th])))
-    (REWRITE_TAC [REAL_MUL_RID])];
+  ("@binding:Library/analysis.ml:5150:4:DIFF_CARAT:0", {miz|!f l x.
+    (f diffl l) x =
+    (?g.
+         (!z. real_sub (f z) (f x) = real_mul (g z) (real_sub z x)) /\
+         g contl x /\
+         g x = l) [1]
+proof
+  !f x l.
+      (f diffl l) x =
+      (?g.
+           (!z. real_sub (f z) (f x) = real_mul (g z) (real_sub z x)) /\
+           g contl x /\
+           g x = l) [2]
+  proof
+    let f be real->real;
+    let x l be real;
+    (f diffl l) x
+    ==> (?g.
+    (!z. real_sub (f z) (f x) = real_mul (g z) (real_sub z x)) /\
+    g contl x /\
+    g x = l) [3]
+    proof
+      assume (f diffl l) x [4];
+      !z.
+          real_sub (f z) (f x) =
+          real_mul
+          (if z = x
+           then l
+           else real_div (real_sub (f z) (f x)) (real_sub z x))
+          (real_sub z x) [5]
+      proof
+        let z be real;
+        z = x ==> real_sub (f z) (f x) = real_mul l (real_sub z x) [6]
+        proof
+          assume z = x [7];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_MUL_RZERO]),4,7;
+        ~(z = x)
+        ==> real_sub (f z) (f x) =
+            real_mul (real_div (real_sub (f z) (f x)) (real_sub z x))
+            (real_sub z x) [8]
+        proof
+          assume ~(z = x) [9];
+          ~(real_sub z x = (real_of_num 0)) [10]
+            by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_SUB_0]),4,9;
+          real_mul (real_div (real_sub (f z) (f x)) (real_sub z x))
+          (real_sub z x) =
+          real_sub (f z) (f x) [11]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_DIV_RMUL),4,9,10;
+        qed by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC SYM_CONV),4,9,11;
+      qed by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),4,6,8;
+      !x'.
+          ~(x' = (real_of_num 0))
+          ==> (\h. real_div (real_sub (f (real_add x h)) (f x)) h) x' =
+              (\h.
+                   if real_add x h = x
+                   then l
+                   else real_div (real_sub (f (real_add x h)) (f x))
+                        (real_sub (real_add x h) x))
+              x' [12]
+      proof
+        let x' be real;
+        ~(x' = (real_of_num 0))
+        ==> (\h. real_div (real_sub (f (real_add x h)) (f x)) h) x' =
+            (\h.
+                 if real_add x h = x
+                 then l
+                 else real_div (real_sub (f (real_add x h)) (f x))
+                      (real_sub (real_add x h) x))
+            x' [13]
+        proof
+          assume ~(x' = (real_of_num 0)) [14];
+          real_div (real_sub (f (real_add x x')) (f x)) x' =
+          (if real_add x x' = x
+           then l
+           else real_div (real_sub (f (real_add x x')) (f x))
+                (real_sub (real_add x x') x)) [15]
+            by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_ADD_RID_UNIQ; REAL_ADD_SUB]),14;
+        qed
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC)),14,15;
+      qed
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC)),13;
+      ((\h. real_div (real_sub (f (real_add x h)) (f x)) h) tends_real_real
+       l)
+      (real_of_num 0) =
+      ((\h.
+            if real_add x h = x
+            then l
+            else real_div (real_sub (f (real_add x h)) (f x))
+                 (real_sub (real_add x h) x)) tends_real_real
+       l)
+      (real_of_num 0) [16]
+        by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_EQUAL),12;
+      (f diffl l) x =
+      ((\z.
+            if z = x
+            then l
+            else real_div (real_sub (f z) (f x)) (real_sub z x)) contl
+       x) [17] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [diffl; contl]),16;
+      (f diffl l) x
+      ==> (\z.
+               if z = x
+               then l
+               else real_div (real_sub (f z) (f x)) (real_sub z x)) contl
+          x [18] by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC EQ_IMP),17;
+      (\z.
+           if z = x
+           then l
+           else real_div (real_sub (f z) (f x)) (real_sub z x)) contl
+      x [19] by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),4,18;
+      (!z.
+           real_sub (f z) (f x) =
+           real_mul
+           (if z = x
+            then l
+            else real_div (real_sub (f z) (f x)) (real_sub z x))
+           (real_sub z x)) /\
+      (\z.
+           if z = x
+           then l
+           else real_div (real_sub (f z) (f x)) (real_sub z x)) contl
+      x [20] by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,5,19;
+      (!z.
+           real_sub (f z) (f x) =
+           real_mul
+           (if z = x
+            then l
+            else real_div (real_sub (f z) (f x)) (real_sub z x))
+           (real_sub z x)) /\
+      (\z.
+           if z = x
+           then l
+           else real_div (real_sub (f z) (f x)) (real_sub z x)) contl
+      x /\
+      (if x = x
+       then l
+       else real_div (real_sub (f x) (f x)) (real_sub x x)) =
+      l [21] by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC []),4,20;
+      (!z.
+           real_sub (f z) (f x) =
+           real_mul
+           ((\z.
+                 if z = x
+                 then l
+                 else real_div (real_sub (f z) (f x)) (real_sub z x))
+           z)
+           (real_sub z x)) /\
+      (\z.
+           if z = x
+           then l
+           else real_div (real_sub (f z) (f x)) (real_sub z x)) contl
+      x /\
+      (\z.
+           if z = x
+           then l
+           else real_div (real_sub (f z) (f x)) (real_sub z x))
+      x =
+      l [22]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC)),4,21;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "\\z. if z = x then l else (f(z) - f(x)) / (z - x)")),4,22;
+    (?g.
+    (!z. real_sub (f z) (f x) = real_mul (g z) (real_sub z x)) /\
+    g contl x /\
+    g x = l)
+    ==> (f diffl l) x [23]
+    proof
+      assume ?g.
+                 (!z.
+                      real_sub (f z) (f x) =
+                      real_mul (g z) (real_sub z x)) /\
+                 g contl x /\
+                 g x = l [24];
+      !g.
+          g x = l
+          ==> g contl x
+          ==> (!z.
+                   real_sub (f z) (f x) = real_mul (g z) (real_sub z x))
+          ==> (f diffl l) x [25]
+      proof
+        let g be real->real;
+        assume g x = l [26];
+        assume g contl x [27];
+        assume !z. real_sub (f z) (f x) = real_mul (g z) (real_sub z x) [28];
+        !x'.
+            ~(x' = (real_of_num 0))
+            ==> (\h. g (real_add x h)) x' =
+                (\h. real_div (real_mul (g (real_add x h)) h) h) x' [29]
+        proof
+          let x' be real;
+          ~(x' = (real_of_num 0))
+          ==> (\h. g (real_add x h)) x' =
+              (\h. real_div (real_mul (g (real_add x h)) h) h) x' [30]
+          proof
+            assume ~(x' = (real_of_num 0)) [31];
+            g (real_add x x') =
+            real_mul (g (real_add x x')) (real_of_num 1) [32]
+              by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_MUL_RID]),28,31;
+            g (real_add x x') =
+            real_mul (g (real_add x x')) (real_mul x' (real_inv x')) [33]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_RINV th])),28,31,32;
+            g (real_add x x') =
+            real_div (real_mul (g (real_add x x')) x') x' [34]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_div; GSYM REAL_MUL_ASSOC]),28,31,33;
+          qed
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (BETA_TAC)),28,31,34;
+        qed
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC)),28,30;
+        ((\h. g (real_add x h)) tends_real_real g x) (real_of_num 0) =
+        ((\h. real_div (real_mul (g (real_add x h)) h) h) tends_real_real
+         g x)
+        (real_of_num 0) [35]
+          by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC LIM_EQUAL),28,29;
+        ((\h. g (real_add x h)) tends_real_real g x) (real_of_num 0)
+        ==> ((\h. real_div (real_mul (g (real_add x h)) h) h) tends_real_real
+             g x)
+            (real_of_num 0) [36]
+          by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC EQ_IMP),28,35;
+        g contl x ==> (f diffl g x) x [37]
+          by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [contl; diffl; REAL_ADD_SUB]),28,36;
+        (f diffl g x) x [38]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (UNDISCH_TAC (parse_term "g contl x")),28,27,37;
+        g x = l ==> (f diffl l) x [39]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),28,27,38;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_eq)) concl)),28,27,26,39;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM (X_CHOOSE_THEN (parse_term "g:real->real") STRIP_ASSUME_TAC)),24,25;
+  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,23;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -18217,80 +19342,349 @@ let DIFF_CARAT = Miz3_inline.prove(
 let DIFF_CHAIN = Miz3_inline.prove(
   `!f g l m x.
      (f diffl l)(g x) /\ (g diffl m)(x) ==> ((\x. f(g x)) diffl (l * m))(x)`,
-  ("@binding:Library/analysis.ml:5178:4:DIFF_CHAIN:0", {miz|forall f g l m x.
+  ("@binding:Library/analysis.ml:5178:4:DIFF_CHAIN:0", {miz|!f g l m x.
     (f diffl l) (g x) /\ (g diffl m) x
-    ==> ((\x. f (g x)) diffl l * m) x by thenl_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (then_
-                          (then_ (REPEAT GEN_TAC)
-                             (DISCH_THEN (CONJUNCTS_THEN MP_TAC)))
-                          (DISCH_THEN
-                             (fun th ->
-                                then_ (MP_TAC th)
-                                  (ASSUME_TAC (MATCH_MP DIFF_CONT th)))))
-                       (REWRITE_TAC [DIFF_CARAT]))
-                    (DISCH_THEN
-                       (X_CHOOSE_THEN `g':real->real`
-                          STRIP_ASSUME_TAC)))
-                 (DISCH_THEN
-                    (X_CHOOSE_THEN `f':real->real`
-                       STRIP_ASSUME_TAC)))
-              (EXISTS_TAC
-                 `\z. if z = x then l * m else (f(g(z):real) - f(g(x))) / (z - x)`))
-           BETA_TAC) (ASM_REWRITE_TAC [])) CONJ_TAC)
-  [then_
-     (then_
-        (then_
-           (then_ (then_ GEN_TAC COND_CASES_TAC)
-              (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_MUL_RZERO]))
-           (CONV_TAC SYM_CONV)) (MATCH_MP_TAC REAL_DIV_RMUL))
-     (ASM_REWRITE_TAC [REAL_SUB_0]);
-  then_
-    (then_
-       (then_
-          (then_
-             (then_
-                (then_
-                   (then_
-                      (then_
-                         (then_
-                            (then_
-                               (then_
-                                  (then_
-                                     (then_
-                                        (then_
-                                           (then_
-                                              (then_
-                                                 (MP_TAC
-                                                    (CONJ
-                                                       (ASSUME
-                                                          `g contl x`)
-                                                       (ASSUME
-                                                          `f' contl (g(x:real))`)))
-                                                 (DISCH_THEN
-                                                    ((o) MP_TAC
-                                                       (MATCH_MP CONT_COMPOSE))))
-                                              (DISCH_THEN
-                                                 ((o) MP_TAC
-                                                    (C CONJ
-                                                       (ASSUME
-                                                          `g' contl x`)))))
-                                           (DISCH_THEN
-                                              ((o) MP_TAC (MATCH_MP CONT_MUL))))
-                                        BETA_TAC) (ASM_REWRITE_TAC [contl]))
-                                  BETA_TAC) (ASM_REWRITE_TAC []))
-                            (MATCH_MP_TAC EQ_IMP)) (MATCH_MP_TAC LIM_EQUAL))
-                      (X_GEN_TAC `z:real`)) DISCH_TAC) BETA_TAC)
-             (ASM_REWRITE_TAC [REAL_ADD_RID_UNIQ]))
-          (REWRITE_TAC [real_div; GSYM REAL_MUL_ASSOC; REAL_ADD_SUB]))
-       (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_RINV th])))
-    (REWRITE_TAC [REAL_MUL_RID])];
+    ==> ((\x. f (g x)) diffl real_mul l m) x [1]
+proof
+  let f g be real->real;
+  let l m x be real;
+  g contl x
+  ==> (g diffl m) x
+  ==> (f diffl l) (g x)
+  ==> ((\x. f (g x)) diffl real_mul l m) x [2]
+  proof
+    assume g contl x [3];
+    !g'.
+    g' x = m
+    ==> g' contl x
+    ==> (!z. real_sub (g z) (g x) = real_mul (g' z) (real_sub z x))
+    ==> (?g'.
+       (!z.
+            real_sub (f z) (f (g x)) =
+            real_mul (g' z) (real_sub z (g x))) /\
+       g' contl g x /\
+       g' (g x) = l)
+    ==> (?g'.
+       (!z.
+            real_sub (f (g z)) (f (g x)) =
+            real_mul (g' z) (real_sub z x)) /\
+       g' contl x /\
+       g' x = real_mul l m) [4]
+    proof
+      let g' be real->real;
+      assume g' x = m [5];
+      assume g' contl x [6];
+      assume !z. real_sub (g z) (g x) = real_mul (g' z) (real_sub z x) [7];
+      !f'.
+          f' (g x) = l
+          ==> f' contl g x
+          ==> (!z.
+                   real_sub (f z) (f (g x)) =
+                   real_mul (f' z) (real_sub z (g x)))
+          ==> (?g'.
+                   (!z.
+                        real_sub (f (g z)) (f (g x)) =
+                        real_mul (g' z) (real_sub z x)) /\
+                   g' contl x /\
+                   g' x = real_mul l m) [8]
+      proof
+        let f' be real->real;
+        assume f' (g x) = l [9];
+        assume f' contl g x [10];
+        assume !z.
+                   real_sub (f z) (f (g x)) =
+                   real_mul (f' z) (real_sub z (g x)) [11];
+        !z.
+            real_mul (f' (g z)) (real_mul (g' z) (real_sub z x)) =
+            real_mul
+            (if z = x
+             then real_mul l m
+             else real_div
+                  (real_mul (f' (g z))
+                  (real_mul (g' z) (real_sub z x)))
+                  (real_sub z x))
+            (real_sub z x) [12]
+        proof
+          let z be real;
+          z = x
+          ==> real_mul (f' (g z)) (real_mul (g' z) (real_sub z x)) =
+              real_mul (real_mul l m) (real_sub z x) [13]
+          proof
+            assume z = x [14];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_MUL_RZERO]),3,7,6,5,11,10,9,14;
+          ~(z = x)
+          ==> real_mul (f' (g z)) (real_mul (g' z) (real_sub z x)) =
+              real_mul
+              (real_div
+               (real_mul (f' (g z)) (real_mul (g' z) (real_sub z x)))
+              (real_sub z x))
+              (real_sub z x) [15]
+          proof
+            assume ~(z = x) [16];
+            ~(real_sub z x = (real_of_num 0)) [17]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_SUB_0]),3,7,6,5,11,10,9,16;
+            real_mul
+            (real_div
+             (real_mul (f' (g z)) (real_mul (g' z) (real_sub z x)))
+            (real_sub z x))
+            (real_sub z x) =
+            real_mul (f' (g z)) (real_mul (g' z) (real_sub z x)) [18]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_DIV_RMUL),3,7,6,5,11,10,9,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),3,7,6,5,11,10,9,16,18;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),3,7,6,5,11,10,9,13,15;
+        !z.
+            ~(z = (real_of_num 0))
+            ==> (\h.
+                     real_mul (f' (g (real_add x h)))
+                     (g' (real_add x h)))
+                z =
+                (\h.
+                     if real_add x h = x
+                     then real_mul l m
+                     else real_div
+                          (real_mul (f' (g (real_add x h)))
+                          (real_mul (g' (real_add x h))
+                          (real_sub (real_add x h) x)))
+                          (real_sub (real_add x h) x))
+                z [19]
+        proof
+          let z be real;
+          ~(z = (real_of_num 0))
+          ==> (\h.
+                   real_mul (f' (g (real_add x h))) (g' (real_add x h)))
+              z =
+              (\h.
+                   if real_add x h = x
+                   then real_mul l m
+                   else real_div
+                        (real_mul (f' (g (real_add x h)))
+                        (real_mul (g' (real_add x h))
+                        (real_sub (real_add x h) x)))
+                        (real_sub (real_add x h) x))
+              z [20]
+          proof
+            assume ~(z = (real_of_num 0)) [21];
+            real_mul (f' (g (real_add x z))) (g' (real_add x z)) =
+            real_mul (f' (g (real_add x z)))
+            (real_mul (g' (real_add x z)) (real_of_num 1)) [22]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_MUL_RID]),3,7,6,5,11,10,9,21;
+            real_mul (f' (g (real_add x z))) (g' (real_add x z)) =
+            real_mul (f' (g (real_add x z)))
+            (real_mul (g' (real_add x z)) (real_mul z (real_inv z))) [23]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_RINV th])),3,7,6,5,11,10,9,21,22;
+            real_mul (f' (g (real_add x z))) (g' (real_add x z)) =
+            real_div
+            (real_mul (f' (g (real_add x z)))
+            (real_mul (g' (real_add x z)) (real_sub (real_add x z) x)))
+            (real_sub (real_add x z) x) [24]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_div; GSYM REAL_MUL_ASSOC; REAL_ADD_SUB]),3,7,6,5,11,10,9,21,23;
+            real_mul (f' (g (real_add x z))) (g' (real_add x z)) =
+            (if real_add x z = x
+             then real_mul l m
+             else real_div
+                  (real_mul (f' (g (real_add x z)))
+                  (real_mul (g' (real_add x z))
+                  (real_sub (real_add x z) x)))
+                  (real_sub (real_add x z) x)) [25]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ADD_RID_UNIQ]),3,7,6,5,11,10,9,21,24;
+          qed
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (BETA_TAC)),3,7,6,5,11,10,9,21,25;
+        qed
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC)),3,7,6,5,11,10,9,20;
+        !x'.
+            ~(x' = (real_of_num 0))
+            ==> (\h.
+                     real_mul (f' (g (real_add x h)))
+                     (g' (real_add x h)))
+                x' =
+                (\h.
+                     if real_add x h = x
+                     then real_mul l m
+                     else real_div
+                          (real_mul (f' (g (real_add x h)))
+                          (real_mul (g' (real_add x h))
+                          (real_sub (real_add x h) x)))
+                          (real_sub (real_add x h) x))
+                x' [26]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:real"))),3,7,6,5,11,10,9,19;
+        ((\h. real_mul (f' (g (real_add x h))) (g' (real_add x h))) tends_real_real
+         real_mul l m)
+        (real_of_num 0) =
+        ((\h.
+              if real_add x h = x
+              then real_mul l m
+              else real_div
+                   (real_mul (f' (g (real_add x h)))
+                   (real_mul (g' (real_add x h))
+                   (real_sub (real_add x h) x)))
+                   (real_sub (real_add x h) x)) tends_real_real
+         real_mul l m)
+        (real_of_num 0) [27]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LIM_EQUAL),3,7,6,5,11,10,9,26;
+        ((\h. real_mul (f' (g (real_add x h))) (g' (real_add x h))) tends_real_real
+         real_mul l m)
+        (real_of_num 0)
+        ==> ((\h.
+                  if real_add x h = x
+                  then real_mul l m
+                  else real_div
+                       (real_mul (f' (g (real_add x h)))
+                       (real_mul (g' (real_add x h))
+                       (real_sub (real_add x h) x)))
+                       (real_sub (real_add x h) x)) tends_real_real
+             real_mul l m)
+            (real_of_num 0) [28]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),3,7,6,5,11,10,9,27;
+        (\x. real_mul (f' (g x)) (g' x)) contl x
+        ==> (\z.
+                 if z = x
+                 then real_mul l m
+                 else real_div
+                      (real_mul (f' (g z))
+                      (real_mul (g' z) (real_sub z x)))
+                      (real_sub z x)) contl
+            x [29]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [contl]),3,7,6,5,11,10,9,28;
+        (\x. real_mul ((\x. f' (g x)) x) (g' x)) contl x
+        ==> (\z.
+                 if z = x
+                 then real_mul l m
+                 else real_div
+                      (real_mul (f' (g z))
+                      (real_mul (g' z) (real_sub z x)))
+                      (real_sub z x)) contl
+            x [30]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (BETA_TAC)),3,7,6,5,11,10,9,29;
+        (\x. f' (g x)) contl x /\ g' contl x
+        ==> (\z.
+                 if z = x
+                 then real_mul l m
+                 else real_div
+                      (real_mul (f' (g z))
+                      (real_mul (g' z) (real_sub z x)))
+                      (real_sub z x)) contl
+            x [31]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP CONT_MUL))),3,7,6,5,11,10,9,30;
+        (\x. f' (g x)) contl x
+        ==> (\z.
+                 if z = x
+                 then real_mul l m
+                 else real_div
+                      (real_mul (f' (g z))
+                      (real_mul (g' z) (real_sub z x)))
+                      (real_sub z x)) contl
+            x [32]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (C CONJ (ASSUME (parse_term "g' contl x"))))),3,7,6,5,11,10,9,31;
+        g contl x /\ f' contl g x
+        ==> (\z.
+                 if z = x
+                 then real_mul l m
+                 else real_div
+                      (real_mul (f' (g z))
+                      (real_mul (g' z) (real_sub z x)))
+                      (real_sub z x)) contl
+            x [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP CONT_COMPOSE))),3,7,6,5,11,10,9,32;
+        (\z.
+             if z = x
+             then real_mul l m
+             else real_div
+                  (real_mul (f' (g z))
+                  (real_mul (g' z) (real_sub z x)))
+                  (real_sub z x)) contl
+        x [34] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (CONJ (ASSUME (parse_term "g contl x"))
+     (ASSUME (parse_term "f' contl (g(x:real))")))),3,7,6,5,11,10,9,33;
+        (!z.
+             real_mul (f' (g z)) (real_mul (g' z) (real_sub z x)) =
+             real_mul
+             (if z = x
+              then real_mul l m
+              else real_div
+                   (real_mul (f' (g z))
+                   (real_mul (g' z) (real_sub z x)))
+                   (real_sub z x))
+             (real_sub z x)) /\
+        (\z.
+             if z = x
+             then real_mul l m
+             else real_div
+                  (real_mul (f' (g z))
+                  (real_mul (g' z) (real_sub z x)))
+                  (real_sub z x)) contl
+        x [35]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,7,6,5,11,10,9,12,34;
+        (!z.
+             real_sub (f (g z)) (f (g x)) =
+             real_mul
+             (if z = x
+              then real_mul l m
+              else real_div (real_sub (f (g z)) (f (g x)))
+                   (real_sub z x))
+             (real_sub z x)) /\
+        (\z.
+             if z = x
+             then real_mul l m
+             else real_div (real_sub (f (g z)) (f (g x)))
+                  (real_sub z x)) contl
+        x /\
+        (if x = x
+         then real_mul l m
+         else real_div (real_sub (f (g x)) (f (g x))) (real_sub x x)) =
+        real_mul l m [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,7,6,5,11,10,9,35;
+        (!z.
+             real_sub (f (g z)) (f (g x)) =
+             real_mul
+             ((\z.
+                   if z = x
+                   then real_mul l m
+                   else real_div (real_sub (f (g z)) (f (g x)))
+                        (real_sub z x))
+             z)
+             (real_sub z x)) /\
+        (\z.
+             if z = x
+             then real_mul l m
+             else real_div (real_sub (f (g z)) (f (g x)))
+                  (real_sub z x)) contl
+        x /\
+        (\z.
+             if z = x
+             then real_mul l m
+             else real_div (real_sub (f (g z)) (f (g x)))
+                  (real_sub z x))
+        x =
+        real_mul l m [37]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (BETA_TAC)),3,7,6,5,11,10,9,36;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\z. if z = x then l * m else (f(g(z):real) - f(g(x))) / (z - x)")),3,7,6,5,11,10,9,37;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "f':real->real") STRIP_ASSUME_TAC)),3,7,6,5,8;
+    (?g'.
+    (!z. real_sub (g z) (g x) = real_mul (g' z) (real_sub z x)) /\
+    g' contl x /\
+    g' x = m)
+    ==> (?g'.
+    (!z. real_sub (f z) (f (g x)) = real_mul (g' z) (real_sub z (g x))) /\
+    g' contl g x /\
+    g' (g x) = l)
+    ==> (?g'.
+    (!z. real_sub (f (g z)) (f (g x)) = real_mul (g' z) (real_sub z x)) /\
+    g' contl x /\
+    g' x = real_mul l m) [38]
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "g':real->real") STRIP_ASSUME_TAC)),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [DIFF_CARAT]),3,38;
+  (g diffl m) x
+  ==> (f diffl l) (g x)
+  ==> ((\x. f (g x)) diffl real_mul l m) x [39]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun th -> then_ (MP_TAC th) (ASSUME_TAC (MATCH_MP DIFF_CONT th)))),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN MP_TAC)),39;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -18327,47 +19721,126 @@ qed by REWRITE_TAC [diffl], sufficient;
 
 let DIFF_POW = Miz3_inline.prove(
   `!n x. ((\x. x pow n) diffl (&n * (x pow (n - 1))))(x)`,
-  ("@binding:Library/analysis.ml:5220:4:DIFF_POW:0", {miz|forall n x. ((\x. x pow n) diffl &n * x pow (n - 1)) x by thenl_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (then_
-                          (then_
-                             (then_
-                                (then_
-                                   (then_ INDUCT_TAC
-                                      (REWRITE_TAC
-                                         [pow; DIFF_CONST; REAL_MUL_LZERO]))
-                                   (X_GEN_TAC `x:real`))
-                                (POP_ASSUM
-                                   ((o)
-                                      ((o) MP_TAC
-                                         (CONJ
-                                            (SPEC `x:real`
-                                               DIFF_X)))
-                                      (SPEC `x:real`))))
-                             (DISCH_THEN ((o) MP_TAC (MATCH_MP DIFF_MUL))))
-                          BETA_TAC) (MATCH_MP_TAC EQ_IMP)) AP_THM_TAC)
-                 AP_TERM_TAC) (REWRITE_TAC [REAL_MUL_LID]))
-           (REWRITE_TAC [REAL; REAL_RDISTRIB; REAL_MUL_LID]))
-        (GEN_REWRITE_TAC RAND_CONV [REAL_ADD_SYM])) BINOP_TAC)
-  [REWRITE_TAC [ADD1; ADD_SUB];
-  then_
-    (then_
-       (then_
-          (then_
-             (then_
-                (then_
-                   (STRUCT_CASES_TAC (SPEC `n:num` num_CASES))
-                   (REWRITE_TAC [REAL_MUL_LZERO]))
-                (REWRITE_TAC [ADD1; ADD_SUB; POW_ADD]))
-             (REWRITE_TAC [REAL_MUL_ASSOC])) AP_TERM_TAC)
-       (REWRITE_TAC [num_CONV `1`; pow]))
-    (REWRITE_TAC [SYM (num_CONV `1`); REAL_MUL_RID])];
+  ("@binding:Library/analysis.ml:5220:4:DIFF_POW:0", {miz|!n x.
+    ((\x. real_pow x n) diffl
+     real_mul (real_of_num n) (real_pow x (n - 1)))
+    x [1]
+proof
+  !x.
+      ((\x. real_pow x 0) diffl
+       real_mul (real_of_num 0) (real_pow x (0 - 1)))
+      x [2] by REWRITE_TAC [pow; DIFF_CONST; REAL_MUL_LZERO];
+  !n.
+      (!x.
+           ((\x. real_pow x n) diffl
+            real_mul (real_of_num n) (real_pow x (n - 1)))
+           x)
+      ==> (!x.
+               ((\x. real_pow x (SUC n)) diffl
+                real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)))
+               x) [3]
+  proof
+    let n be num;
+    assume !x.
+               ((\x. real_pow x n) diffl
+                real_mul (real_of_num n) (real_pow x (n - 1)))
+               x [4];
+    !x.
+    ((\x. real_mul x (real_pow x n)) diffl
+    real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)))
+    x [5]
+    proof
+      let x be real;
+      real_pow x n = real_pow x (SUC n - 1) [6]
+        from REWRITE_TAC [ADD1; ADD_SUB];
+      real_mul (real_mul (real_of_num 0) (real_pow x (0 - 1))) x =
+      real_mul (real_of_num 0) (real_pow x (SUC 0 - 1)) [7]
+        from REWRITE_TAC [REAL_MUL_LZERO];
+      !n'.
+          real_mul
+          (real_mul (real_of_num (SUC n')) (real_pow x (SUC n' - 1)))
+          x =
+          real_mul (real_of_num (SUC n'))
+          (real_pow x (SUC (SUC n') - 1)) [8]
+      proof
+        let n' be num;
+        x = real_mul x (real_of_num (SUC 0)) [9]
+          from REWRITE_TAC [SYM (num_CONV (parse_term "1")); REAL_MUL_RID];
+        x = real_pow x 1 [10]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [num_CONV (parse_term "1"); pow]),9;
+        real_mul (real_mul (real_of_num (n' + 1)) (real_pow x n')) x =
+        real_mul (real_mul (real_of_num (n' + 1)) (real_pow x n'))
+        (real_pow x 1) [11] by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),10;
+        real_mul (real_mul (real_of_num (n' + 1)) (real_pow x n')) x =
+        real_mul (real_of_num (n' + 1))
+        (real_mul (real_pow x n') (real_pow x 1)) [12]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),11;
+      qed
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ADD1; ADD_SUB; POW_ADD]),12;
+      real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x =
+      real_mul (real_of_num n) (real_pow x (SUC n - 1)) [13]
+        by MIZ3_HOL_BRANCHES [] 2 (STRUCT_CASES_TAC (SPEC (parse_term "n:num") num_CASES)),7,8;
+      real_add (real_pow x n)
+      (real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x) =
+      real_add (real_pow x (SUC n - 1))
+      (real_mul (real_of_num n) (real_pow x (SUC n - 1))) [14]
+        by MIZ3_HOL_BRANCHES [] 2 (BINOP_TAC),6,13;
+      real_add (real_pow x n)
+      (real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x) =
+      real_add (real_mul (real_of_num n) (real_pow x (SUC n - 1)))
+      (real_pow x (SUC n - 1)) [15]
+        by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC RAND_CONV [REAL_ADD_SYM]),14;
+      real_add (real_pow x n)
+      (real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x) =
+      real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)) [16]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL; REAL_RDISTRIB; REAL_MUL_LID]),15;
+      real_add (real_mul (real_of_num 1) (real_pow x n))
+      (real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x) =
+      real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)) [17]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_MUL_LID]),16;
+      ((\x. real_mul x (real_pow x n)) diffl
+       real_add (real_mul (real_of_num 1) (real_pow x n))
+       (real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x)) =
+      ((\x. real_mul x (real_pow x n)) diffl
+       real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1))) [18]
+        by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),17;
+      ((\x. real_mul x (real_pow x n)) diffl
+       real_add (real_mul (real_of_num 1) (real_pow x n))
+       (real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x))
+      x =
+      ((\x. real_mul x (real_pow x n)) diffl
+       real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)))
+      x [19] by MIZ3_HOL_BRANCHES [] 1 (AP_THM_TAC),18;
+      ((\x. real_mul x (real_pow x n)) diffl
+       real_add (real_mul (real_of_num 1) (real_pow x n))
+       (real_mul (real_mul (real_of_num n) (real_pow x (n - 1))) x))
+      x
+      ==> ((\x. real_mul x (real_pow x n)) diffl
+           real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)))
+          x [20] by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC EQ_IMP),19;
+      ((\x. real_mul ((\x. x) x) ((\x. real_pow x n) x)) diffl
+       real_add (real_mul (real_of_num 1) ((\x. real_pow x n) x))
+       (real_mul (real_mul (real_of_num n) (real_pow x (n - 1)))
+       ((\x. x) x)))
+      x
+      ==> ((\x. real_mul x (real_pow x n)) diffl
+           real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)))
+          x [21]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (BETA_TAC)),20;
+      ((\x. x) diffl (real_of_num 1)) x /\
+      ((\x. real_pow x n) diffl
+       real_mul (real_of_num n) (real_pow x (n - 1)))
+      x
+      ==> ((\x. real_mul x (real_pow x n)) diffl
+           real_mul (real_of_num (SUC n)) (real_pow x (SUC n - 1)))
+          x [22]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP DIFF_MUL))),21;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  ((o) ((o) MP_TAC (CONJ (SPEC (parse_term "x:real") DIFF_X)))
+     (SPEC (parse_term "x:real")))),4,22;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [pow; DIFF_CONST; REAL_MUL_LZERO]),4,5;
+qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -19611,39 +21084,109 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let CONT_BOUNDED_ABS = Miz3_inline.prove
  (`!f a b. (!x. a <= x /\ x <= b ==> f contl x)
            ==> ?M. !x. a <= x /\ x <= b ==> abs(f(x)) <= M`,
-  ("@binding:Library/analysis.ml:5428:4:CONT_BOUNDED_ABS:0", {miz|forall f a b.
-    (forall x. a <= x /\ x <= b ==> f contl x)
-    ==> (exists M. forall x. a <= x /\ x <= b ==> abs (f x) <= M) by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (thenl_
-                       (then_ (REPEAT STRIP_TAC)
-                          (ASM_CASES_TAC `a <= b`))
-                       [ALL_TAC;
-                       ASM_SIMP_TAC
-                         [REAL_ARITH
-                            `~(a <= b) ==> ~(a <= x /\ x <= b)`]])
-                    (MP_TAC
-                       (SPECL
-                          [`f:real->real`;
-                          `a:real`;
-                          `b:real`] CONT_BOUNDED)))
-                 (MP_TAC
-                    (SPECL
-                       [`\x:real. --(f x)`;
-                       `a:real`;
-                       `b:real`] CONT_BOUNDED)))
-              (ASM_SIMP_TAC [CONT_NEG]))
-           (DISCH_THEN (X_CHOOSE_TAC `M1:real`)))
-        (DISCH_THEN (X_CHOOSE_TAC `M2:real`)))
-     (EXISTS_TAC `abs(M1) + abs(M2)`))
-  (ASM_SIMP_TAC
-     [REAL_ARITH
-        `x <= m1 /\ --x <= m2 ==> abs(x) <= abs(m2) + abs(m1)`]);
+  ("@binding:Library/analysis.ml:5428:4:CONT_BOUNDED_ABS:0", {miz|!f a b.
+    (!x. real_le a x /\ real_le x b ==> f contl x)
+    ==> (?M.
+             !x.
+                 real_le a x /\ real_le x b
+                 ==> real_le (real_abs (f x)) M) [1]
+proof
+  !a b f.
+      (!x. real_le a x /\ real_le x b ==> f contl x)
+      ==> (?M.
+               !x.
+                   real_le a x /\ real_le x b
+                   ==> real_le (real_abs (f x)) M) [2]
+  proof
+    let a b be real;
+    let f be real->real;
+    assume !x. real_le a x /\ real_le x b ==> f contl x [3];
+    real_le a b
+    ==> (?M. !x. real_le a x /\ real_le x b ==> real_le (real_abs (f x)) M) [4]
+    proof
+      assume real_le a b [5];
+      !M1.
+          (!x.
+               real_le a x /\ real_le x b
+               ==> real_le (real_neg (f x)) M1)
+          ==> (?M. !x. real_le a x /\ real_le x b ==> real_le (f x) M)
+          ==> (?M.
+                   !x.
+                       real_le a x /\ real_le x b
+                       ==> real_le (real_abs (f x)) M) [6]
+      proof
+        let M1 be real;
+        assume !x.
+                   real_le a x /\ real_le x b
+                   ==> real_le (real_neg (f x)) M1 [7];
+        !M2.
+            (!x. real_le a x /\ real_le x b ==> real_le (f x) M2)
+            ==> (?M.
+                     !x.
+                         real_le a x /\ real_le x b
+                         ==> real_le (real_abs (f x)) M) [8]
+        proof
+          let M2 be real;
+          assume !x. real_le a x /\ real_le x b ==> real_le (f x) M2 [9];
+          !x.
+              real_le a x /\ real_le x b
+              ==> real_le (real_abs (f x))
+                  (real_add (real_abs M1) (real_abs M2)) [10]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [REAL_ARITH
+     (parse_term "x <= m1 /\\ --x <= m2 ==> abs(x) <= abs(m2) + abs(m1)")]),3,5,7,9;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "abs(M1) + abs(M2)")),3,5,7,9,10;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "M2:real"))),3,5,7,8;
+      (?M.
+           !x.
+               real_le a x /\ real_le x b
+               ==> real_le (real_neg (f x)) M)
+      ==> (?M. !x. real_le a x /\ real_le x b ==> real_le (f x) M)
+      ==> (?M.
+               !x.
+                   real_le a x /\ real_le x b
+                   ==> real_le (real_abs (f x)) M) [11]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "M1:real"))),3,5,6;
+      (real_le a b /\
+       (!x.
+            real_le a x /\ real_le x b ==> (\x. real_neg (f x)) contl x)
+       ==> (?M.
+                !x.
+                    real_le a x /\ real_le x b
+                    ==> real_le ((\x. real_neg (f x)) x) M))
+      ==> (real_le a b /\
+           (!x. real_le a x /\ real_le x b ==> f contl x)
+           ==> (?M. !x. real_le a x /\ real_le x b ==> real_le (f x) M))
+      ==> (?M.
+               !x.
+                   real_le a x /\ real_le x b
+                   ==> real_le (real_abs (f x)) M) [12]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [CONT_NEG])),3,5,11;
+      (real_le a b /\ (!x. real_le a x /\ real_le x b ==> f contl x)
+       ==> (?M. !x. real_le a x /\ real_le x b ==> real_le (f x) M))
+      ==> (?M.
+               !x.
+                   real_le a x /\ real_le x b
+                   ==> real_le (real_abs (f x)) M) [13] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "\\x:real. --(f x)";
+     parse_term "a:real";
+     parse_term "b:real"] CONT_BOUNDED)),3,5,12;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "f:real->real"; parse_term "a:real"; parse_term "b:real"]
+     CONT_BOUNDED)),3,5,13;
+    ~real_le a b
+    ==> (?M. !x. real_le a x /\ real_le x b ==> real_le (real_abs (f x)) M) [14]
+    proof
+      assume ~real_le a b [15];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [REAL_ARITH (parse_term "~(a <= b) ==> ~(a <= x /\\ x <= b)")]),3,15;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "a <= b")),3,4,14;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -19654,10 +21197,300 @@ let CONT_HASSUP = Miz3_inline.prove(
   `!f a b. (a <= b /\ !x. a <= x /\ x <= b ==> f contl x)
         ==> ?M. (!x. a <= x /\ x <= b ==> f(x) <= M) /\
                 (!N. N < M ==> ?x. a <= x /\ x <= b /\ N < f(x))`,
-  ("@binding:Library/analysis.ml:5448:4:CONT_HASSUP:0", {miz|!f a b. (a <= b /\ (forall x. a <= x /\ x <= b ==> f contl x)
-==> (exists M.
-         (forall x. a <= x /\ x <= b ==> f x <= M) /\
-         (forall N. N < M ==> (exists x. a <= x /\ x <= b /\ N < f x)))) by exec_tactic "let tm = `\\y:real. ?x. a <= x /\\ x <= b /\\ (y = f(x))` in\nthenl_\n  (then_\n     (then_\n        (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)\n           (MP_TAC (SPEC tm REAL_SUP_LE))) BETA_TAC)\n     (W\n        ((o)\n           ((o) (C SUBGOAL_THEN (fun t -> REWRITE_TAC [t]))\n              (funpow 2 ((o) fst dest_imp))) snd)))\n  [thenl_ CONJ_TAC\n     [then_\n        (MAP_EVERY EXISTS_TAC\n           [`(f:real->real) a`; `a:real`])\n        (ASM_REWRITE_TAC [REAL_LE_REFL; REAL_LE_LT]);\n     then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (then_\n                      (POP_ASSUM\n                         ((o) (X_CHOOSE_TAC `M:real`)\n                            (MATCH_MP CONT_BOUNDED)))\n                      (EXISTS_TAC `M:real`))\n                   (X_GEN_TAC `y:real`))\n                (DISCH_THEN (X_CHOOSE_THEN `x:real` MP_TAC)))\n             (REWRITE_TAC [CONJ_ASSOC]))\n          (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC SUBST1_TAC)))\n       (POP_ASSUM MATCH_ACCEPT_TAC)];\n  thenl_\n    (then_ (then_ DISCH_TAC (EXISTS_TAC (mk_comb (`sup`, tm))))\n       CONJ_TAC)\n    [then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (then_\n                               (then_\n                                  (then_ (X_GEN_TAC `x:real`)\n                                     DISCH_TAC)\n                                  (FIRST_ASSUM\n                                     ((o) MP_TAC\n                                        (SPEC\n                                           (mk_comb (`sup`, tm))))))\n                               (REWRITE_TAC [REAL_LT_REFL]))\n                            (CONV_TAC (ONCE_DEPTH_CONV NOT_EXISTS_CONV)))\n                         (DISCH_THEN\n                            ((o) MP_TAC\n                               (SPEC `(f:real->real) x`))))\n                      (REWRITE_TAC [DE_MORGAN_THM; REAL_NOT_LT]))\n                   (CONV_TAC (ONCE_DEPTH_CONV NOT_EXISTS_CONV)))\n                (DISCH_THEN (DISJ_CASES_THEN MP_TAC))) (REWRITE_TAC []))\n          (DISCH_THEN ((o) MP_TAC (SPEC `x:real`))))\n       (ASM_REWRITE_TAC []);\n    then_\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_ GEN_TAC\n                              (FIRST_ASSUM\n                                 ((o) ((o) SUBST1_TAC SYM)\n                                    (SPEC `N:real`))))\n                           (DISCH_THEN\n                              (X_CHOOSE_THEN `y:real` MP_TAC)))\n                        (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)))\n                     (DISCH_THEN (X_CHOOSE_THEN `x:real` MP_TAC)))\n                  (REWRITE_TAC [CONJ_ASSOC]))\n               (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC SUBST_ALL_TAC))) DISCH_TAC)\n         (EXISTS_TAC `x:real`)) (ASM_REWRITE_TAC [])]]";
+  ("@binding:Library/analysis.ml:5448:4:CONT_HASSUP:0", {miz|!f a b.
+    real_le a b /\ (!x. real_le a x /\ real_le x b ==> f contl x)
+    ==> (?M.
+             (!x. real_le a x /\ real_le x b ==> real_le (f x) M) /\
+             (!N.
+                  real_lt N M
+                  ==> (?x.
+                           real_le a x /\
+                           real_le x b /\
+                           real_lt N (f x)))) [1]
+proof
+  !a b f.
+      real_le a b /\ (!x. real_le a x /\ real_le x b ==> f contl x)
+      ==> (?M.
+               (!x. real_le a x /\ real_le x b ==> real_le (f x) M) /\
+               (!N.
+                    real_lt N M
+                    ==> (?x.
+                             real_le a x /\
+                             real_le x b /\
+                             real_lt N (f x)))) [2]
+  proof
+    let a b be real;
+    let f be real->real;
+    real_le a b /\ (!x. real_le a x /\ real_le x b ==> f contl x)
+    ==> (?M.
+    (!x. real_le a x /\ real_le x b ==> real_le (f x) M) /\
+    (!N.
+        real_lt N M
+        ==> (?x. real_le a x /\ real_le x b /\ real_lt N (f x)))) [3]
+    proof
+      assume real_le a b /\
+             (!x. real_le a x /\ real_le x b ==> f contl x) [4];
+      real_le a a /\ real_le a b /\ f a = f a [5]
+        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_LE_REFL; REAL_LE_LT]),4;
+      ?x x'. real_le a x' /\ real_le x' b /\ x = f x' [6]
+        by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY EXISTS_TAC [parse_term "(f:real->real) a"; parse_term "a:real"]),4,5;
+      !M.
+          (!x. real_le a x /\ real_le x b ==> real_le (f x) M)
+          ==> (?z.
+                   !x.
+                       (?x'. real_le a x' /\ real_le x' b /\ x = f x')
+                       ==> real_le x z) [7]
+      proof
+        let M be real;
+        assume !x. real_le a x /\ real_le x b ==> real_le (f x) M [8];
+        !y.
+            (?x'. real_le a x' /\ real_le x' b /\ y = f x')
+            ==> real_le y M [9]
+        proof
+          let y be real;
+          !x. real_le a x /\ real_le x b /\ y = f x ==> real_le y M [10]
+          proof
+            let x be real;
+            real_le a x /\ real_le x b ==> real_le (f x) M [11]
+              by MIZ3_HOL_CONTEXT [""] (POP_ASSUM MATCH_ACCEPT_TAC),8;
+            (real_le a x /\ real_le x b) /\ y = f x ==> real_le y M [12]
+              by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC SUBST1_TAC)),8,11;
+          qed
+            by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CONJ_ASSOC]),8,12;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "x:real") MP_TAC)),8,10;
+        !x.
+            (?x'. real_le a x' /\ real_le x' b /\ x = f x')
+            ==> real_le x M [13]
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "y:real")),8,9;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "M:real")),8,13;
+      ?z.
+          !x.
+              (?x'. real_le a x' /\ real_le x' b /\ x = f x')
+              ==> real_le x z [14]
+        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) (X_CHOOSE_TAC (parse_term "M:real")) (MATCH_MP CONT_BOUNDED))),4,7;
+      (?x x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+      (?z.
+           !x.
+               (?x'. real_le a x' /\ real_le x' b /\ x = f x')
+               ==> real_le x z) [15]
+        by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,6,14;
+      (!y.
+           (?x.
+                (?x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+                real_lt y x) =
+           real_lt y
+           (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)))
+      ==> (?M.
+               (!x. real_le a x /\ real_le x b ==> real_le (f x) M) /\
+               (!N.
+                    real_lt N M
+                    ==> (?x.
+                             real_le a x /\
+                             real_le x b /\
+                             real_lt N (f x)))) [16]
+      proof
+        assume !y.
+                   (?x.
+                        (?x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+                        real_lt y x) =
+                   real_lt y
+                   (sup
+                   (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [17];
+        !x.
+            real_le a x /\ real_le x b
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [18]
+        proof
+          let x be real;
+          real_le a x /\ real_le x b
+          ==> real_le (f x)
+              (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [19]
+          proof
+            assume real_le a x /\ real_le x b [20];
+            ~(real_le a x /\ real_le x b /\ f x = f x)
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [21]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),4,17,20;
+            (!x'. ~(real_le a x' /\ real_le x' b /\ f x = f x'))
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [22]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "x:real")))),4,17,20,21;
+            real_le (f x)
+            (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [23]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC []),4,17,20;
+            (!x'. ~(real_le a x' /\ real_le x' b /\ f x = f x')) \/
+            real_le (f x)
+            (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [24]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN MP_TAC)),4,17,20,22,23;
+            ~(?x'. real_le a x' /\ real_le x' b /\ f x = f x') \/
+            real_le (f x)
+            (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [25]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV NOT_EXISTS_CONV)),4,17,20,24;
+            ~((?x'. real_le a x' /\ real_le x' b /\ f x = f x') /\
+              real_lt
+              (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+              (f x))
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [26]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [DE_MORGAN_THM; REAL_NOT_LT]),4,17,20,25;
+            (!x.
+                 ~((?x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+                   real_lt
+                   (sup
+                   (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+                   x))
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [27]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "(f:real->real) x")))),4,17,20,26;
+            ~(?x.
+                  (?x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+                  real_lt
+                  (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+                  x)
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [28]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV NOT_EXISTS_CONV)),4,17,20,27;
+            (?x.
+                 (?x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+                 real_lt
+                 (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+                 x) =
+            real_lt
+            (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+            (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+            ==> real_le (f x)
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x)) [29]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_LT_REFL]),4,17,20,28;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (exec_tactic "let tm = parse_term \"\\\\y:real. ?x. a <= x /\\\\ x <= b /\\\\ (y = f(x))\" in\nFIRST_ASSUM ((o) MP_TAC (SPEC (mk_comb ((parse_term \"sup\"), tm))))"),4,17,20,29;
+        qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),4,17,19;
+        !N.
+            real_lt N
+            (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+            ==> (?x. real_le a x /\ real_le x b /\ real_lt N (f x)) [30]
+        proof
+          let N be real;
+          !y.
+              (?x'. real_le a x' /\ real_le x' b /\ y = f x') /\
+              real_lt N y
+              ==> (?x. real_le a x /\ real_le x b /\ real_lt N (f x)) [31]
+          proof
+            let y be real;
+            real_lt N y
+            ==> (?x'. real_le a x' /\ real_le x' b /\ y = f x')
+            ==> (?x. real_le a x /\ real_le x b /\ real_lt N (f x)) [32]
+            proof
+              assume real_lt N y [33];
+              !x.
+                  real_le a x /\ real_le x b /\ y = f x
+                  ==> (?x.
+                           real_le a x /\
+                           real_le x b /\
+                           real_lt N (f x)) [34]
+              proof
+                let x be real;
+                real_lt N (f x)
+                ==> real_le a x /\ real_le x b
+                ==> (?x.
+                         (real_le a x /\ real_le x b) /\
+                         real_lt N (f x)) [35]
+                proof
+                  assume real_lt N (f x) [36];
+                  real_le a x /\ real_le x b
+                  ==> (?x.
+                           (real_le a x /\ real_le x b) /\
+                           real_lt N (f x)) [37]
+                  proof
+                    assume real_le a x /\ real_le x b [38];
+                    (real_le a x /\ real_le x b) /\ real_lt N (f x) [39]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC []),4,17,36,38;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "x:real")),4,17,36,38,39;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),4,17,36,37;
+                (real_le a x /\ real_le x b) /\ y = f x
+                ==> (?x.
+                         (real_le a x /\ real_le x b) /\
+                         real_lt N (f x)) [40]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC SUBST_ALL_TAC)),4,17,33,35;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [CONJ_ASSOC]),4,17,33,40;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "x:real") MP_TAC)),4,17,33,34;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),4,17,32;
+          (?x.
+               (?x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+               real_lt N x)
+          ==> (?x. real_le a x /\ real_le x b /\ real_lt N (f x)) [41]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "y:real") MP_TAC)),4,17,31;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) ((o) SUBST1_TAC SYM) (SPEC (parse_term "N:real")))),4,17,41;
+        (!x.
+             real_le a x /\ real_le x b
+             ==> real_le (f x)
+                 (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))) /\
+        (!N.
+             real_lt N
+             (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))
+             ==> (?x. real_le a x /\ real_le x b /\ real_lt N (f x))) [42]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,17,18,30;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let tm = parse_term \"\\\\y:real. ?x. a <= x /\\\\ x <= b /\\\\ (y = f(x))\" in\nEXISTS_TAC (mk_comb ((parse_term \"sup\"), tm))"),4,17,42;
+      ((?x x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+       (?z.
+            !x.
+                (?x'. real_le a x' /\ real_le x' b /\ x = f x')
+                ==> real_le x z)
+       ==> (!y.
+                (?x.
+                     (?x'. real_le a x' /\ real_le x' b /\ x = f x') /\
+                     real_lt y x) =
+                real_lt y
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))))
+      ==> (?M.
+               (!x. real_le a x /\ real_le x b ==> real_le (f x) M) /\
+               (!N.
+                    real_lt N M
+                    ==> (?x.
+                             real_le a x /\
+                             real_le x b /\
+                             real_lt N (f x)))) [43] by MIZ3_HOL_BRANCHES [""] 2 (W
+  ((o)
+     ((o) (C SUBGOAL_THEN (fun t -> REWRITE_TAC [t]))
+        (funpow 2 ((o) fst dest_imp))) snd)),4,15,16;
+      ((?x. (\y. ?x. real_le a x /\ real_le x b /\ y = f x) x) /\
+       (?z.
+            !x.
+                (\y. ?x. real_le a x /\ real_le x b /\ y = f x) x
+                ==> real_le x z)
+       ==> (!y.
+                (?x.
+                     (\y. ?x. real_le a x /\ real_le x b /\ y = f x) x /\
+                     real_lt y x) =
+                real_lt y
+                (sup (\y. ?x. real_le a x /\ real_le x b /\ y = f x))))
+      ==> (?M.
+               (!x. real_le a x /\ real_le x b ==> real_le (f x) M) /\
+               (!N.
+                    real_lt N M
+                    ==> (?x.
+                             real_le a x /\
+                             real_le x b /\
+                             real_lt N (f x)))) [44]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC)),4,43;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "let tm = parse_term \"\\\\y:real. ?x. a <= x /\\\\ x <= b /\\\\ (y = f(x))\" in\nMP_TAC (SPEC tm REAL_SUP_LE)"),4,44;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -21075,27 +22908,70 @@ qed by REWRITE_TAC [GSYM ABS_BETWEEN], sufficient;
 let INTERVAL_LEMMA = Miz3_inline.prove(
   `!a b x. a < x /\ x < b ==>
         ?d. &0 < d /\ !y. abs(x - y) < d ==> a <= y /\ y <= b`,
-  ("@binding:Library/analysis.ml:5772:4:INTERVAL_LEMMA:0", {miz|forall a b x.
-    a < x /\ x < b
-    ==> (exists d.
-             &0 < d /\ (forall y. abs (x - y) < d ==> a <= y /\ y <= b)) by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_ (REPEAT GEN_TAC)
-                       (DISCH_THEN
-                          ((o) (X_CHOOSE_TAC `d:real`)
-                             (MATCH_MP INTERVAL_LEMMA_LT))))
-                    (EXISTS_TAC `d:real`)) (ASM_REWRITE_TAC []))
-              GEN_TAC)
-           (DISCH_THEN
-              (fun th ->
-                 FIRST_ASSUM ((o) ((o) MP_TAC (C MATCH_MP th)) CONJUNCT2))))
-        (REPEAT STRIP_TAC)) (MATCH_MP_TAC REAL_LT_IMP_LE))
-  (ASM_REWRITE_TAC []);
+  ("@binding:Library/analysis.ml:5772:4:INTERVAL_LEMMA:0", {miz|!a b x.
+    real_lt a x /\ real_lt x b
+    ==> (?d.
+             real_lt (real_of_num 0) d /\
+             (!y.
+                  real_lt (real_abs (real_sub x y)) d
+                  ==> real_le a y /\ real_le y b)) [1]
+proof
+  !x a b.
+      real_lt a x /\ real_lt x b
+      ==> (?d.
+               real_lt (real_of_num 0) d /\
+               (!y.
+                    real_lt (real_abs (real_sub x y)) d
+                    ==> real_le a y /\ real_le y b)) [2]
+  proof
+    let x a b be real;
+    !d.
+    real_lt (real_of_num 0) d /\
+    (!y. real_lt (real_abs (real_sub x y)) d ==> real_lt a y /\ real_lt y b)
+    ==> (?d.
+       real_lt (real_of_num 0) d /\
+       (!y.
+            real_lt (real_abs (real_sub x y)) d
+            ==> real_le a y /\ real_le y b)) [3]
+    proof
+      let d be real;
+      assume real_lt (real_of_num 0) d /\
+             (!y.
+                  real_lt (real_abs (real_sub x y)) d
+                  ==> real_lt a y /\ real_lt y b) [4];
+      !y.
+          real_lt (real_abs (real_sub x y)) d
+          ==> real_le a y /\ real_le y b [5]
+      proof
+        let y be real;
+        real_lt y b ==> real_lt a y ==> real_le a y [6]
+        proof
+          assume real_lt y b [7];
+          assume real_lt a y [8];
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_LE),4,8,7,8;
+        real_lt y b ==> real_lt a y ==> real_le y b [9]
+        proof
+          assume real_lt y b [10];
+          assume real_lt a y [11];
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_IMP_LE),4,11,10,10;
+        real_lt a y /\ real_lt y b ==> real_le a y /\ real_le y b [12]
+          by MIZ3_HOL_BRANCHES [""] 2 (REPEAT STRIP_TAC),4,6,9;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  (fun th -> FIRST_ASSUM ((o) ((o) MP_TAC (C MATCH_MP th)) CONJUNCT2))),4,12;
+      real_lt (real_of_num 0) d /\
+      (!y.
+           real_lt (real_abs (real_sub x y)) d
+           ==> real_le a y /\ real_le y b) [13]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,5;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "d:real")),4,13;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+  ((o) (X_CHOOSE_TAC (parse_term "d:real")) (MATCH_MP INTERVAL_LEMMA_LT))),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -21896,59 +23772,135 @@ let MVT_LEMMA = Miz3_inline.prove(
   `!(f:real->real) a b.
         (\x. f(x) - (((f(b) - f(a)) / (b - a)) * x))(a) =
         (\x. f(x) - (((f(b) - f(a)) / (b - a)) * x))(b)`,
-  ("@binding:Library/analysis.ml:5870:4:MVT_LEMMA:0", {miz|forall f a b.
-    (\x. f x - (f b - f a) / (b - a) * x) a =
-    (\x. f x - (f b - f a) / (b - a) * x) b by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (then_
-                          (then_
-                             (then_
-                                (then_
-                                   (then_
-                                      (then_
-                                         (then_
-                                            (then_
-                                               (then_ (REPEAT GEN_TAC)
-                                                  BETA_TAC)
-                                               (ASM_CASES_TAC
-                                                  `b:real = a`))
-                                            (ASM_REWRITE_TAC []))
-                                         (ONCE_REWRITE_TAC [REAL_MUL_SYM]))
-                                      (RULE_ASSUM_TAC
-                                         (ONCE_REWRITE_RULE [GSYM REAL_SUB_0])))
-                                   (MP_TAC
-                                      (GENL
-                                         [`x:real`;
-                                         `y:real`]
-                                         (SPECL
-                                            [`x:real`;
-                                            `y:real`;
-                                            `b - a`] REAL_EQ_RMUL))))
-                                (ASM_REWRITE_TAC []))
-                             (DISCH_THEN
-                                (fun th -> GEN_REWRITE_TAC I [GSYM th])))
-                          (REWRITE_TAC
-                             [REAL_SUB_RDISTRIB; GSYM REAL_MUL_ASSOC]))
-                       (FIRST_ASSUM
-                          (fun th -> REWRITE_TAC [MATCH_MP REAL_DIV_RMUL th])))
-                    (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [REAL_MUL_SYM]))
-                 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [REAL_MUL_SYM]))
-              (REWRITE_TAC [real_sub; REAL_LDISTRIB; REAL_RDISTRIB]))
-           (REWRITE_TAC
-              [GSYM REAL_NEG_LMUL;
-              GSYM REAL_NEG_RMUL;
-              REAL_NEG_ADD;
-              REAL_NEG_NEG])) (REWRITE_TAC [GSYM REAL_ADD_ASSOC]))
-     (REWRITE_TAC
-        [AC REAL_ADD_AC `w + x + y + z = (y + w) + (x + z)`;
-        REAL_ADD_LINV;
-        REAL_ADD_LID])) (REWRITE_TAC [REAL_ADD_RID]);
+  ("@binding:Library/analysis.ml:5870:4:MVT_LEMMA:0", {miz|!f a b.
+    (\x.
+         real_sub (f x)
+         (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) x))
+    a =
+    (\x.
+         real_sub (f x)
+         (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) x))
+    b [1]
+proof
+  let f be real->real;
+  let a b be real;
+  b = a
+  ==> real_sub (f a)
+      (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) a) =
+      real_sub (f b)
+      (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) b) [2]
+  proof
+    assume b = a [3];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),3;
+  ~(b = a)
+  ==> real_sub (f a)
+      (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) a) =
+      real_sub (f b)
+      (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) b) [4]
+  proof
+    assume ~(b = a) [5];
+    ~(real_sub b a = (real_of_num 0))
+    ==> real_sub (f a)
+    (real_mul a (real_div (real_sub (f b) (f a)) (real_sub b a))) =
+    real_sub (f b)
+    (real_mul b (real_div (real_sub (f b) (f a)) (real_sub b a))) [6]
+    proof
+      assume ~(real_sub b a = (real_of_num 0)) [7];
+      real_add
+      (real_add (real_neg (real_mul (f b) a)) (real_mul (f a) b))
+      (real_of_num 0) =
+      real_add (real_neg (real_mul (f b) a)) (real_mul (f a) b) [8]
+        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [REAL_ADD_RID]),7;
+      real_add (real_mul (f a) b)
+      (real_add (real_neg (real_mul (f a) a))
+      (real_add (real_neg (real_mul (f b) a)) (real_mul (f a) a))) =
+      real_add (real_mul (f b) b)
+      (real_add (real_neg (real_mul (f b) a))
+      (real_add (real_neg (real_mul (f b) b)) (real_mul (f a) b))) [9] by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
+  [AC REAL_ADD_AC (parse_term "w + x + y + z = (y + w) + (x + z)");
+  REAL_ADD_LINV;
+  REAL_ADD_LID]),7,8;
+      real_add
+      (real_add (real_mul (f a) b) (real_neg (real_mul (f a) a)))
+      (real_add (real_neg (real_mul (f b) a)) (real_mul (f a) a)) =
+      real_add
+      (real_add (real_mul (f b) b) (real_neg (real_mul (f b) a)))
+      (real_add (real_neg (real_mul (f b) b)) (real_mul (f a) b)) [10]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM REAL_ADD_ASSOC]),7,9;
+      real_add
+      (real_add (real_mul (f a) b) (real_mul (f a) (real_neg a)))
+      (real_neg
+      (real_add (real_mul (f b) a) (real_mul (real_neg (f a)) a))) =
+      real_add
+      (real_add (real_mul (f b) b) (real_mul (f b) (real_neg a)))
+      (real_neg
+      (real_add (real_mul (f b) b) (real_mul (real_neg (f a)) b))) [11]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
+  [GSYM REAL_NEG_LMUL; GSYM REAL_NEG_RMUL; REAL_NEG_ADD; REAL_NEG_NEG]),7,10;
+      real_sub (real_mul (f a) (real_sub b a))
+      (real_mul (real_sub (f b) (f a)) a) =
+      real_sub (real_mul (f b) (real_sub b a))
+      (real_mul (real_sub (f b) (f a)) b) [12]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [real_sub; REAL_LDISTRIB; REAL_RDISTRIB]),7,11;
+      real_sub (real_mul (f a) (real_sub b a))
+      (real_mul a (real_sub (f b) (f a))) =
+      real_sub (real_mul (f b) (real_sub b a))
+      (real_mul (real_sub (f b) (f a)) b) [13]
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [REAL_MUL_SYM]),7,12;
+      real_sub (real_mul (f a) (real_sub b a))
+      (real_mul a (real_sub (f b) (f a))) =
+      real_sub (real_mul (f b) (real_sub b a))
+      (real_mul b (real_sub (f b) (f a))) [14]
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [REAL_MUL_SYM]),7,13;
+      real_sub (real_mul (f a) (real_sub b a))
+      (real_mul a
+      (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a))
+      (real_sub b a))) =
+      real_sub (real_mul (f b) (real_sub b a))
+      (real_mul b
+      (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a))
+      (real_sub b a))) [15]
+        by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_DIV_RMUL th])),7,14;
+      real_mul
+      (real_sub (f a)
+      (real_mul a (real_div (real_sub (f b) (f a)) (real_sub b a))))
+      (real_sub b a) =
+      real_mul
+      (real_sub (f b)
+      (real_mul b (real_div (real_sub (f b) (f a)) (real_sub b a))))
+      (real_sub b a) [16]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_SUB_RDISTRIB; GSYM REAL_MUL_ASSOC]),7,15;
+      (!x y.
+           (real_mul x (real_sub b a) = real_mul y (real_sub b a)) =
+           x =
+           y)
+      ==> real_sub (f a)
+          (real_mul a (real_div (real_sub (f b) (f a)) (real_sub b a))) =
+          real_sub (f b)
+          (real_mul b (real_div (real_sub (f b) (f a)) (real_sub b a))) [17]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (fun th -> GEN_REWRITE_TAC I [GSYM th])),7,16;
+      (!x y.
+           (real_mul x (real_sub b a) = real_mul y (real_sub b a)) =
+           (real_sub b a = (real_of_num 0) \/ x = y))
+      ==> real_sub (f a)
+          (real_mul a (real_div (real_sub (f b) (f a)) (real_sub b a))) =
+          real_sub (f b)
+          (real_mul b (real_div (real_sub (f b) (f a)) (real_sub b a))) [18]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,17;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+  (GENL [parse_term "x:real"; parse_term "y:real"]
+     (SPECL [parse_term "x:real"; parse_term "y:real"; parse_term "b - a"]
+        REAL_EQ_RMUL))),7,18;
+    real_sub (f a) (real_mul a (real_div (real_sub (f b) (f a)) (real_sub b a))) =
+    real_sub (f b) (real_mul b (real_div (real_sub (f b) (f a)) (real_sub b a))) [19]
+      by MIZ3_HOL_BRANCHES [""] 1 (RULE_ASSUM_TAC (ONCE_REWRITE_RULE [GSYM REAL_SUB_0])),5,6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [REAL_MUL_SYM]),5,19;
+  real_sub (f a)
+  (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) a) =
+  real_sub (f b)
+  (real_mul (real_div (real_sub (f b) (f a)) (real_sub b a)) b) [20]
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "b:real = a")),2,4;
+qed by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (BETA_TAC)),20;
 |miz}));;
 
 let MVT = Miz3_inline.prove(
@@ -22532,54 +24484,123 @@ let DIFF_ISCONST_END = Miz3_inline.prove(
            (!x. a <= x /\ x <= b ==> f contl x) /\
            (!x. a < x /\ x < b ==> (f diffl &0)(x))
         ==> (f b = f a)`,
-  ("@binding:Library/analysis.ml:5969:4:DIFF_ISCONST_END:0", {miz|forall f a b.
-    a < b /\
-    (forall x. a <= x /\ x <= b ==> f contl x) /\
-    (forall x. a < x /\ x < b ==> (f diffl &0) x)
-    ==> f b = f a by then_
-  (then_
-     (then_
-        (then_
-           (then_
-              (then_
-                 (then_
-                    (then_
-                       (thenl_
-                          (then_
-                             (then_
-                                (then_ (then_ (REPEAT GEN_TAC) STRIP_TAC)
-                                   (MP_TAC
-                                      (SPECL
-                                         [`f:real->real`;
-                                         `a:real`;
-                                         `b:real`] MVT)))
-                                (ASM_REWRITE_TAC []))
-                             (W
-                                ((o)
-                                   ((o) (C SUBGOAL_THEN MP_TAC)
-                                      (funpow 2 ((o) fst dest_imp))) snd)))
-                          [then_
-                             (then_
-                                (then_ GEN_TAC (REWRITE_TAC [differentiable]))
-                                (DISCH_THEN
-                                   ((o)
-                                      (then_ (EXISTS_TAC `&0`))
-                                      MP_TAC))) (ASM_REWRITE_TAC []);
-                          DISCH_THEN (fun th -> REWRITE_TAC [th])])
-                       (DISCH_THEN
-                          (X_CHOOSE_THEN `l:real`
-                             (X_CHOOSE_THEN `x:real` MP_TAC))))
-                    (ONCE_REWRITE_TAC
-                       [TAUT
-                          `a /\ b /\ c /\ d <=> (a /\ b) /\ (c /\ d)`]))
-                 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)))
-              (DISCH_THEN
-                 (fun th -> FIRST_ASSUM ((o) MP_TAC (C MATCH_MP th)))))
-           (DISCH_THEN
-              ((o) MP_TAC (CONJ (ASSUME `(f diffl l)(x)`)))))
-        (DISCH_THEN ((o) SUBST_ALL_TAC (MATCH_MP DIFF_UNIQ))))
-     (RULE_ASSUM_TAC (REWRITE_RULE [REAL_MUL_RZERO; REAL_SUB_0])))
-  (FIRST_ASSUM ACCEPT_TAC);
+  ("@binding:Library/analysis.ml:5969:4:DIFF_ISCONST_END:0", {miz|!f a b.
+    real_lt a b /\
+    (!x. real_le a x /\ real_le x b ==> f contl x) /\
+    (!x. real_lt a x /\ real_lt x b ==> (f diffl (real_of_num 0)) x)
+    ==> f b = f a [1]
+proof
+  !b a f.
+      real_lt a b /\
+      (!x. real_le a x /\ real_le x b ==> f contl x) /\
+      (!x. real_lt a x /\ real_lt x b ==> (f diffl (real_of_num 0)) x)
+      ==> f b = f a [2]
+  proof
+    let b a be real;
+    let f be real->real;
+    (!x. real_lt a x /\ real_lt x b ==> (f diffl (real_of_num 0)) x)
+    ==> (!x. real_le a x /\ real_le x b ==> f contl x)
+    ==> real_lt a b
+    ==> f b = f a [3]
+    proof
+      assume !x.
+                 real_lt a x /\ real_lt x b
+                 ==> (f diffl (real_of_num 0)) x [4];
+      assume !x. real_le a x /\ real_le x b ==> f contl x [5];
+      assume real_lt a b [6];
+      !x. real_lt a x /\ real_lt x b ==> f differentiable x [7]
+      proof
+        let x be real;
+        real_lt a x /\ real_lt x b ==> (f diffl (real_of_num 0)) x [8]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),6,5,4;
+        real_lt a x /\ real_lt x b ==> (?l. (f diffl l) x) [9]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) (then_ (EXISTS_TAC (parse_term "&0"))) MP_TAC)),6,5,4,8;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [differentiable]),6,5,4,9;
+      !x l.
+          real_lt a x /\
+          real_lt x b /\
+          (f diffl l) x /\
+          real_sub (f b) (f a) = real_mul (real_sub b a) l
+          ==> f b = f a [10]
+      proof
+        let x l be real;
+        real_sub (f b) (f a) = real_mul (real_sub b a) l
+        ==> (f diffl l) x
+        ==> real_lt a x /\ real_lt x b
+        ==> f b = f a [11]
+        proof
+          assume real_sub (f b) (f a) = real_mul (real_sub b a) l [12];
+          assume (f diffl l) x [13];
+          real_sub (f b) (f a) =
+          real_mul (real_sub b a) (real_of_num 0)
+          ==> (f diffl (real_of_num 0)) x
+          ==> f b = f a [14]
+          proof
+            assume real_sub (f b) (f a) =
+                   real_mul (real_sub b a) (real_of_num 0) [15];
+            assume (f diffl (real_of_num 0)) x [16];
+            f b = f a ==> f b = f a [17]
+            proof
+              assume f b = f a [18];
+            qed by ACCEPT_TAC,18;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [REAL_MUL_RZERO; REAL_SUB_0])),6,5,4,16,15,17;
+          (f diffl l) x /\ (f diffl (real_of_num 0)) x ==> f b = f a [19]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC (MATCH_MP DIFF_UNIQ))),6,5,4,13,12,14;
+          (f diffl (real_of_num 0)) x ==> f b = f a [20]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (CONJ (ASSUME (parse_term "(f diffl l)(x)"))))),6,5,4,13,12,19;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> FIRST_ASSUM ((o) MP_TAC (C MATCH_MP th)))),6,5,4,13,12,20;
+        (real_lt a x /\ real_lt x b) /\
+        (f diffl l) x /\
+        real_sub (f b) (f a) = real_mul (real_sub b a) l
+        ==> f b = f a [21]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),6,5,4,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [TAUT (parse_term "a /\\ b /\\ c /\\ d <=> (a /\\ b) /\\ (c /\\ d)")]),6,5,4,21;
+      (?l z.
+           real_lt a z /\
+           real_lt z b /\
+           (f diffl l) z /\
+           real_sub (f b) (f a) = real_mul (real_sub b a) l)
+      ==> f b = f a [22] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "l:real")
+     (X_CHOOSE_THEN (parse_term "x:real") MP_TAC))),6,5,4,10;
+      (!x. real_lt a x /\ real_lt x b ==> f differentiable x)
+      ==> ((!x. real_lt a x /\ real_lt x b ==> f differentiable x)
+           ==> (?l z.
+                    real_lt a z /\
+                    real_lt z b /\
+                    (f diffl l) z /\
+                    real_sub (f b) (f a) = real_mul (real_sub b a) l))
+      ==> f b = f a [23]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (fun th -> REWRITE_TAC [th])),6,5,4,22;
+      ((!x. real_lt a x /\ real_lt x b ==> f differentiable x)
+       ==> (?l z.
+                real_lt a z /\
+                real_lt z b /\
+                (f diffl l) z /\
+                real_sub (f b) (f a) = real_mul (real_sub b a) l))
+      ==> f b = f a [24]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (W ((o) ((o) (C SUBGOAL_THEN MP_TAC) (funpow 2 ((o) fst dest_imp))) snd)),6,5,4,7,23;
+      (real_lt a b /\
+       (!x. real_le a x /\ real_le x b ==> f contl x) /\
+       (!x. real_lt a x /\ real_lt x b ==> f differentiable x)
+       ==> (?l z.
+                real_lt a z /\
+                real_lt z b /\
+                (f diffl l) z /\
+                real_sub (f b) (f a) = real_mul (real_sub b a) l))
+      ==> f b = f a [25]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,24;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "f:real->real"; parse_term "a:real"; parse_term "b:real"]
+     MVT)),6,5,4,25;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 let DIFF_ISCONST = Miz3_inline.prove(

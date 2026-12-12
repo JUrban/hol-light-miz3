@@ -68,9 +68,9 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/wilson.ml	6	0	0	0	0	0	6	0
 Arithmetic/arithprov.ml	54	6	0	0	0	0	48	0
 Arithmetic/definability.ml	35	0	0	0	0	0	35	0
-Arithmetic/derived.ml	110	0	0	0	0	0	110	0
+Arithmetic/derived.ml	110	2	0	0	0	0	108	0
 Arithmetic/fol.ml	53	0	0	0	0	0	53	0
-Arithmetic/godel.ml	44	0	0	0	0	0	44	0
+Arithmetic/godel.ml	44	2	0	0	0	0	42	0
 Arithmetic/make.ml	0	0	0	0	0	0	0	0
 Arithmetic/pa.ml	1	0	0	0	0	0	1	0
 Arithmetic/sigmacomplete.ml	52	3	0	0	0	0	49	0
@@ -108,7 +108,7 @@ Cadical/test.ml	0	0	0	0	0	0	0	0
 Complex/complex_grobner.ml	3	0	0	0	0	0	3	0
 Complex/complex_real.ml	0	0	0	0	0	0	0	0
 Complex/complex_transc.ml	34	0	0	0	0	0	34	0
-Complex/complexnumbers.ml	127	2	0	0	0	0	125	0
+Complex/complexnumbers.ml	127	114	0	0	0	0	13	0
 Complex/cpoly.ml	65	0	0	0	0	0	65	0
 Complex/fundamental.ml	21	0	0	0	0	0	21	0
 Complex/grobner_examples.ml	29	0	0	0	0	0	29	0
@@ -157,7 +157,7 @@ Examples/bitblast.ml	58	0	0	0	0	0	58	0
 Examples/bitblast_generic.ml	43	0	0	0	0	0	43	0
 Examples/bondy.ml	1	0	0	0	0	0	1	0
 Examples/borsuk.ml	1	0	1	0	0	0	0	0
-Examples/brunn_minkowski.ml	8	0	0	0	0	0	8	0
+Examples/brunn_minkowski.ml	8	2	0	0	0	0	6	0
 Examples/combin.ml	18	0	0	0	0	0	18	0
 Examples/complexpolygon.ml	7	0	7	0	0	0	0	0
 Examples/cong.ml	20	0	0	0	0	0	20	0
@@ -430,7 +430,7 @@ Multivariate/polytope.ml	352	0	347	4	0	0	1	0
 Multivariate/realanalysis.ml	1351	0	1351	0	0	0	0	0
 Multivariate/specialtopologies.ml	45	0	45	0	0	0	0	0
 Multivariate/tarski.ml	11	0	11	0	0	0	0	0
-Multivariate/topology.ml	2448	12	2410	2	0	0	24	0
+Multivariate/topology.ml	2448	22	2400	2	0	0	24	0
 Multivariate/transcendentals.ml	718	0	718	0	0	0	0	0
 Multivariate/vectors.ml	1166	1166	0	0	0	0	0	0
 Multivariate/wlog.ml	19	0	19	0	0	0	0	0
@@ -528,7 +528,7 @@ Rqe/testform.ml	0	0	0	0	0	0	0	0
 Rqe/testform_thms.ml	32	0	0	0	0	0	32	0
 Rqe/timers.ml	0	0	0	0	0	0	0	0
 Rqe/util.ml	0	0	0	0	0	0	0	0
-Rqe/work_thms.ml	145	0	136	0	0	0	9	0
+Rqe/work_thms.ml	145	6	135	0	0	0	4	0
 TacticTrace/examples/conv.ml	3	0	0	0	0	0	3	0
 TacticTrace/examples/tactic.ml	1	0	0	0	0	0	1	0
 TacticTrace/exportTrace.ml	0	0	0	0	0	0	0	0

@@ -1,11 +1,7 @@
 file	selector	typed_logical_operators	repeated_atom_annotations	first_typed_operator_proof_line
-Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0	2054	4509	1
-Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:397:4:isubst_general:0	1993	9598	1
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0	1736	3982	1
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:74:4:GFORM_INJ:0	1606	3022	6
-Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0	1483	5190	6
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:110:4:GFORM_CASES:0	1475	3172	3
-Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:578:4:FORMSUBST_TWICE_GENERAL:0	1226	4890	12
 Logic/given.ml	@binding:Logic/given.ml:158:4:ISARESOLVENT_SYM:0	1212	4088	39
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:467:4:FORMSUBST_EQ:0	1185	2880	8
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:399:4:MILLER_RABIN_PSEUDOPRIME_BOUND_PHI:0	1111	3394	222
@@ -443,7 +439,6 @@ Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:589:4:PRODUCT_MBASIS:
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:344:4:LNORM_EQ_0:0	56	114	19
 Probability/distributions.ml	@binding:Probability/distributions.ml:5482:4:POISSON_VARIANCE_SERIES:0	55	427	1
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2771:4:ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED:0	55	346	101
-Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0	55	204	18381
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13020:4:INTER_SPHERE_EQ_EMPTY:0	55	166	167
 Library/pratt.ml	@binding:Library/pratt.ml:186:4:PHI_LIMIT_STRONG:0	55	112	5
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3647:4:MEASURABLE_OUTER_OPEN_INTERVALS:0	55	104	35
@@ -747,6 +742,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:10832:4:EVENTUALLY_NO_SUB
 wf.ml	@binding:wf.ml:73:4:WF_UREC:0	27	45	12
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:17244:4:INTERIOR_CONVEX_HULL_3_MINIMAL:0	27	41	10
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:614:4:ELEMENTARY_INTERS:0	27	38	246
+Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0	26	227	10012
 Probability/distributions.ml	@binding:Probability/distributions.ml:5755:4:VARIANCE_GEOMETRIC_DIST:0	26	179	25
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13707:4:INTERIOR_CLOSED_INTERVAL:0	26	138	64
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9337:4:INTERIOR_CLOSED_INTERVAL:0	26	138	64
@@ -1843,6 +1839,7 @@ EC/xzprojective.ml	@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54408:4:k33_planar_graph_data_expand:0	0	85	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6820:4:POLYHEDRON_COLLINEAR_FACES_STRONG:0	0	85	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:29186:4:MEASURABLE_ON_COMPOSE_SUB:0	0	85	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:14451:4:FINITE_INTER_COLLINEAR_OPEN_SEGMENTS:0	0	85	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6350:4:HOMOLOGY_EXACTNESS_TRIPLE_2:0	0	84	
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:5678:4:INSERTAT_EL:0	0	84	
 100/green.ml	@binding:100/green.ml:196:4:WIRTINGER_DBAR_FRECHET:0	0	83	
@@ -2632,6 +2629,9 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:16349:4:HOMEOMORPHIC_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16356:4:HOMEOMORPHIC_SCALING_RIGHT:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18889:4:AFFINITY_INVERSES:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19177:15:__miz3_local_875816:0	0	17	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:3620:23:LIMPT_SEQUENTIAL_INJ:0	0	17	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:3620:45:LIMPT_SEQUENTIAL_DECREASING:0	0	17	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:3620:5:LIMPT_SEQUENTIAL:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9834:4:UNBOUNDED_HALFSPACE_COMPONENT_LE:0	0	17	
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:11630:4:SIMPLE_LEVY_CONTINUITY_CLT:0	0	17	
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:6918:4:DOOB_DECOMPOSITION_SUPER:0	0	17	
@@ -2699,6 +2699,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:14167:4:EQ_BALLS:0	0	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19076:4:CONTINUOUS_DET_EXPLICIT:0	0	16	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19695:4:SAME_EIGENVECTORS_MATRIX_INV:0	0	16	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25348:4:HAUSDIST_SINGS:0	0	16	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:27010:4:UNIV_SECOND_COUNTABLE:0	0	16	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31365:4:BAIRE_SUBSET:0	0	16	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35118:4:BOREL_MEASURABLE_MAP_EUCLIDEAN_SUBTOPOLOGY:0	0	16	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5060:4:NOT_BOUNDED_UNIV:0	0	16	

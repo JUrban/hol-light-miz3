@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Examples/brunn_minkowski.ml": "2f5522f1c34d0b9e6695336bf6b52b2cb08bd6ab4658355d878cb3a09a947395"
+  },
+  "loads": [
+    "Examples/brunn_minkowski.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/realanalysis.ml"
+  ],
+  "original_source_sha256": "ef868e3a937fe6327b9106079bb7a72cf9a88630567df0a70f9961668cead520"
+}

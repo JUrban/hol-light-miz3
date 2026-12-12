@@ -245,6 +245,9 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
                 if existing.is_file() and existing.read_bytes() != data:
                     raise ValueError(f'Checkpoint changes published generator evidence in {relative}')
                 store_file(tree, relative, data)
+            interactive = state / 'migration-evidence/richter-interactive-source-replay.zip'
+            if interactive.is_file():
+                store_file(tree, 'miz3-reference/migration-evidence/' + interactive.name, interactive.read_bytes())
         (reference / 'revision.txt').write_bytes(pin)
         for file, generated, receipt in updates:
             if file in updates_by_file or file.startswith('/') or '..' in Path(file).parts:

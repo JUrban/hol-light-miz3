@@ -7,7 +7,7 @@ Autoformalization/carleson.ml	1800	185795	481
 Multivariate/paths.ml	1058	172557	256
 Multivariate/convex.ml	921	123687	224
 RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
-Multivariate/topology.ml	2448	104913	293
+Multivariate/topology.ml	2448	91021	290
 IEEE/float_thms.hl	78	89892	120
 Multivariate/realanalysis.ml	1351	89504	247
 Library/transc.ml	312	86615	122
@@ -15,7 +15,6 @@ Jordan/jordan_curve_theorem.ml	1028	82990	187
 100/piseries.ml	85	80415	89
 Library/grouptheory.ml	1207	79794	205
 Library/fieldtheory.ml	344	76390	187
-Rqe/work_thms.ml	145	74789	54
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	64668	149
 Logic/unif.ml	66	63820	179
@@ -28,17 +27,14 @@ Library/primitive.ml	57	40733	114
 Autoformalization/fifteen_theorem.ml	961	36869	65
 Logic/skolem.ml	31	34434	131
 Geometric_Algebra/geometricalgebra.ml	220	34432	125
-Arithmetic/godel.ml	44	33024	121
 100/bertrand.ml	87	32697	68
 Logic/positive.ml	53	32264	150
 100/polyhedron.ml	53	31024	139
-Arithmetic/derived.ml	110	30196	96
 Logic/birkhoff.ml	40	28943	137
 Model/semantics.ml	30	28437	136
 Multivariate/cauchy.ml	476	26309	150
 Logic/fol.ml	64	25451	111
 Divstep/hull_light.ml	796	25219	50
-Examples/brunn_minkowski.ml	8	25074	98
 Logic/support.ml	31	24594	137
 IEEE/fixed_thms.hl	84	23956	95
 Rqe/asym.ml	128	23925	78
@@ -54,6 +50,7 @@ Arithmetic/arithprov.ml	54	17741	117
 Logic/canon.ml	28	17704	115
 Arithmetic/fol.ml	53	17521	79
 Probability/clt.ml	223	17054	105
+Arithmetic/godel.ml	44	17050	110
 define.ml	40	16652	89
 100/stirling.ml	33	16492	54
 100/pick.ml	41	16274	127
@@ -95,6 +92,7 @@ Library/jacobi.ml	57	8769	84
 Formal_ineqs/arith/arith_float.hl	184	8587	50
 Formal_ineqs/trig/matan.hl	17	8472	57
 Multivariate/cvectors.ml	273	8410	93
+Arithmetic/derived.ml	110	7991	82
 100/liouville.ml	19	7931	70
 Unity/mk_leadsto.ml	183	7707	35
 Rqe/inferpsign_thms.ml	9	7549	29
@@ -132,7 +130,6 @@ Examples/reduct.ml	32	4606	64
 Examples/inverse_bug_puzzle_tac.ml	28	4593	57
 arith.ml	251	4457	27
 Examples/prog.ml	53	4416	61
-Complex/complexnumbers.ml	127	4392	43
 Multivariate/homology.ml	329	4299	96
 100/perfect.ml	16	4248	63
 Examples/doomsday.ml	51	4222	40
@@ -220,6 +217,8 @@ Multivariate/canal.ml	336	1110	67
 100/divharmonic.ml	4	1098	23
 Examples/forster.ml	5	1070	4
 lists.ml	112	1043	40
+Examples/brunn_minkowski.ml	8	1027	47
+Complex/complexnumbers.ml	127	1014	26
 Examples/combin.ml	18	1013	26
 Examples/apery.ml	104	1008	46
 100/cosine.ml	16	1001	24
@@ -249,7 +248,7 @@ Rqe/rqe_list.ml	18	673	17
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	664	21
 Jordan/real_ext.ml	79	652	24
 EC/family25519.ml	16	648	36
-Library/analysis.ml	483	644	66
+Library/analysis.ml	483	642	66
 Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
 100/cantor.ml	10	609	25
@@ -283,6 +282,7 @@ Library/wo.ml	146	436	20
 Multivariate/msum.ml	83	392	41
 Autoformalization/sarkovskii.ml	157	389	20
 Library/permutations.ml	140	387	24
+Rqe/work_thms.ml	145	384	14
 Multivariate/wlog_examples.ml	27	376	23
 Rqe/pdivides_thms.ml	2	362	18
 miz3/Samples/icms.ml	7	361	13
