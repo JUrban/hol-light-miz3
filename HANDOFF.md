@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-138.zip` preserves 175 automatic exports from the original transcendental e article and the successful 310-sequent Functionspaces replay with its earlier diagnostic. The compiler probe also records the types and exact source ranges of ten retained proof calls in integer arithmetic and the original inequalities driver. Eleven further generator receipts link to the original Tutorial and Jordan sessions. [Compiler probe](handoff/probe_generator_types.ml) · [Replay evidence](handoff/evidence/transcendental-e-original-sequents.json)
+
 The [portable bootstrap replay](handoff/replay_bootstrap_edition.py) uses a built stock checkout, the [source ZIP](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-migration-47406-core-arith-through-grobner-original-bootstrap/hol-light-miz3-source-release.zip), and the [archived checker modules](handoff/evidence/original-bootstrap-checkers.zip). A fresh replay matched all 317 sequents at their original positions in Canon and the five arithmetic bootstrap files.
 
 ```sh

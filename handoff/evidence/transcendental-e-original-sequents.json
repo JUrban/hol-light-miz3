@@ -1,0 +1,34 @@
+{
+  "archive": "100-e_is_transcendental-original-prerequisites-before-source-unknown-provenance/archives/875c9f6a82c4ecaf5aab.zip",
+  "baseline": "publication-verified-apery-platonic-geometry-complexes-quaternion",
+  "checkpoint": "native-138.zip",
+  "exact_export_receipts": 175,
+  "exporter_recorded_in_release": 175,
+  "file": "100/e_is_transcendental.ml",
+  "functionspaces_checked_archive": "functionspaces-finite-difference-original-tactic-fallback/archives/a4c3a84c74f3a3b2db21.zip",
+  "functionspaces_diagnostic": "functionspaces-finite-difference-original-driver/archives/a4c3a84c74f3a3b2db21.zip",
+  "functionspaces_matched_sequents": 310,
+  "functionspaces_proof_bytes": [
+    9391,
+    2836
+  ],
+  "generator_type_archives": [
+    "formal-arith-num-original-generator-types/archives/original-generator-types.zip",
+    "int-original-bootstrap-generator-types/archives/original-generator-types.zip"
+  ],
+  "generator_type_call_sites": 10,
+  "jordan_float_generator_call_sites": 5,
+  "matched_sequents": 175,
+  "original_sequent_digests": {
+    "@binding:100/e_is_transcendental.ml:728:4:Pm_eqn4.LENGTH_1:0": [
+      "0b8808a21c503b65244855edc6d63d8bd9fccd0798a29b2b113d3b73002cad34",
+      "6f9c34d995756daa993fe69d7ff269c2454b1b5c8f842b545b385c0d40ef69c5"
+    ]
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47443",
+  "retained_unknown_origin": 0,
+  "rewritten_sha256": "21863c849865e2df370cd989d7dfb268dd41e4d1a90406e8d5f6e434bea7f604",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_sha256": "8cfc35b737d6e3af5f4f09936cc8936caaed6405dac54091d8a0085997c40839",
+  "tutorial_generator_call_sites": 6
+}
