@@ -137,6 +137,7 @@ module Miz3_sketch_capture = struct
   let skeleton input id =
     let stem = Filename.concat input (Miz3_hol_jobs.key id) in
     by_item_cache := undefined;
+    just_cache := undefined;
     let quote = Miz3_hol_recheck.read (stem ^ ".miz") in
     let proof = parse_proof quote in
     let statement,roots = miz3_trace_proof (fun () -> miz3_skeleton_statement proof) in
@@ -155,13 +156,19 @@ module Miz3_sketch_capture = struct
       failwith ("different original skeleton sequent " ^ id);
     encode_terms ~quote id conclusion hypotheses roots
 
-  let capture ?(at=(fun _ f -> f ())) ?(prepare=ignore) ?selectors ?(read_skeleton=false) ~input ~output ~jobs ~seconds () =
+  let capture ?(at=(fun _ f -> f ())) ?(prepare=ignore) ?selectors ?(read_skeleton=false)
+      ?(skeleton_batch=1) ~input ~output ~jobs ~seconds () =
+    if skeleton_batch < 1 then invalid_arg "Miz3 skeleton batch size";
     let list_file = Option.value selectors ~default:(Filename.concat input "selectors.txt") in
     let rows = String.split_on_char '\n' (Miz3_hol_recheck.read list_file) in
     let stem id = Filename.concat output (Miz3_hol_jobs.key id) in
     let record id status message =
       Miz3_hol_jobs.write (stem id ^ ".tsv")
         (String.concat "\t" [id;status;Miz3_hol_jobs.cell message] ^ "\n") in
+    let save id text status diagnostic =
+      Miz3_hol_jobs.write (stem id ^ ".json") (text ^ "\n");
+      record id status diagnostic in
+    let skeleton_status = "archive_checked" and skeleton_message = "native skeleton and exact edition sequent" in
     let work id =
       try
         prepare id;
@@ -171,7 +178,7 @@ module Miz3_sketch_capture = struct
               (try Some(skeleton input id) with Failure _ | Mizar_error _ | Noparse -> None)
             else None in
           match provisional with
-          | Some text -> observed := Some (text,"archive_checked","native skeleton and exact edition sequent")
+          | Some text -> observed := Some (text,skeleton_status,skeleton_message)
           | None ->
               let (),roots = miz3_trace_proof (fun () -> Miz3_hol_recheck.check input id) in
               let th = Miz3_import_facts.get id in
@@ -179,9 +186,7 @@ module Miz3_sketch_capture = struct
               observed := Some (encode ~quote id th roots,"checked","") in
         at id capture;
         (match !observed with
-        | Some (text,status,diagnostic) ->
-            Miz3_hol_jobs.write (stem id ^ ".json") (text ^ "\n");
-            record id status diagnostic
+        | Some (text,status,diagnostic) -> save id text status diagnostic
         | None -> failwith "source context did not run the sketch reader")
       with
       | Mizar_error (steps, (a,b,c)) ->
@@ -191,8 +196,23 @@ module Miz3_sketch_capture = struct
             | None -> "" in
           record id "source_context_failure" (Printf.sprintf "Miz3 errors %d,%d,%d%s" a b c detail)
       | ex -> record id "source_context_failure" (Printexc.to_string ex) in
-    Miz3_hol_jobs.run ~jobs ~seconds:(float_of_int seconds) ~work ~failed:record
-      (List.filter (fun id -> id <> "" &&
-        not (Sys.file_exists (stem id ^ ".json") && Sys.file_exists (stem id ^ ".tsv"))) rows)
+    let pending () = List.filter (fun id -> id <> "" &&
+      not (Sys.file_exists (stem id ^ ".json") && Sys.file_exists (stem id ^ ".tsv"))) rows in
+    let seconds = float_of_int seconds in
+    if read_skeleton && skeleton_batch > 1 then begin
+      (* A batch can share one fork while the skeleton reader stays in each saved
+         source scope. Failed or interrupted statements retain isolated replay. *)
+      let rec batches results current count = function
+        | id::rest when count = skeleton_batch -> batches (List.rev current::results) [id] 1 rest
+        | id::rest -> batches results (id::current) (count + 1) rest
+        | [] -> List.rev (if current = [] then results else List.rev current::results) in
+      let attempt id =
+        try
+          at id (fun () -> save id (skeleton input id) skeleton_status skeleton_message)
+        with Failure _ | Mizar_error _ | Noparse -> () in
+      Miz3_hol_jobs.run ~jobs ~seconds ~work:(List.iter attempt) ~failed:(fun _ _ _ -> ())
+        (batches [] [] 0 (pending ()))
+    end;
+    Miz3_hol_jobs.run ~jobs ~seconds ~work ~failed:record (pending ())
 end;;
 set_jrh_lexer;;

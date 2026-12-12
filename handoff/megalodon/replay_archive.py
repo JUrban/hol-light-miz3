@@ -26,6 +26,17 @@ def index(path):
         return {r["selector"]: r for r in csv.DictReader(stream, delimiter="\t")}
 
 
+def link_inputs(source, output):
+    actual = source / "inputs"
+    link = output / "inputs"
+    if not actual.is_dir():
+        raise ValueError(f"missing archived source inputs at {actual}")
+    if not link.exists():
+        link.symlink_to(actual, target_is_directory=True)
+    if link.resolve() != actual.resolve():
+        raise ValueError(f"different archived source inputs at {link}")
+
+
 def freeze_reader(out):
     runtime = runtime_snapshot(TREE)
     capture = (HERE / "capture.ml").read_bytes()
@@ -138,7 +149,8 @@ def run(args):
     skeleton = " ~read_skeleton:true" if args.skeleton else ""
     code.append(f"let () = Miz3_sketch_capture.capture{scope}{skeleton} ~prepare:(!Miz3_inline.before_proof) "
                 f"~input:{ml_string(inputs)} ~output:{ml_string(outputs)} "
-                f"~jobs:{args.jobs} ~seconds:{args.seconds} (); print_endline \"MIZ3_SKETCH_COMPLETE\";;")
+                f"~jobs:{args.jobs} ~seconds:{args.seconds} ~skeleton_batch:{args.skeleton_batch} (); "
+                'print_endline "MIZ3_SKETCH_COMPLETE";;')
     text = "\n".join(code) + "\n"
     (args.out / "replay.ml").write_text(text)
     session(host, text, args.out / "replay.log", "MIZ3_SKETCH_COMPLETE")
@@ -158,12 +170,13 @@ def main():
     p.add_argument("--seconds", type=int, default=30)
     p.add_argument("--source-scope", action="store_true", help="restore historical parser and tactic bindings")
     p.add_argument("--skeleton", action="store_true", help="reuse source check receipts when the native proof skeleton resolves")
+    p.add_argument("--skeleton-batch", type=int, default=1, help="maximum skeleton statements per isolated worker")
     p.add_argument("--prepare-only", action="store_true")
     args = p.parse_args()
     for field in ("edition", "host", "corpus", "out"):
         setattr(args, field, getattr(args, field).resolve())
-    if args.jobs < 1 or args.seconds < 1:
-        p.error("--jobs and --seconds must be positive")
+    if min(args.jobs, args.seconds, args.skeleton_batch) < 1:
+        p.error("--jobs, --seconds and --skeleton-batch must be positive")
     run(args)
 
 

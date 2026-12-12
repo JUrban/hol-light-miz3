@@ -13,13 +13,24 @@ from threading import Event, Thread
 import time
 
 from render_edition import PIN, digest, jsonl, read_lines, revision, write
-from replay_archive import freeze_reader, ml_string
+from replay_archive import freeze_reader, link_inputs, ml_string
 from run_hol_miz3 import source_simplifier_setup
 from miz3_dmtcp import await_file, original_identity, request_loop, send_file
 from warm_replay import measure
 
 
-def setup(args, record, profile, runtime):
+def export_profile(args, record):
+    ir = args.out / "hol2mg-source.jsonl"
+    pending = ir.with_suffix(".jsonl.partial")
+    return [
+        f"Unix.putenv \"HOL2MG_PROFILE\" {ml_string(Path(record['entry']).stem)};;",
+        f"Unix.putenv \"HOL2MG_HOL_COMMIT\" {ml_string(record['revision'])};;",
+        f"loadt {ml_string(args.hol2mg / 'hol_export/export.ml')};;",
+        f"let () = Hol2mg.export {ml_string(pending)}; Sys.rename {ml_string(pending)} {ml_string(ir)};;",
+    ]
+
+
+def setup(args, record, runtime):
     reader, _ = runtime
     source = record["entry"]
     inputs = args.input / "inputs"
@@ -27,6 +38,7 @@ def setup(args, record, profile, runtime):
     if not rows:
         raise ValueError(f"no checked source positions at {source}")
     args.out.mkdir(parents=True, exist_ok=True)
+    link_inputs(args.input, args.out)
     traces = args.out / "traces"
     traces.mkdir(exist_ok=True)
     jsonl(args.out / "inputs.jsonl", rows)
@@ -56,20 +68,14 @@ def setup(args, record, profile, runtime):
         f"Miz3_sketch_capture.register_references {ml_string(inputs)} (Miz3_binding_log.bindings ());;",
     ]
     if args.hol2mg:
-        ir = args.out / "hol2mg-source.jsonl"
-        pending = ir.with_suffix(".jsonl.partial")
-        statements += [
-            f"Unix.putenv \"HOL2MG_PROFILE\" {ml_string(profile)};;",
-            f"Unix.putenv \"HOL2MG_HOL_COMMIT\" {ml_string(record['revision'])};;",
-            f"loadt {ml_string(args.hol2mg / 'hol_export/export.ml')};;",
-            f"let () = Hol2mg.export {ml_string(pending)}; Sys.rename {ml_string(pending)} {ml_string(ir)};;",
-        ]
+        statements += export_profile(args, record)
     statements += [
         'let sketch_at id f = if Hashtbl.mem Miz3_source_scope.saved id then Miz3_source_scope.at_reader id f\n'
         '  else failwith ("missing original source scope for " ^ id);;',
         f"Miz3_sketch_capture.capture ~at:sketch_at ~prepare:(!Miz3_inline.before_proof) "
         f"~selectors:{ml_string(selectors)} ~input:{ml_string(inputs)} ~output:{ml_string(traces)} "
-        f"~jobs:{args.jobs} ~seconds:{args.proof_seconds} ~read_skeleton:{str(args.skeleton).lower()} ();;",
+        f"~jobs:{args.jobs} ~seconds:{args.proof_seconds} ~read_skeleton:{str(args.skeleton).lower()} "
+        f"~skeleton_batch:{args.skeleton_batch} ();;",
     ]
     script = args.out / "replay.ml"
     write(script, ("\n".join(statements) + "\n").encode())
@@ -106,23 +112,42 @@ def run(args):
         raise ValueError("checkpoint is outside the pinned edition or has no independent dispatcher")
     if args.needs != record["needs"]:
         raise ValueError("checkpoint does not have the requested ordered dependency loads")
-    prefix_file = args.checkpoint / "original-loader-prefix.ml"
-    prefix = prefix_file.read_bytes()
     original = (root / source).read_bytes()
-    if ((len(prefix), sha256(prefix).hexdigest()) != (record["loader_prefix_bytes"], record["loader_prefix_sha256"])
-            or not original.startswith(prefix) or sha256(original).hexdigest() != record["original_driver_sha256"]):
-        raise ValueError("checkpoint driver prefix differs from the original source")
+    driver_hash = sha256(original).hexdigest()
+    for path in [source, *record["needs"]]:
+        pinned = subprocess.check_output(["git", "-C", root, "show", f"{pin}:{path}"])
+        if pinned != (root / path).read_bytes():
+            raise ValueError(f"different source bytes at {path}")
+    loaded = set((args.checkpoint / "loaded-files.txt").read_text().splitlines())
+    if any(Path(path).name not in loaded for path in record["needs"]):
+        raise ValueError("checkpoint does not contain every recorded dependency")
+    if "loader_prefix_sha256" in record:
+        prefix = (args.checkpoint / "original-loader-prefix.ml").read_bytes()
+        if ((len(prefix), sha256(prefix).hexdigest()) != (record["loader_prefix_bytes"], record["loader_prefix_sha256"])
+                or not original.startswith(prefix) or driver_hash != record["original_driver_sha256"]):
+            raise ValueError("checkpoint driver prefix differs from the original source")
     if args.hol2mg and revision(args.hol2mg) != PIN:
         raise ValueError("typed profile exporter must match its pinned revision")
     args.out.mkdir(parents=True, exist_ok=True)
     work = args.out / "dispatcher"
     work.mkdir(exist_ok=True)
     (work / "tmp").mkdir(exist_ok=True)
-    runtime = freeze_reader(args.out)
-    script = setup(args, record, Path(source).stem, runtime)
+    scratch = args.out / "scratch"
+    scratch.mkdir(exist_ok=True)
+    reader = None
+    if args.export_loaded:
+        script = args.out / "export.ml"
+        statements = ["use_file_raise_failure := true;;",
+                      f"temp_path := {ml_string(scratch)};;",
+                      f"Unix.putenv \"TMPDIR\" {ml_string(scratch)};;", *export_profile(args, record)]
+        write(script, ("\n".join(statements) + "\n").encode())
+    else:
+        runtime = freeze_reader(args.out)
+        reader = str(runtime[0])
+        script = setup(args, record, runtime)
     write(args.out / "borrowed-checkpoint.json", (json.dumps(dict(
-        path=str(args.checkpoint), receipt_sha256=digest(receipt), driver_sha256=record["original_driver_sha256"],
-        needs=record["needs"], image_bytes=record["bytes"], reader=str(runtime[0])), indent=2) + "\n").encode())
+        path=str(args.checkpoint), receipt_sha256=digest(receipt), driver_sha256=driver_hash,
+        needs=record["needs"], image_bytes=record["bytes"], reader=reader), indent=2) + "\n").encode())
 
     binary_dir = origin.parent.parent / "tool/bin"
     if os.environ.get("HOME") != identity["environment"].get("HOME"):
@@ -135,7 +160,7 @@ def run(args):
         actual["tracked_sources_sha256"] = sha256(sources).hexdigest()
     if actual != identity:
         raise ValueError("ordinary checkpoint startup differs from its capture")
-    environment = dict(identity["environment"], DMTCP_TMPDIR=str(work / "tmp"), TMPDIR=str(args.out / "scratch"),
+    environment = dict(identity["environment"], DMTCP_TMPDIR=str(work / "tmp"), TMPDIR=str(scratch),
                        HOLLIGHT_DIR=str(root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
     dmtcp = binary_dir / "dmtcp_restart"
     ready, failed = (args.out / name for name in ("replay.ok", "replay.failed"))
@@ -197,7 +222,7 @@ def main():
     p.add_argument("--checkpoint", type=Path, required=True)
     p.add_argument("--startup", type=Path, required=True)
     p.add_argument("--edition", type=Path, required=True)
-    p.add_argument("--input", type=Path, required=True)
+    p.add_argument("--input", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--hol2mg", type=Path)
     p.add_argument("--needs", action="append", required=True)
@@ -205,7 +230,15 @@ def main():
     p.add_argument("--proof-seconds", type=int, default=20)
     p.add_argument("--seconds", type=int, default=5400)
     p.add_argument("--skeleton", action="store_true")
+    p.add_argument("--skeleton-batch", type=int, default=1, help="maximum skeleton statements per isolated worker")
+    p.add_argument("--export-loaded", action="store_true", help="export the context saved in the checkpoint")
     args = p.parse_args()
+    if min(args.jobs, args.proof_seconds, args.seconds, args.skeleton_batch) < 1:
+        p.error("worker counts and time limits must be positive")
+    if args.export_loaded and not args.hol2mg:
+        p.error("--export-loaded requires --hol2mg")
+    if not args.export_loaded and not args.input:
+        p.error("native replay requires --input")
     for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg"):
         value = getattr(args, field)
         if value is not None:

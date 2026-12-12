@@ -169,7 +169,7 @@ def run(args):
         skeleton = " ~read_skeleton:true" if args.skeleton else ""
         statements.append(f"Miz3_sketch_capture.capture{at}{skeleton} ~prepare:(!Miz3_inline.before_proof) "
                           f"~selectors:{ml_string(selectors)} ~input:{ml_string(inputs)} ~output:{ml_string(outputs)} "
-                          f"~jobs:{args.proof_jobs} ~seconds:{args.proof_seconds} ();;")
+                          f"~jobs:{args.proof_jobs} ~seconds:{args.proof_seconds} ~skeleton_batch:{args.skeleton_batch} ();;")
         stamp = time.monotonic()
         ok = server.wait(server.start(work, "\n".join(statements), "read"), loading=ready, load_seconds=args.load_seconds)
         status = "completed" if ok else "source_load_failure"
@@ -212,12 +212,13 @@ def main():
     p.add_argument("--load-seconds", type=int, default=900)
     p.add_argument("--final-context", action="store_true", help="read in the context after the ordered load completes")
     p.add_argument("--skeleton", action="store_true", help="reuse archive checks for resolved native skeletons")
+    p.add_argument("--skeleton-batch", type=int, default=1, help="maximum skeleton statements per isolated worker")
     args = p.parse_args()
     for field in ("edition", "host", "corpus", "out", "hol2mg"):
         value = getattr(args, field)
         if value:
             setattr(args, field, value.resolve())
-    if min(args.context_jobs, args.proof_jobs, args.proof_seconds, args.load_seconds) < 1:
+    if min(args.context_jobs, args.proof_jobs, args.proof_seconds, args.load_seconds, args.skeleton_batch) < 1:
         p.error("worker counts and time limits must be positive")
     run(args)
 

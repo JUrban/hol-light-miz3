@@ -74,8 +74,13 @@ def archive_edition(edition, traces, target, typed_export=None):
             translation = row.get("translation") or {}
             if filename := translation.get("file"):
                 add(filename, (edition / "rendered" / Path(filename).name).read_bytes())
-            if traces is not None and row["source_replay"]["status"] in TYPED_SOURCE:
-                path = traces / (row["key"] + ".json")
+            if traces and row["source_replay"]["status"] in TYPED_SOURCE:
+                filename = row["key"] + ".json"
+                expected = row["source_replay"].get("trace_sha256")
+                choices = (folder / filename for folder in traces)
+                path = next((p for p in choices if p.is_file() and (expected is None or digest(p) == expected)), None)
+                if path is None:
+                    raise ValueError(f"missing exact typed trace for {row['selector']}")
                 data = path.read_bytes()
                 payload = json.loads(data)
                 if payload["selector"] != row["selector"] or sha256(serialize_core(payload)).hexdigest() != row["sequent_sha256"]:
@@ -97,7 +102,7 @@ def archive_edition(edition, traces, target, typed_export=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--edition", type=Path, required=True)
-    p.add_argument("--traces", type=Path)
+    p.add_argument("--traces", type=Path, action="append", help="directory of typed traces used by the renderer")
     p.add_argument("--typed-export", type=Path, help="include the exact profile statements and definitions")
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()

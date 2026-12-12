@@ -4,7 +4,7 @@
 import argparse
 from pathlib import Path
 
-from replay_archive import TREE, freeze_reader, ml_string, session
+from replay_archive import TREE, freeze_reader, link_inputs, ml_string, session
 from release_miz3_sources import proof_text
 from render_edition import digest, jsonl, read_lines, revision, write
 from verify_miz3_sources import verify_script
@@ -15,6 +15,7 @@ def run(args):
     if revision(args.host) != (reference / "revision.txt").read_text().strip():
         raise ValueError("original host and source edition revisions differ")
     args.out.mkdir(parents=True, exist_ok=True)
+    link_inputs(args.input, args.out)
     rows = [r for r in read_lines(args.input / "inputs.jsonl")
             if r["file"] in args.expect and (not args.selector or r["selector"] in args.selector)]
     if not rows:

@@ -106,7 +106,8 @@ def choose_name(selector, key, occupied):
 
 def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, allow_variants, loaded_source):
     occupied = {r["name"] for r in candidates.values()}
-    all_inputs, planned = {}, {}
+    selected, all_inputs, planned = {}, {}, {}
+    authority = {"checked": 3, "archive_checked": 2, "pending": 0}
     for folder in inputs:
         for row in read_lines(folder / "inputs.jsonl"):
             if selectors is not None and row["selector"] not in selectors:
@@ -116,45 +117,53 @@ def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, al
             key = row["key"]
             source = folder / "traces" / (key + ".json")
             receipt = source.with_suffix(".tsv")
-            if key in all_inputs:
-                old = all_inputs[key]
-                if any(old[k] != row[k] for k in ("selector", "proof_sha256", "sequent_sha256")):
-                    raise ValueError(f"conflicting input editions for {row['selector']}")
-                if not source.exists():
-                    continue
-            candidate = candidates.get(row["selector"])
-            row["target_reference"] = None if candidate is None else {
-                k: candidate.get(k) for k in ("name", "hash", "status", "statement", "cert_status", "natively_proved")}
             row["source_replay"] = {"status": "pending", "diagnostic": ""}
             if receipt.exists():
                 selector, status, message = receipt.read_text().rstrip("\r\n").split("\t", 2)
                 if selector != row["selector"]:
                     raise ValueError(f"receipt has different selector from {row['selector']}")
+                if status in TYPED_SOURCE and not source.is_file():
+                    raise ValueError(f"checked source receipt is missing its typed trace at {selector}")
                 row["source_replay"] = {"status": status, "diagnostic": message}
-            all_inputs[key] = row
-            if source.exists() and row["source_replay"]["status"] in TYPED_SOURCE:
-                typed = json.loads(source.read_text())
-                if sha256(serialize_core(typed)).hexdigest() != row["sequent_sha256"]:
-                    raise ValueError(f"typed trace does not match the edition sequent at {row['selector']}")
-                name = (candidate["name"] if candidate else choose_name(row["selector"], key, occupied))
-                planned[key] = dict(key=key, selector=row["selector"], trace=str(source), name=name,
-                                    reference_hash="" if candidate is None else candidate["hash"],
-                                    statement="" if candidate is None else candidate["statement"])
-            elif allow_fallback and candidate:
-                row["fallback"] = True
-            elif raw_sequents is not None:
-                data = (folder / "inputs" / (key + ".sequent")).read_bytes()
-                if sha256(data).hexdigest() != row["sequent_sha256"]:
-                    raise ValueError(f"different archived sequent at {row['selector']}")
-                typed = TypedSequent(data).decode()
-                source = raw_sequents / (key + ".json")
-                write(source, (json.dumps(dict(typed, selector=row["selector"])) + "\n").encode())
-                planned[key] = dict(key=key, selector=row["selector"], trace=str(source),
-                                    name=(candidate["name"] if candidate else choose_name(row["selector"], key, occupied)),
-                                    reference_hash="" if candidate is None else candidate["hash"],
-                                    statement="" if candidate is None else candidate["statement"], statement_only=True)
-            if candidate and allow_variants and key in planned:
-                planned[key]["variant_name"] = choose_name(row["selector"], key, occupied)
+            if key in selected:
+                old, _ = selected[key]
+                if any(old[k] != row[k] for k in ("selector", "proof_sha256", "sequent_sha256")):
+                    raise ValueError(f"conflicting input editions for {row['selector']}")
+                if authority.get(row["source_replay"]["status"], 1) < authority.get(old["source_replay"]["status"], 1):
+                    continue
+            selected[key] = row, folder
+
+    for key, (row, folder) in selected.items():
+        candidate = candidates.get(row["selector"])
+        row["target_reference"] = None if candidate is None else {
+            k: candidate.get(k) for k in ("name", "hash", "status", "statement", "cert_status", "natively_proved")}
+        all_inputs[key] = row
+        source = folder / "traces" / (key + ".json")
+        statement_only = row["source_replay"]["status"] not in TYPED_SOURCE
+        if not statement_only:
+            data = source.read_bytes()
+            typed = json.loads(data)
+            if sha256(serialize_core(typed)).hexdigest() != row["sequent_sha256"]:
+                raise ValueError(f"typed trace does not match the edition sequent at {row['selector']}")
+            row["source_replay"]["trace_sha256"] = sha256(data).hexdigest()
+        elif allow_fallback and candidate:
+            row["fallback"] = True
+            continue
+        elif raw_sequents is not None:
+            data = (folder / "inputs" / (key + ".sequent")).read_bytes()
+            if sha256(data).hexdigest() != row["sequent_sha256"]:
+                raise ValueError(f"different archived sequent at {row['selector']}")
+            typed = TypedSequent(data).decode()
+            source = raw_sequents / (key + ".json")
+            write(source, (json.dumps(dict(typed, selector=row["selector"])) + "\n").encode())
+        else:
+            continue
+        name = candidate["name"] if candidate else choose_name(row["selector"], key, occupied)
+        planned[key] = dict(key=key, selector=row["selector"], trace=str(source), name=name,
+                            reference_hash="" if candidate is None else candidate["hash"],
+                            statement="" if candidate is None else candidate["statement"], statement_only=statement_only)
+        if candidate and allow_variants:
+            planned[key]["variant_name"] = choose_name(row["selector"], key, occupied)
     return all_inputs, planned
 
 
@@ -196,7 +205,8 @@ class Checker:
             check = run / "result.json"
             run.mkdir(exist_ok=True, parents=True)
             target = run / "shard.mg"
-            if not check.exists():
+            previous = json.loads(check.read_text()) if check.exists() else None
+            if previous is None or previous["exit_code"] == 124:
                 write(target, payload)
                 cmd = [str(self.script), str(target)]
                 with (run / "checker.log").open("wb") as log:
@@ -207,8 +217,11 @@ class Checker:
                 log = (run / "checker.log").read_text(errors="replace")
                 accepted = proc.returncode == 0 and "Everything looks good." in log
                 failure = re.search(r"(?im)^(?:failure|syntax error|parse error).*", log)
+                diagnostic = None if accepted else failure[0] if failure else log.strip().split("\n")[-1]
+                if proc.returncode == 124:
+                    diagnostic = f"Megalodon exceeded the {self.timeout} s checker limit"
                 result = dict(accepted=accepted, exit_code=proc.returncode, elapsed_seconds=elapsed,
-                              diagnostic=None if accepted else failure[0] if failure else log.strip().split("\n")[-1],
+                              diagnostic=diagnostic, limit_seconds=self.timeout,
                               log=str(run / "checker.log"), command=cmd, shard_sha256=key)
                 write(check, (json.dumps(result) + "\n").encode())
             return json.loads(check.read_text())
@@ -264,7 +277,7 @@ def run(args):
     jsonl(render_index, planned.values())
     cmd = [str(args.hol2mg / "bin/hol2mg"), "translate", "--export", str(export), "--sig", str(signature),
            "--mappings", ",".join(map(str, mappings)), "--profile", args.profile,
-           "--sketch-index", str(render_index), "--out", str(render_dir)]
+           "--only", "", "--sketch-index", str(render_index), "--out", str(render_dir)]
     with (args.out / "render.log").open("wb") as log:
         subprocess.run(cmd, cwd=args.hol2mg, stdout=log, stderr=subprocess.STDOUT, check=True)
     generated = {r["key"]: r for r in read_lines(render_dir / "render.jsonl")}

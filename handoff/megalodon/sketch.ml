@@ -202,6 +202,23 @@ let rec open_exists st depth node scope proof goal = function
 
 let rec render_steps st depth goal scope = function
   | [] -> goal, scope
+  | node::rest when List.mem (kind node) ["assume"; "suppose"] ->
+      attempt st node (goal,scope) (fun () ->
+        let prop = proposition st scope (term "term" node) in
+        match goal with
+        | Mg.Imp (antecedent,body) when same_target prop antecedent ->
+            assume st depth (tag st node "Hassumption") antecedent;
+            st.structure <- st.structure + 1;
+            render_steps st depth body scope rest
+        | _ ->
+            let active = match list "after" node with
+              | [after] -> proposition st scope (term "goal" after)
+              | _ -> missing "source assumption changed the goal without a single surviving branch" in
+            claim st depth (fresh st "Hconditional") (Mg.Imp (prop,active)) (fun depth ->
+              assume st depth (tag st node "Hassumption") prop;
+              ignore (render_steps st depth active scope rest);
+              admitted st depth);
+            goal,scope)
   | node::rest ->
       let result = attempt st node (goal,scope) (fun () ->
         let result = render_step st depth goal scope (rest = []) node in
@@ -234,14 +251,6 @@ and render_step st depth goal scope last node =
         hint st depth just
       end else defined_claim "Hthus" prop just;
       unchanged ()
-  | "assume" | "suppose" ->
-      let prop = next_term () in
-      (match goal with
-       | Mg.Imp (antecedent,body) when same_target prop antecedent ->
-           assume st depth (tag st node "Hassumption") antecedent;
-           st.structure <- st.structure + 1;
-           body,scope
-       | _ -> missing ("source assumption has no matching target premise: " ^ pp prop))
   | "set" ->
       let ty,variable,value = match Hol.dest_eq (term "term" node) with
         | Some data -> data | None -> missing "set step is not a definition" in
@@ -326,7 +335,16 @@ let setup st seq statement =
         assume st 0 (fresh st "Hnonempty") antecedent; nonempty rest
     | _ -> goal in
   let fvs = Hol.uniq (List.concat_map Hol.frees (seq.concl::seq.hyps)) in
-  List.fold_left (fun (goal,scope) variable -> introduce st 0 goal scope variable) (nonempty goal,[]) fvs
+  let goal,scope = List.fold_left (fun (goal,scope) variable ->
+    introduce st 0 goal scope variable) (nonempty goal,[]) fvs in
+  let source_hypothesis current hyp =
+    let expected = proposition st scope hyp in
+    match current with
+    | Mg.Imp (antecedent,body) when same_target expected antecedent ->
+        assume st 0 (fresh st "Hsource") antecedent;
+        body
+    | _ -> missing "open source hypothesis has no matching target premise" in
+  List.fold_left source_hypothesis goal seq.hyps, scope
 
 let write path content =
   let tmp = path ^ ".tmp" in
@@ -407,16 +425,7 @@ let render reg references out row =
             let goal,scope = setup st seq result.statement in
             ignore (render_steps st 0 goal scope (children proof))
           end else begin
-            if seq.hyps <> [] then begin
-              let goal,scope = setup st seq result.statement in
-              ignore (List.fold_left (fun current hyp ->
-                let expected = proposition st scope hyp in
-                match current with
-                | Mg.Imp (antecedent,body) when same_target expected antecedent ->
-                    assume st 0 (fresh st "Hsource") antecedent;
-                    body
-                | _ -> missing "open source hypothesis has no matching target premise") goal seq.hyps)
-            end;
+            if seq.hyps <> [] then ignore (setup st seq result.statement);
             hint st 0 proof
           end;
           true) in
