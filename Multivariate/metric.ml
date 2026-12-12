@@ -71675,29 +71675,57 @@ let METRIC_ARITH : term -> thm =
     let conv0 = REWR_CONV SUP_INSERT_INSERT
     and conv1 = REWR_CONV SUP_SING in
     conv1 ORELSEC (conv0 THENC REPEATC conv0 THENC TRY_CONV conv1) in
-  let MAXDIST_THM = prove
+  let MAXDIST_THM = Miz3_inline.prove
    (`!m s x y:A.
        mbounded m s /\ x IN s /\ y IN s
        ==> mdist m (x,y) =
            sup (IMAGE (\a. abs(mdist m (x,a) - mdist m (a,y))) s)`,
-    REPEAT GEN_TAC THEN INTRO_TAC "bnd x y" THEN
-    MATCH_MP_TAC (GSYM SUP_UNIQUE) THEN
-    CLAIM_TAC "inc" `!p:A. p IN s ==> p IN mspace m` THENL
-    [HYP SET_TAC "bnd" [MBOUNDED_SUBSET_MSPACE]; ALL_TAC] THEN
-    GEN_TAC THEN REWRITE_TAC[FORALL_IN_IMAGE] THEN EQ_TAC THENL
-    [INTRO_TAC "le; ![z]; z" THEN
-     TRANS_TAC REAL_LE_TRANS `mdist m (x:A,y)` THEN
-     ASM_SIMP_TAC[MDIST_REVERSE_TRIANGLE];
-     DISCH_THEN (MP_TAC o C MATCH_MP (ASSUME `y:A IN s`)) THEN
-     ASM_SIMP_TAC[MDIST_REFL; REAL_SUB_RZERO; REAL_ABS_MDIST]])
-  and METRIC_EQ_THM = prove
+    ("@binding:Multivariate/metric.ml:12341:20:__miz3_local_557027:0", {miz|!(m:(A)metric) s x y. (mbounded m s /\ x IN s /\ y IN s
+==> mdist m (x,y) =
+    sup (IMAGE (\a. abs (mdist m (x,a) - mdist m (a,y))) s)) by thenl_
+  (then_
+     (then_
+        (then_
+           (thenl_
+              (then_
+                 (then_ (then_ (REPEAT GEN_TAC) (INTRO_TAC "bnd x y"))
+                    (MATCH_MP_TAC (GSYM SUP_UNIQUE)))
+                 (CLAIM_TAC "inc"
+                    `!p:A. p IN s ==> p IN mspace m`))
+              [HYP SET_TAC "bnd" [MBOUNDED_SUBSET_MSPACE]; ALL_TAC]) GEN_TAC)
+        (REWRITE_TAC [FORALL_IN_IMAGE])) EQ_TAC)
+  [then_
+     (then_ (INTRO_TAC "le; ![z]; z")
+        (TRANS_TAC REAL_LE_TRANS `mdist m (x:A,y)`))
+     (ASM_SIMP_TAC [MDIST_REVERSE_TRIANGLE]);
+  then_
+    (DISCH_THEN ((o) MP_TAC (C MATCH_MP (ASSUME `y:A IN s`))))
+    (ASM_SIMP_TAC [MDIST_REFL; REAL_SUB_RZERO; REAL_ABS_MDIST])];
+|miz}))
+  and METRIC_EQ_THM = Miz3_inline.prove
    (`!m s x y:A.
        s SUBSET mspace m /\ x IN s /\ y IN s
        ==> (x = y <=> (!a. a IN s ==> mdist m (x,a) = mdist m (y,a)))`,
-    INTRO_TAC "!m s x y; sub sx sy" THEN EQ_TAC THEN SIMP_TAC[] THEN
-    DISCH_THEN (MP_TAC o SPEC `y:A`) THEN
-    CLAIM_TAC "x y" `x:A IN mspace m /\ y IN mspace m` THENL
-    [ASM SET_TAC []; ASM_SIMP_TAC[MDIST_REFL; MDIST_0]]) in
+    ("@binding:Multivariate/metric.ml:12356:22:__miz3_local_557738:0", {miz|!(m:(A)metric) s x y. (s SUBSET mspace m /\ x IN s /\ y IN s
+==> (x = y <=> (forall a. a IN s ==> mdist m (x,a) = mdist m (y,a))))
+proof
+  let m be (A)metric;
+  let s be A->bool;
+  let x y be A;
+  assume s SUBSET mspace m /\ x IN s /\ y IN s [hyp];
+  x = y ==> (forall a. a IN s ==> mdist m (x,a) = mdist m (y,a)) [forward] by SIMP_TAC [];
+  (forall a. a IN s ==> mdist m (x,a) = mdist m (y,a)) ==> x = y [backward]
+  proof
+    x IN mspace m /\ y IN mspace m [first] by ASM SET_TAC [], hyp;
+    now [second]
+      assume x IN mspace m [hyp2];
+      assume y IN mspace m [hyp3];
+      thus (y IN s ==> mdist m (x,y) = mdist m (y,y)) ==> x = y by ASM_SIMP_TAC [MDIST_REFL; MDIST_0], hyp, hyp2, hyp3;
+    end;
+    (y IN s ==> mdist m (x,y) = mdist m (y,y)) ==> x = y [sufficient] by CLAIM_TAC "x y" `x:A IN mspace m /\ y IN mspace m`, hyp, first, second;
+  qed by DISCH_THEN ((o) MP_TAC (SPEC `y:A`)), hyp, sufficient;
+qed by EQ_TAC, forward, backward;
+|miz})) in
   let CONJ1_CONV : conv -> conv =
     let TRUE_CONJ_CONV = REWR_CONV (MESON [] `T /\ p <=> p`) in
     fun conv -> LAND_CONV conv THENC TRUE_CONJ_CONV in

@@ -25883,8 +25883,8 @@ Multivariate/metric.ml	555382	555701	MBOUNDED_UNIONS	checked call	@binding:Multi
 Multivariate/metric.ml	555731	556009	MBOUNDED_CLOSURE_OF	checked call	@binding:Multivariate/metric.ml:12309:4:MBOUNDED_CLOSURE_OF:0	9db768a0d5c051040fcc7431cd72a69f65d42fc26e1fea06a1905753628643d3
 Multivariate/metric.ml	556042	556356	MBOUNDED_CLOSURE_OF_EQ	checked call	@binding:Multivariate/metric.ml:12317:4:MBOUNDED_CLOSURE_OF_EQ:0	2ddddc8761b2628df52475c97ea623545b59bed5422bdd7e2188480400832748
 Multivariate/metric.ml	556385	556560	MBOUNDED_SUBMETRIC	checked call	@binding:Multivariate/metric.ml:12326:4:MBOUNDED_SUBMETRIC:0	0268c28fd1febd3e640e74a3a763c76a9a3f0848bdbed5685708e028039deb3f
-Multivariate/metric.ml	557027	557715	MAXDIST_THM	original call retained		0c9fe070ad4d131932466fc4287b2faaa32dbe7708ff8777f677cdb5eef07611
-Multivariate/metric.ml	557738	558106	METRIC_EQ_THM	original call retained		6dbc4a7d208ce73a723408e70361301a4dd60988154b1ac9e72e414f3d2c5adf
+Multivariate/metric.ml	557027	557715	MAXDIST_THM	checked call	@binding:Multivariate/metric.ml:12341:20:__miz3_local_557027:0	0c9fe070ad4d131932466fc4287b2faaa32dbe7708ff8777f677cdb5eef07611
+Multivariate/metric.ml	557738	558106	METRIC_EQ_THM	checked call	@binding:Multivariate/metric.ml:12356:22:__miz3_local_557738:0	6dbc4a7d208ce73a723408e70361301a4dd60988154b1ac9e72e414f3d2c5adf
 Multivariate/metric.ml	567141	568963	COMPACT_IN_IMP_MBOUNDED	checked call	@binding:Multivariate/metric.ml:12581:4:COMPACT_IN_IMP_MBOUNDED:0	1dc9f5d25b5a3ea39e98dab6bb467688af550c08d5eeb8e673c65a423753c33a
 Multivariate/metric.ml	568999	569474	HAUSDORFF_SPACE_MTOPOLOGY	checked call	@binding:Multivariate/metric.ml:12617:4:HAUSDORFF_SPACE_MTOPOLOGY:0	ffbdf709bd8625f8b1de1d18b02c58d29e7a4a26913d2f560fdb990aea868c5b
 Multivariate/metric.ml	569503	569611	T1_SPACE_MTOPOLOGY	checked call	@binding:Multivariate/metric.ml:12627:4:T1_SPACE_MTOPOLOGY:0	eee36e3b44c9f86fed20849017ec780db36037e886df5b2762c560aac7a674c3

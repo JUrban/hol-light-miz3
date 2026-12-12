@@ -111674,7 +111674,10 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:1228:4:DERIVED_SET_SUBSET
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12300:4:MBOUNDED_UNIONS:0	m	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12309:4:MBOUNDED_CLOSURE_OF:0	m	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12317:4:MBOUNDED_CLOSURE_OF_EQ:0	m	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:12341:20:__miz3_local_557027:0	m	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:12341:20:__miz3_local_557027:0	x	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:1234:4:CLOSED_IN_DERIVED_SET:0	top	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:12356:22:__miz3_local_557738:0	m	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:123:4:OPEN_IN_TOPSPACE:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:1245:4:CLOSED_IN_INTER_CLOSURE_OF:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:1253:4:CLOSURE_OF_CLOSED_IN:0	top	1
