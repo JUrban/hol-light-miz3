@@ -6,41 +6,54 @@ index 422fc6f..f996080 100644
 -LIBSRC = lib/hol.ml lib/mg.ml lib/rewrite.ml lib/emptycase.ml lib/registry.ml lib/elab.ml lib/literal.ml lib/manifest.ml lib/emptyproof.ml lib/bridge.ml lib/proofimport.ml lib/nativeproof.ml
 +LIBSRC = lib/hol.ml lib/mg.ml lib/rewrite.ml lib/emptycase.ml lib/registry.ml lib/elab.ml lib/literal.ml lib/manifest.ml lib/emptyproof.ml lib/bridge.ml lib/proofimport.ml lib/nativeproof.ml lib/sketch.ml
 diff --git a/bin/main.ml b/bin/main.ml
-index 60b77ca..abe1325 100644
+index 60b77ca..f7769e7 100644
 --- a/bin/main.ml
 +++ b/bin/main.ml
 @@ -124,0 +125 @@ let () =
 +      let sketch_mode = opt "--sketch-index" <> None in
-@@ -127 +128,4 @@ let () =
+@@ -127 +128,14 @@ let () =
 -      let target_of c = (match List.assoc_opt c name_map with Some t -> Some t | None -> if valid_name c then Some c else None) in
 +      let target_of c = match List.assoc_opt c name_map with
 +        | Some t -> Some t
-+        | None when sketch_mode && c = "<>" -> Some "not_equal"
 +        | None -> if valid_name c then Some c else None in
-@@ -135,0 +140,2 @@ let () =
++      let rec available_symbol_name target =
++        if Mg.is_reserved target || List.mem_assoc target ex.constants ||
++           List.mem_assoc target ex.type_constructors || List.exists (fun (_, name) -> name = target) name_map
++        then available_symbol_name (target ^ "_hl")
++        else target in
++      let target_of_constant c =
++        match target_of c with
++        | None when sketch_mode ->
++            let target = if c = "<>" then "not_equal" else Literal.mg_name_of_const c in
++            Some (available_symbol_name target)
++        | name -> name in
+@@ -135,0 +150,2 @@ let () =
 +      let finite_types =
 +        if sketch_mode && not (List.mem "--no-auto" args) then Sketch.register_finite_types reg ex valid_name else [] in
-@@ -136,0 +143,4 @@ let () =
+@@ -136,0 +153,4 @@ let () =
 +        (* The sketch profile can translate the ordered iteration specification
 +           through the exported kernel definition and ordinary choice machinery. *)
 +        if sketch_mode && List.exists (fun (d : thm_record) -> d.name = "iterato") ex.basic_definitions then
 +          Hashtbl.remove reg.Registry.consts "iterato";
-@@ -143,0 +154,3 @@ let () =
+@@ -143,0 +164,3 @@ let () =
 +        let has_mapping c = match List.assoc_opt c ex.constants with
 +          | Some scheme when sketch_mode -> Registry.find_const reg c scheme <> None
 +          | _ -> Hashtbl.mem reg.Registry.consts c in
-@@ -145 +158 @@ let () =
+@@ -145 +168 @@ let () =
 -          d.name <> "" && (not (Hashtbl.mem reg.Registry.consts d.name) || has_override d.name) && not (List.mem d.name builtin)) ex.basic_definitions) in
 +          d.name <> "" && (not (has_mapping d.name) || has_override d.name) && not (List.mem d.name builtin)) ex.basic_definitions) in
-@@ -373 +386 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+@@ -165 +188 @@ let () =
+-            match target_of c with
++            match target_of_constant c with
+@@ -373 +396 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
 -      if order <> [] then begin
 +      if order <> [] || finite_types <> [] then begin
-@@ -376,0 +390,4 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+@@ -376,0 +400,4 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
 +        List.iter (fun (declaration,definitions) ->
 +          Printf.fprintf oc "// HOL Light finite datatype %s\n" declaration;
 +          List.iter (fun (name,value) -> Printf.fprintf oc "Definition %s : set := %s.\n" name (Mg.to_string value)) definitions;
 +          output_char oc '\n') finite_types;
-@@ -387,0 +405,8 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+@@ -387,0 +415,8 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
 +      (match opt "--sketch-index" with
 +       | Some index ->
 +           let seconds = match opt "--timeout" with Some s -> int_of_string s | None -> 10 in
