@@ -354,8 +354,11 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
             raise ValueError('The audited proof count differs from the selected positions')
         (output / f'hol-light-miz3-original-file-coverage-{count}.csv').write_bytes(source.read(REFERENCE + 'original-file-coverage.csv'))
         files = set()
+        prior_count = sum(map(len, old.values()))
+        prior_evidence = previous / f'hol-light-miz3-file-evidence-{prior_count}.jsonl.gz'
         with gzip.open(output / f'hol-light-miz3-file-evidence-{count}.jsonl.gz', 'wt') as report:
-            for row in evidence_rows(source, corpus, state, spans, stock, evidence_spans):
+            for row in evidence_rows(source, corpus, state, spans, stock, evidence_spans,
+                                     prior_evidence=prior_evidence if prior_evidence.is_file() else None):
                 files.add(row['file'])
                 report.write(json.dumps(row, sort_keys=True) + '\n')
         if len(files) != result['original_files']:

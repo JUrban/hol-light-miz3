@@ -423,7 +423,29 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
     return record
 
 
-def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_spans=()):
+def prior_exact_binding_positions(ledger, pin, coverage):
+    positions = defaultdict(set)
+    if ledger is None:
+        return positions
+    with gzip.open(ledger, 'rt') as stream:
+        for line in stream:
+            record = json.loads(line)
+            file = record['file']
+            if (record['source_commit'] != pin or file not in coverage or
+                    record['coverage']['original_sha256'] != coverage[file]['original_sha256']):
+                raise ValueError(f'Prior exact call evidence has a different original source for {file}')
+            for call in record['retained_literal_calls']:
+                if 'original_call_sha256' not in call:
+                    continue
+                start, end = call['original_range']
+                for binding in call.get('original_binding_positions', []):
+                    if binding['independently_checked'] or binding['outstanding_attempt_selectors']:
+                        key = file, start, end, call['original_call_sha256']
+                        positions[key].add((binding['line'], binding['byte_column'], binding['name']))
+    return positions
+
+
+def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_spans=(), *, prior_evidence=None):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
         raise ValueError('The source release and proof corpus have different original revisions')
@@ -478,8 +500,9 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
                             if row['placement'] in ('original call retained', 'overlaps a checked replacement')),
                            lambda row: row['file'])
     positions, enclosing = call_binding_positions(spans, evidence_spans)
+    earlier_positions = prior_exact_binding_positions(prior_evidence, pin, coverage)
     checked = {}
-    if positions:
+    if positions or earlier_positions:
         for proof in table(corpus, 'proof-index.tsv'):
             checked.setdefault(proof['selector'], proof)
     by_position = selector_positions(checked)
@@ -569,7 +592,16 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
             if site['placement'] == 'overlaps a checked replacement':
                 call['placement'] = site['placement']
                 call['embedded_replacement_selectors'] = site['selectors'].split('|')
-            bindings = [binding_evidence(*position) for position in sorted(positions.get((file, start, end), ()))]
+            direct = positions.get((file, start, end), set())
+            key = file, start, end, call.get('original_call_sha256')
+            carried = earlier_positions.get(key, set()) - direct
+            bindings = [binding_evidence(*position) for position in sorted(direct)]
+            # Keep parser locations from the preceding edition when this
+            # corpus still contains the original proof or attempt they link.
+            for position in sorted(carried):
+                evidence = binding_evidence(*position)
+                if evidence['independently_checked'] or evidence['outstanding_attempt_selectors']:
+                    bindings.append(evidence)
             if bindings:
                 call['original_binding_positions'] = bindings
             if missed := local_attempts.get((file, start)):
@@ -616,11 +648,13 @@ if __name__ == '__main__':
     parser.add_argument('--spans', type=Path, help='original parser spans for linking retained calls to archived bindings')
     parser.add_argument('--evidence-spans', type=Path, action='append', default=[],
                         help='additional original parser spans for the file evidence ledger')
+    parser.add_argument('--prior-evidence', type=Path, help='previous audited file evidence ledger')
     parser.add_argument('--file', help='emit the evidence for one original file')
     args = parser.parse_args()
     count = 0
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
-        for row in evidence_rows(source, corpus, args.state, args.spans, args.stock, args.evidence_spans):
+        for row in evidence_rows(source, corpus, args.state, args.spans, args.stock, args.evidence_spans,
+                                 prior_evidence=args.prior_evidence):
             if args.file is None or args.file == row['file']:
                 print(json.dumps(row, sort_keys=True))
                 count += 1
