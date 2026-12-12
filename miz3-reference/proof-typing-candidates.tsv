@@ -1946,6 +1946,7 @@ Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:
 Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	0	963	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16792:4:HOMOTOPIC_ON_CLOPEN_UNIONS:0	0	630	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	0	570	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:9918:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL:0	0	422	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
 Tutorial/all.ml	@binding:Tutorial/all.ml:1743:4:KOCHEN_SPECKER_LEMMA:0	0	361	
@@ -1964,9 +1965,11 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_M
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23736:20:__miz3_local_1205955:0	0	217	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	0	215	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:7805:4:PERRON_FROBENIUS:0	0	212	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:19259:4:HAS_BOUNDED_VARIATION_ON_INTERIOR:0	0	198	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:22899:4:CARATHEODORY_CONFORMAL_EXTENSION_LEMMA:0	0	193	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	0	190	
 EC/jacobian.ml	@binding:EC/jacobian.ml:257:4:JACOBIAN_CURVE_ADD:0	0	181	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:7793:4:MONOTONE_CONVERGENCE_INTERVAL:0	0	179	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:46:FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT:0	0	178	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3068:4:HOMOTOPIC_ON_NEIGHBOURHOOD_INTO_ANR:0	0	175	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:24:BAIRE_INDICATOR_DELTA:0	0	175	
@@ -1991,6 +1994,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:706:4:SIMPLY_CONNECTED_
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:88:4:SINGLETON_GROUP:0	0	140	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4764:4:HOMOLOGY_EXACTNESS_AXIOM_2:0	0	140	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2627:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_SIMPLE:0	0	138	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:1803:4:INTERVAL_BISECTION_STEP:0	0	137	
 WZ/wz.ml	@binding:WZ/wz.ml:319:4:COUNTABLE_RATPOLY:0	0	137	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:8301:4:FASHODA_INTERLACE:0	0	135	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17749:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	0	134	
@@ -2131,6 +2135,8 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18512:5:SIMPLY_CONNECTED_
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18513:5:SIMPLY_CONNECTED_EQ_BIHOLOMORPHIC_TO_DISC:0	0	57	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18514:5:SIMPLY_CONNECTED_EQ_HOMEOMORPHIC_TO_DISC:0	0	57	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:561:4:EULER_ROTATION_THEOREM_GEN:0	0	57	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:24491:4:ARC_LENGTH_REPARAMETRIZATION:0	0	57	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:651:4:PARTIAL_DIVISION_EXTEND_1:0	0	57	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:435:4:ISTOPOLOGY_SUBTOPOLOGY:0	0	57	
 100/independence.ml	@binding:100/independence.ml:673:4:TARSKI_AXIOM_9_NONEUCLIDEAN:0	0	56	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5141:4:NEGLIGIBLE_CIRCULAR_CONE_0:0	0	56	
@@ -2319,6 +2325,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:2191:4:CONVEX_ON_COMPOSE_
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:2454:4:HAS_DERIVATIVE_SQNORM_AT:0	0	34	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5913:4:HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS:0	0	34	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6017:4:TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION:0	0	34	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:10421:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE:0	0	34	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:16824:4:BANACH_SPROPERTY_IMP_FINITE_PREIMAGES:0	0	34	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35515:4:FSIGMA_PREIMAGE_CARD_GE:0	0	34	
 Probability/clt.ml	@binding:Probability/clt.ml:10006:4:GENERAL_WEAK_CONVERGENCE_CONVERGENT:0	0	34	
@@ -2328,6 +2335,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:16525:4:GROUP_EXACTNESS_M
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4824:4:INTEGRAL_DOMAIN_DIVIDES_MUL_SELF:0	0	33	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10525:4:CLOSED_INTERVAL_AS_CONVEX_HULL:0	0	33	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:2087:4:DIMENSION_RELATIVE_FRONTIER_NONDENSE_OPEN:0	0	33	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:24625:4:SHORTEST_PATH_EXISTS_GEN:0	0	33	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6161:4:RETRACTION_MAPS_SUBTOPOLOGIES:0	0	33	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31404:4:BAIRE_COMPOSE_CONTINUOUS:0	0	33	
 100/transcendence.ml	@binding:100/transcendence.ml:3252:4:POWSER_MUL_0:0	0	32	
@@ -2359,6 +2367,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:15710:4:BLOCH_LEMMA:0	0	3
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:614:4:HAS_DERIVATIVE_WITHIN_REFLECT:0	0	31	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:10553:4:INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE:0	0	31	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4951:4:HOMOLOGY_EXCISION_AXIOM:0	0	31	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:4076:4:NEGLIGIBLE_STANDARD_HYPERPLANE:0	0	31	
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1486:4:LSPACE_APPROXIMATE_BOUNDED:0	0	31	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:16164:4:LUZIN_SIGMA_NESTED:0	0	31	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:14297:4:SEPARATED_BETWEEN_UNION:0	0	31	
@@ -2647,6 +2656,7 @@ Library/words.ml	@binding:Library/words.ml:8748:16:__miz3_local_369574:0	0	20
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:4327:4:AR_FROM_UNION_AND_INTER_LOCAL:0	0	20	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:4356:4:ANR_FROM_UNION_AND_INTER_LOCAL:0	0	20	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5452:4:VOLUME_BALL_WEDGE:0	0	20	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:14935:4:EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_LE:0	0	20	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:483:4:DIVISION_OF_TRIVIAL:0	0	20	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:14212:4:CONNECTED_IN_CARTESIAN_PRODUCT:0	0	20	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:22447:4:PATH_CONNECTED_IN_CARTESIAN_PRODUCT:0	0	20	
@@ -2846,6 +2856,7 @@ Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:2303:4:HAS_DERI
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2734:4:ORTHOGONAL_MATRIX_MUL:0	0	16	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4726:12:__miz3_local_220961:0	0	16	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:929:4:SIMPLEX_MAP_ID_GEN:0	0	16	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:24981:4:SIMPLE_PATH_LENGTH_MINIMAL:0	0	16	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:11326:4:MEASURABLE_ON_PREIMAGE_ORTHANT_LT_DENSE:0	0	16	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:23554:4:NORMAL_SPACE_ALT:0	0	16	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30958:4:TOTALLY_BOUNDED_IN_CAUCHY_CONTINUOUS_IMAGE:0	0	16	
@@ -3095,6 +3106,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4363:4:COPLANAR_AZIM_
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:7168:4:DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS:0	0	13	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23923:4:RECTIFIABLE_PATH_LINEPATH:0	0	13	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3070:4:NEUTRAL_LIFTED:0	0	13	
+Multivariate/integration.ml	@binding:Multivariate/integration.ml:5626:4:HAS_INTEGRAL_TWIDDLE:0	0	13	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:8023:4:MONOTONE_CONVERGENCE_INCREASING:0	0	13	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:12752:4:BOREL_MEASURABLE_IMP_MEASURABLE_ON:0	0	13	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5690:4:MEASURE_SEMICONTINUOUS_WITH_HAUSDIST_BOUND:0	0	13	

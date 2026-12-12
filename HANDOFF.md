@@ -134,7 +134,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,455 independently checked proofs across 459 original files and has 448 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 321 embedded sequents in `Multivariate/determinants.ml`. [Download the 47,455-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47455).
+The latest source edition embeds 47,477 independently checked proofs across 459 original files and has 448 complete-file receipts. It adds 22 proofs. The original loading contexts returned the rewritten files after checking 885 embedded sequents in `Multivariate/integration.ml`. [Download the 47,477-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47477).
+
+The prior source edition embeds 47,455 independently checked proofs across 459 original files and has 448 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 321 embedded sequents in `Multivariate/determinants.ml`. [Download the 47,455-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47455).
 
 The prior source edition embeds 47,453 independently checked proofs across 459 original files and has 448 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 35 embedded sequents in `Multivariate/paracompact.ml`. [Download the 47,453-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47453-multivariate-paracompact-original-prerequisites-ranked-typing-warm-ordinary-driver).
 

@@ -308,7 +308,7 @@ Multivariate/flyspeck.ml	283	26	25	1288	909	336039
 Multivariate/gamma.ml	92	15	15	1779	970	380654
 Multivariate/geom.ml	104	11	11	214	463	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
-Multivariate/integration.ml	863	116	101	5239	1514	740481
+Multivariate/integration.ml	885	137	122	8782	1587	1467470
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	756	113	112	11565	2381	1698261
 Multivariate/metric.ml	2462	235	226	12571	1033	2117213
