@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-098.zip` preserves 140 independently checked Moretop proofs and the last 49 independently checked Degree proofs from the complete 388-binding pass. It also preserves the eager choice lemma from `Examples/mizar.ml`, the declarative power-of-a-point proof in `100/chords.ml`, 24 Topology and 12 group and ring proof rechecks with fewer type annotations, and the original standalone Canal loader failure at `MEASURABLE_ON_CONST`.
+
 Checkpoint part `native-097.zip` preserves the last 2 independently checked proofs from the first complete Cauchy pass and 44 more independently checked Fifteen Theorem proofs. The Cauchy pass records outcomes for all 484 original bindings and 465 independently checked proofs.
 
 Checkpoint part `native-096.zip` preserves 47 more independently checked Degree proofs. It also records the original source ranges, loader signatures, and reproduction commands for three proof generators in `Library/records.ml`.

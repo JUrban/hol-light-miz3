@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1187,
-  "member_count": 12004,
+  "raw_archives": 1197,
+  "member_count": 12015,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -526,6 +526,11 @@
       "file": "native-097.zip",
       "bytes": 99467,
       "sha256": "e11c47e7255c02912910d7caed0c6eac6f051fa079378a5b205b628250c25079"
+    },
+    {
+      "file": "native-098.zip",
+      "bytes": 1123117,
+      "sha256": "ffa0845b60e16fa669cd6f6f22cdc6cda456ee2f740984722b267cfb46d67825"
     }
   ],
   "migration_checkpoint": {
@@ -2012,6 +2017,43 @@
         "Autoformalization/fifteen_theorem": {
           "archives": 1,
           "independently_checked_positions": 44
+        }
+      }
+    },
+    {
+      "part": "native-098.zip",
+      "native_runs": {
+        "source/Multivariate/degree.ml": {
+          "archives": 2,
+          "independently_checked_positions": 49
+        },
+        "source/Multivariate/moretop.ml": {
+          "archives": 1,
+          "independently_checked_positions": 140
+        },
+        "source/Multivariate/topology.ml": {
+          "archives": 1,
+          "independently_checked_positions": 24
+        },
+        "source/Library/grouptheory.ml": {
+          "archives": 1,
+          "independently_checked_positions": 6
+        },
+        "source/Library/ringtheory.ml": {
+          "archives": 1,
+          "independently_checked_positions": 6
+        },
+        "100/chords": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "Examples/mizar": {
+          "archives": 2,
+          "independently_checked_positions": 1
+        },
+        "source/Multivariate/canal.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
         }
       }
     }
