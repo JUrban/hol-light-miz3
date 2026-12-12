@@ -1085,7 +1085,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pick.ml	72744	73608	DISTINGUISHING_ROTATION_EXISTS_PAIR	checked call	@binding:100/pick.ml:1447:4:DISTINGUISHING_ROTATION_EXISTS_PAIR:0	a5ec16cec9b63cce6a5fa96f23b2d9f3a3f4be0aeac7468978af9ec70da69798
 100/pick.ml	73649	75100	DISTINGUISHING_ROTATION_EXISTS	checked call	@binding:100/pick.ml:1467:4:DISTINGUISHING_ROTATION_EXISTS:0	c39f84aface8e1ab54d992cab585a7e0cefce48092655936eec5d91b188c7398
 100/pick.ml	75149	76190	DISTINGUISHING_ROTATION_EXISTS_POLYGON	checked call	@binding:100/pick.ml:1495:4:DISTINGUISHING_ROTATION_EXISTS_POLYGON:0	5a0beb2482fe569870b620ead6a895516d3f73f2fcbfed4c9ea0b55a25b0fe2f
-100/pick.ml	76461	154747	POLYGON_CHOP_IN_TWO	overlaps a checked replacement	@binding:100/pick.ml:1532:22:__miz3_local_76969:0	14ee010b670b2dd17a17c15bcae4489aacb99a06d75baf8eefb415647ee92770
+100/pick.ml	76461	154747	POLYGON_CHOP_IN_TWO	checked call	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	14ee010b670b2dd17a17c15bcae4489aacb99a06d75baf8eefb415647ee92770
 100/pick.ml	76969	77969	POLYGON_CHOP_IN_TWO/between_lemma	checked call	@binding:100/pick.ml:1532:22:__miz3_local_76969:0	965775ad9428ab400d844edb179c45d3292e89a151f1e7e0c04ce77fa9ed92b2
 100/pick.ml	155003	186720	PICK	checked call	@binding:100/pick.ml:3079:4:PICK:0	c3f138880a7ab064725270d9f031f0b4599405972faacee95de83b05c7a714ec
 100/piseries.ml	670	809	REAL_LE_1_POW2	checked call	@binding:100/piseries.ml:16:4:REAL_LE_1_POW2:0	a0f68787f858c6816606e3a9cd5243deafaed4e629b2cb8c6dd5ff84dabe59db

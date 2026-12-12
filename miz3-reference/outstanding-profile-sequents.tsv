@@ -1184,7 +1184,6 @@ Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:985:4:AFF_GT_1_2:0	0cffb
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:995:4:AFF_GT_2_1:0	5867884e96304bd118e884c02615a186
 Examples/borsuk	@binding:Examples/borsuk.ml:12:4:THEOREM_1:0	94578ec7c15522ae8abd41008f780eb0
 Examples/division_algebras	@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	4dc4be4b6d719d49bb0112f26c903340
-100/pick	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	ba21a43a96f595afe12da0f0931332b7
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:17151:4:TERNARY_DISC10_TYPE6_SPECIAL:0	cb33198bd0a8fd41009194cd7dccd1b1
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:18408:4:TERNARY_DISC5_SECOND:0	ac7785263b75f96ad1b8d889301e00e2
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:21508:4:TERNARY_DISC7_TYPE1:0	76c14065a2847b810a0865fd38a4889a

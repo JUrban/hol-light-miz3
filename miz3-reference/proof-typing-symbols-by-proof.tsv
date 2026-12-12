@@ -4670,6 +4670,7 @@ file	selector	symbol	count
 100/pick.ml	@binding:100/pick.ml:148:4:FINITE_BOUNDED_INTEGER_POINTS:0	x	8
 100/pick.ml	@binding:100/pick.ml:148:4:FINITE_BOUNDED_INTEGER_POINTS:0	s	1
 100/pick.ml	@binding:100/pick.ml:1495:4:DISTINGUISHING_ROTATION_EXISTS_POLYGON:0	p	2
+100/pick.ml	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	p	1
 100/pick.ml	@binding:100/pick.ml:1532:22:__miz3_local_76969:0	a	1
 100/pick.ml	@binding:100/pick.ml:15:4:COLLINEAR_IMP_NEGLIGIBLE:0	s	1
 100/pick.ml	@binding:100/pick.ml:163:4:FINITE_TRIANGLE_INTEGER_POINTS:0	a	1
