@@ -242,6 +242,8 @@ On Linux, put `dmtcp_launch`, `dmtcp_command`, and `dmtcp_restart` on `PATH` and
 
 The cache keeps images for each compatible checkout, ordered dependency sequence, and loading profile. It records startup digests, the dependency-load receipt, and capture timings beside the image. A retry whose source prefix changes a loaded dependency uses a fresh HOL load. Set `MIZ3_DMTCP_REBUILD=1` for an explicit refresh. An image that fails to restore is retained with its failure record, and the next retry rebuilds it. Keep the DMTCP installation, HOL checkout, and cache at stable paths across restarts.
 
+Independent runs can restore the same image concurrently. Each restore holds the image lock until HOL switches to its private request loop, then releases it while proof work proceeds. The `restart-*` directory beside the image contains that run's `restart.log`. Choose concurrency using the combined measured memory of the restored workers and their children.
+
 For short retries that require a saved image, set `MIZ3_DMTCP_REUSE_ONLY=1` with `MIZ3_DMTCP_CACHE`. The runner reports a missing or unusable checkpoint before starting a fresh dependency load. This flag applies to ordinary workers that request a checkpoint. Instrumented workers still load their own context.
 
 If the checkout now has newer cache startup helpers, put the original `miz3_shared_context.ml` or `miz3_source_expression.ml` bytes in a separate directory and set `MIZ3_DMTCP_STARTUP_DIR` to that directory. The supplied bytes select the existing image without modifying the checkout. The runner still stages the requested proof-checking runtime, and this setting requires a matching saved checkpoint.

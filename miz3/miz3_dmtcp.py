@@ -9,6 +9,7 @@ import platform
 import shutil
 import signal
 import subprocess
+import tempfile
 import time
 
 from run_hol_miz3 import ml_string
@@ -118,20 +119,33 @@ class DmtcpHOL:
                 self.retire(record)
                 raise RuntimeError(f'Incomplete DMTCP image {image}')
             self.request.unlink(missing_ok=True)
-            resumed = self.context / 'resumed'
-            resumed.unlink(missing_ok=True)
-            self.log = (self.context / 'restart.log').open('ab')
+            # The saved dispatcher polls a fixed path inside the image. Move
+            # it to a private request loop before releasing the image lock.
+            run = Path(tempfile.mkdtemp(prefix='restart-', dir=self.context))
+            resumed = run / 'resumed'
+            request = run / 'request.ml'
+            active = run / 'active.ml'
+            (run / 'tmp').mkdir()
+            self.log = (run / 'restart.log').open('wb')
             started = time.monotonic()
             self.process = subprocess.Popen(
                 [self.bin / 'dmtcp_restart', '--new-coordinator', '--coord-port', '0', image],
-                cwd=root, env=self.env, stdin=subprocess.DEVNULL, stdout=self.log,
+                cwd=root, env=dict(self.env, DMTCP_TMPDIR=str(run / 'tmp')), stdin=subprocess.DEVNULL, stdout=self.log,
                 stderr=subprocess.STDOUT)
             try:
-                self.send(f'let () = close_out (open_out {ml_string(resumed)});;')
+                self.send(
+                    f'let () = Stdlib.close_out (Stdlib.open_out {ml_string(resumed)}); '
+                    'try while true do '
+                    f'if Sys.file_exists {ml_string(request)} then (Sys.rename {ml_string(request)} {ml_string(active)}; '
+                    f'try loadt {ml_string(active)} with ex -> Stdlib.prerr_endline (Printexc.to_string ex)) '
+                    'else Unix.sleepf 0.1 done with ex -> '
+                    'Stdlib.prerr_endline (Printexc.to_string ex); Stdlib.exit 1;;')
                 await_file(resumed, self.process, timeout=180)
             except (OSError, RuntimeError):
                 self.retire(record)
                 raise
+            self.request = request
+            self.lock.close()
             print(f'Restarted HOL from {image} in {time.monotonic() - started:.2f} seconds', flush=True)
         except BaseException:
             if self.process is not None and self.process.poll() is None:

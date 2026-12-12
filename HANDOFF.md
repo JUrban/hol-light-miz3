@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-083.zip` preserves the first 42 independently checked Cauchy proofs and their original sequents. The rewritten Cauchy file still needs its whole-file check.
+
 Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-curve proofs from the structural `EC/make.ml` prefix. Twelve complete source files account for 163 of those proofs. The original structural driver reached the other two in the prefix of `EC/computegroup.ml`.
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
@@ -393,6 +395,10 @@ On the recovery host, the DMTCP installation and process images are under `/proj
 For an entry that starts in a fresh HOL session, use `--entry-bindings-only --ordinary-shared-parent` to fork both proof workers from a checkpoint of the core. The first core checkpoint on the recovery host took about 102 seconds to load and restored in 0.5 seconds.
 
 The original real-analysis image in `dmtcp/realanalysis` took 2,568 seconds to load and 4.2 seconds to save. It restored in 2.7 seconds for the complete Lp-spaces file check. The determinant image in `dmtcp/cache/determinants-29504a294379d0f48fec` took 380 seconds to load and restored in 0.6 seconds for the WLOG example check. Each directory has a `checkpoint.json` with its exact context and image size. The images use the saved host paths and OCaml executable.
+
+The Cauchy checkpoint includes `Library/binomial.ml`, `Library/iter.ml`, and `Multivariate/moretop.ml` in their original order. Its initial load took 2,519 seconds and its first restore took 2.61 seconds. The degree checkpoint extends the saved homology dependency context with the original homology and polytope files. The Jordan checkpoint stops immediately before the final article load in `Jordan/make.ml` and restored in 0.60 seconds.
+
+Two independent workers restored the same ring theory image in 6.72 and 1.00 seconds while both sessions stayed live. Each forked a reader that returned the same original `RING_SUM_SWAP` conclusion, and the second worker retained its session after the first exited.
 
 Use the [CSDP package receipt](handoff/evidence/csdp-noble-packages.json) to reproduce the external solver for `Examples/sos.ml` on Ubuntu 24.04. The smoke problem checks that the solver loads and returns the expected objective. Use one proof worker per SOS producer because the original solver code uses a shared `param.csdp` within that producer’s scratch directory.
 
