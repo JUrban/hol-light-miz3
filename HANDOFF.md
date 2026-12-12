@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-124.zip` preserves the automatic exports and original sequents for the ranked Gamma and PNT proofs, plus the failed complete Apéry recheck. The [replay records](handoff/evidence/gamma-and-pnt-ranked-typing-replays.json) identify the exact rewritten source receipts and the Apéry process exit after 47 matched sequents.
+
 Checkpoint part `native-123.zip` preserves seven automatic Topology proofs and their independently matched HOL sequents. Six smaller proofs were installed and all 2,443 embedded sequents matched during the complete original-file replay. The [ranked typing comparison](handoff/evidence/topology-ranked-typing-replay.json) records the six changes and the automatic candidate for the manually edited homeomorphism theorem.
 
 Checkpoint part `native-122.zip` preserves seven independently checked proofs recovered from saved Gamma and PNT exports, eight automatically generated quaternion calculation proofs, and 23 native multivariate Taylor proofs. It includes the Cubedissection checker compilation probe with a larger native stack. The [Apéry replay receipt](handoff/evidence/apery-sigma-original-context-direct-replay.json) records the successful repeat through `SIGMA_DEF`.

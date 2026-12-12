@@ -1,0 +1,192 @@
+{
+  "before_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47184-topology-ranked-typing-current-direct",
+  "checkpoint": "native-124.zip",
+  "full_apery_attempt": {
+    "archive": "apery-original-complete-stack-safe-lexer/archives/complete-recheck.zip",
+    "archive_sha256": "21ec74fdf4a0376855d50643bfcc7699961d2de23a8ead9c2e383273e8850a2b",
+    "exit_code": -11,
+    "file": "Examples/apery.ml",
+    "last_printed_binding": "bdry_cert_eq",
+    "matched_sequents": 47,
+    "source_metadata": {
+      "files": {
+        "Examples/apery.ml": "d36c719d1d4b9daada94e69309c05ffa97646f0098c81c6ad74e8c00972fc9b3"
+      },
+      "loads": [
+        "Examples/apery.ml"
+      ],
+      "original_source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+      "shared_needs_in_order": [
+        "Multivariate/cauchy.ml",
+        "100/pnt.ml"
+      ],
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    },
+    "whole_file_returned": false
+  },
+  "importer_commit": "e88d32eefa50b4d9124ef43c9cedf1998c3551ff",
+  "ranked_typing_replays": [
+    {
+      "archive": "multivariate-gamma-original-prerequisites-ranked-typing-current-exporter/archives/0e1c2d750b517b0da589.zip",
+      "candidates": [
+        {
+          "automatic_candidate": {
+            "bytes": 32563,
+            "explicit_type_annotations": 0,
+            "sha256": "c7328782dbaf93ee561d37501ce421fd1d4c3c9899afbca262103d9eee0b709a"
+          },
+          "before": {
+            "bytes": 21474,
+            "explicit_type_annotations": 210,
+            "sha256": "9da7b290f9a19882feadfdffdc63a10bd1b42510e6f31fa66679b72a350b7d48"
+          },
+          "selected": true,
+          "selector": "@binding:Multivariate/gamma.ml:15:4:EULER_MASCHERONI:0",
+          "sequent_sha256": "4fb422a9f78b6d2923449db39ede297c8d6e570ecc16f91c884bb8ae17ee70c8"
+        },
+        {
+          "automatic_candidate": {
+            "bytes": 360632,
+            "explicit_type_annotations": 0,
+            "sha256": "30974c67290965742999d8d48f2aedb5ddddd8e3635c818039d9eaf6135f44e6"
+          },
+          "before": {
+            "bytes": 377897,
+            "explicit_type_annotations": 658,
+            "sha256": "a4ac3dbd06c4ea1c90b0d3319f8f294195bb964600f0424bfe5db176e2f9cfca"
+          },
+          "selected": true,
+          "selector": "@binding:Multivariate/gamma.ml:290:11:COMPLEX_DIFFERENTIABLE_AT_LGAMMA:0",
+          "sequent_sha256": "cf8e43ac9ac87167700b69db10ec24ff932fe8990bc75d1fde3fe99aad464e17"
+        },
+        {
+          "automatic_candidate": {
+            "bytes": 360952,
+            "explicit_type_annotations": 0,
+            "sha256": "d609f2482a9727750d55bfa8ade92fd7fd7e3ed668328f9748aa5d2ea864fad2"
+          },
+          "before": {
+            "bytes": 378217,
+            "explicit_type_annotations": 658,
+            "sha256": "f2226479f23bf7123325ff44f11c5e215ae9942a6df572e5f538dfb2d08dc470"
+          },
+          "selected": true,
+          "selector": "@binding:Multivariate/gamma.ml:290:4:LGAMMA:0",
+          "sequent_sha256": "c79f2049dafe5898849a65a67c63b744e9bba5159e25c05c2578c973ee476804"
+        },
+        {
+          "automatic_candidate": {
+            "bytes": 23893,
+            "explicit_type_annotations": 691,
+            "sha256": "c6676d80691b2f41c457c836bfb7b15631f109655850b7eced8d73732bfde2e2"
+          },
+          "before": {
+            "bytes": 23893,
+            "explicit_type_annotations": 691,
+            "sha256": "c6676d80691b2f41c457c836bfb7b15631f109655850b7eced8d73732bfde2e2"
+          },
+          "selected": false,
+          "selector": "@binding:Multivariate/gamma.ml:810:4:CGAMMA_1:0",
+          "sequent_sha256": "fdf6d8c8d6afcc7eecbab0d83d0fa8088819bde4952125081ecf2690d3cb0276"
+        }
+      ],
+      "file": "Multivariate/gamma.ml",
+      "matched_sequents": 78,
+      "original_dependencies": [
+        "Multivariate/cauchy.ml"
+      ],
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47184-multivariate-gamma-original-prerequisites-ranked-typing-current-exporter",
+      "source_sha256": "11b8cfec89c61fdfdd1716650bf2cd9a8910a8224ca529f40426c326021120f7"
+    },
+    {
+      "archive": "100-pnt-original-prerequisites-ranked-typing-current-exporter/archives/95485042123b6a456b7b.zip",
+      "candidates": [
+        {
+          "automatic_candidate": {
+            "bytes": 1475681,
+            "explicit_type_annotations": 0,
+            "sha256": "3f0cdb801dd0bdc9a1fcac064177bd20636501dea1565c9455acf938ba4ffc36"
+          },
+          "before": {
+            "bytes": 1503036,
+            "explicit_type_annotations": 1064,
+            "sha256": "640666a2b97d9b589997822538b8ea228d742af861df06ee36d0b088cef3ce85"
+          },
+          "selected": true,
+          "selector": "@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0",
+          "sequent_sha256": "9391f0238e477a04a791eacaf4576162c42950d09a08f8a385c757a9f67a56f2"
+        },
+        {
+          "automatic_candidate": {
+            "bytes": 7725,
+            "explicit_type_annotations": 0,
+            "sha256": "f8141ad787cc716401aa09efdb3104d8aa08af47301b2f04d92f9c20c0473528"
+          },
+          "before": {
+            "bytes": 33718,
+            "explicit_type_annotations": 913,
+            "sha256": "4423b9464a060df2ebe35134e0310ce89fd98f6287d77463a901d71479ea789c"
+          },
+          "selected": true,
+          "selector": "@binding:100/pnt.ml:234:4:NEARZETA_CONVERGES_LEMMA:0",
+          "sequent_sha256": "c3db28e1623672cb11df001ec9899a71a1628d265bb4fecd3e0df9534fd0ec0b"
+        },
+        {
+          "automatic_candidate": {
+            "bytes": 350133,
+            "explicit_type_annotations": 0,
+            "sha256": "664bd12dd59ce4519edd7be9218135be3c3e0031420ddb7f7fbeeaf0d53ad3fe"
+          },
+          "before": {
+            "bytes": 350133,
+            "explicit_type_annotations": 0,
+            "sha256": "664bd12dd59ce4519edd7be9218135be3c3e0031420ddb7f7fbeeaf0d53ad3fe"
+          },
+          "selected": false,
+          "selector": "@binding:100/pnt.ml:3932:4:PNT:0",
+          "sequent_sha256": "ff5a894d875a18c7eed9aeffa9bd91b93f438508bb5498e76afec5d4a92051b1"
+        },
+        {
+          "automatic_candidate": {
+            "bytes": 4609,
+            "explicit_type_annotations": 0,
+            "sha256": "e56c88eedfd46e5d1325004e69b5028ff29ca87c6d760c544ec8720b65832837"
+          },
+          "before": {
+            "bytes": 33761,
+            "explicit_type_annotations": 1009,
+            "sha256": "193003c45f69dfd0e94124d12ad679dba1fa2ddec624ee0d4932e09abe7a0793"
+          },
+          "selected": true,
+          "selector": "@binding:100/pnt.ml:483:4:NEARZETA_CONVERGES:0",
+          "sequent_sha256": "13487f6685b9a0fb528e1bf29e961c02b0e2700ce34768ce54719cf1cb0b6bd4"
+        },
+        {
+          "automatic_candidate": {
+            "bytes": 6078,
+            "explicit_type_annotations": 0,
+            "sha256": "fe07a97a85d2d69732ad9300d905b902a43cc3ed16e114bb58b7c5d1f499ed80"
+          },
+          "before": {
+            "bytes": 30275,
+            "explicit_type_annotations": 872,
+            "sha256": "19b051a53ac8846556329f2a551d324225b6414ba82726f8be4be4877235db78"
+          },
+          "selected": true,
+          "selector": "@binding:100/pnt.ml:757:4:SUMS_GAMMA:0",
+          "sequent_sha256": "e99afc0ad216b4b2a7f7b42388509362057e2ba3327290d1f441c2ea79dcbdae"
+        }
+      ],
+      "file": "100/pnt.ml",
+      "matched_sequents": 74,
+      "original_dependencies": [
+        "Multivariate/cauchy.ml",
+        "Library/pocklington.ml",
+        "Examples/mangoldt.ml"
+      ],
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47184-100-pnt-original-prerequisites-ranked-typing-current-exporter",
+      "source_sha256": "8c5c41a10e046f27935b2a63a8e954135284da095812fca8b2d51ae0fb9aa5f5"
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
