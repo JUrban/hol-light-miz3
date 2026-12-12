@@ -286,10 +286,12 @@ module Miz3_binding_log = struct
     | Pexp_let(_,_,body) | Pexp_constraint(body,_) -> initializer_result body
     | _ -> expr
 
-  let returns_definition_with_witness expr =
+  let rec returns_definition_with_witness expr =
     match Miz3_source_expression.call (initializer_result expr) [] with
     | ("new_type_definition" | "new_basic_type_definition"),[_;_;_] -> true
     | "new_specification",[_;_] -> true
+    | ("REWRITE_RULE" | "PURE_REWRITE_RULE" | "ONCE_REWRITE_RULE"),[_;definition] ->
+        returns_definition_with_witness definition
     | _ -> false
 
   let returns_composed_conversion expr =
