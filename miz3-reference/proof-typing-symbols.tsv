@@ -1,9 +1,9 @@
 symbol	count
-x	558134
+x	558158
 real_of_num	215119
 n	196962
 y	178416
-s	173867
+s	173868
 i	171985
 f	167579
 p	150656
@@ -371,8 +371,8 @@ interval_lowerbound	1478
 orthogonal	1477
 int_abs	1475
 subring_generated	1475
+vector	1475
 rational	1472
-vector	1470
 sup	1460
 t0	1452
 convex	1441

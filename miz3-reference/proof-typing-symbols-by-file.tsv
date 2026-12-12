@@ -427,6 +427,9 @@ file	symbol	count
 100/combinations.ml	NUMERAL	1
 100/combinations.ml	_0	1
 100/combinations.ml	binom	1
+100/constructible.ml	x	24
+100/constructible.ml	vector	5
+100/constructible.ml	s	1
 100/cosine.ml	A	118
 100/cosine.ml	real_of_num	115
 100/cosine.ml	B	109

@@ -6,6 +6,8 @@ See the [migration report](handoff/REPORT.md) for audited coverage, proof automa
 
 ## Migration checkpoint
 
+Checkpoint part `native-107.zip` preserves 62 independently checked proofs. It includes all 39 Constructible proofs from the run that compiled the checker before the article bound `length`, and 23 more Dirichlet proofs from the original prerequisites. It also retains the original signatures and source ranges for three record theorem generators.
+
 Checkpoint part `native-106.zip` preserves 130 independent checks. It adds the last 33 Fifteen Theorem checks, all 48 newly exported Words proofs, 47 Apéry prefix checks, and the first two Dirichlet checks. The part retains the first Constructible checker-startup failure, the Dirichlet exporter interruption, and the original runtime signatures for the five remaining Words theorem generators.
 
 Checkpoint part `native-105.zip` preserves 361 independent Jordan checks, 38 more Fifteen Theorem checks, and two original Apéry prefix attempt records. The Jordan archive includes the exact driver prefix and the recorded treatment of the historical refinement tactics.
@@ -56,7 +58,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 43,875 independently checked proofs across 433 original files and has 414 complete-file receipts. It adds 17 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `100/dirichlet.ml`. [Download the 43,875-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43875).
+The latest source edition embeds 43,914 independently checked proofs across 434 original files and has 415 complete-file receipts. It adds 39 proofs. The original loading contexts returned the rewritten files after checking 39 embedded sequents in `100/constructible.ml`. [Download the 43,914-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43914).
+
+The prior source edition embeds 43,875 independently checked proofs across 433 original files and has 414 complete-file receipts. It adds 17 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `100/dirichlet.ml`. [Download the 43,875-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43875).
 
 The prior source edition embeds 43,858 independently checked proofs across 433 original files and has 414 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2 embedded sequents in `100/dirichlet.ml`. [Download the 43,858-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43858).
 
@@ -606,7 +610,9 @@ python3 handoff/replay_jordan_refinements.py --root "$STOCK" \
 
 Use the existing image's original prefix path to reuse that image. On the recovery host the saved prefix is `/project/.git/miz3-recovery/dmtcp/jordan-driver/original-driver-prefix.ml`. A fresh path can initialize a separate image from the same archived prefix and the pinned HOL checkout.
 
-For a single outstanding Jordan proof, pass its original `--selector`. The command also handles the earlier whole-article archive and follows that archive's original tactic-state capture. Add `--plan` to verify its runtime module digests, driver prefix and original sequent before starting HOL. The file evidence ledger includes the replay command when it can verify these archived inputs.
+For a single outstanding Jordan proof, pass its original `--selector`. The command accepts retained driver prefixes for `misc_defs_and_lemmas.ml`, `metric_spaces.ml`, and `jordan_curve_theorem.ml`. It follows the archive's original tactic-state capture. Add `--plan` to verify its runtime module digests, driver prefix, original prerequisites, and original sequent before starting HOL. The file evidence ledger includes the replay command when it can verify these archived inputs.
+
+If the producer exits after writing a proof's serialized original sequent, the evidence ledger records that binding and the process status. The proof remains outstanding until an independent reader matches it. The original source load and inventory remain available in the archived attempt.
 
 To check the published Divstep source in place:
 

@@ -1463,6 +1463,10 @@ file	selector	symbol	count
 100/combinations.ml	@binding:100/combinations.ml:17:4:NUMBER_OF_COMBINATIONS_EXPLICIT:0	NUMERAL	1
 100/combinations.ml	@binding:100/combinations.ml:17:4:NUMBER_OF_COMBINATIONS_EXPLICIT:0	_0	1
 100/combinations.ml	@binding:100/combinations.ml:17:4:NUMBER_OF_COMBINATIONS_EXPLICIT:0	binom	1
+100/constructible.ml	@binding:100/constructible.ml:235:4:FINITE_MAX:0	s	1
+100/constructible.ml	@binding:100/constructible.ml:813:4:CONSTRUCTIBLE_RADICAL:0	x	24
+100/constructible.ml	@binding:100/constructible.ml:842:4:DOUBLE_THE_CUBE:0	vector	2
+100/constructible.ml	@binding:100/constructible.ml:889:4:TRISECT_60_DEGREES:0	vector	3
 100/cosine.ml	@binding:100/cosine.ml:104:4:ANGLE_REFL_MID:0	A	1
 100/cosine.ml	@binding:100/cosine.ml:109:4:ANGLE_SYM:0	A	1
 100/cosine.ml	@binding:100/cosine.ml:113:4:ANGLE_RANGE:0	A	1

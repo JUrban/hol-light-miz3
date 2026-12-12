@@ -153,9 +153,9 @@ Geometric_Algebra/make	selected bindings partial	Geometric_Algebra/make.ml	runs/
 100/ptolemy	selected bindings checked	100/ptolemy.ml	runs/inputs/2e6d8e450ce1c09370aa/
 Examples/complexpolygon	selected bindings checked	Examples/complexpolygon.ml	runs/inputs/12b1df8dab2adf79c7cd/
 100/cosine	selected bindings checked	100/cosine.ml	runs/inputs/38d8335c6f83a172f961/
-100/constructible	pending	100/constructible.ml	
+100/constructible	selected bindings checked	100/constructible.ml	runs/100-constructible-original-prerequisites-checker-first/0d588ddaca16af9f3335/
 Examples/mangoldt	source load observed; binding coverage pending	Examples/mangoldt.ml	
-100/dirichlet	selected bindings partial	100/dirichlet.ml	runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/|runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/|runs/100-dirichlet-original-prerequisites-after-complex-root/3f619bfa8b0476d6adfa/
+100/dirichlet	selected bindings partial	100/dirichlet.ml	runs/100-dirichlet-original-prerequisites-after-complex-root/3f619bfa8b0476d6adfa/|runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/|runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/
 Multivariate/make	pending	Multivariate/make.ml	
 Autoformalization/three_squares	pending	Autoformalization/three_squares.ml	
 Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-213-shared-realanalysis/686176803b4e4c788edb/

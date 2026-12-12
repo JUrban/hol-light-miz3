@@ -350,6 +350,7 @@ Tutorial/HOL_basics.ml	1	32	4
 Rqe/defs.ml	6	31	10
 Rqe/testform_thms.ml	32	31	3
 Tutorial/Sets_and_functions.ml	6	31	6
+100/constructible.ml	39	30	3
 EC/formulary_projective.ml	5	29	1
 EC/formulary_xzprojective.ml	2	29	3
 Boyer_Moore/equalities.ml	1	28	4
@@ -391,7 +392,6 @@ Tutorial/Semantics_of_programming_languages_deep.ml	8	1	1
 bool.ml	1	1	1
 100/arithmetic_geometric_mean.ml	5	0	0
 100/buffon.ml	0	0	0
-100/constructible.ml	0	0	0
 100/cubedissection.ml	0	0	0
 100/morley.ml	0	0	0
 100/primerecip.ml	7	0	0
