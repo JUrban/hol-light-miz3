@@ -92,7 +92,7 @@ int.ml	495	11544	76
 Examples/division_algebras.ml	6	11342	72
 Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	62	11203	93
-Examples/cooper.ml	114	10970	63
+Examples/cooper.ml	116	10970	63
 Library/integer.ml	218	10861	61
 Unity/mk_unless.ml	54	10606	49
 Library/products.ml	150	9729	84

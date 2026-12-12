@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-53-static-local-backfill/archives/c660b8ce4459ccf4e7ed.zip",
+  "archive_sha256": "8204447194ef820734feaba6c830b447202e88593c0398e2f242e613444ad486",
+  "corpus_transcript": "runs/repair-wave-53-static-local-backfill/c660b8ce4459ccf4e7ed/original.log",
+  "enclosing_binding": "FRAG_MODULE",
+  "file": "Library/frag.ml",
+  "literal_call": "prove(tm,tac)",
+  "ordinary_signature": "val FRAG_MODULE : term -> thm = <fun>",
+  "original_range": [
+    4068,
+    4081
+  ],
+  "original_sha256": "84240db1850274eafd358777086c71f2c049d127543dd006acf89c54d06f17b2",
+  "reason": "The caller supplies the proposition tm checked by the free abelian group decision rule.",
+  "reproduction_phrases": [
+    "needs \"Library/frag.ml\";;",
+    "FRAG_MODULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 235,
+  "transcript_member": "original.log",
+  "transcript_sha256": "b77b0d12fc6c47a0e7e98763267f5b98e18fbed6a5904673563ab72773a9123f"
+}

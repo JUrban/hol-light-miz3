@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-83-structured-developments/archives/279b0503408c7915ecca.zip",
+  "archive_sha256": "86c64e535e8392adeec2967b109ba7e1aa4c61ede7febbae70585de2db482934",
+  "corpus_transcript": "runs/repair-wave-83-structured-developments/279b0503408c7915ecca/original.log",
+  "enclosing_binding": "prove_thm",
+  "file": "100/ramsey.ml",
+  "literal_call": "prove(g,t)",
+  "ordinary_signature": "val prove_thm : string * term * tactic -> thm = <fun>",
+  "original_range": [
+    1121,
+    1131
+  ],
+  "original_sha256": "c27a2197fd0faa1a8197523ec8b7e8182a122959c3ce3b76f0f0f70326ced94f",
+  "reason": "The caller supplies the HOL statement and tactic in the theorem triple.",
+  "reproduction_phrases": [
+    "needs \"100/ramsey.ml\";;",
+    "prove_thm;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 13,
+  "transcript_member": "original.log",
+  "transcript_sha256": "a07b8948cf6524e1f683ab2ef7314396104968ebbc4cdfc480ec1f6aab269f61"
+}

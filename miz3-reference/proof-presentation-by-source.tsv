@@ -123,7 +123,7 @@ Examples/brunn_minkowski.ml	8	3	3	617	25906	1457867
 Examples/combin.ml	18	11	1	22	499	8757
 Examples/complexpolygon.ml	7	0	0	0	1215	6438
 Examples/cong.ml	20	7	4	56	256	12728
-Examples/cooper.ml	114	28	12	160	496	52974
+Examples/cooper.ml	116	28	12	160	477	52974
 Examples/dickson.ml	1	1	1	44	39231	39231
 Examples/digit_serial_methods.ml	22	1	1	38	1056	61789
 Examples/division_algebras.ml	6	3	3	379	7727	368848

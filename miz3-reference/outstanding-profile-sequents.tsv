@@ -1,4 +1,6 @@
 profile	selector	original_sequent_md5
+Examples/cooper	@binding:Examples/cooper.ml:471:4:__miz3_local_19611:0	13062298c07d4014d5300d8994e2e1dc
+Examples/cooper	@binding:Examples/cooper.ml:473:12:__miz3_local_19712:0	33814b7cf21cc7bc2c30d342f23e9285
 Examples/bitblast	@binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	f6188ca2e7408215b463f3ec3b11018e
 Examples/bitblast	@binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	3ef6632d1067a36e7a104782bea3128e
 Complex/make	@binding:Complex/fundamental.ml:434:4:constant:0	a1fb9f263457eb9d7a811fe40c32cf55

@@ -7097,7 +7097,9 @@ Examples/cooper.ml	@binding:Examples/cooper.ml:51:4:DIVIDES_LMUL:0	a46a52a6d1d9d
 Examples/cooper.ml	@binding:Examples/cooper.ml:542:12:__miz3_local_22631:0	43328065c7041e4b66a29bb1bc7154b27ef2fc34f4c2f17d804d2adcda59b7f5	unknown	0	
 Examples/cooper.ml	@binding:Examples/cooper.ml:549:13:__miz3_local_22790:0	7fd60f03f6a56642e747bcf1c9c8ad1567d681bbb0d18ebe23d27ebf64683b71	unknown	0	
 Examples/cooper.ml	@binding:Examples/cooper.ml:55:4:DIVIDES_RNEG:0	810c2b1373e595e7c26446fced12858c01a84cbbb3a8583a56f93ec66b45fb5a	unknown	0	
+Examples/cooper.ml	@binding:Examples/cooper.ml:573:13:__miz3_local_23582:0	2032b910d48bbd3fca1a2f20ab4f1e3f30771f51cfc6cc16aa2e3a61e648a1de	exporter_recorded	0	runs/automatic-local-examples-cooper-provenance-inferred-23582-26922-core-fixed/b40b1de026eeb5c99020/proofs/6698e4dad7b6fd6b2471775b6a3082bb.exported.tsv
 Examples/cooper.ml	@binding:Examples/cooper.ml:59:4:DIVIDES_LNEG:0	2f6a2412412548a529ebf258bbbca10a009f9962833d5558deb7e3367d93fbc6	unknown	0	
+Examples/cooper.ml	@binding:Examples/cooper.ml:651:12:__miz3_local_26922:0	c64209374e85cfa863ac2ca85ce951c0c66358a8a76001d94c76b42f62e4479f	exporter_recorded	0	runs/automatic-local-examples-cooper-provenance-inferred-23582-26922-core-fixed/b40b1de026eeb5c99020/proofs/3d167eedbaa5a2c32502ab0e1876b3ac.exported.tsv
 Examples/cooper.ml	@binding:Examples/cooper.ml:681:12:__miz3_local_28153:0	b6c12d4a59be40f99218db5a81ebac306f780293e64bc1c0f1f99b72f1814ba2	unknown	0	
 Examples/cooper.ml	@binding:Examples/cooper.ml:68:4:INT_DOWN_MUL_LT:0	72153d80dbec28103100a3aa9d573413e72dcedffa3a4782a302a0eb0d17f3ce	unknown	0	
 Examples/cooper.ml	@binding:Examples/cooper.ml:693:12:__miz3_local_28556:0	969c287669c3a961849af2f3fd8fe12597b925c6e179a3d75c67c0ccd3071986	unknown	0	

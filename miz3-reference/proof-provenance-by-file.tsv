@@ -161,7 +161,7 @@ Examples/brunn_minkowski.ml	8	0	0	0	0	0	8	0
 Examples/combin.ml	18	0	0	0	0	0	18	0
 Examples/complexpolygon.ml	7	0	0	0	0	0	7	0
 Examples/cong.ml	20	0	0	0	0	0	20	0
-Examples/cooper.ml	114	0	0	0	0	0	114	0
+Examples/cooper.ml	116	2	0	0	0	0	114	0
 Examples/dickson.ml	1	0	0	0	0	0	1	0
 Examples/digit_serial_methods.ml	22	0	0	0	0	0	22	0
 Examples/division_algebras.ml	6	0	0	0	0	0	6	0

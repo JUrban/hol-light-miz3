@@ -4574,10 +4574,12 @@ let INT_ADD_CONV =
   let add_tm = `(+)` in
   let dest = dest_binop `(+)` in
   let m_tm = `m:num` and n_tm = `n:num` in
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`(--(&m) + &m = &0) /\
      (&m + --(&m) = &0)`,
-    REWRITE_TAC[INT_ADD_LINV; INT_ADD_RINV]) in
+    ("@binding:Examples/cooper.ml:573:13:__miz3_local_23582:0", {miz|parameter m be num;
+-- &m + &m = &0 /\ &m + -- &m = &0 by REWRITE_TAC [INT_ADD_LINV; INT_ADD_RINV];
+|miz})) in
   let [pth1; pth2; pth3; pth4; pth5; pth6] = (CONJUNCTS o prove)
    (`(--(&m) + --(&n) = --(&(m + n))) /\
      (--(&m) + &(m + n) = &n) /\
@@ -4652,9 +4654,11 @@ let INT_POW_CONV =
    (`(&x pow n = &(x EXP n)) /\
      ((--(&x)) pow n = if EVEN n then &(x EXP n) else --(&(x EXP n)))`,
     REWRITE_TAC[INT_OF_NUM_POW; INT_POW_NEG]) in
-  let tth = prove
+  let tth = Miz3_inline.prove
    (`((if T then x:int else y) = x) /\ ((if F then x:int else y) = y)`,
-    REWRITE_TAC[]) in
+    ("@binding:Examples/cooper.ml:651:12:__miz3_local_26922:0", {miz|parameter x y be int;
+(if true then x else y) = x /\ (if false then x else y) = y by REWRITE_TAC [];
+|miz})) in
   let neg_tm = `(--)` in
   (GEN_REWRITE_CONV I [pth1] THENC RAND_CONV NUM_EXP_CONV) ORELSEC
   (GEN_REWRITE_CONV I [pth2] THENC

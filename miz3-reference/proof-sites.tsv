@@ -8052,8 +8052,8 @@ Examples/cooper.ml	17501	17568	EXISTS_MULTIPLE_THM_1	checked call	@binding:Examp
 Examples/cooper.ml	17598	17673	EXISTS_MULTIPLE_THM	checked call	@binding:Examples/cooper.ml:415:4:EXISTS_MULTIPLE_THM:0	0c2e63527352b6276cc97748b516278ade0e82d0fe01364814195aff8fc8c2e4
 Examples/cooper.ml	22631	22724	INT_NEG_CONV/pth	checked call	@binding:Examples/cooper.ml:542:12:__miz3_local_22631:0	541639f920fa4df5855f6487770ca35e85cade9e22aa457d06dbd1f850c5c63a
 Examples/cooper.ml	22790	22941	INT_MUL_CONV/pth0	checked call	@binding:Examples/cooper.ml:549:13:__miz3_local_22790:0	7572842a0ed71d5d1129dca776668a5841a113b85c11a52d60908b6ce8a67e87
-Examples/cooper.ml	23582	23685	INT_ADD_CONV/pth0	original call retained		1ea96747c7805202eafc6a9b93cf2ee611f0ca7702bbd031dcc50b236e580f3e
-Examples/cooper.ml	26922	27018	INT_POW_CONV/tth	original call retained		d77e4b36adac92b1b115eac39c23cd59b43c8e00f81878209a73ca4b99364434
+Examples/cooper.ml	23582	23685	INT_ADD_CONV/pth0	checked call	@binding:Examples/cooper.ml:573:13:__miz3_local_23582:0	1ea96747c7805202eafc6a9b93cf2ee611f0ca7702bbd031dcc50b236e580f3e
+Examples/cooper.ml	26922	27018	INT_POW_CONV/tth	checked call	@binding:Examples/cooper.ml:651:12:__miz3_local_26922:0	d77e4b36adac92b1b115eac39c23cd59b43c8e00f81878209a73ca4b99364434
 Examples/cooper.ml	28153	28543	POLYNOMIAL_NORMALIZERS/sth	checked call	@binding:Examples/cooper.ml:681:12:__miz3_local_28153:0	996494f55d3b4a5ea370c86ee7ed10896d954b8644a26be35302ed8bac1b54ce
 Examples/cooper.ml	28556	28649	POLYNOMIAL_NORMALIZERS/rth	checked call	@binding:Examples/cooper.ml:693:12:__miz3_local_28556:0	07b821f49ce5c384cb8ff5c8a04cfa899a6bb8d907c29f6a2ab459ad685d3205
 Examples/cooper.ml	33459	33590	ADJUSTCOEFF_CONV/pth_divides	checked call	@binding:Examples/cooper.ml:819:20:__miz3_local_33459:0	8291e81be107017e238a81b92165430b975cbf7163ca34012e1197f2273a0704
