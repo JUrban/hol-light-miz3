@@ -133,6 +133,8 @@ Use `--compatibility-repairs` with the archived source compatibility receipt whe
 
 `render_edition.py` writes individual sketches, accepted shards by original HOL path, the native checker context, actual checked inputs and diagnostics, and one ledger row per input selector. `summary.json` records checker, mapping, source and exporter identities, wall time, source bytes, retained steps and admissions. The ledger reports the native proof status from the pinned target manifest independently of sketch acceptance. It identifies header-only fallbacks and missing local steps explicitly. For context-specific mappings use the profile's ordered `profiles/*.json` settings and its typed export via `--profile` and `--export`.
 
+Use `--translate-seconds` to retry selected proof trees that exceeded the default ten-second translation limit. Megalodon's checker time limit remains independently configurable with `--check-seconds`.
+
 Each checker process inherits a virtual address-space limit through `prlimit`. The default limit is 2 GB. Set `--check-memory-gb` to choose a limit between 1 and 8 GB and use `--check-jobs` to set the number of simultaneous checker processes. The ledger records the actual command and limit.
 
 `--selectors` limits a render to one source cohort. `--source-host` limits a typed profile to original files whose byte digests appear in its actual load receipts. `--probe-statements` translates the archived sequents for selectors whose typed proof traces are pending. `--allow-signature-variants` permits a fresh theorem name when the typed profile sequent agrees with the archive and the translator produces a different native signature. The ledger records the earlier statement and the regenerated form.

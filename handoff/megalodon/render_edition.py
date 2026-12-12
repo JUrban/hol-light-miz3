@@ -328,7 +328,8 @@ def run(args):
     jsonl(render_index, planned.values())
     cmd = [str(translator), "translate", "--export", str(export), "--sig", str(signature),
            "--mappings", ",".join(map(str, mappings)), "--profile", args.profile,
-           "--only", "", "--sketch-index", str(render_index), "--out", str(render_dir)]
+           "--only", "", "--sketch-index", str(render_index), "--out", str(render_dir),
+           "--timeout", str(args.translate_seconds)]
     with (args.out / "render.log").open("wb") as log:
         subprocess.run(cmd, cwd=args.hol2mg, stdout=log, stderr=subprocess.STDOUT, check=True)
     generated = {r["key"]: r for r in read_lines(render_dir / "render.jsonl")}
@@ -453,6 +454,8 @@ def main():
     p.add_argument("--selectors", type=Path, help="render only the listed source selectors")
     p.add_argument("--source-host", type=Path, help="require exact source file bytes in the typed export load receipts")
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--translate-seconds", type=int, default=10,
+                   help="wall-clock limit per sketch translation, in seconds")
     p.add_argument("--check-batch", type=int, default=128)
     p.add_argument("--check-jobs", type=int, default=1)
     p.add_argument("--check-seconds", type=int, default=60)
@@ -468,6 +471,8 @@ def main():
         if getattr(args, field) is not None:
             setattr(args, field, getattr(args, field).resolve())
     args.input = [path.resolve() for path in args.input]
+    if args.translate_seconds < 1:
+        p.error("the translation limit must be positive")
     if min(args.check_batch, args.check_jobs, args.check_seconds) < 1:
         p.error("checker batch sizes and limits must be positive")
     run(args)
