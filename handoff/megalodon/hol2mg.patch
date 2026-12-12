@@ -34,12 +34,110 @@ index 940172f..2ef1cd7 100644
 +  let ctx = sequent_context reg seq in
 +  let tv_names = ctx.tyvar_names in
 diff --git a/lib/rewrite.ml b/lib/rewrite.ml
-index f72de76..0e87f5a 100644
 --- a/lib/rewrite.ml
 +++ b/lib/rewrite.ml
-@@ -157 +157 @@ and children t =
+@@ -72,3 +72 @@
+-(* meta arities (number of meta-level arguments) of bound variables and of auto-defined
+-   constants, for a sound eta rule: fun x => f a1..an x  ==>  f a1..an  only if n+1 <= arity *)
+-let meta_vars : (string * int) list ref = ref []
++(* Eta reduction requires a meta-level application in the current lexical scope. *)
+@@ -76,0 +75,2 @@
++let rec arity_of_mty = function Arr (_, b) -> 1 + arity_of_mty b | _ -> 0
++
+@@ -79 +79,10 @@
+-let rec builtin t =
++let meta_app_ok scope f =
++  let head, args = strip_app f [] in
++  let needed = List.length args + 1 in
++  match head with
++  | Var v -> needed <= Option.value (List.assoc_opt v scope) ~default:0
++  | Cst c -> needed <= Option.value (Hashtbl.find_opt meta_consts c) ~default:0
++  | Lam _ -> args = []
++  | _ -> false
++
++let builtin scope t =
+@@ -87 +96 @@
+-  | Lam (x, _, App (f, Var y)) when x = y && not (List.mem x (free_vars f)) && meta_app_ok f -> note "eta"; f
++  | Lam (x, _, App (f, Var y)) when x = y && not (List.mem x (free_vars f)) && meta_app_ok scope f -> note "eta"; f
+@@ -97,13 +106,3 @@
+-(* f applied to one more argument is still a meta-level application *)
+-and meta_app_ok f =
+-  let h, args = strip_app f [] in
+-  let n = List.length args + 1 in
+-  match h with
+-  | Var v -> (match List.assoc_opt v !meta_vars with Some a -> n <= a | None -> false)
+-  | Cst c -> (match Hashtbl.find_opt meta_consts c with Some a -> n <= a | None -> false)
+-  | Lam _ -> args = []
+-  | _ -> false
+-
+-let rec normalize t =
+-  let t = map_children normalize t in
+-  let t = builtin t in
++let rec normalize scope t =
++  let t = map_children scope t in
++  let t = builtin scope t in
+@@ -111 +110 @@
+-  | Some t' -> normalize t'
++  | Some t' -> normalize scope t'
+@@ -114 +113,4 @@
+-and map_children f t =
++and map_children scope t =
++  let f = normalize scope in
++  let under x ty = normalize ((x, arity_of_mty ty) :: scope) in
++  let bounded x = under x Set in
+@@ -119,14 +121,14 @@
+-  | Lam (x, ty, b) -> Lam (x, ty, f b)
+-  | All (x, ty, b) -> All (x, ty, f b)
+-  | Ex (x, ty, b) -> Ex (x, ty, f b)
+-  | LamIn (x, a, b) -> LamIn (x, f a, f b)
+-  | AllIn (x, a, b) -> AllIn (x, f a, f b)
+-  | AllSub (x, a, b) -> AllSub (x, f a, f b)
+-  | ExIn (x, a, b) -> ExIn (x, f a, f b)
+-  | ExSub (x, a, b) -> ExSub (x, f a, f b)
+-  | Sep (x, a, p) -> Sep (x, f a, f p)
+-  | Repl (x, a, b) -> Repl (x, f a, f b)
+-  | ReplSep (x, a, p, b) -> ReplSep (x, f a, f p, f b)
+-  | SigmaIn (x, a, b) -> SigmaIn (x, f a, f b)
+-  | PiIn (x, a, b) -> PiIn (x, f a, f b)
+-  | FamUnion (x, a, b) -> FamUnion (x, f a, f b)
++  | Lam (x, ty, b) -> Lam (x, ty, under x ty b)
++  | All (x, ty, b) -> All (x, ty, under x ty b)
++  | Ex (x, ty, b) -> Ex (x, ty, under x ty b)
++  | LamIn (x, a, b) -> LamIn (x, f a, bounded x b)
++  | AllIn (x, a, b) -> AllIn (x, f a, bounded x b)
++  | AllSub (x, a, b) -> AllSub (x, f a, bounded x b)
++  | ExIn (x, a, b) -> ExIn (x, f a, bounded x b)
++  | ExSub (x, a, b) -> ExSub (x, f a, bounded x b)
++  | Sep (x, a, p) -> Sep (x, f a, bounded x p)
++  | Repl (x, a, b) -> Repl (x, f a, bounded x b)
++  | ReplSep (x, a, p, b) -> ReplSep (x, f a, bounded x p, bounded x b)
++  | SigmaIn (x, a, b) -> SigmaIn (x, f a, bounded x b)
++  | PiIn (x, a, b) -> PiIn (x, f a, bounded x b)
++  | FamUnion (x, a, b) -> FamUnion (x, f a, bounded x b)
+@@ -137,21 +139 @@
+-(* collect meta-typed bound/free variable names of a statement *)
+-let rec arity_of_mty = function Arr (_, b) -> 1 + arity_of_mty b | _ -> 0
+-
+-let rec collect_meta t =
+-  match t with
+-  | All (x, ty, b) | Ex (x, ty, b) | Lam (x, ty, b) ->
+-      (match ty with Arr _ -> (x, arity_of_mty ty) :: collect_meta b | _ -> collect_meta b)
+-  | _ -> List.concat_map collect_meta (children t)
+-
+-and children t =
+-  match t with
+-  | Var _ | Cst _ | Meta _ | Num _ -> []
+-  | App (a, b) | Imp (a, b) -> [ a; b ]
+-  | Lam (_, _, b) | All (_, _, b) | Ex (_, _, b) -> [ b ]
+-  | LamIn (_, a, b) | AllIn (_, a, b) | AllSub (_, a, b) | ExIn (_, a, b) | ExSub (_, a, b)
+-  | Sep (_, a, b) | Repl (_, a, b) | SigmaIn (_, a, b) | PiIn (_, a, b) | FamUnion (_, a, b) -> [ a; b ]
+-  | ReplSep (_, a, p, b) -> [ a; p; b ]
+-  | SetEnum ts | Tuple ts -> ts
+-  | If (a, b, c) -> [ a; b; c ]
+-
 -let run (t : tm) : tm * string list =
 +let run ?(scope=[]) (t : tm) : tm * string list =
-@@ -159 +159 @@ let run (t : tm) : tm * string list =
+@@ -159,2 +141 @@
 -  meta_vars := collect_meta t;
-+  meta_vars := collect_meta t @ scope;
+-  let t' = normalize t in
++  let t' = normalize scope t in

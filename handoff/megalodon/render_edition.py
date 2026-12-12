@@ -59,12 +59,30 @@ def revision(path):
     return subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True).strip()
 
 
+def apply_translator_patch(hol2mg, patch, active):
+    command = ["git", "apply", "--unidiff-zero"]
+    checked = subprocess.run([*command, "--reverse", "--check", "-"], cwd=hol2mg, input=patch,
+                             capture_output=True)
+    if checked.returncode:
+        applies = subprocess.run([*command, "--check", "-"], cwd=hol2mg, input=patch, capture_output=True)
+        previous = active.read_bytes() if applies.returncode and active.is_file() else None
+        if previous is not None:
+            subprocess.run([*command, "--reverse", "-"], cwd=hol2mg, input=previous, check=True)
+        try:
+            subprocess.run([*command, "-"], cwd=hol2mg, input=patch, check=True)
+        except subprocess.CalledProcessError:
+            if previous is not None:
+                subprocess.run([*command, "-"], cwd=hol2mg, input=previous, check=True)
+            raise
+    write(active, patch)
+
+
 def build(hol2mg):
     if revision(hol2mg) != PIN:
         raise ValueError(f"hol2mg must be at {PIN}")
-    patch = HERE / "hol2mg.patch"
+    patch = (HERE / "hol2mg.patch").read_bytes()
     source = (HERE / "sketch.ml").read_bytes()
-    renderer_hash, patch_hash = sha256(source).hexdigest(), digest(patch)
+    renderer_hash, patch_hash = sha256(source).hexdigest(), sha256(patch).hexdigest()
     git_dir = subprocess.check_output(["git", "rev-parse", "--absolute-git-dir"], cwd=hol2mg, text=True).strip()
     builds = Path(git_dir) / "miz3-sketch-builds"
     builds.mkdir(exist_ok=True)
@@ -72,10 +90,7 @@ def build(hol2mg):
     with (builds / "build.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if not binary.is_file():
-            check = subprocess.run(["git", "apply", "--unidiff-zero", "--reverse", "--check", patch], cwd=hol2mg,
-                                   capture_output=True)
-            if check.returncode:
-                subprocess.run(["git", "apply", "--unidiff-zero", patch], cwd=hol2mg, check=True)
+            apply_translator_patch(hol2mg, patch, builds / "active.patch")
             target = hol2mg / "lib/sketch.ml"
             if not target.exists() or target.read_bytes() != source:
                 write(target, source)
