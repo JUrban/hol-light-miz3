@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Autoformalization/sarkovskii.ml": "322441f6073e3c87bd667640892114fc32ee66efb109af71a89a2a592c6d91e0"
+  },
+  "loads": [
+    "Autoformalization/sarkovskii.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}

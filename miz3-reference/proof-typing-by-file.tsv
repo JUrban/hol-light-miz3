@@ -255,6 +255,7 @@ Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 Examples/safetyliveness.ml	3	454	17
 Formal_ineqs/trig/atn.hl	27	425	15
 Multivariate/msum.ml	83	392	41
+Autoformalization/sarkovskii.ml	157	389	20
 Multivariate/wlog_examples.ml	27	376	23
 Rqe/pdivides_thms.ml	2	362	18
 miz3/Samples/icms.ml	7	361	13
@@ -277,7 +278,6 @@ Permutation/nummax.ml	12	210	4
 100/sqrt.ml	3	190	16
 Jordan/real_ext_geom_series.ml	2	180	14
 QBF/qbf.ml	8	179	7
-Autoformalization/sarkovskii.ml	6	174	6
 Tutorial/Abstractions_and_quantifiers.ml	6	172	11
 100/pythagoras.ml	2	166	11
 RichterHilbertAxiomGeometry/readable.ml	7	160	13

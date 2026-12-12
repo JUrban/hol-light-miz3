@@ -2020,6 +2020,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:30887:4:UNIFORMLY_CONTINU
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:39561:4:CFUNSPACE:0	0	30	
 sets.ml	@binding:sets.ml:286:4:UNIONS_GSPEC:0	0	30	
 sets.ml	@binding:sets.ml:297:4:INTERS_GSPEC:0	0	30	
+Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:347:4:PERIODIC_POINT_IMP_MINIMAL_PERIOD:0	0	29	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3778:4:GROUP_ISOMORPHISMS_OPPOSITE_GROUP:0	0	29	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5373:4:RING_MONOMORPHISM_EQ:0	0	29	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18538:4:CLOSED_SUBSTANDARD:0	0	29	
