@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Examples/mangoldt.ml": "8edc6cbae90b38aac7b674647ccf775a9b12809ef731dda4d5d9e64b9d1f7386"
+  },
+  "loads": [
+    "Examples/mangoldt.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "100/pnt.ml",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "Library/pocklington.ml"
+  ],
+  "original_driver_prefix_sha256": "94a62d788b9fceeb1028d0b84ff3699197df46a7494acbe47d5bded595303e5a",
+  "original_driver_prefix_bytes": 307
+}

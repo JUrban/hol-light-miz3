@@ -442,7 +442,7 @@ EC/nistp384.ml	13	0	0
 EC/nistp521.ml	13	0	0
 Examples/inverse_bug_puzzle_miz3.ml	0	0	0
 Examples/kb.ml	0	0	0
-Examples/mangoldt.ml	0	0	0
+Examples/mangoldt.ml	15	0	0
 Examples/mizar.ml	1	0	0
 Examples/rectypes.ml	0	0	0
 Examples/sos.ml	1	0	0

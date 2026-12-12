@@ -1,0 +1,15 @@
+@binding:Examples/mangoldt.ml:14:4:LOG_FACT:0	checked
+@binding:Examples/mangoldt.ml:21:4:SUM_DIVISORS_FLOOR_LEMMA:0	checked
+@binding:Examples/mangoldt.ml:40:4:LOG_2_BOUNDS:0	checked
+@binding:Examples/mangoldt.ml:51:4:LOG_LE_REFL:0	checked
+@binding:Examples/mangoldt.ml:61:4:LOG_FACT_BOUNDS:0	checked
+@binding:Examples/mangoldt.ml:163:4:MANGOLDT_1:0	checked
+@binding:Examples/mangoldt.ml:169:4:MANGOLDT_PRIMEPOW:0	checked
+@binding:Examples/mangoldt.ml:180:4:MANGOLDT_POS_LE:0	checked
+@binding:Examples/mangoldt.ml:189:4:LOG_MANGOLDT_SUM:0	checked
+@binding:Examples/mangoldt.ml:227:4:MANGOLDT:0	checked
+@binding:Examples/mangoldt.ml:252:4:PSI_BOUND_INDUCT:0	checked
+@binding:Examples/mangoldt.ml:325:4:PSI_BOUND_EXP:0	checked
+@binding:Examples/mangoldt.ml:335:4:PSI_BOUND:0	checked
+@binding:Examples/mangoldt.ml:369:4:MERTENS_LEMMA:0	checked
+@binding:Examples/mangoldt.ml:657:4:MERTENS:0	checked

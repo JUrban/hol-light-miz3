@@ -106,6 +106,7 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s
 @binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	timeout		runs/geometry-moretop/03d04b61691c3f11785e/	240s
+@binding:Examples/mangoldt.ml:406:4:MERTENS_MANGOLDT_VERSUS_LOG:0	worker_failed		runs/mangoldt-original-pnt-context/f228056e1b16afe0d1f7/	worker received OCaml signal -10
 @binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
 @binding:Examples/misiurewicz.ml:327:4:LEMMA_4:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
 @binding:Examples/misiurewicz.ml:510:4:LEMMA_5:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
