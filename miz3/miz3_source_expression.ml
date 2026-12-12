@@ -120,12 +120,18 @@ module Miz3_source_expression = struct
         when direct_proof proof -> Some(fn,a,b,proof)
     | _ -> None
 
-  let eager_rewrite_call e =
-    List.mem (fst(call e []))
-      ["extend_basic_rewrites";"extend_basic_congs";
-       "GEN_REWRITE_CONV";"REWRITE_CONV";"PURE_REWRITE_CONV";
-       "ONCE_REWRITE_CONV";"PURE_ONCE_REWRITE_CONV";
-       "GEN_REWRITE_TAC";"REWRITE_TAC";"ASM_REWRITE_TAC";"SIMP_TAC";"ASM_SIMP_TAC"]
+  let rewrite_list_argument = function
+    | "GEN_REWRITE_CONV" | "GEN_REWRITE_RULE" | "GEN_REWRITE_TAC" -> Some 1
+    | "extend_basic_rewrites" | "extend_basic_congs"
+    | "REWRITE_CONV" | "PURE_REWRITE_CONV" | "ONCE_REWRITE_CONV" | "PURE_ONCE_REWRITE_CONV"
+    | "REWRITE_RULE" | "PURE_REWRITE_RULE" | "ONCE_REWRITE_RULE" | "PURE_ONCE_REWRITE_RULE"
+    | "REWRITE_TAC" | "PURE_REWRITE_TAC" | "ONCE_REWRITE_TAC" | "PURE_ONCE_REWRITE_TAC"
+    | "ASM_REWRITE_RULE" | "PURE_ASM_REWRITE_RULE" | "ONCE_ASM_REWRITE_RULE" | "PURE_ONCE_ASM_REWRITE_RULE"
+    | "ASM_REWRITE_TAC" | "PURE_ASM_REWRITE_TAC" | "ONCE_ASM_REWRITE_TAC" | "PURE_ONCE_ASM_REWRITE_TAC"
+    | "SIMP_CONV" | "PURE_SIMP_CONV" | "ONCE_SIMP_CONV"
+    | "SIMP_RULE" | "PURE_SIMP_RULE" | "ONCE_SIMP_RULE"
+    | "SIMP_TAC" | "PURE_SIMP_TAC" | "ONCE_SIMP_TAC" | "ASM_SIMP_TAC" -> Some 0
+    | _ -> None
 
   let initial_expression_proofs ?terminal transform expr =
     let rec walk scope e = match e.pexp_desc with
@@ -142,13 +148,20 @@ module Miz3_source_expression = struct
              built. Observe those results in place, before prove uses them. *)
           let pair={pair with pexp_desc=Pexp_tuple [goal;walk scope tactic]} in
           {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,pair])}
-      | Pexp_apply (fn,args) when eager_rewrite_call e ->
-          (* The final argument supplies an eagerly evaluated theorem list. *)
-          (match List.rev args with
-           | (Asttypes.Nolabel,rules)::preceding ->
-               let args=List.rev_append preceding [Asttypes.Nolabel,walk_rules scope rules] in
+      | Pexp_apply (fn,args) ->
+          let name,previous=call fn [] in
+          (match rewrite_list_argument name with
+           | Some index when index < List.length previous ->
+               {e with pexp_desc=Pexp_apply(walk scope fn,args)}
+           | Some index ->
+               let index=index - List.length previous in
+               let args=List.mapi (fun pos (label,arg) ->
+                 if pos=index && label=Asttypes.Nolabel then label,walk_rules scope arg
+                 else label,arg) args in
                {e with pexp_desc=Pexp_apply(fn,args)}
-           | _ -> e)
+           | None -> finish scope e)
+      | Pexp_construct ({txt=Longident.Lident "::";_},_) -> walk_rules scope e
+      | Pexp_constraint (inner,typ) -> {e with pexp_desc=Pexp_constraint(walk scope inner,typ)}
       | Pexp_let(recursion,bindings,body) ->
           let after=ref scope and introduced_module=ref false in
           let rewrite b =
@@ -171,17 +184,18 @@ module Miz3_source_expression = struct
           let bs=List.map rewrite bindings in
           let body=if !introduced_module then body else walk !after body in
           {e with pexp_desc=Pexp_let(recursion,bs,body)}
-      | _ ->
-          (* A final prove can use the preceding local theorems. Record its
-             own source range and lexical prerequisites so replacing it leaves
-             every preceding initializer at its original position. *)
-          (match terminal with
-           | Some emit when not(Names.is_empty scope) && direct_proof e ->
-               (match local_dependencies scope e with
-                | Some (_::_ as deps) ->
-                    let loc=e.pexp_loc in emit (local_name loc) loc deps e
-                | _ -> e)
+      | _ -> finish scope e
+    and finish scope e =
+      (* A final prove can use the preceding local theorems. Record its
+         own source range and lexical prerequisites so replacing it leaves
+         every preceding initializer at its original position. *)
+      match terminal with
+      | Some emit when not(Names.is_empty scope) && direct_proof e ->
+          (match local_dependencies scope e with
+           | Some (_::_ as deps) ->
+               let loc=e.pexp_loc in emit (local_name loc) loc deps e
            | _ -> e)
+      | _ -> e
     and walk_rules scope e = match e.pexp_desc with
       | Pexp_construct (({txt=Longident.Lident "::";_} as head),
             Some ({pexp_desc=Pexp_tuple [rule;rest];_} as pair)) ->

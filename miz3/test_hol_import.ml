@@ -562,6 +562,12 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let conv = GEN_REWRITE_CONV I [prove (`p <=> p`, REFL_TAC)] in fun t -> conv t;;" <> [[]]
   then failwith "missing eager proof in a rewrite conversion's rule list";
+  if initializer_dependencies
+     "let test = let th = (ONCE_REWRITE_RULE [prove (`p <=> p`, REFL_TAC)]) TRUTH in fun () -> th;;" <> [[]]
+  then failwith "missing eager proof in a fully applied rewrite rule";
+  if initializer_dependencies
+     "let test = let rules = [prove (`p <=> p`, REFL_TAC)] in (REWRITE_CONV rules, REWRITE_TAC rules);;" <> [[]]
+  then failwith "missing eager proof in a local list";
   if not (returns_functions "let test = FIRST_CONV [REWR_CONV TRUTH];;" &&
           returns_functions "let test = (REWR_CONV TRUTH, REWRITE_RULE []);;") ||
      returns_functions "let test = (REWR_CONV TRUTH, TRUTH);;" ||
