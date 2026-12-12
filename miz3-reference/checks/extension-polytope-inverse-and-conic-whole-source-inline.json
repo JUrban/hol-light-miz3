@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Multivariate/polytope.ml": "febd2cb06df32f2aa75a3a2729dbdcb78be97055c77b69115915fad81fc78daf"
+  },
+  "loads": [
+    "Multivariate/polytope.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/paths.ml"
+  ]
+}

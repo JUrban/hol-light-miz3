@@ -23345,17 +23345,30 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 |miz}));;
 
-let POLYTOPE_LINEAR_IMAGE_EQ = prove
+let POLYTOPE_LINEAR_IMAGE_EQ = Miz3_inline.prove
  (`!f:real^M->real^N s.
         linear f /\ (!x y. f x = f y ==> x = y) /\ (!y. ?x. f x = y)
         ==> (polytope (IMAGE f s) <=> polytope s)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[polytope] THEN
-  MP_TAC(ISPEC `f:real^M->real^N` QUANTIFY_SURJECTION_THM) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(fun th -> GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)[th]) THEN
-  MP_TAC(end_itlist CONJ
-   (mapfilter (ISPEC `f:real^M->real^N`) (!invariant_under_linear))) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN ASM_REWRITE_TAC[]);;
+  ("@binding:Multivariate/polytope.ml:4055:4:POLYTOPE_LINEAR_IMAGE_EQ:0", {miz|!f:real^M->real^N s.
+  linear f /\ (!x y. f x = f y ==> x = y) /\ (!y. ?x. f x = y)
+  ==> (polytope (IMAGE f s) <=> polytope s) [image_equivalence]
+proof
+  let f be real^M->real^N;
+  let s be real^M->bool;
+  assume linear f /\ (!x y. f x = f y ==> x = y) /\ (!y. ?x. f x = y) [map];
+  consider g such that linear (g:real^N->real^M) /\ g o f = I [inverse]
+    by MESON_TAC [LINEAR_INJECTIVE_LEFT_INVERSE],map;
+  linear (g:real^N->real^M) /\ IMAGE g (IMAGE f s) = s [recover]
+    by (REWRITE_TAC [GSYM IMAGE_o] THEN ASM_REWRITE_TAC [IMAGE_I]),inverse;
+  polytope s ==> polytope (IMAGE f s) [forward]
+    by MESON_TAC [POLYTOPE_LINEAR_IMAGE],map;
+  linear (g:real^N->real^M) /\ polytope (IMAGE f s) ==> polytope (IMAGE g (IMAGE f s)) [image_linear]
+    by (MATCH_ACCEPT_TAC
+      (ISPECL [`g:real^N->real^M`; `IMAGE (f:real^M->real^N) (s:real^M->bool)`] POLYTOPE_LINEAR_IMAGE));
+  polytope (IMAGE f s) ==> polytope s [backward]
+    by MESON_TAC,image_linear,recover;
+qed by MESON_TAC,forward,backward;
+|miz}));;
 
 let POLYTOPE_EMPTY = Miz3_inline.prove
  (`polytope {}`,

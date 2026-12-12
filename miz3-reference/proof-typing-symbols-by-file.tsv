@@ -16484,10 +16484,10 @@ Multivariate/paths.ml	affine_dependent	1
 Multivariate/paths.ml	independent	1
 Multivariate/paths.ml	mdiameter	1
 Multivariate/paths.ml	real_ge	1
-Multivariate/polytope.ml	s	508
+Multivariate/polytope.ml	s	509
 Multivariate/polytope.ml	x	181
 Multivariate/polytope.ml	a	113
-Multivariate/polytope.ml	f	107
+Multivariate/polytope.ml	f	108
 Multivariate/polytope.ml	t	64
 Multivariate/polytope.ml	r	59
 Multivariate/polytope.ml	c	48
@@ -16513,6 +16513,7 @@ Multivariate/polytope.ml	m	5
 Multivariate/polytope.ml	d	4
 Multivariate/polytope.ml	linear	4
 Multivariate/polytope.ml	f'	3
+Multivariate/polytope.ml	g	3
 Multivariate/polytope.ml	CARD	2
 Multivariate/polytope.ml	FINITE	2
 Multivariate/polytope.ml	i	2

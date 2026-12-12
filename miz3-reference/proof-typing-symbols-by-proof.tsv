@@ -136083,6 +136083,9 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3988:4:HAUSDIST_STILL
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4006:4:CONVEX_SYMDIFF_CLOSE_TO_FRONTIER:0	s	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4040:4:POLYTOPE_TRANSLATION_EQ:0	a	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4046:4:POLYTOPE_LINEAR_IMAGE:0	f	1
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4055:4:POLYTOPE_LINEAR_IMAGE_EQ:0	g	3
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4055:4:POLYTOPE_LINEAR_IMAGE_EQ:0	f	1
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4055:4:POLYTOPE_LINEAR_IMAGE_EQ:0	s	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4067:4:POLYTOPE_EMPTY:0	polytope	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4071:4:POLYTOPE_NEGATIONS:0	s	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4075:4:POLYTOPE_CONVEX_HULL:0	s	1

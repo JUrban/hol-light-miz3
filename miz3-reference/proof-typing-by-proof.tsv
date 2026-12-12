@@ -15122,6 +15122,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:7860:4:SUBMETRIC_EUCLIDEAN_
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9697:4:CONNECTED_CLOSED_POINTIMAGES_IMP_CONTINUOUS_ON:0	5	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1964:4:CLOSED_IN_CONIC_HULL:0	5	4
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:2398:4:CONIC_HULL_INTER:0	5	1
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4055:4:POLYTOPE_LINEAR_IMAGE_EQ:0	5	3
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4474:4:POLYHEDRON_IMP_CLOSED:0	5	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4484:4:POLYHEDRON_IMP_CONVEX:0	5	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:5430:4:FACETS_OF_POLYHEDRON_EXPLICIT_DISTINCT:0	5	5
