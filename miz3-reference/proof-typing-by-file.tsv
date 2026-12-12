@@ -325,6 +325,8 @@ Formal_ineqs/list/more_list.hl	14	50	4
 Mizarlight/duality.ml	4	48	9
 Formal_ineqs/trig/log_eval.hl	6	44	21
 miz3/Samples/wishes.ml	1	44	4
+EC/nistp192.ml	15	42	17
+EC/nistp224.ml	15	42	17
 RichterHilbertAxiomGeometry/error-checking.ml	4	34	7
 Tutorial/Semantics_of_programming_languages_shallow.ml	23	33	5
 canon.ml	4	33	11
@@ -416,8 +418,6 @@ EC/edwards25519.ml	0	0	0
 EC/edwards448.ml	0	0	0
 EC/family25519.ml	0	0	0
 EC/make.ml	0	0	0
-EC/nistp192.ml	0	0	0
-EC/nistp224.ml	0	0	0
 EC/nistp256.ml	0	0	0
 EC/nistp384.ml	0	0	0
 EC/nistp521.ml	0	0	0

@@ -138,9 +138,9 @@ EC/make.ml	0	0	0	runs/ec-structural-driver-prefix/3418b702d3329fbfa483/load-trac
 EC/misc.ml	9	0	0	runs/ec-structural-driver-prefix/3418b702d3329fbfa483/load-trace.tsv|runs/ec-structural-driver-prefix/3418b702d3329fbfa483/loaded.tsv|runs/repair-wave-275-elliptic-curve-driver/3c743a2a5aba0006de6a/load-trace.tsv|runs/repair-wave-275-elliptic-curve-driver/3c743a2a5aba0006de6a/loaded.tsv	source/EC/misc.ml=selected bindings checked
 EC/montgomery.ml	15	7	1	runs/ec-structural-driver-prefix/3418b702d3329fbfa483/load-trace.tsv|runs/ec-structural-driver-prefix/3418b702d3329fbfa483/loaded.tsv	source/EC/montgomery.ml=source load observed; binding coverage pending
 EC/montwe.ml	12	3	0	runs/ec-structural-driver-prefix/3418b702d3329fbfa483/load-trace.tsv|runs/ec-structural-driver-prefix/3418b702d3329fbfa483/loaded.tsv	source/EC/montwe.ml=loaded as dependency
-EC/nistp192.ml	0	0	0		source/EC/nistp192.ml=pending
-EC/nistp224.ml	0	0	0		source/EC/nistp224.ml=pending
-EC/nistp256.ml	0	0	0		source/EC/nistp256.ml=pending
+EC/nistp192.ml	15	7	0	runs/first-concrete-ec-original-context/nistp192-nistp224-nistp256/load-trace.tsv|runs/first-concrete-ec-original-context/nistp192-nistp224-nistp256/loaded.tsv	source/EC/nistp192.ml=loaded as dependency
+EC/nistp224.ml	15	7	0	runs/first-concrete-ec-original-context/nistp192-nistp224-nistp256/load-trace.tsv|runs/first-concrete-ec-original-context/nistp192-nistp224-nistp256/loaded.tsv	source/EC/nistp224.ml=loaded as dependency
+EC/nistp256.ml	15	8	0	runs/first-concrete-ec-original-context/nistp192-nistp224-nistp256/load-trace.tsv|runs/first-concrete-ec-original-context/nistp192-nistp224-nistp256/loaded.tsv	source/EC/nistp256.ml=loaded as dependency
 EC/nistp384.ml	0	0	0		source/EC/nistp384.ml=pending
 EC/nistp521.ml	0	0	0		source/EC/nistp521.ml=pending
 EC/projective.ml	23	8	0	runs/ec-structural-driver-prefix/3418b702d3329fbfa483/load-trace.tsv|runs/ec-structural-driver-prefix/3418b702d3329fbfa483/loaded.tsv	source/EC/projective.ml=loaded as dependency

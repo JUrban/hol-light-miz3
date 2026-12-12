@@ -97,6 +97,8 @@ EC/jacobian.ml	24	2	2	57	1142	124210
 EC/misc.ml	9	2	2	43	2296	38321
 EC/montgomery.ml	15	3	3	46	2523	37022
 EC/montwe.ml	12	2	2	35	4099	79489
+EC/nistp192.ml	15	1	0	4	385	14843
+EC/nistp224.ml	15	1	0	4	385	15715
 EC/projective.ml	23	1	1	66	1184	198414
 EC/weierstrass.ml	13	5	5	118	6776	68331
 EC/xzprojective.ml	8	1	1	10	3914	22229

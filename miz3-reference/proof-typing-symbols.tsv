@@ -1,5 +1,5 @@
 symbol	count
-x	555511
+x	555517
 real_of_num	214047
 n	195431
 y	178279
@@ -37,8 +37,8 @@ IMAGE	33003
 vec	29155
 SUC	27825
 drop	27024
+int_of_num	25372
 top	25367
-int_of_num	25356
 P	25185
 closed_interval	24816
 _0	24165
@@ -110,7 +110,7 @@ poly_diff	6568
 integral	6507
 cl	6420
 interpsign	6398
-int_add	6274
+int_add	6276
 BIT0	6192
 MEM	6133
 sgns	6124
@@ -145,8 +145,8 @@ vsum	4667
 m'	4647
 q'	4622
 vector_neg	4569
-int_sub	4544
-int_mul	4540
+int_sub	4546
+int_mul	4542
 Y	4493
 U	4440
 int_neg	4419
@@ -237,7 +237,7 @@ atreal	2738
 k2	2733
 fld	2728
 x''	2709
-int_pow	2701
+int_pow	2703
 unused	2693
 path_image	2676
 closed_in	2640
@@ -353,7 +353,7 @@ language	1535
 pairwise	1535
 suminf	1535
 pathstart	1530
-group_id	1513
+group_id	1517
 UNION	1506
 n1	1504
 pholds	1501
@@ -453,7 +453,7 @@ qfree	998
 jordan'h_edge	996
 INTER	995
 sphere	994
-int_mod	991
+int_mod	993
 ring_neg	991
 PRE	983
 compact	982
@@ -693,11 +693,11 @@ lo	454
 u0	454
 fixed	453
 sol	451
+group_pow	449
 ring_irreducible	448
 typeof	447
 list_of_set	444
 p''	444
-group_pow	443
 typeset	443
 poly_sub	442
 pp	442
@@ -752,6 +752,7 @@ ff'	386
 termsize	386
 Abs	385
 literal	384
+NONE	383
 relative_frontier	383
 cofactor	382
 Bool	381
@@ -762,7 +763,6 @@ w2	378
 prenex	377
 euclidean_space	376
 ring_localization	376
-NONE	375
 atom	375
 rename	374
 norm	373
@@ -1034,6 +1034,7 @@ nd	221
 allpositive	220
 xw	220
 yw	220
+SOME	219
 SUBST	219
 Equal	218
 a3	218
@@ -1042,7 +1043,6 @@ pair	218
 ca	217
 jordan'part_below	217
 main	217
-SOME	215
 Vn	215
 mangoldt	215
 matrix_sub	215
@@ -1050,13 +1050,13 @@ ri	215
 c1'	214
 out	214
 dist	213
+group_element_order	213
 jordan'down	213
 SETMAX	212
 frac	212
 nb	212
 strictly	212
 word_popcount	212
-group_element_order	211
 tile_upset	211
 pneg	210
 vv'	210
@@ -2738,6 +2738,8 @@ lefts	6
 minn	6
 more	6
 mvinverse	6
+p192_group	6
+p224_group	6
 perm	6
 projective	6
 pt	6
@@ -2906,6 +2908,8 @@ Convex	3
 En	3
 FALSE	3
 FUNCTION	3
+G_192	3
+G_224	3
 K'	3
 Lit	3
 ML_DSA_Q	3
@@ -2961,6 +2965,8 @@ matroid	3
 mk_geomalg	3
 munion	3
 mutex	3
+n_192	3
+n_224	3
 outer	3
 p''''	3
 p'd	3
@@ -3192,6 +3198,8 @@ algebraically_dependent	1
 alo	1
 analytic_on	1
 aseq	1
+b_192	1
+b_224	1
 borsukian	1
 bseq	1
 cc'	1
@@ -3235,6 +3243,8 @@ numbit	1
 op4	1
 ops	1
 oriented_simplex	1
+p_192	1
+p_224	1
 pcancel	1
 pick	1
 poly_diff_iter	1
