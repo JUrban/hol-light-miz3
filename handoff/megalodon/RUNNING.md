@@ -20,6 +20,8 @@ The [Metric sketch release](https://github.com/JUrban/hol-light-miz3/releases/ta
 
 The [Algebra sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-algebra-47317-v1) covers 3,269 ring and group theory positions. Megalodon accepted 3,182, including 915 structured sketches, 643 direct sketches and 1,624 header-only fallbacks. The definition diagnostics trace 86 of the 87 remaining mappings to the HOL `iterato` specification.
 
+The [Words sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-words-47317-v1) includes all 858 checker-accepted positions, with 434 structured sketches, 417 direct sketches and seven header-only fallbacks after source timeouts. The exact typed profile includes the original `word` construction.
+
 ## Reproduce the examples and Core run
 
 Prepare the pinned hol2mg and Megalodon checkouts using [the handoff](README.md#reproduce-the-three-examples). Set `HOL_HOST` to a built stock HOL Light checkout at `433477862bb90b328a593e012e09390e99b2439b`. Use the OCaml library paths needed by that build. Set `CORPUS` to the checked edition ZIP, and choose a durable working directory in `MEGALODON_WORK`. `HOL2MG` is a private checkout because the build applies the small patch in this directory.
@@ -72,3 +74,5 @@ For source scopes that rely on lexical OCaml values from the original reader cal
 `--selectors` limits a render to one source cohort. `--source-host` limits a typed profile to original files whose byte digests appear in its actual load receipts. `--probe-statements` translates the archived sequents for selectors whose typed proof traces are pending. `--allow-signature-variants` permits a fresh theorem name when the typed profile sequent agrees with the archive and the translator produces a different native signature. The ledger records the earlier statement and the regenerated form.
 
 `package_edition.py` bundles the printed sketches, exact checker inputs and receipts, and optional source traces. Pass `--traces` once for each directory providing typed traces. The packager verifies the trace hash recorded in the ledger and checks that every accepted fragment appears in its recorded Megalodon input. `merge_ledgers.py` joins multiple editions by selector, proof hash and sequent hash. Pass `--source` for each native reader run whose receipts should also appear in the ledger, including incomplete source runs with a specific diagnostic.
+
+`package_index.py` verifies the consolidated ledger against the complete named source edition. Repeat `--release INPUT_SET ZIP RECEIPT` for the published sketch ZIPs referenced by its accepted positions. The index records the verified download and exact checker path for each published result.
